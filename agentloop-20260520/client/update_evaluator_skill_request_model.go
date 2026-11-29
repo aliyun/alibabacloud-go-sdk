@@ -17,6 +17,8 @@ type iUpdateEvaluatorSkillRequest interface {
 	GetDisplayName() *string
 	SetEnable(v bool) *UpdateEvaluatorSkillRequest
 	GetEnable() *bool
+	SetEvaluatorVersion(v string) *UpdateEvaluatorSkillRequest
+	GetEvaluatorVersion() *string
 	SetFiles(v []*UpdateEvaluatorSkillRequestFiles) *UpdateEvaluatorSkillRequest
 	GetFiles() []*UpdateEvaluatorSkillRequestFiles
 	SetClientToken(v string) *UpdateEvaluatorSkillRequest
@@ -42,19 +44,25 @@ type UpdateEvaluatorSkillRequest struct {
 	//
 	// example:
 	//
-	// Read Trace Context
+	// Read trace context
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Specifies whether the skill is enabled.
+	// Specifies whether to enable the skill.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The target evaluator version for updating the skill. If omitted, the latestVersion of the evaluator is used.
+	//
+	// example:
+	//
+	// v2
+	EvaluatorVersion *string `json:"evaluatorVersion,omitempty" xml:"evaluatorVersion,omitempty"`
 	// The list of skill files. If specified, the content of the skill files is updated.
 	//
 	// example:
 	//
-	// [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Primary skill description"}]
+	// [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Main skill description"}]
 	Files []*UpdateEvaluatorSkillRequestFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
 	// The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
 	//
@@ -88,6 +96,10 @@ func (s *UpdateEvaluatorSkillRequest) GetEnable() *bool {
 	return s.Enable
 }
 
+func (s *UpdateEvaluatorSkillRequest) GetEvaluatorVersion() *string {
+	return s.EvaluatorVersion
+}
+
 func (s *UpdateEvaluatorSkillRequest) GetFiles() []*UpdateEvaluatorSkillRequestFiles {
 	return s.Files
 }
@@ -113,6 +125,11 @@ func (s *UpdateEvaluatorSkillRequest) SetDisplayName(v string) *UpdateEvaluatorS
 
 func (s *UpdateEvaluatorSkillRequest) SetEnable(v bool) *UpdateEvaluatorSkillRequest {
 	s.Enable = &v
+	return s
+}
+
+func (s *UpdateEvaluatorSkillRequest) SetEvaluatorVersion(v string) *UpdateEvaluatorSkillRequest {
+	s.EvaluatorVersion = &v
 	return s
 }
 
@@ -160,7 +177,7 @@ type UpdateEvaluatorSkillRequestFiles struct {
 	//
 	// example:
 	//
-	// Primary skill description
+	// Main skill description
 	Remark *string `json:"remark,omitempty" xml:"remark,omitempty"`
 }
 

@@ -46,7 +46,7 @@ type Evaluator struct {
   // 
   // example:
   // 
-  // {"query":"serviceName=\\"checkout-service\\""}
+  // {"query":"serviceName=\"checkout-service\""}
   Filters map[string]interface{} `json:"filters,omitempty" xml:"filters,omitempty"`
   // The evaluator name. Required for inline evaluators when evaluatorRef is not specified. The evaluatorRef or name must be unique within the same task.
   // 

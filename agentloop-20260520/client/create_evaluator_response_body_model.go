@@ -18,7 +18,7 @@ type iCreateEvaluatorResponseBody interface {
 }
 
 type CreateEvaluatorResponseBody struct {
-	// The evaluator name.
+	// The name of the evaluator.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type CreateEvaluatorResponseBody struct {
 	//
 	// 3FE4CD1E-FF41-56BE-B590-7A021D9C1524
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The version number that is created.
+	// The created version number.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iRunPipelineResponseBody interface {
 }
 
 type RunPipelineResponseBody struct {
-	// The name of the AgentSpace.
+	// The name of the AgentSpace where the pipeline is located.
 	//
 	// example:
 	//

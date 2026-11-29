@@ -1069,7 +1069,7 @@ type UpdateContextStoreRequestConfigSourceDatasetFilter struct {
 	//
 	// example:
 	//
-	// appId = \\"crm-service\\"
+	// appId = \"crm-service\"
 	Where *string `json:"where,omitempty" xml:"where,omitempty"`
 }
 

@@ -20,7 +20,7 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The pagination token. An empty value indicates that no additional pages exist.
+	// The pagination token. If no next page exists, this value is empty.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListTagResourcesRequest struct {
 	//
 	// agentspace
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The tag filter conditions. Multiple conditions are combined with the AND operator. At least one of resourceId and tag must be specified.
+	// The tag filter conditions. Multiple conditions are combined by using the AND operator. At least one of resourceId and tag must be specified.
 	Tag []*ListTagResourcesRequestTag `json:"tag,omitempty" xml:"tag,omitempty" type:"Repeated"`
 }
 
@@ -108,7 +108,7 @@ type ListTagResourcesRequestTag struct {
 	//
 	// key1
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The tag value.
+	// The tag value. If this parameter is omitted, the system matches resources that have the specified key. An empty string exactly matches an empty value. Null values are not allowed.
 	//
 	// example:
 	//

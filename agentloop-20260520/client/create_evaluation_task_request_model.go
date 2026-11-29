@@ -50,7 +50,7 @@ type CreateEvaluationTaskRequest struct {
 	//
 	// example:
 	//
-	// {"query":"serviceName=\\"checkout-service\\"","maxRecords":10,"samplingRate":100}
+	// {"query":"serviceName=\"checkout-service\"","maxRecords":10,"samplingRate":100}
 	DataFilter *string `json:"dataFilter,omitempty" xml:"dataFilter,omitempty"`
 	// The data source type of the evaluation object. Use `trace` for trace-based evaluation.
 	//

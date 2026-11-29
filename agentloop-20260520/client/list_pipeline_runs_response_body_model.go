@@ -22,7 +22,7 @@ type iListPipelineRunsResponseBody interface {
 }
 
 type ListPipelineRunsResponseBody struct {
-	// The maximum number of entries per page specified in the request. This value is echoed in the response.
+	// The maximum number of entries per page specified in the request. This is an echoed value.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListPipelineRunsResponseBody struct {
 	//
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The request ID. You can use this ID to locate the request when troubleshooting issues.
+	// The request ID, which is used to locate the request during troubleshooting.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ func (s *ListPipelineRunsResponseBody) Validate() error {
 }
 
 type ListPipelineRunsResponseBodyRuns struct {
-	// The name of the AgentSpace to which the run belongs.
+	// The name of the AgentSpace where the run is located.
 	//
 	// example:
 	//
 	// my-agent-space
 	AgentSpaceName *string `json:"agentSpaceName,omitempty" xml:"agentSpaceName,omitempty"`
-	// The current attempt number.
+	// The current number of retries.
 	//
 	// example:
 	//
@@ -135,11 +135,11 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// ExpressionEvaluationError
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message.
+	// The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.
 	//
 	// example:
 	//
-	// Failed to evaluate filter expression in node \\"node-1\\": column \\"score\\" does not exist.
+	// Failed to evaluate filter expression in node \"node-1\": column \"score\" does not exist.
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
 	// The finish time in ISO 8601 UTC format.
 	//
@@ -149,13 +149,13 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// 2026-01-01T00:00:10.000Z
 	FinishTime *string `json:"finishTime,omitempty" xml:"finishTime,omitempty"`
-	// The start time of the data window. The value is a UNIX timestamp in seconds.
+	// The start time of the data window in UNIX seconds.
 	//
 	// example:
 	//
 	// 1735660800
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
-	// The maximum number of attempts.
+	// The maximum number of retries.
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// run-20260101-0001
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The start time of the execution in ISO 8601 UTC format.
+	// The execution start time in ISO 8601 UTC format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
 	//
@@ -189,7 +189,9 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// 2026-01-01T00:00:01.000Z
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The run statistics metrics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens).
+	// The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).
+	//
+	// For OSS import row-level billing, `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped) are used. Package-level failures are billed separately. `work_failed` can be `0` only when there are package-level failures.
 	//
 	// example:
 	//
@@ -201,12 +203,24 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// Succeeded
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The end time of the data window. The value is a UNIX timestamp in seconds.
+	// The frozen task version number.
+	//
+	// example:
+	//
+	// 1
+	TaskVersion *int32 `json:"taskVersion,omitempty" xml:"taskVersion,omitempty"`
+	// The end time of the data window in UNIX seconds.
 	//
 	// example:
 	//
 	// 1735747200
 	ToTime *int64 `json:"toTime,omitempty" xml:"toTime,omitempty"`
+	// The total number of input records.
+	//
+	// example:
+	//
+	// 100
+	TotalCount *int64 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
 	// The trigger time in ISO 8601 UTC format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
@@ -283,8 +297,16 @@ func (s *ListPipelineRunsResponseBodyRuns) GetStatus() *string {
 	return s.Status
 }
 
+func (s *ListPipelineRunsResponseBodyRuns) GetTaskVersion() *int32 {
+	return s.TaskVersion
+}
+
 func (s *ListPipelineRunsResponseBodyRuns) GetToTime() *int64 {
 	return s.ToTime
+}
+
+func (s *ListPipelineRunsResponseBodyRuns) GetTotalCount() *int64 {
+	return s.TotalCount
 }
 
 func (s *ListPipelineRunsResponseBodyRuns) GetTriggerTime() *string {
@@ -360,8 +382,18 @@ func (s *ListPipelineRunsResponseBodyRuns) SetStatus(v string) *ListPipelineRuns
 	return s
 }
 
+func (s *ListPipelineRunsResponseBodyRuns) SetTaskVersion(v int32) *ListPipelineRunsResponseBodyRuns {
+	s.TaskVersion = &v
+	return s
+}
+
 func (s *ListPipelineRunsResponseBodyRuns) SetToTime(v int64) *ListPipelineRunsResponseBodyRuns {
 	s.ToTime = &v
+	return s
+}
+
+func (s *ListPipelineRunsResponseBodyRuns) SetTotalCount(v int64) *ListPipelineRunsResponseBodyRuns {
+	s.TotalCount = &v
 	return s
 }
 

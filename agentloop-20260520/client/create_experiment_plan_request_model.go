@@ -90,7 +90,7 @@ type CreateExperimentPlanRequest struct {
 	//
 	// example:
 	//
-	// status=\\"OK\\"
+	// status=\"OK\"
 	QuerySql *string `json:"querySql,omitempty" xml:"querySql,omitempty"`
 	// The list of selected data item IDs in partial dataset mode. This parameter must be used together with `datasetId`.
 	//

@@ -13,6 +13,8 @@ type iListPipelinesRequest interface {
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListPipelinesRequest
 	GetNextToken() *string
+	SetPipelineKind(v string) *ListPipelinesRequest
+	GetPipelineKind() *string
 	SetPipelineName(v string) *ListPipelinesRequest
 	GetPipelineName() *string
 	SetScheduleStatus(v string) *ListPipelinesRequest
@@ -30,31 +32,37 @@ type ListPipelinesRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. Pass the nextToken value from the previous response to retrieve the next page of results. Do not specify this parameter for the first request.
+	// The pagination token. Pass the nextToken value from the previous response to retrieve the next page. Do not specify this parameter for the first request.
 	//
 	// example:
 	//
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The name of the pipeline. Supports exact matching. If not specified, the results are not filtered by pipeline name.
+	// The pipeline type used for filtering. Valid values: PROCESSING (data processing) and ORCHESTRATION (orchestration task). Default value: PROCESSING.
+	//
+	// example:
+	//
+	// ORCHESTRATION
+	PipelineKind *string `json:"pipelineKind,omitempty" xml:"pipelineKind,omitempty"`
+	// The pipeline name used for filtering. Exact match is supported. If you do not specify this parameter, pipelines are not filtered by name.
 	//
 	// example:
 	//
 	// my-pipeline
 	PipelineName *string `json:"pipelineName,omitempty" xml:"pipelineName,omitempty"`
-	// The schedule status. Valid values: None (no schedule), Active (active), Paused (paused), and Terminated (terminated). If not specified, the results are not filtered by schedule status.
+	// The schedule status used for filtering. Valid values: None (no schedule), Active, Paused, and Terminated. If you do not specify this parameter, pipelines are not filtered by schedule status.
 	//
 	// example:
 	//
 	// Active
 	ScheduleStatus *string `json:"scheduleStatus,omitempty" xml:"scheduleStatus,omitempty"`
-	// The schedule type. Valid values: RunOnce (single execution), Scheduled (periodic scheduling), and Continuous (continuous execution driven by trace source signals). If not specified, the results are not filtered by schedule type.
+	// The schedule type used for filtering. Valid values: RunOnce (single execution) and Scheduled (periodic scheduling). If you do not specify this parameter, pipelines are not filtered by schedule type.
 	//
 	// example:
 	//
 	// RunOnce
 	ScheduleType *string `json:"scheduleType,omitempty" xml:"scheduleType,omitempty"`
-	// The name of the output dataset. Supports exact matching and applies to standard sinks, conditional branch sinks, and default sinks. If not specified, the results are not filtered by sink name.
+	// The name of the output dataset used for exact match filtering. This parameter matches regular sinks, conditional branch sinks, and default sinks. If you do not specify this parameter, pipelines are not filtered by sink name.
 	//
 	// example:
 	//
@@ -76,6 +84,10 @@ func (s *ListPipelinesRequest) GetMaxResults() *int32 {
 
 func (s *ListPipelinesRequest) GetNextToken() *string {
 	return s.NextToken
+}
+
+func (s *ListPipelinesRequest) GetPipelineKind() *string {
+	return s.PipelineKind
 }
 
 func (s *ListPipelinesRequest) GetPipelineName() *string {
@@ -101,6 +113,11 @@ func (s *ListPipelinesRequest) SetMaxResults(v int32) *ListPipelinesRequest {
 
 func (s *ListPipelinesRequest) SetNextToken(v string) *ListPipelinesRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListPipelinesRequest) SetPipelineKind(v string) *ListPipelinesRequest {
+	s.PipelineKind = &v
 	return s
 }
 

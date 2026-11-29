@@ -11,6 +11,8 @@ type iListEvaluatorSkillsRequest interface {
 	GoString() string
 	SetAgentSpace(v string) *ListEvaluatorSkillsRequest
 	GetAgentSpace() *string
+	SetEvaluatorVersion(v string) *ListEvaluatorSkillsRequest
+	GetEvaluatorVersion() *string
 	SetMaxResults(v int32) *ListEvaluatorSkillsRequest
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListEvaluatorSkillsRequest
@@ -26,7 +28,13 @@ type ListEvaluatorSkillsRequest struct {
 	//
 	// prod-agentspace
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The number of entries per page.
+	// The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.
+	//
+	// example:
+	//
+	// v2
+	EvaluatorVersion *string `json:"evaluatorVersion,omitempty" xml:"evaluatorVersion,omitempty"`
+	// The maximum number of results per page.
 	//
 	// example:
 	//
@@ -52,6 +60,10 @@ func (s *ListEvaluatorSkillsRequest) GetAgentSpace() *string {
 	return s.AgentSpace
 }
 
+func (s *ListEvaluatorSkillsRequest) GetEvaluatorVersion() *string {
+	return s.EvaluatorVersion
+}
+
 func (s *ListEvaluatorSkillsRequest) GetMaxResults() *int32 {
 	return s.MaxResults
 }
@@ -62,6 +74,11 @@ func (s *ListEvaluatorSkillsRequest) GetNextToken() *string {
 
 func (s *ListEvaluatorSkillsRequest) SetAgentSpace(v string) *ListEvaluatorSkillsRequest {
 	s.AgentSpace = &v
+	return s
+}
+
+func (s *ListEvaluatorSkillsRequest) SetEvaluatorVersion(v string) *ListEvaluatorSkillsRequest {
+	s.EvaluatorVersion = &v
 	return s
 }
 

@@ -102,7 +102,7 @@ type ModelParameters struct {
 	//
 	// example:
 	//
-	// {"type":"json_schema","jsonSchema":{"name":"answer","strict":true,"schema":"{\\"type\\":\\"object\\",\\"properties\\":{\\"answer\\":{\\"type\\":\\"string\\"}},\\"required\\":[\\"answer\\"]}"}}
+	// {"type":"json_schema","jsonSchema":{"name":"answer","strict":true,"schema":"{\"type\":\"object\",\"properties\":{\"answer\":{\"type\":\"string\"}},\"required\":[\"answer\"]}"}}
 	ResponseFormat *ModelParametersResponseFormat `json:"responseFormat,omitempty" xml:"responseFormat,omitempty" type:"Struct"`
 	// The random seed, with a range of 0 to 2147483647, which attempts to return the same result for the same input and parameters.
 	//
@@ -308,7 +308,7 @@ type ModelParametersResponseFormat struct {
 	//
 	// example:
 	//
-	// {"name":"answer","strict":true,"schema":"{\\"type\\":\\"object\\",\\"properties\\":{\\"answer\\":{\\"type\\":\\"string\\"}},\\"required\\":[\\"answer\\"]}"}
+	// {"name":"answer","strict":true,"schema":"{\"type\":\"object\",\"properties\":{\"answer\":{\"type\":\"string\"}},\"required\":[\"answer\"]}"}
 	JsonSchema *ModelParametersResponseFormatJsonSchema `json:"jsonSchema,omitempty" xml:"jsonSchema,omitempty" type:"Struct"`
 	// The format type. Valid values: text, json_object, and json_schema. When using json_object, the prompt must explicitly request JSON output.
 	//

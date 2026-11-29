@@ -17,6 +17,8 @@ type iCreateEvaluatorSkillRequest interface {
 	GetDisplayName() *string
 	SetEnable(v bool) *CreateEvaluatorSkillRequest
 	GetEnable() *bool
+	SetEvaluatorVersion(v string) *CreateEvaluatorSkillRequest
+	GetEvaluatorVersion() *string
 	SetFiles(v []*CreateEvaluatorSkillRequestFiles) *CreateEvaluatorSkillRequest
 	GetFiles() []*CreateEvaluatorSkillRequestFiles
 	SetSkillName(v string) *CreateEvaluatorSkillRequest
@@ -26,7 +28,7 @@ type iCreateEvaluatorSkillRequest interface {
 }
 
 type CreateEvaluatorSkillRequest struct {
-	// The AgentSpace name.
+	// The name of the AgentSpace.
 	//
 	// This parameter is required.
 	//
@@ -34,17 +36,17 @@ type CreateEvaluatorSkillRequest struct {
 	//
 	// prod-agentspace
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The skill description.
+	// The description of the skill.
 	//
 	// example:
 	//
-	// Reads trace context to assist evaluation
+	// Read trace context to assist evaluation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the skill.
 	//
 	// example:
 	//
-	// Trace Context Loader
+	// Read Trace Context
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// Specifies whether to enable the skill.
 	//
@@ -52,6 +54,12 @@ type CreateEvaluatorSkillRequest struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.
+	//
+	// example:
+	//
+	// v2
+	EvaluatorVersion *string `json:"evaluatorVersion,omitempty" xml:"evaluatorVersion,omitempty"`
 	// The list of skill files.
 	//
 	// This parameter is required.
@@ -60,7 +68,7 @@ type CreateEvaluatorSkillRequest struct {
 	//
 	// [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Main skill description"}]
 	Files []*CreateEvaluatorSkillRequestFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The skill name.
+	// The name of the skill.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +76,7 @@ type CreateEvaluatorSkillRequest struct {
 	//
 	// trace_context_loader
 	SkillName *string `json:"skillName,omitempty" xml:"skillName,omitempty"`
-	// The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency comparison.
+	// The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
 	//
 	// example:
 	//
@@ -100,6 +108,10 @@ func (s *CreateEvaluatorSkillRequest) GetEnable() *bool {
 	return s.Enable
 }
 
+func (s *CreateEvaluatorSkillRequest) GetEvaluatorVersion() *string {
+	return s.EvaluatorVersion
+}
+
 func (s *CreateEvaluatorSkillRequest) GetFiles() []*CreateEvaluatorSkillRequestFiles {
 	return s.Files
 }
@@ -129,6 +141,11 @@ func (s *CreateEvaluatorSkillRequest) SetDisplayName(v string) *CreateEvaluatorS
 
 func (s *CreateEvaluatorSkillRequest) SetEnable(v bool) *CreateEvaluatorSkillRequest {
 	s.Enable = &v
+	return s
+}
+
+func (s *CreateEvaluatorSkillRequest) SetEvaluatorVersion(v string) *CreateEvaluatorSkillRequest {
+	s.EvaluatorVersion = &v
 	return s
 }
 
@@ -177,7 +194,7 @@ type CreateEvaluatorSkillRequestFiles struct {
 	//
 	// SKILL.md
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The remark for the file.
+	// The remark of the file.
 	//
 	// example:
 	//

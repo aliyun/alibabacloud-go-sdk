@@ -66,7 +66,7 @@ func (s *GetEvaluatorSkillResponseBody) Validate() error {
 }
 
 type GetEvaluatorSkillResponseBodySkill struct {
-	// The creation time, in seconds-level UNIX timestamp.
+	// The creation time. UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -88,9 +88,9 @@ type GetEvaluatorSkillResponseBodySkill struct {
 	//
 	// example:
 	//
-	// Trace Context Loader
+	// Read trace context
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Indicates whether the skill is enabled.
+	// Specifies whether the skill is enabled.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type GetEvaluatorSkillResponseBodySkill struct {
 	//
 	// 1782816000000
 	LatestVersion *string `json:"latestVersion,omitempty" xml:"latestVersion,omitempty"`
-	// The skill name.
+	// The name of the skill.
 	//
 	// example:
 	//
 	// trace_context_loader
 	SkillName *string `json:"skillName,omitempty" xml:"skillName,omitempty"`
-	// The update time, in seconds-level UNIX timestamp.
+	// The update time. UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type GetEvaluatorSkillResponseBodySkill struct {
 	//
 	// example:
 	//
-	// [{"version":"1782816000000","versionDescription":"Initial release version"}]
+	// [{"version":"1782816000000","versionDescription":"Initial release"}]
 	Versions []*GetEvaluatorSkillResponseBodySkillVersions `json:"versions,omitempty" xml:"versions,omitempty" type:"Repeated"`
 }
 
@@ -309,7 +309,7 @@ func (s *GetEvaluatorSkillResponseBodySkillFiles) Validate() error {
 }
 
 type GetEvaluatorSkillResponseBodySkillVersions struct {
-	// The version creation time, in seconds-level UNIX timestamp.
+	// The creation time of the version. UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -325,7 +325,7 @@ type GetEvaluatorSkillResponseBodySkillVersions struct {
 	//
 	// example:
 	//
-	// Initial release version
+	// Initial release
 	VersionDescription *string `json:"versionDescription,omitempty" xml:"versionDescription,omitempty"`
 }
 

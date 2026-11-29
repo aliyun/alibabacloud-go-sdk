@@ -72,25 +72,25 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// prod-agentspace
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The list of annotations.
+	// The list of annotation tags.
 	//
 	// example:
 	//
 	// ["__en"]
 	Annotations []*string `json:"annotations,omitempty" xml:"annotations,omitempty" type:"Repeated"`
-	// The configuration of the current version.
+	// The current version configuration.
 	//
 	// example:
 	//
-	// {"prompt":"Please evaluate the task completion"}
+	// {"prompt":"Evaluate the task completion"}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-	// The creation time, in seconds-level UNIX timestamp.
+	// The creation time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The version number returned in the current response.
+	// The current version number.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// example:
 	//
-	// Determines whether the Agent has completed the user task
+	// Determines whether the agent completed the user task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
 	// example:
 	//
-	// Trace task completion
+	// Workflow task completion
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The latest version number.
 	//
@@ -132,13 +132,31 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// {"agentEvaluatorMode":"raw_prompt"}
 	Properties map[string]interface{} `json:"properties,omitempty" xml:"properties,omitempty"`
+	// Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+	//
+	// example:
+	//
+	// true
+	Selectable *bool `json:"selectable,omitempty" xml:"selectable,omitempty"`
+	// The list of business skill summaries for the queried evaluator version.
+	//
+	// example:
+	//
+	// [{"skillName":"fact-check","displayName":"Fact-checking","description":"Verify the factual basis in the response","enable":true,"currentVersion":"1770386951147366810"}]
+	Skills []*GetEvaluatorResponseBodyEvaluatorSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
+	// The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+	//
+	// example:
+	//
+	// PUBLISHED
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The evaluator type.
 	//
 	// example:
 	//
 	// AGENT
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The update time, in seconds-level UNIX timestamp.
+	// The update time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -202,6 +220,18 @@ func (s *GetEvaluatorResponseBodyEvaluator) GetName() *string {
 
 func (s *GetEvaluatorResponseBodyEvaluator) GetProperties() map[string]interface{} {
 	return s.Properties
+}
+
+func (s *GetEvaluatorResponseBodyEvaluator) GetSelectable() *bool {
+	return s.Selectable
+}
+
+func (s *GetEvaluatorResponseBodyEvaluator) GetSkills() []*GetEvaluatorResponseBodyEvaluatorSkills {
+	return s.Skills
+}
+
+func (s *GetEvaluatorResponseBodyEvaluator) GetStatus() *string {
+	return s.Status
 }
 
 func (s *GetEvaluatorResponseBodyEvaluator) GetType() *string {
@@ -271,6 +301,21 @@ func (s *GetEvaluatorResponseBodyEvaluator) SetProperties(v map[string]interface
 	return s
 }
 
+func (s *GetEvaluatorResponseBodyEvaluator) SetSelectable(v bool) *GetEvaluatorResponseBodyEvaluator {
+	s.Selectable = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluator) SetSkills(v []*GetEvaluatorResponseBodyEvaluatorSkills) *GetEvaluatorResponseBodyEvaluator {
+	s.Skills = v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluator) SetStatus(v string) *GetEvaluatorResponseBodyEvaluator {
+	s.Status = &v
+	return s
+}
+
 func (s *GetEvaluatorResponseBodyEvaluator) SetType(v string) *GetEvaluatorResponseBodyEvaluator {
 	s.Type = &v
 	return s
@@ -287,6 +332,15 @@ func (s *GetEvaluatorResponseBodyEvaluator) SetVersions(v []*GetEvaluatorRespons
 }
 
 func (s *GetEvaluatorResponseBodyEvaluator) Validate() error {
+	if s.Skills != nil {
+		for _, item := range s.Skills {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.Versions != nil {
 		for _, item := range s.Versions {
 			if item != nil {
@@ -299,13 +353,121 @@ func (s *GetEvaluatorResponseBodyEvaluator) Validate() error {
 	return nil
 }
 
+type GetEvaluatorResponseBodyEvaluatorSkills struct {
+	// The skill revision number used by this evaluator version.
+	//
+	// example:
+	//
+	// 1770386951147366810
+	CurrentVersion *string `json:"currentVersion,omitempty" xml:"currentVersion,omitempty"`
+	// The description of the skill purpose.
+	//
+	// example:
+	//
+	// Verify the factual basis in the response
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name of the skill.
+	//
+	// example:
+	//
+	// Fact-checking
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// Indicates whether the skill is enabled in the queried evaluator version.
+	//
+	// example:
+	//
+	// true
+	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The skill name.
+	//
+	// example:
+	//
+	// fact-check
+	SkillName *string `json:"skillName,omitempty" xml:"skillName,omitempty"`
+}
+
+func (s GetEvaluatorResponseBodyEvaluatorSkills) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetEvaluatorResponseBodyEvaluatorSkills) GoString() string {
+	return s.String()
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) GetCurrentVersion() *string {
+	return s.CurrentVersion
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) GetDescription() *string {
+	return s.Description
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) GetDisplayName() *string {
+	return s.DisplayName
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) GetEnable() *bool {
+	return s.Enable
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) GetSkillName() *string {
+	return s.SkillName
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) SetCurrentVersion(v string) *GetEvaluatorResponseBodyEvaluatorSkills {
+	s.CurrentVersion = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) SetDescription(v string) *GetEvaluatorResponseBodyEvaluatorSkills {
+	s.Description = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) SetDisplayName(v string) *GetEvaluatorResponseBodyEvaluatorSkills {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) SetEnable(v bool) *GetEvaluatorResponseBodyEvaluatorSkills {
+	s.Enable = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) SetSkillName(v string) *GetEvaluatorResponseBodyEvaluatorSkills {
+	s.SkillName = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorSkills) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetEvaluatorResponseBodyEvaluatorVersions struct {
-	// The version creation time, in seconds-level UNIX timestamp.
+	// The time when the version was created. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+	//
+	// example:
+	//
+	// true
+	Selectable *bool `json:"selectable,omitempty" xml:"selectable,omitempty"`
+	// The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+	//
+	// example:
+	//
+	// PUBLISHED
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The time when the version was last updated. The value is a UNIX timestamp in seconds.
+	//
+	// example:
+	//
+	// 1795478400
+	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
 	// The version number.
 	//
 	// example:
@@ -332,6 +494,18 @@ func (s *GetEvaluatorResponseBodyEvaluatorVersions) GetCreatedAt() *int64 {
 	return s.CreatedAt
 }
 
+func (s *GetEvaluatorResponseBodyEvaluatorVersions) GetSelectable() *bool {
+	return s.Selectable
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorVersions) GetStatus() *string {
+	return s.Status
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorVersions) GetUpdatedAt() *int64 {
+	return s.UpdatedAt
+}
+
 func (s *GetEvaluatorResponseBodyEvaluatorVersions) GetVersion() *string {
 	return s.Version
 }
@@ -342,6 +516,21 @@ func (s *GetEvaluatorResponseBodyEvaluatorVersions) GetVersionDescription() *str
 
 func (s *GetEvaluatorResponseBodyEvaluatorVersions) SetCreatedAt(v int64) *GetEvaluatorResponseBodyEvaluatorVersions {
 	s.CreatedAt = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorVersions) SetSelectable(v bool) *GetEvaluatorResponseBodyEvaluatorVersions {
+	s.Selectable = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorVersions) SetStatus(v string) *GetEvaluatorResponseBodyEvaluatorVersions {
+	s.Status = &v
+	return s
+}
+
+func (s *GetEvaluatorResponseBodyEvaluatorVersions) SetUpdatedAt(v int64) *GetEvaluatorResponseBodyEvaluatorVersions {
+	s.UpdatedAt = &v
 	return s
 }
 

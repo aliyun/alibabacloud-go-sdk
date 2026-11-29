@@ -66,6 +66,102 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// Adds an audit transformation object to the list.
+//
+// Description:
+//
+// ## Request description
+//
+// - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.
+//
+// - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.
+//
+// - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.
+//
+// - Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.
+//
+// - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.
+//
+// - The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.
+//
+// - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.
+//
+// @param request - AddAuditConversionSourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddAuditConversionSourceResponse
+func (client *Client) AddAuditConversionSourceWithOptions(agentSpace *string, _type *string, instanceID *string, request *AddAuditConversionSourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AddAuditConversionSourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddAuditConversionSource"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/audit/sources/" + dara.PercentEncode(dara.StringValue(_type)) + "/" + dara.PercentEncode(dara.StringValue(instanceID))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("none"),
+	}
+	_result = &AddAuditConversionSourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds an audit transformation object to the list.
+//
+// Description:
+//
+// ## Request description
+//
+// - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters and no JSON request body or query parameters.
+//
+// - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions for the AgentSpace and the region matching.
+//
+// - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration remain unchanged.
+//
+// - Each list can contain a maximum of 100 distinct objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. This limit is verified by the backend.
+//
+// - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return a 204 response without duplicate writes.
+//
+// - The addition operation only modifies the list membership and does not synchronously start the transformation task. The coordinator processes task changes asynchronously afterward. A 204 response does not indicate that the task has been started or is running properly.
+//
+// - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. The HTTP status code and response body for errors are passed through exactly as returned by the backend.
+//
+// @param request - AddAuditConversionSourceRequest
+//
+// @return AddAuditConversionSourceResponse
+func (client *Client) AddAuditConversionSource(agentSpace *string, _type *string, instanceID *string, request *AddAuditConversionSourceRequest) (_result *AddAuditConversionSourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AddAuditConversionSourceResponse{}
+	_body, _err := client.AddAuditConversionSourceWithOptions(agentSpace, _type, instanceID, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Appends structured data rows to a specified dataset without requiring the client to construct SQL statements.
 //
 // @param request - AddDatasetDataRequest
@@ -772,6 +868,14 @@ func (client *Client) CreateEvaluatorWithOptions(agentSpace *string, request *Cr
 		body["properties"] = request.Properties
 	}
 
+	if !dara.IsNil(request.Skills) {
+		body["skills"] = request.Skills
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["status"] = request.Status
+	}
+
 	if !dara.IsNil(request.Type) {
 		body["type"] = request.Type
 	}
@@ -866,6 +970,10 @@ func (client *Client) CreateEvaluatorSkillWithOptions(name *string, request *Cre
 
 	if !dara.IsNil(request.Enable) {
 		body["enable"] = request.Enable
+	}
+
+	if !dara.IsNil(request.EvaluatorVersion) {
+		body["evaluatorVersion"] = request.EvaluatorVersion
 	}
 
 	if !dara.IsNil(request.Files) {
@@ -1144,6 +1252,96 @@ func (client *Client) CreateExperimentRun(agentSpace *string, request *CreateExp
 
 // Summary:
 //
+// Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
+//
+// @param request - CreateMultiModalTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateMultiModalTaskResponse
+func (client *Client) CreateMultiModalTaskWithOptions(request *CreateMultiModalTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateMultiModalTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentSpace) {
+		body["agentSpace"] = request.AgentSpace
+	}
+
+	if !dara.IsNil(request.Args) {
+		body["args"] = request.Args
+	}
+
+	if !dara.IsNil(request.Arn) {
+		body["arn"] = request.Arn
+	}
+
+	if !dara.IsNil(request.EvaluatorRef) {
+		body["evaluatorRef"] = request.EvaluatorRef
+	}
+
+	if !dara.IsNil(request.OssRegion) {
+		body["ossRegion"] = request.OssRegion
+	}
+
+	if !dara.IsNil(request.Prompt) {
+		body["prompt"] = request.Prompt
+	}
+
+	if !dara.IsNil(request.TaskName) {
+		body["taskName"] = request.TaskName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateMultiModalTask"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/media-processings"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateMultiModalTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
+//
+// @param request - CreateMultiModalTaskRequest
+//
+// @return CreateMultiModalTaskResponse
+func (client *Client) CreateMultiModalTask(request *CreateMultiModalTaskRequest) (_result *CreateMultiModalTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateMultiModalTaskResponse{}
+	_body, _err := client.CreateMultiModalTaskWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.
 //
 // @param request - CreateOptimizeRunRequest
@@ -1306,6 +1504,38 @@ func (client *Client) CreateOptimizeTask(agentSpace *string, request *CreateOpti
 //
 // Creates a pipeline.
 //
+// Description:
+//
+// ## OSS import
+//
+// - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
+//
+// - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
+//
+// - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores time windows. If a time field is passed, the value must be an integer.
+//
+// - A successful creation indicates that the submission has been accepted. Call `ListPipelineRuns` by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.
+//
+// ### Sample OSS creation request
+//
+// ```json
+//
+// {
+//
+//	"pipelineName": "robot_import_example",
+//
+//	"pipeline": {"nodes": []},
+//
+//	"source": {"type": "oss", "oss": {"format": "lerobot", "region": "cn-beijing", "roleArn": "acs:ram::1234567890123456:role/oss-reader", "uri": "oss://example-bucket/robot-datasets/"}},
+//
+//	"sink": {"type": "dataset", "dataset": {"agentSpace": "my-agent-space", "dataset": "robot-import-target"}},
+//
+//	"executePolicy": {"mode": "RunOnce"}
+//
+// }
+//
+// ```
+//
 // @param request - CreatePipelineRequest
 //
 // @param headers - map
@@ -1336,6 +1566,10 @@ func (client *Client) CreatePipelineWithOptions(agentSpace *string, request *Cre
 
 	if !dara.IsNil(request.Pipeline) {
 		body["pipeline"] = request.Pipeline
+	}
+
+	if !dara.IsNil(request.PipelineKind) {
+		body["pipelineKind"] = request.PipelineKind
 	}
 
 	if !dara.IsNil(request.PipelineName) {
@@ -1378,6 +1612,38 @@ func (client *Client) CreatePipelineWithOptions(agentSpace *string, request *Cre
 // Summary:
 //
 // Creates a pipeline.
+//
+// Description:
+//
+// ## OSS import
+//
+// - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
+//
+// - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
+//
+// - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores time windows. If a time field is passed, the value must be an integer.
+//
+// - A successful creation indicates that the submission has been accepted. Call `ListPipelineRuns` by using the pipeline name to query the import progress. A formal submission independently discovers the OSS input scope.
+//
+// ### Sample OSS creation request
+//
+// ```json
+//
+// {
+//
+//	"pipelineName": "robot_import_example",
+//
+//	"pipeline": {"nodes": []},
+//
+//	"source": {"type": "oss", "oss": {"format": "lerobot", "region": "cn-beijing", "roleArn": "acs:ram::1234567890123456:role/oss-reader", "uri": "oss://example-bucket/robot-datasets/"}},
+//
+//	"sink": {"type": "dataset", "dataset": {"agentSpace": "my-agent-space", "dataset": "robot-import-target"}},
+//
+//	"executePolicy": {"mode": "RunOnce"}
+//
+// }
+//
+// ```
 //
 // @param request - CreatePipelineRequest
 //
@@ -1921,6 +2187,10 @@ func (client *Client) DeleteEvaluatorSkillWithOptions(name *string, skillName *s
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AgentSpace) {
 		query["agentSpace"] = request.AgentSpace
+	}
+
+	if !dara.IsNil(request.EvaluatorVersion) {
+		query["evaluatorVersion"] = request.EvaluatorVersion
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2474,6 +2744,94 @@ func (client *Client) GetAgentSpace(agentSpace *string, request *GetAgentSpaceRe
 
 // Summary:
 //
+// Queries whether an audit transformation object is selected.
+//
+// Description:
+//
+// ## Request description
+//
+// - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.
+//
+// - Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.
+//
+// - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+//
+// - An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.
+//
+// - The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+//
+// @param request - GetAuditConversionSourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAuditConversionSourceResponse
+func (client *Client) GetAuditConversionSourceWithOptions(agentSpace *string, _type *string, instanceID *string, request *GetAuditConversionSourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAuditConversionSourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAuditConversionSource"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/audit/sources/" + dara.PercentEncode(dara.StringValue(_type)) + "/" + dara.PercentEncode(dara.StringValue(instanceID))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAuditConversionSourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries whether an audit transformation object is selected.
+//
+// Description:
+//
+// ## Request description
+//
+// - GET /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters, with no JSON request body or query parameters.
+//
+// - Isolated by the complete tenant key of user_id + agent_space + region_id. The agentSpace parameter comes from the path. The user ID and region come from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the AgentSpace access permissions and region matching.
+//
+// - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+//
+// - An HTTP 200 response returns id and selected, excluding requestId. If the object is not selected or the current AgentSpace has no audit configuration, selected is false, and a 404 error is not returned.
+//
+// - The error response is ErrorResponse: requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+//
+// @param request - GetAuditConversionSourceRequest
+//
+// @return GetAuditConversionSourceResponse
+func (client *Client) GetAuditConversionSource(agentSpace *string, _type *string, instanceID *string, request *GetAuditConversionSourceRequest) (_result *GetAuditConversionSourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAuditConversionSourceResponse{}
+	_body, _err := client.GetAuditConversionSourceWithOptions(agentSpace, _type, instanceID, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the context store.
 //
 // @param request - GetContextStoreRequest
@@ -2867,6 +3225,10 @@ func (client *Client) GetEvaluatorSkillWithOptions(name *string, skillName *stri
 		query["agentSpace"] = request.AgentSpace
 	}
 
+	if !dara.IsNil(request.EvaluatorVersion) {
+		query["evaluatorVersion"] = request.EvaluatorVersion
+	}
+
 	if !dara.IsNil(request.Version) {
 		query["version"] = request.Version
 	}
@@ -3232,11 +3594,15 @@ func (client *Client) GetPipeline(agentSpace *string, pipelineName *string, requ
 
 // Summary:
 //
-// Queries the details of a single run, including the data window, execute status, retry information, run statistics, and fault message.
+// Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
 //
 // Description:
 //
-// Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and fault message.
+// Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+//
+// - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
+//
+// - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
 //
 // @param request - GetPipelineRunRequest
 //
@@ -3277,11 +3643,15 @@ func (client *Client) GetPipelineRunWithOptions(agentSpace *string, pipelineName
 
 // Summary:
 //
-// Queries the details of a single run, including the data window, execute status, retry information, run statistics, and fault message.
+// Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.
 //
 // Description:
 //
-// Invokes GetPipelineRun to retrieve the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and fault message.
+// Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.
+//
+// - For OSS imports, use `status` to query the run status, and use `work_total`, `work_success`, `work_failed`, and `work_skipped` under `stats` to view the processed row counts and results.
+//
+// - If an import fails, check `errorCode` and `errorMessage`. The `errorMessage` can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, `work_failed` may still be 0.
 //
 // @param request - GetPipelineRunRequest
 //
@@ -3540,7 +3910,7 @@ func (client *Client) ListContextStoreAPIKeys(agentSpace *string, contextStoreNa
 
 // Summary:
 //
-// Queries the list of context stores.
+// Queries a list of context stores.
 //
 // @param request - ListContextStoresRequest
 //
@@ -3603,7 +3973,7 @@ func (client *Client) ListContextStoresWithOptions(agentSpace *string, request *
 
 // Summary:
 //
-// Queries the list of context stores.
+// Queries a list of context stores.
 //
 // @param request - ListContextStoresRequest
 //
@@ -3948,7 +4318,7 @@ func (client *Client) ListEvaluationTasks(request *ListEvaluationTasksRequest) (
 
 // Summary:
 //
-// Queries the list of skills for an evaluator.
+// Queries the list of evaluator skills.
 //
 // @param request - ListEvaluatorSkillsRequest
 //
@@ -3967,6 +4337,10 @@ func (client *Client) ListEvaluatorSkillsWithOptions(name *string, request *List
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AgentSpace) {
 		query["agentSpace"] = request.AgentSpace
+	}
+
+	if !dara.IsNil(request.EvaluatorVersion) {
+		query["evaluatorVersion"] = request.EvaluatorVersion
 	}
 
 	if !dara.IsNil(request.MaxResults) {
@@ -4003,7 +4377,7 @@ func (client *Client) ListEvaluatorSkillsWithOptions(name *string, request *List
 
 // Summary:
 //
-// Queries the list of skills for an evaluator.
+// Queries the list of evaluator skills.
 //
 // @param request - ListEvaluatorSkillsRequest
 //
@@ -4464,11 +4838,11 @@ func (client *Client) ListOptimizeTasks(agentSpace *string, request *ListOptimiz
 
 // Summary:
 //
-// Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+// Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
 //
 // Description:
 //
-// Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.
+// Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
 //
 // @param request - ListPipelineRunsRequest
 //
@@ -4535,11 +4909,11 @@ func (client *Client) ListPipelineRunsWithOptions(agentSpace *string, pipelineNa
 
 // Summary:
 //
-// Queries the run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
+// Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.
 //
 // Description:
 //
-// Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.
+// Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.
 //
 // @param request - ListPipelineRunsRequest
 //
@@ -4558,7 +4932,11 @@ func (client *Client) ListPipelineRuns(agentSpace *string, pipelineName *string,
 
 // Summary:
 //
-// Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and cursor-based pagination.
+// Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+//
+// Description:
+//
+// Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
 //
 // @param request - ListPipelinesRequest
 //
@@ -4581,6 +4959,10 @@ func (client *Client) ListPipelinesWithOptions(agentSpace *string, request *List
 
 	if !dara.IsNil(request.NextToken) {
 		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PipelineKind) {
+		query["pipelineKind"] = request.PipelineKind
 	}
 
 	if !dara.IsNil(request.PipelineName) {
@@ -4625,7 +5007,11 @@ func (client *Client) ListPipelinesWithOptions(agentSpace *string, request *List
 
 // Summary:
 //
-// Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and cursor-based pagination.
+// Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.
+//
+// Description:
+//
+// Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.
 //
 // @param request - ListPipelinesRequest
 //
@@ -4804,15 +5190,15 @@ func (client *Client) PausePipeline(agentSpace *string, pipelineName *string, re
 //
 // ## Request description
 //
-// - **agentSpace*	- must be an existing AgentSpace instance under the current account.
+// - agentSpace must be an AgentSpace created under the current account.
 //
-// - **source.type*	- currently supports only the `logstore` type. The `logstore.project` and `logstore.logstore` must be authorized within the AgentSpace and reside in the same region.
+// - source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
 //
-// - **pipeline.nodes*	- must contain at least one `Source` node and cannot be empty.
+// - If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.
 //
-// - **fromTime*	- and **toTime*	- are UNIX timestamps in seconds. **fromTime*	- must be earlier than **toTime**.
+// - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.
 //
-// - A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.
+// - The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.
 //
 // @param request - PreviewPipelineRequest
 //
@@ -4877,15 +5263,15 @@ func (client *Client) PreviewPipelineWithOptions(agentSpace *string, request *Pr
 //
 // ## Request description
 //
-// - **agentSpace*	- must be an existing AgentSpace instance under the current account.
+// - agentSpace must be an AgentSpace created under the current account.
 //
-// - **source.type*	- currently supports only the `logstore` type. The `logstore.project` and `logstore.logstore` must be authorized within the AgentSpace and reside in the same region.
+// - source.type supports logstore, dataset, trace, and oss. If logstore is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
 //
-// - **pipeline.nodes*	- must contain at least one `Source` node and cannot be empty.
+// - If oss is selected, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass pipeline.nodes: [] to preview directly. For MCAP, you must pass an empty array. OSS preview ignores fromTime and toTime.
 //
-// - **fromTime*	- and **toTime*	- are UNIX timestamps in seconds. **fromTime*	- must be earlier than **toTime**.
+// - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. fromTime must be less than toTime.
 //
-// - A maximum of 5 records are returned, and internal fields of the data source system are automatically filtered out.
+// - The preview returns up to 5 samples and filters out internal fields of the data source. For OSS, up to 5 candidates are attempted per batch. Failed candidates or those filtered out by the processing chain also count towards the limit. If the samples are empty but the schema can be derived, meta.schema is still returned.
 //
 // @param request - PreviewPipelineRequest
 //
@@ -4895,6 +5281,98 @@ func (client *Client) PreviewPipeline(agentSpace *string, request *PreviewPipeli
 	headers := make(map[string]*string)
 	_result = &PreviewPipelineResponse{}
 	_body, _err := client.PreviewPipelineWithOptions(agentSpace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes an audit transformation object from the list.
+//
+// Description:
+//
+// ## Request description
+//
+// - The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.
+//
+// - Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+//
+// - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.
+//
+// - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+//
+// - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+//
+// - The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+//
+// @param request - RemoveAuditConversionSourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveAuditConversionSourceResponse
+func (client *Client) RemoveAuditConversionSourceWithOptions(agentSpace *string, _type *string, instanceID *string, request *RemoveAuditConversionSourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveAuditConversionSourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveAuditConversionSource"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/audit/sources/" + dara.PercentEncode(dara.StringValue(_type)) + "/" + dara.PercentEncode(dara.StringValue(instanceID))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("none"),
+	}
+	_result = &RemoveAuditConversionSourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes an audit transformation object from the list.
+//
+// Description:
+//
+// ## Request description
+//
+// - The DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} operation includes only three required path parameters and does not contain a JSON request body or query parameters.
+//
+// - Isolation is based on the complete tenant key that consists of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+//
+// - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed, and other configuration fields are retained.
+//
+// - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+//
+// - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+//
+// - The error response is an ErrorResponse object, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+//
+// @param request - RemoveAuditConversionSourceRequest
+//
+// @return RemoveAuditConversionSourceResponse
+func (client *Client) RemoveAuditConversionSource(agentSpace *string, _type *string, instanceID *string, request *RemoveAuditConversionSourceRequest) (_result *RemoveAuditConversionSourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveAuditConversionSourceResponse{}
+	_body, _err := client.RemoveAuditConversionSourceWithOptions(agentSpace, _type, instanceID, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5276,7 +5754,7 @@ func (client *Client) TerminatePipeline(agentSpace *string, pipelineName *string
 
 // Summary:
 //
-// Removes tags.
+// Disassociates tags.
 //
 // @param tmpReq - UntagResourcesRequest
 //
@@ -5345,7 +5823,7 @@ func (client *Client) UntagResourcesWithOptions(tmpReq *UntagResourcesRequest, h
 
 // Summary:
 //
-// Removes tags.
+// Disassociates tags.
 //
 // @param request - UntagResourcesRequest
 //
@@ -5808,6 +6286,10 @@ func (client *Client) UpdateEvaluatorWithOptions(agentSpace *string, name *strin
 		body["config"] = request.Config
 	}
 
+	if !dara.IsNil(request.CreateVersion) {
+		body["createVersion"] = request.CreateVersion
+	}
+
 	if !dara.IsNil(request.Description) {
 		body["description"] = request.Description
 	}
@@ -5818,6 +6300,14 @@ func (client *Client) UpdateEvaluatorWithOptions(agentSpace *string, name *strin
 
 	if !dara.IsNil(request.Properties) {
 		body["properties"] = request.Properties
+	}
+
+	if !dara.IsNil(request.Skills) {
+		body["skills"] = request.Skills
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["status"] = request.Status
 	}
 
 	if !dara.IsNil(request.Version) {
@@ -5912,6 +6402,10 @@ func (client *Client) UpdateEvaluatorSkillWithOptions(name *string, skillName *s
 		body["enable"] = request.Enable
 	}
 
+	if !dara.IsNil(request.EvaluatorVersion) {
+		body["evaluatorVersion"] = request.EvaluatorVersion
+	}
+
 	if !dara.IsNil(request.Files) {
 		body["files"] = request.Files
 	}
@@ -5953,6 +6447,92 @@ func (client *Client) UpdateEvaluatorSkill(name *string, skillName *string, requ
 	headers := make(map[string]*string)
 	_result = &UpdateEvaluatorSkillResponse{}
 	_body, _err := client.UpdateEvaluatorSkillWithOptions(name, skillName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the status of an evaluator version.
+//
+// Description:
+//
+// Publishes a saved evaluator draft, takes a published version offline, or brings an offline version back online.
+//
+// @param request - UpdateEvaluatorVersionStatusRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateEvaluatorVersionStatusResponse
+func (client *Client) UpdateEvaluatorVersionStatusWithOptions(agentSpace *string, name *string, request *UpdateEvaluatorVersionStatusRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateEvaluatorVersionStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ExpectedStatus) {
+		body["expectedStatus"] = request.ExpectedStatus
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.Version) {
+		body["version"] = request.Version
+	}
+
+	if !dara.IsNil(request.VersionDescription) {
+		body["versionDescription"] = request.VersionDescription
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateEvaluatorVersionStatus"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/evaluators/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/" + dara.PercentEncode(dara.StringValue(name)) + "/version-status"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateEvaluatorVersionStatusResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the status of an evaluator version.
+//
+// Description:
+//
+// Publishes a saved evaluator draft, takes a published version offline, or brings an offline version back online.
+//
+// @param request - UpdateEvaluatorVersionStatusRequest
+//
+// @return UpdateEvaluatorVersionStatusResponse
+func (client *Client) UpdateEvaluatorVersionStatus(agentSpace *string, name *string, request *UpdateEvaluatorVersionStatusRequest) (_result *UpdateEvaluatorVersionStatusResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateEvaluatorVersionStatusResponse{}
+	_body, _err := client.UpdateEvaluatorVersionStatusWithOptions(agentSpace, name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

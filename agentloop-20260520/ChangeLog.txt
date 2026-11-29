@@ -1,3 +1,57 @@
+2026-11-29 Version: v2.7.0
+- Support API AddAuditConversionSource.
+- Support API CreateMultiModalTask.
+- Support API GetAuditConversionSource.
+- Support API RemoveAuditConversionSource.
+- Support API UpdateEvaluatorVersionStatus.
+- Update API CreateEvaluator: add request parameters body.skills.
+- Update API CreateEvaluator: add request parameters body.status.
+- Update API CreateEvaluatorSkill: add request parameters body.evaluatorVersion.
+- Update API CreatePipeline: add request parameters body.pipelineKind.
+- Update API CreatePipeline: add request parameters body.source.oss.
+- Update API DeleteEvaluatorSkill: add request parameters evaluatorVersion.
+- Update API GetEvaluator: add response parameters Body.evaluator.selectable.
+- Update API GetEvaluator: add response parameters Body.evaluator.skills.
+- Update API GetEvaluator: add response parameters Body.evaluator.status.
+- Update API GetEvaluator: add response parameters Body.evaluator.versions.$.selectable.
+- Update API GetEvaluator: add response parameters Body.evaluator.versions.$.status.
+- Update API GetEvaluator: add response parameters Body.evaluator.versions.$.updatedAt.
+- Update API GetEvaluatorSkill: add request parameters evaluatorVersion.
+- Update API GetPipeline: add response parameters Body.lastRunId.
+- Update API GetPipeline: add response parameters Body.lastRunStatus.
+- Update API GetPipeline: add response parameters Body.pipelineKind.
+- Update API GetPipeline: add response parameters Body.version.
+- Update API GetPipeline: add response parameters Body.source.oss.
+- Update API GetPipelineRun: add response parameters Body.asyncNodes.
+- Update API GetPipelineRun: add response parameters Body.nodeExecutions.
+- Update API GetPipelineRun: add response parameters Body.pipelineSnapshot.
+- Update API GetPipelineRun: add response parameters Body.taskVersion.
+- Update API GetPipelineRun: add response parameters Body.totalCount.
+- Update API ListEvaluatorSkills: add request parameters evaluatorVersion.
+- Update API ListEvaluators: add response parameters Body.evaluators.$.selectable.
+- Update API ListEvaluators: add response parameters Body.evaluators.$.status.
+- Update API ListPipelineRuns: add response parameters Body.runs.$.taskVersion.
+- Update API ListPipelineRuns: add response parameters Body.runs.$.totalCount.
+- Update API ListPipelines: add request parameters pipelineKind.
+- Update API ListPipelines: add response parameters Body.pipelines.$.committedWatermark.
+- Update API ListPipelines: add response parameters Body.pipelines.$.lastRunId.
+- Update API ListPipelines: add response parameters Body.pipelines.$.lastRunStatus.
+- Update API ListPipelines: add response parameters Body.pipelines.$.nextTriggerTime.
+- Update API ListPipelines: add response parameters Body.pipelines.$.pausedReason.
+- Update API ListPipelines: add response parameters Body.pipelines.$.pipeline.
+- Update API ListPipelines: add response parameters Body.pipelines.$.pipelineKind.
+- Update API ListPipelines: add response parameters Body.pipelines.$.version.
+- Update API ListPipelines: add response parameters Body.pipelines.$.source.oss.
+- Update API PreviewPipeline: add request parameters body.source.oss.
+- Update API PreviewPipeline: add response parameters Body.meta.failedRows.
+- Update API PreviewPipeline: add response parameters Body.meta.skippedRows.
+- Update API UpdateEvaluator: add request parameters body.createVersion.
+- Update API UpdateEvaluator: add request parameters body.skills.
+- Update API UpdateEvaluator: add request parameters body.status.
+- Update API UpdateEvaluatorSkill: add request parameters body.evaluatorVersion.
+- Update API UpdatePipeline: add request parameters body.source.oss.
+
+
 2026-11-23 Version: v2.6.0
 - Support API ListTagResources.
 - Support API TagResources.

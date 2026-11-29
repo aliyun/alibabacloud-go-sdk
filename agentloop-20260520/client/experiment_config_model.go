@@ -33,6 +33,10 @@ type iExperimentConfig interface {
 
 type ExperimentConfig struct {
   // The endpoint connector ID, which is required in user or agent mode.
+  // 
+  // example:
+  // 
+  // otv-odezh-1x1h75w7330v19783f2n4ootvro96751
   EndpointConnectorId *string `json:"endpointConnectorId,omitempty" xml:"endpointConnectorId,omitempty"`
   // The experiment label (A, B, C, D, or E).
   // 

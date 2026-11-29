@@ -18,11 +18,11 @@ type iPreviewPipelineResponseBody interface {
 }
 
 type PreviewPipelineResponseBody struct {
-	// The collection of sample rows. This array of maps includes only the first N rows (up to 5 rows by default) and does not reflect the complete write plan.
+	// data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
 	//
 	// example:
 	//
-	// [{\\"type\\": \\"saturation\\", \\"value\\": 0}, {\\"type\\": \\"load\\", \\"value\\": 0}, {\\"type\\": \\"latency\\", \\"value\\": 1}, {\\"type\\": \\"error\\", \\"value\\": 0}]
+	// [{"status":"200","method":"POST"}]
 	Data []map[string]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The query metadata.
 	Meta *PreviewPipelineResponseBodyMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
@@ -79,13 +79,13 @@ func (s *PreviewPipelineResponseBody) Validate() error {
 }
 
 type PreviewPipelineResponseBodyMeta struct {
-	// The SPL statement for aggregation analysis.
+	// The Search Processing Language (SPL) statement for aggregation analysis.
 	//
 	// example:
 	//
 	// 	- | SELECT status, count(*) AS cnt GROUP BY status
 	AggQuery *string `json:"aggQuery,omitempty" xml:"aggQuery,omitempty"`
-	// The mapping from column names to data types, such as string, long, double, or json.
+	// meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
 	//
 	// example:
 	//
@@ -115,13 +115,19 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// 1200
 	ElapsedMillisecond *int64 `json:"elapsedMillisecond,omitempty" xml:"elapsedMillisecond,omitempty"`
-	// Indicates whether an SQL query is used.
+	// The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.
+	//
+	// example:
+	//
+	// 1
+	FailedRows *int64 `json:"failedRows,omitempty" xml:"failedRows,omitempty"`
+	// Specifies whether an SQL query is used.
 	//
 	// example:
 	//
 	// true
 	HasSQL *bool `json:"hasSQL,omitempty" xml:"hasSQL,omitempty"`
-	// Indicates whether nanosecond-level ordering is enabled.
+	// Specifies whether nanosecond-level ordering is enabled.
 	//
 	// example:
 	//
@@ -133,7 +139,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// ["status","method","path"]
 	Keys []*string `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
-	// The maximum number of returned rows.
+	// The maximum number of returned result rows.
 	//
 	// example:
 	//
@@ -145,7 +151,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// 1
 	Mode *int32 `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The number of processed data bytes.
+	// The number of bytes of processed data.
 	//
 	// example:
 	//
@@ -157,31 +163,37 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// 10000
 	ProcessedRows *int64 `json:"processedRows,omitempty" xml:"processedRows,omitempty"`
-	// The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is finished.
+	// The SLS query progress. A value of Complete indicates that the query is completed.
 	//
 	// example:
 	//
 	// Complete
 	Progress *string `json:"progress,omitempty" xml:"progress,omitempty"`
-	// The number of scanned raw data bytes.
+	// The number of bytes of scanned raw data.
 	//
 	// example:
 	//
 	// 1048576
 	ScanBytes *int64 `json:"scanBytes,omitempty" xml:"scanBytes,omitempty"`
-	// The dataset schema for the final output of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is determined by the keys field.
+	// The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.
 	//
 	// example:
 	//
 	// {"status":{"type":"long"}}
 	Schema map[string]*MetaSchemaValue `json:"schema,omitempty" xml:"schema,omitempty"`
+	// The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
+	//
+	// example:
+	//
+	// 2
+	SkippedRows *int64 `json:"skippedRows,omitempty" xml:"skippedRows,omitempty"`
 	// The column types and aggregation information.
 	//
 	// example:
 	//
 	// [{"column":"status","type":"long"}]
 	Terms []map[string]interface{} `json:"terms,omitempty" xml:"terms,omitempty" type:"Repeated"`
-	// The SPL statement for the filter condition.
+	// The SPL statement for filter conditions.
 	//
 	// example:
 	//
@@ -219,6 +231,10 @@ func (s *PreviewPipelineResponseBodyMeta) GetCpuSec() *float64 {
 
 func (s *PreviewPipelineResponseBodyMeta) GetElapsedMillisecond() *int64 {
 	return s.ElapsedMillisecond
+}
+
+func (s *PreviewPipelineResponseBodyMeta) GetFailedRows() *int64 {
+	return s.FailedRows
 }
 
 func (s *PreviewPipelineResponseBodyMeta) GetHasSQL() *bool {
@@ -261,6 +277,10 @@ func (s *PreviewPipelineResponseBodyMeta) GetSchema() map[string]*MetaSchemaValu
 	return s.Schema
 }
 
+func (s *PreviewPipelineResponseBodyMeta) GetSkippedRows() *int64 {
+	return s.SkippedRows
+}
+
 func (s *PreviewPipelineResponseBodyMeta) GetTerms() []map[string]interface{} {
 	return s.Terms
 }
@@ -296,6 +316,11 @@ func (s *PreviewPipelineResponseBodyMeta) SetCpuSec(v float64) *PreviewPipelineR
 
 func (s *PreviewPipelineResponseBodyMeta) SetElapsedMillisecond(v int64) *PreviewPipelineResponseBodyMeta {
 	s.ElapsedMillisecond = &v
+	return s
+}
+
+func (s *PreviewPipelineResponseBodyMeta) SetFailedRows(v int64) *PreviewPipelineResponseBodyMeta {
+	s.FailedRows = &v
 	return s
 }
 
@@ -346,6 +371,11 @@ func (s *PreviewPipelineResponseBodyMeta) SetScanBytes(v int64) *PreviewPipeline
 
 func (s *PreviewPipelineResponseBodyMeta) SetSchema(v map[string]*MetaSchemaValue) *PreviewPipelineResponseBodyMeta {
 	s.Schema = v
+	return s
+}
+
+func (s *PreviewPipelineResponseBodyMeta) SetSkippedRows(v int64) *PreviewPipelineResponseBodyMeta {
+	s.SkippedRows = &v
 	return s
 }
 

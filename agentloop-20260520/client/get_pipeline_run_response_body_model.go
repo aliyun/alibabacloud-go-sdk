@@ -11,6 +11,8 @@ type iGetPipelineRunResponseBody interface {
 	GoString() string
 	SetAgentSpaceName(v string) *GetPipelineRunResponseBody
 	GetAgentSpaceName() *string
+	SetAsyncNodes(v []*GetPipelineRunResponseBodyAsyncNodes) *GetPipelineRunResponseBody
+	GetAsyncNodes() []*GetPipelineRunResponseBodyAsyncNodes
 	SetAttempt(v int32) *GetPipelineRunResponseBody
 	GetAttempt() *int32
 	SetErrorCode(v string) *GetPipelineRunResponseBody
@@ -25,8 +27,12 @@ type iGetPipelineRunResponseBody interface {
 	GetMaxAttempts() *int32
 	SetNextRetryTime(v string) *GetPipelineRunResponseBody
 	GetNextRetryTime() *string
+	SetNodeExecutions(v []*GetPipelineRunResponseBodyNodeExecutions) *GetPipelineRunResponseBody
+	GetNodeExecutions() []*GetPipelineRunResponseBodyNodeExecutions
 	SetPipelineName(v string) *GetPipelineRunResponseBody
 	GetPipelineName() *string
+	SetPipelineSnapshot(v *GetPipelineRunResponseBodyPipelineSnapshot) *GetPipelineRunResponseBody
+	GetPipelineSnapshot() *GetPipelineRunResponseBodyPipelineSnapshot
 	SetRequestId(v string) *GetPipelineRunResponseBody
 	GetRequestId() *string
 	SetResults(v map[string]interface{}) *GetPipelineRunResponseBody
@@ -39,8 +45,12 @@ type iGetPipelineRunResponseBody interface {
 	GetStats() map[string]interface{}
 	SetStatus(v string) *GetPipelineRunResponseBody
 	GetStatus() *string
+	SetTaskVersion(v int32) *GetPipelineRunResponseBody
+	GetTaskVersion() *int32
 	SetToTime(v int64) *GetPipelineRunResponseBody
 	GetToTime() *int64
+	SetTotalCount(v int64) *GetPipelineRunResponseBody
+	GetTotalCount() *int64
 	SetTriggerTime(v string) *GetPipelineRunResponseBody
 	GetTriggerTime() *string
 	SetTriggerType(v string) *GetPipelineRunResponseBody
@@ -54,6 +64,8 @@ type GetPipelineRunResponseBody struct {
 	//
 	// my-agent-space
 	AgentSpaceName *string `json:"agentSpaceName,omitempty" xml:"agentSpaceName,omitempty"`
+	// The list of asynchronous node execution statuses.
+	AsyncNodes []*GetPipelineRunResponseBodyAsyncNodes `json:"asyncNodes,omitempty" xml:"asyncNodes,omitempty" type:"Repeated"`
 	// The current number of retries.
 	//
 	// example:
@@ -70,7 +82,7 @@ type GetPipelineRunResponseBody struct {
 	//
 	// example:
 	//
-	// Failed to evaluate filter expression in node \\"node-1\\": column \\"score\\" does not exist.
+	// Failed to evaluate filter expression in node \"node-1\": column \"score\" does not exist.
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
 	// The finish time in ISO 8601 UTC format.
 	//
@@ -80,7 +92,7 @@ type GetPipelineRunResponseBody struct {
 	//
 	// 2026-01-01T00:00:10.000Z
 	FinishTime *string `json:"finishTime,omitempty" xml:"finishTime,omitempty"`
-	// The start time of the data window, in UNIX seconds.
+	// The start time of the data window in UNIX seconds.
 	//
 	// example:
 	//
@@ -100,19 +112,23 @@ type GetPipelineRunResponseBody struct {
 	//
 	// 2026-01-01T00:01:00.000Z
 	NextRetryTime *string `json:"nextRetryTime,omitempty" xml:"nextRetryTime,omitempty"`
+	// The list of node execution records.
+	NodeExecutions []*GetPipelineRunResponseBodyNodeExecutions `json:"nodeExecutions,omitempty" xml:"nodeExecutions,omitempty" type:"Repeated"`
 	// The name of the pipeline.
 	//
 	// example:
 	//
 	// my-pipeline
 	PipelineName *string `json:"pipelineName,omitempty" xml:"pipelineName,omitempty"`
-	// The ID of the request, which is used to locate the request during troubleshooting.
+	// The frozen pipeline configuration snapshot for this run.
+	PipelineSnapshot *GetPipelineRunResponseBodyPipelineSnapshot `json:"pipelineSnapshot,omitempty" xml:"pipelineSnapshot,omitempty" type:"Struct"`
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The inline run results, which are returned only when output.inline is set to true during triggering.
+	// The inline run results. This field is returned only when output.inline is set to true during triggering.
 	//
 	// example:
 	//
@@ -138,18 +154,30 @@ type GetPipelineRunResponseBody struct {
 	//
 	// {"processedRows":1000,"elapsedMs":2500}
 	Stats map[string]interface{} `json:"stats,omitempty" xml:"stats,omitempty"`
-	// The status of the run. Valid values: Pending, Running, Succeeded, Failed, and Cancelled.
+	// The run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled.
 	//
 	// example:
 	//
 	// Succeeded
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The end time of the data window, in UNIX seconds.
+	// The frozen task version number.
+	//
+	// example:
+	//
+	// 1
+	TaskVersion *int32 `json:"taskVersion,omitempty" xml:"taskVersion,omitempty"`
+	// The end time of the data window in UNIX seconds.
 	//
 	// example:
 	//
 	// 1735747200
 	ToTime *int64 `json:"toTime,omitempty" xml:"toTime,omitempty"`
+	// The total number of input records.
+	//
+	// example:
+	//
+	// 100
+	TotalCount *int64 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
 	// The trigger time in ISO 8601 UTC format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
@@ -176,6 +204,10 @@ func (s GetPipelineRunResponseBody) GoString() string {
 
 func (s *GetPipelineRunResponseBody) GetAgentSpaceName() *string {
 	return s.AgentSpaceName
+}
+
+func (s *GetPipelineRunResponseBody) GetAsyncNodes() []*GetPipelineRunResponseBodyAsyncNodes {
+	return s.AsyncNodes
 }
 
 func (s *GetPipelineRunResponseBody) GetAttempt() *int32 {
@@ -206,8 +238,16 @@ func (s *GetPipelineRunResponseBody) GetNextRetryTime() *string {
 	return s.NextRetryTime
 }
 
+func (s *GetPipelineRunResponseBody) GetNodeExecutions() []*GetPipelineRunResponseBodyNodeExecutions {
+	return s.NodeExecutions
+}
+
 func (s *GetPipelineRunResponseBody) GetPipelineName() *string {
 	return s.PipelineName
+}
+
+func (s *GetPipelineRunResponseBody) GetPipelineSnapshot() *GetPipelineRunResponseBodyPipelineSnapshot {
+	return s.PipelineSnapshot
 }
 
 func (s *GetPipelineRunResponseBody) GetRequestId() *string {
@@ -234,8 +274,16 @@ func (s *GetPipelineRunResponseBody) GetStatus() *string {
 	return s.Status
 }
 
+func (s *GetPipelineRunResponseBody) GetTaskVersion() *int32 {
+	return s.TaskVersion
+}
+
 func (s *GetPipelineRunResponseBody) GetToTime() *int64 {
 	return s.ToTime
+}
+
+func (s *GetPipelineRunResponseBody) GetTotalCount() *int64 {
+	return s.TotalCount
 }
 
 func (s *GetPipelineRunResponseBody) GetTriggerTime() *string {
@@ -248,6 +296,11 @@ func (s *GetPipelineRunResponseBody) GetTriggerType() *string {
 
 func (s *GetPipelineRunResponseBody) SetAgentSpaceName(v string) *GetPipelineRunResponseBody {
 	s.AgentSpaceName = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBody) SetAsyncNodes(v []*GetPipelineRunResponseBodyAsyncNodes) *GetPipelineRunResponseBody {
+	s.AsyncNodes = v
 	return s
 }
 
@@ -286,8 +339,18 @@ func (s *GetPipelineRunResponseBody) SetNextRetryTime(v string) *GetPipelineRunR
 	return s
 }
 
+func (s *GetPipelineRunResponseBody) SetNodeExecutions(v []*GetPipelineRunResponseBodyNodeExecutions) *GetPipelineRunResponseBody {
+	s.NodeExecutions = v
+	return s
+}
+
 func (s *GetPipelineRunResponseBody) SetPipelineName(v string) *GetPipelineRunResponseBody {
 	s.PipelineName = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBody) SetPipelineSnapshot(v *GetPipelineRunResponseBodyPipelineSnapshot) *GetPipelineRunResponseBody {
+	s.PipelineSnapshot = v
 	return s
 }
 
@@ -321,8 +384,18 @@ func (s *GetPipelineRunResponseBody) SetStatus(v string) *GetPipelineRunResponse
 	return s
 }
 
+func (s *GetPipelineRunResponseBody) SetTaskVersion(v int32) *GetPipelineRunResponseBody {
+	s.TaskVersion = &v
+	return s
+}
+
 func (s *GetPipelineRunResponseBody) SetToTime(v int64) *GetPipelineRunResponseBody {
 	s.ToTime = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBody) SetTotalCount(v int64) *GetPipelineRunResponseBody {
+	s.TotalCount = &v
 	return s
 }
 
@@ -337,5 +410,954 @@ func (s *GetPipelineRunResponseBody) SetTriggerType(v string) *GetPipelineRunRes
 }
 
 func (s *GetPipelineRunResponseBody) Validate() error {
+	if s.AsyncNodes != nil {
+		for _, item := range s.AsyncNodes {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.NodeExecutions != nil {
+		for _, item := range s.NodeExecutions {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.PipelineSnapshot != nil {
+		if err := s.PipelineSnapshot.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetPipelineRunResponseBodyAsyncNodes struct {
+	// The number of execution attempts.
+	//
+	// example:
+	//
+	// 1
+	Attempt *int32 `json:"attempt,omitempty" xml:"attempt,omitempty"`
+	// The external task ID.
+	//
+	// example:
+	//
+	// hs-001
+	ExternalTaskId *string `json:"externalTaskId,omitempty" xml:"externalTaskId,omitempty"`
+	// The number of failed records.
+	//
+	// example:
+	//
+	// 0
+	FailedCount *int64 `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
+	// The number of consumed input tokens.
+	//
+	// example:
+	//
+	// 1200
+	InputTokens *int64 `json:"inputTokens,omitempty" xml:"inputTokens,omitempty"`
+	// The number of ready work items.
+	//
+	// example:
+	//
+	// 10
+	ItemReadyCount *int64 `json:"itemReadyCount,omitempty" xml:"itemReadyCount,omitempty"`
+	// The latest error message.
+	//
+	// example:
+	//
+	// example-error
+	LastError *string `json:"lastError,omitempty" xml:"lastError,omitempty"`
+	// The node execution ID.
+	//
+	// example:
+	//
+	// ne-001
+	NodeExecutionId *string `json:"nodeExecutionId,omitempty" xml:"nodeExecutionId,omitempty"`
+	// The node ID.
+	//
+	// example:
+	//
+	// stage-1
+	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
+	// The node type.
+	//
+	// example:
+	//
+	// annotation
+	NodeType *string `json:"nodeType,omitempty" xml:"nodeType,omitempty"`
+	// The number of consumed output tokens.
+	//
+	// example:
+	//
+	// 300
+	OutputTokens *int64 `json:"outputTokens,omitempty" xml:"outputTokens,omitempty"`
+	// The total number of stage records.
+	//
+	// example:
+	//
+	// 10
+	RecordCount *int64 `json:"recordCount,omitempty" xml:"recordCount,omitempty"`
+	// Specifies whether the node is routed to the downstream stage.
+	//
+	// example:
+	//
+	// false
+	Routed *bool `json:"routed,omitempty" xml:"routed,omitempty"`
+	// The latest signal type.
+	//
+	// example:
+	//
+	// STAGE_COMPLETED
+	SignalType *string `json:"signalType,omitempty" xml:"signalType,omitempty"`
+	// The number of start attempts.
+	//
+	// example:
+	//
+	// 1
+	StartAttempts *int32 `json:"startAttempts,omitempty" xml:"startAttempts,omitempty"`
+	// The asynchronous node status.
+	//
+	// example:
+	//
+	// WAITING
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The task version number.
+	//
+	// example:
+	//
+	// 1
+	TaskVersion *int32 `json:"taskVersion,omitempty" xml:"taskVersion,omitempty"`
+	// The total number of consumed tokens.
+	//
+	// example:
+	//
+	// 1500
+	TotalTokens *int64 `json:"totalTokens,omitempty" xml:"totalTokens,omitempty"`
+}
+
+func (s GetPipelineRunResponseBodyAsyncNodes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyAsyncNodes) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetAttempt() *int32 {
+	return s.Attempt
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetExternalTaskId() *string {
+	return s.ExternalTaskId
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetFailedCount() *int64 {
+	return s.FailedCount
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetInputTokens() *int64 {
+	return s.InputTokens
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetItemReadyCount() *int64 {
+	return s.ItemReadyCount
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetLastError() *string {
+	return s.LastError
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetNodeExecutionId() *string {
+	return s.NodeExecutionId
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetNodeId() *string {
+	return s.NodeId
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetNodeType() *string {
+	return s.NodeType
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetOutputTokens() *int64 {
+	return s.OutputTokens
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetRecordCount() *int64 {
+	return s.RecordCount
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetRouted() *bool {
+	return s.Routed
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetSignalType() *string {
+	return s.SignalType
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetStartAttempts() *int32 {
+	return s.StartAttempts
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetStatus() *string {
+	return s.Status
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetTaskVersion() *int32 {
+	return s.TaskVersion
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) GetTotalTokens() *int64 {
+	return s.TotalTokens
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetAttempt(v int32) *GetPipelineRunResponseBodyAsyncNodes {
+	s.Attempt = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetExternalTaskId(v string) *GetPipelineRunResponseBodyAsyncNodes {
+	s.ExternalTaskId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetFailedCount(v int64) *GetPipelineRunResponseBodyAsyncNodes {
+	s.FailedCount = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetInputTokens(v int64) *GetPipelineRunResponseBodyAsyncNodes {
+	s.InputTokens = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetItemReadyCount(v int64) *GetPipelineRunResponseBodyAsyncNodes {
+	s.ItemReadyCount = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetLastError(v string) *GetPipelineRunResponseBodyAsyncNodes {
+	s.LastError = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetNodeExecutionId(v string) *GetPipelineRunResponseBodyAsyncNodes {
+	s.NodeExecutionId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetNodeId(v string) *GetPipelineRunResponseBodyAsyncNodes {
+	s.NodeId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetNodeType(v string) *GetPipelineRunResponseBodyAsyncNodes {
+	s.NodeType = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetOutputTokens(v int64) *GetPipelineRunResponseBodyAsyncNodes {
+	s.OutputTokens = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetRecordCount(v int64) *GetPipelineRunResponseBodyAsyncNodes {
+	s.RecordCount = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetRouted(v bool) *GetPipelineRunResponseBodyAsyncNodes {
+	s.Routed = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetSignalType(v string) *GetPipelineRunResponseBodyAsyncNodes {
+	s.SignalType = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetStartAttempts(v int32) *GetPipelineRunResponseBodyAsyncNodes {
+	s.StartAttempts = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetStatus(v string) *GetPipelineRunResponseBodyAsyncNodes {
+	s.Status = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetTaskVersion(v int32) *GetPipelineRunResponseBodyAsyncNodes {
+	s.TaskVersion = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) SetTotalTokens(v int64) *GetPipelineRunResponseBodyAsyncNodes {
+	s.TotalTokens = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyAsyncNodes) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetPipelineRunResponseBodyNodeExecutions struct {
+	// The number of execution attempts.
+	//
+	// example:
+	//
+	// 1
+	Attempt *int32 `json:"attempt,omitempty" xml:"attempt,omitempty"`
+	// The completion event ID.
+	//
+	// example:
+	//
+	// evt-001
+	CompletionEventId *string `json:"completionEventId,omitempty" xml:"completionEventId,omitempty"`
+	// The node error code.
+	//
+	// example:
+	//
+	// StageFailed
+	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	// The node error message.
+	//
+	// example:
+	//
+	// stage execution failed
+	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
+	// The external task ID.
+	//
+	// example:
+	//
+	// hs-001
+	ExternalTaskId *string `json:"externalTaskId,omitempty" xml:"externalTaskId,omitempty"`
+	// The node end time.
+	//
+	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
+	//
+	// example:
+	//
+	// 2026-01-01T00:00:10Z
+	FinishedAtTime *string `json:"finishedAtTime,omitempty" xml:"finishedAtTime,omitempty"`
+	// The number of input records.
+	//
+	// example:
+	//
+	// 10
+	InputCount *int64 `json:"inputCount,omitempty" xml:"inputCount,omitempty"`
+	// The node input data reference.
+	InputRef *GetPipelineRunResponseBodyNodeExecutionsInputRef `json:"inputRef,omitempty" xml:"inputRef,omitempty" type:"Struct"`
+	// The node execution mode.
+	//
+	// example:
+	//
+	// ASYNC
+	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
+	// The node execution ID.
+	//
+	// example:
+	//
+	// ne-001
+	NodeExecutionId *string `json:"nodeExecutionId,omitempty" xml:"nodeExecutionId,omitempty"`
+	// The node ID.
+	//
+	// example:
+	//
+	// stage-1
+	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
+	// The node type.
+	//
+	// example:
+	//
+	// annotation
+	NodeType *string `json:"nodeType,omitempty" xml:"nodeType,omitempty"`
+	// The node execution order.
+	//
+	// example:
+	//
+	// 1
+	Order *int32 `json:"order,omitempty" xml:"order,omitempty"`
+	// The number of output records.
+	//
+	// example:
+	//
+	// 10
+	OutputCount *int64 `json:"outputCount,omitempty" xml:"outputCount,omitempty"`
+	// The node output data reference.
+	OutputRef *GetPipelineRunResponseBodyNodeExecutionsOutputRef `json:"outputRef,omitempty" xml:"outputRef,omitempty" type:"Struct"`
+	// The output start resource identifier.
+	//
+	// example:
+	//
+	// dataset-001
+	OutputStartResource *string `json:"outputStartResource,omitempty" xml:"outputStartResource,omitempty"`
+	// The output start sequence number.
+	//
+	// example:
+	//
+	// 0
+	OutputStartSeq *int64 `json:"outputStartSeq,omitempty" xml:"outputStartSeq,omitempty"`
+	// The run ID.
+	//
+	// example:
+	//
+	// run-20260101-0001
+	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
+	// The node start time.
+	//
+	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
+	//
+	// example:
+	//
+	// 2026-01-01T00:00:01Z
+	StartedAtTime *string `json:"startedAtTime,omitempty" xml:"startedAtTime,omitempty"`
+	// The node execution status.
+	//
+	// example:
+	//
+	// WAITING
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The task version number.
+	//
+	// example:
+	//
+	// 1
+	TaskVersion *int32 `json:"taskVersion,omitempty" xml:"taskVersion,omitempty"`
+}
+
+func (s GetPipelineRunResponseBodyNodeExecutions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyNodeExecutions) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetAttempt() *int32 {
+	return s.Attempt
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetCompletionEventId() *string {
+	return s.CompletionEventId
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetErrorCode() *string {
+	return s.ErrorCode
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetErrorMessage() *string {
+	return s.ErrorMessage
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetExternalTaskId() *string {
+	return s.ExternalTaskId
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetFinishedAtTime() *string {
+	return s.FinishedAtTime
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetInputCount() *int64 {
+	return s.InputCount
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetInputRef() *GetPipelineRunResponseBodyNodeExecutionsInputRef {
+	return s.InputRef
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetMode() *string {
+	return s.Mode
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetNodeExecutionId() *string {
+	return s.NodeExecutionId
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetNodeId() *string {
+	return s.NodeId
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetNodeType() *string {
+	return s.NodeType
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetOrder() *int32 {
+	return s.Order
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetOutputCount() *int64 {
+	return s.OutputCount
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetOutputRef() *GetPipelineRunResponseBodyNodeExecutionsOutputRef {
+	return s.OutputRef
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetOutputStartResource() *string {
+	return s.OutputStartResource
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetOutputStartSeq() *int64 {
+	return s.OutputStartSeq
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetRunId() *string {
+	return s.RunId
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetStartedAtTime() *string {
+	return s.StartedAtTime
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetStatus() *string {
+	return s.Status
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) GetTaskVersion() *int32 {
+	return s.TaskVersion
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetAttempt(v int32) *GetPipelineRunResponseBodyNodeExecutions {
+	s.Attempt = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetCompletionEventId(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.CompletionEventId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetErrorCode(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetErrorMessage(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.ErrorMessage = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetExternalTaskId(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.ExternalTaskId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetFinishedAtTime(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.FinishedAtTime = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetInputCount(v int64) *GetPipelineRunResponseBodyNodeExecutions {
+	s.InputCount = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetInputRef(v *GetPipelineRunResponseBodyNodeExecutionsInputRef) *GetPipelineRunResponseBodyNodeExecutions {
+	s.InputRef = v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetMode(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.Mode = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetNodeExecutionId(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.NodeExecutionId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetNodeId(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.NodeId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetNodeType(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.NodeType = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetOrder(v int32) *GetPipelineRunResponseBodyNodeExecutions {
+	s.Order = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetOutputCount(v int64) *GetPipelineRunResponseBodyNodeExecutions {
+	s.OutputCount = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetOutputRef(v *GetPipelineRunResponseBodyNodeExecutionsOutputRef) *GetPipelineRunResponseBodyNodeExecutions {
+	s.OutputRef = v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetOutputStartResource(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.OutputStartResource = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetOutputStartSeq(v int64) *GetPipelineRunResponseBodyNodeExecutions {
+	s.OutputStartSeq = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetRunId(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.RunId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetStartedAtTime(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.StartedAtTime = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetStatus(v string) *GetPipelineRunResponseBodyNodeExecutions {
+	s.Status = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) SetTaskVersion(v int32) *GetPipelineRunResponseBodyNodeExecutions {
+	s.TaskVersion = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutions) Validate() error {
+	if s.InputRef != nil {
+		if err := s.InputRef.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.OutputRef != nil {
+		if err := s.OutputRef.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetPipelineRunResponseBodyNodeExecutionsInputRef struct {
+	// The immutable data boundary identifier.
+	//
+	// example:
+	//
+	// v1
+	Boundary *string `json:"boundary,omitempty" xml:"boundary,omitempty"`
+	// The data digest.
+	//
+	// example:
+	//
+	// sha256:abcdef
+	Digest *string `json:"digest,omitempty" xml:"digest,omitempty"`
+	// The reference data type.
+	//
+	// example:
+	//
+	// dataset
+	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
+	// The data owner identifier.
+	//
+	// example:
+	//
+	// 1234567890123456
+	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
+	// The data resource identifier.
+	//
+	// example:
+	//
+	// dataset-001
+	Resource *string `json:"resource,omitempty" xml:"resource,omitempty"`
+	// The data schema version.
+	//
+	// example:
+	//
+	// 1
+	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
+}
+
+func (s GetPipelineRunResponseBodyNodeExecutionsInputRef) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyNodeExecutionsInputRef) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) GetBoundary() *string {
+	return s.Boundary
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) GetDigest() *string {
+	return s.Digest
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) GetKind() *string {
+	return s.Kind
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) GetOwner() *string {
+	return s.Owner
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) GetResource() *string {
+	return s.Resource
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) GetSchemaVersion() *string {
+	return s.SchemaVersion
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) SetBoundary(v string) *GetPipelineRunResponseBodyNodeExecutionsInputRef {
+	s.Boundary = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) SetDigest(v string) *GetPipelineRunResponseBodyNodeExecutionsInputRef {
+	s.Digest = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) SetKind(v string) *GetPipelineRunResponseBodyNodeExecutionsInputRef {
+	s.Kind = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) SetOwner(v string) *GetPipelineRunResponseBodyNodeExecutionsInputRef {
+	s.Owner = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) SetResource(v string) *GetPipelineRunResponseBodyNodeExecutionsInputRef {
+	s.Resource = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) SetSchemaVersion(v string) *GetPipelineRunResponseBodyNodeExecutionsInputRef {
+	s.SchemaVersion = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsInputRef) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetPipelineRunResponseBodyNodeExecutionsOutputRef struct {
+	// The immutable data boundary identifier.
+	//
+	// example:
+	//
+	// v1
+	Boundary *string `json:"boundary,omitempty" xml:"boundary,omitempty"`
+	// The data digest.
+	//
+	// example:
+	//
+	// sha256:abcdef
+	Digest *string `json:"digest,omitempty" xml:"digest,omitempty"`
+	// The reference data type.
+	//
+	// example:
+	//
+	// dataset
+	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
+	// The data owner identifier.
+	//
+	// example:
+	//
+	// 1234567890123456
+	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
+	// The data resource identifier.
+	//
+	// example:
+	//
+	// dataset-001
+	Resource *string `json:"resource,omitempty" xml:"resource,omitempty"`
+	// The data schema version.
+	//
+	// example:
+	//
+	// 1
+	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
+}
+
+func (s GetPipelineRunResponseBodyNodeExecutionsOutputRef) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyNodeExecutionsOutputRef) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) GetBoundary() *string {
+	return s.Boundary
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) GetDigest() *string {
+	return s.Digest
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) GetKind() *string {
+	return s.Kind
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) GetOwner() *string {
+	return s.Owner
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) GetResource() *string {
+	return s.Resource
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) GetSchemaVersion() *string {
+	return s.SchemaVersion
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) SetBoundary(v string) *GetPipelineRunResponseBodyNodeExecutionsOutputRef {
+	s.Boundary = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) SetDigest(v string) *GetPipelineRunResponseBodyNodeExecutionsOutputRef {
+	s.Digest = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) SetKind(v string) *GetPipelineRunResponseBodyNodeExecutionsOutputRef {
+	s.Kind = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) SetOwner(v string) *GetPipelineRunResponseBodyNodeExecutionsOutputRef {
+	s.Owner = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) SetResource(v string) *GetPipelineRunResponseBodyNodeExecutionsOutputRef {
+	s.Resource = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) SetSchemaVersion(v string) *GetPipelineRunResponseBodyNodeExecutionsOutputRef {
+	s.SchemaVersion = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyNodeExecutionsOutputRef) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetPipelineRunResponseBodyPipelineSnapshot struct {
+	// The list of frozen orchestration nodes.
+	Nodes []*GetPipelineRunResponseBodyPipelineSnapshotNodes `json:"nodes,omitempty" xml:"nodes,omitempty" type:"Repeated"`
+}
+
+func (s GetPipelineRunResponseBodyPipelineSnapshot) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyPipelineSnapshot) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshot) GetNodes() []*GetPipelineRunResponseBodyPipelineSnapshotNodes {
+	return s.Nodes
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshot) SetNodes(v []*GetPipelineRunResponseBodyPipelineSnapshotNodes) *GetPipelineRunResponseBodyPipelineSnapshot {
+	s.Nodes = v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshot) Validate() error {
+	if s.Nodes != nil {
+		for _, item := range s.Nodes {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetPipelineRunResponseBodyPipelineSnapshotNodes struct {
+	// The node ID.
+	//
+	// example:
+	//
+	// stage-1
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// The node parameters in a key-value structure, which vary depending on the node type.
+	//
+	// example:
+	//
+	// {"stageId":"stage-1"}
+	Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
+	// The node path.
+	//
+	// example:
+	//
+	// /stage-1
+	Path *string `json:"path,omitempty" xml:"path,omitempty"`
+	// The node type.
+	//
+	// example:
+	//
+	// annotation
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s GetPipelineRunResponseBodyPipelineSnapshotNodes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyPipelineSnapshotNodes) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) GetId() *string {
+	return s.Id
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) GetParameters() map[string]interface{} {
+	return s.Parameters
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) GetPath() *string {
+	return s.Path
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) GetType() *string {
+	return s.Type
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) SetId(v string) *GetPipelineRunResponseBodyPipelineSnapshotNodes {
+	s.Id = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) SetParameters(v map[string]interface{}) *GetPipelineRunResponseBodyPipelineSnapshotNodes {
+	s.Parameters = v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) SetPath(v string) *GetPipelineRunResponseBodyPipelineSnapshotNodes {
+	s.Path = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) SetType(v string) *GetPipelineRunResponseBodyPipelineSnapshotNodes {
+	s.Type = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyPipelineSnapshotNodes) Validate() error {
 	return dara.Validate(s)
 }

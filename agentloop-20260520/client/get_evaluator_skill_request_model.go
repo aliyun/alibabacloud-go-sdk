@@ -11,12 +11,14 @@ type iGetEvaluatorSkillRequest interface {
 	GoString() string
 	SetAgentSpace(v string) *GetEvaluatorSkillRequest
 	GetAgentSpace() *string
+	SetEvaluatorVersion(v string) *GetEvaluatorSkillRequest
+	GetEvaluatorVersion() *string
 	SetVersion(v string) *GetEvaluatorSkillRequest
 	GetVersion() *string
 }
 
 type GetEvaluatorSkillRequest struct {
-	// The AgentSpace name.
+	// The name of the AgentSpace.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +26,13 @@ type GetEvaluatorSkillRequest struct {
 	//
 	// prod-agentspace
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The skill version.
+	// The version number of the custom evaluator to which the queried skill belongs. If omitted, the latestVersion of the evaluator is used. The revision number of the skill itself is specified by version.
+	//
+	// example:
+	//
+	// v2
+	EvaluatorVersion *string `json:"evaluatorVersion,omitempty" xml:"evaluatorVersion,omitempty"`
+	// The version of the skill.
 	//
 	// example:
 	//
@@ -44,12 +52,21 @@ func (s *GetEvaluatorSkillRequest) GetAgentSpace() *string {
 	return s.AgentSpace
 }
 
+func (s *GetEvaluatorSkillRequest) GetEvaluatorVersion() *string {
+	return s.EvaluatorVersion
+}
+
 func (s *GetEvaluatorSkillRequest) GetVersion() *string {
 	return s.Version
 }
 
 func (s *GetEvaluatorSkillRequest) SetAgentSpace(v string) *GetEvaluatorSkillRequest {
 	s.AgentSpace = &v
+	return s
+}
+
+func (s *GetEvaluatorSkillRequest) SetEvaluatorVersion(v string) *GetEvaluatorSkillRequest {
+	s.EvaluatorVersion = &v
 	return s
 }
 

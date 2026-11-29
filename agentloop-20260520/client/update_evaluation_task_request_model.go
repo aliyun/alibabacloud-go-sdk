@@ -38,7 +38,7 @@ type UpdateEvaluationTaskRequest struct {
 	//
 	// example:
 	//
-	// {"query":"serviceName=\\"checkout-service\\" AND status=\\"OK\\"","maxRecords":10,"samplingRate":50}
+	// {"query":"serviceName=\"checkout-service\" AND status=\"OK\"","maxRecords":10,"samplingRate":50}
 	DataFilter *string `json:"dataFilter,omitempty" xml:"dataFilter,omitempty"`
 	// The description of the evaluation task.
 	//

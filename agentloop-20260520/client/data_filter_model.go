@@ -38,7 +38,7 @@ type DataFilter struct {
 	//
 	// example:
 	//
-	// serviceName=\\"checkout-service\\"
+	// serviceName=\"checkout-service\"
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
 	// The sampling rate percentage. Valid values: 0 to 100. A value of 0 or an unspecified value indicates no sampling. A value of 100 indicates full sampling. If the value is less than 100, random sampling is performed first, and then the maxRecords limit is applied.
 	//

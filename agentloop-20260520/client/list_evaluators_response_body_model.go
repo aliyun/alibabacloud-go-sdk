@@ -28,7 +28,7 @@ type ListEvaluatorsResponseBody struct {
 	//
 	// [{"name":"trace_task_completion","type":"AGENT","latestVersion":"1.0.0"}]
 	Evaluators []*ListEvaluatorsResponseBodyEvaluators `json:"evaluators,omitempty" xml:"evaluators,omitempty" type:"Repeated"`
-	// The number of entries per page used for this request.
+	// The number of entries per page used in this request.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type ListEvaluatorsResponseBodyEvaluators struct {
 	//
 	// ["__en"]
 	Annotations []*string `json:"annotations,omitempty" xml:"annotations,omitempty" type:"Repeated"`
-	// The creation time. The value is a UNIX timestamp in seconds.
+	// The creation time, as a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type ListEvaluatorsResponseBodyEvaluators struct {
 	//
 	// example:
 	//
-	// Determines whether the agent has completed the user task
+	// Determines whether the agent completes the user task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
@@ -169,13 +169,25 @@ type ListEvaluatorsResponseBodyEvaluators struct {
 	//
 	// {"agentEvaluatorMode":"raw_prompt"}
 	Properties map[string]interface{} `json:"properties,omitempty" xml:"properties,omitempty"`
+	// Specifies whether the evaluator has a default version available for selection in new evaluation tasks or experiment plans.
+	//
+	// example:
+	//
+	// true
+	Selectable *bool `json:"selectable,omitempty" xml:"selectable,omitempty"`
+	// The status of the latest evaluator version. DRAFT indicates a draft, PUBLISHED indicates published, and OFFLINE indicates offline.
+	//
+	// example:
+	//
+	// PUBLISHED
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The evaluator type.
 	//
 	// example:
 	//
 	// AGENT
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The update time. The value is a UNIX timestamp in seconds.
+	// The update time, as a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -223,6 +235,14 @@ func (s *ListEvaluatorsResponseBodyEvaluators) GetProperties() map[string]interf
 	return s.Properties
 }
 
+func (s *ListEvaluatorsResponseBodyEvaluators) GetSelectable() *bool {
+	return s.Selectable
+}
+
+func (s *ListEvaluatorsResponseBodyEvaluators) GetStatus() *string {
+	return s.Status
+}
+
 func (s *ListEvaluatorsResponseBodyEvaluators) GetType() *string {
 	return s.Type
 }
@@ -268,6 +288,16 @@ func (s *ListEvaluatorsResponseBodyEvaluators) SetName(v string) *ListEvaluators
 
 func (s *ListEvaluatorsResponseBodyEvaluators) SetProperties(v map[string]interface{}) *ListEvaluatorsResponseBodyEvaluators {
 	s.Properties = v
+	return s
+}
+
+func (s *ListEvaluatorsResponseBodyEvaluators) SetSelectable(v bool) *ListEvaluatorsResponseBodyEvaluators {
+	s.Selectable = &v
+	return s
+}
+
+func (s *ListEvaluatorsResponseBodyEvaluators) SetStatus(v string) *ListEvaluatorsResponseBodyEvaluators {
+	s.Status = &v
 	return s
 }
 

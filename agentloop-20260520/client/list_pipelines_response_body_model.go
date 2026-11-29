@@ -22,7 +22,7 @@ type iListPipelinesResponseBody interface {
 }
 
 type ListPipelinesResponseBody struct {
-	// The maximum number of entries per page specified in the request.
+	// The maximum number of entries per page specified in the request. This value is echoed in the response.
 	//
 	// example:
 	//
@@ -35,6 +35,10 @@ type ListPipelinesResponseBody struct {
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The list of pipelines.
+	//
+	// example:
+	//
+	// [{"pipelineName":"my-pipeline","regionId":"cn-hangzhou","scheduleType":"RunOnce","scheduleStatus":"None"}]
 	Pipelines []*ListPipelinesResponseBodyPipelines `json:"pipelines,omitempty" xml:"pipelines,omitempty" type:"Repeated"`
 	// The request ID, which is used to locate the request during troubleshooting.
 	//
@@ -117,7 +121,13 @@ func (s *ListPipelinesResponseBody) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelines struct {
-	// The time when the pipeline was created, in ISO 8601 UTC format.
+	// The timestamp of the committed watermark.
+	//
+	// example:
+	//
+	// 1767225600
+	CommittedWatermark *int64 `json:"committedWatermark,omitempty" xml:"committedWatermark,omitempty"`
+	// The time when the pipeline was created. The time is in the ISO 8601 standard in UTC.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -135,8 +145,40 @@ type ListPipelinesResponseBodyPipelines struct {
 	//
 	// example:
 	//
-	// {"mode":"RunOnce","runOnce":{"fromTime":1735660800,"toTime":1735664400}}
+	// {"mode":"RunOnce","runOnce":{"fromTime":1735660800000,"toTime":1735747200000}}
 	ExecutePolicy *ListPipelinesResponseBodyPipelinesExecutePolicy `json:"executePolicy,omitempty" xml:"executePolicy,omitempty" type:"Struct"`
+	// The ID of the last run.
+	//
+	// example:
+	//
+	// run-20260101-0001
+	LastRunId *string `json:"lastRunId,omitempty" xml:"lastRunId,omitempty"`
+	// The status of the last run.
+	//
+	// example:
+	//
+	// Running
+	LastRunStatus *string `json:"lastRunStatus,omitempty" xml:"lastRunStatus,omitempty"`
+	// The timestamp for the next scheduled trigger.
+	//
+	// example:
+	//
+	// 1767229200
+	NextTriggerTime *int64 `json:"nextTriggerTime,omitempty" xml:"nextTriggerTime,omitempty"`
+	// The reason why the scheduling is paused.
+	//
+	// example:
+	//
+	// manual
+	PausedReason *string `json:"pausedReason,omitempty" xml:"pausedReason,omitempty"`
+	// The pipeline orchestration configuration.
+	Pipeline *ListPipelinesResponseBodyPipelinesPipeline `json:"pipeline,omitempty" xml:"pipeline,omitempty" type:"Struct"`
+	// The pipeline type.
+	//
+	// example:
+	//
+	// ORCHESTRATION
+	PipelineKind *string `json:"pipelineKind,omitempty" xml:"pipelineKind,omitempty"`
 	// The name of the pipeline.
 	//
 	// example:
@@ -149,13 +191,13 @@ type ListPipelinesResponseBodyPipelines struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The scheduling status. Valid values: None for no scheduling in RunOnce pipelines, Active, Paused, and Terminated.
+	// The schedule status. Valid values: None for no scheduling in RunOnce pipelines, Active, Paused, and Terminated.
 	//
 	// example:
 	//
 	// None
 	ScheduleStatus *string `json:"scheduleStatus,omitempty" xml:"scheduleStatus,omitempty"`
-	// The scheduling type. Valid values: RunOnce for single execution, Scheduled for periodic scheduling, and Continuous for continuous execution driven by trace source signals.
+	// The schedule type. Valid values: RunOnce for one-time execution, and Scheduled for periodic scheduling.
 	//
 	// example:
 	//
@@ -169,7 +211,7 @@ type ListPipelinesResponseBodyPipelines struct {
 	//
 	// {"type":"logstore","logstore":{"project":"my-sls-project","logstore":"agent-logs"},"inputFields":[{"name":"question","type":"text"}]}
 	Source *ListPipelinesResponseBodyPipelinesSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
-	// The time when the pipeline was last updated. The time is in the ISO 8601 UTC format.
+	// The time when the pipeline was last updated. The time is in the ISO 8601 standard in UTC.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -177,6 +219,12 @@ type ListPipelinesResponseBodyPipelines struct {
 	//
 	// 2026-01-02T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The version number of the pipeline configuration.
+	//
+	// example:
+	//
+	// 1
+	Version *int32 `json:"version,omitempty" xml:"version,omitempty"`
 	// The workspace associated with the pipeline.
 	//
 	// example:
@@ -193,6 +241,10 @@ func (s ListPipelinesResponseBodyPipelines) GoString() string {
 	return s.String()
 }
 
+func (s *ListPipelinesResponseBodyPipelines) GetCommittedWatermark() *int64 {
+	return s.CommittedWatermark
+}
+
 func (s *ListPipelinesResponseBodyPipelines) GetCreateTime() *string {
 	return s.CreateTime
 }
@@ -203,6 +255,30 @@ func (s *ListPipelinesResponseBodyPipelines) GetDescription() *string {
 
 func (s *ListPipelinesResponseBodyPipelines) GetExecutePolicy() *ListPipelinesResponseBodyPipelinesExecutePolicy {
 	return s.ExecutePolicy
+}
+
+func (s *ListPipelinesResponseBodyPipelines) GetLastRunId() *string {
+	return s.LastRunId
+}
+
+func (s *ListPipelinesResponseBodyPipelines) GetLastRunStatus() *string {
+	return s.LastRunStatus
+}
+
+func (s *ListPipelinesResponseBodyPipelines) GetNextTriggerTime() *int64 {
+	return s.NextTriggerTime
+}
+
+func (s *ListPipelinesResponseBodyPipelines) GetPausedReason() *string {
+	return s.PausedReason
+}
+
+func (s *ListPipelinesResponseBodyPipelines) GetPipeline() *ListPipelinesResponseBodyPipelinesPipeline {
+	return s.Pipeline
+}
+
+func (s *ListPipelinesResponseBodyPipelines) GetPipelineKind() *string {
+	return s.PipelineKind
 }
 
 func (s *ListPipelinesResponseBodyPipelines) GetPipelineName() *string {
@@ -233,8 +309,17 @@ func (s *ListPipelinesResponseBodyPipelines) GetUpdateTime() *string {
 	return s.UpdateTime
 }
 
+func (s *ListPipelinesResponseBodyPipelines) GetVersion() *int32 {
+	return s.Version
+}
+
 func (s *ListPipelinesResponseBodyPipelines) GetWorkspace() *string {
 	return s.Workspace
+}
+
+func (s *ListPipelinesResponseBodyPipelines) SetCommittedWatermark(v int64) *ListPipelinesResponseBodyPipelines {
+	s.CommittedWatermark = &v
+	return s
 }
 
 func (s *ListPipelinesResponseBodyPipelines) SetCreateTime(v string) *ListPipelinesResponseBodyPipelines {
@@ -249,6 +334,36 @@ func (s *ListPipelinesResponseBodyPipelines) SetDescription(v string) *ListPipel
 
 func (s *ListPipelinesResponseBodyPipelines) SetExecutePolicy(v *ListPipelinesResponseBodyPipelinesExecutePolicy) *ListPipelinesResponseBodyPipelines {
 	s.ExecutePolicy = v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelines) SetLastRunId(v string) *ListPipelinesResponseBodyPipelines {
+	s.LastRunId = &v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelines) SetLastRunStatus(v string) *ListPipelinesResponseBodyPipelines {
+	s.LastRunStatus = &v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelines) SetNextTriggerTime(v int64) *ListPipelinesResponseBodyPipelines {
+	s.NextTriggerTime = &v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelines) SetPausedReason(v string) *ListPipelinesResponseBodyPipelines {
+	s.PausedReason = &v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelines) SetPipeline(v *ListPipelinesResponseBodyPipelinesPipeline) *ListPipelinesResponseBodyPipelines {
+	s.Pipeline = v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelines) SetPipelineKind(v string) *ListPipelinesResponseBodyPipelines {
+	s.PipelineKind = &v
 	return s
 }
 
@@ -287,6 +402,11 @@ func (s *ListPipelinesResponseBodyPipelines) SetUpdateTime(v string) *ListPipeli
 	return s
 }
 
+func (s *ListPipelinesResponseBodyPipelines) SetVersion(v int32) *ListPipelinesResponseBodyPipelines {
+	s.Version = &v
+	return s
+}
+
 func (s *ListPipelinesResponseBodyPipelines) SetWorkspace(v string) *ListPipelinesResponseBodyPipelines {
 	s.Workspace = &v
 	return s
@@ -295,6 +415,11 @@ func (s *ListPipelinesResponseBodyPipelines) SetWorkspace(v string) *ListPipelin
 func (s *ListPipelinesResponseBodyPipelines) Validate() error {
 	if s.ExecutePolicy != nil {
 		if err := s.ExecutePolicy.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Pipeline != nil {
+		if err := s.Pipeline.Validate(); err != nil {
 			return err
 		}
 	}
@@ -312,29 +437,29 @@ func (s *ListPipelinesResponseBodyPipelines) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelinesExecutePolicy struct {
-	// The continuous execution configuration. This is used when the type is trace. The processing frequency is a fixed value managed by the server.
+	// The continuous execution configuration. This configuration is used when type is set to trace. The processing frequency is a fixed value managed by the server.
 	//
 	// example:
 	//
 	// {"fromTime":1735660800}
 	Continuous *ListPipelinesResponseBodyPipelinesExecutePolicyContinuous `json:"continuous,omitempty" xml:"continuous,omitempty" type:"Struct"`
-	// The scheduling mode. Valid values: RunOnce for single execution, Scheduled for periodic execution, and Continuous for continuous execution. Continuous mode is only for trace data sources. The processing frequency is a fixed value managed by the server, and data is automatically processed at minute intervals after the trace is completed.
+	// The scheduling mode. RunOnce indicates one-time execution, and Scheduled indicates periodic scheduling.
 	//
 	// example:
 	//
 	// RunOnce
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The parameters for single execution. This field has a value only when the mode is RunOnce.
+	// The parameters for one-time execution. This field has a value only when mode is set to RunOnce.
 	//
 	// example:
 	//
-	// {"fromTime":1735660800,"toTime":1735664400}
+	// {"fromTime":1735660800000,"toTime":1735747200000}
 	RunOnce *ListPipelinesResponseBodyPipelinesExecutePolicyRunOnce `json:"runOnce,omitempty" xml:"runOnce,omitempty" type:"Struct"`
-	// The parameters for periodic scheduling. This field has a value only when the mode is Scheduled.
+	// The parameters for periodic scheduling. This field has a value only when mode is set to Scheduled.
 	//
 	// example:
 	//
-	// {"interval":"1h","fromTime":1735660800}
+	// {"fromTime":1735660800000,"interval":"1h"}
 	Scheduled *ListPipelinesResponseBodyPipelinesExecutePolicyScheduled `json:"scheduled,omitempty" xml:"scheduled,omitempty" type:"Struct"`
 }
 
@@ -402,7 +527,7 @@ func (s *ListPipelinesResponseBodyPipelinesExecutePolicy) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelinesExecutePolicyContinuous struct {
-	// The bootstrap history start time as a UNIX timestamp in seconds. It has the same precision as runOnce or scheduled fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from the grid-aligned time and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and only processes incremental data.
+	// The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
 	//
 	// example:
 	//
@@ -432,17 +557,17 @@ func (s *ListPipelinesResponseBodyPipelinesExecutePolicyContinuous) Validate() e
 }
 
 type ListPipelinesResponseBodyPipelinesExecutePolicyRunOnce struct {
-	// The start time of the time slice as a UNIX timestamp in seconds.
+	// The start time of the time slice. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 1735660800
+	// 1735660800000
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
-	// The end time of the time slice as a UNIX timestamp in seconds.
+	// The end time of the time slice. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 1735747200
+	// 1735747200000
 	ToTime *int64 `json:"toTime,omitempty" xml:"toTime,omitempty"`
 }
 
@@ -477,13 +602,13 @@ func (s *ListPipelinesResponseBodyPipelinesExecutePolicyRunOnce) Validate() erro
 }
 
 type ListPipelinesResponseBodyPipelinesExecutePolicyScheduled struct {
-	// The scheduling start time as a UNIX timestamp in seconds.
+	// The start time of the scheduling. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 1735660800
+	// 1735660800000
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
-	// The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.
+	// The scheduling interval, such as 1h or 30m.
 	//
 	// example:
 	//
@@ -521,12 +646,107 @@ func (s *ListPipelinesResponseBodyPipelinesExecutePolicyScheduled) Validate() er
 	return dara.Validate(s)
 }
 
+type ListPipelinesResponseBodyPipelinesPipeline struct {
+	// The list of orchestration nodes.
+	Nodes []*ListPipelinesResponseBodyPipelinesPipelineNodes `json:"nodes,omitempty" xml:"nodes,omitempty" type:"Repeated"`
+}
+
+func (s ListPipelinesResponseBodyPipelinesPipeline) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListPipelinesResponseBodyPipelinesPipeline) GoString() string {
+	return s.String()
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipeline) GetNodes() []*ListPipelinesResponseBodyPipelinesPipelineNodes {
+	return s.Nodes
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipeline) SetNodes(v []*ListPipelinesResponseBodyPipelinesPipelineNodes) *ListPipelinesResponseBodyPipelinesPipeline {
+	s.Nodes = v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipeline) Validate() error {
+	if s.Nodes != nil {
+		for _, item := range s.Nodes {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListPipelinesResponseBodyPipelinesPipelineNodes struct {
+	// The node ID.
+	//
+	// example:
+	//
+	// stage_1
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// The node parameters. The parameters use a key-value structure and vary based on the node type.
+	//
+	// example:
+	//
+	// {"stageId":"stage_1"}
+	Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
+	// The node type.
+	//
+	// example:
+	//
+	// annotation-stage
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s ListPipelinesResponseBodyPipelinesPipelineNodes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListPipelinesResponseBodyPipelinesPipelineNodes) GoString() string {
+	return s.String()
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipelineNodes) GetId() *string {
+	return s.Id
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipelineNodes) GetParameters() map[string]interface{} {
+	return s.Parameters
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipelineNodes) GetType() *string {
+	return s.Type
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipelineNodes) SetId(v string) *ListPipelinesResponseBodyPipelinesPipelineNodes {
+	s.Id = &v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipelineNodes) SetParameters(v map[string]interface{}) *ListPipelinesResponseBodyPipelinesPipelineNodes {
+	s.Parameters = v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipelineNodes) SetType(v string) *ListPipelinesResponseBodyPipelinesPipelineNodes {
+	s.Type = &v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelinesPipelineNodes) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListPipelinesResponseBodyPipelinesSink struct {
-	// The conditional routing configuration. This is used only when the sink type is condition.
+	// The conditional routing configuration. This parameter is used only when the sink type is condition.
 	Condition *ListPipelinesResponseBodyPipelinesSinkCondition `json:"condition,omitempty" xml:"condition,omitempty" type:"Struct"`
-	// The destination dataset configuration for the dataset sink. This is used only when the sink type is dataset.
+	// The destination dataset configuration for the dataset sink. This parameter is used only when the sink type is dataset.
 	Dataset *ListPipelinesResponseBodyPipelinesSinkDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
-	// The destination type. Valid values: dataset, condition.
+	// The sink type. Valid values: dataset and condition.
 	//
 	// example:
 	//
@@ -584,7 +804,7 @@ func (s *ListPipelinesResponseBodyPipelinesSink) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelinesSinkCondition struct {
-	// The default write destination used when no conditional route is matched.
+	// The default sink used when no conditional route is matched.
 	DefaultSink *ListPipelinesResponseBodyPipelinesSinkConditionDefaultSink `json:"defaultSink,omitempty" xml:"defaultSink,omitempty" type:"Struct"`
 	// The route matching mode. Currently, only all is supported.
 	//
@@ -652,7 +872,7 @@ func (s *ListPipelinesResponseBodyPipelinesSinkCondition) Validate() error {
 type ListPipelinesResponseBodyPipelinesSinkConditionDefaultSink struct {
 	// The default destination dataset.
 	Dataset *ListPipelinesResponseBodyPipelinesSinkConditionDefaultSinkDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
-	// The default destination type. Currently, only dataset is supported.
+	// The default sink type. Currently, only dataset is supported.
 	//
 	// example:
 	//
@@ -745,15 +965,15 @@ type ListPipelinesResponseBodyPipelinesSinkConditionRoutes struct {
 	//
 	// example:
 	//
-	// 	- | where intent = \\"refund\\"
+	// 	- | where intent = \"refund\"
 	Expression *string `json:"expression,omitempty" xml:"expression,omitempty"`
-	// The ID of the route.
+	// The route ID.
 	//
 	// example:
 	//
 	// refund
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The write destination of the route.
+	// The sink for the route.
 	Sink *ListPipelinesResponseBodyPipelinesSinkConditionRoutesSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
 }
 
@@ -802,9 +1022,9 @@ func (s *ListPipelinesResponseBodyPipelinesSinkConditionRoutes) Validate() error
 }
 
 type ListPipelinesResponseBodyPipelinesSinkConditionRoutesSink struct {
-	// The destination dataset of the route.
+	// The destination dataset for the route.
 	Dataset *ListPipelinesResponseBodyPipelinesSinkConditionRoutesSinkDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
-	// The destination type of the route. Currently, only dataset is supported.
+	// The sink type for the route. Currently, only dataset is supported.
 	//
 	// example:
 	//
@@ -938,31 +1158,37 @@ func (s *ListPipelinesResponseBodyPipelinesSinkDataset) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelinesSource struct {
-	// The dataset datasource config in the current AgentSpace.
+	// The Dataset datasource config under the current AgentSpace.
 	//
 	// example:
 	//
-	// {"dataset":"my-dataset","filter":"status = \\"pending\\""}
+	// {"dataset":"my-dataset","filter":"status = \"pending\""}
 	Dataset *ListPipelinesResponseBodyPipelinesSourceDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
-	// The input fields and their types, applicable to all data source types.
+	// The input fields and their data types. For OSS sources, the fields are derived from the file structure.
 	//
 	// example:
 	//
 	// [{"name":"question","type":"text"}]
 	InputFields []*ListPipelinesResponseBodyPipelinesSourceInputFields `json:"inputFields,omitempty" xml:"inputFields,omitempty" type:"Repeated"`
-	// The Simple Log Service (SLS) Logstore datasource config.
+	// The SLS Logstore datasource config.
 	//
 	// example:
 	//
 	// {"project":"my-sls-project","logstore":"agent-logs"}
 	Logstore *ListPipelinesResponseBodyPipelinesSourceLogstore `json:"logstore,omitempty" xml:"logstore,omitempty" type:"Struct"`
-	// The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it by feature.
+	// When source.type is set to oss, source.oss echoes format, region, roleArn, and uri. The initial version does not have available formatOptions configuration keys, and empty configurations are not included in the response.
+	//
+	// example:
+	//
+	// {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
+	Oss *PipelineOssSource `json:"oss,omitempty" xml:"oss,omitempty"`
+	// The trajectory data configuration. This parameter is optional and takes effect only when the type is set to trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends the data by feature.
 	//
 	// example:
 	//
 	// {"enrich":{"enabled":true,"columns":["input","output"]}}
 	Trajectory *ListPipelinesResponseBodyPipelinesSourceTrajectory `json:"trajectory,omitempty" xml:"trajectory,omitempty" type:"Struct"`
-	// The data source type. Valid values: logstore, dataset, and trace. The trace value indicates a trajectory signal-driven processing mode. The validity of the enumerated values is verified by the server.
+	// The data source type. Valid values: logstore, dataset, trace, and oss. The trace type indicates a trajectory signal-driven processing mode. The validity of the enum values is verified by the server.
 	//
 	// example:
 	//
@@ -990,6 +1216,10 @@ func (s *ListPipelinesResponseBodyPipelinesSource) GetLogstore() *ListPipelinesR
 	return s.Logstore
 }
 
+func (s *ListPipelinesResponseBodyPipelinesSource) GetOss() *PipelineOssSource {
+	return s.Oss
+}
+
 func (s *ListPipelinesResponseBodyPipelinesSource) GetTrajectory() *ListPipelinesResponseBodyPipelinesSourceTrajectory {
 	return s.Trajectory
 }
@@ -1010,6 +1240,11 @@ func (s *ListPipelinesResponseBodyPipelinesSource) SetInputFields(v []*ListPipel
 
 func (s *ListPipelinesResponseBodyPipelinesSource) SetLogstore(v *ListPipelinesResponseBodyPipelinesSourceLogstore) *ListPipelinesResponseBodyPipelinesSource {
 	s.Logstore = v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelinesSource) SetOss(v *PipelineOssSource) *ListPipelinesResponseBodyPipelinesSource {
+	s.Oss = v
 	return s
 }
 
@@ -1043,6 +1278,11 @@ func (s *ListPipelinesResponseBodyPipelinesSource) Validate() error {
 			return err
 		}
 	}
+	if s.Oss != nil {
+		if err := s.Oss.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Trajectory != nil {
 		if err := s.Trajectory.Validate(); err != nil {
 			return err
@@ -1058,11 +1298,11 @@ type ListPipelinesResponseBodyPipelinesSourceDataset struct {
 	//
 	// my-dataset
 	Dataset *string `json:"dataset,omitempty" xml:"dataset,omitempty"`
-	// The data filter condition for the dataset.
+	// The filter conditions for the dataset.
 	//
 	// example:
 	//
-	// status = \\"pending\\"
+	// status = \"pending\"
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
 }
 
@@ -1103,7 +1343,7 @@ type ListPipelinesResponseBodyPipelinesSourceInputFields struct {
 	//
 	// question
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The type of the field. Valid values: text, long, double, and json.
+	// The data type of the field. Valid values: text, long, double, and json.
 	//
 	// example:
 	//
@@ -1154,7 +1394,7 @@ type ListPipelinesResponseBodyPipelinesSourceLogstore struct {
 	//
 	// my-sls-project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The data filtered query statement, which uses the SLS query and analysis syntax.
+	// The filtered query statement (SLS query and analysis syntax).
 	//
 	// example:
 	//
@@ -1202,7 +1442,7 @@ func (s *ListPipelinesResponseBodyPipelinesSourceLogstore) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelinesSourceTrajectory struct {
-	// The trajectory enrichment configuration. It mounts trajectory data into the scrubbing result based on the trace_id. When writing to the dataset, the data is stored in the fixed column agent_trajectory, and the column value is the trajectory JSON content.
+	// The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, and the column value is the trajectory JSON content.
 	//
 	// example:
 	//
@@ -1237,7 +1477,7 @@ func (s *ListPipelinesResponseBodyPipelinesSourceTrajectory) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelinesSourceTrajectoryEnrich struct {
-	// The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs only the fixed column agent_trajectory, and this parameter no longer affects the output.
+	// The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.
 	//
 	// example:
 	//

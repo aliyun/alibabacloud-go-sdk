@@ -106,7 +106,7 @@ type GetExperimentPlanResponseBody struct {
 	//
 	// example:
 	//
-	// status=\\"OK\\"
+	// status=\"OK\"
 	QuerySql *string `json:"querySql,omitempty" xml:"querySql,omitempty"`
 	// The request ID.
 	//

@@ -14,7 +14,7 @@ type iUpdatePipelineResponseBody interface {
 }
 
 type UpdatePipelineResponseBody struct {
-	// The request ID, used to locate the request for troubleshooting.
+	// The request ID, which is used to locate the request during troubleshooting.
 	//
 	// example:
 	//

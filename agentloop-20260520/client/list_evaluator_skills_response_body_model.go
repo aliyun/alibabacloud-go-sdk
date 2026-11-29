@@ -22,7 +22,7 @@ type iListEvaluatorSkillsResponseBody interface {
 }
 
 type ListEvaluatorSkillsResponseBody struct {
-	// The number of entries per page used in this request.
+	// The maximum number of results per page used in this request.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListEvaluatorSkillsResponseBody struct {
 	//
 	// example:
 	//
-	// [{"skillName":"trace_context_loader","displayName":"Trace Context Loader","enable":true}]
+	// [{"skillName":"trace_context_loader","displayName":"Read trace context","enable":true}]
 	Skills []*ListEvaluatorSkillsResponseBodySkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
 	// The total number of skills.
 	//
@@ -121,7 +121,7 @@ func (s *ListEvaluatorSkillsResponseBody) Validate() error {
 }
 
 type ListEvaluatorSkillsResponseBodySkills struct {
-	// The creation time. Declared as int64 in CloudSpec. The backend currently returns the StarOps `createTime` string field.
+	// The creation time. CloudSpec declares this field as int64, but the current backend returns the StarOps `createTime` string field.
 	//
 	// example:
 	//
@@ -131,21 +131,21 @@ type ListEvaluatorSkillsResponseBodySkills struct {
 	//
 	// example:
 	//
-	// Reads trace context to assist evaluation
+	// Read trace context to assist evaluation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
 	// example:
 	//
-	// Trace Context Loader
+	// Read trace context
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Indicates whether the skill is enabled.
+	// Specifies whether the skill is enabled.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The latest version. This field is declared in CloudSpec but is not currently populated in the backend response.
+	// The latest version. This field is declared in CloudSpec but is not populated in the current backend response.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type ListEvaluatorSkillsResponseBodySkills struct {
 	//
 	// trace_context_loader
 	SkillName *string `json:"skillName,omitempty" xml:"skillName,omitempty"`
-	// The update time. Declared as int64 in CloudSpec. The backend currently returns the StarOps `updateTime` string field.
+	// The update time. CloudSpec declares this field as int64, but the current backend returns the StarOps `updateTime` string field.
 	//
 	// example:
 	//
