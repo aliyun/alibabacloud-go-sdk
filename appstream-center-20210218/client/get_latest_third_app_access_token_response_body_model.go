@@ -18,19 +18,19 @@ type iGetLatestThirdAppAccessTokenResponseBody interface {
 }
 
 type GetLatestThirdAppAccessTokenResponseBody struct {
-	// The current valid static access token for the specified user and single cloud desktop. The original saved token is returned, and the query does not renew the token. This is a sensitive credential. Do not log or expose the full value.
+	// The current valid static access token for the specified user and single cloud desktop. The original saved token is returned, and the query does not renew it. This is a sensitive credential. Do not log or expose the full value.
 	//
 	// example:
 	//
 	// taatv1.v2****
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
-	// The absolute expiration time of the token, represented as a Unix timestamp in milliseconds. This parameter is not empty when the call is successful. GetLatestThirdAppAccessToken returns the original expiration time and does not renew the token.
+	// The absolute expiration time of the token, in UNIX milliseconds. This parameter is not empty when the call is successful. GetLatestThirdAppAccessToken returns the original expiration time and does not renew the token.
 	//
 	// example:
 	//
 	// 1795450500000
 	ExpiresAt *int64 `json:"ExpiresAt,omitempty" xml:"ExpiresAt,omitempty"`
-	// The unique identifier of the request, which can be used to locate and troubleshoot issues.
+	// The unique identifier of the request. You can use it to locate and troubleshoot issues.
 	//
 	// example:
 	//
