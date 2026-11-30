@@ -26,7 +26,7 @@ type ActivateQwenEduApiResponseBody struct {
 	//
 	// OK
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The activation result. This parameter is null when an error occurs.
+	// The activation result. This parameter is null if an error occurs.
 	Data *ActivateQwenEduApiResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request error message.
 	//
@@ -34,7 +34,7 @@ type ActivateQwenEduApiResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The POP request ID. This parameter is not returned when signature or identity verification fails.
+	// The POP request ID. This parameter is not returned if signature verification or identity authentication fails.
 	//
 	// example:
 	//
@@ -102,13 +102,7 @@ type ActivateQwenEduApiResponseBodyData struct {
 	//
 	// Service activation failed. Try again later
 	FailMessage *string `json:"failMessage,omitempty" xml:"failMessage,omitempty"`
-	// The activation status. Valid values:
-	//
-	// - ACTIVE: Activated.
-	//
-	// - ACTIVATING: Activating.
-	//
-	// - FAILED: Activation failed.
+	// The activation status. Valid values: ACTIVE: Activated, ACTIVATING: Activating, FAILED: Activation failed.
 	//
 	// example:
 	//

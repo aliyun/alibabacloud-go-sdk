@@ -20,25 +20,25 @@ type iCreateEduHomeworkCorrectSubmitResponseBody interface {
 }
 
 type CreateEduHomeworkCorrectSubmitResponseBody struct {
-	// The API status.
+	// The result code. If the request is processed normally, the value is SUCCESS. If the request fails, the value is a specific error code.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The import command.
+	// The result data.
 	Data *CreateEduHomeworkCorrectSubmitResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request error message.
+	// The error message. If the request is successful, the value is success. If the request fails, the value is the error description.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID of the caller.
+	// The request ID provided by the caller.
 	//
 	// example:
 	//
-	// req-20261116-0001
+	// 3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
 
@@ -96,25 +96,31 @@ func (s *CreateEduHomeworkCorrectSubmitResponseBody) Validate() error {
 }
 
 type CreateEduHomeworkCorrectSubmitResponseBodyData struct {
-	// The rotation angle of the image in the clockwise direction, in degrees.
+	// The clockwise rotation angle of the image, in degrees.
 	//
 	// example:
 	//
 	// 0
 	Angle *int64 `json:"angle,omitempty" xml:"angle,omitempty"`
-	// The URL of the corrected image. If `dewarp` is set to `false`, the original image is returned.
+	// The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the URL of the rotated original image.
 	//
 	// example:
 	//
 	// https://example.com/dewarp.jpg
 	DewarpUrl *string `json:"dewarpUrl,omitempty" xml:"dewarpUrl,omitempty"`
-	// The array of question recognition and grading results.
+	// The question recognition and grading results.
 	QuestionResults []*CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults `json:"questionResults,omitempty" xml:"questionResults,omitempty" type:"Repeated"`
-	// The task status.
+	// The task status. The submission operation always returns running. Valid values:
+	//
+	// - **running**: The task is running.
+	//
+	// - **success**: The task is successful.
+	//
+	// - **failed**: The task failed.
 	//
 	// example:
 	//
-	// Examples: submitted, processing, finished, and failed
+	// running/ success / failed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The unique identifier of the task, which must be included in subsequent queries.
 	//
@@ -191,7 +197,7 @@ func (s *CreateEduHomeworkCorrectSubmitResponseBodyData) Validate() error {
 }
 
 type CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults struct {
-	// The array of answering and grading results for the question.
+	// The answer points and grading results.
 	AnswerResults []*CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults `json:"answerResults,omitempty" xml:"answerResults,omitempty" type:"Repeated"`
 	// Specifies whether the task is completed. Valid values:
 	//
@@ -203,29 +209,29 @@ type CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults struct {
 	//
 	// true
 	Finish *bool `json:"finish,omitempty" xml:"finish,omitempty"`
-	// The text content of the question.
+	// The text content of the question, which can include LaTeX, line breaks, and whitespace.
 	//
 	// example:
 	//
-	// 1 + 1 = ?
+	// Calculate and fill in the blanks: 350+1=( ), 2800+30=( )
 	QuestionContent *string `json:"questionContent,omitempty" xml:"questionContent,omitempty"`
 	// The question ID.
 	//
 	// example:
 	//
-	// q-001
+	// 9f1cad5bc12b34a69eec437060235b35
 	QuestionId *string `json:"questionId,omitempty" xml:"questionId,omitempty"`
-	// The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+	// The coordinates of the question area, represented as a two-dimensional array. Each block contains four {x,y} points, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
 	//
 	// example:
 	//
-	// Example: `[[{"x": 0, "y": 0}, ...]]`
+	// [[{"x":65,"y":303},{"x":464,"y":304},{"x":464,"y":440},{"x":64,"y":440}]]
 	QuestionPoints [][]*CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsQuestionPoints `json:"questionPoints,omitempty" xml:"questionPoints,omitempty" type:"Repeated"`
 	// The question type.
 	//
 	// example:
 	//
-	// choice
+	// Mental arithmetic
 	QuestionType *string `json:"questionType,omitempty" xml:"questionType,omitempty"`
 	// The question analysis and solution.
 	//
@@ -320,15 +326,29 @@ func (s *CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResults) Validate
 }
 
 type CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults struct {
-	// The coordinate group of the user\\"s answering area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
-	AnswerPoints []*CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsAnswerPoints `json:"answerPoints,omitempty" xml:"answerPoints,omitempty" type:"Repeated"`
-	// The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
-	CheckPoint *CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsCheckPoint `json:"checkPoint,omitempty" xml:"checkPoint,omitempty" type:"Struct"`
-	// The grading conclusion, such as `correct`, `wrong`, or `partial`.
+	// The coordinate group of the user\"s answer area. It generally contains four vertex coordinates, arranged in the following order: top-left, top-right, bottom-right, and bottom-left.
 	//
 	// example:
 	//
-	// correct
+	// [{"x":411,"y":257},{"x":572,"y":257},{"x":572,"y":293},{"x":411,"y":293}]
+	AnswerPoints []*CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsAnswerPoints `json:"answerPoints,omitempty" xml:"answerPoints,omitempty" type:"Repeated"`
+	// The coordinates of the grading mark point.
+	//
+	// example:
+	//
+	// { "x": 316, "y": 267 }
+	CheckPoint *CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResultsCheckPoint `json:"checkPoint,omitempty" xml:"checkPoint,omitempty" type:"Struct"`
+	// The grading result. Valid values:
+	//
+	// - **true**: Correct.
+	//
+	// - **false**: Incorrect.
+	//
+	// - **unknown**: Unable to determine.
+	//
+	// example:
+	//
+	// true
 	CheckResult *string `json:"checkResult,omitempty" xml:"checkResult,omitempty"`
 	// The ground truth.
 	//
@@ -336,7 +356,7 @@ type CreateEduHomeworkCorrectSubmitResponseBodyDataQuestionResultsAnswerResults 
 	//
 	// 2
 	StandardAnswer *string `json:"standardAnswer,omitempty" xml:"standardAnswer,omitempty"`
-	// The student\\"s answer.
+	// The student\"s answer.
 	//
 	// example:
 	//

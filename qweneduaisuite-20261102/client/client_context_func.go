@@ -10,21 +10,21 @@ import (
 
 // Summary:
 //
-// Activates the learning capability for the current Alibaba Cloud account and supports querying the activation status.
+// Activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account and supports querying the activation status.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation activates the Qwen learning AI suite capability for the current Alibaba Cloud account.
+// - This operation activates the Qwen Learning AI Suite capability for the current Alibaba Cloud account.
 //
-// - You must call this operation first. You can call business API operations such as problem solving and grading only after `ACTIVE` is returned.
+// - You must call this operation first and wait until `ACTIVE` is returned before you can call business API operations such as problem solving and grading.
 //
-// ### Precautions
+// ### Important notes
 //
-// - Both Alibaba Cloud accounts and RAM users can call this operation.
+// - This operation can be called by Alibaba Cloud accounts and RAM users.
 //
-// - When a RAM user calls this operation, ensure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.
+// - When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.
 //
 // - This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.
 //
@@ -67,7 +67,7 @@ func (client *Client) ActivateQwenEduApiWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Submits a single-page homework image and asynchronously retrieves the grading results.
+// Submits a single-page homework image to asynchronously retrieve the grading results.
 //
 // Description:
 //
@@ -75,15 +75,15 @@ func (client *Client) ActivateQwenEduApiWithContext(ctx context.Context, request
 //
 // - This operation is used to submit a homework image to the server for question segmentation, recognition, and grading.
 //
-// - You can submit the image by using `imageBase64` or `imageUrl`. `imageBase64` is preferred.
+// - You can submit the image by using imageBase64 or imageUrl. imageBase64 takes precedence.
 //
-// - The optional parameter `dewarp` specifies whether to correct the image distortion. Default value: `true`.
+// - The optional parameter dewarp specifies whether to correct the image distortion. Default value: true.
 //
-// - Provide `requestId` to facilitate troubleshooting and reconciliation.
+// - Provide requestId to facilitate troubleshooting and reconciliation.
 //
 // - Image size limit: The Base64-encoded image cannot exceed 15 MB.
 //
-// - All requests and responses are in JSON format.
+// - All requests and responses use the JSON format.
 //
 // @param request - CreateEduHomeworkCorrectSubmitRequest
 //
@@ -142,13 +142,13 @@ func (client *Client) CreateEduHomeworkCorrectSubmitWithContext(ctx context.Cont
 
 // Summary:
 //
-// Provides question resolution services by using image URLs or Base64 encoding.
+// Provides problem-solving services by using image URLs or Base64 encoding.
 //
 // Description:
 //
 // ## Request instructions
 //
-// - This API retrieves question resolution results by using the URL or Base64 encoding of a question image.
+// - This operation retrieves problem-solving results by using the URL or Base64 encoding of a problem image.
 //
 // - Only a single image is supported per request, and the image format must be JPG, JPEG, or PNG.
 //
@@ -158,17 +158,17 @@ func (client *Client) CreateEduHomeworkCorrectSubmitWithContext(ctx context.Cont
 //
 // - The recommended image size is up to 1 MB, with a maximum limit of 10 MB. The width and height of the image must not exceed 8,000 pixels, and the total number of pixels must not exceed 2.6 million.
 //
-// - Use the HTTPS protocol to call the API and provide image URLs.
+// - You must use HTTPS to call the API operation and provide image URLs.
 //
 // - The user_id must be an anonymized identifier. Do not pass direct identity information such as names or phone numbers.
 //
-// - This API uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.
+// - This operation uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.
 //
-// - A successful response returns the question resolution process step by step through a series of message events and ends with a complete event. If an error occurs, an error event is returned.
+// - A successful response returns the problem-solving process progressively through a series of message events and ends with a complete event. If an error occurs, an error event is sent.
 //
 // - For retryable errors such as TOO_MANY_ACTIVE_STREAMS, use an exponential backoff strategy to retry the request.
 //
-// - Set a reasonable timeout period for the client, which must be at least 3 minutes, and ensure that the proxy layer does not cache SSE responses.
+// - The client must set a reasonable timeout period of at least 3 minutes and ensure that the proxy layer does not cache SSE responses.
 //
 // @param request - CreateEduProblemSolveRequest
 //
@@ -185,13 +185,13 @@ func (client *Client) CreateEduProblemSolveWithSSECtx(ctx context.Context, reque
 
 // Summary:
 //
-// Provides question resolution services by using image URLs or Base64 encoding.
+// Provides problem-solving services by using image URLs or Base64 encoding.
 //
 // Description:
 //
 // ## Request instructions
 //
-// - This API retrieves question resolution results by using the URL or Base64 encoding of a question image.
+// - This operation retrieves problem-solving results by using the URL or Base64 encoding of a problem image.
 //
 // - Only a single image is supported per request, and the image format must be JPG, JPEG, or PNG.
 //
@@ -201,17 +201,17 @@ func (client *Client) CreateEduProblemSolveWithSSECtx(ctx context.Context, reque
 //
 // - The recommended image size is up to 1 MB, with a maximum limit of 10 MB. The width and height of the image must not exceed 8,000 pixels, and the total number of pixels must not exceed 2.6 million.
 //
-// - Use the HTTPS protocol to call the API and provide image URLs.
+// - You must use HTTPS to call the API operation and provide image URLs.
 //
 // - The user_id must be an anonymized identifier. Do not pass direct identity information such as names or phone numbers.
 //
-// - This API uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.
+// - This operation uses the HTTP POST method combined with Server-Sent Events (SSE) streaming response technology. The client must read the response event by event and must not wait for the connection to close before reading the entire response.
 //
-// - A successful response returns the question resolution process step by step through a series of message events and ends with a complete event. If an error occurs, an error event is returned.
+// - A successful response returns the problem-solving process progressively through a series of message events and ends with a complete event. If an error occurs, an error event is sent.
 //
 // - For retryable errors such as TOO_MANY_ACTIVE_STREAMS, use an exponential backoff strategy to retry the request.
 //
-// - Set a reasonable timeout period for the client, which must be at least 3 minutes, and ensure that the proxy layer does not cache SSE responses.
+// - The client must set a reasonable timeout period of at least 3 minutes and ensure that the proxy layer does not cache SSE responses.
 //
 // @param request - CreateEduProblemSolveRequest
 //
@@ -268,15 +268,15 @@ func (client *Client) CreateEduProblemSolveWithContext(ctx context.Context, requ
 //
 // ## Request description
 //
-// - This operation queries the status and detailed results of single-page homework grading by using the `taskId` returned when the task is submitted.
+// - This operation queries the status and detailed results of single-page job grading by using the taskId returned when the node is submitted.
 //
-// - The caller should poll this operation at an interval of 1 to 2 seconds until the task status changes to `finished` or `failed`.
+// - The caller must poll this operation at an interval of 1 to 2 seconds until the node status changes to success or failed.
 //
-// - When the task status is `finished`, the response contains complete grading information, including question recognition, grading conclusions, dewarped images, and rendered images.
+// - When the node status is success, the response contains complete grading information, including question recognition, grading conclusions, corrected images, and rendering.
 //
-// - If the task fails (the status is `failed`), check the `message` field in the response or the specific fault information in `data`.
+// - If the node fails and the status is failed, check the message field in the response or the specific fault information in data.
 //
-// - All requests and responses are in JSON format.
+// - All requests and responses use the JSON format.
 //
 // @param request - GetEduHomeworkCorrectionResultRequest
 //
@@ -327,21 +327,21 @@ func (client *Client) GetEduHomeworkCorrectionResultWithContext(ctx context.Cont
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
-// This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen learning AI suite. Before calling any business API operations, you must use this operation to confirm that the service status is `ACTIVE`. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.
+// This operation queries whether a specified Alibaba Cloud account or RAM user has successfully activated the Qwen Learning AI suite. Before you call any business API operations, you must use this operation to confirm that the service status is `ACTIVE`. If the service is not activated, perform the corresponding operations based on the returned status information, such as waiting for a period of time and retrying.
 //
 // ### Precautions
 //
 // - This operation supports calls from Alibaba Cloud accounts and RAM users.
 //
-// - When a RAM user calls this operation, make sure that the RAM user has the required RAM permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.
+// - When a RAM user calls this operation, make sure that the RAM user has the required permissions. The service is activated for the Alibaba Cloud account to which the RAM user belongs.
 //
 // - This operation is idempotent based on the Alibaba Cloud account ID. Repeated calls do not result in multiple activations.
 //
-// - If the status is `ACTIVATING`, retry the query after the time interval recommended by the returned `retry_after_seconds` field.
+// - When the status is `ACTIVATING`, query again after the time interval recommended by the `retry_after_seconds` field in the response.
 //
-// - If a failure occurs (`FAILED`), refer to the specific error code, take corresponding measures, and then try again.
+// - If the status is `FAILED`, refer to the specific error codes and take appropriate measures before retrying.
 //
 // @param request - GetQwenEduApiActivationStatusRequest
 //

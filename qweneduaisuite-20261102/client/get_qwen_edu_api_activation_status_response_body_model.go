@@ -28,13 +28,13 @@ type GetQwenEduApiActivationStatusResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The activation result.
 	Data *GetQwenEduApiActivationStatusResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request error message.
+	// The error message of the request.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The **POP request ID**. This field is not returned if signature verification or identity authentication fails.
+	// **POP request ID**. This parameter is not returned if signature verification or identity authentication fails.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ func (s *GetQwenEduApiActivationStatusResponseBody) Validate() error {
 }
 
 type GetQwenEduApiActivationStatusResponseBodyData struct {
-	// The **failure code**. For more information, see 3.4.
+	// **Failure code**. See 3.4.
 	//
 	// example:
 	//
 	// ACTIVATION_FAILED
 	FailCode *string `json:"failCode,omitempty" xml:"failCode,omitempty"`
-	// The **failure description**.
+	// **Failure description**.
 	//
 	// example:
 	//

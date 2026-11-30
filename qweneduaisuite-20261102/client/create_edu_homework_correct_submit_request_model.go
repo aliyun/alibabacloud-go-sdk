@@ -20,25 +20,25 @@ type iCreateEduHomeworkCorrectSubmitRequest interface {
 }
 
 type CreateEduHomeworkCorrectSubmitRequest struct {
-	// Specifies whether to correct the image distortion.
+	// Specifies whether to correct the image distortion. Default value: true. If you set this parameter to false, the image is not corrected, and the result coordinates are still based on dewarpUrl.
 	//
 	// example:
 	//
 	// true
 	Dewarp *bool `json:"dewarp,omitempty" xml:"dewarp,omitempty"`
-	// The Base64-encoded image.
+	// The Base64-encoded image data, without the data: prefix and MIME declaration.
 	//
 	// example:
 	//
 	// /9j/4AAQSkZJRgABAQAASABIAAD/4QCMRXhpZgAATU0AK...
 	ImageBase64 *string `json:"imageBase64,omitempty" xml:"imageBase64,omitempty"`
-	// The URL of the image.
+	// The image URL.
 	//
 	// example:
 	//
 	// https://xxx/xxx.jpg
 	ImageUrl *string `json:"imageUrl,omitempty" xml:"imageUrl,omitempty"`
-	// The request ID.
+	// The request ID provided by the caller. A UUID is recommended.
 	//
 	// example:
 	//

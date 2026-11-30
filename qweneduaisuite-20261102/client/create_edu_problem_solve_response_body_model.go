@@ -28,21 +28,21 @@ type iCreateEduProblemSolveResponseBody interface {
 }
 
 type CreateEduProblemSolveResponseBody struct {
-	// The API data identifier.
+	// The error code.
 	//
 	// example:
 	//
-	// change_batch
+	// QUESTION_UNAVAILABLE
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Specifies whether the response is the final full snapshot. This value is fixed to true in the complete event.
+	// Specifies whether the response is the final full snapshot. This value is always true in the complete event.
 	Finished *bool `json:"finished,omitempty" xml:"finished,omitempty"`
-	// The current list of complete question results.
+	// The current list of complete problem results.
 	Items []*CreateEduProblemSolveResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The actual message returned by the request.
+	// The error description. This field is used only for display and troubleshooting purposes.
 	//
 	// example:
 	//
-	// ok
+	// The image content is not a question or cannot be recognized
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// Echo request ID echoed from echo request.
 	//
@@ -50,11 +50,11 @@ type CreateEduProblemSolveResponseBody struct {
 	//
 	// 098E23F7-A74C-5584-87A1-39734D5B83CE
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The type of the question resolution result. Valid values:
+	// The type of the problem-solving result. Valid values:
 	//
-	// - single: A single question.
+	// - single: Single problem.
 	//
-	// - multiple: Multiple questions.
+	// - multiple: Multiple problems.
 	//
 	// example:
 	//
@@ -165,19 +165,19 @@ func (s *CreateEduProblemSolveResponseBody) Validate() error {
 }
 
 type CreateEduProblemSolveResponseBodyItems struct {
-	// The complete question resolution content in Markdown format, including the deduction process and the final result.
+	// The complete problem-solving content in Markdown format, including the deduction process and the final result.
 	//
 	// example:
 	//
-	// {}
+	// Complete problem-solving process in Markdown format, including deduction steps and the final result
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The URL of the unique image for the current question. The URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, an empty string is returned.
+	// The URL of the unique image for the current question. This URL may be time-sensitive. If the question is not associated with an image resource and no request URL is available for fallback, this value is an empty string.
 	//
 	// example:
 	//
 	// https://xxx.jpg
 	ImageUrl *string `json:"imageUrl,omitempty" xml:"imageUrl,omitempty"`
-	// The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case in single-question scenarios, titles such as Question 1 and Question 2 are generated in the order of the questions.
+	// The question identifier. The value is the question title, such as Question 1. The server does not return a separate title field. If the downstream service does not provide a question title, which is always the case for single-question scenarios, titles such as Question 1 and Question 2 are generated in sequence.
 	//
 	// example:
 	//
@@ -185,13 +185,13 @@ type CreateEduProblemSolveResponseBodyItems struct {
 	QuestionId *string `json:"questionId,omitempty" xml:"questionId,omitempty"`
 	// The current question status. Valid values:
 	//
-	// - processing: The question is being processed.
+	// - processing: Processing.
 	//
-	// - complete: The question processing is complete.
+	// - complete: Complete.
 	//
 	// example:
 	//
-	// 200
+	// complete
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The thinking process. This field is returned only when result_type is single. It is not returned for multiple questions.
 	Thinking *CreateEduProblemSolveResponseBodyItemsThinking `json:"thinking,omitempty" xml:"thinking,omitempty" type:"Struct"`
@@ -268,13 +268,13 @@ type CreateEduProblemSolveResponseBodyItemsThinking struct {
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The thinking status. Valid values:
 	//
-	// - processing: The thinking process is in progress.
+	// - processing: Processing.
 	//
-	// - complete: The thinking process is complete.
+	// - complete: Complete.
 	//
 	// example:
 	//
-	// 200
+	// processing
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 }
 

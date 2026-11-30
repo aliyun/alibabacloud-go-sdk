@@ -20,19 +20,19 @@ type iGetEduHomeworkCorrectionResultResponseBody interface {
 }
 
 type GetEduHomeworkCorrectionResultResponseBody struct {
-	// The API status.
+	// The result code. A value of SUCCESS indicates normal processing. A specific error code indicates a failure.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business data. This field is usually empty when the task fails.
+	// The business data. This field is usually empty when the request fails.
 	//
 	// example:
 	//
 	// {
 	//
-	//   "request_id": "req-20261116-0001",
+	//   "requestId": "3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11",
 	//
 	//   "code": "SUCCESS",
 	//
@@ -40,95 +40,129 @@ type GetEduHomeworkCorrectionResultResponseBody struct {
 	//
 	//   "data": {
 	//
-	//     "task_id": "task-20261116-abc123",
+	//     "taskId": "5a77ddee890c4f3abfe95319628d45f6",
 	//
-	//     "status": "finished",
+	//     "status": "running",
 	//
-	//     "course": "math",
-	//
-	//     "dewarp_url": "https://example.com/dewarp.jpg",
+	//     "dewarpUrl": "https://cdn.example.com/dewarp/0aa71449.jpg?Expires=1789999999&Signature=...",
 	//
 	//     "angle": 0,
 	//
-	//     "render_url": "https://example.com/render.jpg",
-	//
-	//     "question_results": [
+	//     "questionResults": [
 	//
 	//       {
 	//
-	//         "question_id": "q-001",
+	//         "questionId": "bf880a1500573dc39d7ad16900e6008b",
 	//
-	//         "question_type": "choice",
+	//         "questionType": "Fill-in-the-blank question",
 	//
-	//         "question_content": "1 + 1 = ?",
+	//         "questionContent": "Calculate and fill in the blanks: 350+1=( ), 2800+30=( ).",
 	//
-	//         "question_points": [
+	//         "finish": true,
+	//
+	//         "questionPoints": [
 	//
 	//           [
 	//
-	//             {"x": 100, "y": 100},
+	//             { "x": 65, "y": 303 },
 	//
-	//             {"x": 200, "y": 100},
+	//             { "x": 464, "y": 304 },
 	//
-	//             {"x": 200, "y": 150},
+	//             { "x": 464, "y": 440 },
 	//
-	//             {"x": 100, "y": 150}
+	//             { "x": 64, "y": 440 }
 	//
 	//           ]
 	//
 	//         ],
 	//
-	//         "finish": true,
-	//
-	//         "answer_results": [
+	//         "answerResults": [
 	//
 	//           {
 	//
-	//             "check_result": "correct",
+	//             "answerPoints": [
 	//
-	//             "check_point": {"x": 150, "y": 125},
+	//               { "x": 300, "y": 330 },
 	//
-	//             "answer_points": [
+	//               { "x": 450, "y": 330 },
 	//
-	//               {"x": 120, "y": 120},
+	//               { "x": 450, "y": 400 },
 	//
-	//               {"x": 180, "y": 120},
-	//
-	//               {"x": 180, "y": 130},
-	//
-	//               {"x": 120, "y": 130}
+	//               { "x": 300, "y": 400 }
 	//
 	//             ],
 	//
-	//             "user_answer": "2",
+	//             "userAnswer": "351",
 	//
-	//             "standard_answer": "2"
+	//             "standardAnswer": "351",
+	//
+	//             "checkResult": "true",
+	//
+	//             "checkPoint": { "x": 425, "y": 350 }
+	//
+	//           },
+	//
+	//           {
+	//
+	//             "answerPoints": [
+	//
+	//               { "x": 300, "y": 330 },
+	//
+	//               { "x": 450, "y": 330 },
+	//
+	//               { "x": 450, "y": 400 },
+	//
+	//               { "x": 300, "y": 400 }
+	//
+	//             ],
+	//
+	//             "userAnswer": "283",
+	//
+	//             "standardAnswer": "2830",
+	//
+	//             "checkResult": "false",
+	//
+	//             "checkPoint": { "x": 425, "y": 390 }
 	//
 	//           }
 	//
 	//         ],
 	//
-	//         "solution": "1 + 1 = 2"
+	//         "solution": "350+1=351; 2800+30=2830."
+	//
+	//       },
+	//
+	//       {
+	//
+	//         "questionId": "9f1cad5bc12b34a69eec437060235b35",
+	//
+	//         "finish": false,
+	//
+	//         "questionPoints": [
+	//
+	//           [
+	//
+	//             { "x": 66, "y": 740 },
+	//
+	//             { "x": 465, "y": 741 },
+	//
+	//             { "x": 465, "y": 870 },
+	//
+	//             { "x": 65, "y": 870 }
+	//
+	//           ]
+	//
+	//         ]
 	//
 	//       }
 	//
-	//     ],
-	//
-	//     "usage": {
-	//
-	//       "prompt_tokens": 1000,
-	//
-	//       "completion_tokens": 200,
-	//
-	//       "total_tokens": 1200
-	//
-	//     }
+	//     ]
 	//
 	//   }
 	//
 	// }
 	Data *GetEduHomeworkCorrectionResultResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request error message.
+	// The error message. A value of success indicates a successful request. An error description indicates a failed request.
 	//
 	// example:
 	//
@@ -138,7 +172,7 @@ type GetEduHomeworkCorrectionResultResponseBody struct {
 	//
 	// example:
 	//
-	// req-20261116-0001
+	// 3f1c9a52-1e2b-4c77-9a30-8f2e1d4b0a11
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
 
@@ -196,25 +230,31 @@ func (s *GetEduHomeworkCorrectionResultResponseBody) Validate() error {
 }
 
 type GetEduHomeworkCorrectionResultResponseBodyData struct {
-	// The rotation angle of the image in the clockwise direction, in degrees.
+	// The image rotation angle in the clockwise direction, in degrees.
 	//
 	// example:
 	//
 	// 0
 	Angle *int64 `json:"angle,omitempty" xml:"angle,omitempty"`
-	// The URL of the dewarped image. If dewarp is set to false, the URL of the original image is returned.
+	// The URL of the corrected image, which serves as the baseline for all result coordinates. If dewarp is set to false, this may be the rotated original image.
 	//
 	// example:
 	//
 	// https://example.com/dewarp.jpg
 	DewarpUrl *string `json:"dewarpUrl,omitempty" xml:"dewarpUrl,omitempty"`
-	// The array of question recognition and grading results. For more information, see the following table.
+	// The question recognition and grading results.
 	QuestionResults []*GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults `json:"questionResults,omitempty" xml:"questionResults,omitempty" type:"Repeated"`
-	// The task status.
+	// The task status. Valid values:
+	//
+	// - **running**: The task is running.
+	//
+	// - **success**: The task is successful.
+	//
+	// - **failed**: The task failed.
 	//
 	// example:
 	//
-	// submitted, processing, finished, or failed
+	// running / success / failed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The unique identifier of the task.
 	//
@@ -222,6 +262,8 @@ type GetEduHomeworkCorrectionResultResponseBodyData struct {
 	//
 	// task-20261116-abc123
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+	// The token usage, returned after the task is completed.
+	Usage *GetEduHomeworkCorrectionResultResponseBodyDataUsage `json:"usage,omitempty" xml:"usage,omitempty" type:"Struct"`
 }
 
 func (s GetEduHomeworkCorrectionResultResponseBodyData) String() string {
@@ -252,6 +294,10 @@ func (s *GetEduHomeworkCorrectionResultResponseBodyData) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *GetEduHomeworkCorrectionResultResponseBodyData) GetUsage() *GetEduHomeworkCorrectionResultResponseBodyDataUsage {
+	return s.Usage
+}
+
 func (s *GetEduHomeworkCorrectionResultResponseBodyData) SetAngle(v int64) *GetEduHomeworkCorrectionResultResponseBodyData {
 	s.Angle = &v
 	return s
@@ -277,6 +323,11 @@ func (s *GetEduHomeworkCorrectionResultResponseBodyData) SetTaskId(v string) *Ge
 	return s
 }
 
+func (s *GetEduHomeworkCorrectionResultResponseBodyData) SetUsage(v *GetEduHomeworkCorrectionResultResponseBodyDataUsage) *GetEduHomeworkCorrectionResultResponseBodyData {
+	s.Usage = v
+	return s
+}
+
 func (s *GetEduHomeworkCorrectionResultResponseBodyData) Validate() error {
 	if s.QuestionResults != nil {
 		for _, item := range s.QuestionResults {
@@ -287,51 +338,56 @@ func (s *GetEduHomeworkCorrectionResultResponseBodyData) Validate() error {
 			}
 		}
 	}
+	if s.Usage != nil {
+		if err := s.Usage.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults struct {
-	// The array of answering and grading results for the question. For more information, see the following table.
+	// The answer points and grading results.
 	AnswerResults []*GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults `json:"answerResults,omitempty" xml:"answerResults,omitempty" type:"Repeated"`
-	// Indicates whether the task is finished:
+	// Specifies whether the task is completed. Valid values:
 	//
-	// - **true**: The task is finished.
+	// - **true**: The task is completed.
 	//
-	// - **false**: The task is not finished.
+	// - **false**: The task is not completed.
 	//
 	// example:
 	//
 	// true
 	Finish *bool `json:"finish,omitempty" xml:"finish,omitempty"`
-	// The text content of the question.
+	// The question content text, which can include LaTeX, line breaks, and whitespace.
 	//
 	// example:
 	//
-	// 1 + 1 = ?
+	// Calculate and fill in the blanks: 350+1=( ), 2800+30=( )
 	QuestionContent *string `json:"questionContent,omitempty" xml:"questionContent,omitempty"`
 	// The question ID.
 	//
 	// example:
 	//
-	// q-001
+	// 9f1cad5bc12b34a69eec437060235b35
 	QuestionId *string `json:"questionId,omitempty" xml:"questionId,omitempty"`
-	// The coordinate group of the question area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
+	// The coordinate group of the question area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
 	//
 	// example:
 	//
-	// `[[{"x": 120, "y": 980}, ...]]`
+	// [[{"x":65,"y":303},{"x":464,"y":304},{"x":464,"y":440},{"x":64,"y":440}]]
 	QuestionPoints [][]*GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsQuestionPoints `json:"questionPoints,omitempty" xml:"questionPoints,omitempty" type:"Repeated"`
 	// The question type.
 	//
 	// example:
 	//
-	// Multiple-choice question, applied subjective question, problem-solving question, calculation question, etc
+	// Multiple-choice question
 	QuestionType *string `json:"questionType,omitempty" xml:"questionType,omitempty"`
-	// The question analysis or solution.
+	// The question analysis and solution.
 	//
 	// example:
 	//
-	// Question analysis or solution
+	// Question analysis and solution
 	Solution *string `json:"solution,omitempty" xml:"solution,omitempty"`
 }
 
@@ -420,15 +476,29 @@ func (s *GetEduHomeworkCorrectionResultResponseBodyDataQuestionResults) Validate
 }
 
 type GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults struct {
-	// The coordinate group of the user\\"s answering area. It generally contains four vertex coordinate values, arranged in the order of top-left, top-right, bottom-right, and bottom-left, such as `[{"x": ..., "y": ...}, ...]`.
-	AnswerPoints []*GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsAnswerPoints `json:"answerPoints,omitempty" xml:"answerPoints,omitempty" type:"Repeated"`
-	// The coordinates of the grading mark point, such as `{ "x": ..., "y": ... }`.
-	CheckPoint *GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsCheckPoint `json:"checkPoint,omitempty" xml:"checkPoint,omitempty" type:"Struct"`
-	// The grading conclusion, such as `correct`, `wrong`, or `partial`.
+	// The coordinate group of the user answer area. It generally contains four vertex coordinates, arranged in the order of top-left, top-right, bottom-right, and bottom-left.
 	//
 	// example:
 	//
-	// correct
+	// [{"x":411,"y":257},{"x":572,"y":257},{"x":572,"y":293},{"x":411,"y":293}]
+	AnswerPoints []*GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsAnswerPoints `json:"answerPoints,omitempty" xml:"answerPoints,omitempty" type:"Repeated"`
+	// The coordinates of the grading mark point.
+	//
+	// example:
+	//
+	// { "x": 316, "y": 267 }
+	CheckPoint *GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResultsCheckPoint `json:"checkPoint,omitempty" xml:"checkPoint,omitempty" type:"Struct"`
+	// The grading result. Valid values:
+	//
+	// - **true**: Correct.
+	//
+	// - **false**: Incorrect.
+	//
+	// - **unknown**: Unable to determine.
+	//
+	// example:
+	//
+	// true
 	CheckResult *string `json:"checkResult,omitempty" xml:"checkResult,omitempty"`
 	// The ground truth.
 	//
@@ -436,7 +506,7 @@ type GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsAnswerResults 
 	//
 	// 120
 	StandardAnswer *string `json:"standardAnswer,omitempty" xml:"standardAnswer,omitempty"`
-	// The student\\"s answer.
+	// The student answer.
 	//
 	// example:
 	//
@@ -647,5 +717,50 @@ func (s *GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsQuestionPo
 }
 
 func (s *GetEduHomeworkCorrectionResultResponseBodyDataQuestionResultsQuestionPoints) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetEduHomeworkCorrectionResultResponseBodyDataUsage struct {
+	// The number of output tokens.
+	//
+	// example:
+	//
+	// 1024
+	CompletionTokens *int32 `json:"completionTokens,omitempty" xml:"completionTokens,omitempty"`
+	// The number of input tokens.
+	//
+	// example:
+	//
+	// 1024
+	PromptTokens *int32 `json:"promptTokens,omitempty" xml:"promptTokens,omitempty"`
+}
+
+func (s GetEduHomeworkCorrectionResultResponseBodyDataUsage) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetEduHomeworkCorrectionResultResponseBodyDataUsage) GoString() string {
+	return s.String()
+}
+
+func (s *GetEduHomeworkCorrectionResultResponseBodyDataUsage) GetCompletionTokens() *int32 {
+	return s.CompletionTokens
+}
+
+func (s *GetEduHomeworkCorrectionResultResponseBodyDataUsage) GetPromptTokens() *int32 {
+	return s.PromptTokens
+}
+
+func (s *GetEduHomeworkCorrectionResultResponseBodyDataUsage) SetCompletionTokens(v int32) *GetEduHomeworkCorrectionResultResponseBodyDataUsage {
+	s.CompletionTokens = &v
+	return s
+}
+
+func (s *GetEduHomeworkCorrectionResultResponseBodyDataUsage) SetPromptTokens(v int32) *GetEduHomeworkCorrectionResultResponseBodyDataUsage {
+	s.PromptTokens = &v
+	return s
+}
+
+func (s *GetEduHomeworkCorrectionResultResponseBodyDataUsage) Validate() error {
 	return dara.Validate(s)
 }
