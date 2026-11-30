@@ -180,11 +180,11 @@ func (s *EcomVideoRecreationRequestInput) Validate() error {
 }
 
 type EcomVideoRecreationRequestInputProductInfo struct {
-  // The product category. Example: Women\\"s clothing/Sun-protective clothing.
+  // The product category. Example: Women\"s clothing/Sun-protective clothing.
   // 
   // example:
   // 
-  // Women\\"s clothing/sun protection clothing
+  // Women\"s clothing/sun protection clothing
   Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
   // The actual product information, such as SKU, brand, color, material, size, specifications, logo, and usage instructions. This is used to constrain voiceover facts. Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+.
   // 

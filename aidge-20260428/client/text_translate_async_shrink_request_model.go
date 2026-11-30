@@ -34,7 +34,7 @@ type TextTranslateAsyncShrinkRequest struct {
 	//
 	// order-20260928-001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The name of the caller\\"s business, which represents your identity and facilitates subsequent communication. If you are an internal Alibaba team, specify this parameter based on the actual scenario, such as BU name-product or BU name-chat. If you are an external partner, specify the full name of your company. The company name must be the same as the one used when you registered your Alibaba Cloud account.
+	// The name of the caller\"s business, which represents your identity and facilitates subsequent communication. If you are an internal Alibaba team, specify this parameter based on the actual scenario, such as BU name-product or BU name-chat. If you are an external partner, specify the full name of your company. The company name must be the same as the one used when you registered your Alibaba Cloud account.
 	//
 	// example:
 	//

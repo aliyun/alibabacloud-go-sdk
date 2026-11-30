@@ -147,7 +147,7 @@ type CategoryMatchResponseBodyData struct {
 	//
 	// example:
 	//
-	// The core of the product is a cat collar with AirTag tracking functionality, which belongs to the \\"Location and Activity Trackers\\" category. The leaf node semantics precisely match its tracking function and cat-specific attributes
+	// The core of the product is a cat collar with AirTag tracking functionality, which belongs to the \"Location and Activity Trackers\" category. The leaf node semantics precisely match its tracking function and cat-specific attributes
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The usage information.
 	//

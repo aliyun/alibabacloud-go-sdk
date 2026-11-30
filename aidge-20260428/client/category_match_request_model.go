@@ -76,7 +76,7 @@ type CategoryMatchRequest struct {
 	//
 	// example:
 	//
-	// Women\\"s spring new arrival clothing
+	// Women\"s spring new arrival clothing
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

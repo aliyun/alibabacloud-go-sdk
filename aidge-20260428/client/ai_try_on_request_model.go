@@ -70,7 +70,7 @@ type AiTryOnRequest struct {
 	//
 	// example:
 	//
-	// https://example.com/model.jpg\\
+	// https://example.com/model.jpg\
 	ModelImageUrl *string `json:"ModelImageUrl,omitempty" xml:"ModelImageUrl,omitempty"`
 	// The URL of the model template image. You can specify only one image. This image provides reference identity information such as gender, skin color, age, and body type.
 	//
@@ -82,7 +82,7 @@ type AiTryOnRequest struct {
 	//
 	// https://xxxx
 	ModelTemplateUrl *string `json:"ModelTemplateUrl,omitempty" xml:"ModelTemplateUrl,omitempty"`
-	// The URL of the posture template image. You can specify only one image. This image provides a reference for the person\\"s posture.
+	// The URL of the posture template image. You can specify only one image. This image provides a reference for the person\"s posture.
 	//
 	// This parameter is required for the posture fission scenario.
 	//

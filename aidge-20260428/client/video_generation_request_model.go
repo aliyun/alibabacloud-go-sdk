@@ -22,7 +22,7 @@ type VideoGenerationRequest struct {
 	//
 	// This parameter is required.
 	Input *VideoGenerationRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The intent parameters. Currently unavailable.
+	// The intent parameters. This parameter is currently unavailable.
 	Intent *VideoGenerationRequestIntent `json:"Intent,omitempty" xml:"Intent,omitempty" type:"Struct"`
 	// The output parameters.
 	//
@@ -93,17 +93,29 @@ type VideoGenerationRequestInput struct {
 	//
 	// {}
 	Extra map[string]interface{} `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The list of product image URLs (1 to 8 images), which must be accessible over the Internet.
+	// The list of product image URLs (1 to 8 images). The URLs must be accessible over the Internet.
 	//
 	// This parameter is required.
 	Images []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
-	// The product title. Only the first 60 characters are used.
+	// The 360-degree video camera movement mode. This parameter is optional and valid only when Intent.Goal is set to camera_motion. Valid values:
+	//
+	// - model-spin: model self-rotation.
+	//
+	// - camera-orbit: 360° camera orbit.
+	//
+	// If this parameter is not specified, two videos are generated simultaneously: one for model self-rotation and one for camera orbit, with each video lasting 5 seconds.
+	//
+	// example:
+	//
+	// model-spin
+	OrbitProfile *string `json:"OrbitProfile,omitempty" xml:"OrbitProfile,omitempty"`
+	// The product title. A maximum of the first 60 characters are captured.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 2026 New Slimming Women\\"s Summer Dress with Mid-Length Design, High-Quality Waist Definition for a Slender Look
+	// 2026 New Slimming Women\"s Summer Dress with Mid-Length Design, High-Quality Waist Definition for a Slender Look
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -127,6 +139,10 @@ func (s *VideoGenerationRequestInput) GetImages() []*string {
 	return s.Images
 }
 
+func (s *VideoGenerationRequestInput) GetOrbitProfile() *string {
+	return s.OrbitProfile
+}
+
 func (s *VideoGenerationRequestInput) GetTitle() *string {
 	return s.Title
 }
@@ -143,6 +159,11 @@ func (s *VideoGenerationRequestInput) SetExtra(v map[string]interface{}) *VideoG
 
 func (s *VideoGenerationRequestInput) SetImages(v []*string) *VideoGenerationRequestInput {
 	s.Images = v
+	return s
+}
+
+func (s *VideoGenerationRequestInput) SetOrbitProfile(v string) *VideoGenerationRequestInput {
+	s.OrbitProfile = &v
 	return s
 }
 
@@ -165,7 +186,7 @@ func (s *VideoGenerationRequestInput) Validate() error {
 }
 
 type VideoGenerationRequestInputAssetBindings struct {
-	// The asset index, such as 0, 1, 2, or 3, which must be consistent with the index of the image URL.
+	// The asset index, such as 0, 1, 2, or 3. The index must be consistent with the number of the image URL.
 	//
 	// example:
 	//
@@ -173,31 +194,31 @@ type VideoGenerationRequestInputAssetBindings struct {
 	AssetIndex *int32 `json:"AssetIndex,omitempty" xml:"AssetIndex,omitempty"`
 	// The description of the image. Examples:
 	//
-	// 1. Description for look_reference: front full-body try-on reference image of the person.
+	// 1. Description for look_reference: front full-body outfit reference image of the person.
 	//
-	// 2. Description for scene_reference: specified apparel showcase scene.
+	// 2. Description for scene_reference: specified apparel display scene.
 	//
 	// 3. Description for garment_reference:
 	//
-	// - Front view of the top.
+	// ● Front of the top.
 	//
-	// - Back view of the bottom.
+	// ● Back of the bottom.
 	//
-	// - Side view of the shoes.
+	// ● Side of the shoes.
 	//
 	// example:
 	//
-	// Front full-body try-on reference image of the person
+	// Front full-body outfit reference image of the person
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The asset slot. Select one of the following three values: look_reference, scene_reference, or garment_reference.
+	// The asset usage. Select one of the following three values: look_reference, scene_reference, or garment_reference.
 	//
 	// Description:
 	//
-	// - look_reference: corresponds to the full-body try-on effect image of the person (overall visual).
+	// look_reference: corresponds to the full outfit effect image of the person wearing the clothes (overall visual).
 	//
-	// - scene_reference: corresponds to the scene reference image (usually the cover main image).
+	// scene_reference: corresponds to the scene reference image (usually the cover main image).
 	//
-	// - garment_reference: corresponds to all product detail images (including front, back, and side views of clothes, shoes, skirts, and other partial close-ups).
+	// garment_reference: corresponds to all product detail images (including partial close-ups such as the front, back, and side of clothes, shoes, and skirts).
 	//
 	// example:
 	//
@@ -245,7 +266,7 @@ func (s *VideoGenerationRequestInputAssetBindings) Validate() error {
 }
 
 type VideoGenerationRequestIntent struct {
-	// The placement channel.
+	// The delivery channel.
 	//
 	// example:
 	//
@@ -253,11 +274,11 @@ type VideoGenerationRequestIntent struct {
 	Channel *string `json:"Channel,omitempty" xml:"Channel,omitempty"`
 	// The business goal. Valid values:
 	//
-	// - camera_motion: camera movement mode. Generates the video based on a fixed 360° camera movement logic.
+	// - camera_motion: 360-degree display mode. Supports model self-rotation and camera orbit. You can use Input.OrbitProfile to select the generation method.
 	//
-	// - scripted_video: scripted mode. Generates the video based on the provided script or prompt.
+	// - scripted_video: scripted mode. You provide a script or prompt, and the system generates the video according to the script.
 	//
-	// - auto_video: scriptless mode. Automatically plans the script and generates the video without a provided script.
+	// - auto_video: scriptless mode. You do not provide a script, and the system automatically plans the script and generates the video.
 	//
 	// example:
 	//
@@ -269,11 +290,11 @@ type VideoGenerationRequestIntent struct {
 	//
 	// 【2. Shot Breakdown】
 	//
-	// [0-1s]【Eye-level close-up, static camera】Summer commute trousers folded on a clean tabletop; one corner is quickly unfolded to reveal the solid-color fabric and crisp crease line. The frame focuses on the trouser leg\\"s surface smoothness and sharp appearance. [BGM/SFX: Upbeat, crisp commute-vibe background music begins]
+	// [0-1s]【Eye-level close-up, static camera】Summer commute trousers folded on a clean tabletop; one corner is quickly unfolded to reveal the solid-color fabric and crisp crease line. The frame focuses on the trouser leg\"s surface smoothness and sharp appearance. [BGM/SFX: Upbeat, crisp commute-vibe background music begins]
 	//
 	// [1-2s]【Low-angle mid-shot, static camera】The full pair of trousers hangs freely in the air with a slight swing, showcasing the natural drape of the lightweight fabric and the complete straight-leg silhouette, then returns to a still, hanging state.
 	//
-	// [2-3s]【Eye-level mid-shot, static camera】A commute-styled model stands in a fitting area, holding the folded trousers at waist level with both hands, performing one up-and-down sizing gesture before holding them steady, displaying the overall proportions of the trousers in their folded state and the expected fit. [[Voiceover]: Who says wearing trousers in summer has to be stuffy? Most likely you just haven\\"t picked the right pair.]
+	// [2-3s]【Eye-level mid-shot, static camera】A commute-styled model stands in a fitting area, holding the folded trousers at waist level with both hands, performing one up-and-down sizing gesture before holding them steady, displaying the overall proportions of the trousers in their folded state and the expected fit. [[Voiceover]: Who says wearing trousers in summer has to be stuffy? Most likely you just haven\"t picked the right pair.]
 	//
 	// [3-5s]【Eye-level full shot, slight pullback】The commute-styled model, now wearing the trousers paired with a clean commute top, takes two steps forward in a modern office building corridor, dynamically showcasing the front straight-leg silhouette, trouser leg lines, and commute outfit coordination.
 	//
@@ -285,7 +306,7 @@ type VideoGenerationRequestIntent struct {
 	//
 	// [11-13s]【Eye-level close-up, static camera】The commute-styled model gently lifts the fabric on both sides of the thigh with both hands, then raises one knee with a slight lateral turn before returning to a natural stance, demonstrating the actual range of motion during knee-lift and side-turn, as well as how the straight-leg trouser recovers after the foot lands.
 	//
-	// [13-15s]【Eye-level close-up, static camera】The commute-styled model enters the frame from the rear side, places one hand in the back pocket, then lightly traces along the back pocket edge and rear waist seam, showcasing the back pocket contour, pocket opening edge, and rear waist seam details up close. [[Voiceover]: If you\\"re always on the move, there\\"s room for knee lifts and side turns — commuting just got easier.]
+	// [13-15s]【Eye-level close-up, static camera】The commute-styled model enters the frame from the rear side, places one hand in the back pocket, then lightly traces along the back pocket edge and rear waist seam, showcasing the back pocket contour, pocket opening edge, and rear waist seam details up close. [[Voiceover]: If you\"re always on the move, there\"s room for knee lifts and side turns — commuting just got easier.]
 	//
 	// [15-17s]【Eye-level mid-shot, static camera】The commute-styled model faces away to display the rear silhouette of the trousers, hands naturally in pockets with a slight weight shift, then turns slightly to an angled side view so both the rear and lateral trouser lines are visible, fully presenting the rear cut and the overall line from hip and thigh down to the hem.
 	//
@@ -337,7 +358,7 @@ func (s *VideoGenerationRequestIntent) Validate() error {
 }
 
 type VideoGenerationRequestOutput struct {
-	// The video duration, which varies based on Intent.goal: auto_video supports 5 to 15 seconds, scripted_video supports 5 to 30 seconds, and camera_motion generates a fixed 10-second video and returns two 5-second videos.
+	// The video duration in seconds, which varies based on Intent.Goal. auto_video supports 5 to 15 seconds, and scripted_video supports 5 to 30 seconds. In camera_motion mode, effects for other durations cannot be guaranteed. Therefore, the video duration is not adjusted based on user input. The default duration of 5 seconds per stream is used, and no error is reported for this. If a single stream is selected through Input.OrbitProfile, one 5-second video is generated. If this parameter is not specified, two 5-second videos are generated, totaling 10 seconds, and they are not spliced into a single video.
 	//
 	// This parameter is required.
 	//
@@ -353,7 +374,7 @@ type VideoGenerationRequestOutput struct {
 	//
 	// 1080p
 	Quality *string `json:"Quality,omitempty" xml:"Quality,omitempty"`
-	// The aspect ratio, which varies based on Intent.goal: auto_video and scripted_video only support 9:16, and camera_motion only supports 3:4.
+	// The aspect ratio, which varies based on Intent.Goal. auto_video and scripted_video support only 9:16. camera_motion does not use this field to specify the aspect ratio. The output ratio follows the main image of the person, and no error is reported if the requested ratio differs from the recommended ratio. Upload a 3:4 main image of the person. Other ratios such as 9:16 cannot guarantee the effect and are not recommended.
 	//
 	// example:
 	//

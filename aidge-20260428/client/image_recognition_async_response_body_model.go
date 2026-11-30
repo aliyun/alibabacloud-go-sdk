@@ -30,7 +30,7 @@ type ImageRecognitionAsyncResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data structure.
 	Data *ImageRecognitionAsyncResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message, such as \\"The parameter contains sensitive information. Try another input.\\"
+	// The error message, such as \"The parameter contains sensitive information. Try another input.\"
 	//
 	// example:
 	//

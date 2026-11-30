@@ -22,7 +22,7 @@ type iVideoGenerationResponseBody interface {
 }
 
 type VideoGenerationResponseBody struct {
-	// The response code. This parameter is not returned for successful calls. A value of success indicates a successful call, and a value of failed indicates a failed call.
+	// The response code. A value of success indicates that the call is successful, and a value of failed indicates that the call fails.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type VideoGenerationResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The struct information of the returned result.
 	Data *VideoGenerationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The return message. This parameter is not returned for successful calls. An error message is returned when the call fails.
+	// The returned message. An error message is returned when the call fails.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ type VideoGenerationResponseBodyData struct {
 	//
 	// 778fa8bd21804828a5d147050e30edac
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The metering and usage information.
+	// The metering and usage information. For the camera_motion mode, ProcessedVideoDurationSeconds indicates the total duration of the actually generated video: 5 seconds when a single stream is successfully generated, and 10 seconds when both streams are successfully generated. It is not calculated based on the value of Output.Duration in the request.
 	//
 	// example:
 	//

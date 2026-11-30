@@ -296,9 +296,9 @@ type CategoryAttributeMatchResponseBodyDataAttributes struct {
 	//
 	// a_reason
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The list of selected attribute value texts, such as ["iOS","Android"\\].
+	// The list of selected attribute value texts, such as ["iOS","Android"\].
 	SelectedValues []*string `json:"SelectedValues,omitempty" xml:"SelectedValues,omitempty" type:"Repeated"`
-	// The list of selected attribute value IDs, such as [30127,30128\\].
+	// The list of selected attribute value IDs, such as [30127,30128\].
 	//
 	// example:
 	//

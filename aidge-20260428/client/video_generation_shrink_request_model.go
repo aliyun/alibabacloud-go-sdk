@@ -22,7 +22,7 @@ type VideoGenerationShrinkRequest struct {
 	//
 	// This parameter is required.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The intent parameters. Currently unavailable.
+	// The intent parameters. This parameter is currently unavailable.
 	IntentShrink *string `json:"Intent,omitempty" xml:"Intent,omitempty"`
 	// The output parameters.
 	//

@@ -82,7 +82,7 @@ type CategoryAttributeMatchShrinkRequest struct {
 	//
 	// example:
 	//
-	// Women\\"s spring new clothing
+	// Women\"s spring new clothing
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
