@@ -92,11 +92,19 @@ func (s *VerifyActivityAdmissionResponseBody) Validate() error {
 }
 
 type VerifyActivityAdmissionResponseBodyData struct {
-	ActivityId         *int64    `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
-	ActivityName       *string   `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
-	Address            *string   `json:"Address,omitempty" xml:"Address,omitempty"`
-	AdmissionDate      *string   `json:"AdmissionDate,omitempty" xml:"AdmissionDate,omitempty"`
-	AllowedDates       []*string `json:"AllowedDates,omitempty" xml:"AllowedDates,omitempty" type:"Repeated"`
+	ActivityId    *int64    `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
+	ActivityName  *string   `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
+	Address       *string   `json:"Address,omitempty" xml:"Address,omitempty"`
+	AdmissionDate *string   `json:"AdmissionDate,omitempty" xml:"AdmissionDate,omitempty"`
+	AllowedDates  []*string `json:"AllowedDates,omitempty" xml:"AllowedDates,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 定邀-现场嘉宾
+	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
+	// example:
+	//
+	// ["VIP", "思辨场"]
+	CustomerLabels     []*string `json:"CustomerLabels,omitempty" xml:"CustomerLabels,omitempty" type:"Repeated"`
 	Decision           *string   `json:"Decision,omitempty" xml:"Decision,omitempty"`
 	EndTime            *string   `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	MaskedIdCardNo     *string   `json:"MaskedIdCardNo,omitempty" xml:"MaskedIdCardNo,omitempty"`
@@ -133,6 +141,14 @@ func (s *VerifyActivityAdmissionResponseBodyData) GetAdmissionDate() *string {
 
 func (s *VerifyActivityAdmissionResponseBodyData) GetAllowedDates() []*string {
 	return s.AllowedDates
+}
+
+func (s *VerifyActivityAdmissionResponseBodyData) GetChannelName() *string {
+	return s.ChannelName
+}
+
+func (s *VerifyActivityAdmissionResponseBodyData) GetCustomerLabels() []*string {
+	return s.CustomerLabels
 }
 
 func (s *VerifyActivityAdmissionResponseBodyData) GetDecision() *string {
@@ -189,6 +205,16 @@ func (s *VerifyActivityAdmissionResponseBodyData) SetAdmissionDate(v string) *Ve
 
 func (s *VerifyActivityAdmissionResponseBodyData) SetAllowedDates(v []*string) *VerifyActivityAdmissionResponseBodyData {
 	s.AllowedDates = v
+	return s
+}
+
+func (s *VerifyActivityAdmissionResponseBodyData) SetChannelName(v string) *VerifyActivityAdmissionResponseBodyData {
+	s.ChannelName = &v
+	return s
+}
+
+func (s *VerifyActivityAdmissionResponseBodyData) SetCustomerLabels(v []*string) *VerifyActivityAdmissionResponseBodyData {
+	s.CustomerLabels = v
 	return s
 }
 

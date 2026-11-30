@@ -120,16 +120,22 @@ func (s *QueryAllActivityInfoResponseBody) Validate() error {
 }
 
 type QueryAllActivityInfoResponseBodyData struct {
-	ActivityId    *int64  `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
-	ChannelName   *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	CompanyName   *string `json:"CompanyName,omitempty" xml:"CompanyName,omitempty"`
-	CustomerName  *string `json:"CustomerName,omitempty" xml:"CustomerName,omitempty"`
-	Email         *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	Id            *int64  `json:"Id,omitempty" xml:"Id,omitempty"`
-	IsVipCustomer *string `json:"IsVipCustomer,omitempty" xml:"IsVipCustomer,omitempty"`
-	Mobile        *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
-	QRCode        *string `json:"QRCode,omitempty" xml:"QRCode,omitempty"`
-	ReportFields  *string `json:"ReportFields,omitempty" xml:"ReportFields,omitempty"`
+	ActivityId  *int64  `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
+	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
+	CompanyName *string `json:"CompanyName,omitempty" xml:"CompanyName,omitempty"`
+	// 返回当前报名实际关联的有效标签。无标签时为空数组。
+	//
+	// example:
+	//
+	// ["VIP", "思辨场"]
+	CustomerLabels []*string `json:"CustomerLabels,omitempty" xml:"CustomerLabels,omitempty" type:"Repeated"`
+	CustomerName   *string   `json:"CustomerName,omitempty" xml:"CustomerName,omitempty"`
+	Email          *string   `json:"Email,omitempty" xml:"Email,omitempty"`
+	Id             *int64    `json:"Id,omitempty" xml:"Id,omitempty"`
+	IsVipCustomer  *string   `json:"IsVipCustomer,omitempty" xml:"IsVipCustomer,omitempty"`
+	Mobile         *string   `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
+	QRCode         *string   `json:"QRCode,omitempty" xml:"QRCode,omitempty"`
+	ReportFields   *string   `json:"ReportFields,omitempty" xml:"ReportFields,omitempty"`
 }
 
 func (s QueryAllActivityInfoResponseBodyData) String() string {
@@ -150,6 +156,10 @@ func (s *QueryAllActivityInfoResponseBodyData) GetChannelName() *string {
 
 func (s *QueryAllActivityInfoResponseBodyData) GetCompanyName() *string {
 	return s.CompanyName
+}
+
+func (s *QueryAllActivityInfoResponseBodyData) GetCustomerLabels() []*string {
+	return s.CustomerLabels
 }
 
 func (s *QueryAllActivityInfoResponseBodyData) GetCustomerName() *string {
@@ -192,6 +202,11 @@ func (s *QueryAllActivityInfoResponseBodyData) SetChannelName(v string) *QueryAl
 
 func (s *QueryAllActivityInfoResponseBodyData) SetCompanyName(v string) *QueryAllActivityInfoResponseBodyData {
 	s.CompanyName = &v
+	return s
+}
+
+func (s *QueryAllActivityInfoResponseBodyData) SetCustomerLabels(v []*string) *QueryAllActivityInfoResponseBodyData {
+	s.CustomerLabels = v
 	return s
 }
 
