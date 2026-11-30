@@ -20,10 +20,22 @@ type iAsyncDraftValidateResult interface {
 }
 
 type AsyncDraftValidateResult struct {
+	// The detailed results of the deep check for the job draft.
 	DraftValidationDetail *DraftValidationDetail `json:"draftValidationDetail,omitempty" xml:"draftValidationDetail,omitempty"`
-	Message               *string                `json:"message,omitempty" xml:"message,omitempty"`
-	Success               *bool                  `json:"success,omitempty" xml:"success,omitempty"`
-	TicketStatus          *string                `json:"ticketStatus,omitempty" xml:"ticketStatus,omitempty"`
+	// The result message of the deep check for the job draft.
+	//
+	// example:
+	//
+	// Validation error: SQL validate failed
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// Indicates whether the deep check for the job draft was successful.
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+	// The status of the asynchronous check task.
+	//
+	// example:
+	//
+	// FINISHED
+	TicketStatus *string `json:"ticketStatus,omitempty" xml:"ticketStatus,omitempty"`
 }
 
 func (s AsyncDraftValidateResult) String() string {

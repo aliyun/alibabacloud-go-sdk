@@ -30,33 +30,33 @@ type iGetEventsResponseBody interface {
 }
 
 type GetEventsResponseBody struct {
-	// A list of runtime events matching the filter criteria. Returned only when the request is successful (`success` is `true`).
+	// The list of jobs that meet the conditions. This parameter is returned only when the success parameter is set to true.
 	Data []*Event `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The business error code. Returned only when the request fails (that is, `success` is `false`).
+	// The error code. This parameter is returned only when the success parameter is set to false.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The business error message. Returned only when the request fails (that is, `success` is `false`).
+	// The error message. This parameter is returned only when the success parameter is set to false.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code. This field always returns `200`. To confirm the request\\"s success, check the `success` parameter.
+	// The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The page number of the returned page.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// The number of entries on this page.
+	// The number of elements on the requested page.
 	//
 	// example:
 	//
@@ -68,13 +68,13 @@ type GetEventsResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the business request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of entries that match the query.
+	// The total number of elements that meet the query conditions.
 	//
 	// example:
 	//

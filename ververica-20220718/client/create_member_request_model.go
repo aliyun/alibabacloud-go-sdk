@@ -14,7 +14,7 @@ type iCreateMemberRequest interface {
 }
 
 type CreateMemberRequest struct {
-	// The mappings between the ID and permissions of the member.
+	// The mapping between member accounts and permissions.
 	Body *Member `json:"body,omitempty" xml:"body,omitempty"`
 }
 

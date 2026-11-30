@@ -38,8 +38,13 @@ type JobDiagnosis struct {
 	//
 	// 1740389560871
 	DiagnoseTime *int64 `json:"diagnoseTime,omitempty" xml:"diagnoseTime,omitempty"`
-	HealthScore  *int32 `json:"healthScore,omitempty" xml:"healthScore,omitempty"`
-	// The namespace.
+	// The health score. Valid values: 0 to 100 when not null.
+	//
+	// example:
+	//
+	// 100
+	HealthScore *int32 `json:"healthScore,omitempty" xml:"healthScore,omitempty"`
+	// The project namespace.
 	//
 	// example:
 	//

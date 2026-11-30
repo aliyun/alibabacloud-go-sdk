@@ -24,25 +24,27 @@ type iDeleteCustomConnectorResponseBody interface {
 }
 
 type DeleteCustomConnectorResponseBody struct {
-	// If the value of success was true, a list of deployments in which custom connectors were deleted was returned. If the value of success was false, a null value was returned.
+	// If success is true, a list of jobs that meet the conditions is returned. If success is false, an empty value is returned.
 	Data []*TableMeta `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - If the value of success was false, an error code was returned.
+	// - If success is false, a business error code is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - If success is false, a business error message is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type DeleteCustomConnectorResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

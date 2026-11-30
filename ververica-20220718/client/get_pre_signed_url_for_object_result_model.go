@@ -16,7 +16,17 @@ type iGetPreSignedUrlForObjectResult interface {
 }
 
 type GetPreSignedUrlForObjectResult struct {
-	JarUrl       *string `json:"jarUrl,omitempty" xml:"jarUrl,omitempty"`
+	// The JAR storage path.
+	//
+	// example:
+	//
+	// oss://bucket/udfCollection.jar
+	JarUrl *string `json:"jarUrl,omitempty" xml:"jarUrl,omitempty"`
+	// The presigned URL.
+	//
+	// example:
+	//
+	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.jar?OSSAccessKeyId=LTAI5tDemo****Key1234&Expires=1794225600&Signature=demo****signature
 	PreSignedUrl *string `json:"preSignedUrl,omitempty" xml:"preSignedUrl,omitempty"`
 }
 

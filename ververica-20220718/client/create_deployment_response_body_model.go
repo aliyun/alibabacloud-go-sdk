@@ -24,27 +24,33 @@ type iCreateDeploymentResponseBody interface {
 }
 
 type CreateDeploymentResponseBody struct {
-	// - If the value of success was true, the deployment that you created was returned.
+	// The response data.
 	//
-	// - If the value of success was false, a null value was returned.
+	// - If success is true, the created job information is returned.
+	//
+	// - If success is false, an empty value is returned.
 	Data *Deployment `json:"data,omitempty" xml:"data,omitempty"`
-	// - If the value of success was false, an error code was returned.
+	// The error code.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is false, the business error code is returned.
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
-	// ""
+	// "400"
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// The error message.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is false, the business error message is returned.
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
-	// ""
+	// "password wrong"
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The value was fixed to 200.
+	// The business status code, which is fixed to 200. The success field indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -56,7 +62,7 @@ type CreateDeploymentResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

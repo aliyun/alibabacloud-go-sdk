@@ -17,7 +17,7 @@ type iChatAiAgentHeaders interface {
 
 type ChatAiAgentHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The workspace.
+	// The workspace ID.
 	//
 	// This parameter is required.
 	//

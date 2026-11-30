@@ -24,12 +24,42 @@ type iNodeExecutionStatusDTO interface {
 }
 
 type NodeExecutionStatusDTO struct {
+	// The ID of the execution instance for the workflow node.
+	//
+	// example:
+	//
+	// 00112233-4455-4677-8899-aabbccddeeff
 	ExecutionId *string `json:"executionId,omitempty" xml:"executionId,omitempty"`
-	Namespace   *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	ResourceId  *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	Status      *string `json:"status,omitempty" xml:"status,omitempty"`
-	Type        *string `json:"type,omitempty" xml:"type,omitempty"`
-	Workspace   *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
+	// The name of the project workspace.
+	//
+	// example:
+	//
+	// test-flink-bigdata-default
+	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
+	// The ID of the resource associated with the workflow node.
+	//
+	// example:
+	//
+	// 5a27a3aa-c5b9-4dc1-8c86-be57d2d6****
+	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
+	// The execution status of the workflow node.
+	//
+	// example:
+	//
+	// SUCCESS
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The type of the workflow node.
+	//
+	// example:
+	//
+	// MATERIALIZED_TABLE
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The workspace ID.
+	//
+	// example:
+	//
+	// 710d6a64d8****
+	Workspace *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
 }
 
 func (s NodeExecutionStatusDTO) String() string {

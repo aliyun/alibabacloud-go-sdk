@@ -16,7 +16,7 @@ type iBatchResourceSetting interface {
 }
 
 type BatchResourceSetting struct {
-	// The resource parameters in basic mode.
+	// The basic mode resource settings.
 	BasicResourceSetting *BasicResourceSetting `json:"basicResourceSetting,omitempty" xml:"basicResourceSetting,omitempty"`
 	// The maximum number of slots.
 	//

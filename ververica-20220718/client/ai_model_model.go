@@ -22,13 +22,32 @@ type iAiModel interface {
 }
 
 type AiModel struct {
-	Comment     *string `json:"comment,omitempty" xml:"comment,omitempty"`
+	// The comment on the AI model.
+	//
+	// example:
+	//
+	// Order prediction model
+	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
+	// The input data structure of the AI model.
 	InputSchema *Schema `json:"inputSchema,omitempty" xml:"inputSchema,omitempty"`
+	// The name of the AI model.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// order_prediction
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The configuration items of the AI model.
+	//
 	// This parameter is required.
-	Options      map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
-	OutputSchema *Schema            `json:"outputSchema,omitempty" xml:"outputSchema,omitempty"`
+	//
+	// example:
+	//
+	// {"key":"value"}
+	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
+	// The output data structure of the AI model.
+	OutputSchema *Schema `json:"outputSchema,omitempty" xml:"outputSchema,omitempty"`
 }
 
 func (s AiModel) String() string {

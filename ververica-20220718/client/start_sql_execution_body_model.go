@@ -19,10 +19,22 @@ type iStartSqlExecutionBody interface {
 
 type StartSqlExecutionBody struct {
 	// The execution description.
+	//
+	// example:
+	//
+	// Order data query
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the associated query script. This is a required parameter. It provides the execution environment configuration (Session Cluster, Flink configuration, etc.) and also serves as the parentResourceId for deduplication.
+	// The ID of the associated query script. This is a required parameter that provides execution environment configurations, such as Session Cluster and Flink configurations, and serves as the parentResourceId for deduplication.
+	//
+	// example:
+	//
+	// sql-f-abc123xyz
 	SqlFileId *string `json:"sqlFileId,omitempty" xml:"sqlFileId,omitempty"`
-	// The SQL script content to execute.
+	// The content of the SQL script to execute.
+	//
+	// example:
+	//
+	// SELECT 	- FROM orders;
 	SqlScript *string `json:"sqlScript,omitempty" xml:"sqlScript,omitempty"`
 }
 

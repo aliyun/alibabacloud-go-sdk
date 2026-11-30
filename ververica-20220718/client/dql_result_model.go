@@ -18,9 +18,16 @@ type iDqlResult interface {
 }
 
 type DqlResult struct {
-	StatementIndex      *int32               `json:"statementIndex,omitempty" xml:"statementIndex,omitempty"`
+	// The index of the corresponding SQL statement.
+	//
+	// example:
+	//
+	// 0
+	StatementIndex *int32 `json:"statementIndex,omitempty" xml:"statementIndex,omitempty"`
+	// The preview submission result.
 	SubmitPreviewResult *SubmitPreviewResult `json:"submitPreviewResult,omitempty" xml:"submitPreviewResult,omitempty"`
-	TableResults        []*TableResult       `json:"tableResults,omitempty" xml:"tableResults,omitempty" type:"Repeated"`
+	// The list of table query results.
+	TableResults []*TableResult `json:"tableResults,omitempty" xml:"tableResults,omitempty" type:"Repeated"`
 }
 
 func (s DqlResult) String() string {

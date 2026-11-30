@@ -14,7 +14,7 @@ type iGetDatabasesRequest interface {
 }
 
 type GetDatabasesRequest struct {
-	// The database name. If this parameter is left empty, information about all databases is returned.
+	// The database name. If this parameter is left empty, the information of all databases is returned.
 	//
 	// example:
 	//

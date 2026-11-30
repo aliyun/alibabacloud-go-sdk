@@ -14,7 +14,7 @@ type iCreateDeploymentRequest interface {
 }
 
 type CreateDeploymentRequest struct {
-	// The content of the deployment.
+	// The deployment content.
 	//
 	// This parameter is required.
 	Body *Deployment `json:"body,omitempty" xml:"body,omitempty"`

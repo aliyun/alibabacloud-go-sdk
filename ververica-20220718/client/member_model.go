@@ -16,7 +16,7 @@ type iMember interface {
 }
 
 type Member struct {
-	// The member ID.
+	// The member UID.
 	//
 	// This parameter is required.
 	//
@@ -24,19 +24,11 @@ type Member struct {
 	//
 	// user: 181319557522****
 	Member *string `json:"member,omitempty" xml:"member,omitempty"`
-	// The role of the member.
-	//
-	// Valid values:
-	//
-	// 	- EDITOR
-	//
-	// 	- VIEWER
-	//
-	// 	- ADMIN
+	// The member role.
 	//
 	// example:
 	//
-	// VIEWER
+	// viewer
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
 }
 

@@ -24,21 +24,21 @@ type iGetDeploymentsByLabelResponseBody interface {
 }
 
 type GetDeploymentsByLabelResponseBody struct {
-	// The details of the deployed jobs.
+	// The data structure that describes a complete deployed job.
 	Data []*Deployment `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The error code. This parameter is returned only if the request fails.
+	// The business error code. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is returned only if the request fails.
+	// The business error message. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 is returned for a successful request. To determine whether an API call is successful, check the \\`success\\` parameter.
+	// The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetDeploymentsByLabelResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

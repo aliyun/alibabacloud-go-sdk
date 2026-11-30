@@ -16,8 +16,18 @@ type iDraftMetaInfoErrorDetail interface {
 }
 
 type DraftMetaInfoErrorDetail struct {
+	// The error message of the metadata validation.
+	//
+	// example:
+	//
+	// Job draft metadata validation failed
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	Reason  *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	// The reason for the metadata validation failure.
+	//
+	// example:
+	//
+	// SQL语句引用的表不存在。
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
 }
 
 func (s DraftMetaInfoErrorDetail) String() string {

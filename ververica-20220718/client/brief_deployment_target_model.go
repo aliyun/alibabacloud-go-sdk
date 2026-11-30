@@ -22,11 +22,15 @@ type BriefDeploymentTarget struct {
 	//
 	// PER_JOB
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The name of the queue used for the deployment.
+	// The name.
+	//
+	// - perjob type: Use the deployment target name, which can be obtained by calling the ListDeploymentTargets operation.
+	//
+	// - session type: Use the session cluster name.
 	//
 	// example:
 	//
-	// vvp-workload
+	// default-queue
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 }
 

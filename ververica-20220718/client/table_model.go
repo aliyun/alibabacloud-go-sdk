@@ -30,10 +30,15 @@ type Table struct {
 	//
 	// example:
 	//
-	// 测试订单表
-	Comment  *string            `json:"comment,omitempty" xml:"comment,omitempty"`
+	// Test order table
+	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
+	// The table metadata.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	Metadata map[string]*string `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// This parameter is required.
 	//
@@ -41,13 +46,27 @@ type Table struct {
 	//
 	// order-test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The partition key column.
+	// The partition keys.
 	PartitionKeys []*string `json:"partitionKeys,omitempty" xml:"partitionKeys,omitempty" type:"Repeated"`
-	// The parameter configurations of the table.
+	// The table parameter settings.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	Properties map[string]interface{} `json:"properties,omitempty" xml:"properties,omitempty"`
-	// The schema information about the table.
+	// The table schema information.
 	Schema *Schema `json:"schema,omitempty" xml:"schema,omitempty"`
+	// TABLE;
+	//
+	//   MATERIALIZED_TABLE;
+	//
+	//   VIEW;
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// TABLE
 	TableType *string `json:"tableType,omitempty" xml:"tableType,omitempty"`
 }
 

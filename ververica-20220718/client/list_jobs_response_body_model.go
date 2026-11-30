@@ -32,58 +32,65 @@ type iListJobsResponseBody interface {
 }
 
 type ListJobsResponseBody struct {
+	// The details of the access denial. This parameter is returned only when the user does not have the required permissions.
+	//
+	// example:
+	//
+	// ""
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
-	// - An array of job instances for a successful request (when `success` is `true`).
+	// - If success is true, the information of all instances that meet the conditions is returned.
 	//
-	// - An empty array for a failed request (when `success` is `false`).
+	// - If success is false, null is returned.
 	Data []*Job `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - The error code for a failed request (when `success` is `false`).
+	// - If success is false, the error code is returned.
 	//
-	// - An empty string if the request is successful (when `success` is `true`).
+	//
+	//
+	// - If success is true, null is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - The error message for a failed request (when `success` is `false`).
+	// - If success is false, the error message is returned.
 	//
-	// - An empty string if the request is successful (when `success` is `true`).
+	// - If success is true, null is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// A fixed value of 200.
+	// The HTTP status code. Fixed value: 200.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The page number of the returned results.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// The number of entries returned on the current page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of entries that match the query.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//

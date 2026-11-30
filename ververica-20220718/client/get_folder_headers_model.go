@@ -17,7 +17,7 @@ type iGetFolderHeaders interface {
 
 type GetFolderHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The workspace ID.
+	// The workspace ID. You can view the ID by clicking **More*	- > **Workspace Details*	- for the target workspace in the Realtime Compute console, or call the ListEditableNamespace operation to query project workspaces where you have edit permissions. The returned parameter is WorkspaceId.
 	//
 	// This parameter is required.
 	//

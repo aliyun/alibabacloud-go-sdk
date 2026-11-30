@@ -24,21 +24,21 @@ type iDeleteDeploymentTargetResponseBody interface {
 }
 
 type DeleteDeploymentTargetResponseBody struct {
-	// This data structure represents the deleted deployment target.
+	// The data structure that represents the deleted deployment target.
 	Data *DeploymentTarget `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code. This parameter is returned when success is false. If success is true, this parameter is empty.
+	// The error code. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is returned when success is false. If success is true, this parameter is empty.
+	// The error message. This parameter is not empty when the success parameter is set to false, and is empty when the success parameter is set to true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code. The value is always 200. Use the success parameter to determine if the request was successful.
+	// The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DeleteDeploymentTargetResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

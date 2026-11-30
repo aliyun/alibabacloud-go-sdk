@@ -24,31 +24,33 @@ type iFlinkApiProxyResponseBody interface {
 }
 
 type FlinkApiProxyResponseBody struct {
-	// - If the value of success was true, the result of the proxy request was returned.
+	// - If the success parameter is set to true, the result of the proxy request is returned.
 	//
-	// - If the value of success was false, a null value was returned.
+	// - If the success parameter is set to false, an empty value is returned.
 	//
 	// example:
 	//
 	// { "jobs": [ { "jid": "4df35f8e54554b23bf7dcd38a151****", "name": "69d001d5-419a-4bfc-9c2e-849cacd3****", "state": "RUNNING", "start-time": 1659154942068, "end-time": -1, "duration": 188161756, "last-modification": 1659154968305, "tasks": { "total": 2, "created": 0, "scheduled": 0, "deploying": 0, "running": 2, "finished": 0, "canceling": 0, "canceled": 0, "failed": 0, "reconciling": 0, "initializing": 0 } } ] }
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// - If the value of success was false, an error code was returned.
+	// - If the success parameter is set to false, the business error code is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If the success parameter is set to true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - If the success parameter is set to false, the business error message is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If the success parameter is set to true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The value was fixed to 200.
+	// The HTTP status code. The value is fixed as 200.
 	//
 	// example:
 	//
@@ -60,7 +62,7 @@ type FlinkApiProxyResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

@@ -22,23 +22,25 @@ type iDeleteUdfFunctionResponseBody interface {
 }
 
 type DeleteUdfFunctionResponseBody struct {
-	// - If the value of success was false, an error code was returned.
+	// - When success is false, the business error code is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - When success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - When success is false, the business error message is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - When success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The business status code, which is always 200. The success field indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +52,7 @@ type DeleteUdfFunctionResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

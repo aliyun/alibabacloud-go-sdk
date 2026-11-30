@@ -16,9 +16,9 @@ type iSqlExecutionFetchResult interface {
 }
 
 type SqlExecutionFetchResult struct {
-	// The result of the data query language (DQL) statement.
+	// The data results of the SQL query statement.
 	DqlResult *DqlResult `json:"dqlResult,omitempty" xml:"dqlResult,omitempty"`
-	// The information about the SQL execution.
+	// The execution information of the SQL script.
 	SqlExecution *SqlExecution `json:"sqlExecution,omitempty" xml:"sqlExecution,omitempty"`
 }
 

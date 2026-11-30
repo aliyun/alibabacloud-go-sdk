@@ -22,11 +22,36 @@ type iSqlStatement interface {
 }
 
 type SqlStatement struct {
-	Index       *int32  `json:"index,omitempty" xml:"index,omitempty"`
-	Message     *string `json:"message,omitempty" xml:"message,omitempty"`
-	SqlScript   *string `json:"sqlScript,omitempty" xml:"sqlScript,omitempty"`
+	// The statement index.
+	//
+	// example:
+	//
+	// 0
+	Index *int32 `json:"index,omitempty" xml:"index,omitempty"`
+	// The error or status information.
+	//
+	// example:
+	//
+	// SQL execution failed
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The single SQL script.
+	//
+	// example:
+	//
+	// SELECT 	- FROM orders;
+	SqlScript *string `json:"sqlScript,omitempty" xml:"sqlScript,omitempty"`
+	// The statement status.
+	//
+	// example:
+	//
+	// FINISHED
 	StatusState *string `json:"statusState,omitempty" xml:"statusState,omitempty"`
-	Type        *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The statement type (DQL / DML_OR_DDL).
+	//
+	// example:
+	//
+	// DQL
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
 func (s SqlStatement) String() string {

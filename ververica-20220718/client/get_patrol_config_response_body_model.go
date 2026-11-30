@@ -24,21 +24,21 @@ type iGetPatrolConfigResponseBody interface {
 }
 
 type GetPatrolConfigResponseBody struct {
-	// The inspection configuration response data.
+	// The inspection configuration data.
 	Data *GetPatrolConfigResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This field is not empty when success is false. This field is empty when success is true.
+	// The error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This field is not empty when success is false. This field is empty when success is true.
+	// The error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. The value is always 200. Use the success field to determine whether the request was successful.
+	// The HTTP status code. The value is fixed to 200. The success parameter indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetPatrolConfigResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -130,37 +130,37 @@ func (s *GetPatrolConfigResponseBody) Validate() error {
 }
 
 type GetPatrolConfigResponseBodyData struct {
-	// The configuration creation time, in milliseconds (UNIX timestamp).
+	// The time when the configuration was created. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1756200000000
 	ConfigCreatedAt *int64 `json:"configCreatedAt,omitempty" xml:"configCreatedAt,omitempty"`
-	// The configuration update time, in milliseconds (UNIX timestamp).
+	// The time when the configuration was updated. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1756250000000
 	ConfigUpdatedAt *int64 `json:"configUpdatedAt,omitempty" xml:"configUpdatedAt,omitempty"`
-	// The cron expression that defines the inspection scheduling time.
+	// The cron expression that defines the inspection schedule.
 	//
 	// example:
 	//
 	// 0 2 	- 	- *
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// Indicates whether inspection is enabled.
+	// Indicates whether the inspection is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The namespace.
+	// The project name.
 	//
 	// example:
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The next inspection time, in milliseconds (UNIX timestamp).
+	// The next inspection time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -170,11 +170,11 @@ type GetPatrolConfigResponseBodyData struct {
 	ScopeConfig *GetPatrolConfigResponseBodyDataScopeConfig `json:"scopeConfig,omitempty" xml:"scopeConfig,omitempty" type:"Struct"`
 	// The inspection scope type. Valid values:
 	//
-	// - ALL: inspects all deployments.
+	// - ALL: Inspects all deployments.
 	//
-	// - TAGS: filters deployments by tag.
+	// - TAGS: Filters deployments by tag.
 	//
-	// - DEPLOYMENTS: inspects specified deployments.
+	// - DEPLOYMENTS: Inspects specified deployments.
 	//
 	// example:
 	//
@@ -302,9 +302,13 @@ func (s *GetPatrolConfigResponseBodyData) Validate() error {
 }
 
 type GetPatrolConfigResponseBodyDataScopeConfig struct {
-	// The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.
+	// The list of deployment IDs. This parameter is valid only when the scopeType parameter is set to DEPLOYMENTS.
 	DeploymentIds []*string `json:"deploymentIds,omitempty" xml:"deploymentIds,omitempty" type:"Repeated"`
-	// The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+	// The tag mapping. This parameter is valid only when the scopeType parameter is set to TAGS. The key is the tag name, and the value is a list of tag values.
+	//
+	// example:
+	//
+	// {"environment":["production"]}
 	Tags map[string][]*string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

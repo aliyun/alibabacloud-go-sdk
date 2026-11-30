@@ -31,18 +31,56 @@ type iSqlFile interface {
 
 type SqlFile struct {
 	// Deprecated
-	BatchMode   *string `json:"batchMode,omitempty" xml:"batchMode,omitempty"`
+	//
+	// Specifies whether to run the query script in batch mode.
+	BatchMode *string `json:"batchMode,omitempty" xml:"batchMode,omitempty"`
+	// The description of the query script file.
+	//
+	// example:
+	//
+	// Order data query script
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The query script name. This field is required when creating a SqlFile.
-	Name      *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The name of the query script. This field is required when you create a SqlFile.
+	//
+	// example:
+	//
+	// orders-query
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The name of the project workspace.
+	//
+	// example:
+	//
+	// test-flink-bigdata-default
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The parent folder ID. This field is required when creating a SqlFile.
+	// The ID of the parent folder. This field is required when you create a SqlFile.
+	//
+	// example:
+	//
+	// 95c0787c-408f-4e1f-88ba-ef0a84a2c2ee
 	ParentId *string `json:"parentId,omitempty" xml:"parentId,omitempty"`
-	// The session cluster for running the query script. This field is required when creating a SqlFile.
+	// The session cluster used to run the query script. This field is required when you create a SqlFile.
+	//
+	// example:
+	//
+	// test-session
 	SessionClusterName *string `json:"sessionClusterName,omitempty" xml:"sessionClusterName,omitempty"`
-	SqlFileId          *string `json:"sqlFileId,omitempty" xml:"sqlFileId,omitempty"`
-	// The SQL script. This field is required when creating a SqlFile.
+	// The unique ID of the query script file.
+	//
+	// example:
+	//
+	// sql-f-abc123xyz
+	SqlFileId *string `json:"sqlFileId,omitempty" xml:"sqlFileId,omitempty"`
+	// The SQL script. This field is required when you create a SqlFile.
+	//
+	// example:
+	//
+	// SELECT 	- FROM orders;
 	SqlScript *string `json:"sqlScript,omitempty" xml:"sqlScript,omitempty"`
+	// The workspace ID.
+	//
+	// example:
+	//
+	// 710d6a64d8****
 	Workspace *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
 }
 

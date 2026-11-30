@@ -24,9 +24,9 @@ type iGetFolderResponseBody interface {
 }
 
 type GetFolderResponseBody struct {
-	// The folder information data structure.
+	// The data structure of the folder information.
 	Data *Folder `json:"data,omitempty" xml:"data,omitempty"`
-	// - When success is false, a business error code is returned.
+	// - When success is false, the business error code is returned.
 	//
 	//
 	//
@@ -36,7 +36,7 @@ type GetFolderResponseBody struct {
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - When success is false, a business error message is returned.
+	// - When success is false, the business error message is returned.
 	//
 	// - When success is true, an empty value is returned.
 	//
@@ -44,7 +44,7 @@ type GetFolderResponseBody struct {
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code. If this value is not empty and is not 200, the business request failed.
+	// The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful. If this parameter is not empty and its value is not 200, the business processing failed.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type GetFolderResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the business request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

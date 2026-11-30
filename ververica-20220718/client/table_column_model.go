@@ -29,7 +29,12 @@ type TableColumn struct {
 	// example:
 	//
 	// “”
-	Expression  *string `json:"expression,omitempty" xml:"expression,omitempty"`
+	Expression *string `json:"expression,omitempty" xml:"expression,omitempty"`
+	// The logical data type of the column.
+	//
+	// example:
+	//
+	// VARCHAR(20)
 	LogicalType *string `json:"logicalType,omitempty" xml:"logicalType,omitempty"`
 	// The metadata information.
 	MetadataInfo *MetadataInfo `json:"metadataInfo,omitempty" xml:"metadataInfo,omitempty"`
@@ -41,13 +46,13 @@ type TableColumn struct {
 	//
 	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the column can have a null value.
+	// Indicates whether the column is nullable.
 	//
 	// example:
 	//
 	// true
 	Nullable *bool `json:"nullable,omitempty" xml:"nullable,omitempty"`
-	// The data type of the column.
+	// The field type.
 	//
 	// example:
 	//

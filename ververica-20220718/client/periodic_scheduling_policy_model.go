@@ -26,25 +26,36 @@ type iPeriodicSchedulingPolicy interface {
 }
 
 type PeriodicSchedulingPolicy struct {
+	// Indicates whether the one-time trigger is completed.
 	IsFinished *bool `json:"isFinished,omitempty" xml:"isFinished,omitempty"`
+	// The one-time trigger time.
+	//
 	// example:
 	//
 	// 1723195800000
 	OnlyOnceTriggerTime *int64 `json:"onlyOnceTriggerTime,omitempty" xml:"onlyOnceTriggerTime,omitempty"`
+	// Indicates whether the one-time trigger has expired.
+	//
 	// example:
 	//
 	// true
 	OnlyOnceTriggerTimeIsExpired *bool `json:"onlyOnceTriggerTimeIsExpired,omitempty" xml:"onlyOnceTriggerTimeIsExpired,omitempty"`
+	// The trigger cycle.
+	//
 	// example:
 	//
 	// DAY
-	PeriodicSchedulingLevel  *string  `json:"periodicSchedulingLevel,omitempty" xml:"periodicSchedulingLevel,omitempty"`
+	PeriodicSchedulingLevel *string `json:"periodicSchedulingLevel,omitempty" xml:"periodicSchedulingLevel,omitempty"`
+	// The periodic trigger values.
 	PeriodicSchedulingValues []*int32 `json:"periodicSchedulingValues,omitempty" xml:"periodicSchedulingValues,omitempty" type:"Repeated"`
+	// The periodic trigger time.
+	//
 	// example:
 	//
 	// 1723199340000
-	PeriodicTriggerTime *int64                `json:"periodicTriggerTime,omitempty" xml:"periodicTriggerTime,omitempty"`
-	ResourceSetting     *BriefResourceSetting `json:"resourceSetting,omitempty" xml:"resourceSetting,omitempty"`
+	PeriodicTriggerTime *int64 `json:"periodicTriggerTime,omitempty" xml:"periodicTriggerTime,omitempty"`
+	// The job resource settings.
+	ResourceSetting *BriefResourceSetting `json:"resourceSetting,omitempty" xml:"resourceSetting,omitempty"`
 }
 
 func (s PeriodicSchedulingPolicy) String() string {

@@ -26,27 +26,27 @@ type iUpdateVariableResponseBody interface {
 }
 
 type UpdateVariableResponseBody struct {
-	// The details of the access denial. This parameter is returned in scenarios where the account is not authorized to perform operations.
+	// The detailed information about access denial. This field is returned when the user does not have the required permissions to perform the operation.
 	//
 	// example:
 	//
 	// “”
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
-	// The variable structure after the update.
+	// The structure of the updated variable.
 	Data *Variable `json:"data,omitempty" xml:"data,omitempty"`
-	// If the value of success was false, an error code was returned. If the value of success was true, a null value was returned.
+	// The business error code. This field is not empty when success is false and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// If the value of success was false, an error message was returned. If the value of success was true, a null value was returned.
+	// The business error message. This field is not empty when success is false and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The business status code. The value is always 200. The success field indicates whether the request was successful.
 	//
 	// example:
 	//

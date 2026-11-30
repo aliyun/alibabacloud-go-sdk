@@ -16,9 +16,37 @@ type iCdcYamlArtifact interface {
 }
 
 type CdcYamlArtifact struct {
-	// Full URL paths to the additional dependencies.
+	// The full URL paths of additional dependency files.
 	AdditionalDependencies []*string `json:"additionalDependencies,omitempty" xml:"additionalDependencies,omitempty" type:"Repeated"`
-	// Code for the data ingestion job.
+	// The code for the data ingestion job.
+	//
+	// example:
+	//
+	// source:
+	//
+	//   type: mysql
+	//
+	//   name: MySQL Source
+	//
+	//   host: localhost
+	//
+	//   port: 3306
+	//
+	//   username: admin
+	//
+	//   password: <yourPassword>
+	//
+	//   tables: mydb.orders
+	//
+	// sink:
+	//
+	//   type: paimon
+	//
+	//   name: Paimon Sink
+	//
+	//   catalog.properties.metastore: filesystem
+	//
+	//   catalog.properties.warehouse: /path/warehouse
 	CdcYaml *string `json:"cdcYaml,omitempty" xml:"cdcYaml,omitempty"`
 }
 

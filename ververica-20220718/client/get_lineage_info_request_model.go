@@ -14,7 +14,7 @@ type iGetLineageInfoRequest interface {
 }
 
 type GetLineageInfoRequest struct {
-	// The parameters about the lineage information.
+	// The parameter struct for lineage information.
 	Body *GetLineageInfoParams `json:"body,omitempty" xml:"body,omitempty"`
 }
 

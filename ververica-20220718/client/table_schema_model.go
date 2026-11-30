@@ -18,11 +18,19 @@ type iTableSchema interface {
 }
 
 type TableSchema struct {
-	// The ID of the collect sink operator.
+	// The ID of the collection operator corresponding to the result table.
+	//
+	// example:
+	//
+	// 7b9d2965-0716-46d3-b0c2-673e245943a2
 	CollectSinkOperatorId *string `json:"collectSinkOperatorId,omitempty" xml:"collectSinkOperatorId,omitempty"`
-	// The schema of the table.
+	// The structural information of the result table, such as columns and data types.
 	Schema *Schema `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The name of the table.
+	// The name of the result table.
+	//
+	// example:
+	//
+	// orders
 	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
 }
 

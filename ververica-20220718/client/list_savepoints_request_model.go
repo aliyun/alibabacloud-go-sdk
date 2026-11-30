@@ -26,7 +26,7 @@ type ListSavepointsRequest struct {
 	//
 	// 88a8fc49-e090-430a-85d8-3ee8c79c****
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
-	// The job ID. This parameter is optional.
+	// The instance ID. This parameter is optional.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListSavepointsRequest struct {
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100. Default value: 10.
+	// The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
 	//
 	// example:
 	//

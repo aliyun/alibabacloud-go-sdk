@@ -24,27 +24,29 @@ type iGenerateResourcePlanWithFlinkConfAsyncResponseBody interface {
 }
 
 type GenerateResourcePlanWithFlinkConfAsyncResponseBody struct {
-	// - If the value of success was true, the asynchronous generation result was returned.
+	// - If success is true, the asynchronous operation result information is returned.
 	//
-	// - If the value of success was false, a null value was returned.
+	// - If success is false, a null value is returned.
 	Data *GenerateResourcePlanWithFlinkConfAsyncResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// - If the value of success was false, an error code was returned.
+	// - If success is false, the business error code is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - If success is false, the business error message is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The value was fixed to 200.
+	// The fixed value 200.
 	//
 	// example:
 	//
@@ -56,7 +58,7 @@ type GenerateResourcePlanWithFlinkConfAsyncResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -136,7 +138,7 @@ func (s *GenerateResourcePlanWithFlinkConfAsyncResponseBody) Validate() error {
 }
 
 type GenerateResourcePlanWithFlinkConfAsyncResponseBodyData struct {
-	// The ID of the ticket for you to query the asynchronous generation result.
+	// The ticket ID used to query the asynchronous operation result.
 	//
 	// example:
 	//

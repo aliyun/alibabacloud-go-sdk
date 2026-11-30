@@ -26,17 +26,17 @@ type CreateSavepointRequest struct {
 	//
 	// 58718c99-3b29-4c5e-93bb-c9fc4ec6****
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
-	// The description of the savepoint.
+	// The description of the job snapshot.
 	//
 	// example:
 	//
-	// Job snapshot description
+	// Retained for version upgrade
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Specifies whether to use the native format mode. Valid values:
 	//
-	// - true: The native format mode is used.
+	// - true: Use.
 	//
-	// - false: The native format mode is not used.
+	// - false: Do not use.
 	//
 	// example:
 	//

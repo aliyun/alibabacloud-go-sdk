@@ -14,7 +14,7 @@ type iValidateSqlStatementRequest interface {
 }
 
 type ValidateSqlStatementRequest struct {
-	// The content of the code that you want to verify.
+	// The SQL content to be validated.
 	//
 	// This parameter is required.
 	Body *SqlStatementWithContext `json:"body,omitempty" xml:"body,omitempty"`

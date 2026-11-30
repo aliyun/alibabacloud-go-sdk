@@ -40,55 +40,82 @@ type iScheduledPlanExecutedInfo interface {
 }
 
 type ScheduledPlanExecutedInfo struct {
+	// The creation time.
+	//
 	// example:
 	//
 	// 1723197248
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The creator.
+	//
 	// example:
 	//
 	// 27846363877456****
 	Creator *string `json:"creator,omitempty" xml:"creator,omitempty"`
+	// The creator name.
+	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
+	// The job ID.
+	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000001
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
+	// The execution ID.
+	//
 	// example:
 	//
 	// 0e6d3bab-2277-4ed1-b573-9de6413d****
 	JobResourceUpgradingId *string `json:"jobResourceUpgradingId,omitempty" xml:"jobResourceUpgradingId,omitempty"`
+	// The modification time.
+	//
 	// example:
 	//
 	// 1723197248
 	ModifiedAt *string `json:"modifiedAt,omitempty" xml:"modifiedAt,omitempty"`
+	// The modifier.
+	//
 	// example:
 	//
 	// 27846363877456****
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
+	// The modifier name.
+	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	ModifierName *string `json:"modifierName,omitempty" xml:"modifierName,omitempty"`
+	// The execution name.
+	//
 	// example:
 	//
 	// test-scheduled-plan
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The namespace ID.
+	//
 	// example:
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
+	// The execution source.
+	//
 	// example:
 	//
 	// SCHEDULED_PLAN
 	Origin *string `json:"origin,omitempty" xml:"origin,omitempty"`
+	// The job instance ID.
+	//
 	// example:
 	//
 	// f8a2d5d9-9fc5-4273-bfcc-2a3cd354****
-	OriginJobId *string                      `json:"originJobId,omitempty" xml:"originJobId,omitempty"`
-	Status      *ScheduledPlanExecutedStatus `json:"status,omitempty" xml:"status,omitempty"`
+	OriginJobId *string `json:"originJobId,omitempty" xml:"originJobId,omitempty"`
+	// The job resource change status.
+	Status *ScheduledPlanExecutedStatus `json:"status,omitempty" xml:"status,omitempty"`
+	// The workspace ID.
+	//
 	// example:
 	//
 	// edcef******b4f

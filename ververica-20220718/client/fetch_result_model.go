@@ -18,9 +18,20 @@ type iFetchResult interface {
 }
 
 type FetchResult struct {
-	ResultMessage *string        `json:"resultMessage,omitempty" xml:"resultMessage,omitempty"`
-	ResultType    *string        `json:"resultType,omitempty" xml:"resultType,omitempty"`
-	TableResults  []*TableResult `json:"tableResults,omitempty" xml:"tableResults,omitempty" type:"Repeated"`
+	// The message returned when retrieving the query result.
+	//
+	// example:
+	//
+	// 查询结果获取成功。
+	ResultMessage *string `json:"resultMessage,omitempty" xml:"resultMessage,omitempty"`
+	// The type of the query result.
+	//
+	// example:
+	//
+	// RESULT_TYPE_FINISHED
+	ResultType *string `json:"resultType,omitempty" xml:"resultType,omitempty"`
+	// The list of result tables in the query result.
+	TableResults []*TableResult `json:"tableResults,omitempty" xml:"tableResults,omitempty" type:"Repeated"`
 }
 
 func (s FetchResult) String() string {

@@ -36,20 +36,66 @@ type iSqlExecution interface {
 }
 
 type SqlExecution struct {
-	BatchMode   *bool   `json:"batchMode,omitempty" xml:"batchMode,omitempty"`
+	// Specifies whether the batch mode is used.
+	BatchMode *bool `json:"batchMode,omitempty" xml:"batchMode,omitempty"`
+	// The description.
+	//
+	// example:
+	//
+	// Order data query
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	Message     *string `json:"message,omitempty" xml:"message,omitempty"`
-	Name        *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The error or status message.
+	//
+	// example:
+	//
+	// SQL execution failed
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The name.
+	//
+	// example:
+	//
+	// sql-query-1
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The namespace.
+	//
 	// example:
 	//
 	// default-namespace
-	Namespace          *string         `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	SessionClusterName *string         `json:"sessionClusterName,omitempty" xml:"sessionClusterName,omitempty"`
-	SqlExecutionId     *string         `json:"sqlExecutionId,omitempty" xml:"sqlExecutionId,omitempty"`
-	SqlFileId          *string         `json:"sqlFileId,omitempty" xml:"sqlFileId,omitempty"`
-	SqlScript          *string         `json:"sqlScript,omitempty" xml:"sqlScript,omitempty"`
-	State              *string         `json:"state,omitempty" xml:"state,omitempty"`
-	Statements         []*SqlStatement `json:"statements,omitempty" xml:"statements,omitempty" type:"Repeated"`
+	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
+	// The session cluster name.
+	//
+	// example:
+	//
+	// test-session
+	SessionClusterName *string `json:"sessionClusterName,omitempty" xml:"sessionClusterName,omitempty"`
+	// The SQL execution ID.
+	//
+	// example:
+	//
+	// exec-sql-20250405abc
+	SqlExecutionId *string `json:"sqlExecutionId,omitempty" xml:"sqlExecutionId,omitempty"`
+	// The associated SQL file ID.
+	//
+	// example:
+	//
+	// sql-f-abc123xyz
+	SqlFileId *string `json:"sqlFileId,omitempty" xml:"sqlFileId,omitempty"`
+	// The SQL script content.
+	//
+	// example:
+	//
+	// SELECT 	- FROM orders;
+	SqlScript *string `json:"sqlScript,omitempty" xml:"sqlScript,omitempty"`
+	// The execution status.
+	//
+	// example:
+	//
+	// FINISHED
+	State *string `json:"state,omitempty" xml:"state,omitempty"`
+	// The execution information of each statement in the SQL script.
+	Statements []*SqlStatement `json:"statements,omitempty" xml:"statements,omitempty" type:"Repeated"`
+	// The workspace.
+	//
 	// example:
 	//
 	// edcef******b4f

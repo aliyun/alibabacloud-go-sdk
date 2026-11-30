@@ -18,8 +18,23 @@ type iEditableNamespace interface {
 }
 
 type EditableNamespace struct {
+  // The project name.
+  // 
+  // example:
+  // 
+  // test-flink-bigdata-default
   Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
+  // The user role.
+  // 
+  // example:
+  // 
+  // EDITOR
   Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
+  // The workspace ID.
+  // 
+  // example:
+  // 
+  // 710d6a64d8****
   WorkspaceId *string `json:"WorkspaceId,omitempty" xml:"WorkspaceId,omitempty"`
 }
 

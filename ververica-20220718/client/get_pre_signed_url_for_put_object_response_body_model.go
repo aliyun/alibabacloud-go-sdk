@@ -24,24 +24,34 @@ type iGetPreSignedUrlForPutObjectResponseBody interface {
 }
 
 type GetPreSignedUrlForPutObjectResponseBody struct {
+	// The file upload URL.
 	Data *GetPreSignedUrlForObjectResult `json:"data,omitempty" xml:"data,omitempty"`
+	// The business error code. This parameter is not empty when success is false, and is empty when success is true.
+	//
 	// example:
 	//
 	// 990301
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	// The business error message. This parameter is not empty when success is false, and is empty when success is true.
+	//
 	// example:
 	//
-	// 文件不存在
+	// The file does not exist
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
+	// The business status code, which is always 200. The success parameter indicates whether the request is successful.
+	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 1234567890
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	Success   *bool   `json:"success,omitempty" xml:"success,omitempty"`
+	// Indicates whether the request is successful.
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
 
 func (s GetPreSignedUrlForPutObjectResponseBody) String() string {

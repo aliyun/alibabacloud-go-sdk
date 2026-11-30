@@ -14,7 +14,7 @@ type iUpdateJobConfigParam interface {
 }
 
 type UpdateJobConfigParam struct {
-	// The job parameter configuration.
+	// The job parameter settings.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iSqlStatementWithContext interface {
 type SqlStatementWithContext struct {
 	// The additional dependencies.
 	AdditionalDependencies []*string `json:"additionalDependencies,omitempty" xml:"additionalDependencies,omitempty" type:"Repeated"`
-	// Specifies whether the deployment is a batch deployment.
+	// Specifies whether the job is a batch job.
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,13 @@ type SqlStatementWithContext struct {
 	//
 	// false
 	BatchMode *bool `json:"batchMode,omitempty" xml:"batchMode,omitempty"`
-	// The Realtime Compute for Apache Flink configuration.
+	// The Flink configuration.
+	//
+	// example:
+	//
+	// {"execution.checkpointing.interval":"180s"}
 	FlinkConfiguration map[string]interface{} `json:"flinkConfiguration,omitempty" xml:"flinkConfiguration,omitempty"`
-	// The code of the deployment.
+	// The code content.
 	//
 	// This parameter is required.
 	//
@@ -48,29 +52,11 @@ type SqlStatementWithContext struct {
 	//
 	// ) WITH (
 	//
-	//    \\"connector\\" = \\"datagen\\"
+	//    \"connector\" = \"datagen\"
 	//
 	// );
-	//
-	// CREATE TEMPORARY TABLE print_table (
-	//
-	//    name VARCHAR,
-	//
-	//    score BIGINT
-	//
-	// ) WITH (
-	//
-	//   \\"connector\\"=\\"print\\",
-	//
-	//   \\"logger\\"=\\"true\\"
-	//
-	// );
-	//
-	// INSERT INTO print_table
-	//
-	// select 	- from datagen_source;
 	Statement *string `json:"statement,omitempty" xml:"statement,omitempty"`
-	// The engine version.
+	// The DPI engine version.
 	//
 	// example:
 	//

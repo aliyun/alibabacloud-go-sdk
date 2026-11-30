@@ -24,37 +24,37 @@ type iGetDeploymentsByIpRequest interface {
 }
 
 type GetDeploymentsByIpRequest struct {
-	// The destination IP address. This parameter is used to match the destination sink address of a job.
+	// The destination IP address, which is used to match the destination write address of the job.
 	//
 	// example:
 	//
 	// 10.100.2.200
 	DstIp *string `json:"dstIp,omitempty" xml:"dstIp,omitempty"`
-	// The destination port. Use this parameter with dstIp.
+	// The destination port, which is used together with dstIp.
 	//
 	// example:
 	//
 	// 9092
 	DstPort *string `json:"dstPort,omitempty" xml:"dstPort,omitempty"`
-	// Specifies whether to exclude the job summary from the response. If you exclude the summary, only deployment information is returned. This improves performance.
+	// Specifies whether to ignore the job summary information in the response and return only the deployment job information to improve performance.
 	//
 	// example:
 	//
 	// false
 	IgnoreJobSummary *bool `json:"ignoreJobSummary,omitempty" xml:"ignoreJobSummary,omitempty"`
-	// Specifies whether to exclude resource configuration information. This reduces the size of the returned data.
+	// Specifies whether to ignore the resource configuration information to reduce the response size.
 	//
 	// example:
 	//
 	// false
 	IgnoreResourceSetting *bool `json:"ignoreResourceSetting,omitempty" xml:"ignoreResourceSetting,omitempty"`
-	// The source IP address. This parameter is used to match the input source address of a job.
+	// The source IP address, which is used to match the input source address of the job.
 	//
 	// example:
 	//
 	// 192.168.1.100
 	SrcIp *string `json:"srcIp,omitempty" xml:"srcIp,omitempty"`
-	// The source port. Use this parameter with srcIp for an exact match of the connection.
+	// The source port, which is used together with srcIp for an exact match of the connection.
 	//
 	// example:
 	//

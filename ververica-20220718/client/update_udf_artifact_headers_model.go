@@ -17,7 +17,7 @@ type iUpdateUdfArtifactHeaders interface {
 
 type UpdateUdfArtifactHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The workspace ID.
+	// The workspace ID. You can view the ID by choosing More > Workspace Details for the target workspace in the Realtime Compute for Apache Flink console, or by calling the ListEditableNamespace operation to query the project namespaces where you have edit permissions. The returned WorkspaceId is the workspace ID.
 	//
 	// This parameter is required.
 	//

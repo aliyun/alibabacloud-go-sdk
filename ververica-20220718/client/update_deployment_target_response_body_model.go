@@ -38,7 +38,7 @@ type UpdateDeploymentTargetResponseBody struct {
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 is always returned. Use the \\`success\\` parameter to determine whether the request was successful.
+	// The HTTP status code. A value of 200 is always returned. Use the \`success\` parameter to determine whether the request was successful.
 	//
 	// example:
 	//

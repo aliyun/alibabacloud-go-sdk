@@ -14,7 +14,7 @@ type iCreateUdfArtifactRequest interface {
 }
 
 type CreateUdfArtifactRequest struct {
-	// The resource file of the UDF.
+	// The custom function resource file.
 	//
 	// This parameter is required.
 	Body *UdfArtifact `json:"body,omitempty" xml:"body,omitempty"`

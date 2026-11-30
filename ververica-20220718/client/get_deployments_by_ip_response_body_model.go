@@ -26,19 +26,19 @@ type iGetDeploymentsByIpResponseBody interface {
 type GetDeploymentsByIpResponseBody struct {
 	// The response data.
 	Data []*Deployment `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The error code. This parameter is returned only when success is false. If success is true, this parameter is empty.
+	// The error code. This parameter is not empty and indicates the business error code when success is false. This parameter is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is returned only when success is false. If success is true, this parameter is empty.
+	// The error message. This parameter is not empty and indicates the business error message when success is false. This parameter is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 indicates that the request was successful. Use the success parameter to determine whether the business request was successful.
+	// The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetDeploymentsByIpResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

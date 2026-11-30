@@ -24,9 +24,9 @@ type iGetDatabasesResponseBody interface {
 }
 
 type GetDatabasesResponseBody struct {
-	// The list of databases that meet the specified conditions when success is true. This value is empty when success is false.
+	// If success is true, a list of databases that meet the conditions is returned. If success is false, an empty value is returned.
 	Data []*Database `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - If success is false, a business error code is returned.
+	// - If success is false, the business error code is returned.
 	//
 	//
 	//
@@ -36,7 +36,7 @@ type GetDatabasesResponseBody struct {
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If success is false, a business error message is returned.
+	// - If success is false, the business error message is returned.
 	//
 	// - If success is true, an empty value is returned.
 	//
@@ -44,7 +44,7 @@ type GetDatabasesResponseBody struct {
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code, which is always 200. Use the success field to determine whether the request was successful.
+	// The business status code, which is always 200. The success parameter indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type GetDatabasesResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

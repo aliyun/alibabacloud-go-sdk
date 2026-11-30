@@ -18,10 +18,19 @@ type iTableResult interface {
 }
 
 type TableResult struct {
-	// The ID of the collect sink operator.
-	CollectSinkOperatorId *string      `json:"collectSinkOperatorId,omitempty" xml:"collectSinkOperatorId,omitempty"`
-	RowUpdates            []*RowUpdate `json:"rowUpdates,omitempty" xml:"rowUpdates,omitempty" type:"Repeated"`
-	// The name of the table.
+	// The ID of the collect sink operator corresponding to the result table.
+	//
+	// example:
+	//
+	// 7b9d2965-0716-46d3-b0c2-673e245943a2
+	CollectSinkOperatorId *string `json:"collectSinkOperatorId,omitempty" xml:"collectSinkOperatorId,omitempty"`
+	// The change information for each row in the result table.
+	RowUpdates []*RowUpdate `json:"rowUpdates,omitempty" xml:"rowUpdates,omitempty" type:"Repeated"`
+	// The name of the result table.
+	//
+	// example:
+	//
+	// orders
 	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
 }
 

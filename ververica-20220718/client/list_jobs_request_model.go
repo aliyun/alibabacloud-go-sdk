@@ -30,24 +30,29 @@ type ListJobsRequest struct {
 	//
 	// 58718c99-3b29-4c5e-93bb-c9fc4ec6****
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
-	// The page number to return. Minimum value: 1. Default value: 1.
+	// The page number. Minimum value: 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
+	// The number of entries per page. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The field to sort the results by.
+	// The sorting rule.
 	//
 	// example:
 	//
 	// gmt_create
-	SortName  *string `json:"sortName,omitempty" xml:"sortName,omitempty"`
+	SortName *string `json:"sortName,omitempty" xml:"sortName,omitempty"`
+	// The sort order. Valid values: asc (ascending) and desc (descending).
+	//
+	// example:
+	//
+	// desc
 	SortOrder *string `json:"sortOrder,omitempty" xml:"sortOrder,omitempty"`
 }
 

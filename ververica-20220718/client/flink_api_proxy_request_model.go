@@ -20,7 +20,7 @@ type iFlinkApiProxyRequest interface {
 }
 
 type FlinkApiProxyRequest struct {
-	// The path of the Flink UI.
+	// The path of the Flink REST API. For example, you can use /jobs/jobid/config to obtain the configuration information of the job corresponding to the job ID. For more information, see the [Flink community REST API documentation](https://nightlies.apache.org/flink/flink-docs-release-1.19/zh/docs/ops/rest_api/).
 	//
 	// This parameter is required.
 	FlinkApiPath *string `json:"flinkApiPath,omitempty" xml:"flinkApiPath,omitempty"`
@@ -32,7 +32,7 @@ type FlinkApiProxyRequest struct {
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The resource ID.
+	// The ID of the resource. If the resource type is jobs, use the job ID. If the resource type is sessionclusters, use the name of the session cluster.
 	//
 	// This parameter is required.
 	//
@@ -42,9 +42,21 @@ type FlinkApiProxyRequest struct {
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
 	// The type of the resource. Valid values:
 	//
-	// - jobs
+	// <ul>
 	//
-	// - sessionclusters
+	// <li>
+	//
+	// jobs
+	//
+	// </li>
+	//
+	// <li>
+	//
+	// sessionclusters
+	//
+	// </li>
+	//
+	// </ul>
 	//
 	// This parameter is required.
 	//

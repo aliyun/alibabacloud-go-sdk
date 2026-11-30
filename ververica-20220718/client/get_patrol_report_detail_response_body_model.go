@@ -26,19 +26,19 @@ type iGetPatrolReportDetailResponseBody interface {
 type GetPatrolReportDetailResponseBody struct {
 	// The inspection report details.
 	Data *GetPatrolReportDetailResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The business error code. This value is not empty when success is false. This value is empty when success is true.
+	// The business error code. This value is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The business error message. This value is not empty when success is false. This value is empty when success is true.
+	// The business error message. This value is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code, which is always 200. Use success to determine whether the business request was successful.
+	// The business status code, which is always 200. Use the success parameter to determine whether the business request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetPatrolReportDetailResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the business request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type GetPatrolReportDetailResponseBodyData struct {
 	//
 	// 1785981634652
 	CompletedAt *string `json:"completedAt,omitempty" xml:"completedAt,omitempty"`
-	// The creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -176,7 +176,7 @@ type GetPatrolReportDetailResponseBodyData struct {
 	TriggerType *string `json:"triggerType,omitempty" xml:"triggerType,omitempty"`
 	// The list of unhealthy jobs.
 	UnhealthyJobs []*GetPatrolReportDetailResponseBodyDataUnhealthyJobs `json:"unhealthyJobs,omitempty" xml:"unhealthyJobs,omitempty" type:"Repeated"`
-	// The update time.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -445,19 +445,19 @@ func (s *GetPatrolReportDetailResponseBodyDataOverviewProblemSummary) Validate()
 }
 
 type GetPatrolReportDetailResponseBodyDataOverviewRiskSummary struct {
-	// The number of critical-level jobs.
+	// The number of jobs at the Critical level.
 	//
 	// example:
 	//
 	// 0
 	Critical *int32 `json:"critical,omitempty" xml:"critical,omitempty"`
-	// The number of info-level jobs.
+	// The number of jobs at the Info level.
 	//
 	// example:
 	//
 	// 0
 	Info *int32 `json:"info,omitempty" xml:"info,omitempty"`
-	// The number of warning-level jobs.
+	// The number of jobs at the Warning level.
 	//
 	// example:
 	//
@@ -507,7 +507,11 @@ func (s *GetPatrolReportDetailResponseBodyDataOverviewRiskSummary) Validate() er
 type GetPatrolReportDetailResponseBodyDataScopeConfig struct {
 	// The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.
 	DeploymentIds []*string `json:"deploymentIds,omitempty" xml:"deploymentIds,omitempty" type:"Repeated"`
-	// The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is the list of tag values.
+	// The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+	//
+	// example:
+	//
+	// {"environment":["production"]}
 	Tags map[string][]*string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

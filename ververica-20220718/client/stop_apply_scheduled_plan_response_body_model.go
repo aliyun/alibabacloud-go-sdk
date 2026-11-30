@@ -24,21 +24,21 @@ type iStopApplyScheduledPlanResponseBody interface {
 }
 
 type StopApplyScheduledPlanResponseBody struct {
-	// The application information for the scheduled plan.
+	// The data structure that represents the scheduled plan application information.
 	Data *ScheduledPlanAppliedInfo `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code. This parameter is not empty if the request fails. This parameter is empty if the request is successful.
+	// The business error code. This value is not empty if the success parameter is false, and is empty if the success parameter is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is not empty if the request fails. This parameter is empty if the request is successful.
+	// The business error message. This value is not empty if the success parameter is false, and is empty if the success parameter is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 is always returned. Use the \\`success\\` parameter to check if the request was successful.
+	// The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type StopApplyScheduledPlanResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

@@ -18,9 +18,16 @@ type iDraftValidationDetail interface {
 }
 
 type DraftValidationDetail struct {
+	// The list of fault details for the data validation of the job draft metadata.
 	DraftMetaInfoErrorDetails []*DraftMetaInfoErrorDetail `json:"draftMetaInfoErrorDetails,omitempty" xml:"draftMetaInfoErrorDetails,omitempty" type:"Repeated"`
-	SqlErrorDetail            *ValidationErrorDetails     `json:"sqlErrorDetail,omitempty" xml:"sqlErrorDetail,omitempty"`
-	SqlValidationResult       *string                     `json:"sqlValidationResult,omitempty" xml:"sqlValidationResult,omitempty"`
+	// The error details of the SQL check.
+	SqlErrorDetail *ValidationErrorDetails `json:"sqlErrorDetail,omitempty" xml:"sqlErrorDetail,omitempty"`
+	// The SQL check result.
+	//
+	// example:
+	//
+	// VALIDATION_RESULT_VALID_INSERT_QUERY
+	SqlValidationResult *string `json:"sqlValidationResult,omitempty" xml:"sqlValidationResult,omitempty"`
 }
 
 func (s DraftValidationDetail) String() string {

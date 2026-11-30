@@ -124,6 +124,10 @@ type AutopilotPolicyAdvancedRules struct {
 	// false
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The advanced rule parameters. An empty map indicates that internal default parameters are used. You can override specific internal parameters by using key-value pairs. The entire map is replaced.
+	//
+	// example:
+	//
+	// {"memory-utilization-based.memory-usage.target-utilization":"0.6"}
 	Parameters map[string]*string `json:"parameters,omitempty" xml:"parameters,omitempty"`
 }
 

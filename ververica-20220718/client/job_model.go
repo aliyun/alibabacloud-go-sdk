@@ -64,93 +64,93 @@ type iJob interface {
 }
 
 type Job struct {
-	// Job instance content template.
+	// The content template of the job instance.
 	Artifact *Artifact `json:"artifact,omitempty" xml:"artifact,omitempty"`
-	// Batch mode resource settings.
+	// The resource settings for batch mode.
 	BatchResourceSetting *BatchResourceSetting `json:"batchResourceSetting,omitempty" xml:"batchResourceSetting,omitempty"`
-	// Creation time.
+	// The creation time.
 	//
 	// example:
 	//
 	// 1714058507
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Creator.
+	// The creator.
 	//
 	// example:
 	//
 	// 27846363877456****
 	Creator *string `json:"creator,omitempty" xml:"creator,omitempty"`
-	// Creator name.
+	// The name of the creator.
 	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
-	// Deployment ID.
+	// The ID of the deployed job.
 	//
 	// example:
 	//
 	// 354dde66-a3ae-463e-967a-0b4107fd****
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
-	// Deployment name.
+	// The name of the deployed job.
 	//
 	// example:
 	//
 	// flinktest
 	DeploymentName *string `json:"deploymentName,omitempty" xml:"deploymentName,omitempty"`
-	// Job instance end time.
+	// The end time of the job instance.
 	//
 	// example:
 	//
 	// 1660277235
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// Job engine version.
+	// The DPI engine version of the job.
 	//
 	// example:
 	//
 	// vvr-4.0.14-flink-1.13
 	EngineVersion *string `json:"engineVersion,omitempty" xml:"engineVersion,omitempty"`
-	// Job instance execution mode.
+	// The execution mode of the job instance. Valid values:
 	//
-	// - STREAM: Stream mode.
+	// - STREAMING: streaming mode
 	//
-	// - BATCH: Batch mode.
+	// - BATCH: batch mode
 	//
 	// example:
 	//
 	// BATCH
 	ExecutionMode *string `json:"executionMode,omitempty" xml:"executionMode,omitempty"`
-	// Full parameter settings for the job instance.
+	// The full parameter settings of the job instance.
 	//
 	// example:
 	//
 	// {execution.checkpointing.unaligned: false}
 	FlinkConf map[string]interface{} `json:"flinkConf,omitempty" xml:"flinkConf,omitempty"`
-	// Job instance ID.
+	// The ID of the job instance.
 	//
 	// example:
 	//
 	// 354dde66-a3ae-463e-967a-0b4107fd****
 	JobId *string `json:"jobId,omitempty" xml:"jobId,omitempty"`
-	// Job variables.
+	// The job variables.
 	LocalVariables []*LocalVariable `json:"localVariables,omitempty" xml:"localVariables,omitempty" type:"Repeated"`
-	// Job instance log configuration.
+	// The log configuration of the job instance.
 	Logging *Logging `json:"logging,omitempty" xml:"logging,omitempty"`
-	// Job instance resource information.
+	// The resource information of the job instance.
 	Metric *JobMetric `json:"metric,omitempty" xml:"metric,omitempty"`
-	// Modification time.
+	// The modification time.
 	//
 	// example:
 	//
 	// 1714058800
 	ModifiedAt *string `json:"modifiedAt,omitempty" xml:"modifiedAt,omitempty"`
-	// Modifier.
+	// The modifier.
 	//
 	// example:
 	//
 	// 27846363877456****
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
-	// Modifier name.
+	// The name of the modifier.
 	//
 	// example:
 	//
@@ -162,27 +162,27 @@ type Job struct {
 	//
 	// namespacetest
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// Job instance startup policy.
+	// The startup strategy of the job instance.
 	RestoreStrategy *DeploymentRestoreStrategy `json:"restoreStrategy,omitempty" xml:"restoreStrategy,omitempty"`
-	// If the job instance runs on a Session cluster, this shows the Session cluster name; otherwise, it is null.
+	// The name of the session cluster. If the job instance runs in a session cluster, the value is the name of the session cluster. Otherwise, the value is null.
 	//
 	// example:
 	//
-	// preview
+	// null
 	SessionClusterName *string `json:"sessionClusterName,omitempty" xml:"sessionClusterName,omitempty"`
-	// Job instance start time.
+	// The start time of the job instance.
 	//
 	// example:
 	//
 	// 1660190835
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// Job instance status.
+	// The status of the job instance.
 	Status *JobStatus `json:"status,omitempty" xml:"status,omitempty"`
-	// Stream mode resource settings.
+	// The resource settings for streaming mode.
 	StreamingResourceSetting *StreamingResourceSetting `json:"streamingResourceSetting,omitempty" xml:"streamingResourceSetting,omitempty"`
-	// User job parameter settings.
+	// The parameter settings of the user job.
 	UserFlinkConf map[string]interface{} `json:"userFlinkConf,omitempty" xml:"userFlinkConf,omitempty"`
-	// Workspace.
+	// The workspace.
 	//
 	// example:
 	//

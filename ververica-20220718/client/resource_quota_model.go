@@ -18,9 +18,12 @@ type iResourceQuota interface {
 }
 
 type ResourceQuota struct {
-	Limit   *ResourceSpec `json:"limit,omitempty" xml:"limit,omitempty"`
+	// The allocated resources.
+	Limit *ResourceSpec `json:"limit,omitempty" xml:"limit,omitempty"`
+	// The guaranteed resources.
 	Request *ResourceSpec `json:"request,omitempty" xml:"request,omitempty"`
-	Used    *ResourceSpec `json:"used,omitempty" xml:"used,omitempty"`
+	// The used resources.
+	Used *ResourceSpec `json:"used,omitempty" xml:"used,omitempty"`
 }
 
 func (s ResourceQuota) String() string {

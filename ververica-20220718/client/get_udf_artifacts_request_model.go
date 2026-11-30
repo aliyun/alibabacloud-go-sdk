@@ -14,7 +14,7 @@ type iGetUdfArtifactsRequest interface {
 }
 
 type GetUdfArtifactsRequest struct {
-	// The name of the JAR or Python file that corresponds to the UDF.
+	// The name of the JAR or Python file corresponding to the UDF.
 	//
 	// example:
 	//

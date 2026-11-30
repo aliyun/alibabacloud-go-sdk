@@ -30,51 +30,51 @@ type iListDeploymentsResponseBody interface {
 }
 
 type ListDeploymentsResponseBody struct {
-	// - When success is true, returns a list of jobs that meet the query conditions;
+	// - If success is true, the list of jobs that meet the query conditions is returned.
 	//
-	// - When success is false, returns an empty value.
+	// - If success is false, a null value is returned.
 	Data []*Deployment `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - When success is false, returns a business error code;
+	// - If success is false, the business error code is returned.
 	//
-	// - When success is true, returns an empty value.
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - When success is false, returns a business error message;
+	// - If success is false, the business error message is returned.
 	//
-	// - When success is true, returns an empty value.
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// Static field with a fixed value of 200.
+	// Fixed value: 200.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// Pagination parameter: page index, indicating the requested page number.
+	// The index of the requested page.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// Pagination parameter: the number of elements on the requested page.
+	// The number of elements on the requested page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the business request succeeded.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

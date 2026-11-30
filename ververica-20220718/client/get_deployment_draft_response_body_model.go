@@ -24,25 +24,27 @@ type iGetDeploymentDraftResponseBody interface {
 }
 
 type GetDeploymentDraftResponseBody struct {
-	// The details of the job draft.
+	// The job draft information.
 	Data *DeploymentDraft `json:"data,omitempty" xml:"data,omitempty"`
-	// - The error code returned if the request fails.
+	// - If the success parameter is false, a business error code is returned.
 	//
-	// - If the request is successful, this parameter is empty.
+	//
+	//
+	// - If the success parameter is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - The error message returned if the request fails.
+	// - If the success parameter is false, a business error message is returned.
 	//
-	// - If the request is successful, this parameter is empty.
+	// - If the success parameter is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value other than 200 indicates that the request failed.
+	// The business status code. If the value is not empty and is not 200, the business processing failed.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type GetDeploymentDraftResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

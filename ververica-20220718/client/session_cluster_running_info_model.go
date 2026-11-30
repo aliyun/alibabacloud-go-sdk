@@ -18,9 +18,20 @@ type iSessionClusterRunningInfo interface {
 }
 
 type SessionClusterRunningInfo struct {
-	LastUpdateTime         *int64    `json:"lastUpdateTime,omitempty" xml:"lastUpdateTime,omitempty"`
+	// The update time.
+	//
+	// example:
+	//
+	// 1794225660
+	LastUpdateTime *int64 `json:"lastUpdateTime,omitempty" xml:"lastUpdateTime,omitempty"`
+	// The IDs of the deployment jobs running on the session cluster.
 	ReferenceDeploymentIds []*string `json:"referenceDeploymentIds,omitempty" xml:"referenceDeploymentIds,omitempty" type:"Repeated"`
-	StartedAt              *int64    `json:"startedAt,omitempty" xml:"startedAt,omitempty"`
+	// The start time.
+	//
+	// example:
+	//
+	// 1794225600
+	StartedAt *int64 `json:"startedAt,omitempty" xml:"startedAt,omitempty"`
 }
 
 func (s SessionClusterRunningInfo) String() string {

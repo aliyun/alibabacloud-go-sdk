@@ -24,25 +24,25 @@ type iCreateSqlFileResponseBody interface {
 }
 
 type CreateSqlFileResponseBody struct {
-	// The variable configuration settings.
+	// The information about the variable configuration settings represented by this data structure.
 	//
 	// example:
 	//
-	// "[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint"
+	// "[main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------\n2024-05-22 11:46:39,871 [main] INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint"
 	Data *SqlFile `json:"data,omitempty" xml:"data,omitempty"`
-	// The business error code returned when success is false. This value is empty when success is true.
+	// The business error code. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The business error message returned when success is false. This value is empty when success is true.
+	// The business error message. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code, which is always 200. Use success to determine whether the request was successful.
+	// The business status code, which is uniformly set to 200. The success parameter indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CreateSqlFileResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the business request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

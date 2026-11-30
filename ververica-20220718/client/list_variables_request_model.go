@@ -22,7 +22,7 @@ type ListVariablesRequest struct {
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100. Default value: 10.
+	// The number of entries per page. Maximum value: 100. Minimum value: 1. Default value: 10.
 	//
 	// example:
 	//

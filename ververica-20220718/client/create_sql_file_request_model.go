@@ -14,7 +14,7 @@ type iCreateSqlFileRequest interface {
 }
 
 type CreateSqlFileRequest struct {
-	// The request body, which contains the SQL file content and related metadata to be created.
+	// The request body, which contains the content and related metadata of the SQL file to be created.
 	Body *SqlFile `json:"body,omitempty" xml:"body,omitempty"`
 }
 

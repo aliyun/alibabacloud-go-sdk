@@ -26,7 +26,7 @@ type iListPatrolReportsRequest interface {
 }
 
 type ListPatrolReportsRequest struct {
-	// The end time of the query. Unit: milliseconds (UNIX timestamp).
+	// The end time for the query, in milliseconds.
 	//
 	// example:
 	//
@@ -38,13 +38,7 @@ type ListPatrolReportsRequest struct {
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// Filters reports by inspection scope type. Valid values:
-	//
-	// - ALL
-	//
-	// - TAGS
-	//
-	// - DEPLOYMENTS
+	// The inspection scope type filter. Valid values: ALL, TAGS, and DEPLOYMENTS.
 	//
 	// example:
 	//
@@ -56,33 +50,19 @@ type ListPatrolReportsRequest struct {
 	//
 	// 20
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
-	// The start time of the query. Unit: milliseconds (UNIX timestamp).
+	// The start time for the query, in milliseconds.
 	//
 	// example:
 	//
 	// 1718000000000
 	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	// Filters reports by status. Valid values:
-	//
-	// - PENDING
-	//
-	// - IN_PROGRESS
-	//
-	// - COMPLETED
-	//
-	// - FAILED
+	// The report status filter. Valid values: PENDING, IN_PROGRESS, COMPLETED, and FAILED.
 	//
 	// example:
 	//
 	// PENDING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Filters reports by trigger type. Valid values:
-	//
-	// - CRON
-	//
-	// - MANUAL
-	//
-	// - INNER_API
+	// The trigger type filter. Valid values: CRON, MANUAL, and INNER_API.
 	//
 	// example:
 	//

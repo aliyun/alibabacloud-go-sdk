@@ -14,6 +14,7 @@ type iRow interface {
 }
 
 type Row struct {
+	// The list of cells corresponding to each column in the row.
 	Cells []*Cell `json:"cells,omitempty" xml:"cells,omitempty" type:"Repeated"`
 }
 

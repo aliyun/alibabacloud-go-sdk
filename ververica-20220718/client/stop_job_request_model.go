@@ -14,7 +14,7 @@ type iStopJobRequest interface {
 }
 
 type StopJobRequest struct {
-	// The parameters to stop the job instance.
+	// The parameters for stopping a job instance.
 	//
 	// This parameter is required.
 	Body *StopJobRequestBody `json:"body,omitempty" xml:"body,omitempty"`

@@ -26,28 +26,39 @@ type iStopJobResponseBody interface {
 }
 
 type StopJobResponseBody struct {
+	// The access denial details. This parameter is returned only when the user does not have the required permissions to perform the operation.
+	//
+	// example:
+	//
+	// ""
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
-	// - The details of the stopped job instance, returned if the request succeeds.
+	// The instance data.
 	//
-	// - Empty if the request fails.
+	// - If success is true, the data of the stopped instance is returned.
+	//
+	// - If success is false, an empty value is returned.
 	Data *Job `json:"data,omitempty" xml:"data,omitempty"`
-	// - The error code that is returned if the request fails.
+	// The business error code.
 	//
-	// - Empty if the request succeeds.
+	// - If success is false, a business error code is returned.
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - The error message that is returned if the request fails.
+	// The business error message.
 	//
-	// - Empty if the request succeeds.
+	// - If success is false, a business error message is returned.
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The value is fixed at 200.
+	// The business status code, which is fixed at 200.
 	//
 	// example:
 	//
@@ -59,7 +70,7 @@ type StopJobResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

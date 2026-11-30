@@ -18,8 +18,19 @@ type iSubmitPreviewResult interface {
 }
 
 type SubmitPreviewResult struct {
-	QueryId      *string        `json:"queryId,omitempty" xml:"queryId,omitempty"`
-	SessionId    *string        `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
+	// The query ID.
+	//
+	// example:
+	//
+	// query-1
+	QueryId *string `json:"queryId,omitempty" xml:"queryId,omitempty"`
+	// session id
+	//
+	// example:
+	//
+	// session-1
+	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
+	// The list of result table schemas returned by the SQL query preview.
 	TableSchemas []*TableSchema `json:"tableSchemas,omitempty" xml:"tableSchemas,omitempty" type:"Repeated"`
 }
 

@@ -17,7 +17,7 @@ type iStartSessionClusterHeaders interface {
 
 type StartSessionClusterHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The ID of the workspace.
+	// The workspace ID.
 	//
 	// This parameter is required.
 	//

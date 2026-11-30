@@ -18,9 +18,16 @@ type iStartSqlExecutionResult interface {
 }
 
 type StartSqlExecutionResult struct {
-	NewlyCreated   *bool   `json:"newlyCreated,omitempty" xml:"newlyCreated,omitempty"`
+	// Indicates whether the execution is newly created. A value of false indicates that an existing non-terminal execution is reused.
+	NewlyCreated *bool `json:"newlyCreated,omitempty" xml:"newlyCreated,omitempty"`
+	// The ID of the SQL execution in UUID format.
+	//
+	// example:
+	//
+	// exec-sql-20250405abc
 	SqlExecutionId *string `json:"sqlExecutionId,omitempty" xml:"sqlExecutionId,omitempty"`
-	Success        *bool   `json:"success,omitempty" xml:"success,omitempty"`
+	// Indicates whether the operation is successful.
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
 
 func (s StartSqlExecutionResult) String() string {

@@ -18,19 +18,19 @@ type iGetPatrolReportDetailRequest interface {
 }
 
 type GetPatrolReportDetailRequest struct {
-	// The report date in ISO format such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId. This parameter is used to retrieve the latest report for the specified date.
+	// The report date in ISO format, such as 2026-08-13, or a special value such as today or yesterday. Specify either this parameter or reportId to retrieve the latest report for the specified date.
 	//
 	// example:
 	//
 	// 20260416
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The report ID. Specify either this parameter or date. The reportId parameter takes priority over the date parameter.
+	// The report ID. Specify either this parameter or date. The reportId parameter takes precedence.
 	//
 	// example:
 	//
 	// d72edfd9f3ef475ca310456ecdb09fe8
 	ReportId *string `json:"reportId,omitempty" xml:"reportId,omitempty"`
-	// The time zone. Used together with the date parameter. Default value: UTC.
+	// The time zone used in conjunction with the date parameter. Default value: UTC.
 	//
 	// example:
 	//

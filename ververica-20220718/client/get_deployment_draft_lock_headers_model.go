@@ -17,7 +17,7 @@ type iGetDeploymentDraftLockHeaders interface {
 
 type GetDeploymentDraftLockHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The ID of the workspace.
+	// The workspace ID. You can view the ID by choosing **More*	- > **Workspace Details*	- for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the projects on which you have edit permissions. The returned parameter is WorkspaceId.
 	//
 	// This parameter is required.
 	//

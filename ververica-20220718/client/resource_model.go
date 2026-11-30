@@ -16,7 +16,10 @@ type iResource interface {
 }
 
 type Resource struct {
+	// The specification configuration of the elastic resource.
 	ElasticResource *ResourceSpec `json:"elasticResource,omitempty" xml:"elasticResource,omitempty"`
+	// The fixed resource.
+	//
 	// This parameter is required.
 	FixedResource *ResourceSpec `json:"fixedResource,omitempty" xml:"fixedResource,omitempty"`
 }

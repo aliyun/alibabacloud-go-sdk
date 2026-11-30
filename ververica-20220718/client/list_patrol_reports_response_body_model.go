@@ -24,21 +24,21 @@ type iListPatrolReportsResponseBody interface {
 }
 
 type ListPatrolReportsResponseBody struct {
-	// The paginated data of inspection reports.
+	// The paged data of inspection reports.
 	Data *ListPatrolReportsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The business error code. This value is not empty when success is false. This value is empty when success is true.
+	// The business error code. This field is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The business error message. This value is not empty when success is false. This value is empty when success is true.
+	// The business error message. This field is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code, which is always 200. Use the success field to determine whether the business request was successful.
+	// The business status code, which is always 200. Use the success field to determine whether the business request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListPatrolReportsResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the business request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -138,13 +138,13 @@ type ListPatrolReportsResponseBodyData struct {
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 20
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type ListPatrolReportsResponseBodyDataItems struct {
 	//
 	// 1785981634652
 	CompletedAt *string `json:"completedAt,omitempty" xml:"completedAt,omitempty"`
-	// The creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -238,13 +238,13 @@ type ListPatrolReportsResponseBodyDataItems struct {
 	//
 	// 2
 	InspectedJobs *int32 `json:"inspectedJobs,omitempty" xml:"inspectedJobs,omitempty"`
-	// The namespace.
+	// The project name.
 	//
 	// example:
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The number of jobs with delay and backpressure.
+	// The number of jobs with latency and backpressure.
 	//
 	// example:
 	//
@@ -268,19 +268,19 @@ type ListPatrolReportsResponseBodyDataItems struct {
 	//
 	// e7fd2601edc24a37baaba7eec5f64312
 	ReportId *string `json:"reportId,omitempty" xml:"reportId,omitempty"`
-	// The number of jobs with a Critical risk level.
+	// The number of jobs with a critical risk level.
 	//
 	// example:
 	//
 	// 0
 	RiskCriticalCount *int32 `json:"riskCriticalCount,omitempty" xml:"riskCriticalCount,omitempty"`
-	// The number of jobs with an Info risk level.
+	// The number of jobs with an info risk level.
 	//
 	// example:
 	//
 	// 1
 	RiskInfoCount *int32 `json:"riskInfoCount,omitempty" xml:"riskInfoCount,omitempty"`
-	// The number of jobs with a Warning risk level.
+	// The number of jobs with a warning risk level.
 	//
 	// example:
 	//
@@ -320,7 +320,7 @@ type ListPatrolReportsResponseBodyDataItems struct {
 	//
 	// CRON
 	TriggerType *string `json:"triggerType,omitempty" xml:"triggerType,omitempty"`
-	// The update time.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -536,7 +536,11 @@ func (s *ListPatrolReportsResponseBodyDataItems) Validate() error {
 type ListPatrolReportsResponseBodyDataItemsScopeConfig struct {
 	// The list of deployment IDs. This field is valid only when scopeType is set to DEPLOYMENTS.
 	DeploymentIds []*string `json:"deploymentIds,omitempty" xml:"deploymentIds,omitempty" type:"Repeated"`
-	// The tag mapping. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+	// The tag mappings. This field is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+	//
+	// example:
+	//
+	// {"environment":["production"]}
 	Tags map[string][]*string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

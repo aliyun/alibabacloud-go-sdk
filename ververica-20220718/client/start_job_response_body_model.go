@@ -26,41 +26,47 @@ type iStartJobResponseBody interface {
 }
 
 type StartJobResponseBody struct {
-	// The detailed information about the access denial.
+	// The details of the access denial. This is returned only when the user does not have the required permissions.
+	//
+	// example:
+	//
+	// ""
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
-	// - When \\`success\\` is \\`true\\`, the created instance information is returned.
+	// - If success is true, the created instance information is returned.
 	//
-	// - Returns an empty value if \\`success\\` is false.
+	// - If success is false, a null value is returned.
 	Data *Job `json:"data,omitempty" xml:"data,omitempty"`
-	// - If success is false, the call returns a business error code.If success is true, the call returns business data. The following table describes the data format.If success is true, the call returns business data. The following table describes the data format.
+	// - If success is false, the business error code is returned.
 	//
-	// - When success is true, an empty value is returned.
+	//
+	//
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If success is false, a business error message is returned.
+	// - If success is false, the business error message is returned.
 	//
-	// - When \\`success\\` is true, an empty value is returned.
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// Fixed value: 200.
+	// The fixed value 200.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the service request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

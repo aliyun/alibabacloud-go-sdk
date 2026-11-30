@@ -26,23 +26,25 @@ type iHotUpdateJobResponseBody interface {
 type HotUpdateJobResponseBody struct {
 	// The dynamic update result.
 	Data *HotUpdateJobResult `json:"data,omitempty" xml:"data,omitempty"`
-	// - If the value of success was false, an error code was returned.
+	// - The error code. This value is returned when success is false.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If success is true, this value is empty.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - The error message. This value is returned when success is false.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is true, this value is empty.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The HTTP status code. The value is always 200. Use the success parameter to check whether the request is successful.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type HotUpdateJobResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iGenerateResourcePlanWithFlinkConfAsyncRequest interface {
 }
 
 type GenerateResourcePlanWithFlinkConfAsyncRequest struct {
-	// The Flink configuration that is used to generate a resource plan.
+	// The Flink configuration required to generate the resource plan.
 	Body map[string]interface{} `json:"body,omitempty" xml:"body,omitempty"`
 }
 

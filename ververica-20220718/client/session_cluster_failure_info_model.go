@@ -18,9 +18,24 @@ type iSessionClusterFailureInfo interface {
 }
 
 type SessionClusterFailureInfo struct {
-	FailedAt *int64  `json:"failedAt,omitempty" xml:"failedAt,omitempty"`
-	Message  *string `json:"message,omitempty" xml:"message,omitempty"`
-	Reason   *string `json:"reason,omitempty" xml:"reason,omitempty"`
+	// The failure time.
+	//
+	// example:
+	//
+	// 1660120062
+	FailedAt *int64 `json:"failedAt,omitempty" xml:"failedAt,omitempty"`
+	// The failure message.
+	//
+	// example:
+	//
+	// Session集群启动失败。
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The failure cause.
+	//
+	// example:
+	//
+	// KubernetesDeploymentNotProgressing
+	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
 }
 
 func (s SessionClusterFailureInfo) String() string {

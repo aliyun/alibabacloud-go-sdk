@@ -20,17 +20,17 @@ type iChatAiAgentRequest interface {
 }
 
 type ChatAiAgentRequest struct {
-	// The list of Human-in-the-Loop (HITL) approval decisions, used to resume a session interrupted by a hitlPending event.
+	// The list of human-in-the-loop (HITL) approval decisions, which is used to resume a session interrupted by a hitlPending event.
 	HitlDecisions []*ChatAiAgentRequestHitlDecisions `json:"hitlDecisions,omitempty" xml:"hitlDecisions,omitempty" type:"Repeated"`
-	// The resource references, including jobs and skill lists.
+	// The resource references, including the list of jobs and skills.
 	Refs *ChatAiAgentRequestRefs `json:"refs,omitempty" xml:"refs,omitempty" type:"Struct"`
-	// The session ID. If not specified, the server generates one. For multi-turn conversations, pass the same value across requests.
+	// The session ID. If you do not specify this parameter, the server generates a session ID. For multi-turn conversations, you must use the same session ID.
 	//
 	// example:
 	//
 	// 019F8CC7-EAD3-5E06-B0BF-3A2A0638B3DD-deliverData-20260723102220-VM8X0A5VZQ
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The user natural language input. The value must be 1 to 64,000 characters in length.
+	// The natural language input from the user (1 to 64,000 characters).
 	//
 	// example:
 	//
@@ -101,17 +101,17 @@ func (s *ChatAiAgentRequest) Validate() error {
 }
 
 type ChatAiAgentRequestHitlDecisions struct {
-	// The approval decision. Valid values: approve and deny.
+	// The approval decision.
 	//
 	// example:
 	//
 	// approve
 	Decision *string `json:"decision,omitempty" xml:"decision,omitempty"`
-	// The approval item ID corresponding to the hitlPending event.
+	// The ID of the approval item in the corresponding hitlPending event.
 	//
 	// example:
 	//
-	// -
+	// hitl-20261109-0001
 	HitlId *string `json:"hitlId,omitempty" xml:"hitlId,omitempty"`
 }
 
@@ -192,13 +192,13 @@ func (s *ChatAiAgentRequestRefs) Validate() error {
 }
 
 type ChatAiAgentRequestRefsJobs struct {
-	// Deployment ID
+	// The deployment job ID.
 	//
 	// example:
 	//
 	// 2a63abb7-7ae7-4902-9970-fe5cff4bd7c1
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
-	// Job ID
+	// The job instance ID.
 	//
 	// example:
 	//

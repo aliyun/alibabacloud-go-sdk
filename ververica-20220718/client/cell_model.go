@@ -14,6 +14,11 @@ type iCell interface {
 }
 
 type Cell struct {
+	// The string value of the cell.
+	//
+	// example:
+	//
+	// Alice
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 

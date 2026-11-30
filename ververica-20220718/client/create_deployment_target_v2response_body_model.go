@@ -24,25 +24,25 @@ type iCreateDeploymentTargetV2ResponseBody interface {
 }
 
 type CreateDeploymentTargetV2ResponseBody struct {
-	// The details of the deployment target.
+	// The deployment target details.
 	//
 	// example:
 	//
 	// { "jobs": [ { "jid": "4df35f8e54554b23bf7dcd38a151****", "name": "69d001d5-419a-4bfc-9c2e-849cacd3****", "state": "RUNNING", "start-time": 1659154942068, "end-time": -1, "duration": 188161756, "last-modification": 1659154968305, "tasks": { "total": 2, "created": 0, "scheduled": 0, "deploying": 0, "running": 2, "finished": 0, "canceling": 0, "canceled": 0, "failed": 0, "reconciling": 0, "initializing": 0 } } ] }
 	Data *DeploymentTarget `json:"data,omitempty" xml:"data,omitempty"`
-	// If success is false, this parameter is not empty and indicates the error code. If success is true, this parameter is empty.
+	// The business error code. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// If success is false, this parameter is not empty and indicates the error message. If success is true, this parameter is empty.
+	// The business error message. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 is returned. Use the success parameter to determine whether the request was successful.
+	// The business status code, which is uniformly 200. The success parameter indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CreateDeploymentTargetV2ResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

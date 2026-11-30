@@ -14,7 +14,7 @@ type iUpdateVariableRequest interface {
 }
 
 type UpdateVariableRequest struct {
-	// The information about the variable after the update.
+	// The complete data content of the updated variable.
 	//
 	// This parameter is required.
 	Body *Variable `json:"body,omitempty" xml:"body,omitempty"`

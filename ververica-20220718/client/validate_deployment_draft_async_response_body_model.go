@@ -26,19 +26,19 @@ type iValidateDeploymentDraftAsyncResponseBody interface {
 type ValidateDeploymentDraftAsyncResponseBody struct {
 	// The response data.
 	Data *ValidateDeploymentDraftAsyncResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+	// The business error code. This field is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is returned when the request fails. If the request is successful, this parameter is empty.
+	// The business error message. This field is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code. This is always 200. Use the success parameter to determine if the request was successful.
+	// The business status code, which is always 200. The success field indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ValidateDeploymentDraftAsyncResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *ValidateDeploymentDraftAsyncResponseBody) Validate() error {
 }
 
 type ValidateDeploymentDraftAsyncResponseBodyData struct {
-	// The ID of the asynchronous ticket. Use this ID to query the result of the asynchronous operation.
+	// The asynchronous ticket ID. You can use this ID to query the result of the asynchronous operation.
 	//
 	// example:
 	//

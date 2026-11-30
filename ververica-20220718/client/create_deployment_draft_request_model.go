@@ -14,7 +14,7 @@ type iCreateDeploymentDraftRequest interface {
 }
 
 type CreateDeploymentDraftRequest struct {
-	// The data structure of the job draft.
+	// The data structure for the job draft.
 	//
 	// This parameter is required.
 	Body *DeploymentDraft `json:"body,omitempty" xml:"body,omitempty"`

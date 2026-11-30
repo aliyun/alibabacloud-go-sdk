@@ -40,7 +40,7 @@ type iChatAiAgentResponseBody interface {
 }
 
 type ChatAiAgentResponseBody struct {
-	// Indicates whether this text segment is complete (the last segment of the message it belongs to).
+	// Specifies whether the text segment is completed, indicating that it is the last segment of the message to which it belongs.
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type ChatAiAgentResponseBody struct {
 	//
 	// ""
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The error message when the tool call fails (only when success is false).
+	// The error message when the call fails. This parameter is returned only when success is false.
 	//
 	// example:
 	//
 	// TIMEOUT
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The error type when the tool call fails (only when success is false).
+	// The error type when the call fails. This parameter is returned only when success is false.
 	//
 	// example:
 	//
@@ -68,29 +68,29 @@ type ChatAiAgentResponseBody struct {
 	//
 	// example:
 	//
-	// -
+	// hitlPending
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
-	// The tool input key-value pairs. The structure varies depending on the toolName.
+	// The key-value pairs of the tool input parameters. The structure varies based on the toolName.
 	//
 	// example:
 	//
 	// { "namespace": "vvp-dev-team", "jobId": "aa91ec66-...", "deploymentId": "b78aae4c-..." }
 	Input interface{} `json:"input,omitempty" xml:"input,omitempty"`
-	// The list of items pending approval.
+	// The list of pending approval items.
 	Items []*ChatAiAgentResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The error message (for error events).
+	// The error message for an error event.
 	//
 	// example:
 	//
 	// “”
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The session ID for this conversation.
+	// The ID of the current session.
 	//
 	// example:
 	//
 	// 462E2707-590E-51B6-9940-0AB33044828B-deliverData-202603020950-WCSN4MEC8T
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// Indicates whether the tool calling invoke is successful.
+	// Specifies whether the tool invoke is successful.
 	//
 	// example:
 	//
@@ -100,15 +100,15 @@ type ChatAiAgentResponseBody struct {
 	//
 	// example:
 	//
-	// -
+	// Confirm whether to perform this operation
 	Text *string `json:"text,omitempty" xml:"text,omitempty"`
-	// The tool calling ID, used to pair the invoke call and result.
+	// The tool invoke ID, which is used to pair the invoke and result.
 	//
 	// example:
 	//
 	// "c1"
 	ToolCallId *string `json:"toolCallId,omitempty" xml:"toolCallId,omitempty"`
-	// The tool function name.
+	// The name of the tool function.
 	//
 	// example:
 	//
@@ -271,7 +271,7 @@ func (s *ChatAiAgentResponseBody) Validate() error {
 }
 
 type ChatAiAgentResponseBodyItems struct {
-	// The original tool parameter key-value pairs.
+	// The original key-value pairs of the tool parameters.
 	//
 	// example:
 	//
@@ -283,7 +283,7 @@ type ChatAiAgentResponseBodyItems struct {
 	//
 	// “”
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The approval item ID, used when returning hitlDecisions.
+	// The ID of the approval item, which is used when passing back hitlDecisions.
 	//
 	// example:
 	//

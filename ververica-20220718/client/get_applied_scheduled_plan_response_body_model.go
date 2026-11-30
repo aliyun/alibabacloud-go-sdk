@@ -24,21 +24,21 @@ type iGetAppliedScheduledPlanResponseBody interface {
 }
 
 type GetAppliedScheduledPlanResponseBody struct {
-	// The scheduled plan for the application.
+	// The data structure that represents the schedule of the application.
 	Data *ScheduledPlanAppliedInfo `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code. This parameter is returned if the request fails. If the request is successful, this parameter is empty.
+	// The business error code. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is returned if the request fails. If the request is successful, this parameter is empty.
+	// The business error message. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 is always returned. Use the success parameter to determine whether the request was successful.
+	// The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetAppliedScheduledPlanResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

@@ -28,28 +28,50 @@ type iEvent interface {
 }
 
 type Event struct {
+  // The creation time of the run event.
+  // 
+  // example:
+  // 
+  // 2024-08-13T10:00:00Z
   CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+  // The job ID.
+  // 
   // example:
   // 
   // 00000000-0000-0000-0000-000000680003
   DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
+  // The run event ID.
+  // 
   // example:
   // 
   // 00000000-0000-0000-0000-000000000001
   EventId *string `json:"eventId,omitempty" xml:"eventId,omitempty"`
+  // The run event name.
+  // 
   // example:
   // 
   // STATE_TRANSITION_IS_COMPLETED
   EventName *string `json:"eventName,omitempty" xml:"eventName,omitempty"`
+  // The job instance ID.
+  // 
   // example:
   // 
   // 00000000-0000-0000-0000-000000005043
   JobId *string `json:"jobId,omitempty" xml:"jobId,omitempty"`
+  // The run event message.
+  // 
+  // example:
+  // 
+  // Job status transition completed
   Message *string `json:"message,omitempty" xml:"message,omitempty"`
+  // The project.
+  // 
   // example:
   // 
   // default-namespace
   Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
+  // The workspace.
+  // 
   // example:
   // 
   // edcef******b4f

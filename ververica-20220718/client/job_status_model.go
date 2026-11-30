@@ -22,29 +22,39 @@ type iJobStatus interface {
 }
 
 type JobStatus struct {
-	// The status of the current job. Valid values:
+	// The current status of the instance. Valid values:
 	//
-	// 	- STARTING
+	// - STARTING: Starting.
 	//
-	// 	- RUNNING
+	// - RUNNING: Running.
 	//
-	// 	- CANCELLING
+	// - CANCELLING: Stopping.
 	//
-	// 	- FAILED
+	// - FAILED: Failed.
 	//
-	// 	- CANCELLED
+	// - CANCELLED: Stopped.
 	//
-	// 	- FINISHED
+	// - FINISHED: Completed.
 	//
 	// example:
 	//
 	// RUNNING
 	CurrentJobStatus *string `json:"currentJobStatus,omitempty" xml:"currentJobStatus,omitempty"`
-	// The information about the job failure. This parameter is valid when the value of the currentJobStatus parameter is FAILED.
-	Failure     *JobFailure `json:"failure,omitempty" xml:"failure,omitempty"`
-	HealthScore *int32      `json:"healthScore,omitempty" xml:"healthScore,omitempty"`
-	RiskLevel   *string     `json:"riskLevel,omitempty" xml:"riskLevel,omitempty"`
-	// The details of the job. This parameter is valid when the value of the currentJobStatus parameter is RUNNING.
+	// The instance failure information. This data structure has a value when the job status is FAILED.
+	Failure *JobFailure `json:"failure,omitempty" xml:"failure,omitempty"`
+	// The health score. The value ranges from 0 to 100 when it is not empty.
+	//
+	// example:
+	//
+	// 100
+	HealthScore *int32 `json:"healthScore,omitempty" xml:"healthScore,omitempty"`
+	// The risk level.
+	//
+	// example:
+	//
+	// RISK_LEVEL_LOW
+	RiskLevel *string `json:"riskLevel,omitempty" xml:"riskLevel,omitempty"`
+	// The instance running information. This data structure has a value when the job status is RUNNING.
 	Running *JobStatusRunning `json:"running,omitempty" xml:"running,omitempty"`
 }
 

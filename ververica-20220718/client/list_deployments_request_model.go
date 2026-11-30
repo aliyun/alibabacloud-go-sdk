@@ -32,61 +32,61 @@ type iListDeploymentsRequest interface {
 }
 
 type ListDeploymentsRequest struct {
-	// Creator UID.
+	// The UID of the creator.
 	//
 	// example:
 	//
 	// 183899668*******
 	Creator *string `json:"creator,omitempty" xml:"creator,omitempty"`
-	// Deployment execution mode.
+	// The execution mode of the deployment.
 	//
 	// example:
 	//
 	// STREAMING
 	ExecutionMode *string `json:"executionMode,omitempty" xml:"executionMode,omitempty"`
-	// Label name.
+	// The label name.
 	//
 	// example:
 	//
 	// key
 	LabelKey *string `json:"labelKey,omitempty" xml:"labelKey,omitempty"`
-	// Tag values. Multiple values are separated by semicolons.
+	// The label values. Separate multiple values with semicolons.
 	//
 	// example:
 	//
 	// value1,value2
 	LabelValueArray *string `json:"labelValueArray,omitempty" xml:"labelValueArray,omitempty"`
-	// Modifier UID.
+	// The UID of the modifier.
 	//
 	// example:
 	//
 	// 183899668*******
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
-	// Deployment name.
+	// The deployment name.
 	//
 	// example:
 	//
 	// vvp_ds_0522
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Pagination parameter. Page index indicating the requested page number. Minimum value is 1. Default value is 1.
+	// The index of the requested page. Minimum value: 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// Pagination parameter. Number of elements on the requested page. Maximum value is 100, minimum value is 1, and default value is 10.
+	// The number of elements on the requested page. Maximum value: 100. Minimum value: 1. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// Sorting method. Supports returning data in descending order by creation time or updated time.
+	// The sorting method. Data can be returned in descending order of creation time or modification time.
 	//
 	// example:
 	//
 	// gmt_create
 	SortName *string `json:"sortName,omitempty" xml:"sortName,omitempty"`
-	// The status of the latest job for the deployment.
+	// The latest job status of the deployment.
 	//
 	// example:
 	//

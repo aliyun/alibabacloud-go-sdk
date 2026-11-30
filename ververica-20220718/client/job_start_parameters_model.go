@@ -22,23 +22,27 @@ type iJobStartParameters interface {
 }
 
 type JobStartParameters struct {
-	// Job ID
+	// The job ID.
 	//
 	// example:
 	//
 	// 737d0921-c5ac-47fc-9ba9-07a1e0b4****
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
-	// Job instance ID
+	// The job instance ID.
+	//
+	// example:
+	//
+	// 00000000-0000-0000-0000-000000005043
 	JobId *string `json:"jobId,omitempty" xml:"jobId,omitempty"`
-	// Job variables
+	// The job variables.
 	LocalVariables []*LocalVariable `json:"localVariables,omitempty" xml:"localVariables,omitempty" type:"Repeated"`
-	// Resource queue for job execution
+	// The resource queue for job execution.
 	//
 	// example:
 	//
 	// default-queue
 	ResourceQueueName *string `json:"resourceQueueName,omitempty" xml:"resourceQueueName,omitempty"`
-	// Job start offset settings
+	// The job startup position settings.
 	RestoreStrategy *DeploymentRestoreStrategy `json:"restoreStrategy,omitempty" xml:"restoreStrategy,omitempty"`
 }
 

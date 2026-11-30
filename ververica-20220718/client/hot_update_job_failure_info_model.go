@@ -18,7 +18,7 @@ type iHotUpdateJobFailureInfo interface {
 }
 
 type HotUpdateJobFailureInfo struct {
-	// The error level.
+	// The error severity.
 	//
 	// example:
 	//

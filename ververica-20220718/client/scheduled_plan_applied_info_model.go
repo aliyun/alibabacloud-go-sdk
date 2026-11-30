@@ -32,42 +32,62 @@ type iScheduledPlanAppliedInfo interface {
 }
 
 type ScheduledPlanAppliedInfo struct {
+	// The job ID.
+	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000001
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
+	// The expected state.
+	//
 	// example:
 	//
 	// RUNNING
 	ExpectedState *string `json:"expectedState,omitempty" xml:"expectedState,omitempty"`
+	// The modification time.
+	//
 	// example:
 	//
 	// 1723197248
 	ModifiedAt *string `json:"modifiedAt,omitempty" xml:"modifiedAt,omitempty"`
+	// The modifier.
+	//
 	// example:
 	//
 	// 27846363877456****
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
+	// The modifier name.
+	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	ModifierName *string `json:"modifierName,omitempty" xml:"modifierName,omitempty"`
+	// The project namespace ID.
+	//
 	// example:
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
+	// The scheduled plan ID.
+	//
 	// example:
 	//
 	// f3b4ec1e-85dc-4b1d-9726-1d7f4c37****
 	ScheduledPlanId *string `json:"scheduledPlanId,omitempty" xml:"scheduledPlanId,omitempty"`
+	// The scheduled plan name.
+	//
 	// example:
 	//
 	// test-scheduled-plan
 	ScheduledPlanName *string `json:"scheduledPlanName,omitempty" xml:"scheduledPlanName,omitempty"`
+	// The actual state.
+	//
 	// example:
 	//
 	// WAITING
 	StatusState *string `json:"statusState,omitempty" xml:"statusState,omitempty"`
+	// The workspace ID.
+	//
 	// example:
 	//
 	// edcef******b4f

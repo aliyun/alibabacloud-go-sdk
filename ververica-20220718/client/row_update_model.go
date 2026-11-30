@@ -16,7 +16,13 @@ type iRowUpdate interface {
 }
 
 type RowUpdate struct {
-	Row     *Row    `json:"row,omitempty" xml:"row,omitempty"`
+	// The changed row data.
+	Row *Row `json:"row,omitempty" xml:"row,omitempty"`
+	// The change type of the row data.
+	//
+	// example:
+	//
+	// ROW_KIND_INSERT
 	RowKind *string `json:"rowKind,omitempty" xml:"rowKind,omitempty"`
 }
 

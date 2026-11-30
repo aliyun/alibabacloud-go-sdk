@@ -24,21 +24,21 @@ type iDeleteSessionClusterResponseBody interface {
 }
 
 type DeleteSessionClusterResponseBody struct {
-	// The data structure of the deleted session cluster.
+	// The data structure that represents the deleted session cluster.
 	Data *SessionCluster `json:"data,omitempty" xml:"data,omitempty"`
-	// This parameter is not empty and indicates the error code if \\`success\\` is \\`false\\`. This parameter is empty if \\`success\\` is \\`true\\`.
+	// The business error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// This parameter is not empty and indicates the error message if \\`success\\` is \\`false\\`. This parameter is empty if \\`success\\` is \\`true\\`.
+	// The business error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 is returned. The \\`success\\` parameter indicates whether the request was successful.
+	// The business status code. The value is fixed to 200. Use the success parameter to check whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DeleteSessionClusterResponseBody struct {
 	//
 	// CBC799F0-ABCD-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

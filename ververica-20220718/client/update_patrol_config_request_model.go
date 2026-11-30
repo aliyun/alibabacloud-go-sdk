@@ -22,13 +22,13 @@ type iUpdatePatrolConfigRequest interface {
 }
 
 type UpdatePatrolConfigRequest struct {
-	// The cron expression that defines the inspection scheduling time.
+	// The Cron expression that defines the inspection schedule.
 	//
 	// example:
 	//
 	// 0 2 	- 	- *
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// Specifies whether to enable the inspection.
+	// Specifies whether to enable inspection.
 	//
 	// example:
 	//
@@ -116,6 +116,10 @@ type UpdatePatrolConfigRequestScopeConfig struct {
 	// The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.
 	DeploymentIds []*string `json:"deploymentIds,omitempty" xml:"deploymentIds,omitempty" type:"Repeated"`
 	// The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+	//
+	// example:
+	//
+	// {"environment":["production"]}
 	Tags map[string][]*string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

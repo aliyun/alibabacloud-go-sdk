@@ -14,6 +14,11 @@ type iNodeExecutionContextDTO interface {
 }
 
 type NodeExecutionContextDTO struct {
+	// The context key-value pairs passed during workflow node execution.
+	//
+	// example:
+	//
+	// {"workflowId":"00112233-4455-4677-8899-aabbccddeeff","workflowInstanceId":"11223344-5566-4788-99aa-bbccddeeff00","scheduleTime":"20261109120000","partitionGranularity":"{\"interval\":\"1\",\"timeUnit\":\"MINUTE\"}"}
 	Context map[string]*string `json:"context,omitempty" xml:"context,omitempty"`
 }
 

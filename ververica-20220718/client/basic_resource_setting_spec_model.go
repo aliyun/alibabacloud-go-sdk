@@ -22,7 +22,7 @@ type BasicResourceSettingSpec struct {
 	//
 	// 2.0
 	Cpu *float64 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The capacity of the memory. Unit: GiB.
+	// The memory size, in GiB.
 	//
 	// example:
 	//

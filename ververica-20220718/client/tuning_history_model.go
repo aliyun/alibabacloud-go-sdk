@@ -49,6 +49,10 @@ type TuningHistory struct {
 	// SCALE_UP_PARALLELISM
 	ActionType *string `json:"actionType,omitempty" xml:"actionType,omitempty"`
 	// The additional annotations.
+	//
+	// example:
+	//
+	// {"k":"v"}
 	Annotations map[string]*string `json:"annotations,omitempty" xml:"annotations,omitempty"`
 	// The full path name of the deployment.
 	//

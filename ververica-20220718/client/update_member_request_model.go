@@ -14,7 +14,7 @@ type iUpdateMemberRequest interface {
 }
 
 type UpdateMemberRequest struct {
-	// The permission information about the member.
+	// The details of the member authorization information.
 	Body *Member `json:"body,omitempty" xml:"body,omitempty"`
 }
 

@@ -46,52 +46,92 @@ type iSessionCluster interface {
 }
 
 type SessionCluster struct {
+	// The resource settings.
 	BasicResourceSetting *BasicResourceSetting `json:"basicResourceSetting,omitempty" xml:"basicResourceSetting,omitempty"`
-	CreatedAt            *int64                `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The creation time.
+	//
+	// example:
+	//
+	// 1723537978
+	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The creator.
+	//
 	// example:
 	//
 	// 27846363877456****
 	Creator *string `json:"creator,omitempty" xml:"creator,omitempty"`
+	// The name of the creator.
+	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
+	// The deployment target.
+	//
 	// example:
 	//
 	// default-queue
 	DeploymentTargetName *string `json:"deploymentTargetName,omitempty" xml:"deploymentTargetName,omitempty"`
+	// The DPI engine version.
+	//
 	// example:
 	//
 	// vvr-6.0.7-flink-1.15
 	EngineVersion *string `json:"engineVersion,omitempty" xml:"engineVersion,omitempty"`
+	// The Flink configuration.
+	//
 	// example:
 	//
 	// {"taskmanager.numberOfTaskSlots":"1"}
-	FlinkConf  map[string]interface{} `json:"flinkConf,omitempty" xml:"flinkConf,omitempty"`
-	Labels     map[string]interface{} `json:"labels,omitempty" xml:"labels,omitempty"`
-	Logging    *Logging               `json:"logging,omitempty" xml:"logging,omitempty"`
-	ModifiedAt *int64                 `json:"modifiedAt,omitempty" xml:"modifiedAt,omitempty"`
+	FlinkConf map[string]interface{} `json:"flinkConf,omitempty" xml:"flinkConf,omitempty"`
+	// The job labels.
+	//
+	// example:
+	//
+	// {"environment":"production"}
+	Labels map[string]interface{} `json:"labels,omitempty" xml:"labels,omitempty"`
+	// The log configuration.
+	Logging *Logging `json:"logging,omitempty" xml:"logging,omitempty"`
+	// The modification time.
+	//
+	// example:
+	//
+	// 1723537978
+	ModifiedAt *int64 `json:"modifiedAt,omitempty" xml:"modifiedAt,omitempty"`
+	// The modifier.
+	//
 	// example:
 	//
 	// 27846363877456****
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
+	// The name of the modifier.
+	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	ModifierName *string `json:"modifierName,omitempty" xml:"modifierName,omitempty"`
+	// The name of the session cluster.
+	//
 	// example:
 	//
 	// test-sessionCluster
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The namespace.
+	//
 	// example:
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
+	// The ID of the session cluster.
+	//
 	// example:
 	//
 	// 1f68a52c-1760-43c6-97fb-afe0674b****
-	SessionClusterId *string               `json:"sessionClusterId,omitempty" xml:"sessionClusterId,omitempty"`
-	Status           *SessionClusterStatus `json:"status,omitempty" xml:"status,omitempty"`
+	SessionClusterId *string `json:"sessionClusterId,omitempty" xml:"sessionClusterId,omitempty"`
+	// The status information of the session cluster.
+	Status *SessionClusterStatus `json:"status,omitempty" xml:"status,omitempty"`
+	// The workspace.
+	//
 	// example:
 	//
 	// edcef******b4f

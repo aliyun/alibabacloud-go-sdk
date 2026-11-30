@@ -24,21 +24,21 @@ type iUpdatePatrolConfigResponseBody interface {
 }
 
 type UpdatePatrolConfigResponseBody struct {
-	// The inspection configuration response data.
+	// The response data for the inspection configuration.
 	Data *UpdatePatrolConfigResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This parameter is not empty when success is false. This parameter is empty when success is true.
+	// The business error code. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is not empty when success is false. This parameter is empty when success is true.
+	// The business error message. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code, which is always 200. Use the success parameter to determine whether the request was successful.
+	// The business status code, which is uniformly set to 200. Use the success parameter to indicate whether the business request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type UpdatePatrolConfigResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -130,37 +130,37 @@ func (s *UpdatePatrolConfigResponseBody) Validate() error {
 }
 
 type UpdatePatrolConfigResponseBodyData struct {
-	// The configuration creation time, in milliseconds (UNIX timestamp).
+	// The time when the configuration was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1756200000000
 	ConfigCreatedAt *int64 `json:"configCreatedAt,omitempty" xml:"configCreatedAt,omitempty"`
-	// The configuration update time, in milliseconds (UNIX timestamp).
+	// The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1756250000000
 	ConfigUpdatedAt *int64 `json:"configUpdatedAt,omitempty" xml:"configUpdatedAt,omitempty"`
-	// The cron expression that defines the inspection scheduling time.
+	// The Cron expression that defines the inspection schedule.
 	//
 	// example:
 	//
 	// 0 2 	- 	- *
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// Specifies whether to enable the inspection.
+	// Specifies whether to enable inspection.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The namespace.
+	// The project name.
 	//
 	// example:
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The next inspection time, in milliseconds (UNIX timestamp).
+	// The next inspection time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -299,6 +299,10 @@ type UpdatePatrolConfigResponseBodyDataScopeConfig struct {
 	// The list of deployment IDs. This parameter is valid only when scopeType is set to DEPLOYMENTS.
 	DeploymentIds []*string `json:"deploymentIds,omitempty" xml:"deploymentIds,omitempty" type:"Repeated"`
 	// The tag mapping. This parameter is valid only when scopeType is set to TAGS. The key is the tag name, and the value is a list of tag values.
+	//
+	// example:
+	//
+	// {"environment":["production"]}
 	Tags map[string][]*string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

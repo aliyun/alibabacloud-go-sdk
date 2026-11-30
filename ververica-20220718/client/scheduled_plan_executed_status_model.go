@@ -16,10 +16,14 @@ type iScheduledPlanExecutedStatus interface {
 }
 
 type ScheduledPlanExecutedStatus struct {
+	// The restart type.
+	//
 	// example:
 	//
 	// HOT_UPDATE
 	RestartType *string `json:"restartType,omitempty" xml:"restartType,omitempty"`
+	// The current status.
+	//
 	// example:
 	//
 	// UPGRADED

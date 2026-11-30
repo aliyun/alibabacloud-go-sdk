@@ -18,7 +18,7 @@ type iWatermarkSpec interface {
 }
 
 type WatermarkSpec struct {
-	// The column of the event time attribute.
+	// The column for the event time property.
 	//
 	// example:
 	//
@@ -28,9 +28,14 @@ type WatermarkSpec struct {
 	//
 	// example:
 	//
-	// INTERVAL \\"5\\" SECOND
+	// INTERVAL \"5\" SECOND
 	WatermarkExpression *string `json:"watermarkExpression,omitempty" xml:"watermarkExpression,omitempty"`
-	WatermarkType       *string `json:"watermarkType,omitempty" xml:"watermarkType,omitempty"`
+	// The watermark type.
+	//
+	// example:
+	//
+	// PERIODIC
+	WatermarkType *string `json:"watermarkType,omitempty" xml:"watermarkType,omitempty"`
 }
 
 func (s WatermarkSpec) String() string {

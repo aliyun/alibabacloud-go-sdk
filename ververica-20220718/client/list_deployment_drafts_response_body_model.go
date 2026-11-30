@@ -30,37 +30,39 @@ type iListDeploymentDraftsResponseBody interface {
 }
 
 type ListDeploymentDraftsResponseBody struct {
-	// A list of job drafts that match the query. This parameter is returned if the request is successful. If the request fails, this parameter is empty.
+	// The list of job drafts that meet the query conditions. If success is false, this value is empty.
 	Data []*DeploymentDraft `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - If the request fails, the error code is returned.
+	// - If success is false, the business error code is returned.
 	//
-	// - If the request is successful, this parameter is empty.
+	//
+	//
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the request fails, the error message is returned.
+	// - If success is false, the business error message is returned.
 	//
-	// - If the request is successful, this parameter is empty.
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. If this parameter is not empty and its value is not 200, the request failed.
+	// The business status code. If the value is not empty and is not 200, the business processing failed.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The page number of the returned page.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"pageIndex,omitempty" xml:"pageIndex,omitempty"`
-	// The number of entries on the returned page.
+	// The number of elements on the requested page.
 	//
 	// example:
 	//
@@ -72,13 +74,13 @@ type ListDeploymentDraftsResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of entries that match the query.
+	// The total number of elements that meet the query conditions.
 	//
 	// example:
 	//

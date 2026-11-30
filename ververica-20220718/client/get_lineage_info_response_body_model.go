@@ -24,25 +24,27 @@ type iGetLineageInfoResponseBody interface {
 }
 
 type GetLineageInfoResponseBody struct {
-	// The lineage information.
+	// The details of the lineage information.
 	Data *LineageInfo `json:"data,omitempty" xml:"data,omitempty"`
-	// - If the value of success was false, an error code was returned.
+	// - When success is false, returns the business error code.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - When success is true, returns an empty value.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - When success is false, returns the business error message.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - When success is true, returns an empty value.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The business status code, which is always 200. The success parameter indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type GetLineageInfoResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

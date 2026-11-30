@@ -30,27 +30,37 @@ type iListMembersResponseBody interface {
 }
 
 type ListMembersResponseBody struct {
-	// - If the value of success was false, a null value was returned.
+	// The data.
 	//
-	// - If the value of success was true, the authorization information was returned.
+	// - If success is false, no value is returned.
+	//
+	// - If success is true, the authorization information is returned.
 	Data []*Member `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - If the value of success was false, an error code was returned.
+	// The error code.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If success is false, an error code is returned.
+	//
+	//
+	//
+	// - If success is true, no value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// The error message.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is false, an error message is returned.
+	//
+	// - If success is true, no value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The HTTP status code. The value is always 200. Use the success field to check whether the request is successful.
 	//
 	// example:
 	//
@@ -74,13 +84,13 @@ type ListMembersResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//

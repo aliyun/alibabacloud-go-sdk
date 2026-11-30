@@ -26,28 +26,35 @@ type iGetJobResponseBody interface {
 }
 
 type GetJobResponseBody struct {
+	// The access denial details. This parameter is returned only when the user does not have the permissions to perform the operation.
+	//
+	// example:
+	//
+	// ""
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
-	// - The job instance information if `success` is `true`.
+	// - If success is true, the queried instance information is returned.
 	//
-	// - An empty object if `success` is `false`.
+	// - If success is false, an empty value is returned.
 	Data *Job `json:"data,omitempty" xml:"data,omitempty"`
-	// - An error code if `success` is `false`.
+	// - If success is false, a business error code is returned.
 	//
-	// - An empty string if `success` is `true`.
+	//
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - An error message if `success` is `false`.
+	// - If success is false, a business error message is returned.
 	//
-	// - An empty string if `success` is `true`.
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// A fixed value of 200.
+	// Fixed value: 200.
 	//
 	// example:
 	//
@@ -59,7 +66,7 @@ type GetJobResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

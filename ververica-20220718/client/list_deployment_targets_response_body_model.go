@@ -30,27 +30,29 @@ type iListDeploymentTargetsResponseBody interface {
 }
 
 type ListDeploymentTargetsResponseBody struct {
-	// - If the value of success was true, a list of clusters in which the deployment is deployed was returned.
+	// - If success is true, the list of deployment targets that meet the query conditions is returned.
 	//
-	// - If the value of success was false, a null value was returned.
+	// - If success is false, null is returned.
 	Data []*DeploymentTarget `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - If the value of success was false, an error code was returned.
+	// - If success is false, the business error code is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If success is true, null is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - If success is false, the business error message is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is true, null is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The value was fixed to 200.
+	// The HTTP status code. Fixed value: 200.
 	//
 	// example:
 	//
@@ -74,13 +76,13 @@ type ListDeploymentTargetsResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//

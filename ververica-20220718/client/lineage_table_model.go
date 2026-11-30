@@ -31,6 +31,10 @@ type LineageTable struct {
 	// 434508
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
 	// The information about the table. The information includes the user who creates the table, the user who modifies the table, and the creation time and modification time of the table.
+	//
+	// example:
+	//
+	// {"createdAt":"1794225600000","modifiedAt":"1794225660000","creator":"data-team","modifier":"data-team"}
 	Properties map[string]interface{} `json:"properties,omitempty" xml:"properties,omitempty"`
 	// The name of the table.
 	//
@@ -39,6 +43,10 @@ type LineageTable struct {
 	// order-test
 	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
 	// The parameters of the table.
+	//
+	// example:
+	//
+	// {"connector":"kafka"}
 	With map[string]interface{} `json:"with,omitempty" xml:"with,omitempty"`
 }
 

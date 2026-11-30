@@ -14,7 +14,7 @@ type iCreateSessionClusterRequest interface {
 }
 
 type CreateSessionClusterRequest struct {
-	// The data structure of the session cluster to create.
+	// The data structure that represents the session cluster to be created.
 	Body *SessionCluster `json:"body,omitempty" xml:"body,omitempty"`
 }
 

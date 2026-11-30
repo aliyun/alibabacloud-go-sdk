@@ -18,6 +18,11 @@ type iCatalog interface {
 }
 
 type Catalog struct {
+	// The catalog extension configuration.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtensionConf map[string]*string `json:"extensionConf,omitempty" xml:"extensionConf,omitempty"`
 	// The catalog name.
 	//
@@ -30,6 +35,10 @@ type Catalog struct {
 	// The catalog configuration parameters.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	Properties map[string]interface{} `json:"properties,omitempty" xml:"properties,omitempty"`
 }
 

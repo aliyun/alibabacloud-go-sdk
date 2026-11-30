@@ -17,7 +17,7 @@ type iGetTablesHeaders interface {
 
 type GetTablesHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The workspace ID.
+	// The workspace ID. You can view the ID by clicking **More*	- > **Workspace Details*	- for the target workspace in the Realtime Compute for Apache Flink console, or call the ListEditableNamespace operation to query the workspaces on which you have edit permissions. The returned WorkspaceId is the workspace ID.
 	//
 	// This parameter is required.
 	//

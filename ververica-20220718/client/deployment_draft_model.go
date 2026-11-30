@@ -87,6 +87,10 @@ type DeploymentDraft struct {
 	// STREAMING
 	ExecutionMode *string `json:"executionMode,omitempty" xml:"executionMode,omitempty"`
 	// Key-value pairs to apply as labels.
+	//
+	// example:
+	//
+	// {"environment":"production"}
 	Labels map[string]interface{} `json:"labels,omitempty" xml:"labels,omitempty"`
 	// The local variables.
 	LocalVariables []*LocalVariable `json:"localVariables,omitempty" xml:"localVariables,omitempty" type:"Repeated"`

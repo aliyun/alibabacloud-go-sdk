@@ -14,7 +14,7 @@ type iStartJobWithParamsRequest interface {
 }
 
 type StartJobWithParamsRequest struct {
-	// Parameters to start the job instance.
+	// The startup parameters for the job instance.
 	Body *JobStartParameters `json:"body,omitempty" xml:"body,omitempty"`
 }
 

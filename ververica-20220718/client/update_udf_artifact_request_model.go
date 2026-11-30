@@ -14,7 +14,7 @@ type iUpdateUdfArtifactRequest interface {
 }
 
 type UpdateUdfArtifactRequest struct {
-	// The details of the JAR file of the UDF.
+	// The details of the custom function file.
 	//
 	// This parameter is required.
 	Body *UdfArtifact `json:"body,omitempty" xml:"body,omitempty"`

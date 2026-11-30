@@ -24,25 +24,27 @@ type iRegisterUdfFunctionResponseBody interface {
 }
 
 type RegisterUdfFunctionResponseBody struct {
-	// The information about the UDF.
+	// The user-defined function information.
 	Data *UdfFunction `json:"data,omitempty" xml:"data,omitempty"`
-	// - If the value of success was false, an error code was returned.
+	// - The business error code is returned if success is false.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - This value is empty if success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - The business error message is returned if success is false.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - This value is empty if success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The business status code, which is always 200. Use the success parameter to determine whether the request is successful.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type RegisterUdfFunctionResponseBody struct {
 	//
 	// CBC799F0-ABCD-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

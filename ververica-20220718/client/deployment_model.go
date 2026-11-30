@@ -60,117 +60,121 @@ type iDeployment interface {
 }
 
 type Deployment struct {
-	// The data structure required to start the deployed job.
+	// The data structure that is required for a user to start a deployed job.
 	Artifact *Artifact `json:"artifact,omitempty" xml:"artifact,omitempty"`
-	// Resource settings for a batch job.
+	// The batch job resource settings.
 	BatchResourceSetting *BatchResourceSetting `json:"batchResourceSetting,omitempty" xml:"batchResourceSetting,omitempty"`
-	// Creation time.
+	// The creation time.
 	//
 	// example:
 	//
 	// 1714058507
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Creator.
+	// The creator.
 	//
 	// example:
 	//
 	// 27846363877456****
 	Creator *string `json:"creator,omitempty" xml:"creator,omitempty"`
-	// Name of the creator.
+	// The name of the creator.
 	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
-	// Indicates whether the deployed job has been modified after it was started.
+	// The flag that indicates whether the deployed job has been modified after it was started.
 	//
 	// example:
 	//
 	// true
 	DeploymentHasChanged *bool `json:"deploymentHasChanged,omitempty" xml:"deploymentHasChanged,omitempty"`
-	// Deployed job ID.
+	// The ID of the deployed job.
 	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-0000012312****
 	DeploymentId *string `json:"deploymentId,omitempty" xml:"deploymentId,omitempty"`
-	// Deployment target.
+	// The deployment target.
 	DeploymentTarget *BriefDeploymentTarget `json:"deploymentTarget,omitempty" xml:"deploymentTarget,omitempty"`
-	// Description.
+	// The description.
 	//
 	// example:
 	//
 	// this is a deployment description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Engine version.
+	// The DPI engine version.
 	//
 	// example:
 	//
 	// vvr-6.0.0-flink-1.15
 	EngineVersion *string `json:"engineVersion,omitempty" xml:"engineVersion,omitempty"`
-	// Execution mode.
+	// The execution mode. Valid values:
 	//
-	// - STREAMING: stream mode.
+	// - STREAMING: streaming mode
 	//
-	// - BATCH: batch mode.
+	// - BATCH: batch mode
 	//
 	// example:
 	//
 	// STREAMING
 	ExecutionMode *string `json:"executionMode,omitempty" xml:"executionMode,omitempty"`
-	// Flink configuration.
+	// The Flink configuration.
 	//
 	// example:
 	//
 	// {"taskmanager.numberOfTaskSlots":"1"}
 	FlinkConf map[string]interface{} `json:"flinkConf,omitempty" xml:"flinkConf,omitempty"`
-	// A summary of information about the job instances under the deployed job.
+	// The summary of job instance information for the deployed job.
 	JobSummary *JobSummary `json:"jobSummary,omitempty" xml:"jobSummary,omitempty"`
-	// Job labels.
+	// The job labels.
+	//
+	// example:
+	//
+	// {"environment":"production"}
 	Labels map[string]interface{} `json:"labels,omitempty" xml:"labels,omitempty"`
-	// Job variables.
+	// The job variables.
 	LocalVariables []*LocalVariable `json:"localVariables,omitempty" xml:"localVariables,omitempty" type:"Repeated"`
-	// Log configuration.
+	// The log configuration.
 	Logging *Logging `json:"logging,omitempty" xml:"logging,omitempty"`
-	// Modification time.
+	// The modification time.
 	//
 	// example:
 	//
 	// 1714058843
 	ModifiedAt *string `json:"modifiedAt,omitempty" xml:"modifiedAt,omitempty"`
-	// Modifier.
+	// The modifier.
 	//
 	// example:
 	//
 	// 27846363877456****
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
-	// Name of the modifier.
+	// The name of the modifier.
 	//
 	// example:
 	//
 	// ****@streamcompute.onaliyun.com
 	ModifierName *string `json:"modifierName,omitempty" xml:"modifierName,omitempty"`
-	// Deployed job name.
+	// The name of the deployed job.
 	//
 	// example:
 	//
 	// deploymentName
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the namespace.
+	// The name of the project space.
 	//
 	// example:
 	//
 	// default-namespace
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// Associated job draft ID.
+	// The ID of the associated job draft.
 	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000003
 	ReferencedDeploymentDraftId *string `json:"referencedDeploymentDraftId,omitempty" xml:"referencedDeploymentDraftId,omitempty"`
-	// Resource settings for a stream job.
+	// The streaming job resource settings.
 	StreamingResourceSetting *StreamingResourceSetting `json:"streamingResourceSetting,omitempty" xml:"streamingResourceSetting,omitempty"`
-	// Workspace.
+	// The workspace.
 	//
 	// example:
 	//

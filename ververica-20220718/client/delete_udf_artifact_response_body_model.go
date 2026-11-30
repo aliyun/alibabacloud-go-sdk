@@ -24,25 +24,27 @@ type iDeleteUdfArtifactResponseBody interface {
 }
 
 type DeleteUdfArtifactResponseBody struct {
-	// The result of deleting the user-defined function file.
+	// The result of deleting the custom function file.
 	Data *DeleteUdfArtifactResult `json:"data,omitempty" xml:"data,omitempty"`
-	// - If success is false, an error code is returned.
+	// - If success is false, the business error code is returned.
 	//
-	// - If success is true, this parameter is empty.
+	//
+	//
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If success is false, an error message is returned.
+	// - If success is false, the business error message is returned.
 	//
-	// - If success is true, this parameter is empty.
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value of 200 is returned. Use the success parameter to check if the request was successful.
+	// The business status code, which is always 200. The success field indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type DeleteUdfArtifactResponseBody struct {
 	//
 	// CBC799F0-ABCF-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

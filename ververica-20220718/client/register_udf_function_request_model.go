@@ -18,7 +18,7 @@ type iRegisterUdfFunctionRequest interface {
 }
 
 type RegisterUdfFunctionRequest struct {
-	// The name of the class that corresponds to the UDF.
+	// The class name corresponding to the user-defined function.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type RegisterUdfFunctionRequest struct {
 	//
 	// orderRank
 	ClassName *string `json:"className,omitempty" xml:"className,omitempty"`
-	// The name of the UDF. In most cases, the name of the UDF is the same as the class name. You can specify a name for the UDF.
+	// The function name. It is generally the same as the class name, but you can specify a custom name.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type RegisterUdfFunctionRequest struct {
 	//
 	// orderRank
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
-	// The name of the JAR or Python file that corresponds to the UDF.
+	// The name of the JAR or Python file corresponding to the user-defined function.
 	//
 	// This parameter is required.
 	//

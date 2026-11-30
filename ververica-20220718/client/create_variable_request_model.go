@@ -14,7 +14,7 @@ type iCreateVariableRequest interface {
 }
 
 type CreateVariableRequest struct {
-	// The parameter that is used to create the variable.
+	// The data content for creating a variable.
 	//
 	// This parameter is required.
 	Body *Variable `json:"body,omitempty" xml:"body,omitempty"`

@@ -18,9 +18,16 @@ type iSessionClusterStatus interface {
 }
 
 type SessionClusterStatus struct {
-	CurrentSessionClusterStatus *string                    `json:"currentSessionClusterStatus,omitempty" xml:"currentSessionClusterStatus,omitempty"`
-	Failure                     *SessionClusterFailureInfo `json:"failure,omitempty" xml:"failure,omitempty"`
-	Running                     *SessionClusterRunningInfo `json:"running,omitempty" xml:"running,omitempty"`
+	// The current status of the session cluster.
+	//
+	// example:
+	//
+	// RUNNING
+	CurrentSessionClusterStatus *string `json:"currentSessionClusterStatus,omitempty" xml:"currentSessionClusterStatus,omitempty"`
+	// The session cluster failure information.
+	Failure *SessionClusterFailureInfo `json:"failure,omitempty" xml:"failure,omitempty"`
+	// The session cluster running information.
+	Running *SessionClusterRunningInfo `json:"running,omitempty" xml:"running,omitempty"`
 }
 
 func (s SessionClusterStatus) String() string {

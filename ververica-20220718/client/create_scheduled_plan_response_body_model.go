@@ -24,21 +24,21 @@ type iCreateScheduledPlanResponseBody interface {
 }
 
 type CreateScheduledPlanResponseBody struct {
-	// This data structure represents the created scheduled plan.
+	// The data structure that represents the scheduled plan to be created.
 	Data *ScheduledPlan `json:"data,omitempty" xml:"data,omitempty"`
-	// If success is false, this parameter is not empty and indicates the business error code. If success is true, this parameter is empty.
+	// The business error code. This field is not empty when the success field is false, and is empty when the success field is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// If success is false, this parameter is not empty and indicates the business error message. If success is true, this parameter is empty.
+	// The business error message. This field is not empty when the success field is false, and is empty when the success field is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code. This is always 200. Use the success parameter to determine if the business request was successful.
+	// The business status code, which is always 200. Use the success field to determine whether the request is successful.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreateScheduledPlanResponseBody struct {
 	//
 	// CBC799F0-ABCD-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the business request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

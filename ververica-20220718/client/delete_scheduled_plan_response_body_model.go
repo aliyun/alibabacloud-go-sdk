@@ -38,7 +38,7 @@ type DeleteScheduledPlanResponseBody struct {
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code. This is always 200. Use the \\`success\\` parameter to check if the request was successful.
+	// The business status code. This is always 200. Use the \`success\` parameter to check if the request was successful.
 	//
 	// example:
 	//

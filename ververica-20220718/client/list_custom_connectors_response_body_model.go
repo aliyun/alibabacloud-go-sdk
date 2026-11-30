@@ -24,25 +24,27 @@ type iListCustomConnectorsResponseBody interface {
 }
 
 type ListCustomConnectorsResponseBody struct {
-	// If the value of success was true, the list of custom connectors in the namespace was returned. If the value of success was false, a null value was returned.
+	// The list of custom connectors in the project. If success is true, the list of custom connectors in the project is returned. If success is false, this parameter is empty.
 	Data []*Connector `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// - If the value of success was false, an error code was returned.
+	// - If success is false, a business error code is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - If success is false, a business error message is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The status code returned. The value was fixed to 200. The status code 200 indicates that the request was successful.
+	// The business status code. The value is uniformly 200. The success parameter indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type ListCustomConnectorsResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

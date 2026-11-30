@@ -24,21 +24,21 @@ type iTriggerPatrolResponseBody interface {
 }
 
 type TriggerPatrolResponseBody struct {
-	// The response data of the triggered inspection.
+	// The response data for the triggered inspection.
 	Data *TriggerPatrolResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// When success is false, this value is not empty and indicates the business error code. When success is true, this value is empty.
+	// The business error code. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// When success is false, this value is not empty and indicates the business error message. When success is true, this value is empty.
+	// The business error message. This parameter is not empty when success is false, and is empty when success is true.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code, which is uniformly 200. Use success to determine whether the business request is successful.
+	// The business status code. The value is uniformly 200. The success parameter indicates whether the business request is successful.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *TriggerPatrolResponseBody) Validate() error {
 }
 
 type TriggerPatrolResponseBodyData struct {
-	// The generated report ID.
+	// The ID of the generated report.
 	//
 	// example:
 	//

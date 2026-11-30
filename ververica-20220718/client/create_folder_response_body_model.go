@@ -24,25 +24,27 @@ type iCreateFolderResponseBody interface {
 }
 
 type CreateFolderResponseBody struct {
-	// The structure of data in the folder.
+	// The data structure of the folder.
 	Data *Folder `json:"data,omitempty" xml:"data,omitempty"`
-	// - If the value of success was false, an error code was returned.
+	// - If success is false, the business error code is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	//
+	//
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - If the value of success was false, an error message was returned.
+	// - If success is false, the business error message is returned.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. If this parameter was not empty and the value of this parameter was not 200, the request failed.
+	// The business status code. If the value is not empty and is not 200, the business processing failed.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type CreateFolderResponseBody struct {
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the business request is successful.
 	//
 	// example:
 	//

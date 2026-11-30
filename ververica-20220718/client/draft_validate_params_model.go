@@ -16,7 +16,17 @@ type iDraftValidateParams interface {
 }
 
 type DraftValidateParams struct {
-	DeploymentDraftId    *string `json:"deploymentDraftId,omitempty" xml:"deploymentDraftId,omitempty"`
+	// The ID of the job draft to be validated.
+	//
+	// example:
+	//
+	// c84d73be-40ad-4627-8bdd-fa1eba51b234
+	DeploymentDraftId *string `json:"deploymentDraftId,omitempty" xml:"deploymentDraftId,omitempty"`
+	// The name of the deployment target used for validation.
+	//
+	// example:
+	//
+	// test-dt
 	DeploymentTargetName *string `json:"deploymentTargetName,omitempty" xml:"deploymentTargetName,omitempty"`
 }
 

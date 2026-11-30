@@ -14,6 +14,8 @@ type iGetPreSignedUrlForPutObjectRequest interface {
 }
 
 type GetPreSignedUrlForPutObjectRequest struct {
+	// The file name.
+	//
 	// This parameter is required.
 	//
 	// example:

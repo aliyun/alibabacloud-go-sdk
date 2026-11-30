@@ -22,11 +22,20 @@ type iUpdateUdfArtifactResult interface {
 }
 
 type UpdateUdfArtifactResult struct {
-	CollidingClasses []*UdfClass  `json:"collidingClasses,omitempty" xml:"collidingClasses,omitempty" type:"Repeated"`
-	Message          *string      `json:"message,omitempty" xml:"message,omitempty"`
-	MissingClasses   []*UdfClass  `json:"missingClasses,omitempty" xml:"missingClasses,omitempty" type:"Repeated"`
-	UdfArtifact      *UdfArtifact `json:"udfArtifact,omitempty" xml:"udfArtifact,omitempty"`
-	UpdateSuccess    *bool        `json:"updateSuccess,omitempty" xml:"updateSuccess,omitempty"`
+	// The colliding classes.
+	CollidingClasses []*UdfClass `json:"collidingClasses,omitempty" xml:"collidingClasses,omitempty" type:"Repeated"`
+	// The update message.
+	//
+	// example:
+	//
+	// The UDF resource is updated successfully.
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The missing classes.
+	MissingClasses []*UdfClass `json:"missingClasses,omitempty" xml:"missingClasses,omitempty" type:"Repeated"`
+	// The updated UDF artifact.
+	UdfArtifact *UdfArtifact `json:"udfArtifact,omitempty" xml:"udfArtifact,omitempty"`
+	// Indicates whether the update was successful.
+	UpdateSuccess *bool `json:"updateSuccess,omitempty" xml:"updateSuccess,omitempty"`
 }
 
 func (s UpdateUdfArtifactResult) String() string {

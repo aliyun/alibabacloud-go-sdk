@@ -24,37 +24,39 @@ type iGetDeploymentDraftLockResponseBody interface {
 }
 
 type GetDeploymentDraftLockResponseBody struct {
-	// The details of the edit lock.
+	// The data structure of the edit lock.
 	Data *Lock `json:"data,omitempty" xml:"data,omitempty"`
-	// - An error code is returned if the request fails.
+	// - If the value of the success parameter is false, an error code is returned.
 	//
-	// - This parameter is empty if the request succeeds.
+	//
+	//
+	// - If the value of the success parameter is true, null is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - An error message is returned if the request fails.
+	// - If the value of the success parameter is false, an error message is returned.
 	//
-	// - This parameter is empty if the request succeeds.
+	// - If the value of the success parameter is true, null is returned.
 	//
 	// example:
 	//
 	// ""
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code. A value other than 200 indicates that the request failed.
+	// The business status code. If the value is not empty and is not 200, the request fails.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// CBC799F0-AS7S-1D30-8A4F-882ED4DD****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

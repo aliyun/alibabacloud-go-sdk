@@ -14,7 +14,7 @@ type iGetDeploymentDraftLockRequest interface {
 }
 
 type GetDeploymentDraftLockRequest struct {
-	// The ID of the job draft. You can get this ID by calling the ListDeploymentDrafts operation.
+	// The ID of the job draft. You can obtain the ID by calling the ListDeploymentDrafts operation.
 	//
 	// This parameter is required.
 	//

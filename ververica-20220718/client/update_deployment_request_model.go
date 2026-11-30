@@ -14,7 +14,7 @@ type iUpdateDeploymentRequest interface {
 }
 
 type UpdateDeploymentRequest struct {
-	// The information about the deployment that you want to update.
+	// The job content to update.
 	//
 	// This parameter is required.
 	Body *Deployment `json:"body,omitempty" xml:"body,omitempty"`
