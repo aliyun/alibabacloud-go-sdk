@@ -18,7 +18,7 @@ type iAttachKVCacheStoreResponseBody interface {
 type AttachKVCacheStoreResponseBody struct {
 	// The list of mount results.
 	AttachResults []*AttachKVCacheStoreResponseBodyAttachResults `json:"AttachResults,omitempty" xml:"AttachResults,omitempty" type:"Repeated"`
-	// The request ID. This ID is returned regardless of whether the API call is successful.
+	// The request ID. This ID is returned regardless of whether the API call succeeds.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type AttachKVCacheStoreResponseBodyAttachResults struct {
 	//
 	// kvcs-xxxxx
 	KvcsId *string `json:"KvcsId,omitempty" xml:"KvcsId,omitempty"`
-	// The operation result. Valid values: ATTACHING (the request is accepted and the asynchronous mounting is in progress), ATTACHED (idempotent: the mounting is complete), Success (synchronous verification passed and asynchronous mounting is complete), and Failed (the operation failed).
+	// The operation result. Valid values: ATTACHING (the request is accepted and the asynchronous mounting is in progress), ATTACHED (idempotent: the mounting is already complete), Success (synchronous verification passed and asynchronous mounting is complete), and Failed (the operation failed).
 	//
 	// example:
 	//

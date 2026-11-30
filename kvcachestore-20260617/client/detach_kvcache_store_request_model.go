@@ -24,7 +24,7 @@ type DetachKVCacheStoreRequest struct {
 	//
 	// YOUR_CLIENT_TOKEN
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The region ID. Example: cn-hangzhou.
+	// The region ID, such as cn-hangzhou.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type DetachKVCacheStoreRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of resources to unmount. You can specify up to 100 resources.
+	// The list of resources to detach. You can specify up to 100 resources.
 	//
 	// This parameter is required.
 	ResourceIds []*DetachKVCacheStoreRequestResourceIds `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty" type:"Repeated"`
@@ -87,6 +87,12 @@ func (s *DetachKVCacheStoreRequest) Validate() error {
 }
 
 type DetachKVCacheStoreRequestResourceIds struct {
+	// The ID of the compute instance.
+	//
+	// example:
+	//
+	// i-hdska8721321
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// KVCacheStore KvcsId
 	//
 	// This parameter is required.
@@ -96,8 +102,6 @@ type DetachKVCacheStoreRequestResourceIds struct {
 	// kvcs-your-resource-id
 	KvcsId *string `json:"KvcsId,omitempty" xml:"KvcsId,omitempty"`
 	// The ID of the VSC on the compute side.
-	//
-	// This parameter is required.
 	//
 	// example:
 	//
@@ -113,12 +117,21 @@ func (s DetachKVCacheStoreRequestResourceIds) GoString() string {
 	return s.String()
 }
 
+func (s *DetachKVCacheStoreRequestResourceIds) GetInstanceId() *string {
+	return s.InstanceId
+}
+
 func (s *DetachKVCacheStoreRequestResourceIds) GetKvcsId() *string {
 	return s.KvcsId
 }
 
 func (s *DetachKVCacheStoreRequestResourceIds) GetVscId() *string {
 	return s.VscId
+}
+
+func (s *DetachKVCacheStoreRequestResourceIds) SetInstanceId(v string) *DetachKVCacheStoreRequestResourceIds {
+	s.InstanceId = &v
+	return s
 }
 
 func (s *DetachKVCacheStoreRequestResourceIds) SetKvcsId(v string) *DetachKVCacheStoreRequestResourceIds {

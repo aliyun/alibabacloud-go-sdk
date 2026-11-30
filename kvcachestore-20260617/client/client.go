@@ -66,13 +66,13 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Mounts multiple KVCache instances to the virtualization side.
+// Mounts multiple KVCache instances to the virtualization side in batches.
 //
 // Description:
 //
 // This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.
 //
-//   - The KVCacheStore must be in the Available or InUse state to be mounted.
+//   - The KVCacheStore must be in the Available or InUse state before it can be mounted.
 //
 // @param request - AttachKVCacheStoreRequest
 //
@@ -132,13 +132,13 @@ func (client *Client) AttachKVCacheStoreWithOptions(request *AttachKVCacheStoreR
 
 // Summary:
 //
-// Mounts multiple KVCache instances to the virtualization side.
+// Mounts multiple KVCache instances to the virtualization side in batches.
 //
 // Description:
 //
 // This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.
 //
-//   - The KVCacheStore must be in the Available or InUse state to be mounted.
+//   - The KVCacheStore must be in the Available or InUse state before it can be mounted.
 //
 // @param request - AttachKVCacheStoreRequest
 //
@@ -480,11 +480,11 @@ func (client *Client) DescribeZones(request *DescribeZonesRequest) (_result *Des
 
 // Summary:
 //
-// Unmounts multiple KVCache instances from the virtualization stack.
+// Detaches multiple KVCache instances from the virtualization side.
 //
 // Description:
 //
-// This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query mount records. If no record is found for the specified KvcsId and VscId, the unmount operation is complete.
+// This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. If no record is found for the specified KvcsId and VscId, the detach operation is complete.
 //
 // @param request - DetachKVCacheStoreRequest
 //
@@ -536,11 +536,11 @@ func (client *Client) DetachKVCacheStoreWithOptions(request *DetachKVCacheStoreR
 
 // Summary:
 //
-// Unmounts multiple KVCache instances from the virtualization stack.
+// Detaches multiple KVCache instances from the virtualization side.
 //
 // Description:
 //
-// This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query mount records. If no record is found for the specified KvcsId and VscId, the unmount operation is complete.
+// This operation is asynchronous. A return value of Detaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. If no record is found for the specified KvcsId and VscId, the detach operation is complete.
 //
 // @param request - DetachKVCacheStoreRequest
 //
@@ -624,17 +624,17 @@ func (client *Client) GetKVCacheStore(request *GetKVCacheStoreRequest) (_result 
 
 // Summary:
 //
-// Queries the attachment information of multiple KVCache instances.
+// Queries the mount information of KVCache instances in batches.
 //
 // Description:
 //
 // This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.
 //
-//   - A KVCacheStore can be attached to multiple VSCs. Multiple attachment records may be returned for each KVCacheStore.
+//   - A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.
 //
-//   - This operation supports batch queries. You can query up to 100 KVCacheStores in a single request.
+//   - This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.
 //
-//   - This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are specified, cursor-based pagination takes precedence.
+//   - This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are provided, cursor-based pagination takes precedence.
 //
 // @param request - ListKVCacheStoreAttachInfoRequest
 //
@@ -702,17 +702,17 @@ func (client *Client) ListKVCacheStoreAttachInfoWithOptions(request *ListKVCache
 
 // Summary:
 //
-// Queries the attachment information of multiple KVCache instances.
+// Queries the mount information of KVCache instances in batches.
 //
 // Description:
 //
 // This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.
 //
-//   - A KVCacheStore can be attached to multiple VSCs. Multiple attachment records may be returned for each KVCacheStore.
+//   - A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.
 //
-//   - This operation supports batch queries. You can query up to 100 KVCacheStores in a single request.
+//   - This operation supports batch queries. You can query up to 100 KVCacheStores in a single call.
 //
-//   - This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are specified, cursor-based pagination takes precedence.
+//   - This operation supports page number-based pagination (PageNumber and PageSize) and cursor-based pagination (NextToken and MaxResults). If both sets of pagination parameters are provided, cursor-based pagination takes precedence.
 //
 // @param request - ListKVCacheStoreAttachInfoRequest
 //

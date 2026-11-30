@@ -24,9 +24,9 @@ type iListKVCacheStoreAttachInfoResponseBody interface {
 }
 
 type ListKVCacheStoreAttachInfoResponseBody struct {
-	// The list of attachment information.
+	// The list of mount information.
 	AttachInfos []*ListKVCacheStoreAttachInfoResponseBodyAttachInfos `json:"AttachInfos,omitempty" xml:"AttachInfos,omitempty" type:"Repeated"`
-	// The pagination token. It is used to query the next batch of data.
+	// The query token, which is used to query the next batch of data.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type ListKVCacheStoreAttachInfoResponseBody struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID. The request ID is returned regardless of whether the call is successful.
+	// The request ID. This ID is returned regardless of whether the call is successful.
 	//
 	// example:
 	//
 	// B127704C-ECB1-5B0A-AA9C-8F394A6F179F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned for the paged query.
+	// The total number of entries returned for paging in a paged query.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListKVCacheStoreAttachInfoResponseBody) Validate() error {
 }
 
 type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
-	// The time of the last attachment. The time follows the ISO 8601 standard. If the instance is not attached, the value is null.
+	// The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.
 	//
 	// example:
 	//
@@ -146,17 +146,17 @@ type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
 	//
 	// 100
 	Capacity *int64 `json:"Capacity,omitempty" xml:"Capacity,omitempty"`
-	// The serial number (SN) of the NVMe channel disk. This value is returned only when protocol is set to nvme and the channel is bound in the current round. If other protocols are used or the channel is not bound, the value is null.
+	// The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.
 	//
 	// example:
 	//
 	// kvaaaaaaaaaaaaaaaa
 	ControlSn *string `json:"ControlSn,omitempty" xml:"ControlSn,omitempty"`
-	// The ID of the compute resource, such as the ECS instance ID or the Lingjun compute node ID.
+	// The compute-side instance ID.
 	//
 	// example:
 	//
-	// i-hdsagtg61h2hf21
+	// i-0jl0vy0d9yxlp4bqkxgi
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// KVCacheStore KvcsId
 	//
@@ -170,13 +170,13 @@ type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
 	//
 	// mp-xxxxx
 	MountPointId *string `json:"MountPointId,omitempty" xml:"MountPointId,omitempty"`
-	// The NGUID of the KVCacheStore data disk. This value is returned only when protocol is set to nvme and the NGUID is generated for the instance. If other protocols are used or the NGUID is missing, the value is null.
+	// The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.
 	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000001
 	Nguid *string `json:"Nguid,omitempty" xml:"Nguid,omitempty"`
-	// The access channel protocol of the instance. Valid values: vsc (VSC channel) and nvme (TDC NVMe channel).
+	// The access channel protocol. Valid values: vsc and nvme.
 	//
 	// example:
 	//
@@ -188,7 +188,7 @@ type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The attachment status. Valid values: Attaching, Attached, and Detaching. After an instance is detached, the record is deleted and not returned.
+	// The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.
 	//
 	// example:
 	//
