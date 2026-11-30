@@ -806,6 +806,54 @@ func (client *Client) MultiModalAgentSSEWithContext(ctx context.Context, request
 
 // Summary:
 //
+// Performs asynchronous multimodal detection.
+//
+// @param request - MultiModalAsyncCancelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return MultiModalAsyncCancelResponse
+func (client *Client) MultiModalAsyncCancelWithContext(ctx context.Context, request *MultiModalAsyncCancelRequest, runtime *dara.RuntimeOptions) (_result *MultiModalAsyncCancelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Service) {
+		query["Service"] = request.Service
+	}
+
+	if !dara.IsNil(request.ServiceParameters) {
+		query["ServiceParameters"] = request.ServiceParameters
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("MultiModalAsyncCancel"),
+		Version:     dara.String("2022-03-02"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &MultiModalAsyncCancelResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs multimodal synchronous detection by using AI security guardrails, providing comprehensive detection capabilities such as content compliance detection, sensitive content detection, prompt attack detection, malicious file detection, and malicious URL detection.
 //
 // @param request - MultiModalGuardRequest
