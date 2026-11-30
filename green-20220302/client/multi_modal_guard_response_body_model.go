@@ -96,7 +96,7 @@ func (s *MultiModalGuardResponseBody) Validate() error {
 }
 
 type MultiModalGuardResponseBodyData struct {
-	// The data ID of the detection object.
+	// The data ID of the detected object.
 	//
 	// example:
 	//
@@ -104,7 +104,15 @@ type MultiModalGuardResponseBodyData struct {
 	DataId *string `json:"DataId,omitempty" xml:"DataId,omitempty"`
 	// The detection details.
 	Detail []*MultiModalGuardResponseBodyDataDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The moderation suggestion. Valid values: -block: The content is non-compliant. -pass: The content is compliant.
+	// The moderation suggestion. Valid values:
+	//
+	// - block: Block the content.
+	//
+	// - pass: Allow the content.
+	//
+	// - watch: Monitor the content.
+	//
+	// - mask: Mask the content.
 	//
 	// example:
 	//
@@ -161,7 +169,15 @@ func (s *MultiModalGuardResponseBodyData) Validate() error {
 }
 
 type MultiModalGuardResponseBodyDataDetail struct {
-	// The risk level.
+	// The risk level. Valid values:
+	//
+	// - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+	//
+	// - medium: Medium risk.
+	//
+	// - low: Low risk.
+	//
+	// - none: No risk detected.
 	//
 	// example:
 	//
@@ -169,13 +185,37 @@ type MultiModalGuardResponseBodyDataDetail struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The detection results.
 	Result []*MultiModalGuardResponseBodyDataDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The moderation suggestion. Valid values: -**block**: The content is non-compliant. -**pass**: The content is compliant.
+	// The moderation suggestion. Valid values:
+	//
+	// - block: Block the content.
+	//
+	// - pass: Allow the content.
+	//
+	// - watch: Monitor the content.
+	//
+	// - mask: Mask the content.
 	//
 	// example:
 	//
 	// pass
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The type.
+	// The detection type. Valid values:
+	//
+	// - contentModeration: content compliance detection.
+	//
+	// - promptAttack: prompt attack detection.
+	//
+	// - sensitiveData: sensitive content detection.
+	//
+	// - modelHallucination: model hallucination.
+	//
+	// - maliciousFile: malicious file detection.
+	//
+	// - maliciousUrl: malicious URL detection.
+	//
+	// - waterMark: digital watermark identifier.
+	//
+	// - customLabel: custom detection agent.
 	//
 	// example:
 	//
@@ -241,19 +281,19 @@ func (s *MultiModalGuardResponseBodyDataDetail) Validate() error {
 }
 
 type MultiModalGuardResponseBodyDataDetailResult struct {
-	// The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+	// The confidence score, ranging from 0 to 100, rounded to two decimal places.
 	//
 	// example:
 	//
 	// 100
 	Confidence *float32 `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
-	// The description of the label.
+	// The label description.
 	//
 	// example:
 	//
-	// 疑似违禁行为
+	// Suspected prohibited behavior
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The extended information about the detection results.
+	// The extended information of the detection results.
 	//
 	// example:
 	//
@@ -265,7 +305,15 @@ type MultiModalGuardResponseBodyDataDetailResult struct {
 	//
 	// contraband_act
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The risk level.
+	// The risk level. Valid values:
+	//
+	// - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
+	//
+	// - medium: Medium risk.
+	//
+	// - low: Low risk.
+	//
+	// - none: No risk detected.
 	//
 	// example:
 	//

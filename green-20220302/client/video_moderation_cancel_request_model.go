@@ -26,7 +26,7 @@ type VideoModerationCancelRequest struct {
 	//
 	// example:
 	//
-	// {\\"taskId\\":\\"vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT\\"}
+	// {\"taskId\":\"vi_s_4O9gp7GfNQdx9GOqdekFmk-1z2RJT\"}
 	ServiceParameters *string `json:"ServiceParameters,omitempty" xml:"ServiceParameters,omitempty"`
 }
 

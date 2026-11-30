@@ -16,17 +16,17 @@ type iMultimodalAsyncModerationRequest interface {
 }
 
 type MultimodalAsyncModerationRequest struct {
-	// The type of moderation service. Valid values:
+	// The type of the moderation service. Valid values:
 	//
-	// - post_text_image_detection: multimodal moderation for post text and images
+	// - post_text_image_detection: multimodal detection for text and images in posts
 	//
-	// - profile_text_image_detection: multimodal moderation for profile picture and nickname
+	// - profile_text_image_detection: multimodal detection for text and images in profile pictures and nicknames
 	//
 	// example:
 	//
 	// post_text_image_detection
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
-	// The parameter set required by the moderation service. This value must be a JSON string.
+	// The parameter set required for the moderation service, in JSON string format.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iTextModerationResponseBody interface {
 }
 
 type TextModerationResponseBody struct {
-	// The response code.
+	// The error code.
 	//
 	// example:
 	//
@@ -28,7 +28,7 @@ type TextModerationResponseBody struct {
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The moderation result data.
 	Data *TextModerationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message for the request.
+	// The response message returned for the request.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *TextModerationResponseBody) Validate() error {
 }
 
 type TextModerationResponseBodyData struct {
-	// The \\`accountId\\` specified in the request.
+	// The account ID passed in the request parameters.
 	//
 	// example:
 	//
@@ -104,51 +104,71 @@ type TextModerationResponseBodyData struct {
 	AccountId *string `json:"accountId,omitempty" xml:"accountId,omitempty"`
 	// The data ID of the moderated object.
 	//
-	// > If you specify the dataId parameter in the request, its value is returned in this parameter.
+	// > If dataId is specified in the moderation request parameters, the corresponding dataId is returned.
 	//
 	// example:
 	//
 	// text1234
 	DataId *string `json:"dataId,omitempty" xml:"dataId,omitempty"`
-	// The description of the label.
+	// The label description.
 	//
 	// example:
 	//
-	// 疑似广告内容
+	// Suspected advertising content
 	Descriptions *string `json:"descriptions,omitempty" xml:"descriptions,omitempty"`
-	// The \\`deviceId\\` specified in the request.
+	// The device ID passed in the request parameters.
 	//
 	// example:
 	//
-	// xxxxxx
+	// device-demo-001
 	DeviceId *string `json:"deviceId,omitempty" xml:"deviceId,omitempty"`
-	// Auxiliary reference information for the text.
+	// The auxiliary reference information for the text.
 	Ext *TextModerationResponseBodyDataExt `json:"ext,omitempty" xml:"ext,omitempty" type:"Struct"`
-	// The moderation labels. If multiple labels are returned, they are separated by commas (,). Valid values: ad: advertisement profanity: profanity contraband: contraband sexual_content: sexual content violence: violent and terrorist content nonsense: meaningless content spam: spam negative_content: undesirable content cyberbullying: cyberbullying C_customized: A match in a custom library
+	// The labels. Multiple labels are separated by commas (,). Valid values:
+	//
+	// - ad: advertisement
+	//
+	// - profanity: profanity
+	//
+	// - contraband: contraband
+	//
+	// - sexual_content: pornography
+	//
+	// - violence: violence and terrorism
+	//
+	// - nonsense: spamming
+	//
+	// - spam: spam
+	//
+	// - negative_content: negative scenario
+	//
+	// - cyberbullying: cyberbullying
+	//
+	// - C_customized: custom library hit
 	//
 	// example:
 	//
 	// porn
 	Labels *string `json:"labels,omitempty" xml:"labels,omitempty"`
-	// The ID of the manual review task.
+	// The manual moderation task ID.
 	//
 	// example:
 	//
 	// xxxxx-xxxxx
 	ManualTaskId *string `json:"manualTaskId,omitempty" xml:"manualTaskId,omitempty"`
-	// A JSON string that contains the reason for the moderation result. The string includes the following fields:
+	// The JSON string for cause identification, which contains the following fields:
 	//
-	// 1. riskTips: The sub-labels.
+	// 1. riskTips: the fine-grained labels.
 	//
-	// 2. riskWords: The detected risk words.
+	// 2. riskWords: the hit risk words.
 	//
-	// 3. adNums: The detected ad-related numbers.
+	// 3. adNums: the hit advertisement accounts.
 	//
-	// 4. customizedWords: The detected custom words.
+	// 4. customizedWords: the hit custom words.
 	//
-	// 5. customizedLibs: The names of the custom libraries that contain a match.
+	// 5. customizedLibs: the names of the hit custom word libraries.
 	//
-	// 6. riskLevel: The risk level, which is recommended by the system. Valid values:
+	// 6. riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:
 	//
 	// - high: high risk
 	//
@@ -158,7 +178,7 @@ type TextModerationResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"riskLevel\\":\\"high\\",\\"riskTips\\":\\"色情_低俗词\\",\\"riskWords\\":\\"色情服务\\"}
+	// {\"riskLevel\":\"high\",\"riskTips\":\"Pornography_Vulgar words\",\"riskWords\":\"Pornographic services\"}
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
 }
 
@@ -252,7 +272,7 @@ func (s *TextModerationResponseBodyData) Validate() error {
 }
 
 type TextModerationResponseBodyDataExt struct {
-	// The output from the Large Language Model (LLM).
+	// The output content of the large language model.
 	LlmContent *TextModerationResponseBodyDataExtLlmContent `json:"llmContent,omitempty" xml:"llmContent,omitempty" type:"Struct"`
 }
 
@@ -287,7 +307,7 @@ type TextModerationResponseBodyDataExtLlmContent struct {
 	//
 	// example:
 	//
-	// 正常。文本中无风险内容。
+	// Normal. The text contains no risky content
 	OutputText *string `json:"outputText,omitempty" xml:"outputText,omitempty"`
 }
 

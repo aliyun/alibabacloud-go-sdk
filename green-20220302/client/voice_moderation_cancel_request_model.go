@@ -16,7 +16,7 @@ type iVoiceModerationCancelRequest interface {
 }
 
 type VoiceModerationCancelRequest struct {
-	// The type of moderation service. Valid values include \\`nickname_detection\\` for user nicknames. Other values are to be determined.
+	// The type of moderation service. Valid values include \`nickname_detection\` for user nicknames. Other values are to be determined.
 	//
 	// example:
 	//

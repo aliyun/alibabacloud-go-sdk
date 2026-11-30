@@ -26,7 +26,7 @@ type MultiModalGuardForBase64ResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The data.
 	Data *MultiModalGuardForBase64ResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -38,7 +38,7 @@ type MultiModalGuardForBase64ResponseBody struct {
 	//
 	// example:
 	//
-	// XXXX
+	// 9d2573c1-9e19-4d45-a42c-8a63d2170e10
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -100,11 +100,11 @@ type MultiModalGuardForBase64ResponseBodyData struct {
 	//
 	// example:
 	//
-	// xxx
+	// data-demo-001
 	DataId *string `json:"DataId,omitempty" xml:"DataId,omitempty"`
 	// The details.
 	Detail []*MultiModalGuardForBase64ResponseBodyDataDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The suggested action.
+	// The recommended action.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type MultiModalGuardForBase64ResponseBodyDataDetail struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The result.
 	Result []*MultiModalGuardForBase64ResponseBodyDataDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The suggested action.
+	// The recommended action.
 	//
 	// example:
 	//
@@ -253,7 +253,7 @@ type MultiModalGuardForBase64ResponseBodyDataDetailResult struct {
 	//
 	// No risk detected
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The extension information.
+	// The extended information.
 	//
 	// example:
 	//

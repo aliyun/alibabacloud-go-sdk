@@ -22,11 +22,15 @@ type TextModerationPlusRequest struct {
 	//
 	// ugc_moderation_byllm
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
-	// The set of parameters required for the moderation service. The value must be a JSON string.
+	// The parameter set required for the moderation service. The value is a JSON string.
 	//
 	// example:
 	//
-	// {"content":"Test content"}
+	// {
+	//
+	//         "content": "Test content"
+	//
+	//     }
 	ServiceParameters *string `json:"ServiceParameters,omitempty" xml:"ServiceParameters,omitempty"`
 }
 

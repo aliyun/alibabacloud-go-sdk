@@ -20,7 +20,7 @@ type iDescribeUploadTokenResponseBody interface {
 }
 
 type DescribeUploadTokenResponseBody struct {
-	// The return code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -102,13 +102,13 @@ type DescribeUploadTokenResponseBodyData struct {
 	//
 	// STS.NUEUjvDqMuvH6oQA1TXxxH4wVR
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
-	// The temporary authorization secret.
+	// The AccessKey secret of the temporary credential.
 	//
 	// example:
 	//
-	// xxxx
+	// wJalrXUtnFEMIK7MDENGbPxRfiCYEXAMPLEKEY
 	AccessKeySecret *string `json:"AccessKeySecret,omitempty" xml:"AccessKeySecret,omitempty"`
-	// The bucket name.
+	// The name of the bucket.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type DescribeUploadTokenResponseBodyData struct {
 	//
 	// 1720577200
 	Expiration *int32 `json:"Expiration,omitempty" xml:"Expiration,omitempty"`
-	// The file prefix.
+	// The file name prefix.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type DescribeUploadTokenResponseBodyData struct {
 	//
 	// https://oss-cn-shanghai-internal.aliyuncs.com
 	OssInternalEndPoint *string `json:"OssInternalEndPoint,omitempty" xml:"OssInternalEndPoint,omitempty"`
-	// The Internet endpoint of OSS.
+	// The public endpoint of OSS.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type DescribeUploadTokenResponseBodyData struct {
 	//
 	// example:
 	//
-	// xxxx
+	// CAISrgJ1q6Ft5B2yfSjIr5EXAMPLETOKEN
 	SecurityToken *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
 }
 

@@ -14,7 +14,7 @@ type iDescribeMultimodalModerationResultRequest interface {
 }
 
 type DescribeMultimodalModerationResultRequest struct {
-	// The ReqId field returned by the asynchronous moderation API.
+	// The Data.ReqId field returned by the MultimodalAsyncModeration operation. This parameter is required. If you do not specify this parameter, the operation returns an HTTP 400 error with the message "parameter is null(reqId)".
 	//
 	// example:
 	//

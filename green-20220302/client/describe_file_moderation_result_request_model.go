@@ -16,19 +16,19 @@ type iDescribeFileModerationResultRequest interface {
 }
 
 type DescribeFileModerationResultRequest struct {
-	// The services supported by the enhanced file moderation edition.
+	// The services supported by the enhanced file moderation.
 	//
 	// example:
 	//
 	// document_detection
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
-	// The parameter set required by the moderation service, in JSON character string format.
+	// The set of parameters required by the moderation service, in JSON character string format.
 	//
-	// - taskId: Required. The URL of the object to be moderated. Make sure that the URL is accessible via public network access.
+	// - taskId: Required. The URL of the object to be moderated. Ensure that the URL is accessible via public network access.
 	//
 	// example:
 	//
-	// {\\"taskId\\":\\"vi_f_hPgx9PFIQISdlfA888hOFG-1yJq8v\\"}
+	// {\"taskId\":\"vi_f_hPgx9PFIQISdlfA888hOFG-1yJq8v\"}
 	ServiceParameters *string `json:"ServiceParameters,omitempty" xml:"ServiceParameters,omitempty"`
 }
 

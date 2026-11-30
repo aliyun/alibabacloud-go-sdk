@@ -20,7 +20,7 @@ type ManualModerationResultRequest struct {
 	//
 	// example:
 	//
-	// \\"taskId\\":\\"m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3\\"
+	// \"taskId\":\"m_tx_8oaprwnGUKuuLYNwV21JRf-VQjzQX3\"
 	ServiceParameters *string `json:"ServiceParameters,omitempty" xml:"ServiceParameters,omitempty"`
 }
 

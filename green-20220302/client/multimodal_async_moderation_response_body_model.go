@@ -20,15 +20,15 @@ type iMultimodalAsyncModerationResponseBody interface {
 }
 
 type MultimodalAsyncModerationResponseBody struct {
-	// Return code. A value of 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Returned data.
+	// The returned data.
 	Data *MultimodalAsyncModerationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message for this request.
+	// The response message for the request.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ func (s *MultimodalAsyncModerationResponseBody) Validate() error {
 }
 
 type MultimodalAsyncModerationResponseBodyData struct {
-	// The value of dataId passed in the API request. This field is absent if dataId was not included in the request.
+	// The value of the dataId parameter passed in the API request. If this parameter is not specified in the request, this field is not returned.
 	//
 	// example:
 	//
 	// 26769ada6e264e7ba9aa048241e12be9
 	DataId *string `json:"DataId,omitempty" xml:"DataId,omitempty"`
-	// The ReqId field returned by the URL asynchronous enhanced moderation API. Use this field to query moderation results.
+	// The ReqId field returned by the enhanced asynchronous URL moderation API. This field is active and supports Field-specific search to query the moderation result.
 	//
 	// example:
 	//

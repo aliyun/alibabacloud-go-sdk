@@ -20,7 +20,7 @@ type iDescribeMultimodalModerationResultResponseBody interface {
 }
 
 type DescribeMultimodalModerationResultResponseBody struct {
-	// The error code, which matches the HTTP status code.
+	// The error code, which is consistent with the HTTP status code.
 	//
 	// example:
 	//
@@ -28,7 +28,7 @@ type DescribeMultimodalModerationResultResponseBody struct {
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *DescribeMultimodalModerationResultResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message for this request.
+	// The response message for the request.
 	//
 	// example:
 	//
@@ -96,23 +96,23 @@ func (s *DescribeMultimodalModerationResultResponseBody) Validate() error {
 }
 
 type DescribeMultimodalModerationResultResponseBodyData struct {
-	// Comment moderation results.
+	// The comment moderation results.
 	CommentDatas []*DescribeMultimodalModerationResultResponseBodyDataCommentDatas `json:"CommentDatas,omitempty" xml:"CommentDatas,omitempty" type:"Repeated"`
-	// The dataId value passed in the API request. This field is absent if no dataId was provided in the request.
+	// The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
 	//
 	// example:
 	//
 	// data1234
 	DataId *string `json:"DataId,omitempty" xml:"DataId,omitempty"`
-	// Main post moderation results.
+	// The main post moderation results.
 	MainData *DescribeMultimodalModerationResultResponseBodyDataMainData `json:"MainData,omitempty" xml:"MainData,omitempty" type:"Struct"`
-	// The ReqId field returned by the asynchronous moderation API.
+	// The ReqId field returned by the asynchronous moderation operation.
 	//
 	// example:
 	//
 	// AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****
 	ReqId *string `json:"ReqId,omitempty" xml:"ReqId,omitempty"`
-	// Risk level.
+	// The risk level.
 	//
 	// example:
 	//
@@ -192,9 +192,9 @@ func (s *DescribeMultimodalModerationResultResponseBodyData) Validate() error {
 }
 
 type DescribeMultimodalModerationResultResponseBodyDataCommentDatas struct {
-	// Moderation results.
+	// The moderation results.
 	CommentDatas []*DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas `json:"CommentDatas,omitempty" xml:"CommentDatas,omitempty" type:"Repeated"`
-	// Comment moderation results.
+	// The comment moderation results.
 	Results []*DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
 }
 
@@ -247,7 +247,7 @@ func (s *DescribeMultimodalModerationResultResponseBodyDataCommentDatas) Validat
 }
 
 type DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatas struct {
-	// Comment moderation results.
+	// The comment moderation results.
 	Results []*DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatasResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
 }
 
@@ -282,13 +282,13 @@ func (s *DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDa
 }
 
 type DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDatasResults struct {
-	// Description of the Label field.
+	// The description of the Label field.
 	//
 	// example:
 	//
-	// 疑似含有烟火类内容元素
+	// Suspected to contain fireworks-related content
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Risk label.
+	// The risk label.
 	//
 	// example:
 	//
@@ -327,13 +327,13 @@ func (s *DescribeMultimodalModerationResultResponseBodyDataCommentDatasCommentDa
 }
 
 type DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults struct {
-	// Description of the Label field.
+	// The description of the Label field.
 	//
 	// example:
 	//
-	// 疑似含有烟火类内容元素
+	// Suspected to contain fireworks-related content
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Risk label.
+	// The risk label.
 	//
 	// example:
 	//
@@ -372,7 +372,7 @@ func (s *DescribeMultimodalModerationResultResponseBodyDataCommentDatasResults) 
 }
 
 type DescribeMultimodalModerationResultResponseBodyDataMainData struct {
-	// Main post moderation results.
+	// The main post moderation results.
 	Results []*DescribeMultimodalModerationResultResponseBodyDataMainDataResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
 }
 
@@ -407,13 +407,13 @@ func (s *DescribeMultimodalModerationResultResponseBodyDataMainData) Validate() 
 }
 
 type DescribeMultimodalModerationResultResponseBodyDataMainDataResults struct {
-	// Description of the Label field.
+	// The description of the Label field.
 	//
 	// example:
 	//
-	// 疑似含有烟火类内容元素
+	// Suspected to contain fireworks-related content
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Risk label.
+	// The risk label.
 	//
 	// example:
 	//

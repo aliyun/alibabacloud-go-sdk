@@ -96,9 +96,9 @@ func (s *MultiModalGuardAsyncResultResponseBody) Validate() error {
 }
 
 type MultiModalGuardAsyncResultResponseBodyData struct {
-	// The segmented audio moderation results.
+	// The segmented results of audio moderation.
 	AudioResult *MultiModalGuardAsyncResultResponseBodyDataAudioResult `json:"AudioResult,omitempty" xml:"AudioResult,omitempty" type:"Struct"`
-	// The value of the dataId parameter passed in the API request. If this parameter is not passed in the request, this field is not returned.
+	// The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
 	//
 	// example:
 	//
@@ -112,17 +112,17 @@ type MultiModalGuardAsyncResultResponseBodyData struct {
 	//
 	// liveId
 	LiveId *string `json:"LiveId,omitempty" xml:"LiveId,omitempty"`
-	// The data masking result.
+	// The data redaction result.
 	RedactResult *MultiModalGuardAsyncResultResponseBodyDataRedactResult `json:"RedactResult,omitempty" xml:"RedactResult,omitempty" type:"Struct"`
 	// The suggestion. Valid values:
 	//
-	// - block: Block the content.
+	// - block: Block.
 	//
-	// - pass: Allow the content.
+	// - pass: Pass.
 	//
-	// - watch: Review the content.
+	// - watch: Monitor.
 	//
-	// - mask: Mask the content.
+	// - mask: Redact.
 	//
 	// example:
 	//
@@ -292,7 +292,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataAudioResult) Validate() error
 }
 
 type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails struct {
-	// The moderation details.
+	// The detection details.
 	Detail []*MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
 	// The end time of the segment, in seconds.
 	//
@@ -308,13 +308,13 @@ type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails struct {
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The moderation suggestion. Valid values:
 	//
-	// - block: Block the content.
+	// - block: Block.
 	//
-	// - pass: Allow the content.
+	// - pass: Pass.
 	//
-	// - watch: Review the content.
+	// - watch: Monitor.
 	//
-	// - mask: Mask the content.
+	// - mask: Redact.
 	//
 	// example:
 	//
@@ -412,7 +412,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails) Vali
 type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail struct {
 	// The risk level. Valid values:
 	//
-	// - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+	// - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
 	//
 	// - medium: Medium risk.
 	//
@@ -424,25 +424,25 @@ type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail str
 	//
 	// high
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The list of moderation results.
+	// The list of detection results.
 	Result []*MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 	// The moderation suggestion. Valid values:
 	//
-	// - block: Block the content.
+	// - block: Block.
 	//
-	// - pass: Allow the content.
+	// - pass: Pass.
 	//
-	// - watch: Review the content.
+	// - watch: Monitor.
 	//
-	// - mask: Mask the content.
+	// - mask: Redact.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The moderation type. Valid values:
+	// The detection type. Valid values:
 	//
-	// - contentModeration: Content compliance moderation.
+	// - contentModeration: Content compliance detection.
 	//
 	// - promptAttack: Prompt attack detection.
 	//
@@ -516,7 +516,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail
 }
 
 type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult struct {
-	// The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+	// The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
 	//
 	// example:
 	//
@@ -528,7 +528,7 @@ type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResu
 	//
 	// Drugs
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The extended information of the moderation result.
+	// The extended information of the detection result.
 	//
 	// example:
 	//
@@ -542,7 +542,7 @@ type MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResu
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+	// - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
 	//
 	// - medium: Medium risk.
 	//
@@ -614,7 +614,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetail
 }
 
 type MultiModalGuardAsyncResultResponseBodyDataFrameResult struct {
-	// The frame moderation results.
+	// The frame detection results.
 	Frames []*MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames `json:"Frames,omitempty" xml:"Frames,omitempty" type:"Repeated"`
 	// The number of segments.
 	//
@@ -624,13 +624,13 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResult struct {
 	SliceNum *int32 `json:"SliceNum,omitempty" xml:"SliceNum,omitempty"`
 	// The moderation suggestion. Valid values:
 	//
-	// - block: Block the content.
+	// - block: Block.
 	//
-	// - pass: Allow the content.
+	// - pass: Pass.
 	//
-	// - watch: Review the content.
+	// - watch: Monitor.
 	//
-	// - mask: Mask the content.
+	// - mask: Redact.
 	//
 	// example:
 	//
@@ -687,7 +687,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataFrameResult) Validate() error
 }
 
 type MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames struct {
-	// The list of moderation results.
+	// The list of detection results.
 	Detail []*MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
 	// The error code.
 	//
@@ -701,7 +701,7 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames struct {
 	//
 	// parameter invalid
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// The position of the captured frame.
+	// The frame offset.
 	//
 	// example:
 	//
@@ -709,13 +709,13 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames struct {
 	Offset *float32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
 	// The moderation suggestion. Valid values:
 	//
-	// - block: Block the content.
+	// - block: Block.
 	//
-	// - pass: Allow the content.
+	// - pass: Pass.
 	//
-	// - watch: Review the content.
+	// - watch: Monitor.
 	//
-	// - mask: Mask the content.
+	// - mask: Redact.
 	//
 	// example:
 	//
@@ -822,7 +822,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames) Validate()
 type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail struct {
 	// The risk level. Valid values:
 	//
-	// - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+	// - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
 	//
 	// - medium: Medium risk.
 	//
@@ -834,25 +834,25 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail struct {
 	//
 	// low
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The moderation result.
+	// The detection result.
 	Result []*MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 	// The moderation suggestion. Valid values:
 	//
-	// - block: Block the content.
+	// - block: Block.
 	//
-	// - pass: Allow the content.
+	// - pass: Pass.
 	//
-	// - watch: Review the content.
+	// - watch: Monitor.
 	//
-	// - mask: Mask the content.
+	// - mask: Redact.
 	//
 	// example:
 	//
 	// watch
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The moderation type. Valid values:
+	// The detection type. Valid values:
 	//
-	// - contentModeration: Content compliance moderation.
+	// - contentModeration: Content compliance detection.
 	//
 	// - promptAttack: Prompt attack detection.
 	//
@@ -926,7 +926,7 @@ func (s *MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail) Vali
 }
 
 type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult struct {
-	// The confidence score. Valid values: 0 to 100. The value is accurate to two decimal places.
+	// The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
 	//
 	// example:
 	//
@@ -938,7 +938,7 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult str
 	//
 	// Advertisement
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The extended information of the moderation result.
+	// The extended information of the detection result.
 	//
 	// example:
 	//
@@ -952,7 +952,7 @@ type MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult str
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - high: High risk. If a custom dictionary is hit, the risk level is high by default.
+	// - high: High risk. If a custom dictionary is hit, the risk level defaults to high.
 	//
 	// - medium: Medium risk.
 	//
@@ -1030,31 +1030,31 @@ type MultiModalGuardAsyncResultResponseBodyDataRedactResult struct {
 	//
 	// faceBlur
 	ProcessType *string `json:"ProcessType,omitempty" xml:"ProcessType,omitempty"`
-	// The name of the OSS bucket that stores the masked object.
+	// The name of the OSS bucket that stores the redacted object.
 	//
 	// example:
 	//
 	// test_bucket
 	ResultOssBucketName *string `json:"ResultOssBucketName,omitempty" xml:"ResultOssBucketName,omitempty"`
-	// The name of the OSS object for the masked data.
+	// The name of the redacted OSS object.
 	//
 	// example:
 	//
 	// video.mp4
 	ResultOssObjectName *string `json:"ResultOssObjectName,omitempty" xml:"ResultOssObjectName,omitempty"`
-	// The region of the masked OSS object.
+	// The region of the redacted OSS object.
 	//
 	// example:
 	//
 	// cn-shanghai
 	ResultOssRegionId *string `json:"ResultOssRegionId,omitempty" xml:"ResultOssRegionId,omitempty"`
-	// The temporary URL of the masked object.
+	// The temporary URL of the redacted object.
 	//
 	// example:
 	//
 	// https://XX
 	ResultUrl *string `json:"ResultUrl,omitempty" xml:"ResultUrl,omitempty"`
-	// The URL of the object before masking.
+	// The source URL before redaction.
 	//
 	// example:
 	//

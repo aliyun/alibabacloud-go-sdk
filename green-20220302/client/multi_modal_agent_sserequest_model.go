@@ -24,7 +24,7 @@ type MultiModalAgentSSERequest struct {
 	//
 	// txt_check_pro_agent_01
 	AppID *string `json:"AppID,omitempty" xml:"AppID,omitempty"`
-	// The parameter set required by the moderation service, in JSON string format. The text content input parameter is content (String), the custom data ID is DataId (String), and the cache type is CacheType (String, valid value: ephemeral).
+	// The set of parameters required by the moderation service, in JSON string format. The input parameter for text content is content (String), the custom data ID is DataId (String), and the cache type is CacheType (String, valid value: ephemeral).
 	//
 	// example:
 	//

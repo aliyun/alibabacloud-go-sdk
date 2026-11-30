@@ -20,7 +20,7 @@ type iMultiModalGuardAsyncResponseBody interface {
 }
 
 type MultiModalGuardAsyncResponseBody struct {
-	// The response code. A value of 200 indicates that the request was successful.
+	// The response code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type MultiModalGuardAsyncResponseBody struct {
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type MultiModalGuardAsyncResponseBodyData struct {
 	//
 	// dataIdxxx
 	DataId *string `json:"DataId,omitempty" xml:"DataId,omitempty"`
-	// The ID of the asynchronous task.
+	// The task ID, which identifies the asynchronous task.
 	//
 	// example:
 	//

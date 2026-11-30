@@ -96,19 +96,19 @@ func (s *MultiModalAgentSSEResponseBody) Validate() error {
 }
 
 type MultiModalAgentSSEResponseBodyData struct {
-	// The timestamp when the session was created.
+	// The timestamp when the session is created.
 	//
 	// example:
 	//
 	// 1783328536
 	Created *int64 `json:"Created,omitempty" xml:"Created,omitempty"`
-	// The value of DataId passed in the API request. This field is not returned if DataId is not specified in the request.
+	// The value of dataId passed in the API request. If no value is passed in the request, this field is not returned.
 	//
 	// example:
 	//
 	// dataId-XXX
 	DataId *string `json:"DataId,omitempty" xml:"DataId,omitempty"`
-	// For streaming output, this value is null during generation. When generation ends, the value is stop if the generation stopped due to a stop token.
+	// If streaming output is used, the value is null during generation. If the generation ends because of a stop token, the value is stop.
 	//
 	// example:
 	//
@@ -118,9 +118,9 @@ type MultiModalAgentSSEResponseBodyData struct {
 	//
 	// example:
 	//
-	// "Violation, reason XX"
+	// "Violation, reason: XX"
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
-	// The credits usage information.
+	// The credits usage.
 	Usage *MultiModalAgentSSEResponseBodyDataUsage `json:"Usage,omitempty" xml:"Usage,omitempty" type:"Struct"`
 }
 
@@ -187,7 +187,7 @@ func (s *MultiModalAgentSSEResponseBodyData) Validate() error {
 }
 
 type MultiModalAgentSSEResponseBodyDataUsage struct {
-	// The number of credits consumed.
+	// The consumed credits.
 	//
 	// example:
 	//

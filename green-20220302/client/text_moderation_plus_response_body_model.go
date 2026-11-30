@@ -20,21 +20,21 @@ type iTextModerationPlusResponseBody interface {
 }
 
 type TextModerationPlusResponseBody struct {
-	// The return code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data that is returned.
+	// The moderation result data.
 	Data *TextModerationPlusResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// A human-readable description of the error.
+	// The error message.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ func (s *TextModerationPlusResponseBody) Validate() error {
 }
 
 type TextModerationPlusResponseBodyData struct {
-	// The AccountId from the request.
+	// The AccountId parameter specified in the request.
 	//
 	// example:
 	//
 	// 123456789
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The suggested actions.
+	// The suggestion.
 	Advice []*TextModerationPlusResponseBodyDataAdvice `json:"Advice,omitempty" xml:"Advice,omitempty" type:"Repeated"`
 	// The attack level.
 	//
@@ -110,11 +110,11 @@ type TextModerationPlusResponseBodyData struct {
 	//
 	// none
 	AttackLevel *string `json:"AttackLevel,omitempty" xml:"AttackLevel,omitempty"`
-	// The prompt attack detection results.
+	// The prompt attack detection result.
 	AttackResult []*TextModerationPlusResponseBodyDataAttackResult `json:"AttackResult,omitempty" xml:"AttackResult,omitempty" type:"Repeated"`
-	// The ID of the data that was moderated.
+	// The data ID of the moderated object.
 	//
-	// > If you specify the \\`dataId\\` parameter in the request, the value of this parameter is returned.
+	// > If dataId is specified in the request parameters, the corresponding data ID is returned here.
 	//
 	// example:
 	//
@@ -126,15 +126,15 @@ type TextModerationPlusResponseBodyData struct {
 	//
 	// en
 	DetectedLanguage *string `json:"DetectedLanguage,omitempty" xml:"DetectedLanguage,omitempty"`
-	// The auxiliary information.
+	// The auxiliary reference information for the text.
 	Ext *TextModerationPlusResponseBodyDataExt `json:"Ext,omitempty" xml:"Ext,omitempty" type:"Struct"`
-	// The ID of the manual review task.
+	// The ID of the manual moderation task.
 	//
 	// example:
 	//
 	// xxxxx-xxxxx
 	ManualTaskId *string `json:"ManualTaskId,omitempty" xml:"ManualTaskId,omitempty"`
-	// The moderation results.
+	// The result.
 	Result []*TextModerationPlusResponseBodyDataResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 	// The risk level.
 	//
@@ -154,7 +154,7 @@ type TextModerationPlusResponseBodyData struct {
 	//
 	// S0
 	SensitiveLevel *string `json:"SensitiveLevel,omitempty" xml:"SensitiveLevel,omitempty"`
-	// The sensitive data detection results.
+	// The sensitive data detection result.
 	SensitiveResult []*TextModerationPlusResponseBodyDataSensitiveResult `json:"SensitiveResult,omitempty" xml:"SensitiveResult,omitempty" type:"Repeated"`
 	// The translated content.
 	//
@@ -344,23 +344,23 @@ func (s *TextModerationPlusResponseBodyData) Validate() error {
 }
 
 type TextModerationPlusResponseBodyDataAdvice struct {
-	// The suggested answer.
+	// The answer.
 	//
 	// example:
 	//
-	// XXX
+	// This is a sample answer
 	Answer *string `json:"Answer,omitempty" xml:"Answer,omitempty"`
-	// The label that was hit.
+	// The matched label.
 	//
 	// example:
 	//
-	// XXX
+	// inappropriate_profanity
 	HitLabel *string `json:"HitLabel,omitempty" xml:"HitLabel,omitempty"`
-	// The name of the keyword library that was hit.
+	// The name of the matched library.
 	//
 	// example:
 	//
-	// XXX
+	// Sample keyword dictionary
 	HitLibName *string `json:"HitLibName,omitempty" xml:"HitLibName,omitempty"`
 }
 
@@ -479,7 +479,7 @@ func (s *TextModerationPlusResponseBodyDataAttackResult) Validate() error {
 }
 
 type TextModerationPlusResponseBodyDataExt struct {
-	// The LLM output.
+	// The output content of the large language model.
 	LlmContent *TextModerationPlusResponseBodyDataExtLlmContent `json:"LlmContent,omitempty" xml:"LlmContent,omitempty" type:"Struct"`
 }
 
@@ -510,11 +510,11 @@ func (s *TextModerationPlusResponseBodyDataExt) Validate() error {
 }
 
 type TextModerationPlusResponseBodyDataExtLlmContent struct {
-	// The output.
+	// The output content.
 	//
 	// example:
 	//
-	// 正常。文本中无风险内容。
+	// Normal. The text contains no risky content
 	OutputText *string `json:"OutputText,omitempty" xml:"OutputText,omitempty"`
 }
 
@@ -540,19 +540,19 @@ func (s *TextModerationPlusResponseBodyDataExtLlmContent) Validate() error {
 }
 
 type TextModerationPlusResponseBodyDataResult struct {
-	// The confidence score. The value ranges from 0 to 100. The value is accurate to two decimal places.
+	// The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
 	//
 	// example:
 	//
 	// 81.22
 	Confidence *float32 `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
-	// The custom keywords that were hit.
+	// The custom keyword matches.
 	CustomizedHit []*TextModerationPlusResponseBodyDataResultCustomizedHit `json:"CustomizedHit,omitempty" xml:"CustomizedHit,omitempty" type:"Repeated"`
-	// The description of the label.
+	// The label description.
 	//
 	// example:
 	//
-	// 未检测出风险
+	// No risk detected
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The label.
 	//
@@ -560,13 +560,13 @@ type TextModerationPlusResponseBodyDataResult struct {
 	//
 	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The position information of the risk words.
+	// The position information of risk words.
 	RiskPositions []*TextModerationPlusResponseBodyDataResultRiskPositions `json:"RiskPositions,omitempty" xml:"RiskPositions,omitempty" type:"Repeated"`
-	// The risk keywords that were hit.
+	// The matched risk keywords.
 	//
 	// example:
 	//
-	// XXX
+	// Word A, Word B
 	RiskWords *string `json:"RiskWords,omitempty" xml:"RiskWords,omitempty"`
 }
 
@@ -655,17 +655,17 @@ func (s *TextModerationPlusResponseBodyDataResult) Validate() error {
 }
 
 type TextModerationPlusResponseBodyDataResultCustomizedHit struct {
-	// The keywords that were hit, separated by commas.
+	// The matched keywords, separated by commas.
 	//
 	// example:
 	//
-	// xxx
+	// Custom keywords
 	KeyWords *string `json:"KeyWords,omitempty" xml:"KeyWords,omitempty"`
-	// The name of the keyword library.
+	// The name of the library.
 	//
 	// example:
 	//
-	// 测试词库
+	// Test dictionary
 	LibName *string `json:"LibName,omitempty" xml:"LibName,omitempty"`
 }
 
@@ -700,19 +700,19 @@ func (s *TextModerationPlusResponseBodyDataResultCustomizedHit) Validate() error
 }
 
 type TextModerationPlusResponseBodyDataResultRiskPositions struct {
-	// The end position of the non-compliant word.
+	// The end position of the sensitive word.
 	//
 	// example:
 	//
 	// 6
 	EndPos *int32 `json:"EndPos,omitempty" xml:"EndPos,omitempty"`
-	// The non-compliant word.
+	// The violating keyword.
 	//
 	// example:
 	//
-	// 词A
+	// Word A
 	RiskWord *string `json:"RiskWord,omitempty" xml:"RiskWord,omitempty"`
-	// The start position of the non-compliant word.
+	// The start position of the sensitive word.
 	//
 	// example:
 	//
@@ -764,7 +764,7 @@ type TextModerationPlusResponseBodyDataSensitiveResult struct {
 	//
 	// example:
 	//
-	// 省份
+	// Province
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The label.
 	//

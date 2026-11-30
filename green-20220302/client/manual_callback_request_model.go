@@ -46,7 +46,7 @@ type ManualCallbackRequest struct {
 	//
 	// example:
 	//
-	// {\\"Result\\": [{\\"Confidence\\": 100.0, \\"CustomizedHit\\": [{\\"KeyWords\\": u\\"\\u4fdd\\u969c,\\u6700\\u5927,\\u9ad8\\u7ea7\\", \\"LibName\\": u\\"\\u4f18\\u8def\\u654f\\u611f\\u8bcd\\"}], \\"Label\\": \\"customized\\"}]}
+	// {\"Result\": [{\"Confidence\": 100.0, \"CustomizedHit\": [{\"KeyWords\": u\"\u4fdd\u969c,\u6700\u5927,\u9ad8\u7ea7\", \"LibName\": u\"\u4f18\u8def\u654f\u611f\u8bcd\"}], \"Label\": \"customized\"}]}
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The message.
 	//
@@ -54,7 +54,7 @@ type ManualCallbackRequest struct {
 	//
 	// OK
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The ID of the platform request. This ID is used to troubleshoot issues.
+	// The platform request ID used for troubleshooting.
 	//
 	// example:
 	//

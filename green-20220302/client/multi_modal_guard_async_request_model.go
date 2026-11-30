@@ -16,7 +16,7 @@ type iMultiModalGuardAsyncRequest interface {
 }
 
 type MultiModalGuardAsyncRequest struct {
-	// The moderation service type. Valid values: `audio_security_check` and `video_security_check`.
+	// The moderation service type. Valid values: audio_security_check and video_security_check.
 	//
 	// example:
 	//
