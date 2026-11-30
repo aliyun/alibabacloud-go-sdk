@@ -102,7 +102,7 @@ type DescribeCloudauthstSceneListResponseBodyItems struct {
 	//
 	// Test scenario
 	SceneName *string `json:"SceneName,omitempty" xml:"SceneName,omitempty"`
-	// Specifies whether to deliver the files generated during verification to the customer\\"s OSS. Valid values:
+	// Specifies whether to deliver the files generated during verification to the customer\"s OSS. Valid values:
 	//
 	// - **Y**: Enabled.
 	//

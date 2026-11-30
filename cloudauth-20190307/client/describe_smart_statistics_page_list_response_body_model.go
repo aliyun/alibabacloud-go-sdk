@@ -162,7 +162,7 @@ type DescribeSmartStatisticsPageListResponseBodyItems struct {
 	//
 	// example:
 	//
-	// ****实名认证
+	// ****Real-name verification
 	SceneName *string `json:"SceneName,omitempty" xml:"SceneName,omitempty"`
 	// The number of successful calls.
 	//

@@ -24,7 +24,7 @@ type CreateSceneConfigRequest struct {
 	//
 	// example:
 	//
-	// {\\"faceCompareMode\\":\\"AUTHORITY\\",\\"certConfigs\\":[{\\"index\\":0,\\"openVoiceCompare\\":true,\\"openCustomizedContent\\":true,\\"model\\":\\"FOLLOW\\"}],\\"screenEvidence\\":false}
+	// {\"faceCompareMode\":\"AUTHORITY\",\"certConfigs\":[{\"index\":0,\"openVoiceCompare\":true,\"openCustomizedContent\":true,\"model\":\"FOLLOW\"}],\"screenEvidence\":false}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
 	// The scenario ID.
 	//

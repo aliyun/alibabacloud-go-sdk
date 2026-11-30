@@ -182,7 +182,7 @@ type DescribeListAntCloudAuthScenesResponseBodyScenes struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Specifies whether to deliver files generated during authentication to the customer\\"s OSS. Valid values:
+	// Specifies whether to deliver files generated during authentication to the customer\"s OSS. Valid values:
 	//
 	// - **Y**: Enabled.
 	//

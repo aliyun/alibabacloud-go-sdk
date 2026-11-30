@@ -76,13 +76,13 @@ type DescribeVerifySearchPageListRequest struct {
 	//
 	// 3
 	CurrentPage *string `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-16 23:59:59.
+	// The end time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-16 23:59:59.
 	//
 	// example:
 	//
 	// 2025-10-16 23:59:59
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// Specifies whether device risk exists. Set this parameter to true to indicate root = 1, simulator = 1, or virtual_video = 1.
+	// Specifies whether the device has risks. If you set this parameter to true, it indicates that root = 1, simulator = 1, or virtual_video = 1.
 	//
 	// example:
 	//
@@ -108,11 +108,11 @@ type DescribeVerifySearchPageListRequest struct {
 	//
 	// 20
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Indicates whether the authentication is passed. Valid values:
+	// Specifies whether the authentication is passed. Valid values:
 	//
 	// - **T**: Passed.
 	//
-	// - **F**: Not passed.
+	// - **F**: Failed.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type DescribeVerifySearchPageListRequest struct {
 	//
 	// - **0**: No risk.
 	//
-	// - **1**: Risk exists.
+	// - **1**: Risk detected.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type DescribeVerifySearchPageListRequest struct {
 	//
 	// - **0**: No risk.
 	//
-	// - **1**: Risk exists.
+	// - **1**: Risk detected.
 	//
 	// example:
 	//
@@ -148,33 +148,33 @@ type DescribeVerifySearchPageListRequest struct {
 	//
 	// - **0**: No risk.
 	//
-	// - **1**: Risk exists.
+	// - **1**: Risk detected.
 	//
 	// example:
 	//
 	// 0
 	RiskDeviceToken *int32 `json:"RiskDeviceToken,omitempty" xml:"RiskDeviceToken,omitempty"`
-	// The generic risk. Valid values:
+	// The general risk. Valid values:
 	//
 	// - **0**: No risk.
 	//
-	// - **1**: Risk exists.
+	// - **1**: Risk detected.
 	//
 	// example:
 	//
 	// 1
 	RiskGeneric *int32 `json:"RiskGeneric,omitempty" xml:"RiskGeneric,omitempty"`
-	// The large model mining risk. Valid values:
+	// The risk mined by large models. Valid values:
 	//
 	// - **0**: No risk.
 	//
-	// - **1**: Risk exists.
+	// - **1**: Risk detected.
 	//
 	// example:
 	//
 	// 1
 	RiskModelMining *int32 `json:"RiskModelMining,omitempty" xml:"RiskModelMining,omitempty"`
-	// Specifies whether the device is rooted. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the identity tag risk type.
+	// Specifies whether the device is rooted. Set this parameter to 1 if the device is rooted. Otherwise, do not specify this parameter. This parameter corresponds to the identity tag risk type.
 	//
 	// example:
 	//
@@ -186,31 +186,31 @@ type DescribeVerifySearchPageListRequest struct {
 	//
 	// 10000072xx
 	SceneId *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
-	// Specifies whether the device is a simulator. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the device tag risk type.
+	// Specifies whether the device is a simulator. Set this parameter to 1 if the device is a simulator. Otherwise, do not specify this parameter. This parameter corresponds to the device tag risk type.
 	//
 	// example:
 	//
 	// 1
 	Simulator *int32 `json:"Simulator,omitempty" xml:"Simulator,omitempty"`
-	// The start time of the query. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-10 00:00:00.
+	// The start time of the query. Format: YYYY-MM-DD HH:mm:ss. Example: 2025-10-10 00:00:00.
 	//
 	// example:
 	//
 	// 2025-10-10 00:00:00
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The result code. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+	// The result code. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
 	//
 	// example:
 	//
 	// 201
 	SubCode *string `json:"SubCode,omitempty" xml:"SubCode,omitempty"`
-	// Comma-separated result codes. For more information about valid values, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
+	// The comma-separated result codes. For details, see [SubCode description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/error-code-person-verify#d88910e172fgg).
 	//
 	// example:
 	//
 	// 201,202
 	SubCodes *string `json:"SubCodes,omitempty" xml:"SubCodes,omitempty"`
-	// Specifies whether virtual video adaptation is used. Set this parameter to 1 if selected. Otherwise, do not pass this parameter. This corresponds to the behavior tag risk type.
+	// Specifies whether virtual video is used. Set this parameter to 1 if virtual video is used. Otherwise, do not specify this parameter. This parameter corresponds to the behavior tag risk type.
 	//
 	// example:
 	//

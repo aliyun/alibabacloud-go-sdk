@@ -20,7 +20,7 @@ type iDescribeFaceVerifyResponseBody interface {
 }
 
 type DescribeFaceVerifyResponseBody struct {
-	// The return code. A value of 200 indicates success. Other values indicate failure.
+	// The return code. A value of 200 indicates success, and other values indicate failure.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DescribeFaceVerifyResponseBody struct {
 	//
 	// 130A2C10-B9EE-4D84-88E3-5384FF039795
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result information.
+	// The returned result information.
 	ResultObject *DescribeFaceVerifyResponseBodyResultObject `json:"ResultObject,omitempty" xml:"ResultObject,omitempty" type:"Struct"`
 }
 
@@ -96,13 +96,13 @@ func (s *DescribeFaceVerifyResponseBody) Validate() error {
 }
 
 type DescribeFaceVerifyResponseBodyResultObject struct {
-	// The result of degraded verification.
+	// The result of degraded authentication.
 	//
 	// example:
 	//
-	// {\\"certifyId\\":\\"ab110b7bbfea6631b37bc472797ac923\\",\\"degradeType\\":\\"ALIPAY\\",\\"passed\\":\\"T\\"}
+	// {\"certifyId\":\"ab110b7bbfea6631b37bc472797ac923\",\"degradeType\":\"ALIPAY\",\"passed\":\"T\"}
 	DegradeInfo *string `json:"DegradeInfo,omitempty" xml:"DegradeInfo,omitempty"`
-	// The device risk label.
+	// The device risk tag.
 	//
 	// example:
 	//
@@ -114,25 +114,29 @@ type DescribeFaceVerifyResponseBodyResultObject struct {
 	//
 	// McozS1ZWRcRZStlERcZZo_QOytx5jcgZoZJEoRLOxxxxxxx
 	DeviceToken *string `json:"DeviceToken,omitempty" xml:"DeviceToken,omitempty"`
-	// The identity information of the verification subject. This field is empty for common verification scenarios.
+	// The subject information of the authentication. This parameter is empty in common authentication scenarios.
 	//
 	// example:
 	//
 	// null
 	IdentityInfo *string `json:"IdentityInfo,omitempty" xml:"IdentityInfo,omitempty"`
-	// The supplementary material information of the verification subject, primarily image-based materials. The value is in JSON format. See the example below.
+	// The attachment information of the authenticated subject, which mainly includes image materials. The value is in JSON format. For more information, see the following example.
 	//
 	// example:
 	//
 	// {"faceAttack": "F","facialPictureFront": {"qualityScore": 88.3615493774414,"pictureUrl": "https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg","ossBucketName": "cn-shanghai-aliyun-cloudauth-1260051251634779","ossObjectName": "verify/1260051251634779/6ba7bcfccf33f56cdb44ed086f36ce3e0.jpeg"}}
 	MaterialInfo *string `json:"MaterialInfo,omitempty" xml:"MaterialInfo,omitempty"`
-	// Indicates whether the verification is passed. A value of T indicates passed. A value of F indicates not passed.
+	// Specifies whether the authentication is passed. Valid values:
+	//
+	// - T: Passed.
+	//
+	// - F: Not passed.
 	//
 	// example:
 	//
 	// T
 	Passed *string `json:"Passed,omitempty" xml:"Passed,omitempty"`
-	// The verification result description. For more information, see the SubCode description below.
+	// The description of the authentication result. For more information, see the SubCode description below.
 	//
 	// example:
 	//
@@ -144,13 +148,13 @@ type DescribeFaceVerifyResponseBodyResultObject struct {
 	//
 	// True
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// Records the identity information and corresponding encoding entered by the user in rare character mode. The return data is a JSON-formatted string. An empty string is returned if the name does not contain rare characters.
+	// The identity information entered by the user and the corresponding encoding recorded in the rare character mode. The returned data is a JSON-formatted string. If the name does not contain rare characters, an empty string is returned.
 	//
-	// - name: the name entered by the user.
+	// - name: The name entered by the user.
 	//
-	// - verifyName: the final name encoding that passed verification. For example, if a rare character is verified through transcoding: "Wang Xiansheng", the actual verified name is "Wang Xiansheng" (with a different character).
+	// - verifyName: The final name encoding that passes the verification. For example, if a rare character is verified through transcoding, the user enters "Wang Xiansheng" but the actual verified name is "Wang Xiansheng".
 	//
-	// - number: the ID card number entered by the user.
+	// - number: The ID card number entered by the user.
 	//
 	// example:
 	//
@@ -158,9 +162,9 @@ type DescribeFaceVerifyResponseBodyResultObject struct {
 	//
 	//   "number": "610***********1110",
 	//
-	//   "name": "王先生",
+	//   "name": "Mr. Wang",
 	//
-	//   "verifyName": "王先"
+	//   "verifyName": "Mr. W"
 	//
 	// }
 	UserInfo *string `json:"UserInfo,omitempty" xml:"UserInfo,omitempty"`

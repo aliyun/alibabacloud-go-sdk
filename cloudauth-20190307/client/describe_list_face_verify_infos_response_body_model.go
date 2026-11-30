@@ -24,27 +24,27 @@ type iDescribeListFaceVerifyInfosResponseBody interface {
 }
 
 type DescribeListFaceVerifyInfosResponseBody struct {
-	// The list of facial recognition authentication records.
+	// The list of face verification records.
 	FaceVerifyInfos []*DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos `json:"FaceVerifyInfos,omitempty" xml:"FaceVerifyInfos,omitempty" type:"Repeated"`
-	// The specified page number returned.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 20
 	ItemsPerPage *int32 `json:"ItemsPerPage,omitempty" xml:"ItemsPerPage,omitempty"`
-	// The current page number for pagination.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 1CC27D8E-24BF-5056-B14E-9F26719C9A8D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of authentication records.
+	// The total number of verification records.
 	//
 	// example:
 	//
@@ -144,21 +144,21 @@ type DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos struct {
 	//
 	// example:
 	//
-	// 赵四
+	// Zhao Si
 	CertName *string `json:"CertName,omitempty" xml:"CertName,omitempty"`
-	// The certificate number.
+	// The ID number.
 	//
 	// example:
 	//
 	// 500382199805086199
 	CertNo *string `json:"CertNo,omitempty" xml:"CertNo,omitempty"`
-	// The certificate ID.
+	// The verification ID.
 	//
 	// example:
 	//
 	// sha8ff58e964152c4c4d21005fb98ecb
 	CertifyId *string `json:"CertifyId,omitempty" xml:"CertifyId,omitempty"`
-	// The creation time of the facial recognition record. The value is a UNIX timestamp in milliseconds (ms), such as 1740389697000.
+	// The time when the facial recognition record was created. The time is in the UNIX timestamp format. Unit: milliseconds. Example: 1740389697000.
 	//
 	// example:
 	//
@@ -170,11 +170,11 @@ type DescribeListFaceVerifyInfosResponseBodyFaceVerifyInfos struct {
 	//
 	// 1000010145
 	SceneId *int64 `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
-	// The authentication status. Valid values:
+	// The verification status. Valid values:
 	//
-	// - **1**: Authentication passed.
+	// - **1**: Passed.
 	//
-	// - **2**: Authentication failed.
+	// - **2**: Failed.
 	//
 	// example:
 	//

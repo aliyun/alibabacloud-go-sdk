@@ -24,13 +24,15 @@ type iVehicleMetaVerifyRequest interface {
 }
 
 type VehicleMetaVerifyRequest struct {
-	// The ID card number. This parameter is required when VerifyMetaType is set to VEHICLE_3_META.
+	// The ID card number.
+	//
+	// This parameter is required when VerifyMetaType is set to VEHICLE_3_META.
 	//
 	// >
 	//
 	// > - When paramType is set to normal, enter the plaintext.
 	//
-	// > - When paramType is set to md5, enter the first 6 digits of the ID card number in plaintext + the MD5-encrypted birth date (32-character lowercase MD5) + the last 4 digits of the ID card number.
+	// > - When paramType is set to md5, enter the first 6 digits of the ID card number in plaintext + the MD5 hash of the date of birth (32-character lowercase MD5) + the last 4 digits of the ID card number.
 	//
 	// example:
 	//
@@ -38,9 +40,9 @@ type VehicleMetaVerifyRequest struct {
 	IdentifyNum *string `json:"IdentifyNum,omitempty" xml:"IdentifyNum,omitempty"`
 	// The parameter type. Valid values:
 	//
-	// - normal: Not encrypted.
+	// - normal: No encryption.
 	//
-	// - md5: MD5 encrypted.
+	// - md5: MD5 encryption.
 	//
 	// example:
 	//
@@ -48,11 +50,11 @@ type VehicleMetaVerifyRequest struct {
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
 	// The name.
 	//
-	// > This is the description.
+	// > Description:
 	//
 	// > - When paramType is set to normal, enter the plaintext.
 	//
-	// > - When paramType is set to md5, enter the MD5-encrypted first character of the name (32-character lowercase MD5) + the rest of the name in plaintext.
+	// > - When paramType is set to md5, enter the MD5 hash of the first character of the name (32-character lowercase MD5) + the rest of the name in plaintext.
 	//
 	// example:
 	//
@@ -64,11 +66,11 @@ type VehicleMetaVerifyRequest struct {
 	//
 	// > - When paramType is set to normal, enter the plaintext.
 	//
-	// > - When paramType is set to md5, enter the license plate number excluding the last two characters in plaintext + the MD5-encrypted last two characters of the license plate (32-character lowercase MD5).
+	// > - When paramType is set to md5, enter the license plate number except the last two characters in plaintext + the MD5 hash of the last two characters of the license plate (32-character lowercase MD5).
 	//
 	// example:
 	//
-	// 陕A9****
+	// CA9****
 	VehicleNum *string `json:"VehicleNum,omitempty" xml:"VehicleNum,omitempty"`
 	// The vehicle type.
 	//

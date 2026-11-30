@@ -26,7 +26,7 @@ type CreateVerifySettingResponseBody struct {
 	//
 	// example:
 	//
-	// 用户注册
+	// User registration
 	BizName *string `json:"BizName,omitempty" xml:"BizName,omitempty"`
 	// The identifier of the verification scenario.
 	//

@@ -18,11 +18,11 @@ type iVehicle5ItemQueryRequest interface {
 }
 
 type Vehicle5ItemQueryRequest struct {
-	// The parameter type. Valid values:
+	// The parameter type.
 	//
-	// - **normal**: no encryption
+	// - **normal**: Unencrypted.
 	//
-	// - **md5**: MD5 encryption
+	// - **md5**: MD5-encrypted.
 	//
 	// example:
 	//
@@ -30,19 +30,23 @@ type Vehicle5ItemQueryRequest struct {
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
 	// The license plate number.
 	//
-	// - When paramType is set to normal, enter the plaintext.
+	// >
 	//
-	// - When paramType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the 32-bit lowercase MD5 hash of the last two characters.
+	// > - If ParamType is set to normal, enter the plaintext.
+	//
+	// > - If ParamType is set to md5, enter the plaintext of the license plate number excluding the last two characters, followed by the 32-bit lowercase MD5 hash of the last two characters.
 	//
 	// example:
 	//
 	// 陕A9****
 	VehicleNum *string `json:"VehicleNum,omitempty" xml:"VehicleNum,omitempty"`
-	// The vehicle type. Valid values:
+	// The vehicle type.
 	//
-	// - 02: regular small passenger vehicle
+	// >
 	//
-	// - 52: new energy small passenger vehicle
+	// > - 02: Regular small passenger vehicle
+	//
+	// > - 52: New energy small passenger vehicle
 	//
 	// example:
 	//

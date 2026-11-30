@@ -18,7 +18,7 @@ type iDescribeFaceVerifyRequest interface {
 }
 
 type DescribeFaceVerifyRequest struct {
-	// The unique identifier of the ID Verification request.
+	// The unique identifier for ID Verification.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DescribeFaceVerifyRequest struct {
 	//
 	// JPG
 	PictureReturnType *string `json:"PictureReturnType,omitempty" xml:"PictureReturnType,omitempty"`
-	// The verification scenario ID.
+	// The ID of the authentication scenario.
 	//
 	// example:
 	//

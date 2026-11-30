@@ -30,9 +30,9 @@ type iBankMetaVerifyRequest interface {
 type BankMetaVerifyRequest struct {
 	// The bank card number.
 	//
-	// - If ParamType is set to normal, enter the bank card number in plaintext.
+	// - If paramType is set to normal, enter the bank card number in plaintext.
 	//
-	// - If ParamType is set to md5, enter all digits of the card number except the last 6 in plaintext, followed by the MD5 hash (32-character lowercase) of the last 6 digits.
+	// - If paramType is set to md5, enter all digits of the card number except the last 6 digits in plaintext, followed by the MD5 hash (32-bit lowercase) of the last 6 digits.
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type BankMetaVerifyRequest struct {
 	BankCard *string `json:"BankCard,omitempty" xml:"BankCard,omitempty"`
 	// The ID card number.
 	//
-	// - This parameter is required when ProductType is set to BANK_CARD_3_META.
+	// - This parameter is required if ProductType is set to BANK_CARD_3_META.
 	//
-	// - If ParamType is set to normal, enter the ID card number in plaintext.
+	// - If paramType is set to normal, enter the ID card number in plaintext.
 	//
-	// - If ParamType is set to md5, enter the first 6 digits of the ID card number in plaintext, followed by the date of birth encrypted with MD5 (32-character lowercase MD5 hash), followed by the last 4 digits of the ID card number.
+	// - If paramType is set to md5, enter the first 6 digits of the ID card number in plaintext, followed by the MD5 hash (32-bit lowercase) of the birth date, and then the last 4 digits of the ID card number in plaintext.
 	//
 	// example:
 	//
@@ -58,19 +58,19 @@ type BankMetaVerifyRequest struct {
 	IdentityType *string `json:"IdentityType,omitempty" xml:"IdentityType,omitempty"`
 	// The mobile phone number.
 	//
-	// - This parameter is required when ProductType is set to BANK_CARD_4_META.
+	// - This parameter is required if ProductType is set to BANK_CARD_4_META.
 	//
-	// - If ParamType is set to normal, enter the mobile phone number in plaintext.
+	// - If paramType is set to normal, enter the mobile phone number in plaintext.
 	//
-	// - If ParamType is set to md5, enter the MD5 hash (32-character lowercase) of the mobile phone number.
+	// - If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the mobile phone number.
 	//
 	// example:
 	//
 	// 138******11
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
-	// The parameter type.
+	// The parameter type. Valid values:
 	//
-	// - normal: no encryption.
+	// - normal: No encryption.
 	//
 	// - md5: MD5 encryption.
 	//
@@ -78,13 +78,13 @@ type BankMetaVerifyRequest struct {
 	//
 	// normal
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
-	// The product type.
+	// The product type. Valid values:
 	//
-	// - BANK_CARD_2_META: verifies the bank card number and name.
+	// - BANK_CARD_2_META: Verifies the bank card number and name.
 	//
-	// - BANK_CARD_3_META: verifies the bank card number, name, and ID card number.
+	// - BANK_CARD_3_META: Verifies the bank card number, name, and ID card number.
 	//
-	// - BANK_CARD_4_META: verifies the bank card number, name, ID card number, and mobile phone number.
+	// - BANK_CARD_4_META: Verifies the bank card number, name, ID card number, and mobile phone number.
 	//
 	// example:
 	//
@@ -92,15 +92,15 @@ type BankMetaVerifyRequest struct {
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
 	// The name.
 	//
-	// - If ParamType is set to normal, enter the name in plaintext.
+	// - If paramType is set to normal, enter the name in plaintext.
 	//
-	// - If ParamType is set to md5, enter the first character of the name encrypted with MD5 (32-character lowercase MD5 hash) followed by the remaining characters of the name in plaintext.
+	// - If paramType is set to md5, enter the MD5 hash (32-bit lowercase) of the first character of the name followed by the rest of the name in plaintext.
 	//
 	// example:
 	//
-	// 张*
+	// Zhang*
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// VERIFY_BANK_CARD: the bank card verification mode. Verifies whether the bank card number matches the user\\"s real name, ID card number, and mobile phone number.
+	// The verification mode. Set the value to VERIFY_BANK_CARD, which indicates the bank card authentication mode. This mode checks whether the provided bank card number matches the real name, ID card number, and mobile phone number of the user.
 	//
 	// example:
 	//

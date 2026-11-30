@@ -32,7 +32,7 @@ type ModifyBlackListStrategyResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"StatusCode\\": -1}
+	// {\"StatusCode\": -1}
 	Data *int32 `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The response message.
 	//

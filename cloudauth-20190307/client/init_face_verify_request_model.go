@@ -77,10 +77,16 @@ type iInitFaceVerifyRequest interface {
 	GetRarelyCharacters() *string
 	SetReadImg(v string) *InitFaceVerifyRequest
 	GetReadImg() *string
+	SetRetryCount(v string) *InitFaceVerifyRequest
+	GetRetryCount() *string
+	SetRetryMode(v string) *InitFaceVerifyRequest
+	GetRetryMode() *string
 	SetReturnUrl(v string) *InitFaceVerifyRequest
 	GetReturnUrl() *string
 	SetSceneId(v int64) *InitFaceVerifyRequest
 	GetSceneId() *int64
+	SetStrictAnswerMatch(v string) *InitFaceVerifyRequest
+	GetStrictAnswerMatch() *string
 	SetSuitableType(v string) *InitFaceVerifyRequest
 	GetSuitableType() *string
 	SetUiCustomUrl(v string) *InitFaceVerifyRequest
@@ -91,6 +97,8 @@ type iInitFaceVerifyRequest interface {
 	GetValidityDate() *string
 	SetVideoEvidence(v string) *InitFaceVerifyRequest
 	GetVideoEvidence() *string
+	SetVoluntaryCustomizedAnswers(v string) *InitFaceVerifyRequest
+	GetVoluntaryCustomizedAnswers() *string
 	SetVoluntaryCustomizedContent(v string) *InitFaceVerifyRequest
 	GetVoluntaryCustomizedContent() *string
 }
@@ -98,14 +106,14 @@ type iInitFaceVerifyRequest interface {
 type InitFaceVerifyRequest struct {
 	// Specifies whether to enable strict face quality detection in the SDK. Valid values:
 	//
-	// - **Y**: Enables strict face quality detection.
+	// - **Y**: Enabled.
 	//
-	// - **N**: Does not enable strict face quality detection. This is the default value.
+	// - **N*	- (default): Disabled.
 	//
 	//
 	// >
 	//
-	// > - If you enable this parameter, the SDK must integrate the [strict face quality detection module](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-sdk-package-clipping). Affected by strict quality detection, the success rate of face scanning may decrease.
+	// > - If this parameter is enabled, the SDK must integrate the [strict face quality detection module](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-sdk-package-clipping). Affected by strict quality detection, the success rate of face scanning may decrease.
 	//
 	// > - Only Android SDK 2.3.24 and later are supported.
 	//
@@ -121,7 +129,7 @@ type InitFaceVerifyRequest struct {
 	AuthId *string `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
 	// The date of birth on the ID document.
 	//
-	// This parameter is required when the **CertType*	- parameter is set to **PASSPORT*	- and the **Mode*	- parameter is set to **3**.
+	// This field is required when the **CertType*	- parameter is set to **PASSPORT*	- and the **Mode*	- parameter is set to **3**.
 	//
 	// example:
 	//
@@ -129,21 +137,21 @@ type InitFaceVerifyRequest struct {
 	Birthday *string `json:"Birthday,omitempty" xml:"Birthday,omitempty"`
 	// The security token that you generate to prevent duplicate and tampered requests.
 	//
-	// If you specify this parameter, the **CallbackToken*	- field is displayed in the callback URL.
+	// If this parameter is specified, the **CallbackToken*	- field is displayed in the callback URL.
 	//
 	// example:
 	//
 	// NMjvQanQgplBSaEI0sL86WnQplB
 	CallbackToken *string `json:"CallbackToken,omitempty" xml:"CallbackToken,omitempty"`
-	// The callback URL for authentication result notifications. The default callback request method is GET. The callback URL must start with `https`. After the authentication is completed, the platform invokes this URL and automatically appends the `certifyId` and `passed` fields. The value of the `passed` field is the subcode. Example: `https://www.aliyun.com?callbackToken=1000004826&certifyId=shaxxxx&passed=200`.
+	// The callback URL for authentication result notifications. By default, the callback request method is GET. The callback URL must start with `https`. After the authentication is completed, the platform calls this URL and automatically appends the `certifyId` and `passed` fields. The value of the `passed` field is the subcode. Example: `https://www.aliyun.com?callbackToken=1000004826&certifyId=shaxxxx&passed=200.`
 	//
 	// <notice>
 	//
-	// - The callback is triggered only when the authentication is completed, including both successful and failed authentications. If the authentication is abandoned, an abnormal break occurs, or the authentication is not performed, no notification is sent. We recommend that you invoke the query API operation to obtain the authentication details after you receive the callback notification if needed.
+	// - The callback is triggered only when the authentication is completed, regardless of whether it passes or fails. If the authentication is abandoned, breaks abnormally, or is not performed, no notification is sent. We recommend that you invoke the query operation to obtain the authentication details if needed after you receive the callback notification.
 	//
-	// - The accessibility of the URL is verified before the API operation is invoked. If the URL does not support public network access, a 401 error is returned.
+	// - The accessibility of this URL is verified before the API operation is invoked. If the URL does not support public network access, a 401 error is returned.
 	//
-	// - The API operation must return HTTP status code 200 after the callback. Otherwise, a retry is triggered, and two callbacks are sent within 3 seconds.
+	// - The API operation must return HTTP status code 200 after the callback. Otherwise, a retry is triggered, and two callbacks are made within 3 seconds.
 	//
 	// </notice>
 	//
@@ -153,11 +161,11 @@ type InitFaceVerifyRequest struct {
 	CallbackUrl *string `json:"CallbackUrl,omitempty" xml:"CallbackUrl,omitempty"`
 	// Specifies whether to enable the camera selection feature. Valid values:
 	//
-	// - **Y**: Enables the feature.
+	// - **Y**: Enabled.
 	//
-	// - **N**: Does not enable the feature. This is the default value.
+	// - **N*	- (default): Disabled.
 	//
-	// > This feature takes effect only in the PC integration mode. After this feature is enabled, users can select a camera for authentication.
+	// > This feature takes effect only in the PC integration mode. After it is enabled, users can select a camera for authentication.
 	//
 	// example:
 	//
@@ -177,17 +185,17 @@ type InitFaceVerifyRequest struct {
 	CertNo *string `json:"CertNo,omitempty" xml:"CertNo,omitempty"`
 	// The type of the ID document.
 	//
-	// Only ID cards are supported. Set the value to IDENTITY_CARD.
+	// Currently, only ID cards are supported. Set the value to IDENTITY_CARD.
 	//
 	// example:
 	//
 	// IDENTITY_CARD
 	CertType *string `json:"CertType,omitempty" xml:"CertType,omitempty"`
-	// **[Deprecated]**
+	// 	Warning: This parameter will be deprecated.</warning>
 	//
-	// The CertifyId of a previous successful ID Verification. The photo used in the previous authentication is used as the comparison photo.
+	// The CertifyId of a previously passed ID Verification session. The photo used in that session is used as the comparison photo.
 	//
-	// > You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
+	// > You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
 	//
 	// example:
 	//
@@ -203,7 +211,7 @@ type InitFaceVerifyRequest struct {
 	//
 	// L
 	CertifyUrlStyle *string `json:"CertifyUrlStyle,omitempty" xml:"CertifyUrlStyle,omitempty"`
-	// The device type of the Web SDK. Valid values: **WEB*	- and **H5**.
+	// The device type for the Web SDK. Valid values: **WEB*	- and **H5**.
 	//
 	// > Only Web SDK device types are supported.
 	//
@@ -211,7 +219,7 @@ type InitFaceVerifyRequest struct {
 	//
 	// WEB
 	CertifyUrlType *string `json:"CertifyUrlType,omitempty" xml:"CertifyUrlType,omitempty"`
-	// Specifies whether to allow face image cropping. By default, cropping is not allowed. Valid values:
+	// Specifies whether to allow face image cropping. By default, cropping is not allowed.
 	//
 	// - T: Cropping is allowed.
 	//
@@ -235,41 +243,41 @@ type InitFaceVerifyRequest struct {
 	//
 	// Y
 	EnableBeauty *string `json:"EnableBeauty,omitempty" xml:"EnableBeauty,omitempty"`
-	// Specifies whether to enable speech synthesis for H5 willingness authentication. Valid values: Y and N. Default value: Y.
+	// Specifies if speech synthesis is enabled for H5 willingness authentication. Valid values: Y and N. Default value: Y.
 	//
 	// example:
 	//
 	// Y
 	EnableTts *string `json:"EnableTts,omitempty" xml:"EnableTts,omitempty"`
-	// The encryption algorithm. Only the SM2 algorithm is supported.
+	// The encryption algorithm. Currently, only the SM2 algorithm is supported.
 	//
-	// After encrypted transmission is enabled, you must pass the encrypted CertName and CertNo. For more information about encryption, see [Parameter encryption](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-parameter-encryption#task-2229332).
+	// After encrypted transmission is enabled, you must pass the encrypted CertName and CertNo. For more information about how to encrypt parameters, see [Parameter encryption description](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/description-of-parameter-encryption#task-2229332).
 	//
 	// example:
 	//
 	// SM2
 	EncryptType *string `json:"EncryptType,omitempty" xml:"EncryptType,omitempty"`
-	// The Base64-encoded image.
+	// The Base64-encoded string of the photo.
 	//
-	// > You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
+	// > You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
 	//
 	// example:
 	//
 	// /9j/4AAQSkZJRgABAQAASxxxxxxx
 	FaceContrastPicture *string `json:"FaceContrastPicture,omitempty" xml:"FaceContrastPicture,omitempty"`
-	// The URL of the image in OSS. Only authorized OSS image URLs are supported.
+	// The URL of the photo in OSS. Currently, only authorized OSS photo URLs are supported.
 	//
-	// > You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
+	// > You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
 	//
 	// example:
 	//
 	// https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg
 	FaceContrastPictureUrl *string `json:"FaceContrastPictureUrl,omitempty" xml:"FaceContrastPictureUrl,omitempty"`
-	// The type of the Device Assistant tag. Set the value to **DeviceRisk**.
+	// The type of the Device Assistant tag. Valid value: **DeviceRisk**.
 	//
 	// >
 	//
-	// > - Outputting Device Assistant tags incurs additional fees. For more information, see [Value-added services](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/face-guard).
+	// > - Outputting Device Assistant tags incurs additional fees. For more information, see [Paid value-added services](https://www.alibabacloud.com/help/en/id-verification/financial-grade-id-verification/face-guard).
 	//
 	// > - If you do not need to output Device Assistant tags, you can leave this parameter empty or do not pass it.
 	//
@@ -279,9 +287,9 @@ type InitFaceVerifyRequest struct {
 	FaceGuardOutput *string `json:"FaceGuardOutput,omitempty" xml:"FaceGuardOutput,omitempty"`
 	// Specifies whether to display the I Have Completed Authentication button on the H5 downgrade page after authentication is completed. Valid values:
 	//
-	// - **Y**: Displays the button.
+	// - **Y**: Enabled.
 	//
-	// - **N*	- (default): Hides the button.
+	// - **N*	- (default): Disabled.
 	//
 	// example:
 	//
@@ -305,7 +313,7 @@ type InitFaceVerifyRequest struct {
 	//
 	// 130xxxxxxxx
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
-	// The method to obtain the passport NFC verification elements. Valid values:
+	// The method to obtain the NFC verification elements of a passport. Valid values:
 	//
 	// - **1**: User input. The end user manually enters the ID document element information by using the UI provided by the Alibaba Cloud SDK.
 	//
@@ -321,19 +329,19 @@ type InitFaceVerifyRequest struct {
 	//
 	// > Only the following liveness detection types are supported. Custom actions or combinations are not supported.
 	//
-	// Description
+	// Note
 	//
 	// Only the following liveness detection types are supported. Custom actions or combinations are not supported.
 	//
 	// - **LIVENESS*	- (default): Blinking.
 	//
-	// - **PHOTINUS_LIVENESS**: Blinking and colorful light reflection.
+	// - **PHOTINUS_LIVENESS**: Blinking and colorful light.
 	//
-	// - **MULTI_ACTION**: Blinking and head turning (the order is random).
+	// - **MULTI_ACTION**: Blinking and head turning (the order of blinking and head turning is random).
 	//
-	// - **MOVE_ACTION*	- (recommended): Moving closer or farther and blinking.
+	// - **MOVE_ACTION*	- (recommended): Moving closer and farther, and blinking.
 	//
-	// - **MOVE_PHOTINUS**: Moving closer or farther and colorful light reflection.
+	// - **MOVE_PHOTINUS**: Moving closer and farther, and colorful light.
 	//
 	// >
 	//
@@ -351,11 +359,11 @@ type InitFaceVerifyRequest struct {
 	//
 	// MOVE_ACTION
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// Specifies whether to intercept the request when multiple faces are detected on the terminal. Valid values:
+	// Specifies whether to block the request when multiple faces are detected on the terminal. Valid values:
 	//
-	// - **Y**: Intercepts the request. The client prompts the user to scan the face again.
+	// - **Y**: Blocked. The client prompts the user to scan the face again.
 	//
-	// - **N*	- (default): Does not intercept the request. The largest face in the face scanning screen is sent to the server for security detection.
+	// - **N*	- (default): Not blocked. The largest face in the scanning screen is sent to the server for security detection.
 	//
 	// example:
 	//
@@ -363,7 +371,7 @@ type InitFaceVerifyRequest struct {
 	NeedMultiFaceCheck *string `json:"NeedMultiFaceCheck,omitempty" xml:"NeedMultiFaceCheck,omitempty"`
 	// The name of the authorized OSS bucket.
 	//
-	// > You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
+	// > You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
 	//
 	// example:
 	//
@@ -371,7 +379,7 @@ type InitFaceVerifyRequest struct {
 	OssBucketName *string `json:"OssBucketName,omitempty" xml:"OssBucketName,omitempty"`
 	// The name of the object in the authorized OSS bucket.
 	//
-	// > You can specify only one of the following parameters to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
+	// > You can use only one of the following methods to pass the image: FaceContrastPicture, FaceContrastPictureUrl, CertifyId, and OSS.
 	//
 	// example:
 	//
@@ -379,28 +387,28 @@ type InitFaceVerifyRequest struct {
 	OssObjectName *string `json:"OssObjectName,omitempty" xml:"OssObjectName,omitempty"`
 	// The unique identifier of the merchant request.
 	//
-	// The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation of the merchant, the middle part can be a period of time, and the last part can be a random or incremental sequence.
+	// The value is a 32-character alphanumeric string. The first few characters are a custom abbreviation of the merchant, the middle part can be a time period, and the last part can be a random or incremental sequence.
 	//
 	// example:
 	//
 	// e0c34a77f5ac40a5aa5e6ed20c353888
 	OuterOrderNo *string `json:"OuterOrderNo,omitempty" xml:"OuterOrderNo,omitempty"`
-	// The downgrade configuration when WebRTC or WebAssembly is incompatible during mobile H5 authentication. Valid values:
+	// The downgrade configuration when WebRTC or WebAssembly is incompatible during mobile H5 authentication.
 	//
 	// - **keep**: Downgrade is not supported. The result is directly returned.
 	//
-	// - **url*	- (default): Downgrade is supported. The authentication URL is returned. The user opens or switches to a browser by using this URL for authentication.
+	// - **url*	- (default): Downgrade is supported. The authentication URL is returned. The user can use this URL to open or switch browsers for authentication.
 	//
 	// - **video**: Downgrade is supported. The system camera is used to record a 3- to 5-second blinking video for authentication.
 	//
 	//
 	// >
 	//
-	// > When the downgrade mode is set to video, the following features become invalid and product security is reduced. We recommend that you configure this mode only for security scenarios.
+	// > When the downgrade mode is set to video, the following features become invalid and product security is reduced. We recommend that you configure this mode only for secure scenarios.
 	//
 	// > - The liveness detection type setting does not take effect.
 	//
-	// > - The VideoEvidence feature is not supported.
+	// > - The video evidence feature (VideoEvidence) is not supported.
 	//
 	// example:
 	//
@@ -420,27 +428,39 @@ type InitFaceVerifyRequest struct {
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
 	// Specifies whether to enable the rare character mode. Valid values:
 	//
-	// - **Y**: Enables the mode. Before authentication, an information input box appears. The user must enter the name with rare characters and the ID card number, and agree to the agreement before the authentication process starts.
+	// - **Y**: Enabled. Before authentication, an information input box appears. The user must enter the name with rare characters and the ID card number, and agree to the agreement before starting the authentication process.
 	//
-	// - **N**: Does not enable the mode. This is the default value.
+	// - **N*	- (default): Disabled.
 	//
 	// example:
 	//
 	// Y
 	RarelyCharacters *string `json:"RarelyCharacters,omitempty" xml:"RarelyCharacters,omitempty"`
-	// Specifies whether to read the ID document photo. Valid values:
+	// Specifies whether to read the photo on the ID document. Valid values:
 	//
-	// - **Y**: Reads the photo.
+	// - **Y**: Read.
 	//
-	// - **N**: Does not read the photo.
+	// - **N**: Do not read.
 	//
-	// > If you need to use the face photo from the ID document in subsequent authentication steps, we recommend that you set this parameter to Y.
+	// > If the face photo on the ID document is required in subsequent authentication steps, we recommend that you set this parameter to Y.
 	//
 	// example:
 	//
 	// Y
 	ReadImg *string `json:"ReadImg,omitempty" xml:"ReadImg,omitempty"`
-	// The redirect URL for the merchant business page.
+	// The number of retries for willingness authentication.
+	//
+	// example:
+	//
+	// 3
+	RetryCount *string `json:"RetryCount,omitempty" xml:"RetryCount,omitempty"`
+	// The H5 retry mode for willingness authentication.
+	//
+	// example:
+	//
+	// RETRY_CURRENT
+	RetryMode *string `json:"RetryMode,omitempty" xml:"RetryMode,omitempty"`
+	// The destination URL to which the user is redirected after the authentication process on the merchant\"s business page.
 	//
 	// example:
 	//
@@ -452,16 +472,22 @@ type InitFaceVerifyRequest struct {
 	//
 	// 1000000006
 	SceneId *int64 `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
-	// The age-friendly configuration parameter. This parameter takes effect for each authentication request. You can select different parameters for each authentication request based on the business property, customer distribution, and operation attribute of your app. The following options are available. Default value: 0.
+	// Specifies whether to enable the strict answer matching mode.
 	//
-	// - **0**: Disables the age-friendly pattern for the current authentication request.
+	// example:
 	//
-	// - **1**: Enables the age-friendly pattern for the current authentication request.
+	// Y
+	StrictAnswerMatch *string `json:"StrictAnswerMatch,omitempty" xml:"StrictAnswerMatch,omitempty"`
+	// The age-friendly configuration parameter. This parameter takes effect for each authentication request. You can select different parameters for each authentication request based on the business property, customer distribution, and operation attributes of your app, including the following options. Default value: 0.
 	//
-	// - **2**: Allows the user to select the pattern.
+	// - **0**: Disabled. The age-friendly pattern is not enabled for the current authentication request.
+	//
+	// - **1**: Enabled. The age-friendly pattern is enabled for the current authentication request.
+	//
+	// - **2**: User selection.
 	//
 	//
-	// The end user can select the authentication pattern. The product guide page provides two authentication entries: Start Authentication and Senior Authentication Pattern. When the user selects Senior Authentication Pattern, the system enters the age-friendly pattern.
+	// End users can select the authentication pattern. The product guide page provides two authentication entries: Start Authentication and Senior pattern. When a user selects Senior pattern, the system enters the age-friendly pattern.
 	//
 	// >
 	//
@@ -479,7 +505,7 @@ type InitFaceVerifyRequest struct {
 	//
 	// www.aliyundoc.com
 	UiCustomUrl *string `json:"UiCustomUrl,omitempty" xml:"UiCustomUrl,omitempty"`
-	// The custom user ID in the customer business. Make sure that the ID is unique.
+	// The custom user ID in the customer\"s business system. Make sure that the ID is unique.
 	//
 	// example:
 	//
@@ -487,7 +513,7 @@ type InitFaceVerifyRequest struct {
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
 	// The expiration date of the ID document.
 	//
-	// This parameter is required when the **CertType*	- parameter is set to **PASSPORT*	- and the **Mode*	- parameter is set to **3**.
+	// This field is required when the **CertType*	- parameter is set to **PASSPORT*	- and the **Mode*	- parameter is set to **3**.
 	//
 	// example:
 	//
@@ -495,21 +521,27 @@ type InitFaceVerifyRequest struct {
 	ValidityDate *string `json:"ValidityDate,omitempty" xml:"ValidityDate,omitempty"`
 	// Specifies whether to enable video evidence. Valid values:
 	//
-	// - **true**: Enables video evidence.
+	// - **true**: Enabled.
 	//
-	// - **false**: Does not enable video evidence. This is the default value.
+	// - **false*	- (default): Disabled.
 	//
-	// > Because video files are large, the system discards video files to prioritize the transmission of necessary authentication images when the network is unstable. We recommend that you set your business to weakly depend on videos.
+	// > Because video files are large, the system drops video files to prioritize the transmission of necessary authentication images when the network is unstable. We recommend that you set video evidence as a weak dependency in your business.
 	//
 	// example:
 	//
 	// false
 	VideoEvidence *string `json:"VideoEvidence,omitempty" xml:"VideoEvidence,omitempty"`
+	// The custom answers for the Q&A mode in willingness authentication.
+	//
+	// example:
+	//
+	// ["I agree"]
+	VoluntaryCustomizedAnswers *string `json:"VoluntaryCustomizedAnswers,omitempty" xml:"VoluntaryCustomizedAnswers,omitempty"`
 	// The custom willingness content. This parameter is required when personalized settings are enabled. The value is a JSON string of a string list.
 	//
-	// - In the read-along scenario: The content cannot exceed 60 Chinese characters (excluding punctuation marks), and the list contains only one element.
+	// - Read-after-me scenario: The content cannot exceed 60 Chinese characters (excluding punctuation marks), and the list contains only one element.
 	//
-	// - In the Q&A scenario: You can configure up to three questions. Each question cannot exceed 30 Chinese characters, and each question is an element in the list.
+	// - Q&A scenario: You can configure up to three questions. Each question cannot exceed 30 Chinese characters, and each question is an element in the list.
 	//
 	// example:
 	//
@@ -661,12 +693,24 @@ func (s *InitFaceVerifyRequest) GetReadImg() *string {
 	return s.ReadImg
 }
 
+func (s *InitFaceVerifyRequest) GetRetryCount() *string {
+	return s.RetryCount
+}
+
+func (s *InitFaceVerifyRequest) GetRetryMode() *string {
+	return s.RetryMode
+}
+
 func (s *InitFaceVerifyRequest) GetReturnUrl() *string {
 	return s.ReturnUrl
 }
 
 func (s *InitFaceVerifyRequest) GetSceneId() *int64 {
 	return s.SceneId
+}
+
+func (s *InitFaceVerifyRequest) GetStrictAnswerMatch() *string {
+	return s.StrictAnswerMatch
 }
 
 func (s *InitFaceVerifyRequest) GetSuitableType() *string {
@@ -687,6 +731,10 @@ func (s *InitFaceVerifyRequest) GetValidityDate() *string {
 
 func (s *InitFaceVerifyRequest) GetVideoEvidence() *string {
 	return s.VideoEvidence
+}
+
+func (s *InitFaceVerifyRequest) GetVoluntaryCustomizedAnswers() *string {
+	return s.VoluntaryCustomizedAnswers
 }
 
 func (s *InitFaceVerifyRequest) GetVoluntaryCustomizedContent() *string {
@@ -863,6 +911,16 @@ func (s *InitFaceVerifyRequest) SetReadImg(v string) *InitFaceVerifyRequest {
 	return s
 }
 
+func (s *InitFaceVerifyRequest) SetRetryCount(v string) *InitFaceVerifyRequest {
+	s.RetryCount = &v
+	return s
+}
+
+func (s *InitFaceVerifyRequest) SetRetryMode(v string) *InitFaceVerifyRequest {
+	s.RetryMode = &v
+	return s
+}
+
 func (s *InitFaceVerifyRequest) SetReturnUrl(v string) *InitFaceVerifyRequest {
 	s.ReturnUrl = &v
 	return s
@@ -870,6 +928,11 @@ func (s *InitFaceVerifyRequest) SetReturnUrl(v string) *InitFaceVerifyRequest {
 
 func (s *InitFaceVerifyRequest) SetSceneId(v int64) *InitFaceVerifyRequest {
 	s.SceneId = &v
+	return s
+}
+
+func (s *InitFaceVerifyRequest) SetStrictAnswerMatch(v string) *InitFaceVerifyRequest {
+	s.StrictAnswerMatch = &v
 	return s
 }
 
@@ -895,6 +958,11 @@ func (s *InitFaceVerifyRequest) SetValidityDate(v string) *InitFaceVerifyRequest
 
 func (s *InitFaceVerifyRequest) SetVideoEvidence(v string) *InitFaceVerifyRequest {
 	s.VideoEvidence = &v
+	return s
+}
+
+func (s *InitFaceVerifyRequest) SetVoluntaryCustomizedAnswers(v string) *InitFaceVerifyRequest {
+	s.VoluntaryCustomizedAnswers = &v
 	return s
 }
 

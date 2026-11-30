@@ -70,7 +70,7 @@ type QuerySceneConfigsResponseBodySceneConfigs struct {
 	//
 	// example:
 	//
-	// {\\"faceCompareMode\\":\\"CUSTOM\\",\\"certConfigs\\":[{\\"index\\":0,\\"openVoiceCompare\\":false,\\"openCustomizedContent\\":true,\\"model\\":\\"QA\\"}],\\"screenEvidence\\":true}
+	// {\"faceCompareMode\":\"CUSTOM\",\"certConfigs\":[{\"index\":0,\"openVoiceCompare\":false,\"openCustomizedContent\":true,\"model\":\"QA\"}],\"screenEvidence\":true}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
 	// The creation time.
 	//

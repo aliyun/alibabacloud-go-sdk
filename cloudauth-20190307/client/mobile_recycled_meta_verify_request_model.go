@@ -20,9 +20,9 @@ type iMobileRecycledMetaVerifyRequest interface {
 type MobileRecycledMetaVerifyRequest struct {
 	// The mobile phone number.
 	//
-	// - If ParamType is set to normal, enter the mobile phone number in plaintext.
+	// - If paramType is set to normal, specify the mobile phone number in plaintext.
 	//
-	// - If ParamType is set to md5, enter the mobile phone number in ciphertext.
+	// - If paramType is set to md5, specify the mobile phone number in ciphertext.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type MobileRecycledMetaVerifyRequest struct {
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
 	// The encryption method. Valid values:
 	//
-	// - normal: No encryption. The value is in plaintext.
+	// - normal: Plaintext without encryption.
 	//
 	// - md5: MD5 encryption.
 	//

@@ -20,13 +20,13 @@ type iVehicleMetaVerifyResponseBody interface {
 }
 
 type VehicleMetaVerifyResponseBody struct {
-	// The return code. **200*	- indicates that the request is successful.
+	// The return code. **200*	- indicates that the API operation was successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message.
+	// The returned message.
 	//
 	// example:
 	//

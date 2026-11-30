@@ -32,13 +32,13 @@ type DescribeMetaSearchPageListResponseBody struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The paginated list data.
 	Items []*DescribeMetaSearchPageListResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of this request.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -140,55 +140,21 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// - **ID_PERIOD**: ID card validity period verification.
 	//
-	// - **MOBILE_ONLINE_LENGTH**: mobile number online duration.
+	// - **MOBILE_ONLINE_LENGTH**: Mobile number in-network duration.
 	//
-	// - **MOBILE_ONLINE_STATUS**: mobile number online status.
+	// - **MOBILE_ONLINE_STATUS**: Mobile number in-network status.
 	//
-	// - **MOBILE_3_META_SIMPLE**: mobile number three-element verification (simple edition).
+	// - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple version).
 	//
-	// - **MOBILE_3_META**: mobile number three-element verification (detailed edition).
-	//
-	// - **MOBILE_2_META**: mobile number two-element verification.
-	//
-	// - **BANK_CARD_N_META**: bank card verification (detailed edition).
-	//
-	// - **MOBILE_DETECT**: phone number detection.
-	//
-	// - **VEHICLE_N_META**: vehicle element verification (enhanced edition).
-	//
-	// - **VEHICLE_PENTA_INFO**: vehicle five-element information recognition.
-	//
-	// - **VEHICLE_LICENSE_INFO**: vehicle information recognition.
-	//
-	// - **VEHICLE_INSURE_DATE**: vehicle insurance date query.
-	//
-	// - **VEHICLE_CHECK**: vehicle element verification.
-	//
-	// example:
-	//
-	// ID_CARD_2_META
-	Api *string `json:"Api,omitempty" xml:"Api,omitempty"`
-	// The name corresponding to the API. Valid values:
-	//
-	// - **ID_CARD_2_META**: ID card two-element verification.
-	//
-	// - **ID_PERIOD**: ID card validity period verification.
-	//
-	// - **MOBILE_ONLINE_LENGTH**: Mobile number online duration.
-	//
-	// - **MOBILE_ONLINE_STATUS**: Mobile number online status.
-	//
-	// - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition).
-	//
-	// - **MOBILE_3_META**: Mobile number three-element verification (detailed edition).
+	// - **MOBILE_3_META**: Mobile number three-element verification (detailed version).
 	//
 	// - **MOBILE_2_META**: Mobile number two-element verification.
 	//
-	// - **BANK_CARD_N_META**: Bank card verification (detailed edition).
+	// - **BANK_CARD_N_META**: Bank card verification (detailed version).
 	//
-	// - **MOBILE_DETECT**: Number detection.
+	// - **MOBILE_DETECT**: Mobile number detection.
 	//
-	// - **VEHICLE_N_META**: Vehicle element verification (enhanced edition).
+	// - **VEHICLE_N_META**: Vehicle element verification (enhanced version).
 	//
 	// - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
 	//
@@ -200,6 +166,40 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// example:
 	//
+	// ID_CARD_2_META
+	Api *string `json:"Api,omitempty" xml:"Api,omitempty"`
+	// The name of the API. Valid values:
+	//
+	// - **ID_CARD_2_META**: ID card two-element verification
+	//
+	// - **ID_PERIOD**: ID card validity period verification
+	//
+	// - **MOBILE_ONLINE_LENGTH**: mobile phone online duration
+	//
+	// - **MOBILE_ONLINE_STATUS**: mobile phone online status
+	//
+	// - **MOBILE_3_META_SIMPLE**: mobile phone three-element verification (simple version)
+	//
+	// - **MOBILE_3_META**: mobile phone three-element verification (detailed version)
+	//
+	// - **MOBILE_2_META**: mobile phone two-element verification
+	//
+	// - **BANK_CARD_N_META**: bank card verification (detailed version)
+	//
+	// - **MOBILE_DETECT**: phone number detection
+	//
+	// - **VEHICLE_N_META**: vehicle element verification (enhanced version)
+	//
+	// - **VEHICLE_PENTA_INFO**: vehicle five-item information recognition
+	//
+	// - **VEHICLE_LICENSE_INFO**: vehicle information recognition
+	//
+	// - **VEHICLE_INSURE_DATE**: vehicle insurance date query
+	//
+	// - **VEHICLE_CHECK**: vehicle element verification
+	//
+	// example:
+	//
 	// ID card two-element verification
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
 	// The bank card ID.
@@ -208,11 +208,11 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// 6214837145546986
 	BankCard *string `json:"BankCard,omitempty" xml:"BankCard,omitempty"`
-	// The authentication status. Valid values:
+	// The verification status. Valid values:
 	//
-	// - **1**: Authentication passed.
+	// - **1**: Verification passed.
 	//
-	// - **2**: Authentication failed.
+	// - **2**: Verification failed.
 	//
 	// - **3**: No record found.
 	//
@@ -220,7 +220,7 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// 1
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The authentication date. Format: YYYY-MM-DD HH:mm:ss, for example, 2025-10-17 10:00:11.
+	// The authentication date. Format: YYYY-MM-DD HH:mm:ss, such as 2025-10-17 10:00:11.
 	//
 	// example:
 	//
@@ -232,7 +232,7 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// 4****************X
 	IdentifyNum *string `json:"IdentifyNum,omitempty" xml:"IdentifyNum,omitempty"`
-	// The telecommunications service provider name. Valid values:
+	// The name of the Internet service provider (ISP). Valid values:
 	//
 	// - **CMCC**: China Mobile.
 	//
@@ -262,7 +262,7 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// example:
 	//
-	// {\\"productCode\\":\\"cloudauth_infoverify_public_cn\\",\\"identifyNum\\":\\"4****************X\\",\\"userName\\":\\"**豪\\",\\"userId\\":\\"12600512516xxxxx\\"}
+	// {"productCode":"cloudauth_infoverify_public_cn","identifyNum":"4****************X","userName":"**Hao","userId":"12600512516xxxxx"}
 	RequestJson *string `json:"RequestJson,omitempty" xml:"RequestJson,omitempty"`
 	// The response content.
 	Response *DescribeMetaSearchPageListResponseBodyItemsResponse `json:"Response,omitempty" xml:"Response,omitempty" type:"Struct"`
@@ -270,9 +270,9 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// example:
 	//
-	// {\\"code\\":\\"200\\",\\"data\\":{\\"bizCode\\":\\"1\\",\\"ispName\\":\\"CMCC\\",\\"subCode\\":\\"101\\"},\\"message\\":\\"Call successful\\"}
+	// {"code":"200","data":{"bizCode":"1","ispName":"CMCC","subCode":"101"},"message":"Call successful"}
 	ResponseJson *string `json:"ResponseJson,omitempty" xml:"ResponseJson,omitempty"`
-	// The result code. For more information, refer to the [official documentation](https://www.alibabacloud.com/help/en/id-verification/information-verification/).
+	// The result code. For more information, see [official documentation](https://www.alibabacloud.com/help/en/id-verification/information-verification/).
 	//
 	// example:
 	//
@@ -282,7 +282,7 @@ type DescribeMetaSearchPageListResponseBodyItems struct {
 	//
 	// example:
 	//
-	// **豪
+	// **Hao
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 	// The vehicle number.
 	//
@@ -467,53 +467,53 @@ type DescribeMetaSearchPageListResponseBodyItemsRequest struct {
 	VehicleNum *string `json:"VehicleNum,omitempty" xml:"VehicleNum,omitempty"`
 	// The vehicle type. Valid values:
 	//
-	// - **01**: large vehicle.
+	// - **01**: large vehicle
 	//
-	// - **02**: small vehicle.
+	// - **02**: small vehicle
 	//
-	// - **03**: embassy vehicle.
+	// - **03**: embassy vehicle
 	//
-	// - **04**: consulate vehicle.
+	// - **04**: consulate vehicle
 	//
-	// - **05**: overseas vehicle.
+	// - **05**: overseas vehicle
 	//
-	// - **06**: foreign vehicle.
+	// - **06**: foreign vehicle
 	//
-	// - **07**: standard motorcycle.
+	// - **07**: standard motorcycle
 	//
-	// - **08**: light motorcycle.
+	// - **08**: light motorcycle
 	//
-	// - **09**: embassy motorcycle.
+	// - **09**: embassy motorcycle
 	//
-	// - **10**: consulate motorcycle.
+	// - **10**: consulate motorcycle
 	//
-	// - **11**: overseas motorcycle.
+	// - **11**: overseas motorcycle
 	//
-	// - **12**: foreign motorcycle.
+	// - **12**: foreign motorcycle
 	//
-	// - **13**: low-speed vehicle.
+	// - **13**: low-speed vehicle
 	//
-	// - **14**: tractor.
+	// - **14**: tractor
 	//
-	// - **15**: trailer.
+	// - **15**: trailer
 	//
-	// - **16**: training vehicle.
+	// - **16**: training vehicle
 	//
-	// - **17**: training motorcycle.
+	// - **17**: training motorcycle
 	//
-	// - **20**: temporary entry vehicle.
+	// - **20**: temporary entry vehicle
 	//
-	// - **21**: temporary entry motorcycle.
+	// - **21**: temporary entry motorcycle
 	//
-	// - **22**: temporary driving vehicle.
+	// - **22**: temporary driving vehicle
 	//
-	// - **23**: police vehicle.
+	// - **23**: police vehicle
 	//
-	// - **24**: police motorcycle.
+	// - **24**: police motorcycle
 	//
-	// - **51**: new energy large vehicle.
+	// - **51**: new energy large vehicle
 	//
-	// - **52**: new energy small vehicle.
+	// - **52**: new energy small vehicle
 	//
 	// example:
 	//
@@ -567,7 +567,7 @@ func (s *DescribeMetaSearchPageListResponseBodyItemsRequest) Validate() error {
 }
 
 type DescribeMetaSearchPageListResponseBodyItemsResponse struct {
-	// The HTTP return code.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -646,7 +646,7 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// 2
 	AxleCount *string `json:"AxleCount,omitempty" xml:"AxleCount,omitempty"`
-	// The rear wheel track.
+	// The rear track.
 	//
 	// example:
 	//
@@ -658,11 +658,11 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// 622848001714440xxxx
 	BankCard *string `json:"BankCard,omitempty" xml:"BankCard,omitempty"`
-	// The authentication status. Valid values:
+	// The verification status. Valid values:
 	//
-	// - **1**: Authentication passed.
+	// - **1**: Verification passed.
 	//
-	// - **2**: Authentication failed.
+	// - **2**: Verification failed.
 	//
 	// - **3**: No record found.
 	//
@@ -676,7 +676,7 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// Mercedes-Benz
 	Brand *string `json:"Brand,omitempty" xml:"Brand,omitempty"`
-	// The vehicle body color.
+	// The body color.
 	//
 	// example:
 	//
@@ -700,7 +700,7 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// CA6GV30TD
 	EngineType *string `json:"EngineType,omitempty" xml:"EngineType,omitempty"`
-	// The front wheel track.
+	// The front track.
 	//
 	// example:
 	//
@@ -710,15 +710,15 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// example:
 	//
-	// Electric
+	// Electricity
 	FuelType *string `json:"FuelType,omitempty" xml:"FuelType,omitempty"`
-	// The inspection validity expiration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2026-07-31 00:00:00.
+	// The inspection expiration date. Format: YYYY-MM-DD HH:mm:ss, such as 2026-07-31 00:00:00.
 	//
 	// example:
 	//
 	// 2026-07-31 00:00:00
 	InspectionDate *string `json:"InspectionDate,omitempty" xml:"InspectionDate,omitempty"`
-	// The vehicle model number.
+	// The vehicle model.
 	//
 	// example:
 	//
@@ -730,19 +730,19 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// 120
 	Power *string `json:"Power,omitempty" xml:"Power,omitempty"`
-	// The initial registration date. Format: YYYY-MM-DD HH:mm:ss, for example, 2015-08-24 00:00:00.
+	// The initial registration date. Format: YYYY-MM-DD HH:mm:ss, such as 2015-08-24 00:00:00.
 	//
 	// example:
 	//
 	// 2015-08-24 00:00:00
 	RegistrationDate *string `json:"RegistrationDate,omitempty" xml:"RegistrationDate,omitempty"`
-	// The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, for example, 2022-08-13 00:00:00.
+	// The manufacturing date. Format: YYYY-MM-DD HH:mm:ss, such as 2022-08-13 00:00:00.
 	//
 	// example:
 	//
 	// 2022-08-13 00:00:00
 	ReleaseDate *string `json:"ReleaseDate,omitempty" xml:"ReleaseDate,omitempty"`
-	// The mandatory retirement date. Format: YYYY-MM-DD HH:mm:ss, for example, 2099-12-31 00:00:00.
+	// The mandatory scrapping date. Format: YYYY-MM-DD HH:mm:ss, such as 2099-12-31 00:00:00.
 	//
 	// example:
 	//
@@ -760,7 +760,7 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// Small sedan
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The curb weight.
+	// The unladen mass.
 	//
 	// example:
 	//
@@ -778,7 +778,7 @@ type DescribeMetaSearchPageListResponseBodyItemsResponseData struct {
 	//
 	// Normal
 	VehicleState *string `json:"VehicleState,omitempty" xml:"VehicleState,omitempty"`
-	// The vehicle identification number (VIN).
+	// The vehicle identification number.
 	//
 	// example:
 	//

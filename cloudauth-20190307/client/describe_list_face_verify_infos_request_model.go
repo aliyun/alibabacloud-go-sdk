@@ -26,31 +26,31 @@ type iDescribeListFaceVerifyInfosRequest interface {
 }
 
 type DescribeListFaceVerifyInfosRequest struct {
-	// The authentication ID.
+	// The verification ID.
 	//
 	// example:
 	//
 	// shs414a8b392a3a338abe0504c75c056
 	CertifyId *string `json:"CertifyId,omitempty" xml:"CertifyId,omitempty"`
-	// The end time of the authentication query.
+	// The end time for the verification query.
 	//
 	// example:
 	//
 	// 1760716800000
 	GmtEnd *int64 `json:"GmtEnd,omitempty" xml:"GmtEnd,omitempty"`
-	// The start time of the authentication query.
+	// The start time for the verification query.
 	//
 	// example:
 	//
 	// 1760112000000
 	GmtStart *int64 `json:"GmtStart,omitempty" xml:"GmtStart,omitempty"`
-	// The current page number for pagination.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query. Maximum value: 100. Default value: 10.
+	// The paging settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.
 	//
 	// example:
 	//
@@ -62,11 +62,11 @@ type DescribeListFaceVerifyInfosRequest struct {
 	//
 	// 1000009699
 	SceneId *int64 `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
-	// The authentication status. Valid values:
+	// The verification status. Valid values:
 	//
-	// - **1**: Authentication passed.
+	// - **1**: Passed.
 	//
-	// - **2**: Authentication failed.
+	// - **2**: Failed.
 	//
 	// example:
 	//

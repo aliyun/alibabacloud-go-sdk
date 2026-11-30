@@ -98,9 +98,9 @@ func (s *Vehicle5ItemQueryResponseBody) Validate() error {
 type Vehicle5ItemQueryResponseBodyResultObject struct {
 	// The verification result code. Valid values:
 	//
-	// - **1**: found (billed)
+	// - **1**: Found (billable).
 	//
-	// - **3**: no record found (not billed)
+	// - **3**: No record found (not billable).
 	//
 	// example:
 	//

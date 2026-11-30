@@ -58,7 +58,7 @@ type AIGCFaceVerifyRequest struct {
 	//
 	// verify/xxxxx/xxxxxx.jpeg
 	OssObjectName *string `json:"OssObjectName,omitempty" xml:"OssObjectName,omitempty"`
-	// The custom unique business identifier on the customer\\"s server, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
+	// The custom unique business identifier on the customer\"s server, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
 	//
 	// example:
 	//

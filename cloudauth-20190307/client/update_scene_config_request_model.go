@@ -24,7 +24,7 @@ type UpdateSceneConfigRequest struct {
 	//
 	// example:
 	//
-	// {\\"faceCompareMode\\":\\"AUTHORITY\\",\\"certConfigs\\":[{\\"index\\":0,\\"model\\":\\"ENROLL\\"}],\\"screenEvidence\\":false}
+	// {\"faceCompareMode\":\"AUTHORITY\",\"certConfigs\":[{\"index\":0,\"model\":\"ENROLL\"}],\"screenEvidence\":false}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
 	// The ID of the willingness configuration.
 	//

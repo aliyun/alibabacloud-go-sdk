@@ -100,7 +100,7 @@ type DeepfakeDetectResponseBodyResultObject struct {
 	//
 	// example:
 	//
-	// {\\"age\\":49,\\"env\\":\\"other\\",\\"expression\\":0,\\"gender\\":1,\\"glasses\\":1,\\"hat\\":0,\\"mask\\":0,\\"others\\":0,\\"smoking\\":0,\\"tattoo\\":0}
+	// {\"age\":49,\"env\":\"other\",\"expression\":0,\"gender\":1,\"glasses\":1,\"hat\":0,\"mask\":0,\"others\":0,\"smoking\":0,\"tattoo\":0}
 	FaceAttributeInfo *string `json:"FaceAttributeInfo,omitempty" xml:"FaceAttributeInfo,omitempty"`
 	// The risk result. Valid values:
 	//

@@ -22,11 +22,11 @@ type iMobile3MetaDetailVerifyRequest interface {
 type Mobile3MetaDetailVerifyRequest struct {
 	// The ID card number.
 	//
-	// Note: Only second-generation resident identity cards and residence permits for Hong Kong, Macao, and Taiwan residents are supported.
+	// Note: Only the numbers of the second-generation resident identity card and the residence permit for Hong Kong, Macao, and Taiwan residents are supported.
 	//
-	// - If ParamType is set to normal: enter the plaintext ID card number.
+	// - If ParamType is set to normal, enter the plaintext ID card number.
 	//
-	// - If ParamType is set to md5: enter the ciphertext ID card number.
+	// - If ParamType is set to md5, enter the ciphertext ID card number.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type Mobile3MetaDetailVerifyRequest struct {
 	IdentifyNum *string `json:"IdentifyNum,omitempty" xml:"IdentifyNum,omitempty"`
 	// The mobile phone number.
 	//
-	// - If ParamType is set to normal: enter the plaintext mobile phone number.
+	// - If ParamType is set to normal, enter the plaintext mobile phone number.
 	//
-	// - If ParamType is set to md5: enter the ciphertext mobile phone number.
+	// - If ParamType is set to md5, enter the ciphertext mobile phone number.
 	//
 	// example:
 	//
@@ -52,9 +52,11 @@ type Mobile3MetaDetailVerifyRequest struct {
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
 	// The encryption method. Valid values:
 	//
-	// - normal: plaintext without encryption
+	// - normal: no encryption for plaintext
 	//
 	// - md5: MD5 encryption
+	//
+	// - sm2: SM2 encryption
 	//
 	// example:
 	//
@@ -62,9 +64,9 @@ type Mobile3MetaDetailVerifyRequest struct {
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
 	// The name.
 	//
-	// - If ParamType is set to normal: enter the plaintext name.
+	// - If ParamType is set to normal, enter the plaintext name.
 	//
-	// - If ParamType is set to md5: enter the ciphertext name.
+	// - If ParamType is set to md5, enter the ciphertext name.
 	//
 	// example:
 	//

@@ -171,7 +171,7 @@ type ContrastFaceVerifyAdvanceRequest struct {
 	//
 	// 1000000006
 	SceneId *int64 `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
-	// The custom user ID in the customer\\"s business system.
+	// The custom user ID in the customer\"s business system.
 	//
 	// example:
 	//

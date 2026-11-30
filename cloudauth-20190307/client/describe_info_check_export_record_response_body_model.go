@@ -30,7 +30,7 @@ type iDescribeInfoCheckExportRecordResponseBody interface {
 }
 
 type DescribeInfoCheckExportRecordResponseBody struct {
-	// The return code. A value of 200 indicates success. Other values indicate failure.
+	// The return code. A value of 200 indicates success, and other values indicate failure.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeInfoCheckExportRecordResponseBody struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The result list.
+	// The list of results.
 	Items []*DescribeInfoCheckExportRecordResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The error message.
 	//
@@ -62,7 +62,7 @@ type DescribeInfoCheckExportRecordResponseBody struct {
 	//
 	// 04F0F334-1335-436C-A1D7-6C044FE73368
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the response is successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ func (s *DescribeInfoCheckExportRecordResponseBody) Validate() error {
 }
 
 type DescribeInfoCheckExportRecordResponseBodyItems struct {
-	// The download time. The value is a UNIX timestamp in milliseconds (ms), for example, 1758250979000.
+	// The download time. The value is a UNIX timestamp in milliseconds. Example: 1758250979000.
 	//
 	// example:
 	//
@@ -207,7 +207,7 @@ type DescribeInfoCheckExportRecordResponseBodyItems struct {
 	//
 	// example:
 	//
-	// 手机号二要素统计202509013975081.csv
+	// MobileNumberTwoElementStatistics202509013975081.csv
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The file type.
 	//
@@ -215,53 +215,53 @@ type DescribeInfoCheckExportRecordResponseBodyItems struct {
 	//
 	// CSV
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The product type name. Valid values:
+	// The product type. Valid values:
 	//
-	// - **ID_CARD_2_META**: ID card two-element verification.
+	// - **ID_CARD_2_META**: ID card two-element verification
 	//
-	// - **ID_PERIOD**: ID card validity period verification.
+	// - **ID_PERIOD**: ID card validity period verification
 	//
-	// - **MOBILE_ONLINE_LENGTH**: Mobile number online duration.
+	// - **MOBILE_ONLINE_LENGTH**: Mobile number active duration
 	//
-	// - **MOBILE_ONLINE_STATUS**: Mobile number online status.
+	// - **MOBILE_ONLINE_STATUS**: Mobile number active status
 	//
-	// - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition).
+	// - **MOBILE_3_META_SIMPLE**: Mobile number three-element verification (simple edition)
 	//
-	// - **MOBILE_3_META**: Mobile number three-element verification (detailed edition).
+	// - **MOBILE_3_META**: Mobile number three-element verification (detailed edition)
 	//
-	// - **MOBILE_2_META**: Mobile number two-element verification.
+	// - **MOBILE_2_META**: Mobile number two-element verification
 	//
-	// - **BANK_CARD_N_META**: Bank card verification (detailed edition).
+	// - **BANK_CARD_N_META**: Bank card verification (detailed edition)
 	//
-	// - **MOBILE_DETECT**: Number detection.
+	// - **MOBILE_DETECT**: Mobile number detection
 	//
-	// - **VEHICLE_N_META**: Vehicle element verification (enhanced edition).
+	// - **VEHICLE_N_META**: Vehicle element verification (enhanced edition)
 	//
-	// - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition.
+	// - **VEHICLE_PENTA_INFO**: Vehicle five-element information recognition
 	//
-	// - **VEHICLE_LICENSE_INFO**: Vehicle information recognition.
+	// - **VEHICLE_LICENSE_INFO**: Vehicle information recognition
 	//
-	// - **VEHICLE_INSURE_DATE**: Vehicle insurance date query.
+	// - **VEHICLE_INSURE_DATE**: Vehicle insurance date query
 	//
-	// - **VEHICLE_CHECK**: Vehicle element verification.
+	// - **VEHICLE_CHECK**: Vehicle element verification
 	//
 	// example:
 	//
-	// ID_CARD_2_META
+	// ID card two-element verification
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
 	// The task status. Valid values:
 	//
-	// - **1**: File is being generated.
+	// - **1**: File generation in progress
 	//
-	// - **2**: File generation is complete.
+	// - **2**: File generation completed
 	//
-	// - **3**: File generation failed.
+	// - **3**: File generation failed
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task URL.
+	// The URL of the task.
 	//
 	// example:
 	//

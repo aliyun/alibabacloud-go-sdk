@@ -20,7 +20,7 @@ type iMobile3MetaDetailVerifyResponseBody interface {
 }
 
 type Mobile3MetaDetailVerifyResponseBody struct {
-	// The return code. A value of **200*	- indicates that the API request is successful.
+	// The return code. **200*	- indicates that the request is successful.
 	//
 	// example:
 	//
@@ -98,17 +98,17 @@ func (s *Mobile3MetaDetailVerifyResponseBody) Validate() error {
 type Mobile3MetaDetailVerifyResponseBodyResultObject struct {
 	// The verification result code. Valid values:
 	//
-	// - **1**: The verification is consistent.
+	// - **1**: consistent
 	//
-	// - **2**: The verification is inconsistent.
+	// - **2**: inconsistent
 	//
-	// - **3**: No record is found.
+	// - **3**: no record found
 	//
 	// example:
 	//
 	// 1
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The ISP name. Valid values:
+	// The name of the Internet service provider (ISP). Valid values:
 	//
 	// - **CMCC**: China Mobile.
 	//
@@ -122,7 +122,7 @@ type Mobile3MetaDetailVerifyResponseBodyResultObject struct {
 	IspName *string `json:"IspName,omitempty" xml:"IspName,omitempty"`
 	// The detailed verification result. Valid values:
 	//
-	// - **101**: The verification is passed.
+	// - **101**: Verification passed.
 	//
 	// - **201**: The mobile phone number and name are inconsistent, and the mobile phone number and ID card number are inconsistent.
 	//
@@ -132,7 +132,7 @@ type Mobile3MetaDetailVerifyResponseBodyResultObject struct {
 	//
 	// - **204**: Other inconsistencies.
 	//
-	// - **301**: No record is found.
+	// - **301**: No record found.
 	//
 	// example:
 	//

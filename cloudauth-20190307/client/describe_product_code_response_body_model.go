@@ -144,7 +144,7 @@ type DescribeProductCodeResponseBodyItems struct {
 	//
 	// example:
 	//
-	// APP认证
+	// APP authentication
 	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
 }
 

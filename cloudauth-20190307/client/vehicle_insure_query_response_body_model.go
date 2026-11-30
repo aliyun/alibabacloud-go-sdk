@@ -100,7 +100,7 @@ type VehicleInsureQueryResponseBodyResultObject struct {
 	//
 	// >
 	//
-	// > - 1: Found (billable).
+	// > - 1: Record found (billable).
 	//
 	// > - 3: No record found (not billable).
 	//
