@@ -32,7 +32,7 @@ type iGetCustomerOrderListResponseBody interface {
 }
 
 type GetCustomerOrderListResponseBody struct {
-	// The details of the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type GetCustomerOrderListResponseBody struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type GetCustomerOrderListResponseBody struct {
 	//
 	// 2103a30617045934095083027d88c5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -230,15 +230,15 @@ type GetCustomerOrderListResponseBodyData struct {
 	//
 	// example:
 	//
-	// Type C
+	// Class C
 	CustomerClassification *string `json:"CustomerClassification,omitempty" xml:"CustomerClassification,omitempty"`
-	// The customer UID.
+	// The UID of the customer.
 	//
 	// example:
 	//
 	// 123456
 	CustomerUid *int64 `json:"CustomerUid,omitempty" xml:"CustomerUid,omitempty"`
-	// The coupon amount.
+	// The voucher amount.
 	//
 	// example:
 	//
@@ -256,19 +256,13 @@ type GetCustomerOrderListResponseBodyData struct {
 	//
 	// 236414227150922
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The order status. Valid values:
-	//
-	// - 1: unpaid
-	//
-	// - 2: paid
-	//
-	// - 3: canceled.
+	// The order status. Valid values: 1: Unpaid. 2: Paid. 3: Canceled.
 	//
 	// example:
 	//
 	// 3
 	OrderStatus *int32 `json:"OrderStatus,omitempty" xml:"OrderStatus,omitempty"`
-	// The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, OTHERS.
+	// The order type. Valid values: BUY, UPGRADE, DOWNGRADE, RENEW, REFUND, and OTHERS.
 	//
 	// example:
 	//
@@ -280,11 +274,11 @@ type GetCustomerOrderListResponseBodyData struct {
 	//
 	// 2019-01-24 14:20:40
 	PaidAt *string `json:"PaidAt,omitempty" xml:"PaidAt,omitempty"`
-	// The payment type. Valid values:
+	// The payment method. Valid values:
 	//
-	// - 1: non-delegated payment
+	// - 1: Self-paid.
 	//
-	// - 2: delegated payment.
+	// - 2: Paid on behalf.
 	//
 	// example:
 	//
@@ -314,8 +308,10 @@ type GetCustomerOrderListResponseBodyData struct {
 	//
 	// 202502230421
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The employee who follows up with the customer.
+	// The RAM account of the customer manager.
 	RamAccountForCustomerManagers []*string `json:"RamAccountForCustomerManagers,omitempty" xml:"RamAccountForCustomerManagers,omitempty" type:"Repeated"`
+	// The transaction mode. Valid values: 1: Domestic reseller. 2: Domestic payer.
+	//
 	// example:
 	//
 	// 1

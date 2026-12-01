@@ -56,19 +56,19 @@ type GetCustomerOrderListShrinkRequest struct {
 	//
 	// test_123
 	CustomerAccount *string `json:"CustomerAccount,omitempty" xml:"CustomerAccount,omitempty"`
-	// The customer UID.
+	// The UID of the customer.
 	//
 	// example:
 	//
 	// 123456
 	CustomerUid *int64 `json:"CustomerUid,omitempty" xml:"CustomerUid,omitempty"`
-	// The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+	// The start timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
 	//
 	// example:
 	//
 	// 1727789348000
 	OrderCreateAfter *int64 `json:"OrderCreateAfter,omitempty" xml:"OrderCreateAfter,omitempty"`
-	// The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+	// The end timestamp for order creation. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type GetCustomerOrderListShrinkRequest struct {
 	//
 	// 13595216
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+	// The start timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
 	//
 	// example:
 	//
 	// 1727789348000
 	OrderPayAfter *int64 `json:"OrderPayAfter,omitempty" xml:"OrderPayAfter,omitempty"`
-	// The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot both be empty.
+	// The end timestamp for order payment. The time range cannot exceed 6 months. The order creation time range and the order payment time range cannot be empty at the same time.
 	//
 	// example:
 	//
@@ -94,11 +94,11 @@ type GetCustomerOrderListShrinkRequest struct {
 	OrderPayBefore *int64 `json:"OrderPayBefore,omitempty" xml:"OrderPayBefore,omitempty"`
 	// The order status. Valid values:
 	//
-	// - 1: unpaid
+	// - 1: Unpaid.
 	//
-	// - 2: canceled
+	// - 2: Canceled.
 	//
-	// - 3: paid.
+	// - 3: Paid.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type GetCustomerOrderListShrinkRequest struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// This parameter is required.
 	//
@@ -134,11 +134,11 @@ type GetCustomerOrderListShrinkRequest struct {
 	//
 	// 1000
 	PayAmountBefore *float64 `json:"PayAmountBefore,omitempty" xml:"PayAmountBefore,omitempty"`
-	// The payment type. Valid values:
+	// The payment method. Valid values:
 	//
-	// - 1: non-delegated payment
+	// - 1: Self-paid.
 	//
-	// - 2: delegated payment.
+	// - 2: Paid on behalf.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type GetCustomerOrderListShrinkRequest struct {
 	//
 	// example:
 	//
-	// Elastic computing
+	// Elastic Compute
 	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
 	// The opportunity ID.
 	//
@@ -162,12 +162,14 @@ type GetCustomerOrderListShrinkRequest struct {
 	//
 	// 202502002231
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The employee who follows up with the customer.
+	// The RAM account of the customer manager.
 	//
 	// example:
 	//
 	// 1234532
 	RamAccountForCustomerManager *string `json:"RamAccountForCustomerManager,omitempty" xml:"RamAccountForCustomerManager,omitempty"`
+	// The transaction mode.
+	//
 	// example:
 	//
 	// 1
