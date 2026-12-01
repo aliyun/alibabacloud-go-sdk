@@ -11,7 +11,7 @@ import (
 
 // Summary:
 //
-// 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+// Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.
 //
 // @param request - ChatRequest
 //
@@ -28,7 +28,7 @@ func (client *Client) ChatWithSSECtx(ctx context.Context, request *ChatRequest, 
 
 // Summary:
 //
-// 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+// Sends text or multimodal messages for internet-connected conversations, supporting deep thinking, session history management, and full JSON or Server-Sent Events (SSE) streaming responses. The available agents and media capabilities depend on your activated services.
 //
 // @param request - ChatRequest
 //
@@ -44,6 +44,19 @@ func (client *Client) ChatWithContext(ctx context.Context, request *ChatRequest,
 			return _result, _err
 		}
 	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
+	}
+
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
+	}
+
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
+	}
+
 	realHeaders := make(map[string]*string)
 	if !dara.IsNil(headers.CommonHeaders) {
 		realHeaders = headers.CommonHeaders
@@ -83,6 +96,7 @@ func (client *Client) ChatWithContext(ctx context.Context, request *ChatRequest,
 
 	req := &openapiutil.OpenApiRequest{
 		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("Chat"),
@@ -106,7 +120,151 @@ func (client *Client) ChatWithContext(ctx context.Context, request *ChatRequest,
 
 // Summary:
 //
-// 验证联网 Agent 开通接口，或为当前阿里云主账号申请首次开通。
+// Queries, upgrades, or downgrades the edition entitlements of the Internet agent.
+//
+// Description:
+//
+// # Query and manage Internet agent entitlements
+//
+// Customers who have activated the service can query their current entitlements or adjust the edition. Zhenyuan uses Alibaba Cloud OpenAPI for authentication. Customers also sign requests with the tenant AccessKey ID and AccessKey secret issued by OpenService. The management console identifies the tenant based on the tenant AccessKey ID.
+//
+// | Item | Details |
+//
+// | --- | --- |
+//
+// | API | `QwenB2BChat.ManageAgentEntitlements` |
+//
+// | Request | `POST /v1/api/agent/entitlements`, HTTPS, JSON body, no query parameters |
+//
+// | Zhenyuan permission | `qwenb2bchat:ManageAgentEntitlements` |
+//
+// ## Request parameters
+//
+// | Field | Type | Required | Default value | Description |
+//
+// | --- | --- | --- | --- | --- |
+//
+// | `action` | string | Yes | None | `QUERY` to query, `UPGRADE` to upgrade, or `DOWNGRADE` to downgrade. |
+//
+// | `edition` | string | Required for upgrades and downgrades | None | The target edition. The order is `BASIC` for Basic Edition, `FLAGSHIP` for Ultimate Edition, and `PROFESSIONAL` for Professional Edition. You can specify any edition that aligns with the upgrade or downgrade direction. |
+//
+// | `operationId` | string | Required for upgrades and downgrades | None | An idempotency key consisting of 1 to 64 letters, digits, or `._-`. Use the same value for retries of the same operation. |
+//
+// Set the request header `Content-Type: application/json`. Set `X-GW-Access` to the tenant AccessKey ID, `X-GW-Timestamp` to the current UNIX timestamp in milliseconds, `X-GW-Nonce` to a random string for the current request, and `X-GW-Signature` to the signature. Calculate the HMAC-SHA256 signature by using the tenant AccessKey secret on the UTF-8 bytes of the following content, and format the result in lowercase hexadecimal. Concatenate the segments with line breaks. Do not add a line break after the last segment.
+//
+// ```text
+//
+// # POST
+//
+// /v1/api/agent/entitlements
+//
+// <SHA-256 lowercase hexadecimal digest of the raw bytes of the request body>
+//
+// <X-GW-Timestamp>
+//
+// <X-GW-Nonce>
+//
+// ```
+//
+// ## Examples
+//
+// Query: `{"action":"QUERY"}`. If the Basic Edition is active, the response is `{"status":"ACTIVE","edition":"BASIC","effective":true}`.
+//
+// Upgrade: `{"action":"UPGRADE","edition":"PROFESSIONAL","operationId":"upgrade-001"}`. Downgrade: `{"action":"DOWNGRADE","edition":"BASIC","operationId":"downgrade-001"}`. Upgrades and downgrades require an active SP instance. If the direction conflicts with the current edition, an HTTP 409 `CONFLICT` error is returned.
+//
+// ## Response fields
+//
+// | Field | Type | Description |
+//
+// | --- | --- | --- |
+//
+// | `status` | string | The current entitlement status, such as `OPENING`, `ACTIVE`, `INACTIVE`, or `CLOSED`. |
+//
+// | `edition` | string | The current entitlement edition. The value is `NONE` if no edition is granted or the service is suspended. |
+//
+// | `effective` | boolean | Indicates whether the current entitlement is available. |
+//
+// | `error` | object | The error object returned when an error occurs, including `code`, `message`, and `requestId`. |
+//
+// @param request - ManageAgentEntitlementsRequest
+//
+// @param headers - ManageAgentEntitlementsHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ManageAgentEntitlementsResponse
+func (client *Client) ManageAgentEntitlementsWithContext(ctx context.Context, request *ManageAgentEntitlementsRequest, headers *ManageAgentEntitlementsHeaders, runtime *dara.RuntimeOptions) (_result *ManageAgentEntitlementsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Action) {
+		body["action"] = request.Action
+	}
+
+	if !dara.IsNil(request.Edition) {
+		body["edition"] = request.Edition
+	}
+
+	if !dara.IsNil(request.OperationId) {
+		body["operationId"] = request.OperationId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.XGWAccess) {
+		realHeaders["X-GW-Access"] = dara.String(dara.ToString(dara.StringValue(headers.XGWAccess)))
+	}
+
+	if !dara.IsNil(headers.XGWNonce) {
+		realHeaders["X-GW-Nonce"] = dara.String(dara.ToString(dara.StringValue(headers.XGWNonce)))
+	}
+
+	if !dara.IsNil(headers.XGWSignature) {
+		realHeaders["X-GW-Signature"] = dara.String(dara.ToString(dara.StringValue(headers.XGWSignature)))
+	}
+
+	if !dara.IsNil(headers.XGWTimestamp) {
+		realHeaders["X-GW-Timestamp"] = dara.String(dara.ToString(dara.StringValue(headers.XGWTimestamp)))
+	}
+
+	if !dara.IsNil(headers.XRequestId) {
+		realHeaders["X-Request-Id"] = dara.String(dara.ToString(dara.StringValue(headers.XRequestId)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ManageAgentEntitlements"),
+		Version:     dara.String("2026-11-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/api/agent/entitlements"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ManageAgentEntitlementsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Validates the internet-connected agent activation API or applies for initial activation for the current Alibaba Cloud account.
 //
 // @param request - OpenServiceRequest
 //
@@ -178,7 +336,7 @@ func (client *Client) OpenServiceWithContext(ctx context.Context, request *OpenS
 
 // Summary:
 //
-// 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。
+// Uploads audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports auxiliary image and text input, recognition context, and session history. The operation description includes the complete handshake, control frames, audio frames, response events, and error handling protocols.
 //
 // @param request - StreamVoiceRequest
 //
@@ -261,6 +419,19 @@ func (client *Client) chatWithSSECtx_opYieldFunc(_yield chan *ChatResponse, _yie
 			return
 		}
 	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
+	}
+
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
+	}
+
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
+	}
+
 	realHeaders := make(map[string]*string)
 	if !dara.IsNil(headers.CommonHeaders) {
 		realHeaders = headers.CommonHeaders
@@ -300,6 +471,7 @@ func (client *Client) chatWithSSECtx_opYieldFunc(_yield chan *ChatResponse, _yie
 
 	req := &openapiutil.OpenApiRequest{
 		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("Chat"),
