@@ -102,19 +102,19 @@ type ListAIAgentEventRequest struct {
 	//
 	// i-test
 	InfraInstanceId *string `json:"InfraInstanceId,omitempty" xml:"InfraInstanceId,omitempty"`
-	// The infrastructure name.
+	// The name of the infrastructure.
 	//
 	// example:
 	//
 	// test
 	InfraName *string `json:"InfraName,omitempty" xml:"InfraName,omitempty"`
-	// The infrastructure region.
+	// The region of the infrastructure.
 	//
 	// example:
 	//
 	// cn-shanghai
 	InfraRegionId *string `json:"InfraRegionId,omitempty" xml:"InfraRegionId,omitempty"`
-	// The language of the response. Valid values:
+	// The language of the notification message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
@@ -124,13 +124,13 @@ type ListAIAgentEventRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The sort order. Valid values: asc indicates ascending order. desc indicates descending order.
+	// The sort order. Valid values: asc for ascending order; desc for descending order.
 	//
 	// example:
 	//
 	// asc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The field by which to sort results. Currently, only sorting by check time is supported.
+	// The field used for sorting. Currently, only sorting by check time is supported.
 	//
 	// example:
 	//
@@ -141,15 +141,20 @@ type ListAIAgentEventRequest struct {
 	// example:
 	//
 	// 10
-	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 1460245082233792
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level of the check item to query. Valid values:
 	//
-	// - **high**: High.
+	// - **high**: High risk.
 	//
-	// - **medium**: Medium.
+	// - **medium**: Medium risk.
 	//
-	// - **low**: Low.
+	// - **low**: Low risk.
 	//
 	// example:
 	//
@@ -159,7 +164,7 @@ type ListAIAgentEventRequest struct {
 	//
 	// example:
 	//
-	// defense
+	// Defense
 	RiskName *string `json:"RiskName,omitempty" xml:"RiskName,omitempty"`
 	// The event source. Valid values:
 	//
@@ -181,7 +186,7 @@ type ListAIAgentEventRequest struct {
 	//
 	// 1. unhandled: Pending.
 	//
-	// 2. handling: Being processed.
+	// 2. handling: Processing.
 	//
 	// 3. fixed: Fixed.
 	//
@@ -197,17 +202,17 @@ type ListAIAgentEventRequest struct {
 	StatusList []*string `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - *	- DIFY**: DIFY
+	// - *	- DIFY**: DIFY.
 	//
-	// - *	- BAILIAN**: BAILIAN
+	// - *	- BAILIAN**: BAILIAN.
 	//
-	// - *	- VOLCAI**: VOLCAI
+	// - *	- VOLCAI**: VOLCAI.
 	//
-	// - *	- AGENTRUN**: AGENTRUN
+	// - *	- AGENTRUN**: AGENTRUN.
 	//
-	// - *	- PAI**: PAI
+	// - *	- PAI**: PAI.
 	//
-	// - *	- OpenClaw**: OpenClaw
+	// - *	- OpenClaw**: OpenClaw.
 	//
 	// example:
 	//

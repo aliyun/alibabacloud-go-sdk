@@ -18,7 +18,7 @@ type iListAIAgentEventResponseBody interface {
 }
 
 type ListAIAgentEventResponseBody struct {
-	// The list of event information returned.
+	// The list of returned event information.
 	Data []*ListAIAgentEventResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *ListAIAgentEventResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
@@ -124,13 +124,13 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// tool
 	AssetType *string `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The check time, in UNIX timestamp format. Unit: seconds.
+	// The check time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1763949968
 	CheckTime *string `json:"CheckTime,omitempty" xml:"CheckTime,omitempty"`
-	// The event handling time, in UNIX timestamp format. Unit: seconds.
+	// The event processing time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// 17616
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The infrastructure instance ID.
+	// The ID of the infrastructure instance.
 	//
 	// example:
 	//
@@ -160,13 +160,13 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// 10.0.0.3
 	InfraIntranetIp *string `json:"InfraIntranetIp,omitempty" xml:"InfraIntranetIp,omitempty"`
-	// The infrastructure name.
+	// The name of the infrastructure.
 	//
 	// example:
 	//
 	// test
 	InfraName *string `json:"InfraName,omitempty" xml:"InfraName,omitempty"`
-	// The infrastructure region.
+	// The region of the infrastructure.
 	//
 	// example:
 	//
@@ -182,15 +182,15 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// example:
 	//
-	// The workflow does not have AI security guardrails enabled, which may lead to compliance violations, prompt injection and bypass, sensitive data leaks, and other risks
+	// The workflow does not have AI security guardrails enabled, which may lead to various risks such as compliance violations, prompt injection and bypass, and sensitive data leakage
 	RiskDesc *string `json:"RiskDesc,omitempty" xml:"RiskDesc,omitempty"`
-	// The risk level of the detected alert. Valid values:
+	// The risk level of the scanned alert. Valid values:
 	//
-	// - **high**: High.
+	// - **high**: High risk.
 	//
-	// - **medium**: Medium.
+	// - **medium**: Medium risk.
 	//
-	// - **low**: Low.
+	// - **low**: Low risk.
 	//
 	// example:
 	//
@@ -202,7 +202,7 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// Weak password
 	RiskName *string `json:"RiskName,omitempty" xml:"RiskName,omitempty"`
-	// The associated skill ID.
+	// The ID of the associated skill.
 	//
 	// example:
 	//
@@ -228,7 +228,7 @@ type ListAIAgentEventResponseBodyData struct {
 	//
 	// 1. unhandled: Pending.
 	//
-	// 2. handling: Being processed.
+	// 2. handling: Processing.
 	//
 	// 3. fixed: Fixed.
 	//
@@ -242,17 +242,17 @@ type ListAIAgentEventResponseBodyData struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - *	- DIFY**: DIFY
+	// - *	- DIFY**: DIFY.
 	//
-	// - *	- BAILIAN**: BAILIAN
+	// - *	- BAILIAN**: BAILIAN.
 	//
-	// - *	- VOLCAI**: VOLCAI
+	// - *	- VOLCAI**: VOLCAI.
 	//
-	// - *	- AGENTRUN**: AGENTRUN
+	// - *	- AGENTRUN**: AGENTRUN.
 	//
-	// - *	- PAI**: PAI
+	// - *	- PAI**: PAI.
 	//
-	// - *	- OpenClaw**: OpenClaw
+	// - *	- OpenClaw**: OpenClaw.
 	//
 	// example:
 	//
@@ -459,7 +459,7 @@ type ListAIAgentEventResponseBodyPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The NextToken value returned when the NextToken-based pagination method is used.
+	// The NextToken value returned when the NextToken pagination method is used.
 	//
 	// example:
 	//
@@ -471,7 +471,7 @@ type ListAIAgentEventResponseBodyPageInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of records in the query result.
+	// The total number of entries returned.
 	//
 	// example:
 	//

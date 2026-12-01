@@ -22,7 +22,7 @@ type ListSubTasksResponseBody struct {
 	Data []*ListSubTasksResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *ListSubTasksResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -84,12 +84,30 @@ func (s *ListSubTasksResponseBody) Validate() error {
 }
 
 type ListSubTasksResponseBodyData struct {
+	// The display name of the agent. It is parsed from the application information based on the subtask target. This field is empty if the application record is missing.
+	//
+	// example:
+	//
+	// agent-01
+	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
 	// The hash value of the uploaded file.
 	//
 	// example:
 	//
 	// 03d1f08455e965cac0351eaa59256fd9
 	FileHash *string `json:"FileHash,omitempty" xml:"FileHash,omitempty"`
+	// The timestamp in milliseconds when the subtask finishes. This field is empty if the subtask has not finished.
+	//
+	// example:
+	//
+	// 1764036120000
+	GmtTaskFinished *int64 `json:"GmtTaskFinished,omitempty" xml:"GmtTaskFinished,omitempty"`
+	// The timestamp in milliseconds when the subtask starts. This field is empty if the subtask has not started.
+	//
+	// example:
+	//
+	// 1764036000000
+	GmtTaskStart *int64 `json:"GmtTaskStart,omitempty" xml:"GmtTaskStart,omitempty"`
 	// The task ID.
 	//
 	// example:
@@ -102,7 +120,7 @@ type ListSubTasksResponseBodyData struct {
 	//
 	// c7acb2f1264e4467887ef8f4c36c44ca1
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The task result information.
+	// The task result message.
 	TaskResultMessage *ListSubTasksResponseBodyDataTaskResultMessage `json:"TaskResultMessage,omitempty" xml:"TaskResultMessage,omitempty" type:"Struct"`
 	// The task status.
 	//
@@ -120,8 +138,20 @@ func (s ListSubTasksResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *ListSubTasksResponseBodyData) GetAgentName() *string {
+	return s.AgentName
+}
+
 func (s *ListSubTasksResponseBodyData) GetFileHash() *string {
 	return s.FileHash
+}
+
+func (s *ListSubTasksResponseBodyData) GetGmtTaskFinished() *int64 {
+	return s.GmtTaskFinished
+}
+
+func (s *ListSubTasksResponseBodyData) GetGmtTaskStart() *int64 {
+	return s.GmtTaskStart
 }
 
 func (s *ListSubTasksResponseBodyData) GetId() *int64 {
@@ -140,8 +170,23 @@ func (s *ListSubTasksResponseBodyData) GetTaskStatus() *string {
 	return s.TaskStatus
 }
 
+func (s *ListSubTasksResponseBodyData) SetAgentName(v string) *ListSubTasksResponseBodyData {
+	s.AgentName = &v
+	return s
+}
+
 func (s *ListSubTasksResponseBodyData) SetFileHash(v string) *ListSubTasksResponseBodyData {
 	s.FileHash = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyData) SetGmtTaskFinished(v int64) *ListSubTasksResponseBodyData {
+	s.GmtTaskFinished = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyData) SetGmtTaskStart(v int64) *ListSubTasksResponseBodyData {
+	s.GmtTaskStart = &v
 	return s
 }
 
@@ -175,7 +220,9 @@ func (s *ListSubTasksResponseBodyData) Validate() error {
 }
 
 type ListSubTasksResponseBodyDataTaskResultMessage struct {
-	// The skill check task result.
+	// The check result of the full check task, which provides the status and description for each check item.
+	FullCheckResult *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult `json:"FullCheckResult,omitempty" xml:"FullCheckResult,omitempty" type:"Struct"`
+	// The Skill check task result.
 	SkillCheckResult *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult `json:"SkillCheckResult,omitempty" xml:"SkillCheckResult,omitempty" type:"Struct"`
 }
 
@@ -187,8 +234,17 @@ func (s ListSubTasksResponseBodyDataTaskResultMessage) GoString() string {
 	return s.String()
 }
 
+func (s *ListSubTasksResponseBodyDataTaskResultMessage) GetFullCheckResult() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	return s.FullCheckResult
+}
+
 func (s *ListSubTasksResponseBodyDataTaskResultMessage) GetSkillCheckResult() *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult {
 	return s.SkillCheckResult
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessage) SetFullCheckResult(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) *ListSubTasksResponseBodyDataTaskResultMessage {
+	s.FullCheckResult = v
+	return s
 }
 
 func (s *ListSubTasksResponseBodyDataTaskResultMessage) SetSkillCheckResult(v *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) *ListSubTasksResponseBodyDataTaskResultMessage {
@@ -197,6 +253,11 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessage) SetSkillCheckResult(v *L
 }
 
 func (s *ListSubTasksResponseBodyDataTaskResultMessage) Validate() error {
+	if s.FullCheckResult != nil {
+		if err := s.FullCheckResult.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SkillCheckResult != nil {
 		if err := s.SkillCheckResult.Validate(); err != nil {
 			return err
@@ -205,9 +266,685 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessage) Validate() error {
 	return nil
 }
 
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult struct {
+	// The result of the asset scanning check item.
+	AssetScan *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan `json:"AssetScan,omitempty" xml:"AssetScan,omitempty" type:"Struct"`
+	// The result of the health check item.
+	HealthCheck *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck `json:"HealthCheck,omitempty" xml:"HealthCheck,omitempty" type:"Struct"`
+	// The result of the MCP detection check item. If the detector is not integrated, the result defaults to success.
+	McpCheck *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck `json:"McpCheck,omitempty" xml:"McpCheck,omitempty" type:"Struct"`
+	// The result of the memory check item. If the detector is not connected, the result defaults to success.
+	MemoryCheck *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck `json:"MemoryCheck,omitempty" xml:"MemoryCheck,omitempty" type:"Struct"`
+	// The result of the session check item. If the detector is not connected, the result defaults to success.
+	SessionCheck *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck `json:"SessionCheck,omitempty" xml:"SessionCheck,omitempty" type:"Struct"`
+	// The result of the Skill file check item.
+	SkillCheck *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck `json:"SkillCheck,omitempty" xml:"SkillCheck,omitempty" type:"Struct"`
+	// The result of the vulnerability scanning check item.
+	VulScan *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan `json:"VulScan,omitempty" xml:"VulScan,omitempty" type:"Struct"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GetAssetScan() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan {
+	return s.AssetScan
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GetHealthCheck() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck {
+	return s.HealthCheck
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GetMcpCheck() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck {
+	return s.McpCheck
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GetMemoryCheck() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck {
+	return s.MemoryCheck
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GetSessionCheck() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck {
+	return s.SessionCheck
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GetSkillCheck() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck {
+	return s.SkillCheck
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) GetVulScan() *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan {
+	return s.VulScan
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) SetAssetScan(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	s.AssetScan = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) SetHealthCheck(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	s.HealthCheck = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) SetMcpCheck(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	s.McpCheck = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) SetMemoryCheck(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	s.MemoryCheck = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) SetSessionCheck(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	s.SessionCheck = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) SetSkillCheck(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	s.SkillCheck = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) SetVulScan(v *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult {
+	s.VulScan = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResult) Validate() error {
+	if s.AssetScan != nil {
+		if err := s.AssetScan.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.HealthCheck != nil {
+		if err := s.HealthCheck.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.McpCheck != nil {
+		if err := s.McpCheck.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.MemoryCheck != nil {
+		if err := s.MemoryCheck.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SessionCheck != nil {
+		if err := s.SessionCheck.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SkillCheck != nil {
+		if err := s.SkillCheck.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.VulScan != nil {
+		if err := s.VulScan.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan struct {
+	// The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+	//
+	// example:
+	//
+	// dispatched
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+	//
+	// example:
+	//
+	// 100
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The policy ID corresponding to the check item. This field is used only by the health check item.
+	//
+	// example:
+	//
+	// 1001
+	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) GetPercent() *int32 {
+	return s.Percent
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) GetStrategyId() *int64 {
+	return s.StrategyId
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) SetMessage(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan {
+	s.Message = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) SetPercent(v int32) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan {
+	s.Percent = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) SetStatus(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan {
+	s.Status = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) SetStrategyId(v int64) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultAssetScan) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck struct {
+	// The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+	//
+	// example:
+	//
+	// strategyId=1001
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+	//
+	// example:
+	//
+	// 100
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The policy ID corresponding to the check item. This field is used only by the health check item.
+	//
+	// example:
+	//
+	// 1001
+	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) GetPercent() *int32 {
+	return s.Percent
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) GetStrategyId() *int64 {
+	return s.StrategyId
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) SetMessage(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck {
+	s.Message = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) SetPercent(v int32) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck {
+	s.Percent = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) SetStatus(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck {
+	s.Status = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) SetStrategyId(v int64) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultHealthCheck) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck struct {
+	// The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+	//
+	// example:
+	//
+	// mcp check task created, detector not implemented yet
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+	//
+	// example:
+	//
+	// 100
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The policy ID corresponding to the check item. This field is used only by the health check item.
+	//
+	// example:
+	//
+	// 1001
+	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) GetPercent() *int32 {
+	return s.Percent
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) GetStrategyId() *int64 {
+	return s.StrategyId
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) SetMessage(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck {
+	s.Message = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) SetPercent(v int32) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck {
+	s.Percent = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) SetStatus(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck {
+	s.Status = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) SetStrategyId(v int64) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMcpCheck) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck struct {
+	// The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+	//
+	// example:
+	//
+	// memory check task created, detector not implemented yet
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+	//
+	// example:
+	//
+	// 100
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The policy ID corresponding to the check item. This field is used only by the health check item.
+	//
+	// example:
+	//
+	// 1001
+	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) GetPercent() *int32 {
+	return s.Percent
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) GetStrategyId() *int64 {
+	return s.StrategyId
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) SetMessage(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck {
+	s.Message = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) SetPercent(v int32) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck {
+	s.Percent = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) SetStatus(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck {
+	s.Status = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) SetStrategyId(v int64) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultMemoryCheck) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck struct {
+	// The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+	//
+	// example:
+	//
+	// session check task created, detector not implemented yet
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+	//
+	// example:
+	//
+	// 100
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The policy ID corresponding to the check item. This field is used only by the health check item.
+	//
+	// example:
+	//
+	// 1001
+	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) GetPercent() *int32 {
+	return s.Percent
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) GetStrategyId() *int64 {
+	return s.StrategyId
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) SetMessage(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck {
+	s.Message = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) SetPercent(v int32) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck {
+	s.Percent = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) SetStatus(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck {
+	s.Status = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) SetStrategyId(v int64) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSessionCheck) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck struct {
+	// The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+	//
+	// example:
+	//
+	// dispatched
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+	//
+	// example:
+	//
+	// 100
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The policy ID corresponding to the check item. This field is used only by the health check item.
+	//
+	// example:
+	//
+	// 1001
+	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) GetPercent() *int32 {
+	return s.Percent
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) GetStrategyId() *int64 {
+	return s.StrategyId
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) SetMessage(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck {
+	s.Message = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) SetPercent(v int32) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck {
+	s.Percent = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) SetStatus(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck {
+	s.Status = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) SetStrategyId(v int64) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultSkillCheck) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan struct {
+	// The result description of the check item, such as the cause of failure, the cause of skipping, or the delivered policy ID.
+	//
+	// example:
+	//
+	// submitted
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The progress percentage of the check item. Valid values: 0 to 100. This field is not used in the current version.
+	//
+	// example:
+	//
+	// 100
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The status of the check item. Valid values: init, running, success, failed, timeout, and skipped.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The policy ID corresponding to the check item. This field is used only by the health check item.
+	//
+	// example:
+	//
+	// 1001
+	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) GoString() string {
+	return s.String()
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) GetMessage() *string {
+	return s.Message
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) GetPercent() *int32 {
+	return s.Percent
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) GetStrategyId() *int64 {
+	return s.StrategyId
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) SetMessage(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan {
+	s.Message = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) SetPercent(v int32) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan {
+	s.Percent = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) SetStatus(v string) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan {
+	s.Status = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) SetStrategyId(v int64) *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan {
+	s.StrategyId = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageFullCheckResultVulScan) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult struct {
-	// The file detection risk information.
+	// The temporary download URL for the English report of the Skill package.
+	//
+	// example:
+	//
+	// https://skill-****
+	EnReportUrl *string `json:"EnReportUrl,omitempty" xml:"EnReportUrl,omitempty"`
+	// The English risk name of the Skill package.
+	//
+	// example:
+	//
+	// Medium-Risk Skill
+	EnRiskName *string `json:"EnRiskName,omitempty" xml:"EnRiskName,omitempty"`
+	// The file check risk information.
 	RiskInfo []*ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo `json:"RiskInfo,omitempty" xml:"RiskInfo,omitempty" type:"Repeated"`
+	// The check score of the Skill package.
+	//
+	// example:
+	//
+	// 95
+	Score *int32 `json:"Score,omitempty" xml:"Score,omitempty"`
+	// The temporary download URL for the Chinese report of the Skill package.
+	//
+	// example:
+	//
+	// https://skill-****
+	ZhReportUrl *string `json:"ZhReportUrl,omitempty" xml:"ZhReportUrl,omitempty"`
 }
 
 func (s ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) String() string {
@@ -218,12 +955,48 @@ func (s ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) GoString(
 	return s.String()
 }
 
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) GetEnReportUrl() *string {
+	return s.EnReportUrl
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) GetEnRiskName() *string {
+	return s.EnRiskName
+}
+
 func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) GetRiskInfo() []*ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo {
 	return s.RiskInfo
 }
 
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) GetScore() *int32 {
+	return s.Score
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) GetZhReportUrl() *string {
+	return s.ZhReportUrl
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) SetEnReportUrl(v string) *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult {
+	s.EnReportUrl = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) SetEnRiskName(v string) *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult {
+	s.EnRiskName = &v
+	return s
+}
+
 func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) SetRiskInfo(v []*ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo) *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult {
 	s.RiskInfo = v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) SetScore(v int32) *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult {
+	s.Score = &v
+	return s
+}
+
+func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) SetZhReportUrl(v string) *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult {
+	s.ZhReportUrl = &v
 	return s
 }
 
@@ -241,7 +1014,7 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResult) Validate
 }
 
 type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo struct {
-	// The file detection risk list.
+	// The list of file check risks.
 	Ext *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExt `json:"Ext,omitempty" xml:"Ext,omitempty" type:"Struct"`
 	// The file path.
 	//
@@ -249,11 +1022,15 @@ type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo struc
 	//
 	// /home/97e55e6af371836f/
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The result type.
+	// The result type of the check. Valid values:
+	//
+	// - **0**: No risk.
+	//
+	// - **1**: Risk detected.
 	//
 	// example:
 	//
-	// file
+	// 1
 	ResultType *string `json:"ResultType,omitempty" xml:"ResultType,omitempty"`
 }
 
@@ -302,13 +1079,13 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfo) 
 }
 
 type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExt struct {
-	// The configuration detection risks.
+	// The configuration check risk.
 	Config *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The safety guardrail detection risks.
+	// The security guardrail detection risk.
 	Guardrail *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGuardrail `json:"Guardrail,omitempty" xml:"Guardrail,omitempty" type:"Struct"`
-	// The sensitive information risks.
+	// The sensitive information risk.
 	Sensitive *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtSensitive `json:"Sensitive,omitempty" xml:"Sensitive,omitempty" type:"Struct"`
-	// The virus detection risks.
+	// The virus detection risk.
 	Virus []*ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtVirus `json:"Virus,omitempty" xml:"Virus,omitempty" type:"Repeated"`
 }
 
@@ -420,7 +1197,7 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoEx
 }
 
 type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtConfigDetail struct {
-	// The detected content.
+	// The matched content.
 	//
 	// example:
 	//
@@ -432,13 +1209,13 @@ type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtCon
 	//
 	// The skill configuration allows Bash execution via agent-browser:	- pattern without requiring user confirmation. This enables potentially dangerous command execution through the browser automation CLI.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The check item name.
+	// The name of the check item.
 	//
 	// example:
 	//
 	// Dangerous Tools Without Confirmation
 	ItemName *string `json:"ItemName,omitempty" xml:"ItemName,omitempty"`
-	// The line number of the detected content.
+	// The line number of the matched content.
 	//
 	// example:
 	//
@@ -497,7 +1274,7 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoEx
 type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGuardrail struct {
 	// The list of risk details.
 	Detail []*ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGuardrailDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The processing suggestion.
+	// The handling suggestion.
 	//
 	// example:
 	//
@@ -561,7 +1338,7 @@ type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGua
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The list of result details.
 	Result []*ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGuardrailDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The processing suggestion.
+	// The handling suggestion.
 	//
 	// example:
 	//
@@ -633,7 +1410,7 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoEx
 }
 
 type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtGuardrailDetailResult struct {
-	// The confidence score. Valid values: 0 to 100.
+	// The confidence level. Valid values: 0 to 100.
 	//
 	// example:
 	//
@@ -792,13 +1569,13 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoEx
 }
 
 type ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoExtVirus struct {
-	// The extended information field. This is a reserved parameter.
+	// The extended information field, which is a reserved parameter.
 	//
 	// example:
 	//
 	// {}
 	Ext *string `json:"Ext,omitempty" xml:"Ext,omitempty"`
-	// The risk score. Maximum value: 100.
+	// The risk score. The maximum score is 100.
 	//
 	// example:
 	//
@@ -852,7 +1629,7 @@ func (s *ListSubTasksResponseBodyDataTaskResultMessageSkillCheckResultRiskInfoEx
 }
 
 type ListSubTasksResponseBodyPageInfo struct {
-	// The number of data entries displayed on the current page.
+	// The number of entries displayed on the current page.
 	//
 	// example:
 	//
