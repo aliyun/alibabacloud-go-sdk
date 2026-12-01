@@ -60,7 +60,7 @@ type ModifyADConnectorDirectoryRequest struct {
 	//
 	// example:
 	//
-	// ``127.0.**.**``
+	// `127.0.**.**`
 	DnsAddress []*string `json:"DnsAddress,omitempty" xml:"DnsAddress,omitempty" type:"Repeated"`
 	// The domain name. The name must be 2 to 255 characters in length and must be in the two-part domain name format, such as `example.com`. You can register each domain name only once.
 	//
@@ -120,13 +120,13 @@ type ModifyADConnectorDirectoryRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The DNS address of the existing AD subdomain.\\
+	// The DNS address of the existing AD subdomain.\
 	//
 	// If you specify the `SubDomainName` parameter but you do not specify this parameter, the DNS address of the subdomain is the same as the DNS address of the parent domain.
 	//
 	// example:
 	//
-	// ``127.0.**.**``
+	// `127.0.**.**`
 	SubDomainDnsAddress []*string `json:"SubDomainDnsAddress,omitempty" xml:"SubDomainDnsAddress,omitempty" type:"Repeated"`
 	// The domain name of the existing AD subdomain.
 	//

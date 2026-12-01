@@ -30,13 +30,13 @@ type DescribeCloudDriveGroupsResponseBody struct {
 	//
 	// 0
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The token for the next query. If `NextToken` is empty, no more results are available.
+	// The pagination token for the next query. If `NextToken` is empty, no more results are available.
 	//
 	// example:
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type DescribeCloudDriveGroupsResponseBodyCloudDriveGroups struct {
 	//
 	// ["user01"]
 	AdminUserIds *string `json:"AdminUserIds,omitempty" xml:"AdminUserIds,omitempty"`
-	// The information about the administrators of the team storage management.
+	// The information about the administrators of the team workspace storage management.
 	AdminUserInfos []*DescribeCloudDriveGroupsResponseBodyCloudDriveGroupsAdminUserInfos `json:"AdminUserInfos,omitempty" xml:"AdminUserInfos,omitempty" type:"Repeated"`
 	// The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
@@ -153,7 +153,7 @@ type DescribeCloudDriveGroupsResponseBodyCloudDriveGroups struct {
 	//
 	// example:
 	//
-	// TestTeam1
+	// Test Team 1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	// The organization ID of the team.
 	//
@@ -339,7 +339,7 @@ type DescribeCloudDriveGroupsResponseBodyCloudDriveGroupsAdminUserInfos struct {
 	//
 	// example:
 	//
-	// John Doe
+	// Zhang San
 	NickName *string `json:"NickName,omitempty" xml:"NickName,omitempty"`
 	// The phone number.
 	//
@@ -351,13 +351,13 @@ type DescribeCloudDriveGroupsResponseBodyCloudDriveGroupsAdminUserInfos struct {
 	//
 	// example:
 	//
-	// John Doe
+	// Zhang San
 	RealNickName *string `json:"RealNickName,omitempty" xml:"RealNickName,omitempty"`
 	// The remarks.
 	//
 	// example:
 	//
-	// John Doe
+	// Zhang San
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 }
 

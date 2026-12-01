@@ -22,7 +22,7 @@ type iDescribeDesktopIdsByVulNamesRequest interface {
 }
 
 type DescribeDesktopIdsByVulNamesRequest struct {
-	// The necessity level for vulnerability fixing, which indicates the urgency of the vulnerability. Valid values:
+	// The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:
 	//
 	// - asap: high
 	//

@@ -120,7 +120,7 @@ type DescribeGuestApplicationsResponseBodyApplications struct {
 	//
 	// example:
 	//
-	// C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\ch****.exe
+	// C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe
 	ProcessPath *string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty"`
 	// The status of the application.
 	//
@@ -303,7 +303,7 @@ type DescribeGuestApplicationsResponseBodyApplicationsProcessData struct {
 	//
 	// example:
 	//
-	// C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\ch****.exe
+	// C:\\Program Files\\Google\\Chrome\\Application\\ch****.exe
 	ProcessPath *string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty"`
 }
 

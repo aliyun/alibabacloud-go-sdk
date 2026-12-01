@@ -2614,7 +2614,7 @@ type DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreenshotBucket
 	//
 	// my-bucket-01
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The region where the user\\"s OSS bucket is located. It must be the same as the actual region of the bucket.
+	// The region where the user\"s OSS bucket is located. It must be the same as the actual region of the bucket.
 	//
 	// example:
 	//

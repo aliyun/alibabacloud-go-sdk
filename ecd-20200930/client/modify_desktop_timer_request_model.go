@@ -34,7 +34,7 @@ type ModifyDesktopTimerRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Specifies whether to use the `DesktopTimers`\\*\\	- parameter. Set the value to `true`\\*\\*.
+	// Specifies whether to use the `DesktopTimers`\*\	- parameter. Set the value to `true`\*\*.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type ModifyDesktopTimerRequestDesktopTimers struct {
 	AllowClientSetting *bool `json:"AllowClientSetting,omitempty" xml:"AllowClientSetting,omitempty"`
 	// The cron expression of the schedule.
 	//
-	// > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \\	- 1,2,3,4,5,6,7
+	// > The time must be in UTC. For example, for 24:00 (UTC+8), you must set the value to 0 0 16 ? \	- 1,2,3,4,5,6,7
 	//
 	// example:
 	//

@@ -18,9 +18,25 @@ type iDescribeUserProfilePathRulesRequest interface {
 }
 
 type DescribeUserProfilePathRulesRequest struct {
+	// The ID of the desktop group. This parameter is required when RuleType is set to DesktopGroup.
+	//
+	// example:
+	//
+	// dg-2i8qxpv6t1a03****
 	DesktopGroupId *string `json:"DesktopGroupId,omitempty" xml:"DesktopGroupId,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The rule type for directory settings.
+	//
+	// example:
+	//
+	// DesktopGroup
 	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
 }
 

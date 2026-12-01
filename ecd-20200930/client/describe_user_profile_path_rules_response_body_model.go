@@ -16,7 +16,13 @@ type iDescribeUserProfilePathRulesResponseBody interface {
 }
 
 type DescribeUserProfilePathRulesResponseBody struct {
-	RequestId           *string                                                      `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// A87DBB05-653A-5E4B-B72B-5F4A1E07****
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The list of directory blacklists and whitelists.
 	UserProfilePathRule *DescribeUserProfilePathRulesResponseBodyUserProfilePathRule `json:"UserProfilePathRule,omitempty" xml:"UserProfilePathRule,omitempty" type:"Struct"`
 }
 
@@ -56,9 +62,20 @@ func (s *DescribeUserProfilePathRulesResponseBody) Validate() error {
 }
 
 type DescribeUserProfilePathRulesResponseBodyUserProfilePathRule struct {
-	DesktopGroupId      *string                                                             `json:"DesktopGroupId,omitempty" xml:"DesktopGroupId,omitempty"`
-	Rules               []*DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	UserProfileRuleType *string                                                             `json:"UserProfileRuleType,omitempty" xml:"UserProfileRuleType,omitempty"`
+	// The ID of the desktop group.
+	//
+	// example:
+	//
+	// dg-4i8fvpv6tfs03****
+	DesktopGroupId *string `json:"DesktopGroupId,omitempty" xml:"DesktopGroupId,omitempty"`
+	// The list of directory rules.
+	Rules []*DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
+	// The directory configuration type.
+	//
+	// example:
+	//
+	// Default
+	UserProfileRuleType *string `json:"UserProfileRuleType,omitempty" xml:"UserProfileRuleType,omitempty"`
 }
 
 func (s DescribeUserProfilePathRulesResponseBodyUserProfilePathRule) String() string {
@@ -110,7 +127,9 @@ func (s *DescribeUserProfilePathRulesResponseBodyUserProfilePathRule) Validate()
 }
 
 type DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules struct {
-	BlackPath  *DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPath    `json:"BlackPath,omitempty" xml:"BlackPath,omitempty" type:"Struct"`
+	// The blacklist configuration.
+	BlackPath *DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPath `json:"BlackPath,omitempty" xml:"BlackPath,omitempty" type:"Struct"`
+	// The whitelist.
 	WhitePaths []*DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesWhitePaths `json:"WhitePaths,omitempty" xml:"WhitePaths,omitempty" type:"Repeated"`
 }
 
@@ -159,7 +178,17 @@ func (s *DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRules) Valid
 }
 
 type DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPath struct {
+	// The path.
+	//
+	// example:
+	//
+	// AppLocal/Data
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// The path type.
+	//
+	// example:
+	//
+	// file
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
@@ -194,7 +223,17 @@ func (s *DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesBlackPa
 }
 
 type DescribeUserProfilePathRulesResponseBodyUserProfilePathRuleRulesWhitePaths struct {
+	// The path.
+	//
+	// example:
+	//
+	// games
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// The path type.
+	//
+	// example:
+	//
+	// folder
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

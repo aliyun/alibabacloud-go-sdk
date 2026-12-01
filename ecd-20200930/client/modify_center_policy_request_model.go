@@ -2722,7 +2722,7 @@ type ModifyCenterPolicyRequestAppScreenshotBuckets struct {
 	//
 	// abc-bucket
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The region where the user\\"s OSS bucket is located. The value must match the actual region of the bucket.
+	// The region where the user\"s OSS bucket is located. The value must match the actual region of the bucket.
 	//
 	// example:
 	//

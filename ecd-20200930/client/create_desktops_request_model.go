@@ -114,19 +114,19 @@ type CreateDesktopsRequest struct {
 	//
 	// bwr-245d4e0e6b7d42f5afa97eb3fbc7e488
 	AppRuleId *string `json:"AppRuleId,omitempty" xml:"AppRuleId,omitempty"`
-	// Specifies whether to enable automatic payment. Valid values:
+	// Specifies whether to enable automatic payment.
 	//
 	// example:
 	//
 	// false
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// Specifies whether to enable auto-renewal. This parameter takes effect only when ChargeType is set to PrePaid. Valid values:
+	// Specifies whether to enable auto-renewal. This parameter takes effect only when `ChargeType` is set to `PrePaid`.
 	//
 	// example:
 	//
 	// false
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The ID of the cloud desktop template. If you do not specify a template ID, you can complete the creation by specifying the required fields.
+	// The ID of the cloud desktop template. If no template ID is selected, you can complete the creation by populating the required fields.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type CreateDesktopsRequest struct {
 	//
 	// PBKB1QbqEl2tslEuU6gRrLxvCFBU2M%2FVD0Eru6Oo%2FI9LTU3XQhvq3PGMWarE%2BPJdkNvCqT3blqlRSthNy4A%2BJQ%3D%3D
 	ChannelCookie *string `json:"ChannelCookie,omitempty" xml:"ChannelCookie,omitempty"`
-	// The billing method of the cloud desktop. Valid values:
+	// The billing method of the cloud desktop.
 	//
 	// example:
 	//
@@ -157,11 +157,11 @@ type CreateDesktopsRequest struct {
 	//
 	// 10.0.0.1
 	DesktopMemberIp *string `json:"DesktopMemberIp,omitempty" xml:"DesktopMemberIp,omitempty"`
-	// The name of the cloud desktop. The name must meet the following rules:
+	// The name of the cloud desktop. The name must meet the following requirements:
 	//
-	// - The name can be up to 64 characters in length.
+	// - The name cannot exceed 64 characters in length.
 	//
-	// - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+	// - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
 	//
 	// - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
 	//
@@ -171,13 +171,13 @@ type CreateDesktopsRequest struct {
 	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
 	// The format of the cloud desktop name.
 	DesktopNameModel *CreateDesktopsRequestDesktopNameModel `json:"DesktopNameModel,omitempty" xml:"DesktopNameModel,omitempty" type:"Struct"`
-	// Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Valid values:
+	// Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops.
 	//
 	// example:
 	//
 	// false
 	DesktopNameSuffix *bool `json:"DesktopNameSuffix,omitempty" xml:"DesktopNameSuffix,omitempty"`
-	// The details of the scheduled tasks for the cloud desktop. This parameter is being deprecated. Use the TImerGroupId parameter instead.
+	// The details of the scheduled tasks for the cloud desktop. **[Deprecated]*	- This parameter is being deprecated. Use the TimerGroupId parameter instead.
 	//
 	// if can be null:
 	// true
@@ -188,11 +188,7 @@ type CreateDesktopsRequest struct {
 	//
 	// cn-hangzhou+dir-300943****
 	DirectoryId *string `json:"DirectoryId,omitempty" xml:"DirectoryId,omitempty"`
-	// The list of IDs of authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
-	//
-	// example:
-	//
-	// 123456789
+	// The IDs of the authorized users to be added to the cloud desktop. You can specify 1 to 100 user IDs.
 	EndUserId []*string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty" type:"Repeated"`
 	// The extended information in JSON string format. This parameter is available only for internal customers.
 	//
@@ -212,27 +208,27 @@ type CreateDesktopsRequest struct {
 	//
 	// Grid19
 	HostGpuDriverVersion *string `json:"HostGpuDriverVersion,omitempty" xml:"HostGpuDriverVersion,omitempty"`
-	// The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+	// Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
 	//
-	// The hostname must meet the following rules:
+	// The hostname must meet the following requirements:
 	//
 	// - The hostname must be 2 to 15 characters in length.
 	//
 	// - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
 	//
-	// When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+	// When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
 	//
-	// - name_prefix: the prefix of the hostname.
+	// - ` name_prefix`: the prefix of the hostname.
 	//
-	// - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
+	// - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
 	//
-	// - name_suffix: the suffix of the hostname.
+	// -  `name_suffix`: the suffix of the hostname.
 	//
 	// example:
 	//
 	// testhost
 	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
-	// The purchase parameters for the monthly hourly package.
+	// The purchase parameters for the monthly package.
 	MonthDesktopSetting *CreateDesktopsRequestMonthDesktopSetting `json:"MonthDesktopSetting,omitempty" xml:"MonthDesktopSetting,omitempty" type:"Struct"`
 	// The ID of the office network.
 	//
@@ -246,9 +242,9 @@ type CreateDesktopsRequest struct {
 	//
 	// test.com/wuyingtest/computers
 	OuPath *string `json:"OuPath,omitempty" xml:"OuPath,omitempty"`
-	// The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
+	// The subscription period of the resource. The unit is specified by `PeriodUnit`. This parameter takes effect and is required only when `ChargeType` is set to `PrePaid`.
 	//
-	// - If PeriodUnit is set to Month, valid values of this parameter are:
+	// - If `PeriodUnit` is set to `Month`, valid values of this parameter are:
 	//
 	//      - 1
 	//
@@ -258,7 +254,7 @@ type CreateDesktopsRequest struct {
 	//
 	//     - 6
 	//
-	// - If PeriodUnit is set to Year, valid values of this parameter are:
+	// - If `PeriodUnit` is set to `Year`, valid values of this parameter are:
 	//
 	//     - 1
 	//
@@ -274,7 +270,7 @@ type CreateDesktopsRequest struct {
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The time unit for the subscription billing method. Valid values:
+	// The time unit of the subscription billing method.
 	//
 	// example:
 	//
@@ -294,13 +290,13 @@ type CreateDesktopsRequest struct {
 	PromotionId *string `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
 	// The additional parameters for specific purchase types.
 	PurchaseOptions *CreateDesktopsRequestPurchaseOptions `json:"PurchaseOptions,omitempty" xml:"PurchaseOptions,omitempty" type:"Struct"`
-	// The ID of the Internet bandwidth throttling rule.
+	// The ID of the public network throttling rule.
 	//
 	// example:
 	//
 	// qos-52fqmg6kvyro7zu4l
 	QosRuleId *string `json:"QosRuleId,omitempty" xml:"QosRuleId,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by WUYING Workspace.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by WUYING Workspace.
 	//
 	// This parameter is required.
 	//
@@ -308,19 +304,19 @@ type CreateDesktopsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
+	// The ID of the user for resource ownership in the reseller pattern. This parameter is not required in the non-reseller pattern.
 	//
 	// example:
 	//
 	// 1828644634819902
 	ResellerOwnerUid *int64 `json:"ResellerOwnerUid,omitempty" xml:"ResellerOwnerUid,omitempty"`
-	// The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, computing resources are provided by compute resource pool, and no computing fee order is generated. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
+	// The ID of compute resource pool (rp-xxx). This parameter is optional. If this parameter is specified, the cloud desktop is created from compute resource pool, and computing resources are provided by compute resource pool without generating computing fee orders. If the ZoneId parameter is explicitly specified, it must be the same as the zone of compute resource pool.
 	//
 	// example:
 	//
 	// rp-xxx
 	ReservePoolId *string `json:"ReservePoolId,omitempty" xml:"ReservePoolId,omitempty"`
-	// The ID of the Wuying resource group.
+	// The ID of the WUYING Workspace resource group.
 	//
 	// example:
 	//
@@ -332,7 +328,7 @@ type CreateDesktopsRequest struct {
 	//
 	// spn-26c1b7bcrjcI****
 	SavingPlanId *string `json:"SavingPlanId,omitempty" xml:"SavingPlanId,omitempty"`
-	// The ID of the Wuying automatic snapshot policy.
+	// The ID of the automatic snapshot policy for WUYING Workspace.
 	//
 	// example:
 	//
@@ -340,13 +336,13 @@ type CreateDesktopsRequest struct {
 	SnapshotPolicyId *string `json:"SnapshotPolicyId,omitempty" xml:"SnapshotPolicyId,omitempty"`
 	// The billing method of the cloud desktop. Valid values:
 	//
-	// - prePaid: monthly subscription without a duration limit.
+	// - prePaid: subscription.
 	//
 	// - postPaid: pay-as-you-go.
 	//
-	// - monthPackage: monthly duration package.
+	// - monthPackage: monthly package.
 	//
-	// - jvsAgentPackage: JVS agent duration package.
+	// - jvsAgentPackage: JVS agent package.
 	//
 	// example:
 	//
@@ -366,9 +362,9 @@ type CreateDesktopsRequest struct {
 	//
 	// ccg-0caoeogrk9m5****
 	TimerGroupId *string `json:"TimerGroupId,omitempty" xml:"TimerGroupId,omitempty"`
-	// The assignment mode of the cloud desktop. Valid values:
+	// The assignment mode of the cloud desktop.
 	//
-	// > If EndUserId is not specified, the created cloud desktop is not assigned to any user.
+	// > If `EndUserId` is not specified, the created cloud desktop is not assigned to any user.
 	//
 	// example:
 	//
@@ -382,13 +378,13 @@ type CreateDesktopsRequest struct {
 	//
 	// username
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// Specifies whether to enable cloud disk encryption. Valid values:
+	// Specifies whether to enable cloud disk encryption.
 	//
 	// example:
 	//
 	// false
 	VolumeEncryptionEnabled *bool `json:"VolumeEncryptionEnabled,omitempty" xml:"VolumeEncryptionEnabled,omitempty"`
-	// The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+	// The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
 	//
 	// example:
 	//
@@ -888,11 +884,11 @@ type CreateDesktopsRequestBundleModels struct {
 	//
 	// b-je9hani001wfn****
 	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
-	// The name of the cloud desktop. The name must meet the following rules:
+	// The name of the cloud desktop. The name must meet the following requirements:
 	//
-	// - The name can be up to 64 characters in length.
+	// - The name cannot exceed 64 characters in length.
 	//
-	// - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
+	// - The name must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
 	//
 	// - The name can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
 	//
@@ -902,33 +898,33 @@ type CreateDesktopsRequestBundleModels struct {
 	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
 	// The list of users to whom the cloud desktop is assigned.
 	EndUserIds []*string `json:"EndUserIds,omitempty" xml:"EndUserIds,omitempty" type:"Repeated"`
-	// The custom settings for the hostname of the cloud desktop. This parameter is supported only for cloud desktops whose operating system is Windows in an AD office network.
+	// Custom Settings for the cloud desktop hostname. This parameter is supported only for cloud desktops that are connected to an AD office network and run the Windows operating system.
 	//
-	// The hostname must meet the following rules:
+	// The hostname must meet the following requirements:
 	//
 	// - The hostname must be 2 to 15 characters in length.
 	//
 	// - The hostname can contain letters, digits, and hyphens (-). It cannot start or end with a hyphen, contain consecutive hyphens, or contain only digits.
 	//
-	// When you create multiple cloud desktops, you can use the name_prefix[begin_number,bits]name_suffix format to name them in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
+	// When you create multiple cloud desktops, you can use the `name_prefix[begin_number,bits]name_suffix` format to name the cloud desktops in a unified manner. For example, if you set Hostname to ecd-[1,4]-test, the hostname of the first cloud desktop is ecd-0001-test, the hostname of the second cloud desktop is ecd-0002-test, and so on.
 	//
-	// - name_prefix: the prefix of the hostname.
+	// - ` name_prefix`: the prefix of the hostname.
 	//
-	// - [begin_number,bits]: the sequential number in the hostname. begin_number is the starting number. Valid values: 0 to 999999. Default value: 0. bits is the number of digits. Valid values: 1 to 6. Default value: 6.
+	// - ` [begin_number,bits]`: the sequential number in the hostname. `begin_number` is the starting number. Valid values: 0 to 999999. Default value: 0. `bits` is the number of digits. Valid values: 1 to 6. Default value: 6.
 	//
-	// - name_suffix: the suffix of the hostname.
+	// -  `name_suffix`: the suffix of the hostname.
 	//
 	// example:
 	//
 	// testhost
 	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
-	// Specifies whether to enable cloud disk encryption. Valid values:
+	// Specifies whether to enable cloud disk encryption.
 	//
 	// example:
 	//
 	// false
 	VolumeEncryptionEnabled *bool `json:"VolumeEncryptionEnabled,omitempty" xml:"VolumeEncryptionEnabled,omitempty"`
-	// The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
+	// The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
 	//
 	// example:
 	//
@@ -1012,17 +1008,17 @@ func (s *CreateDesktopsRequestBundleModels) Validate() error {
 }
 
 type CreateDesktopsRequestDesktopAttachment struct {
-	// The category of the data cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:
+	// The category of the data cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:
 	//
-	// - cloud_auto: standard SSD
+	// - cloud_auto: standard SSD.
 	//
-	// - cloud_essd: ESSD cloud disk
+	// - cloud_essd: ESSD cloud disk.
 	//
 	// example:
 	//
 	// cloud_auto
 	DataDiskCategory *string `json:"DataDiskCategory,omitempty" xml:"DataDiskCategory,omitempty"`
-	// The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:
+	// The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:
 	//
 	// - PL0
 	//
@@ -1032,13 +1028,13 @@ type CreateDesktopsRequestDesktopAttachment struct {
 	//
 	// PL0
 	DataDiskPerLevel *string `json:"DataDiskPerLevel,omitempty" xml:"DataDiskPerLevel,omitempty"`
-	// The capacity of the user disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.
+	// The size of the user disk. Valid values: 40 to 2040, in increments of 10 GiB.
 	//
 	// example:
 	//
 	// 40
 	DataDiskSize *int32 `json:"DataDiskSize,omitempty" xml:"DataDiskSize,omitempty"`
-	// The language. Valid values:
+	// The default language. Valid values:
 	//
 	// - zh-CN
 	//
@@ -1052,29 +1048,29 @@ type CreateDesktopsRequestDesktopAttachment struct {
 	//
 	// zh-CN
 	DefaultLanguage *string `json:"DefaultLanguage,omitempty" xml:"DefaultLanguage,omitempty"`
-	// The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the IDs of supported cloud desktop specifications.
+	// The specifications of the cloud desktop. You can call the [DescribeDesktopTypes](https://help.aliyun.com/document_detail/188882.html) operation to query the supported specification IDs.
 	//
 	// example:
 	//
 	// eds.enterprise_office.8c16g
 	DesktopType *string `json:"DesktopType,omitempty" xml:"DesktopType,omitempty"`
-	// The image ID.
+	// The ID of the image.
 	//
 	// example:
 	//
 	// m-39ddhdb0ggzjx*****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The category of the system cloud disk. The system cloud disk and the data cloud disk must be of the same category. Valid values:
+	// The category of the system cloud disk. The system cloud disk and data cloud disk must be of the same category. Valid values:
 	//
-	// - cloud_auto: standard SSD
+	// - cloud_auto: standard SSD.
 	//
-	// - cloud_essd: ESSD cloud disk
+	// - cloud_essd: ESSD cloud disk.
 	//
 	// example:
 	//
 	// cloud_auto
 	SystemDiskCategory *string `json:"SystemDiskCategory,omitempty" xml:"SystemDiskCategory,omitempty"`
-	// The performance level of the ESSD. This parameter is required if you select an ESSD. Valid values:
+	// The performance level of the ESSD cloud disk. This parameter is required if the disk category is ESSD. Valid values:
 	//
 	// - PL0
 	//
@@ -1084,7 +1080,7 @@ type CreateDesktopsRequestDesktopAttachment struct {
 	//
 	// PL0
 	SystemDiskPerLevel *string `json:"SystemDiskPerLevel,omitempty" xml:"SystemDiskPerLevel,omitempty"`
-	// The capacity of the system cloud disk. Unit: GiB. Valid values: 40 to 2040, in increments of 10.
+	// The size of the system cloud disk. Valid values: 40 to 2040, in increments of 10 GiB.
 	//
 	// example:
 	//
@@ -1186,7 +1182,7 @@ func (s *CreateDesktopsRequestDesktopAttachment) Validate() error {
 }
 
 type CreateDesktopsRequestDesktopNameModel struct {
-	// Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops in a batch. Default value: true.
+	// Specifies whether to automatically add a suffix to the cloud desktop name when you create multiple cloud desktops. Default value: true.
 	//
 	// example:
 	//
@@ -1222,9 +1218,9 @@ type CreateDesktopsRequestDesktopTimers struct {
 	//
 	// true
 	AllowClientSetting *bool `json:"AllowClientSetting,omitempty" xml:"AllowClientSetting,omitempty"`
-	// The cron expression of the scheduled task.
+	// The cron expression of the scheduled node.
 	//
-	// 	Notice: You must specify the time in UTC. For example, to specify 00:00:00 every day in UTC+8 (Beijing time), pass 0 0 16 ? 	- 1,2,3,4,5,6,7.</notice>
+	// 	Notice: You must specify the time in UTC. For example, to schedule a node at 00:00:00 UTC+8 every day, specify 0 0 16 ? 	- 1,2,3,4,5,6,7.</notice>
 	//
 	// example:
 	//
@@ -1350,7 +1346,7 @@ type CreateDesktopsRequestMonthDesktopSetting struct {
 	//
 	// null
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The plan selected when purchasing a monthly hourly package. Valid values: 120, 250, and 360.
+	// The package option selected when purchasing the monthly package. Valid values: 120, 250, and 360.
 	//
 	// example:
 	//
@@ -1398,13 +1394,13 @@ func (s *CreateDesktopsRequestMonthDesktopSetting) Validate() error {
 }
 
 type CreateDesktopsRequestPurchaseOptions struct {
-	// The quota of the Wuying credit package.
+	// The quota of the WUYING Workspace credit package.
 	//
 	// example:
 	//
 	// 10000
 	CreditPackageAmountSpec *int32 `json:"CreditPackageAmountSpec,omitempty" xml:"CreditPackageAmountSpec,omitempty"`
-	// The duration of the Wuying credit package.
+	// The duration of the WUYING Workspace credit package.
 	//
 	// example:
 	//
@@ -1518,19 +1514,19 @@ func (s *CreateDesktopsRequestTag) Validate() error {
 }
 
 type CreateDesktopsRequestUserCommands struct {
-	// The content of the command.
+	// The command content.
 	//
 	// example:
 	//
 	// bmV3LWl0ZW0gZDpcdGVzdF91c2VyX2NvbW1hbmRzLnR4dCAtdHlwZSBm****
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The encoding method of the command content. Valid values:
+	// The encoding method of the command content.
 	//
 	// example:
 	//
 	// Base64
 	ContentEncoding *string `json:"ContentEncoding,omitempty" xml:"ContentEncoding,omitempty"`
-	// The language type of the command. Valid values:
+	// The language type of the command.
 	//
 	// example:
 	//

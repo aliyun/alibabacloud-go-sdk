@@ -99,7 +99,7 @@ type DescribeDesktopSessionsResponseBodySessions struct {
 	//
 	// example:
 	//
-	// windows_\\"Windows10Enterprise\\"10.0(Build22000)
+	// windows_\"Windows10Enterprise\"10.0(Build22000)
 	ClientOS *string `json:"ClientOS,omitempty" xml:"ClientOS,omitempty"`
 	// The client version.
 	//

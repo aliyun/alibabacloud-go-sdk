@@ -62,7 +62,7 @@ type DescribeCloudDriveGroupsRequest struct {
 	//
 	// enabled
 	DriveStatus *string `json:"DriveStatus,omitempty" xml:"DriveStatus,omitempty"`
-	// Specifies whether a workspace is added. By default, this parameter is left empty, which indicates that all workspaces are queried.
+	// Specifies whether a space is added. By default, this parameter is empty, which indicates that all spaces are queried.
 	//
 	// if can be null:
 	// true
@@ -71,21 +71,21 @@ type DescribeCloudDriveGroupsRequest struct {
 	//
 	// binding
 	DriveType *string `json:"DriveType,omitempty" xml:"DriveType,omitempty"`
-	// The IDs of the team workspaces.
+	// The list of team workspace IDs.
 	GroupId []*string `json:"GroupId,omitempty" xml:"GroupId,omitempty" type:"Repeated"`
 	// The name of the team workspace. Fuzzy match is supported.
 	//
 	// example:
 	//
-	// TestTeam1
+	// Test Team 1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The team type. By default, this parameter is left empty, which indicates that all types are queried.
+	// The type of the team. By default, this parameter is empty, which indicates that all types are queried.
 	//
 	// example:
 	//
 	// org
 	GroupType *string `json:"GroupType,omitempty" xml:"GroupType,omitempty"`
-	// The number of entries to return on each page during paging in a paged query.
+	// The number of entries to return per page when paging in a paged query.
 	//
 	// - Maximum value: 100
 	//
@@ -95,19 +95,21 @@ type DescribeCloudDriveGroupsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set the value to the `NextToken` value returned from the last call. You do not need to specify this parameter for the first call.
+	// The pagination token. Set the value to the `NextToken` value returned from the previous call. You do not need to specify this parameter for the first call.
 	//
 	// example:
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6lY3I2VNHLwy+nIoSXh****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the parent node of the object to be queried. To query the root node, set this parameter to `root`. By default, this parameter is left empty, which indicates that all objects are queried.
+	// The ID of the parent node of the object to query. To query the root node, set this parameter to `root`.
+	//
+	// By default, this parameter is empty, which indicates that all objects are queried.
 	//
 	// example:
 	//
 	// cg-e70ga4ixp30ur****
 	ParentGroupId *string `json:"ParentGroupId,omitempty" xml:"ParentGroupId,omitempty"`
-	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) to query the list of regions supported by Elastic Desktop Service.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
 	//
 	// This parameter is required.
 	//

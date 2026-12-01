@@ -66,13 +66,13 @@ func (s *DescribeDesktopIdsByVulNamesResponseBody) Validate() error {
 }
 
 type DescribeDesktopIdsByVulNamesResponseBodyDesktopItems struct {
-	// The cloud desktop ID.
+	// The ID of the cloud desktop.
 	//
 	// example:
 	//
 	// ecd-138dsptkrt00u****
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The cloud desktop name.
+	// The name of the cloud desktop.
 	//
 	// example:
 	//

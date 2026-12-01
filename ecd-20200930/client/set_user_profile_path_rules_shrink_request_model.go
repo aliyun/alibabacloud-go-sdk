@@ -20,11 +20,28 @@ type iSetUserProfilePathRulesShrinkRequest interface {
 }
 
 type SetUserProfilePathRulesShrinkRequest struct {
+	// The desktop group ID.
+	//
+	// example:
+	//
+	// dg-2i8qxpv6t1a03****
 	DesktopGroupId *string `json:"DesktopGroupId,omitempty" xml:"DesktopGroupId,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
-	RegionId                  *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The list of folder blacklists and whitelists configurations.
 	UserProfilePathRuleShrink *string `json:"UserProfilePathRule,omitempty" xml:"UserProfilePathRule,omitempty"`
-	UserProfileRuleType       *string `json:"UserProfileRuleType,omitempty" xml:"UserProfileRuleType,omitempty"`
+	// The directory type to be configured.
+	//
+	// example:
+	//
+	// DesktopGroup
+	UserProfileRuleType *string `json:"UserProfileRuleType,omitempty" xml:"UserProfileRuleType,omitempty"`
 }
 
 func (s SetUserProfilePathRulesShrinkRequest) String() string {

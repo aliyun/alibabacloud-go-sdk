@@ -52,9 +52,9 @@ type GetConnectionTicketResponseBody struct {
 	//
 	// }
 	//
-	// f = open (\\"xxx.ica\\", \\"w\\")
+	// f = open (\"xxx.ica\", \"w\")
 	//
-	// out = base64.b64decode(response[\\"Ticket\\"])
+	// out = base64.b64decode(response[\"Ticket\"])
 	//
 	// f.write(out)
 	//

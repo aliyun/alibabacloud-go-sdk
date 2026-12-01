@@ -20,39 +20,27 @@ type iDeleteDevicesRequest interface {
 }
 
 type DeleteDevicesRequest struct {
-	// The type of the client.
-	//
-	// Valid values:
-	//
-	// 	- 1: hardware client.
-	//
-	// 	- 2: software client.
-	//
-	// This parameter is required.
-	//
-	// example:
-	//
-	// 2
-	ClientType *int32 `json:"ClientType,omitempty" xml:"ClientType,omitempty"`
-	// The IDs of the devices. You can specify up to 200 IDs.
-	//
-	// This parameter is required.
-	DeviceIds []*string `json:"DeviceIds,omitempty" xml:"DeviceIds,omitempty" type:"Repeated"`
-	// Specifies whether to forcefully delete the device if the device is bound to a user.
-	//
-	// Valid values:
-	//
-	// 	- 0: do not forcefully delete the device.
-	//
-	// 	- 1: forcefully delete the device.
+	// The device type.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
+	ClientType *int32 `json:"ClientType,omitempty" xml:"ClientType,omitempty"`
+	// The list of device IDs. You can specify 1 to 200 IDs.
+	//
+	// This parameter is required.
+	DeviceIds []*string `json:"DeviceIds,omitempty" xml:"DeviceIds,omitempty" type:"Repeated"`
+	// Specifies whether to force delete the device when the device is already attached to an end user.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 0
 	Force *int32 `json:"Force,omitempty" xml:"Force,omitempty"`
-	// The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by WUYING Workspace.
+	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) to query the list of regions supported by Elastic Desktop Service.
 	//
 	// example:
 	//

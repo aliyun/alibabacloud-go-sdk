@@ -368,7 +368,7 @@ type DescribePolicyGroupsResponseBodyDescribePolicyGroups struct {
 	//
 	// adminCustom
 	DisplayMode *string `json:"DisplayMode,omitempty" xml:"DisplayMode,omitempty"`
-	// The access control for domain names. Domain names support wildcards (\\*). Separate multiple domain names with commas (,).
+	// The access control for domain names. Domain names support wildcards (\*). Separate multiple domain names with commas (,).
 	//
 	// example:
 	//
@@ -2665,7 +2665,7 @@ type DescribePolicyGroupsResponseBodyDescribePolicyGroupsAppScreenshotBuckets st
 	//
 	// my-bucket
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The region where the user\\"s OSS bucket is located. It must match the actual region of the bucket.
+	// The region where the user\"s OSS bucket is located. It must match the actual region of the bucket.
 	//
 	// example:
 	//

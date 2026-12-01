@@ -20,15 +20,15 @@ type iCreateDesktopsResponseBody interface {
 type CreateDesktopsResponseBody struct {
 	// The IDs of the cloud desktops. If multiple cloud desktops are created in a single call, multiple cloud desktop IDs are returned.
 	DesktopId []*string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty" type:"Repeated"`
-	// The order ID.
+	// The ID of the order.
 	//
-	// > This parameter is returned when the ChargeType request parameter is set to PrePaid.
+	// > This parameter is returned only when the ChargeType request parameter is set to PrePaid.
 	//
 	// example:
 	//
 	// 123456789
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

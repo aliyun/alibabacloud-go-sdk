@@ -3779,21 +3779,21 @@ func (client *Client) CreateDesktopOversoldGroupWithContext(ctx context.Context,
 //
 // Description:
 //
-// Before you create a cloud desktop, complete the following preparations:
+// Before creating a cloud desktop, complete the following preparations:
 //
-// - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
+// - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
 //
-//   - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+//   - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
 //
-//   - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
+//   - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
 //
-// - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+// - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
 //
 // **Call examples:**
 //
 // <details>
 //
-// <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+// <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
 //
 // ```
 //
@@ -3821,7 +3821,7 @@ func (client *Client) CreateDesktopOversoldGroupWithContext(ctx context.Context,
 //
 // <details>
 //
-// <summary>Example of creating a cloud desktop without a template</summary>
+// <summary>Sample request parameters for creating a cloud desktop without a template</summary>
 //
 // ```
 //
@@ -3861,7 +3861,7 @@ func (client *Client) CreateDesktopOversoldGroupWithContext(ctx context.Context,
 //
 // <details>
 //
-// <summary>Example of request parameters for creating a monthly hourly package</summary>
+// <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
 //
 // ```
 //
@@ -3911,7 +3911,7 @@ func (client *Client) CreateDesktopOversoldGroupWithContext(ctx context.Context,
 //
 // <details>
 //
-// <summary>Example of request parameters for creating an agent resource</summary>
+// <summary>Sample request parameters for creating agent resources</summary>
 //
 // ```
 //
@@ -3951,7 +3951,7 @@ func (client *Client) CreateDesktopOversoldGroupWithContext(ctx context.Context,
 //
 // </details>
 //
-// To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+// To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
 //
 // @param tmpReq - CreateDesktopsRequest
 //
@@ -6430,11 +6430,7 @@ func (client *Client) DeleteDesktopsWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes trusted devices.
-//
-// Description:
-//
-// You can call the operation to manage client devices.
+// Deletes a trusted device.
 //
 // @param request - DeleteDevicesRequest
 //
@@ -12666,11 +12662,11 @@ func (client *Client) DescribeResourceByCenterPolicyIdWithContext(ctx context.Co
 
 // Summary:
 //
-// Retrieves the statistics on the number of different resources by region.
+// Queries the statistics on the number of different resources by region.
 //
 // Description:
 //
-// - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+// - This API operation is centralized and can only be called from the Shanghai or Singapore region.
 //
 // @param request - DescribeResourceStatisticByRegionRequest
 //
@@ -13478,6 +13474,10 @@ func (client *Client) DescribeUserConnectionRecordsWithContext(ctx context.Conte
 	return _result, _err
 }
 
+// Summary:
+//
+// Queries the blacklists and whitelists settings for UPM folders.
+//
 // @param request - DescribeUserProfilePathRulesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -13828,6 +13828,66 @@ func (client *Client) DescribeVulDesktopsWithContext(ctx context.Context, reques
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeVulDesktopsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a vulnerability.
+//
+// @param request - DescribeVulDetailsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeVulDetailsResponse
+func (client *Client) DescribeVulDetailsWithContext(ctx context.Context, request *DescribeVulDetailsRequest, runtime *dara.RuntimeOptions) (_result *DescribeVulDetailsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AliasName) {
+		query["AliasName"] = request.AliasName
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeVulDetails"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeVulDetailsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -17402,6 +17462,74 @@ func (client *Client) ModifyCloudDrivePermissionWithContext(ctx context.Context,
 
 // Summary:
 //
+// Modifies the editable properties of a Wuying cloud disk.
+//
+// @param request - ModifyCloudDriveServiceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyCloudDriveServiceResponse
+func (client *Client) ModifyCloudDriveServiceWithContext(ctx context.Context, request *ModifyCloudDriveServiceRequest, runtime *dara.RuntimeOptions) (_result *ModifyCloudDriveServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AllowClientDisplay) {
+		query["AllowClientDisplay"] = request.AllowClientDisplay
+	}
+
+	if !dara.IsNil(request.AutoCreateUserEnable) {
+		query["AutoCreateUserEnable"] = request.AutoCreateUserEnable
+	}
+
+	if !dara.IsNil(request.AutoCreateUserMaxSize) {
+		query["AutoCreateUserMaxSize"] = request.AutoCreateUserMaxSize
+	}
+
+	if !dara.IsNil(request.CdsId) {
+		query["CdsId"] = request.CdsId
+	}
+
+	if !dara.IsNil(request.CdsName) {
+		query["CdsName"] = request.CdsName
+	}
+
+	if !dara.IsNil(request.MaxSize) {
+		query["MaxSize"] = request.MaxSize
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyCloudDriveService"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyCloudDriveServiceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Modify basic properties of a user\\"s personal disk, such as the status and storage capacity limit.
 //
 // @param request - ModifyCloudDriveUsersRequest
@@ -18680,6 +18808,58 @@ func (client *Client) ModifyNASDefaultMountTargetWithContext(ctx context.Context
 
 // Summary:
 //
+// Modifies the bandwidth of an Internet access package (to be deprecated).
+//
+// @param request - ModifyNetworkPackageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyNetworkPackageResponse
+func (client *Client) ModifyNetworkPackageWithContext(ctx context.Context, request *ModifyNetworkPackageRequest, runtime *dara.RuntimeOptions) (_result *ModifyNetworkPackageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Bandwidth) {
+		query["Bandwidth"] = request.Bandwidth
+	}
+
+	if !dara.IsNil(request.NetworkPackageId) {
+		query["NetworkPackageId"] = request.NetworkPackageId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyNetworkPackage"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyNetworkPackageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the bandwidth of a premium Internet bandwidth plan.
 //
 // @param request - ModifyNetworkPackageBandwidthRequest
@@ -19166,6 +19346,54 @@ func (client *Client) ModifyOfficeSiteMfaEnabledWithContext(ctx context.Context,
 		BodyType:    dara.String("json"),
 	}
 	_result = &ModifyOfficeSiteMfaEnabledResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the Network Security Protection Settings for an office network.
+//
+// @param request - ModifyOfficeSiteSecurityProtectionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyOfficeSiteSecurityProtectionResponse
+func (client *Client) ModifyOfficeSiteSecurityProtectionWithContext(ctx context.Context, request *ModifyOfficeSiteSecurityProtectionRequest, runtime *dara.RuntimeOptions) (_result *ModifyOfficeSiteSecurityProtectionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OfficeSiteIds) {
+		query["OfficeSiteIds"] = request.OfficeSiteIds
+	}
+
+	if !dara.IsNil(request.SecurityProtection) {
+		query["SecurityProtection"] = request.SecurityProtection
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyOfficeSiteSecurityProtection"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyOfficeSiteSecurityProtectionResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -22407,7 +22635,7 @@ func (client *Client) SetOfficeSiteSsoStatusWithContext(ctx context.Context, req
 
 // Summary:
 //
-// 设置UPM用户目录黑白名单规则
+// Configures the directory blacklists and whitelists for the UPM feature.
 //
 // @param tmpReq - SetUserProfilePathRulesRequest
 //
@@ -22925,7 +23153,7 @@ func (client *Client) UnlockVirtualMFADeviceWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+// Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
 //
 // @param request - UntagResourcesRequest
 //

@@ -20,11 +20,28 @@ type iSetUserProfilePathRulesRequest interface {
 }
 
 type SetUserProfilePathRulesRequest struct {
+	// The desktop group ID.
+	//
+	// example:
+	//
+	// dg-2i8qxpv6t1a03****
 	DesktopGroupId *string `json:"DesktopGroupId,omitempty" xml:"DesktopGroupId,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
-	RegionId            *string                                              `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The list of folder blacklists and whitelists configurations.
 	UserProfilePathRule []*SetUserProfilePathRulesRequestUserProfilePathRule `json:"UserProfilePathRule,omitempty" xml:"UserProfilePathRule,omitempty" type:"Repeated"`
-	UserProfileRuleType *string                                              `json:"UserProfileRuleType,omitempty" xml:"UserProfileRuleType,omitempty"`
+	// The directory type to be configured.
+	//
+	// example:
+	//
+	// DesktopGroup
+	UserProfileRuleType *string `json:"UserProfileRuleType,omitempty" xml:"UserProfileRuleType,omitempty"`
 }
 
 func (s SetUserProfilePathRulesRequest) String() string {
@@ -85,7 +102,9 @@ func (s *SetUserProfilePathRulesRequest) Validate() error {
 }
 
 type SetUserProfilePathRulesRequestUserProfilePathRule struct {
-	BlackPath  *SetUserProfilePathRulesRequestUserProfilePathRuleBlackPath    `json:"BlackPath,omitempty" xml:"BlackPath,omitempty" type:"Struct"`
+	// The blacklist configuration.
+	BlackPath *SetUserProfilePathRulesRequestUserProfilePathRuleBlackPath `json:"BlackPath,omitempty" xml:"BlackPath,omitempty" type:"Struct"`
+	// The list of whitelist configurations.
 	WhitePaths []*SetUserProfilePathRulesRequestUserProfilePathRuleWhitePaths `json:"WhitePaths,omitempty" xml:"WhitePaths,omitempty" type:"Repeated"`
 }
 
@@ -134,7 +153,17 @@ func (s *SetUserProfilePathRulesRequestUserProfilePathRule) Validate() error {
 }
 
 type SetUserProfilePathRulesRequestUserProfilePathRuleBlackPath struct {
+	// The blacklist path.
+	//
+	// example:
+	//
+	// AppLocal/Data
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// The path type.
+	//
+	// example:
+	//
+	// folder
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
@@ -169,7 +198,17 @@ func (s *SetUserProfilePathRulesRequestUserProfilePathRuleBlackPath) Validate() 
 }
 
 type SetUserProfilePathRulesRequestUserProfilePathRuleWhitePaths struct {
+	// The whitelist path.
+	//
+	// example:
+	//
+	// whitePath
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// The path type.
+	//
+	// example:
+	//
+	// file
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

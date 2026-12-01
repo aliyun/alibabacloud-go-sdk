@@ -140,7 +140,7 @@ type CdsFileShareLinkModel struct {
 	//
 	// example:
 	//
-	// [\\"63886f1fe2014d9a5a3348768dcc27dfc57ee103\\"]
+	// [\"63886f1fe2014d9a5a3348768dcc27dfc57ee103\"]
 	FileIds *string `json:"FileIds,omitempty" xml:"FileIds,omitempty"`
 	// The modification time.
 	//

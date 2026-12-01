@@ -24,21 +24,21 @@ type iDescribeDesktopsResponseBody interface {
 }
 
 type DescribeDesktopsResponseBody struct {
-	// The details of the cloud desktops.
+	// The details of the cloud desktop.
 	Desktops []*DescribeDesktopsResponseBodyDesktops `json:"Desktops,omitempty" xml:"Desktops,omitempty" type:"Repeated"`
-	// The token that is used to start the next query. If NextToken is empty, no more results exist.
+	// The token used to start the next query. An empty value indicates that no next token is available.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number for a paging query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The maximum number of entries per page for a paging query.
+	// The maximum number of entries per page in a paging query.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeDesktopsResponseBody struct {
 	//
 	// 484256DA-D816-44D2-9D86-B6EE4D5BA78C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of cloud computers.
+	// The total number of cloud desktops.
 	//
 	// example:
 	//
@@ -140,9 +140,9 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// SIMPLE
 	AccountType *string `json:"AccountType,omitempty" xml:"AccountType,omitempty"`
-	// The list of agents supported by the cloud desktop.
+	// The list of agents supported by the current cloud desktop.
 	AgentProviderList []*string `json:"AgentProviderList,omitempty" xml:"AgentProviderList,omitempty" type:"Repeated"`
-	// The maximum number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
+	// The number of concurrent sessions allowed per cloud desktop in a multi-session cloud desktop pool.
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// 2
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// The creation time of the cloud desktop. The time is in the ISO 8601 standard (UTC).
+	// The time when the cloud desktop was created. The time follows the ISO 8601 standard in UTC.
 	//
 	// example:
 	//
@@ -203,19 +203,19 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// dg-2i8qxpv6t1a03****
 	DesktopGroupId *string `json:"DesktopGroupId,omitempty" xml:"DesktopGroupId,omitempty"`
-	// The cloud desktop ID.
+	// The ID of the cloud desktop.
 	//
 	// example:
 	//
 	// ecd-gx2x1dhsmucyy****
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The cloud desktop name.
+	// The name of the cloud desktop.
 	//
 	// example:
 	//
 	// DemoComputer01
 	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
-	// The cloud desktop status.
+	// The status of the cloud desktop.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// ecd.basic.large
 	DesktopType *string `json:"DesktopType,omitempty" xml:"DesktopType,omitempty"`
-	// The directory ID. This is the same as the office network ID (OfficeSiteId).
+	// The directory ID. This ID is the same as the office network ID (OfficeSiteId).
 	//
 	// example:
 	//
@@ -247,13 +247,13 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// AD
 	DomainType *string `json:"DomainType,omitempty" xml:"DomainType,omitempty"`
-	// The number of times the specifications can be downgraded.
+	// The number of allowed specification downgrades.
 	//
 	// example:
 	//
 	// 3
 	DowngradeQuota *int64 `json:"DowngradeQuota,omitempty" xml:"DowngradeQuota,omitempty"`
-	// The number of times the specifications have been downgraded.
+	// The number of specification downgrades that have been performed.
 	//
 	// example:
 	//
@@ -279,7 +279,7 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// Private
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The expiration time of the subscription cloud desktop. The time is in the ISO 8601 standard (UTC).
+	// The expiration time of the subscription cloud desktop. The time follows the ISO 8601 standard in UTC.
 	//
 	// example:
 	//
@@ -357,7 +357,7 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// 4096
 	Memory *int64 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The ID of the secondary elastic network interface (ENI) created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
+	// The ID of the secondary ENI created by the cloud desktop service for a RAM or AD user. This ID cannot be modified.
 	//
 	// example:
 	//
@@ -369,13 +369,13 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// 192.168.XX.XX
 	NetworkInterfaceIp *string `json:"NetworkInterfaceIp,omitempty" xml:"NetworkInterfaceIp,omitempty"`
-	// The office network ID.
+	// The ID of the office network.
 	//
 	// example:
 	//
 	// cn-hangzhou+dir-363353****
 	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
-	// The office network name.
+	// The name of the office network.
 	//
 	// example:
 	//
@@ -407,13 +407,13 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// Ubuntu
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The cloud desktop policy ID.
+	// The ID of the cloud desktop policy.
 	//
 	// example:
 	//
 	// system-all-enabled-policy
 	PolicyGroupId *string `json:"PolicyGroupId,omitempty" xml:"PolicyGroupId,omitempty"`
-	// The collection of cloud desktop policy IDs.
+	// The list of cloud desktop policy IDs.
 	PolicyGroupIdList []*string `json:"PolicyGroupIdList,omitempty" xml:"PolicyGroupIdList,omitempty" type:"Repeated"`
 	// The policy name.
 	//
@@ -435,7 +435,7 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// ASP
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The ID of the resource reservation pool associated with the cloud desktop, such as rp-xxx. This parameter is empty if no pool is associated.
+	// The ID of the resource reservation pool associated with the cloud desktop (rp-xxx). This parameter is empty if no pool is associated.
 	//
 	// example:
 	//
@@ -463,7 +463,7 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	SessionType *string `json:"SessionType,omitempty" xml:"SessionType,omitempty"`
 	// The user session information of the cloud desktop.
 	Sessions []*DescribeDesktopsResponseBodyDesktopsSessions `json:"Sessions,omitempty" xml:"Sessions,omitempty" type:"Repeated"`
-	// The snapshot policy ID.
+	// The ID of the snapshot policy.
 	//
 	// example:
 	//
@@ -475,13 +475,13 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// testSnapshotName
 	SnapshotPolicyName *string `json:"SnapshotPolicyName,omitempty" xml:"SnapshotPolicyName,omitempty"`
-	// The start time of the query. The time is expressed in the ISO 8601 standard in UTC+0, in the `yyyy-mm-ddthh:mm:ssz` format.
+	// The start time of the query. The time follows the ISO 8601 standard and is in UTC+0. Format: `yyyy-mm-ddthh:mm:ssz`.
 	//
 	// example:
 	//
 	// 2025-01-27T02:20:10Z
 	StandardStartTime *string `json:"StandardStartTime,omitempty" xml:"StandardStartTime,omitempty"`
-	// The time when the cloud desktop was started for the first time. The time follows the ISO 8601 standard in UTC.
+	// The time when the cloud desktop was first started. The time follows the ISO 8601 standard and is in UTC.
 	//
 	// example:
 	//
@@ -519,13 +519,13 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	SystemDiskSize *int32 `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
 	// The tag information.
 	Tags []*DescribeDesktopsResponseBodyDesktopsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// Indicates whether volume encryption is enabled.
+	// Specifies whether disk encryption is enabled.
 	//
 	// example:
 	//
 	// false
 	VolumeEncryptionEnabled *bool `json:"VolumeEncryptionEnabled,omitempty" xml:"VolumeEncryptionEnabled,omitempty"`
-	// The ID of the Key Management Service (KMS) key used when volume encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+	// The ID of the Key Management Service (KMS) key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
 	//
 	// example:
 	//
@@ -537,7 +537,7 @@ type DescribeDesktopsResponseBodyDesktops struct {
 	//
 	// cn-hangzhou-i
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
-	// The type of the zone. Default value: `AvailabilityZone`, which indicates a regular availability zone.
+	// The type of the zone to query. Default value: `AvailabilityZone`, which indicates a regular availability zone.
 	//
 	// example:
 	//
@@ -1451,11 +1451,11 @@ func (s *DescribeDesktopsResponseBodyDesktopsDesktopDurationList) Validate() err
 }
 
 type DescribeDesktopsResponseBodyDesktopsDisks struct {
-	// The disk category. Valid values:
+	// The disk category.
 	//
-	// - cloud_efficiency (ultra cloud disk)
+	// - cloud_efficiency (high-performance cloud disk)
 	//
-	// - cloud_auto (auto cloud disk)
+	// - cloud_auto (extreme-performance cloud disk)
 	//
 	// - cloud_essd (enhanced standard SSD cloud disk, supported only by specific instance types)
 	//
@@ -1481,9 +1481,9 @@ type DescribeDesktopsResponseBodyDesktopsDisks struct {
 	//
 	// SYSTEM
 	DiskType *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
-	// The performance level of the enhanced standard SSD cloud disk. This parameter is valid only when the cloud disk is an enhanced standard SSD cloud disk.
+	// The performance level of the standard SSD (ESSD). This parameter takes effect only when the disk is an ESSD.
 	//
-	// For more information about the differences between performance levels, see [Enhanced standard SSD cloud disks](https://help.aliyun.com/document_detail/122389.html).
+	// For more information about the differences between disks at different performance levels, see [Standard SSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
@@ -1555,7 +1555,7 @@ type DescribeDesktopsResponseBodyDesktopsFotaUpdate struct {
 	//
 	// 0.0.0-D-20220102.000000
 	CurrentAppVersion *string `json:"CurrentAppVersion,omitempty" xml:"CurrentAppVersion,omitempty"`
-	// The version number of the image to which the cloud desktop can be upgraded.
+	// The image version number to which the cloud desktop can be upgraded.
 	//
 	// example:
 	//
@@ -1571,7 +1571,7 @@ type DescribeDesktopsResponseBodyDesktopsFotaUpdate struct {
 	//
 	// example:
 	//
-	// What\\"s new
+	// What\"s new
 	ReleaseNoteEn *string `json:"ReleaseNoteEn,omitempty" xml:"ReleaseNoteEn,omitempty"`
 	// The Japanese description of the upgradable version.
 	//
@@ -1660,13 +1660,13 @@ type DescribeDesktopsResponseBodyDesktopsOsUpdate struct {
 	//
 	// ck-8f2a1b****
 	CheckId *string `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The number of patch packages to be updated.
+	// The number of patches to be updated.
 	//
 	// example:
 	//
 	// 3
 	PackageCount *int32 `json:"PackageCount,omitempty" xml:"PackageCount,omitempty"`
-	// The list of system patch packages.
+	// The list of system patches.
 	Packages []*DescribeDesktopsResponseBodyDesktopsOsUpdatePackages `json:"Packages,omitempty" xml:"Packages,omitempty" type:"Repeated"`
 }
 
@@ -1830,7 +1830,7 @@ type DescribeDesktopsResponseBodyDesktopsSessions struct {
 	//
 	// 29615820929547****
 	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
-	// The time when the cloud desktop session was connected. The time follows the ISO 8601 standard in UTC.
+	// The time when the cloud desktop session was connected. The time follows the ISO 8601 standard and is in UTC.
 	//
 	// example:
 	//

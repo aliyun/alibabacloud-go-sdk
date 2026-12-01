@@ -42,7 +42,7 @@ type GetConnectionTicketRequest struct {
 	ClientType *string `json:"ClientType,omitempty" xml:"ClientType,omitempty"`
 	// The custom user-mode application to configure. After the credential is obtained, the application is automatically started.
 	//
-	// - appPath: a value of the STRING type that specifies the path of the application startup file. Example: `"C:\\Program Files (x86)\\000\\000.exe"`. Use double backslashes (\\\\) as path separators.
+	// - appPath: a value of the STRING type that specifies the path of the application startup file. Example: `"C:\Program Files (x86)\000\000.exe"`. Use double backslashes (\\) as path separators.
 	//
 	// - appParameter: a value of the STRING type that specifies the application startup parameters. Example: `"meetingid 000 meetingname aaa"`. Separate parameters with spaces.
 	//
@@ -62,7 +62,7 @@ type GetConnectionTicketRequest struct {
 	//
 	//                               {
 	//
-	//                                     "appPath": "C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe",
+	//                                     "appPath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
 	//
 	//                                     "appParameter": "www.example.com www.example1.com"
 	//

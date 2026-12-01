@@ -44,7 +44,7 @@ type iDescribeDesktopMetadataRequest interface {
 type DescribeDesktopMetadataRequest struct {
 	// The time when the cloud desktop was created. Specify the time in the UTC format:
 	//
-	// `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+	// `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type DescribeDesktopMetadataRequest struct {
 	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
 	// The start time of the operation on the cloud desktop. Time format:
 	//
-	// `yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\"`.
+	// `yyyy-MM-dd\"T\"HH:mm:ss\"Z\"`.
 	//
 	// example:
 	//

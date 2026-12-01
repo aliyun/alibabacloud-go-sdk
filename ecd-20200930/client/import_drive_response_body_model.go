@@ -22,13 +22,13 @@ type iImportDriveResponseBody interface {
 }
 
 type ImportDriveResponseBody struct {
-	// The modification result. A value of `success` indicates success. Otherwise, an error message is returned.
+	// The result code. A value of `success` indicates that the operation is successful. Otherwise, an error message is returned.
 	//
 	// example:
 	//
-	// Response code. 200 indicates success
+	// The response code. 200 indicates success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The newly created or reused target drive ID. A success response only indicates that the import task has been accepted.
+	// The newly created or reused target drive ID. A success response only indicates that the import task is accepted.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ImportDriveResponseBody struct {
 	//
 	// example:
 	//
-	// Response message
+	// The response message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//

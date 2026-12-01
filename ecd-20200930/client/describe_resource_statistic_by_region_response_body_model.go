@@ -16,7 +16,7 @@ type iDescribeResourceStatisticByRegionResponseBody interface {
 }
 
 type DescribeResourceStatisticByRegionResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *DescribeResourceStatisticByRegionResponseBody) Validate() error {
 }
 
 type DescribeResourceStatisticByRegionResponseBodyStatistic struct {
-	// The statistics by region.
+	// The region-specific results.
 	RegionStatistics []*DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics `json:"RegionStatistics,omitempty" xml:"RegionStatistics,omitempty" type:"Repeated"`
 }
 
@@ -109,13 +109,13 @@ type DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics stru
 	//
 	// 0
 	ConnectedEndUserCount *int64 `json:"ConnectedEndUserCount,omitempty" xml:"ConnectedEndUserCount,omitempty"`
-	// The number of cloud desktops in the current region.
+	// The number of cloud computers in the current region.
 	//
 	// example:
 	//
 	// 0
 	DesktopCount *int64 `json:"DesktopCount,omitempty" xml:"DesktopCount,omitempty"`
-	// The number of shared cloud desktops in the current region.
+	// The number of shared desktops in the current region.
 	//
 	// example:
 	//
@@ -127,13 +127,13 @@ type DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics stru
 	//
 	// 0
 	NetworkPackageCount *int64 `json:"NetworkPackageCount,omitempty" xml:"NetworkPackageCount,omitempty"`
-	// The number of policy groups in the current region.
+	// The number of policies in the current region.
 	//
 	// example:
 	//
 	// 0
 	PolicyGroupCount *int64 `json:"PolicyGroupCount,omitempty" xml:"PolicyGroupCount,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the regions supported by WUYING Workspace.
+	// The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the list of regions supported by WUYING Workspace.
 	//
 	// example:
 	//

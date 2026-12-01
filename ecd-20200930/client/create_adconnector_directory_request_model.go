@@ -58,7 +58,7 @@ type CreateADConnectorDirectoryRequest struct {
 	//
 	// example:
 	//
-	// ``127.0.**.**``
+	// `127.0.**.**`
 	DnsAddress []*string `json:"DnsAddress,omitempty" xml:"DnsAddress,omitempty" type:"Repeated"`
 	// The fully qualified domain name (FQDN) of the enterprise AD, which includes both the hostname and domain name. The same domain name can be registered only once.
 	//
@@ -116,7 +116,7 @@ type CreateADConnectorDirectoryRequest struct {
 	//
 	// example:
 	//
-	// ``127.0.**.**``
+	// `127.0.**.**`
 	SubDomainDnsAddress []*string `json:"SubDomainDnsAddress,omitempty" xml:"SubDomainDnsAddress,omitempty" type:"Repeated"`
 	// The fully qualified domain name (FQDN) of the existing enterprise AD subdomain, which includes both the hostname and domain name.
 	//

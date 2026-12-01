@@ -176,7 +176,7 @@ type QueryHistoryAvgMetricListRequestRange struct {
 	//
 	// example:
 	//
-	// label-02\\"
+	// label-02\"
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 	// The maximum value.
 	//

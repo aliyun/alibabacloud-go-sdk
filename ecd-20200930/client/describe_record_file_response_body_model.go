@@ -355,7 +355,7 @@ type DescribeRecordFileResponseBodyRecordFilesEventDetails struct {
 	//
 	// example:
 	//
-	// {\\n\\t\\"messageInfo\\" : \\"mouse_move\\",\\n\\t\\"messageType\\" : \\"UserInput\\"\\n}\\n"
+	// {\n\t\"messageInfo\" : \"mouse_move\",\n\t\"messageType\" : \"UserInput\"\n}\n"
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
 	// The time when the event occurred. Unit: seconds.
 	//

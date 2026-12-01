@@ -172,7 +172,7 @@ type CreateEcdReportTaskRequestFilterList struct {
 	//
 	// - EndUserId: the username (fuzzy match).
 	//
-	// - ExpireTime: the expiration time, in the yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\" format.
+	// - ExpireTime: the expiration time, in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
 	//
 	// - IncludeAssignedUser: specifies whether users are assigned.
 	//

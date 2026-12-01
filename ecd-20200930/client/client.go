@@ -4704,21 +4704,21 @@ func (client *Client) CreateDesktopOversoldGroup(request *CreateDesktopOversoldG
 //
 // Description:
 //
-// Before you create a cloud desktop, complete the following preparations:
+// Before creating a cloud desktop, complete the following preparations:
 //
-// - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
+// - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
 //
-//   - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+//   - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
 //
-//   - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
+//   - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
 //
-// - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+// - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
 //
 // **Call examples:**
 //
 // <details>
 //
-// <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+// <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
 //
 // ```
 //
@@ -4746,7 +4746,7 @@ func (client *Client) CreateDesktopOversoldGroup(request *CreateDesktopOversoldG
 //
 // <details>
 //
-// <summary>Example of creating a cloud desktop without a template</summary>
+// <summary>Sample request parameters for creating a cloud desktop without a template</summary>
 //
 // ```
 //
@@ -4786,7 +4786,7 @@ func (client *Client) CreateDesktopOversoldGroup(request *CreateDesktopOversoldG
 //
 // <details>
 //
-// <summary>Example of request parameters for creating a monthly hourly package</summary>
+// <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
 //
 // ```
 //
@@ -4836,7 +4836,7 @@ func (client *Client) CreateDesktopOversoldGroup(request *CreateDesktopOversoldG
 //
 // <details>
 //
-// <summary>Example of request parameters for creating an agent resource</summary>
+// <summary>Sample request parameters for creating agent resources</summary>
 //
 // ```
 //
@@ -4876,7 +4876,7 @@ func (client *Client) CreateDesktopOversoldGroup(request *CreateDesktopOversoldG
 //
 // </details>
 //
-// To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+// To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
 //
 // @param tmpReq - CreateDesktopsRequest
 //
@@ -5114,21 +5114,21 @@ func (client *Client) CreateDesktopsWithOptions(tmpReq *CreateDesktopsRequest, r
 //
 // Description:
 //
-// Before you create a cloud desktop, complete the following preparations:
+// Before creating a cloud desktop, complete the following preparations:
 //
-// - An office network (formerly workspace) and users are created. For related API operations or documentation, see:
+// - An office network (formerly workspace) and users are created. For related API operations or documentation, refer to:
 //
-//   - Convenience office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
+//   - Simple office network: [CreateSimpleOfficeSite](https://help.aliyun.com/document_detail/215416.html) and [CreateUsers](https://help.aliyun.com/document_detail/437832.html).
 //
-//   - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create an AD user](https://help.aliyun.com/document_detail/188619.html).
+//   - AD office network: [CreateADConnectorOfficeSite](https://help.aliyun.com/document_detail/215417.html) and [Create AD users](https://help.aliyun.com/document_detail/188619.html).
 //
-// - A policy is created by calling [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html), or an existing policy is used.
+// - [CreatePolicyGroup](https://help.aliyun.com/document_detail/188889.html) is called to create a policy, or an existing policy is used.
 //
 // **Call examples:**
 //
 // <details>
 //
-// <summary>Example of request parameters for creating a cloud desktop by using a template</summary>
+// <summary>Sample request parameters for creating a cloud desktop by using a template</summary>
 //
 // ```
 //
@@ -5156,7 +5156,7 @@ func (client *Client) CreateDesktopsWithOptions(tmpReq *CreateDesktopsRequest, r
 //
 // <details>
 //
-// <summary>Example of creating a cloud desktop without a template</summary>
+// <summary>Sample request parameters for creating a cloud desktop without a template</summary>
 //
 // ```
 //
@@ -5196,7 +5196,7 @@ func (client *Client) CreateDesktopsWithOptions(tmpReq *CreateDesktopsRequest, r
 //
 // <details>
 //
-// <summary>Example of request parameters for creating a monthly hourly package</summary>
+// <summary>Sample request parameters for creating a cloud desktop with a monthly hourly plan</summary>
 //
 // ```
 //
@@ -5246,7 +5246,7 @@ func (client *Client) CreateDesktopsWithOptions(tmpReq *CreateDesktopsRequest, r
 //
 // <details>
 //
-// <summary>Example of request parameters for creating an agent resource</summary>
+// <summary>Sample request parameters for creating agent resources</summary>
 //
 // ```
 //
@@ -5286,7 +5286,7 @@ func (client *Client) CreateDesktopsWithOptions(tmpReq *CreateDesktopsRequest, r
 //
 // </details>
 //
-// To allow the cloud desktop to automatically execute custom command scripts, you can use the UserCommands field to configure custom commands.
+// To allow cloud desktops to automatically execute custom command scripts, use the `UserCommands` field to configure custom commands.
 //
 // @param request - CreateDesktopsRequest
 //
@@ -8143,11 +8143,7 @@ func (client *Client) DeleteDesktops(request *DeleteDesktopsRequest) (_result *D
 
 // Summary:
 //
-// Deletes trusted devices.
-//
-// Description:
-//
-// You can call the operation to manage client devices.
+// Deletes a trusted device.
 //
 // @param request - DeleteDevicesRequest
 //
@@ -8203,11 +8199,7 @@ func (client *Client) DeleteDevicesWithOptions(request *DeleteDevicesRequest, ru
 
 // Summary:
 //
-// Deletes trusted devices.
-//
-// Description:
-//
-// You can call the operation to manage client devices.
+// Deletes a trusted device.
 //
 // @param request - DeleteDevicesRequest
 //
@@ -16201,11 +16193,11 @@ func (client *Client) DescribeResourceByCenterPolicyId(request *DescribeResource
 
 // Summary:
 //
-// Retrieves the statistics on the number of different resources by region.
+// Queries the statistics on the number of different resources by region.
 //
 // Description:
 //
-// - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+// - This API operation is centralized and can only be called from the Shanghai or Singapore region.
 //
 // @param request - DescribeResourceStatisticByRegionRequest
 //
@@ -16257,11 +16249,11 @@ func (client *Client) DescribeResourceStatisticByRegionWithOptions(request *Desc
 
 // Summary:
 //
-// Retrieves the statistics on the number of different resources by region.
+// Queries the statistics on the number of different resources by region.
 //
 // Description:
 //
-// - This API operation is a centralized operation and can only be called by using the endpoints in the China (Shanghai) or Singapore region.
+// - This API operation is centralized and can only be called from the Shanghai or Singapore region.
 //
 // @param request - DescribeResourceStatisticByRegionRequest
 //
@@ -17239,6 +17231,10 @@ func (client *Client) DescribeUserConnectionRecords(request *DescribeUserConnect
 	return _result, _err
 }
 
+// Summary:
+//
+// Queries the blacklists and whitelists settings for UPM folders.
+//
 // @param request - DescribeUserProfilePathRulesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -17287,6 +17283,10 @@ func (client *Client) DescribeUserProfilePathRulesWithOptions(request *DescribeU
 	return _result, _err
 }
 
+// Summary:
+//
+// Queries the blacklists and whitelists settings for UPM folders.
+//
 // @param request - DescribeUserProfilePathRulesRequest
 //
 // @return DescribeUserProfilePathRulesResponse
@@ -17682,6 +17682,84 @@ func (client *Client) DescribeVulDesktops(request *DescribeVulDesktopsRequest) (
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeVulDesktopsResponse{}
 	_body, _err := client.DescribeVulDesktopsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a vulnerability.
+//
+// @param request - DescribeVulDetailsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeVulDetailsResponse
+func (client *Client) DescribeVulDetailsWithOptions(request *DescribeVulDetailsRequest, runtime *dara.RuntimeOptions) (_result *DescribeVulDetailsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AliasName) {
+		query["AliasName"] = request.AliasName
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeVulDetails"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeVulDetailsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a vulnerability.
+//
+// @param request - DescribeVulDetailsRequest
+//
+// @return DescribeVulDetailsResponse
+func (client *Client) DescribeVulDetails(request *DescribeVulDetailsRequest) (_result *DescribeVulDetailsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeVulDetailsResponse{}
+	_body, _err := client.DescribeVulDetailsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22157,6 +22235,92 @@ func (client *Client) ModifyCloudDrivePermission(request *ModifyCloudDrivePermis
 
 // Summary:
 //
+// Modifies the editable properties of a Wuying cloud disk.
+//
+// @param request - ModifyCloudDriveServiceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyCloudDriveServiceResponse
+func (client *Client) ModifyCloudDriveServiceWithOptions(request *ModifyCloudDriveServiceRequest, runtime *dara.RuntimeOptions) (_result *ModifyCloudDriveServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AllowClientDisplay) {
+		query["AllowClientDisplay"] = request.AllowClientDisplay
+	}
+
+	if !dara.IsNil(request.AutoCreateUserEnable) {
+		query["AutoCreateUserEnable"] = request.AutoCreateUserEnable
+	}
+
+	if !dara.IsNil(request.AutoCreateUserMaxSize) {
+		query["AutoCreateUserMaxSize"] = request.AutoCreateUserMaxSize
+	}
+
+	if !dara.IsNil(request.CdsId) {
+		query["CdsId"] = request.CdsId
+	}
+
+	if !dara.IsNil(request.CdsName) {
+		query["CdsName"] = request.CdsName
+	}
+
+	if !dara.IsNil(request.MaxSize) {
+		query["MaxSize"] = request.MaxSize
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyCloudDriveService"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyCloudDriveServiceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the editable properties of a Wuying cloud disk.
+//
+// @param request - ModifyCloudDriveServiceRequest
+//
+// @return ModifyCloudDriveServiceResponse
+func (client *Client) ModifyCloudDriveService(request *ModifyCloudDriveServiceRequest) (_result *ModifyCloudDriveServiceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyCloudDriveServiceResponse{}
+	_body, _err := client.ModifyCloudDriveServiceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Modify basic properties of a user\\"s personal disk, such as the status and storage capacity limit.
 //
 // @param request - ModifyCloudDriveUsersRequest
@@ -23853,6 +24017,76 @@ func (client *Client) ModifyNASDefaultMountTarget(request *ModifyNASDefaultMount
 
 // Summary:
 //
+// Modifies the bandwidth of an Internet access package (to be deprecated).
+//
+// @param request - ModifyNetworkPackageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyNetworkPackageResponse
+func (client *Client) ModifyNetworkPackageWithOptions(request *ModifyNetworkPackageRequest, runtime *dara.RuntimeOptions) (_result *ModifyNetworkPackageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Bandwidth) {
+		query["Bandwidth"] = request.Bandwidth
+	}
+
+	if !dara.IsNil(request.NetworkPackageId) {
+		query["NetworkPackageId"] = request.NetworkPackageId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyNetworkPackage"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyNetworkPackageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the bandwidth of an Internet access package (to be deprecated).
+//
+// @param request - ModifyNetworkPackageRequest
+//
+// @return ModifyNetworkPackageResponse
+func (client *Client) ModifyNetworkPackage(request *ModifyNetworkPackageRequest) (_result *ModifyNetworkPackageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyNetworkPackageResponse{}
+	_body, _err := client.ModifyNetworkPackageWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the bandwidth of a premium Internet bandwidth plan.
 //
 // @param request - ModifyNetworkPackageBandwidthRequest
@@ -24492,6 +24726,72 @@ func (client *Client) ModifyOfficeSiteMfaEnabled(request *ModifyOfficeSiteMfaEna
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyOfficeSiteMfaEnabledResponse{}
 	_body, _err := client.ModifyOfficeSiteMfaEnabledWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the Network Security Protection Settings for an office network.
+//
+// @param request - ModifyOfficeSiteSecurityProtectionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyOfficeSiteSecurityProtectionResponse
+func (client *Client) ModifyOfficeSiteSecurityProtectionWithOptions(request *ModifyOfficeSiteSecurityProtectionRequest, runtime *dara.RuntimeOptions) (_result *ModifyOfficeSiteSecurityProtectionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OfficeSiteIds) {
+		query["OfficeSiteIds"] = request.OfficeSiteIds
+	}
+
+	if !dara.IsNil(request.SecurityProtection) {
+		query["SecurityProtection"] = request.SecurityProtection
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyOfficeSiteSecurityProtection"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyOfficeSiteSecurityProtectionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the Network Security Protection Settings for an office network.
+//
+// @param request - ModifyOfficeSiteSecurityProtectionRequest
+//
+// @return ModifyOfficeSiteSecurityProtectionResponse
+func (client *Client) ModifyOfficeSiteSecurityProtection(request *ModifyOfficeSiteSecurityProtectionRequest) (_result *ModifyOfficeSiteSecurityProtectionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyOfficeSiteSecurityProtectionResponse{}
+	_body, _err := client.ModifyOfficeSiteSecurityProtectionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28704,7 +29004,7 @@ func (client *Client) SetOfficeSiteSsoStatus(request *SetOfficeSiteSsoStatusRequ
 
 // Summary:
 //
-// 设置UPM用户目录黑白名单规则
+// Configures the directory blacklists and whitelists for the UPM feature.
 //
 // @param tmpReq - SetUserProfilePathRulesRequest
 //
@@ -28766,7 +29066,7 @@ func (client *Client) SetUserProfilePathRulesWithOptions(tmpReq *SetUserProfileP
 
 // Summary:
 //
-// 设置UPM用户目录黑白名单规则
+// Configures the directory blacklists and whitelists for the UPM feature.
 //
 // @param request - SetUserProfilePathRulesRequest
 //
@@ -29400,7 +29700,7 @@ func (client *Client) UnlockVirtualMFADevice(request *UnlockVirtualMFADeviceRequ
 
 // Summary:
 //
-// Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+// Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
 //
 // @param request - UntagResourcesRequest
 //
@@ -29460,7 +29760,7 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Removes tags from cloud computers. If a removed tag is not added to any cloud computer, the tag is automatically deleted.
+// Removes tags from cloud computers. If a removed tag is not attached to any cloud computer, the tag is automatically deleted.
 //
 // @param request - UntagResourcesRequest
 //
