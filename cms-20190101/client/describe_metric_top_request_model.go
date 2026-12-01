@@ -46,9 +46,9 @@ type DescribeMetricTopRequest struct {
 	Dimensions *string `json:"Dimensions,omitempty" xml:"Dimensions,omitempty"`
 	// The end of the time range to query monitoring data.
 	//
-	// - If the `StartTime` and `EndTime` parameters are not specified, the monitoring data of the last statistical period is queried.\\`\\`
+	// - If the `StartTime` and `EndTime` parameters are not specified, the monitoring data of the last statistical period is queried.\`\`
 	//
-	// - If the `StartTime` and `EndTime` parameters are specified, the monitoring data of the last statistical period in the specified time range is queried.\\`\\`\\`\\`
+	// - If the `StartTime` and `EndTime` parameters are specified, the monitoring data of the last statistical period in the specified time range is queried.\`\`\`\`
 	//
 	//   - If you set the `Period` parameter to 15, the specified time range must be less than or equal to 20 minutes. For example, if you set the StartTime parameter to 2021-05-08 08:10:00 and the EndTime parameter to 2021-05-08 08:30:00, the monitoring data of the last 15 seconds in the time range is queried.
 	//
@@ -149,9 +149,9 @@ type DescribeMetricTopRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The start of the time range to query monitoring data.
 	//
-	// - If the `StartTime` and `EndTime` parameters are not specified, the monitoring data of the last statistical period is queried.\\`\\`
+	// - If the `StartTime` and `EndTime` parameters are not specified, the monitoring data of the last statistical period is queried.\`\`
 	//
-	// - If the `StartTime` and `EndTime` parameters are specified, the monitoring data of the last statistical period in the specified time range is queried.\\`\\`\\`\\`
+	// - If the `StartTime` and `EndTime` parameters are specified, the monitoring data of the last statistical period in the specified time range is queried.\`\`\`\`
 	//
 	//   - If you set the `Period` parameter to 15, the specified time range must be less than or equal to 20 minutes. For example, if you set the StartTime parameter to 2021-05-08 08:10:00 and the EndTime parameter to 2021-05-08 08:30:00, the monitoring data of the last 15 seconds in the time range is queried.
 	//

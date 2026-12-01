@@ -189,7 +189,7 @@ type PutEventRuleRequestEventPattern struct {
 	//
 	// - Maintenance: O&M.
 	//
-	// - \\*: unlimited.
+	// - \*: unlimited.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type PutEventRuleRequestEventPattern struct {
 	//
 	// - INFO: information.
 	//
-	// - \\*: all levels.
+	// - \*: all levels.
 	//
 	// example:
 	//

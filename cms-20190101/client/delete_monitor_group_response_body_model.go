@@ -118,7 +118,7 @@ type DeleteMonitorGroupResponseBodyGroup struct {
 	//
 	// example:
 	//
-	// 生产应用分组
+	// Production application group
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 }
 

@@ -373,7 +373,7 @@ type DescribeHybridMonitorNamespaceListResponseBodyDescribeHybridMonitorNamespac
 	//
 	// example:
 	//
-	// products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: \\"\\"
+	// products:- namespace: acs_ecs_dashboard metric_info: - metric_list: - cpu_total dimension: \"\"
 	YAMLConfig *string `json:"YAMLConfig,omitempty" xml:"YAMLConfig,omitempty"`
 }
 

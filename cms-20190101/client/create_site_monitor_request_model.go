@@ -17,6 +17,8 @@ type iCreateSiteMonitorRequest interface {
 	GetAlertIds() *string
 	SetCustomSchedule(v string) *CreateSiteMonitorRequest
 	GetCustomSchedule() *string
+	SetDryRun(v bool) *CreateSiteMonitorRequest
+	GetDryRun() *bool
 	SetInterval(v string) *CreateSiteMonitorRequest
 	GetInterval() *string
 	SetIspCities(v string) *CreateSiteMonitorRequest
@@ -54,12 +56,20 @@ type CreateSiteMonitorRequest struct {
 	//
 	// SystemDefault_acs_ecs_dashboard_InternetOutRate_Percent
 	AlertIds *string `json:"AlertIds,omitempty" xml:"AlertIds,omitempty"`
-	// The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+	// The custom detection cycle. You can only select a specific time period from Monday to Sunday for detection.
 	//
 	// example:
 	//
 	// {"start_hour":0,"end_hour":24, "days":[0], "time_zone":"Local"}
 	CustomSchedule *string `json:"CustomSchedule,omitempty" xml:"CustomSchedule,omitempty"`
+	// Specifies whether to perform only a dry run. Valid values:
+	//
+	// - true: checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering monitoring, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns an actual business error.
+	//
+	// - false: performs the actual operation.
+	//
+	// Default value: false.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The monitoring frequency. Valid values: 1 minute, 5 minutes, 15 minutes, 30 minutes, and 60 minutes. Default value: 1 minute.
 	//
 	// example:
@@ -87,7 +97,7 @@ type CreateSiteMonitorRequest struct {
 	//
 	// HanZhou_ECS1
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The monitoring type of the site monitoring node. Currently, site monitoring nodes support the following types: HTTP(S), PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET.
+	// The monitoring type of the monitoring task. Site monitoring tasks support the following types: HTTP, PING, TCP, UDP, DNS, SMTP, POP3, FTP, and WEBSOCKET. The HTTP type applies to both HTTP and HTTPS addresses. There is no separate HTTPS type.
 	//
 	// This parameter is required.
 	//
@@ -125,6 +135,10 @@ func (s *CreateSiteMonitorRequest) GetAlertIds() *string {
 
 func (s *CreateSiteMonitorRequest) GetCustomSchedule() *string {
 	return s.CustomSchedule
+}
+
+func (s *CreateSiteMonitorRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *CreateSiteMonitorRequest) GetInterval() *string {
@@ -172,6 +186,11 @@ func (s *CreateSiteMonitorRequest) SetAlertIds(v string) *CreateSiteMonitorReque
 
 func (s *CreateSiteMonitorRequest) SetCustomSchedule(v string) *CreateSiteMonitorRequest {
 	s.CustomSchedule = &v
+	return s
+}
+
+func (s *CreateSiteMonitorRequest) SetDryRun(v bool) *CreateSiteMonitorRequest {
+	s.DryRun = &v
 	return s
 }
 

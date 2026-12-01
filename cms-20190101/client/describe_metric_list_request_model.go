@@ -48,7 +48,7 @@ type DescribeMetricListRequest struct {
 	//
 	// - Format: YYYY-MM-DD hh:mm:ss.
 	//
-	// > The interval between \\`StartTime\\` and \\`EndTime\\` must be less than or equal to 31 days.
+	// > The interval between \`StartTime\` and \`EndTime\` must be less than or equal to 31 days.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type DescribeMetricListRequest struct {
 	Express *string `json:"Express,omitempty" xml:"Express,omitempty"`
 	// The number of entries to return on each page for a paged query.
 	//
-	// > The maximum value of \\`Length\\` in a single request is 1440.
+	// > The maximum value of \`Length\` in a single request is 1440.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeMetricListRequest struct {
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
 	// The pagination cursor.
 	//
-	// > If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the \\`NextToken\\` in your next request. A null value indicates that all data has been retrieved.
+	// > If you do not set this parameter, the first page of data is returned. If a value is returned for this parameter, it indicates that more data is available. To retrieve the next page, use the returned value as the \`NextToken\` in your next request. A null value indicates that all data has been retrieved.
 	//
 	// example:
 	//
@@ -119,9 +119,9 @@ type DescribeMetricListRequest struct {
 	//
 	// - Format: YYYY-MM-DD hh:mm:ss.
 	//
-	// > 	- The time range is a left-open and right-closed interval. The value of \\`StartTime\\` must be earlier than the value of \\`EndTime\\`.
+	// > 	- The time range is a left-open and right-closed interval. The value of \`StartTime\` must be earlier than the value of \`EndTime\`.
 	//
-	// - The interval between \\`StartTime\\` and \\`EndTime\\` must be less than or equal to 31 days.
+	// - The interval between \`StartTime\` and \`EndTime\` must be less than or equal to 31 days.
 	//
 	// example:
 	//

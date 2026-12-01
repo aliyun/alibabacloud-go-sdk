@@ -135,7 +135,7 @@ type DescribeLogMonitorAttributeResponseBodyLogMonitor struct {
 	//
 	// 123******
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The dimension based on which log data is aggregated. This parameter is equivalent to the \\`GROUP BY\\` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.
+	// The dimension based on which log data is aggregated. This parameter is equivalent to the \`GROUP BY\` clause in an SQL statement. You can specify a dimension to group monitoring data. If you do not specify this parameter, all monitoring data is aggregated based on the aggregation method.
 	Groupbys []*string `json:"Groupbys,omitempty" xml:"Groupbys,omitempty" type:"Repeated"`
 	// The ID of the Log Monitoring task.
 	//
@@ -175,11 +175,11 @@ type DescribeLogMonitorAttributeResponseBodyLogMonitor struct {
 	SlsRegionId *string `json:"SlsRegionId,omitempty" xml:"SlsRegionId,omitempty"`
 	// The pre-aggregation window. Unit: seconds. Cloud Monitor aggregates data in the specified pre-aggregation window.
 	Tumblingwindows []*string `json:"Tumblingwindows,omitempty" xml:"Tumblingwindows,omitempty" type:"Repeated"`
-	// The filter conditions. This parameter is used with \\`ValueFilterRelation\\`. This parameter is equivalent to the \\`WHERE\\` clause in an SQL statement.
+	// The filter conditions. This parameter is used with \`ValueFilterRelation\`. This parameter is equivalent to the \`WHERE\` clause in an SQL statement.
 	//
-	// If you do not specify this parameter, all data is processed. For example, if a log contains a \\`Level\\` field and you want to count the number of logs where the value of \\`Level\\` is \\`Error\\`, you can set the aggregation function to \\`count\\` and specify a filter condition where \\`Level\\` equals \\`Error\\`.
+	// If you do not specify this parameter, all data is processed. For example, if a log contains a \`Level\` field and you want to count the number of logs where the value of \`Level\` is \`Error\`, you can set the aggregation function to \`count\` and specify a filter condition where \`Level\` equals \`Error\`.
 	ValueFilter []*DescribeLogMonitorAttributeResponseBodyLogMonitorValueFilter `json:"ValueFilter,omitempty" xml:"ValueFilter,omitempty" type:"Repeated"`
-	// The logical operator for the filter conditions. This parameter is used with \\`ValueFilter\\`. Valid values:
+	// The logical operator for the filter conditions. This parameter is used with \`ValueFilter\`. Valid values:
 	//
 	// - and: The logical AND operator.
 	//

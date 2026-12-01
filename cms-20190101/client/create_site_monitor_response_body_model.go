@@ -24,14 +24,16 @@ type iCreateSiteMonitorResponseBody interface {
 }
 
 type CreateSiteMonitorResponseBody struct {
-	// The status code. A value of 200 indicates success.
+	// The status code.
+	//
+	// > 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code             *string                                        `json:"Code,omitempty" xml:"Code,omitempty"`
 	CreateResultList *CreateSiteMonitorResponseBodyCreateResultList `json:"CreateResultList,omitempty" xml:"CreateResultList,omitempty" type:"Struct"`
-	// The details of the monitoring task result.
+	// The result details of the monitoring task.
 	Data *CreateSiteMonitorResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -45,11 +47,11 @@ type CreateSiteMonitorResponseBody struct {
 	//
 	// 68192f5d-0d45-4b98-9724-892813f86c71
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: The operation was successful.
 	//
-	// - false: The operation fails.
+	// - false: The operation failed.
 	//
 	// example:
 	//

@@ -1411,7 +1411,7 @@ func (client *Client) CreateMonitoringAgentProcessWithContext(ctx context.Contex
 //
 // Description:
 //
-// This topic provides an example of creating a site monitoring task named `HanZhou_ECS1`. The monitored address of the task is `https://www.aliyun.com` and the monitoring type is `HTTPS`.
+// This topic provides an example of creating a site monitoring task named `HanZhou_ECS1`. The monitored address of the task is `https://www.aliyun.com`, and the monitoring type is `HTTP`.
 //
 // @param request - CreateSiteMonitorRequest
 //
@@ -1440,6 +1440,10 @@ func (client *Client) CreateSiteMonitorWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.CustomSchedule) {
 		query["CustomSchedule"] = request.CustomSchedule
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.Interval) {
@@ -7413,7 +7417,7 @@ func (client *Client) DisableMetricRulesWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Disables one or more site monitoring tasks by calling the DisableSiteMonitors operation.
+// Disables one or more site monitoring tasks.
 //
 // @param request - DisableSiteMonitorsRequest
 //
@@ -7428,6 +7432,10 @@ func (client *Client) DisableSiteMonitorsWithContext(ctx context.Context, reques
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.TaskIds) {
 		query["TaskIds"] = request.TaskIds
 	}
@@ -8443,7 +8451,7 @@ func (client *Client) ModifyMonitorGroupInstancesWithContext(ctx context.Context
 //
 // Description:
 //
-// 本接口操作已创建的站点监控任务。请先调用 [DescribeSiteMonitorList](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) 查询目标账号下的任务并取得 `TaskId`；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 [DescribeMonitorResourceQuotaAttribute](https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) 核对 `ResourceQuota.SiteMonitorTask` 的配额和使用量，以及 `SuitInfo` 套餐信息；没有可用创建配额时先调整套餐或配额。
+// This operation modifies an existing site monitoring task. Before calling this operation, call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks under the target account and obtain the `TaskId`. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to check the quota and usage of `ResourceQuota.SiteMonitorTask`, as well as the `SuitInfo` package information. If no available quota exists, adjust the package or quota first.
 //
 // @param request - ModifySiteMonitorRequest
 //
@@ -8468,6 +8476,10 @@ func (client *Client) ModifySiteMonitorWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.CustomSchedule) {
 		query["CustomSchedule"] = request.CustomSchedule
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.Interval) {
