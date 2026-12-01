@@ -34,7 +34,7 @@ type SearchIndexJobRerunResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - true: Successful.
 	//
@@ -100,7 +100,7 @@ func (s *SearchIndexJobRerunResponseBody) Validate() error {
 }
 
 type SearchIndexJobRerunResponseBodyData struct {
-	// The list of media asset IDs that do not exist.
+	// The list of non-existent media asset IDs.
 	MediaIdsNoExist []*string `json:"MediaIdsNoExist,omitempty" xml:"MediaIdsNoExist,omitempty" type:"Repeated"`
 }
 

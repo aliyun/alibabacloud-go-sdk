@@ -14,7 +14,7 @@ type iDeleteLiveTranscodeJobRequest interface {
 }
 
 type DeleteLiveTranscodeJobRequest struct {
-	// The ID of the transcoding job.
+	// The transcoding task ID.
 	//
 	// This parameter is required.
 	//

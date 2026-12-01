@@ -16,6 +16,7 @@ type iAddFavoritePublicMediaResponseBody interface {
 }
 
 type AddFavoritePublicMediaResponseBody struct {
+	// The list of media asset IDs that were not successfully added to the favorites.
 	IgnoredList []*string `json:"IgnoredList,omitempty" xml:"IgnoredList,omitempty" type:"Repeated"`
 	// The request ID.
 	//

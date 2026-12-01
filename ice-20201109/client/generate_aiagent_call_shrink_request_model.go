@@ -28,7 +28,7 @@ type iGenerateAIAgentCallShrinkRequest interface {
 }
 
 type GenerateAIAgentCallShrinkRequest struct {
-	// The AI agent ID.
+	// The agent ID.
 	//
 	// This parameter is required.
 	//
@@ -36,19 +36,19 @@ type GenerateAIAgentCallShrinkRequest struct {
 	//
 	// 39f8e0bc005e4f309379701645f4****
 	AIAgentId *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
-	// The agent template configuration. The configuration you provide merges with the agent template configuration in the console. If you omit this parameter, the agent uses the default configuration from the console.
+	// The agent template configurations. The specified configurations are merged and updated with the agent template configurations in the console. If you do not specify this parameter, the default configurations of the agent in the console are used.
 	//
-	// > Compatibility with `TemplateConfig`: Fields in `AgentConfig` take precedence. If a field is specified in `TemplateConfig` but not in `AgentConfig`, the system uses the value from `TemplateConfig`. We recommend using `AgentConfig` instead of `TemplateConfig`.
+	// > Compatibility rules for TemplateConfig: The fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. We recommend that you use AgentConfig instead of TemplateConfig.
 	AgentConfigShrink *string `json:"AgentConfig,omitempty" xml:"AgentConfig,omitempty"`
-	// The chat synchronization configuration.
+	// The configurations for synchronizing chat records.
 	ChatSyncConfigShrink *string `json:"ChatSyncConfig,omitempty" xml:"ChatSyncConfig,omitempty"`
-	// Optional. The expiration time of the token in seconds. Default value: 3600. Value range: 0 to 604800.
+	// Optional. The expiration time of the token. Unit: seconds. Default value: 3600. Valid values: 0 to 604800.
 	//
 	// example:
 	//
 	// 3600
 	Expire *int64 `json:"Expire,omitempty" xml:"Expire,omitempty"`
-	// A unique identifier for the session. If not provided, a new session is created.
+	// The unique identifier of the conversation. Default value: none.
 	//
 	// example:
 	//
@@ -56,19 +56,19 @@ type GenerateAIAgentCallShrinkRequest struct {
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
 	// Deprecated
 	//
-	// - This configuration merges with the agent template configuration in the console.
+	// - The specified configurations are merged and updated with the agent template configurations in the console.
 	//
-	// - If you omit this parameter, the agent uses the default configuration from the console.
+	// - If you do not specify this parameter, the default configurations of the agent in the console are used.
 	//
-	// > The agent template configuration. This parameter is deprecated. Use the AgentConfig parameter instead.
+	// > The agent template configurations. **[Deprecated]*	- This parameter is deprecated. For more information, see the AgentConfig parameter.
 	TemplateConfigShrink *string `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty"`
-	// User data.
+	// The custom user information.
 	//
 	// example:
 	//
 	// {"Email":"johndoe@example.com","Preferences":{"Language":"en"}}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The username in the channel. If you do not specify a username, one is automatically generated. The username can be up to 64 characters in length.
+	// The username in the conversation channel. If you do not specify this parameter, the system automatically generates a username. The username can be up to 64 characters in length.
 	//
 	// example:
 	//

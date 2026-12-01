@@ -20,7 +20,7 @@ type iAlterSearchLibResponseBody interface {
 }
 
 type AlterSearchLibResponseBody struct {
-	// The status code.
+	// The return code.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type AlterSearchLibResponseBody struct {
 	//
 	// test1
 	SearchLibName *string `json:"SearchLibName,omitempty" xml:"SearchLibName,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - true: The call was successful.
 	//
-	// - **false**: The call failed.
+	// - false: The call failed.
 	//
 	// example:
 	//

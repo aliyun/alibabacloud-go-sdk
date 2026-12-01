@@ -18,9 +18,9 @@ type iDeleteMediaInfosResponseBody interface {
 }
 
 type DeleteMediaInfosResponseBody struct {
-	// The IDs or URLs of media assets that cannot be deleted. Generally, media assets cannot be deleted if you do not have the required permissions.
+	// The list of media asset IDs or URLs (exactly as entered) that cannot be deleted. This is generally caused by a lack of permissions.
 	ForbiddenList []*string `json:"ForbiddenList,omitempty" xml:"ForbiddenList,omitempty" type:"Repeated"`
-	// The IDs or URLs of ignored media assets. An error occurred while obtaining such media assets.
+	// The list of IDs or input URLs (exactly as entered) that encountered errors.
 	IgnoredList []*string `json:"IgnoredList,omitempty" xml:"IgnoredList,omitempty" type:"Repeated"`
 	// The request ID.
 	//

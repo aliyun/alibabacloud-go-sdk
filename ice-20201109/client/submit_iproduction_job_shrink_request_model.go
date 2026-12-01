@@ -30,27 +30,27 @@ type iSubmitIProductionJobShrinkRequest interface {
 }
 
 type SubmitIProductionJobShrinkRequest struct {
-	// The name of the algorithm function to use. Valid values:
+	// The name of the algorithm feature to be used. Valid values:
 	//
 	// - **Cover**: intelligent cover
 	//
 	// - **VideoClip**: video synopsis
 	//
-	// - **VideoDelogo**: video logo removal
+	// - **VideoDelogo**: video icon removal
 	//
 	// - **VideoDetext**: video subtitle removal
 	//
-	// - **CaptionExtraction**: caption extraction
+	// - **CaptionExtraction**: subtitle fetch
 	//
 	// - **VideoGreenScreenMatting**: image matting
 	//
 	// - **FaceBeauty**: video face beautification
 	//
-	// - **VideoH2V**: intelligent landscape-to-portrait
+	// - **VideoH2V**: video horizontal-to-vertical conversion
 	//
 	// - **MusicSegmentDetect**: chorus detection
 	//
-	// - **AudioBeatDetection**: beat detection
+	// - **AudioBeatDetection**: audio beat detection
 	//
 	// - **AudioQualityAssessment**: audio quality assessment
 	//
@@ -66,35 +66,39 @@ type SubmitIProductionJobShrinkRequest struct {
 	//
 	// Cover
 	FunctionName *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
-	// The input media. Object Storage Service (OSS) paths and media asset IDs are supported.
+	// The input media. OSS paths and media asset IDs are supported.
 	//
-	// Different algorithm functions have different input file requirements. For more information, see the supplementary description below.
+	// The file requirements for the Input parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
 	//
 	// This parameter is required.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The algorithm job parameters. This is a JSON object. The parameters vary depending on the algorithm. For more information, see the supplementary description.
+	// The algorithm job parameters. The value is a JSON object. The parameters vary based on the algorithm. For more information, see the supplementary instructions.
 	//
 	// example:
 	//
 	// {"Model":"gif"}
 	JobParams *string `json:"JobParams,omitempty" xml:"JobParams,omitempty"`
-	// The algorithm model ID. If this parameter is left empty, the default model for the corresponding function is used. In most cases, leave this parameter empty to use the default model.
+	// The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is selected. You can leave this parameter empty and use the default model.
 	//
-	// The following algorithm functions have non-default models available:
+	// Currently, the following algorithm features support non-default models:
 	//
 	// 	- VideoDetext
 	//
-	//   	- ModelId = algo-video-detext-new: a subtitle removal algorithm with better results but slower speed and higher cost than the default algorithm.
-	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// The job name. The name can be up to 100 characters in length.
+	//   	- ModelId = algo-video-detext-new: a subtitle removal algorithm with better effects. It is slower and more expensive than the default algorithm.
 	//
 	// example:
 	//
-	// Test task
+	// algo-video-detext-new
+	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
+	// The name of the job. The name can be up to 100 characters in length.
+	//
+	// example:
+	//
+	// Test job
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The output media. OSS paths and media asset IDs are supported.
 	//
-	// Different algorithm functions produce different output files. For more information, see the supplementary description below.
+	// The output files for the Output parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
 	//
 	// This parameter is required.
 	OutputShrink *string `json:"Output,omitempty" xml:"Output,omitempty"`
@@ -106,7 +110,7 @@ type SubmitIProductionJobShrinkRequest struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The custom user data, which is returned as-is when you retrieve the result. The value can be up to 256 characters in length.
+	// The custom user data. The data is returned as is when the result is obtained. The value can be up to 256 characters in length.
 	//
 	// example:
 	//

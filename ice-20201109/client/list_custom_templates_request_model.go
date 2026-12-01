@@ -26,23 +26,23 @@ type iListCustomTemplatesRequest interface {
 }
 
 type ListCustomTemplatesRequest struct {
-	// The name of the template.
+	// The template name.
 	//
 	// example:
 	//
 	// test-template
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The sort order of the results. Valid values:
+	// The sort order. Valid values:
 	//
-	// - `CreationTime:Desc`: Sorts the results by Creation Time in descending order.
+	// - CreateTimeDesc: Sorts by creation time in descending order.
 	//
-	// - `CreationTime:Asc`: Sorts the results by Creation Time in ascending order.
+	// - CreateTimeAsc: Sorts by creation time in ascending order.
 	//
 	// example:
 	//
 	// CreateTimeDesc
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The page number of the results to return.
+	// The page number.
 	//
 	// example:
 	//
@@ -54,71 +54,71 @@ type ListCustomTemplatesRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The subtype of the template. This parameter applies only when `Type` is set to 1, 2, 7, or 9.
+	// The template subtype ID. Valid values:
 	//
-	// - Transcoding Template subtypes:
+	// - Subtypes for transcode templates:
 	//
-	//   - 1: Normal (`Normal`)
+	//     - 1: Normal transcode template (Normal).
 	//
-	//   - 2: Audio-only (`AudioTranscode`)
+	//     - 2: Audio transcode template (AudioTranscode).
 	//
-	//   - 3: Remuxing (`Remux`)
+	//     - 3: Remux (Remux).
 	//
-	//   - 4: Narrowband HD 1.0 (`NarrowBandV1`)
+	//     - 4: Narrowband HD 1.0 (NarrowBandV1).
 	//
-	//   - 5: Narrowband HD 2.0 (`NarrowBandV2`)
+	//     - 5: Narrowband HD 2.0 (NarrowBandV2).
 	//
-	// - Screenshot Template subtypes:
+	// - Subtypes for snapshot templates:
 	//
-	//   - 1: Normal (`Normal`)
+	//     - 1: Normal snapshot or static snapshot (Normal).
 	//
-	//   - 2: Sprite Image (`Sprite`)
+	//     - 2: Sprite snapshot (Sprite).
 	//
-	//   - 3: WebVTT (`WebVtt`)
+	//     - 3: WebVTT snapshot (WebVtt).
 	//
-	// - AI Content Moderation subtypes:
+	// - Subtypes for AI content moderation templates:
 	//
-	//   - 1: Video moderation (`Video`)
+	//     - 1: Video moderation (Video).
 	//
-	//   - 2: Audio moderation (`Audio`)
+	//     - 2: Audio moderation (Audio).
 	//
-	//   - 3: Image moderation (`Image`)
+	//     - 3: Image moderation (Image).
 	//
-	// - AI-powered Object Removal subtypes:
+	// - Subtypes for AI intelligent erasure templates:
 	//
-	//   - 1: Logo Removal (`VideoDelogo`)
+	//     - 1: Logo erasure (VideoDelogo).
 	//
-	//   - 2: Text Removal (`VideoDetext`)
+	//     - 2: Subtitle erasure (VideoDetext).
 	//
 	// example:
 	//
 	// 2
 	Subtype *string `json:"Subtype,omitempty" xml:"Subtype,omitempty"`
-	// The ID of the template.
+	// The template ID.
 	//
 	// example:
 	//
 	// ****96e8864746a0b6f3****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The type of the template. Valid values:
+	// The templatetype. Separate multiple values with commas. Valid values:
 	//
-	// - 1: Transcoding Template
+	// - 1: Transcode template.
 	//
-	// - 2: Screenshot Template
+	// - 2: Snapshot template.
 	//
-	// - 3: Animated GIF Template
+	// - 3: Animated image template.
 	//
-	// - 4: Image Watermark Template
+	// - 4: Image watermark template.
 	//
-	// - 5: Text Watermark Template
+	// - 5: Text watermark template.
 	//
-	// - 6: Subtitle Template
+	// - 6: Subtitle template.
 	//
-	// - 7: AI Content Moderation
+	// - 7: AI content moderation.
 	//
-	// - 8: AI-powered Smart Cover
+	// - 8: AI intelligent cover.
 	//
-	// - 9: AI-powered Object Removal
+	// - 9: AI intelligent erasure.
 	//
 	// This parameter is required.
 	//

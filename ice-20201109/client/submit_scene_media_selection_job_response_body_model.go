@@ -16,7 +16,7 @@ type iSubmitSceneMediaSelectionJobResponseBody interface {
 }
 
 type SubmitSceneMediaSelectionJobResponseBody struct {
-	// The job ID.
+	// The task ID.
 	//
 	// example:
 	//

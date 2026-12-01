@@ -20,13 +20,13 @@ type iStartAIWorkflowRequest interface {
 }
 
 type StartAIWorkflowRequest struct {
-	// The tag for the task.
+	// The task tag. This parameter is optional.
 	//
 	// example:
 	//
 	// default
 	DispatchTag *string `json:"DispatchTag,omitempty" xml:"DispatchTag,omitempty"`
-	// A JSON string containing the specific input parameters, such as information about the media assets, standard live streams, or RTC streams.
+	// The startup parameters for the intelligent workflow. The value is a JSON string, such as media asset information or live streaming/RTC stream information.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type StartAIWorkflowRequest struct {
 	//
 	// }
 	Inputs *string `json:"Inputs,omitempty" xml:"Inputs,omitempty"`
-	// A user-defined parameter for passing custom metadata.
+	// The custom user data. This parameter is optional.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type StartAIWorkflowRequest struct {
 	//
 	// }
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The ID of the workflow template.
+	// The ID of the intelligent workflow template.
 	//
 	// example:
 	//

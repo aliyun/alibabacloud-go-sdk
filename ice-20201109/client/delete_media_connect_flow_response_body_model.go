@@ -26,19 +26,19 @@ type DeleteMediaConnectFlowResponseBody struct {
 	//
 	// ""
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The call description.
+	// The description of the API call.
 	//
 	// example:
 	//
 	// OK
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 5AEC17BD-D80B-5F78-BE1B-F07DFA0C8622
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of `0` indicates the call is successful.
+	// The returned error code. A value of `0` indicates success.
 	//
 	// example:
 	//

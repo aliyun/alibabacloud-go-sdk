@@ -24,9 +24,9 @@ type ListSmartSysAvatarModelsResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// A list of system digital avatars.
+	// The list of digital humans.
 	SmartSysAvatarModelList []*ListSmartSysAvatarModelsResponseBodySmartSysAvatarModelList `json:"SmartSysAvatarModelList,omitempty" xml:"SmartSysAvatarModelList,omitempty" type:"Repeated"`
-	// The total number of system digital avatars.
+	// The total number of system digital human avatars.
 	//
 	// example:
 	//
@@ -83,17 +83,17 @@ func (s *ListSmartSysAvatarModelsResponseBody) Validate() error {
 }
 
 type ListSmartSysAvatarModelsResponseBodySmartSysAvatarModelList struct {
-	// The digital avatar ID. Use this ID when you submit a rendering job or use the digital avatar in an intelligent timeline.
+	// The ID of the digital human. This ID is used to submit a standalone digital human rendering task or use the digital human avatar in an intelligent timeline.
 	//
 	// example:
 	//
 	// yunqiao
 	AvatarId *string `json:"AvatarId,omitempty" xml:"AvatarId,omitempty"`
-	// The digital avatar name.
+	// The name of the digital human.
 	//
 	// example:
 	//
-	// Yun Qiao
+	// Yunqiao
 	AvatarName *string `json:"AvatarName,omitempty" xml:"AvatarName,omitempty"`
 	// The video bitrate.
 	//
@@ -101,31 +101,31 @@ type ListSmartSysAvatarModelsResponseBodySmartSysAvatarModelList struct {
 	//
 	// 4000
 	Bitrate *int32 `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The URL of the sample cover for the digital avatar.
+	// The URL of the sample cover image for the digital human.
 	//
 	// example:
 	//
 	// http://ice-pub-media.myalicdn.com/smart/avatarModel/coverDemo/yunqiao.mp4
 	CoverUrl *string `json:"CoverUrl,omitempty" xml:"CoverUrl,omitempty"`
-	// The video height.
+	// The height of the video resolution.
 	//
 	// example:
 	//
 	// 1920
 	Height *int32 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Indicates whether portrait mask rendering is supported.
+	// Specifies whether portrait mask rendering is supported.
 	//
 	// example:
 	//
 	// false
 	OutputMask *bool `json:"OutputMask,omitempty" xml:"OutputMask,omitempty"`
-	// The URL of the sample video for the digital avatar.
+	// The URL of the sample video for the digital human.
 	//
 	// example:
 	//
 	// http://ice-pub-media.myalicdn.com/smart/avatarModel/videoDemo/yunqiao.mp4
 	VideoUrl *string `json:"VideoUrl,omitempty" xml:"VideoUrl,omitempty"`
-	// The video width.
+	// The width of the video resolution.
 	//
 	// example:
 	//

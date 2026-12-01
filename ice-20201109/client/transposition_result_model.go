@@ -16,21 +16,21 @@ type iTranspositionResult interface {
 }
 
 type TranspositionResult struct {
-	// 	- The target language of the translation.
+	// - The target language for translation transposition. For more information, see the list of target languages for video translation.
 	//
-	// 	- This field is only used in translation-related scenarios.
+	// - This field is only used in video translation scenarios.
 	//
 	// example:
 	//
 	// zh
 	TargetLanguage *string `json:"TargetLanguage,omitempty" xml:"TargetLanguage,omitempty"`
-	// 	- The translated text corresponding to the matched hotwords. Maximum length: 100 characters.
+	// - The text after translation transposition, which is the expected output text after the matched hot word is translated. The maximum length is 100 characters.
 	//
-	// 	- This field is only used in translation-related scenarios.
+	// - This field is only used in scenarios related to the translation feature.
 	//
 	// example:
 	//
-	// 你好
+	// hello
 	TranslatedText *string `json:"TranslatedText,omitempty" xml:"TranslatedText,omitempty"`
 }
 

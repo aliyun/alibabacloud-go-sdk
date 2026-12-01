@@ -18,22 +18,27 @@ type iGetPlayInfoRequest interface {
 }
 
 type GetPlayInfoRequest struct {
-	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
-	// The InputURL specified when the media asset was registered. For more information, see [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html).
-	//
-	// >
-	//
-	// > At least one of MediaId and InputURL must be specified.
+	// The expiration time of the file signature. Unit: seconds.
 	//
 	// example:
 	//
-	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4  or  vod://****20b48fb04483915d4f2cd8ac****
-	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// The media asset ID.
+	// 3600
+	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
+	// The input URL specified when the media asset is registered. For more information, see [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html).
 	//
 	// >
 	//
-	// > At least one of MediaId and InputURL must be specified.
+	// > At least one of the MediaId and InputURL parameters must be specified.
+	//
+	// example:
+	//
+	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4 or vod://****20b48fb04483915d4f2cd8ac****
+	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
+	// The media ID.
+	//
+	// >
+	//
+	// > At least one of the MediaId and InputURL parameters must be specified.
 	//
 	// example:
 	//

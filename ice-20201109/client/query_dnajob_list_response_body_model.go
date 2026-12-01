@@ -16,7 +16,7 @@ type iQueryDNAJobListResponseBody interface {
 }
 
 type QueryDNAJobListResponseBody struct {
-	// The queried media fingerprint analysis jobs.
+	// The DNA job information.
 	JobList []*QueryDNAJobListResponseBodyJobList `json:"JobList,omitempty" xml:"JobList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,37 +66,37 @@ func (s *QueryDNAJobListResponseBody) Validate() error {
 }
 
 type QueryDNAJobListResponseBodyJobList struct {
-	// The response code.
+	// The error code returned for the job execution.
 	//
 	// example:
 	//
 	// "InvalidParameter.ResourceNotFound"
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The configurations of the media fingerprint analysis job.
+	// The DNA configuration.
 	//
 	// example:
 	//
 	// {"SaveType": "save","MediaType"":"video"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The time when the job was created.
+	// The time when the job was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-12-28T03:21:37Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The ID of the media fingerprint library.
+	// The ID of the DNA library.
 	//
 	// example:
 	//
 	// 2288c6ca184c0e47098a5b665e2a12****
 	DBId *string `json:"DBId,omitempty" xml:"DBId,omitempty"`
-	// The URL of the media fingerprint analysis result.
+	// The URL of the DNA result.
 	//
 	// example:
 	//
 	// http://test_bucket.oss-cn-shanghai.aliyuncs.com/fingerprint/video/search_result/5/5.txt
 	DNAResult *string `json:"DNAResult,omitempty" xml:"DNAResult,omitempty"`
-	// The time when the job was complete.
+	// The time when the job was completed. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -108,27 +108,27 @@ type QueryDNAJobListResponseBodyJobList struct {
 	//
 	// 88c6ca184c0e47098a5b665e2a12****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The details of the input file.
+	// The input file.
 	Input *QueryDNAJobListResponseBodyJobListInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The returned message.
+	// The error message returned for the job execution.
 	//
 	// example:
 	//
-	// "The resource operated \\"a887d0b***d805ef6f7f6786302\\" cannot be found"
+	// "The resource operated \"a887d0b***d805ef6f7f6786302\" cannot be found"
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The primary key of the video. You must make sure that each primary key is unique.
+	// The unique primary key of the video. You must ensure the uniqueness of the primary key.
 	//
 	// example:
 	//
 	// 3ca84a39a9024f19853b21be9cf9****
 	PrimaryKey *string `json:"PrimaryKey,omitempty" xml:"PrimaryKey,omitempty"`
-	// The job state. Valid values:
+	// The status of the job. Valid values:
 	//
-	// - **Queuing**: The job is waiting in the queue.
+	// - **Queuing**: The job is queued.
 	//
-	// - **Analysing**: The job is in progress.
+	// - **Analysing**: The job is being analyzed.
 	//
-	// - **Success**: The job is successful.
+	// - **Success**: The job succeeded.
 	//
 	// - **Fail**: The job failed.
 	//
@@ -136,7 +136,7 @@ type QueryDNAJobListResponseBodyJobList struct {
 	//
 	// Queuing
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//
@@ -270,13 +270,15 @@ func (s *QueryDNAJobListResponseBodyJobList) Validate() error {
 }
 
 type QueryDNAJobListResponseBodyJobListInput struct {
-	// The input file. The file can be an OSS object or a media asset. The path of an OSS object can be in one of the following formats:
+	// The information about the input file. Both OSS URLs and media asset IDs are supported.
 	//
-	// 1\\. oss\\://bucket/object
+	// An OSS URL must be in one of the following formats:
 	//
-	// 2\\. http(s)://bucket.oss-[regionId].aliyuncs.com/object
+	// - oss://bucket/object
 	//
-	// In the preceding paths, bucket indicates an OSS bucket that resides in the same region as the current project, and object indicates the path of the object in the bucket.
+	// - http(s)://bucket.oss-[regionId].aliyuncs.com/object
+	//
+	// In the formats, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
 	// example:
 	//
@@ -284,9 +286,9 @@ type QueryDNAJobListResponseBodyJobListInput struct {
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
 	// The type of the input file. Valid values:
 	//
-	// 1. OSS: Object Storage Service (OSS) object.
+	// - OSS: the URL of an OSS object.
 	//
-	// 2. Media: media asset.
+	// - Media: the ID of a media asset.
 	//
 	// example:
 	//

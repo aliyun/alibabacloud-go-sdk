@@ -18,7 +18,7 @@ type iListCustomizedVoicesResponseBody interface {
 }
 
 type ListCustomizedVoicesResponseBody struct {
-	// The data returned.
+	// The returned data.
 	Data *ListCustomizedVoicesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type ListCustomizedVoicesResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: The request is successful.
 	//
-	// - false
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -83,9 +83,9 @@ func (s *ListCustomizedVoicesResponseBody) Validate() error {
 }
 
 type ListCustomizedVoicesResponseBodyData struct {
-	// The queried personalized human voices.
+	// The list of personalized voices.
 	CustomizedVoiceList []*ListCustomizedVoicesResponseBodyDataCustomizedVoiceList `json:"CustomizedVoiceList,omitempty" xml:"CustomizedVoiceList,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ func (s *ListCustomizedVoicesResponseBodyData) Validate() error {
 }
 
 type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
-	// The media asset ID of the sample audio file.
+	// The media asset ID of the demo audio.
 	//
 	// example:
 	//
@@ -141,9 +141,9 @@ type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
 	DemoAudioMediaId *string `json:"DemoAudioMediaId,omitempty" xml:"DemoAudioMediaId,omitempty"`
 	// The gender. Valid values:
 	//
-	// - female
+	// - female: Female.
 	//
-	// - male
+	// - male: Male.
 	//
 	// example:
 	//
@@ -151,21 +151,21 @@ type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
 	Gender *string `json:"Gender,omitempty" xml:"Gender,omitempty"`
 	// The scenario. Valid values:
 	//
-	// - story
+	// - story: Story.
 	//
-	// - interaction
+	// - interaction: Interaction.
 	//
-	// - navigation
+	// - navigation: Navigation.
 	//
 	// example:
 	//
 	// story
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
-	// - The voice type. Valid values:
+	// The voice type. Valid values:
 	//
-	//   - Basic
+	// - Basic: Basic edition.
 	//
-	//   - Standard
+	// - Standard: Standard edition.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
 	//
 	// example:
 	//
-	// 这是一个个性化人声小专
+	// This is a personalized vocal small special
 	VoiceDesc *string `json:"VoiceDesc,omitempty" xml:"VoiceDesc,omitempty"`
 	// The voice ID.
 	//
@@ -183,11 +183,11 @@ type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
 	//
 	// xiaozhuan
 	VoiceId *string `json:"VoiceId,omitempty" xml:"VoiceId,omitempty"`
-	// The voice name.
+	// The voice name, which is typically in Chinese.
 	//
 	// example:
 	//
-	// 小专
+	// The voice name.
 	VoiceName *string `json:"VoiceName,omitempty" xml:"VoiceName,omitempty"`
 }
 

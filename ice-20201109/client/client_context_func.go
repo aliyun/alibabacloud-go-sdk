@@ -9,15 +9,15 @@ import (
 
 // Summary:
 //
-// Activates a specified license using the batch ID, authorization code, and device SN.
+// Activates a specified license based on the batch ID, authorization code, and device SN.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Request description
 //
-// Activate a specific license for Real-time Conversational AI by providing a batch ID (`LicenseItemId`), authorization code (`AuthCode`), and device ID (`DeviceId`). Upon successful activation, the API returns a response containing the request ID, an error code, the request status, the HTTP status code, and the activated license information.
+// This operation activates a specific Real-time Conversational AI service license by providing the batch ID (`LicenseItemId`), authorization code (`AuthCode`), and device ID (`DeviceId`). Upon successful activation, the response includes the request ID, error code, request status, HTTP status code, and activated license information.
 //
-// **Note**: Ensure that the provided batch ID, authorization code, and device ID are correct. Incorrect information may cause the activation to fail.
+// **Note**: Ensure that the provided batch ID, authorization code, and device ID are accurate. Otherwise, the activation may fail.
 //
 // @param request - ActiveAiRtcLicenseRequest
 //
@@ -205,7 +205,7 @@ func (client *Client) AddCategoryWithContext(ctx context.Context, request *AddCa
 
 // Summary:
 //
-// Adds one or more materials to an online editing project.
+// Adds one or more materials to an editing project.
 //
 // @param request - AddEditingProjectMaterialsRequest
 //
@@ -253,7 +253,7 @@ func (client *Client) AddEditingProjectMaterialsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Adds all media assets to the favorite based on the specified list of media asset IDs.
+// Adds all media assets to the favorites based on the specified media IDs.
 //
 // @param request - AddFavoritePublicMediaRequest
 //
@@ -297,25 +297,25 @@ func (client *Client) AddFavoritePublicMediaWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Adds an input to a MediaConnect Flow instance.
+// Creates an input for a MediaConnect flow instance.
 //
 // Description:
 //
 // - If the specified flow instance ID does not exist, the API returns an error.
 //
-// - By default, a flow instance supports only one input. After you enable dual-stream disaster recovery, you can add a second input.
+// - By default, a flow can have only one input. After you enable dual-stream disaster recovery, you can add another input.
 //
-// ### Input type descriptions
+// ### Input types
 //
-// - RTMP-PUSH: Creates an RTMP listener input. You can push your stream to the URL returned by the API using the RTMP protocol.
+// - RTMP-PUSH: Creates an RTMP listener-type input. You can push streams to the URL returned in the API response by using the RTMP protocol.
 //
-// - RTMP-PULL: Creates an RTMP origin fetch input. The flow instance pulls an RTMP live stream from your specified origin server.
+// - RTMP-PULL: Creates an RTMP origin pull-type input. The flow pulls an RTMP live stream from the origin server that you specify.
 //
-// - SRT-Listener: Creates an SRT listener input. You can push your stream to the URL returned by the API using the SRT protocol.
+// - SRT-Listener: Creates an SRT listener-type input. You can push streams to the URL returned in the API response by using the SRT protocol.
 //
-// - SRT-Caller: Creates an SRT origin fetch input. The flow instance pulls an SRT live stream from your specified origin server.
+// - SRT-Caller: Creates an SRT origin pull-type input. The flow pulls an SRT live stream from the origin server that you specify.
 //
-// - Flow: Uses the output of another upstream flow instance as the input. You must specify both the upstream flow instance ID and the output name. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. When flow instances cascade, they use a leased line by default. This supports cross-region distribution across multiple flow instances.
+// - Flow: Uses the output of another upstream flow instance as the input. You must specify both the instance ID and the output name of the peer flow. The output of the upstream flow instance must be of the SRT-Listener or RTMP-PULL type. By default, Express Connect circuits are used when flow instances are cascaded. This can be used for cross-region distribution among multiple flows.
 //
 // @param request - AddMediaConnectFlowInputRequest
 //
@@ -403,29 +403,29 @@ func (client *Client) AddMediaConnectFlowInputWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Creates an output for a MediaConnect flow.
+// Creates an output for a MediaConnect flow instance.
 //
 // Description:
 //
-// - When the specified flow ID is not available, an error code is returned.
+// - If the specified flow instance ID does not exist, the API returns an error.
 //
-// - A flow can have a maximum of four outputs.
+// - A flow instance can have up to four outputs.
 //
-// - The output names in the same flow cannot be duplicated.
+// - Output names within the same flow instance must be unique.
 //
-// - You can set an upper limit on the number of concurrent viewers for each output. If this limit is exceeded, any new playback requests will fail. Each output supports up to five streams.
+// - You can set a limit on the number of concurrent players for each output. New playback requests fail if the limit is exceeded. Each output supports up to five concurrent playback streams.
 //
-// ### [](#)Output types
+// ### Output type descriptions
 //
-// - RTMP-PUSH: An output that the MediaConnect flow pushes to the server you specified over the RTMP protocol.
+// - RTMP-PUSH: Creates an RTMP push output. The flow uses the RTMP protocol to push the live stream to the origin server configured in Settings.
 //
-// - RTMP-PULL: An output that you can pull using the returned streaming URL over the RTMP protocol.
+// - RTMP-PULL: Creates an RTMP pull output. You can use the RTMP protocol to pull the stream from the URL returned in the API response.
 //
-// - SRT-Caller: An output that the MediaConnect flow pushes to the server you specified over the SRT protocol.
+// - SRT-Caller: Creates an SRT caller output. The flow uses the SRT protocol to push the live stream to the origin server configured in Settings.
 //
-// - SRT-Listener: An output that you can pull using the returned streaming URL over the SRT protocol.
+// - SRT-Listener: Creates an SRT listener output. You can use the SRT protocol to pull the stream from the URL returned in the API response.
 //
-// - Flow: An output that is pushed to the source URL of another MediaConnect flow. The source type of the destination flow must be SRT-Listener or RTMP-PUSH. By default, a dedicated line is used when flows are cascaded. This allows for cross-region distribution among multiple flows.
+// - Flow: Uses the input of another downstream flow instance as the output. You must specify both the instance ID and the input name of the peer flow. The input type of the downstream flow instance must be a listener type, such as SRT-Listener or RTMP-PUSH. The current instance pushes the live stream to the downstream flow. When flow instances are cascaded, Express Connect circuits are used by default, making it active for cross-area distribution among multiple flows.
 //
 // @param request - AddMediaConnectFlowOutputRequest
 //
@@ -509,7 +509,7 @@ func (client *Client) AddMediaConnectFlowOutputWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Adds marks for a media asset.
+// Adds mark information to a media asset such as a video or audio file for subsequent retrieval, analysis, and management.
 //
 // @param request - AddMediaMarksRequest
 //
@@ -557,11 +557,11 @@ func (client *Client) AddMediaMarksWithContext(ctx context.Context, request *Add
 
 // Summary:
 //
-// Adds tags for a specific live stream media asset.
+// Adds a tagging record for a specified streaming media asset, recording the tagged interval and associated business data.
 //
 // Description:
 //
-// Tagging media assets created for live streams.
+// Tags media assets created for live streams.
 //
 // @param request - AddStreamTagToSearchLibRequest
 //
@@ -617,19 +617,19 @@ func (client *Client) AddStreamTagToSearchLibWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a template. Intelligent Cloud Editor supports the video clip feature based on standard templates and advanced templates. You can invoke AddTemplate to create a template.
+// Creates a template. Intelligent media production supports the video clip feature based on common and advanced templates, and you can invoke AddTemplate to create a template.
 //
 // Description:
 //
 // ### Usage notes
 //
-// - To use standard templates, see [Quick start for standard templates](https://help.aliyun.com/document_detail/445399.html).
+// - To use common templates, refer to [Quick start for common templates](https://help.aliyun.com/document_detail/445399.html).
 //
-// - To use advanced templates, see [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+// - To use advanced templates, refer to [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
 //
 // ### Limits
 //
-// After an advanced template is created, it takes some time to be parsed. During parsing, the template status is Processing and the template is not active. The template becomes active only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.
+// After an advanced template is created, it requires parsing time. During this period, the template status is Processing and the template is unavailable. You can use the template only when its status changes to Available. The parsing time depends on the template file size and typically ranges from 10 seconds to 5 minutes.
 //
 // @param request - AddTemplateRequest
 //
@@ -703,7 +703,7 @@ func (client *Client) AddTemplateWithContext(ctx context.Context, request *AddTe
 
 // Summary:
 //
-// Adds credits to a user account.
+// Increases user credits.
 //
 // @param request - AddYikeUserCreditRequest
 //
@@ -751,7 +751,7 @@ func (client *Client) AddYikeUserCreditWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Modifies search index information, including the index status or index configuration.
+// Modifies the configuration status or index configuration of a specific type of index in a specified search library.
 //
 // @param request - AlterSearchIndexRequest
 //
@@ -807,7 +807,7 @@ func (client *Client) AlterSearchIndexWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Modifies a search library.
+// Modifies the configuration of a specified search library and updates the associated self-registered face libraries.
 //
 // @param request - AlterSearchLibRequest
 //
@@ -855,7 +855,7 @@ func (client *Client) AlterSearchLibWithContext(ctx context.Context, request *Al
 
 // Summary:
 //
-// Ingests multiple assets for VOD packaging.
+// Creates multiple VOD packaging assets.
 //
 // @param tmpReq - BatchCreateVodPackagingAssetRequest
 //
@@ -909,7 +909,7 @@ func (client *Client) BatchCreateVodPackagingAssetWithContext(ctx context.Contex
 
 // Summary:
 //
-// Retrieves information about multiple media assets by specifying multiple mediaId values.
+// Retrieves the information of one or more media assets.
 //
 // @param request - BatchGetMediaInfosRequest
 //
@@ -961,7 +961,7 @@ func (client *Client) BatchGetMediaInfosWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Retrieves a batch of Yike AI Application Generation Tasks.
+// Retrieves multiple Yike AI application generation tasks.
 //
 // @param request - BatchGetYikeAIAppJobRequest
 //
@@ -1005,7 +1005,7 @@ func (client *Client) BatchGetYikeAIAppJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves information about multiple media assets in a batch.
+// Retrieves media asset information in batches.
 //
 // @param request - BatchGetYikeAssetMediaInfosRequest
 //
@@ -1049,13 +1049,13 @@ func (client *Client) BatchGetYikeAssetMediaInfosWithContext(ctx context.Context
 
 // Summary:
 //
-// Cancels a media fingerprint analysis job.
+// Cancels a DNA job.
 //
 // Description:
 //
-// - You can cancel a media fingerprint analysis job only if the job is in the Queuing state.
+// - This operation can only cancel jobs that are in the **Queued*	- state.
 //
-// - We recommend that you call the **UpdatePipeline*	- operation to set the status of the ApsaraVideo Media Processing (MPS) queue to Paused before you cancel a job. This suspends job scheduling in the MPS queue. After the job is canceled, you must set the status of the MPS queue back to Active so that the other jobs in the MPS queue can be scheduled.
+// - Set the pipeline status to Paused by calling the **UpdatePipeline*	- operation to pause job scheduling before you call this operation to cancel a job. After the job is canceled, set the pipeline status back to Active so that jobs in the pipeline can be scheduled and executed.
 //
 // @param request - CancelDNAJobRequest
 //
@@ -1115,7 +1115,7 @@ func (client *Client) CancelDNAJobWithContext(ctx context.Context, request *Canc
 
 // Summary:
 //
-// Cancels the favorite status of all media assets based on the specified list of media asset IDs.
+// Removes all media assets from favorites based on the specified list of media IDs.
 //
 // @param request - CancelFavoritePublicMediaRequest
 //
@@ -1207,7 +1207,7 @@ func (client *Client) CancelIProductionJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Clears the voiceprint associated with a voiceprint ID.
+// Purges the voiceprint corresponding to the voiceprint ID.
 //
 // @param request - ClearAIAgentVoiceprintRequest
 //
@@ -1255,11 +1255,11 @@ func (client *Client) ClearAIAgentVoiceprintWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Disables Source Failover for a MediaConnect flow.
+// Disables the dual-stream disaster recovery feature for a specified MediaConnect instance.
 //
 // Description:
 //
-// - If a flow has two sources, you cannot disable Source Failover. Delete one of them before this operation.
+// - If the instance has two inputs, you cannot disable dual-stream disaster recovery. You must delete one input before calling this operation.
 //
 // @param request - CloseMediaConnectFlowFailoverRequest
 //
@@ -1303,7 +1303,7 @@ func (client *Client) CloseMediaConnectFlowFailoverWithContext(ctx context.Conte
 
 // Summary:
 //
-// Stops the tagging and analysis process for a live stream media asset.
+// Closes the specified streaming media asset and stops subsequent tagging and analysis.
 //
 // @param request - CloseStreamToSearchLibRequest
 //
@@ -1599,13 +1599,13 @@ func (client *Client) CreateCustomTemplateWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Creates a voice cloning task to initialize the basic configuration information for the task.
+// Creates a voice cloning task to initialize and configure the basic information of the voice cloning task.
 //
 // Description:
 //
-// <props="china">- Voice cloning billing is divided into two dimensions: customization and usage. For more information, see [Voice cloning billing](~~2399891#section-gy3-80e-clt~~).
+// <props="china">- Voice cloning billing items are divided into two dimensions: customization and usage. For more information, see [Voice cloning billing](~~2399891#section-gy3-80e-clt~~).
 //
-// - To achieve entertainment-level effects, call this operation. When using it, you need to record 20 fixed script texts. The system extracts key voiceprint features, enabling quick and low-cost voice cloning customization.
+// - To achieve entertainment-level effects, you can call this operation. When using this operation, you need to record a fixed script of 20 sentences. The system extracts key voiceprint features to quickly and cost-effectively customize voice cloning.
 //
 // @param request - CreateCustomizedVoiceJobRequest
 //
@@ -1665,11 +1665,11 @@ func (client *Client) CreateCustomizedVoiceJobWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Use the CreateDNADB operation to create a DNA database.
+// Creates a DNA library.
 //
 // Description:
 //
-// By default, each user can create up to five DNA databases. To increase this limit, please [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?spm=a2c4g.11186623.0.0.645019b6Btnu4q). You can use the DeleteDNADB operation to delete DNA databases that you no longer need.
+// By default, each user can create up to 5 media fingerprint libraries. To increase the quota, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?spm=a2c4g.11186623.0.0.645019b6Btnu4q). You can call the DeleteDNADB operation to delete unused media fingerprint libraries.
 //
 // @param request - CreateDNADBRequest
 //
@@ -1737,13 +1737,13 @@ func (client *Client) CreateDNADBWithContext(ctx context.Context, request *Creat
 
 // Summary:
 //
-// Creates a cloud editing project. You can set the title, description, timeline, and project cover.
+// Creates a cloud editing project. You can set the title, description, timeline, and cover of the project.
 //
 // Description:
 //
-// - Billing is based on the duration of the output video produced by editing and compositing. For details, see [Video clip](https://help.aliyun.com/document_detail/2840899.html)<props="china"> and [Live editing](https://help.aliyun.com/document_detail/2840900.html). No fees are charged if the processing is failed.
+// - Billing is based on the duration of the produced video. For details, see [video clip](https://help.aliyun.com/document_detail/2840899.html)<props="china"> and [live streaming editing](https://help.aliyun.com/document_detail/2840900.html). If the processing failed, no fees are charged.
 //
-// - After you create an editing project, you can invoke [SubmitMediaProducingJob - Submit a media editing and compositing node](https://help.aliyun.com/document_detail/441147.html) to commit a media editing and compositing node. Invoke [SubmitLiveEditingJob - Submit a live editing node](https://help.aliyun.com/document_detail/441148.html) to commit a live editing node.
+// - After you create an editing project, you can invoke the [SubmitMediaProducingJob - commit a media editing and producing job](https://help.aliyun.com/document_detail/441147.html) operation to commit a media editing and producing node. You can also invoke the [SubmitLiveEditingJob - commit a live streaming editing node](https://help.aliyun.com/document_detail/441148.html) operation to commit a live streaming editing node.
 //
 // @param request - CreateEditingProjectRequest
 //
@@ -1829,7 +1829,7 @@ func (client *Client) CreateEditingProjectWithContext(ctx context.Context, reque
 //
 // Description:
 //
-// Call CreateHotwordLibrary API to create hotword library.
+// Calls the CreateHotwordLibrary operation to create a hotword library.
 //
 // @param tmpReq - CreateHotwordLibraryRequest
 //
@@ -1891,11 +1891,11 @@ func (client *Client) CreateHotwordLibraryWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Creates an IPC order with shared capacity at the account level.
+// Creates an IPC order to share capacity at the account level.
 //
 // Description:
 //
-// Before you call this operation, make sure you understand the [billing and pricing for the IPC product](https://help.aliyun.com/document_detail/3004591.html).
+// Before calling this operation, make sure that you fully understand the [billing methods and pricing of IPC](https://help.aliyun.com/document_detail/3004591.html).
 //
 // @param request - CreateIpcOrderRequest
 //
@@ -1947,21 +1947,21 @@ func (client *Client) CreateIpcOrderWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Generates a real-time video stream processing channel that supports the HLS protocol and automatically assigns endpoints and keys.
+// Creates a live video streaming channel that supports the HLS protocol and automatically assigns endpoints and credentials.
 //
 // Description:
 //
 // ## Operation description
 //
-// This operation creates a live video packaging service channel. Currently, only the HLS protocol is supported. The system automatically generates ingest endpoint addresses and the username and password required for authentication.
+// This operation creates a live video packaging service channel and currently supports the HLS protocol. The system automatically generates the ingest endpoint URLs and the username and password required for authentication.
 //
-// ### Before you begin
+// ### Precautions
 //
-// - Channel group names and channel names can contain only uppercase and lowercase letters, digits, underscores, and hyphens.
+// - The channel group name and channel name can only contain uppercase and lowercase letters, digits, underscores, and hyphens.
 //
-// - Currently, only `HLS` is supported as the protocol.
+// - Currently, only the `HLS` protocol is supported.
 //
-// - The segment duration must be between 1 and 30 seconds.
+// - The segment duration must be set to a value between 1 and 30 seconds.
 //
 // - The number of m3u8 segments must be between 2 and 100.
 //
@@ -2035,11 +2035,11 @@ func (client *Client) CreateLivePackageChannelWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Creates a live package channel group with a custom name and description.
+// Creates a channel group for the live packaging service with a custom name and description.
 //
 // Description:
 //
-// After you create a channel group, the assigned origin domain is returned.
+// Creates a channel group for the live packaging service. The assigned origin domain name is returned after the channel group is created.
 //
 // @param request - CreateLivePackageChannelGroupRequest
 //
@@ -2093,13 +2093,13 @@ func (client *Client) CreateLivePackageChannelGroupWithContext(ctx context.Conte
 
 // Summary:
 //
-// Adds an origin endpoint configuration for a live streaming channel. This operation supports HLS, HLS_CMAF, and DASH protocols and DRM encryption.
+// Creates an origin endpoint configuration for a live streaming channel, supporting HLS, HLS_CMAF, and DASH protocols and DRM encryption.
 //
 // Description:
 //
 // ## Operation description
 //
-// This operation allows you to create an origin endpoint for the live packaging service. The endpoint is used to configure back-to-origin settings, security policies (such as IP blacklists and whitelists and authorization codes), and time-shifting for a channel. Currently, only the HLS protocol is supported for playback. Before creating an origin endpoint, create a live packaging channel group and channel first. After the endpoint is created, the endpoint playback URL and other configuration details are returned.
+// This operation allows you to create an origin endpoint for a real-time packaging service. It is mainly used to configure the back-to-origin settings, security policy (such as IP blacklists and whitelists, and authorization codes), and time-shift features for a channel. Currently, only HLS protocol playback is supported. Before creating an origin endpoint, you must create a real-time packaging channel group and channel. After the endpoint is created, the endpoint playback URL and other configuration details are returned.
 //
 // @param tmpReq - CreateLivePackageOriginEndpointRequest
 //
@@ -2195,11 +2195,11 @@ func (client *Client) CreateLivePackageOriginEndpointWithContext(ctx context.Con
 
 // Summary:
 //
-// Creates a real-time recording template for submitting real-time recording tasks.
+// Creates a live recording template to facilitate the submission of live recording tasks.
 //
 // Description:
 //
-// Real-time recording requires a recording template. A recording template specifies the output format of recording files (m3u8, mp4, or flv), the recording file duration, and other information.
+// A recording template must be specified for live recording. The recording template allows you to configure information such as the output format of the recording file (m3u8, mp4, or flv) and the duration of the recording file.
 //
 // @param tmpReq - CreateLiveRecordTemplateRequest
 //
@@ -2309,7 +2309,7 @@ func (client *Client) CreateLiveSnapshotTemplateWithContext(ctx context.Context,
 
 // Summary:
 //
-// Creates a real-time transcoding template for submitting real-time transcoding tasks.
+// Creates a real-time transcoding template for submitting real-time transcoding jobs.
 //
 // Description:
 //
@@ -2371,13 +2371,13 @@ func (client *Client) CreateLiveTranscodeTemplateWithContext(ctx context.Context
 
 // Summary:
 //
-// Creates a MediaConnect flow.
+// Creates a MediaConnect flow instance.
 //
 // Description:
 //
-// - The flow names cannot be duplicated in the same region.
+// - The name of a flow must be unique within a region.
 //
-// - Take note of the returned flow ID. You may reference it in other API operations.
+// - The flow instance ID is returned in a successful response. Keep the ID secure.
 //
 // @param request - CreateMediaConnectFlowRequest
 //
@@ -2643,7 +2643,7 @@ func (client *Client) CreateMediaLiveInputSecurityGroupWithContext(ctx context.C
 
 // Summary:
 //
-// Creates a media processing pipeline for automated and batch processing of media files.
+// Creates a media processing pipeline to automate and batch process media files.
 //
 // @param request - CreatePipelineRequest
 //
@@ -2767,13 +2767,13 @@ func (client *Client) CreateProgramWithContext(ctx context.Context, request *Cre
 
 // Summary:
 //
-// Creates an entity to be recognized in a custom recognition library. The entity can be a landmark, object, logo, or person.
+// Creates a new entity to be recognized in a specified custom recognition library. You can use this operation to add custom recognition entities such as landmarks, objects, logos, and faces.
 //
 // Description:
 //
-// - This operation is supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
+// - This operation is currently supported in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions. Other regions are not supported.
 //
-// - Callable up to 50 times per second per account. Requests that exceed this limit are dropped and you may experience service interruptions. For more information, see [QPS limits](https://help.aliyun.com/zh/mps/developer-reference/qps-limits?spm=a2c4g.11186623.0.0.647e1081YGcerb).
+// - The queries per second (QPS) limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - CreateRecognitionEntityRequest
 //
@@ -2845,15 +2845,15 @@ func (client *Client) CreateRecognitionEntityWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a custom library to store the entity information for recognition.
+// Creates a custom recognition library to store entity information for recognition.
 //
 // Description:
 //
-// - This operation is supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
+// - This API operation is currently supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
 //
-// - Workflow for using a custom recognition library: Create a library, create a custom object entity within the library, register sample images for the entity, create an analysis template that uses your custom library, and then submit an analysis task using the template.
+// - Usage of a self-registered recognition library (using object as an example): Create a custom object library and a custom object entity. After the creation, register images for the custom object entity. After the registration, create Template A that includes the self-registered object library, use Template A to submit an analysis task, and then query the results.
 //
-// - Callable up to 50 times per second per account. Requests that exceed this limit are dropped and you may experience service interruptions. For more information, see [QPS limits](https://help.aliyun.com/zh/mps/developer-reference/qps-limits?spm=a2c4g.11186623.0.0.647e1081YGcerb).
+// - The queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - CreateRecognitionLibRequest
 //
@@ -2921,13 +2921,13 @@ func (client *Client) CreateRecognitionLibWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Adds a sample image or a text label to a specific entity within a recognition library.
+// Adds recognition sample images or text labels to a specified custom entity for subsequent recognition and matching.
 //
 // Description:
 //
-// - This operation is supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
+// - This operation is currently supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
 //
-// - Callable up to 50 times per second per account. Requests that exceed this limit are dropped and you may experience service interruptions. For more information, see [QPS limits](https://help.aliyun.com/zh/mps/developer-reference/qps-limits?spm=a2c4g.11186623.0.0.647e1081YGcerb).
+// - The QPS limit per user for this operation is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - CreateRecognitionSampleRequest
 //
@@ -3003,11 +3003,11 @@ func (client *Client) CreateRecognitionSampleWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a search index in a search library. A search library can contain multiple search indexes of different types.
+// Creates a search index in a specified search library, supporting face, intelligent tag, and large model search indexes.
 //
 // Description:
 //
-// <props="china">Before using this operation, make sure that you fully understand the [billing](https://help.aliyun.com/document_detail/2840897.html) methods and pricing of intelligent retrieval.
+// <props="china">Before calling this operation, make sure that you fully understand the [billing methods and pricing of Intelligent Search](https://help.aliyun.com/document_detail/2840897.html).
 //
 // @param request - CreateSearchIndexRequest
 //
@@ -3063,7 +3063,7 @@ func (client *Client) CreateSearchIndexWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Creates a search media library. You can use the library to store media assets.
+// Creates a search library to manage media assets involved in searches. You can associate self-registered face libraries through search library configurations.
 //
 // @param request - CreateSearchLibRequest
 //
@@ -3223,7 +3223,7 @@ func (client *Client) CreateSourceLocationWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Registers a live stream as a media asset.
+// Registers a live stream as a streaming media asset in a specified search library and returns the media asset ID for subsequent operations such as adding tags, querying tags, or disabling the streaming media asset.
 //
 // @param request - CreateStreamToSearchLibRequest
 //
@@ -3609,7 +3609,7 @@ func (client *Client) CreateVodPackagingGroupWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves the upload credential for a media asset on Yike.
+// Retrieves the upload credentials for a media asset.
 //
 // @param request - CreateYikeAssetUploadRequest
 //
@@ -4177,7 +4177,7 @@ func (client *Client) DeleteCustomizedVoiceJobWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Deletes a media fingerprint library.
+// Deletes a DNA library.
 //
 // @param request - DeleteDNADBRequest
 //
@@ -4237,7 +4237,7 @@ func (client *Client) DeleteDNADBWithContext(ctx context.Context, request *Delet
 
 // Summary:
 //
-// Deletes files from a media fingerprint library.
+// Deletes DNA files by calling DeleteDNAFiles.
 //
 // @param request - DeleteDNAFilesRequest
 //
@@ -4705,7 +4705,7 @@ func (client *Client) DeleteLiveRecordTemplateWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Deletes live snapshot files. You can choose to delete only the records or delete both the records and the original OSS files.
+// Deletes live snapshot files. You can choose to delete only the records or both the records and the original OSS files.
 //
 // @param tmpReq - DeleteLiveSnapshotFilesRequest
 //
@@ -4807,7 +4807,7 @@ func (client *Client) DeleteLiveSnapshotTemplateWithContext(ctx context.Context,
 
 // Summary:
 //
-// Delete the specified real-time transcoding job.
+// Deletes a specified real-time transcoding task.
 //
 // @param request - DeleteLiveTranscodeJobRequest
 //
@@ -4895,15 +4895,15 @@ func (client *Client) DeleteLiveTranscodeTemplateWithContext(ctx context.Context
 
 // Summary:
 //
-// Deletes a MediaConnect flow.
+// Deletes a MediaConnect instance by instance ID.
 //
 // Description:
 //
-// - When the specified flow ID is not available, an error code is returned.
+// - If the specified flow instance ID does not exist, the API operation returns an error.
 //
-// - When a flow is deleted, its source and outputs are also deleted.
+// - When a flow instance is deleted, the inputs and outputs associated with the flow are also deleted.
 //
-// - When a flow is in the online state, it cannot be deleted.
+// - You cannot delete a flow instance that is in the online state.
 //
 // @param request - DeleteMediaConnectFlowRequest
 //
@@ -4947,15 +4947,15 @@ func (client *Client) DeleteMediaConnectFlowWithContext(ctx context.Context, req
 
 // Summary:
 //
-// # Delete the input of a specific MediaConnect instance
+// Deletes an input of a MediaConnect instance.
 //
 // Description:
 //
-// - If the provided Flow instance ID does not exist, the interface will return an error.
+// - If the specified flow instance ID does not exist, the API returns a fault.
 //
-// - When the Flow instance status is online, the input cannot be deleted.
+// - You cannot delete an input when the flow instance status is online.
 //
-// - Only after all outputs under the Flow instance have been deleted can the input be deleted.
+// - You can delete an input only after all outputs of the flow instance are deleted.
 //
 // @param request - DeleteMediaConnectFlowInputRequest
 //
@@ -5003,13 +5003,13 @@ func (client *Client) DeleteMediaConnectFlowInputWithContext(ctx context.Context
 
 // Summary:
 //
-// Deletes an output of a MediaConnect flow.
+// Deletes an output of a MediaConnect flow instance.
 //
 // Description:
 //
-// - When the specified flow ID is not available, an error code is returned.
+// - If the specified flow instance ID does not exist, the API operation returns a fault.
 //
-// - When a flow is in the online state, its outputs cannot be deleted.
+// - You cannot delete an output when the instance status of the flow is online.
 //
 // @param request - DeleteMediaConnectFlowOutputRequest
 //
@@ -5057,7 +5057,7 @@ func (client *Client) DeleteMediaConnectFlowOutputWithContext(ctx context.Contex
 
 // Summary:
 //
-// Delete the specified media asset from the search library.
+// Deletes a media asset record from a specified search library by using the search library name and the media asset ID.
 //
 // @param request - DeleteMediaFromSearchLibRequest
 //
@@ -5113,7 +5113,7 @@ func (client *Client) DeleteMediaFromSearchLibWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Deletes multiple media assets at a time. You can delete at most 20 media assets at a time. If MediaIds is specified, it is preferentially used. If MediaIds is empty, InputURLs must be specified.
+// Deletes media asset information in batches. A maximum of 20 media assets can be deleted at a time. If MediaIds is not empty, MediaIds takes precedence. If MediaIds is empty, InputURLs must not be empty.
 //
 // @param request - DeleteMediaInfosRequest
 //
@@ -5591,13 +5591,13 @@ func (client *Client) DeleteRecognitionEntityWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Deletes a custom recognition library, including all entities and samples within it.
+// Deletes a specified custom recognition library, including all entities and sample data in the library.
 //
 // Description:
 //
-// - This operation is supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
+// - This operation is currently supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
 //
-// - Callable up to 50 times per second per account. Requests that exceed this limit are dropped and you may experience service interruptions. For more information, see [QPS limits](https://help.aliyun.com/zh/mps/developer-reference/qps-limits?spm=a2c4g.11186623.0.0.647e1081YGcerb).
+// - The queries per second (QPS) limit per user for this operation is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - DeleteRecognitionLibRequest
 //
@@ -5739,7 +5739,7 @@ func (client *Client) DeleteRecognitionSampleWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Deletes intelligent jobs based on job IDs.
+// Deletes an intelligent production job by job ID.
 //
 // @param request - DeleteSmartJobRequest
 //
@@ -5840,6 +5840,10 @@ func (client *Client) DeleteSourceWithContext(ctx context.Context, request *Dele
 // Summary:
 //
 // Deletes a source location.
+//
+// Description:
+//
+// Calls the DeleteSourceLocation operation to delete a source location.
 //
 // @param request - DeleteSourceLocationRequest
 //
@@ -5979,7 +5983,7 @@ func (client *Client) DeleteVodPackagingAssetWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Deletes a VOD packaging configuration.
+// Deletes the VOD packaging configuration.
 //
 // @param request - DeleteVodPackagingConfigurationRequest
 //
@@ -6115,13 +6119,13 @@ func (client *Client) DeleteYikeAssetMediaInfosWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Retrieves information about a specified AI agent instance.
+// Queries an instance.
 //
 // Description:
 //
-// - **Description**: Retrieves detailed information for a specific AI agent instance.
+// - **Feature description**: This operation queries the details of a specified agent instance.
 //
-// - **Use cases**: Use this operation to monitor or analyze the performance of an AI agent during a call, or to debug its configuration.
+// - **Scenarios**: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.
 //
 // @param request - DescribeAIAgentInstanceRequest
 //
@@ -6165,7 +6169,7 @@ func (client *Client) DescribeAIAgentInstanceWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the usage statistics of Intelligent Media Services (IMS) on video-on-demand (VOD) editing. The maximum query range is 31 days. You can query data within the last 90 days.
+// Queries the usage of IMS VOD video editing. The maximum query range is 31 days, and you can query data from up to 90 days ago.
 //
 // @param request - DescribeMeterImsEditUsageRequest
 //
@@ -6221,7 +6225,7 @@ func (client *Client) DescribeMeterImsEditUsageWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the usage statistics of Intelligent Media Services (IMS) on ultra high definition (UHD) transcoding of ApsaraVideo Media Processing (MPS). The maximum query range is 31 days. You can query data within the last 90 days.
+// Queries the metering data for MPS UHD transcoding in IMS. The maximum query time range is 31 days, and data from up to 90 days ago can be queried.
 //
 // @param request - DescribeMeterImsMediaConvertUHDUsageRequest
 //
@@ -6277,7 +6281,7 @@ func (client *Client) DescribeMeterImsMediaConvertUHDUsageWithContext(ctx contex
 
 // Summary:
 //
-// Queries the usage statistics of Intelligent Media Services (IMS) on video-on-demand (VOD) transcoding. The maximum query range is 31 days. You can query data within the last 90 days.
+// Queries the metering data for video-on-demand (VOD) transcoding in Intelligent Media Services (IMS). The maximum query range is 31 days, and you can query data from up to 90 days ago.
 //
 // @param request - DescribeMeterImsMediaConvertUsageRequest
 //
@@ -6333,7 +6337,7 @@ func (client *Client) DescribeMeterImsMediaConvertUsageWithContext(ctx context.C
 
 // Summary:
 //
-// Queries the usage statistics of Intelligent Media Services (IMS) on AI processing of ApsaraVideo Media Processing (MPS). The maximum query range is 31 days. You can query data within the last 90 days.
+// Queries the MPS-AI usage in IMS. The maximum query range is 31 days, and data from up to 90 days ago can be queried.
 //
 // @param request - DescribeMeterImsMpsAiUsageRequest
 //
@@ -6441,11 +6445,11 @@ func (client *Client) DescribeMeterImsSummaryWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves the event callback configuration for a specified AIAgent.
+// Retrieves the event callback settings of a specified agent.
 //
 // Description:
 //
-// Retrieves the event callback configuration for a specified AIAgent.
+// *Feature description**: This operation queries the event callback configuration details of a specified agent.
 //
 // @param request - DescribeNotifyConfigRequest
 //
@@ -6565,7 +6569,7 @@ func (client *Client) DescribePlayListWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Retrieves information about an RTC Robot Instance.
+// Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.
 //
 // @param request - DescribeRtcRobotInstanceRequest
 //
@@ -6609,7 +6613,7 @@ func (client *Client) DescribeRtcRobotInstanceWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Checks whether the reading of users has issues, such as noticeable pronunciation errors or background noise. After the audio is checked on the cloud, the qualified audio is temporarily stored on the cloud for subsequent training. Do not skip this step.
+// Checks whether the user\\"s reading contains obvious pronunciation errors or background noise. After the audio check is completed, qualified audio files are temporarily stored in the cloud for subsequent voice training. Do not skip this step.
 //
 // @param request - DetectAudioForCustomizedVoiceJobRequest
 //
@@ -6661,7 +6665,7 @@ func (client *Client) DetectAudioForCustomizedVoiceJobWithContext(ctx context.Co
 
 // Summary:
 //
-// Deletes a search index. After you delete a search index, the existing index data is cleared and index-based analysis, storage, and query are not supported for subsequent media assets.
+// Deletes a specific type of index and its existing index data in a specified search library. After the deletion, newly added media assets are no longer analyzed, stored, or searched by using this type of index.
 //
 // @param request - DropSearchIndexRequest
 //
@@ -6709,7 +6713,7 @@ func (client *Client) DropSearchIndexWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Deletes a search library and all media assets in the library.
+// Deletes a specified search library and its media assets.
 //
 // @param request - DropSearchLibRequest
 //
@@ -6753,7 +6757,7 @@ func (client *Client) DropSearchLibWithContext(ctx context.Context, request *Dro
 
 // Summary:
 //
-// Disables an output of a MediaConnect flow. When disabled, the output retains its configuration, but no live stream is delivered to the destination.
+// Disables an output of a MediaConnect instance. After the output is disabled, its configuration is retained, but the live stream signal is no longer transmitted.
 //
 // @param request - ForbidMediaConnectFlowOutputRequest
 //
@@ -6801,7 +6805,7 @@ func (client *Client) ForbidMediaConnectFlowOutputWithContext(ctx context.Contex
 
 // Summary:
 //
-// Transfer the call to the target phone number.
+// Transfers an active call to a destination phone number.
 //
 // @param request - ForwardAIAgentCallRequest
 //
@@ -6861,15 +6865,13 @@ func (client *Client) ForwardAIAgentCallWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Creates an agent instance and returns the channel, username, and token to join the channel.
+// Creates an agent instance and returns the channel where the agent is located, the username in the channel, and the token required to join the channel.
 //
 // Description:
 //
-// This API creates an agent instance using the specified AI agent ID (AIAgentId). You can use the information in the response to join the corresponding channel and start a session with the agent.
+// Creates an agent instance based on the specified AI agent ID (AIAgentId). You can use the information in the API response to join the corresponding room and converse with the agent.
 //
-//	Notice:
-//
-// Ensure that the specified AI agent ID is valid and configure optional parameters as needed.
+//	Notice: Ensure that the provided AI agent ID is valid and configure optional parameters based on common scenarios.
 //
 // @param tmpReq - GenerateAIAgentCallRequest
 //
@@ -7099,7 +7101,7 @@ func (client *Client) GetAIWorkflowTaskWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Obtains details of an ad insertion configuration.
+// Retrieves the ad insertion configuration.
 //
 // @param request - GetAdInsertionRequest
 //
@@ -7293,7 +7295,7 @@ func (client *Client) GetAiRtcLicenseInfoListWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the information about a trained digital human.
+// Queries the details of a specified digital human that has been successfully trained.
 //
 // @param request - GetAvatarRequest
 //
@@ -7337,7 +7339,7 @@ func (client *Client) GetAvatarWithContext(ctx context.Context, request *GetAvat
 
 // Summary:
 //
-// Queries the information about a digital human training job.
+// Queries the details of a single digital human task.
 //
 // @param request - GetAvatarTrainingJobRequest
 //
@@ -7381,7 +7383,7 @@ func (client *Client) GetAvatarTrainingJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Obtain detailed information about batch Intelligent One-Click Video Editing jobs, including the input parameters, job status, and the IDs and URLs of the generated media assets. This API supports querying job data from the past year only.
+// Queries the details of batch intelligent one-click video production jobs, including the input parameters, task status, and the IDs and URLs of the produced media assets. This operation supports querying only task data from the past year.
 //
 // @param request - GetBatchMediaProducingJobRequest
 //
@@ -7489,7 +7491,11 @@ func (client *Client) GetCategoriesWithContext(ctx context.Context, request *Get
 
 // Summary:
 //
-// Gets information about a channel in MediaWeaver.
+// Retrieves a channel.
+//
+// Description:
+//
+// Calls the GetChannel operation to retrieve and assemble channel information.
 //
 // @param request - GetChannelRequest
 //
@@ -7533,19 +7539,19 @@ func (client *Client) GetChannelWithContext(ctx context.Context, request *GetCha
 
 // Summary:
 //
-// Gets details of a custom media processing template.
+// Queries the details of a custom media processing template.
 //
 // Description:
 //
-// This operation gets the details of a custom template by its ID or the details of a default template. If you provide a `TemplateId`, the operation ignores other parameters and returns the details for that template. If you omit `TemplateId`, you must specify the `Type` parameter to get the corresponding default template.
+// This operation queries the information about a template with a specified ID based on TemplateId, or queries the information about the default template. If TemplateId is not empty, other parameters are ignored and the information about the template with the specified TemplateId is queried. If TemplateId is empty, the default template of the user is queried based on other parameters. In this case, Type is required.
 //
-// Template type (`Type`):
+// templatetype (Type):
 //
-// 1. 1: transcoding template
+// 1. 1: Transcoding template
 //
-// 2. 2: snapshot template
+// 2. 2: Snapshot template
 //
-// 3. 3: Animated GIF template
+// 3. 3: Animated image template
 //
 // 4. 4: Image watermark template
 //
@@ -7553,33 +7559,33 @@ func (client *Client) GetChannelWithContext(ctx context.Context, request *GetCha
 //
 // 6. 6: Subtitle template
 //
-// 7. 7: AI content moderation template
+// 7. 7: AI content moderation
 //
-// 8. 8: AI smart cover template
+// 8. 8: AI smart cover
 //
-// 9. 9: AI smart erase template
+// 9. 9: AI smart erasure
 //
-// Transcoding template subtype (`Subtype`):
+// Subtype of the transcoding template (Subtype):
 //
-// 1. 1: Normal (Normal)
+// 1. 1: Normal transcoding template (Normal)
 //
-// 2. 2: Audio transcoding (AudioTranscode)
+// 2. 2: Audio transcoding template (AudioTranscode)
 //
-// 3. 3: remuxing (Remux)
+// 3. 3: Remuxing (Remux)
 //
 // 4. 4: Narrowband HD 1.0 (NarrowBandV1)
 //
 // 5. 5: Narrowband HD 2.0 (NarrowBandV2)
 //
-// Snapshot template subtype (`Subtype`):
+// Subtype of the snapshot template (Subtype):
 //
-// 1. 1: Static screenshot (Normal)
+// 1. 1: Normal snapshot/Static snapshot (Normal)
 //
-// 2. 2: sprite (Sprite)
+// 2. 2: Sprite snapshot (Sprite)
 //
-// 3. 3: WebVTT screenshot (WebVtt)
+// 3. 3: WebVTT snapshot (WebVtt)
 //
-// AI content moderation template subtype (`Subtype`):
+// Subtype of the AI content moderation template (Subtype):
 //
 // 1. 1: Video moderation (Video)
 //
@@ -7587,11 +7593,11 @@ func (client *Client) GetChannelWithContext(ctx context.Context, request *GetCha
 //
 // 3. 3: Image moderation (Image)
 //
-// AI smart erase template subtype (`Subtype`):
+// Subtype of the AI smart erasure template (Subtype):
 //
-// 1. 1: Logo removal (VideoDelogo)
+// 1. 1: Icon erasure (VideoDelogo)
 //
-// 2. 2: Subtitle removal (VideoDetext)
+// 2. 2: Subtitle erasure (VideoDetext)
 //
 // @param request - GetCustomTemplateRequest
 //
@@ -7643,7 +7649,7 @@ func (client *Client) GetCustomTemplateWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the information about a personalized human voice.
+// Queries the details of a specific customized voice.
 //
 // @param request - GetCustomizedVoiceRequest
 //
@@ -7687,7 +7693,7 @@ func (client *Client) GetCustomizedVoiceWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the information about a human voice cloning job.
+// Queries a single voice cloning task.
 //
 // @param request - GetCustomizedVoiceJobRequest
 //
@@ -7731,7 +7737,7 @@ func (client *Client) GetCustomizedVoiceJobWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the text to be read and sample audio for training a personalized human voice.
+// Retrieves the text and sample audio required to train a personalized voice.
 //
 // @param request - GetDemonstrationForCustomizedVoiceJobRequest
 //
@@ -7775,7 +7781,7 @@ func (client *Client) GetDemonstrationForCustomizedVoiceJobWithContext(ctx conte
 
 // Summary:
 //
-// Queries the information about an image animation job.
+// Queries the details of a dynamic image task.
 //
 // @param request - GetDynamicImageJobRequest
 //
@@ -7819,7 +7825,7 @@ func (client *Client) GetDynamicImageJobWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the information about an online editing project.
+// Queries the details of a single cloud editing project.
 //
 // @param request - GetEditingProjectRequest
 //
@@ -7867,7 +7873,7 @@ func (client *Client) GetEditingProjectWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Retrieve all media assets bound to the current editing project.
+// Retrieves all media assets associated with the current project.
 //
 // @param request - GetEditingProjectMaterialsRequest
 //
@@ -7911,13 +7917,13 @@ func (client *Client) GetEditingProjectMaterialsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the information about a specified hotword library based on the ID.
+// Queries the hotword library.
 //
 // Description:
 //
-// ##
+// ## Request description
 //
-// Retrieve details of a specified hotword library based on the ID, including the library name, description, and content and attributes of all hotwords in it.
+// Provide a library ID to retrieve the details of the hotword library, including the library name, description, and all hotwords with their properties. This operation is primarily used to manage and view the content of existing hotword libraries.
 //
 // @param request - GetHotwordLibraryRequest
 //
@@ -7961,7 +7967,7 @@ func (client *Client) GetHotwordLibraryWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Obtain IPC device information.
+// Retrieves IPC device information.
 //
 // @param request - GetIpcDeviceInfoRequest
 //
@@ -8125,13 +8131,13 @@ func (client *Client) GetLiveEditingJobWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Gets details about a live package channel.
+// Queries the details of the real-time packaging configuration for a specified channel.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Request description
 //
-// This API operation allows you to query the details of a live package channel, including the creation time, description, ingest endpoint, protocol, number of segments, and segment duration.
+// You can use this API to query the details of a real-time packaging channel under a specified channel, including but not limited to the channel creation time, description, ingest endpoints, protocol, segment count, and segment duration.
 //
 // @param request - GetLivePackageChannelRequest
 //
@@ -8179,13 +8185,13 @@ func (client *Client) GetLivePackageChannelWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Gets details about a live package channel group by name.
+// Retrieves the details of a live packaging channel group by group name.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-// Gets details about a specific channel group, including its name, description, origin domain, and creation and last modification timestamps.
+// This API operation queries the detailed configurations of a specified channel group, including the channel group name, description, origin domain name, and the creation and last modification timestamps.
 //
 // @param request - GetLivePackageChannelGroupRequest
 //
@@ -8229,7 +8235,7 @@ func (client *Client) GetLivePackageChannelGroupWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the details of the real-time stream packaging origin server configuration for a specified channel.
+// Queries the details of the live stream packaging origin server configuration for a specified channel.
 //
 // Description:
 //
@@ -8285,7 +8291,7 @@ func (client *Client) GetLivePackageOriginEndpointWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the information about a live stream recording job.
+// Retrieves the details of a single live recording job.
 //
 // @param request - GetLiveRecordJobRequest
 //
@@ -8325,7 +8331,7 @@ func (client *Client) GetLiveRecordJobWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the information about a live stream recording template or a snapshot of the template.
+// Retrieves the details of a live recording template or a task template snapshot.
 //
 // @param request - GetLiveRecordTemplateRequest
 //
@@ -8365,7 +8371,7 @@ func (client *Client) GetLiveRecordTemplateWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the information a live stream snapshot job.
+// Retrieves a single live snapshot job.
 //
 // @param request - GetLiveSnapshotJobRequest
 //
@@ -8405,7 +8411,7 @@ func (client *Client) GetLiveSnapshotJobWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the information about a live stream snapshot template.
+// Retrieves a single live snapshot template.
 //
 // @param request - GetLiveSnapshotTemplateRequest
 //
@@ -8445,7 +8451,7 @@ func (client *Client) GetLiveSnapshotTemplateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the information about a live stream transcoding job.
+// Retrieves a single live transcoding job.
 //
 // @param request - GetLiveTranscodeJobRequest
 //
@@ -8533,13 +8539,13 @@ func (client *Client) GetLiveTranscodeTemplateWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves the details of a MediaConnect Flow instance.
+// Retrieves the details of a MediaConnect flow based on the instance ID.
 //
 // Description:
 //
-// - This operation returns an error if the specified `FlowId` does not exist.
+// - If the specified flow instance ID does not exist, the API returns an error.
 //
-// - The `StartTime` in the response is valid only when the flow status is `online`.
+// - The StartTime returned by the API is valid only when the flow status is online.
 //
 // @param request - GetMediaConnectFlowRequest
 //
@@ -8583,7 +8589,7 @@ func (client *Client) GetMediaConnectFlowWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves the names of all outputs for a MediaConnect flow.
+// Retrieves the names of all outputs for a MediaConnect instance.
 //
 // @param request - GetMediaConnectFlowAllOutputNameRequest
 //
@@ -8631,7 +8637,7 @@ func (client *Client) GetMediaConnectFlowAllOutputNameWithContext(ctx context.Co
 //
 // Description:
 //
-// - If the specified Flow instance ID does not exist, the API returns an error.
+// - If the specified flow instance ID does not exist, the API returns an error.
 //
 // @param request - GetMediaConnectFlowInputRequest
 //
@@ -8679,11 +8685,11 @@ func (client *Client) GetMediaConnectFlowInputWithContext(ctx context.Context, r
 
 // Summary:
 //
-// # Retrieve detailed information of a specific output based on outputName
+// Retrieves the details of a specific output based on the output name.
 //
 // Description:
 //
-// - When the provided Flow instance ID does not exist, the interface will return an error.
+// - If the specified flow instance ID does not exist, the API returns an error.
 //
 // @param request - GetMediaConnectFlowOutputRequest
 //
@@ -8731,7 +8737,7 @@ func (client *Client) GetMediaConnectFlowOutputWithContext(ctx context.Context, 
 
 // Summary:
 //
-// # MediaConvert task details
+// Retrieves the details of a MediaConvert job.
 //
 // @param request - GetMediaConvertJobRequest
 //
@@ -8775,11 +8781,11 @@ func (client *Client) GetMediaConvertJobWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Retrieves media asset information based on an IMS mediaId or media asset InputURL.
+// Retrieves media asset information based on the IMS media ID or the input URL of the media asset.
 //
 // Description:
 //
-// If MediaId is not empty, MediaId takes priority. If MediaId is empty, InputURL must be non-empty.
+// If MediaId is not empty, it takes precedence. If MediaId is empty, InputURL must be specified.
 //
 // @param request - GetMediaInfoRequest
 //
@@ -8839,7 +8845,7 @@ func (client *Client) GetMediaInfoWithContext(ctx context.Context, request *GetM
 
 // Summary:
 //
-// Queries the information about a media information analysis job.
+// Queries media information.
 //
 // @param request - GetMediaInfoJobRequest
 //
@@ -9035,7 +9041,7 @@ func (client *Client) GetMediaLiveInputSecurityGroupWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the information about marks based on mark IDs.
+// Retrieves the media asset mark information based on the specified mark IDs.
 //
 // @param request - GetMediaMarksRequest
 //
@@ -9083,13 +9089,13 @@ func (client *Client) GetMediaMarksWithContext(ctx context.Context, request *Get
 
 // Summary:
 //
-// Retrieves the details of a media producing job, including the job status, timeline, template, and data.
+// Queries the details of a video editing and producing job, including the task status, timeline, template, and data of the job.
 //
 // Description:
 //
 // ### Limits
 //
-// This operation only supports querying media producing node data from the last year.
+// This operation supports querying editing task data only for the last three months.
 //
 // @param request - GetMediaProducingJobRequest
 //
@@ -9221,7 +9227,7 @@ func (client *Client) GetPipelineWithContext(ctx context.Context, request *GetPi
 
 // Summary:
 //
-// Obtains the playback URL of a media file (video or audio) by audio or video ID. After integrating the Alibaba Cloud Player SDK (for URL-based playback) or a third-party player, you can use the URL for audio and video playback.
+// Retrieves the playback URL of a media file, such as a video or an audio file, by using the media ID. After you integrate the ApsaraVideo Player SDK for URL-based playback or a third-party player, you can use the URL to play the media file.
 //
 // @param request - GetPlayInfoRequest
 //
@@ -9321,7 +9327,7 @@ func (client *Client) GetProgramWithContext(ctx context.Context, request *GetPro
 
 // Summary:
 //
-// Queries the information about a project export task.
+// Queries the details of a project export task.
 //
 // @param request - GetProjectExportJobRequest
 //
@@ -9365,7 +9371,7 @@ func (client *Client) GetProjectExportJobWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Obtain and return media asset information based on the mediaId of an ICE public copyright media asset. The URL returned by the API is a preview or audition address for the copyright media asset. The official material will be used during synthesis.
+// Retrieves the information about an ICE public copyrighted media asset based on the media asset ID. The URL returned by the API operation is the preview or trial playback address of the copyrighted media asset, and the official material is used during production.
 //
 // @param request - GetPublicMediaInfoRequest
 //
@@ -9409,7 +9415,7 @@ func (client *Client) GetPublicMediaInfoWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Retrieves the information and execution result for a smart task by task ID. This API only supports querying editing tasks from the past year.
+// Retrieves the task result of a smart node. You can obtain the smart node information and execute result based on the node ID. This operation only supports querying editing node data from the past year.
 //
 // @param request - GetSmartHandleJobRequest
 //
@@ -9453,7 +9459,7 @@ func (client *Client) GetSmartHandleJobWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the information about a snapshot job.
+// Queries the details of a snapshot job.
 //
 // @param request - GetSnapshotJobRequest
 //
@@ -9653,7 +9659,7 @@ func (client *Client) GetSourceLocationWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Obtains storage configurations.
+// Retrieves a list of storage configurations.
 //
 // @param request - GetStorageListRequest
 //
@@ -9705,7 +9711,7 @@ func (client *Client) GetStorageListWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Retrieves tags of a live stream media asset.
+// Queries the tagging records of a specified streaming media asset. You can filter the records by tagging start time, sort the records by time, and paginate the results.
 //
 // @param request - GetStreamTagListRequest
 //
@@ -9781,7 +9787,7 @@ func (client *Client) GetStreamTagListWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the information about a system template.
+// Retrieves the details of a single system preset template.
 //
 // @param request - GetSystemTemplateRequest
 //
@@ -9825,15 +9831,15 @@ func (client *Client) GetSystemTemplateWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the information about a template based on the template ID. Query the information about an advanced template if the template is in the Available state.
+// Retrieves the information about a template based on the template ID. Advanced templates require a longer parsing time. When the template type is advanced, it can be used once the Status is Available.
 //
 // Description:
 //
-// A template is an encapsulation of the timeline of a media editing and production job. You can define a common timeline as a template. When you have the same requirements, you need to only specify key parameters and materials to produce videos.
+// The template factory encapsulates the editing and synthesis timeline. You can define commonly used timelines as templates. When similar requirements arise, you only need to pass key parameters and media assets to produce videos.
 //
-// - For more information about how to use a regular template, see [Create and use a regular template](https://help.aliyun.com/document_detail/445399.html).
+// - To use standard templates, refer to [Quick start for standard templates](https://help.aliyun.com/document_detail/445399.html).
 //
-// - For more information about how to use an advanced template, see [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+// - To use advanced templates, refer to [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
 //
 // @param request - GetTemplateRequest
 //
@@ -9973,9 +9979,7 @@ func (client *Client) GetTemplateParamsWithContext(ctx context.Context, request 
 //
 // Description:
 //
-// <props="intl">
-//
-// This API is deprecated. Call [GetMediaConvertJob – Query media transcoding jobs](https://help.aliyun.com/document_detail/2867675.html) instead.
+// <props="intl">This API operation will be deprecated soon. Call [GetMediaConvertJob - Query a media transcoding job](https://help.aliyun.com/document_detail/2867675.html).
 //
 // @param request - GetTranscodeJobRequest
 //
@@ -10073,11 +10077,11 @@ func (client *Client) GetUrlUploadInfosWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Gets information about video and audio files.
+// Queries a list of audio and video media assets based on conditions such as creation time, category, and video status, and supports sorting and paging.
 //
 // Description:
 //
-// Get information about up to the first 5,000 audio and video files based on the filter condition, such as the status or category ID of the file. We recommend that you set the StartTime and EndTime parameters to narrow down the time range and perform multiple queries to obtain data.
+// This operation retrieves up to 5,000 audio and video files that meet specified filter conditions, such as video status and category ID. Specify StartTime and EndTime to retrieve data in batches.
 //
 // @param request - GetVideoListRequest
 //
@@ -10145,7 +10149,7 @@ func (client *Client) GetVideoListWithContext(ctx context.Context, request *GetV
 
 // Summary:
 //
-// Queries a VOD packaging asset.
+// Queries VOD packaging assets.
 //
 // @param request - GetVodPackagingAssetRequest
 //
@@ -10189,7 +10193,7 @@ func (client *Client) GetVodPackagingAssetWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a packaging configuration.
+// Queries the packaging template configuration.
 //
 // @param request - GetVodPackagingConfigurationRequest
 //
@@ -10277,7 +10281,7 @@ func (client *Client) GetVodPackagingGroupWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the information about a workflow task by task ID, including the workflow ID and the status and result of the task. You can query only the workflow task data of the last year.
+// Queries a workflow task by task ID, including the workflow ID, workflow task status, and workflow task result. This operation only supports querying workflow task data from the past year.
 //
 // @param request - GetWorkflowTaskRequest
 //
@@ -10321,7 +10325,7 @@ func (client *Client) GetWorkflowTaskWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Retrieves the task result of an AI application.
+// Retrieves an AI application task.
 //
 // @param request - GetYikeAIAppJobRequest
 //
@@ -10453,7 +10457,7 @@ func (client *Client) GetYikeStoryboardJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Gets information about a Yike sub-account.
+// Retrieves the information of a Yike RAM user.
 //
 // @param request - GetYikeUserRequest
 //
@@ -10541,13 +10545,13 @@ func (client *Client) GetYikeUserCreditWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Insert a media asset into the search library.
+// Adds a video, audio, or image to a specified search library, and supports configuring the media asset ID, basic information, and business group. The returned media asset ID can be used to query indexing tasks or perform subsequent operations on the media asset.
 //
 // Description:
 //
-// ### Prerequisites
+// ### Before you begin
 //
-// Before inserting a media asset into the search library, you must call the [CreateSearchLib](https://help.aliyun.com/document_detail/2584454.html) API to create the search library.
+// Before you insert a media asset into a search library, you must call the [CreateSearchLib](https://help.aliyun.com/document_detail/2584454.html) operation to create the search library.
 //
 // @param request - InsertMediaToSearchLibRequest
 //
@@ -10615,7 +10619,7 @@ func (client *Client) InsertMediaToSearchLibWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Returns the session history.
+// Lists the history of a session.
 //
 // @param request - ListAIAgentDialoguesRequest
 //
@@ -10683,13 +10687,13 @@ func (client *Client) ListAIAgentDialoguesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the list of AI agent instances. You can retrieve all instances or filter by specified conditions.
+// Queries a list of AI agent instances. You can retrieve all agent instances or those that meet specified conditions.
 //
 // Description:
 //
-// This operation allows you to query the list of AI agent instances based on the specified agent ID (`AIAgentId`), along with optional parameters such as time range (`StartTime` and `EndTime`), page size (`PageSize`), and page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and download URL for conversation call logs of each instance.
+// Queries a list of AI agent instances based on a specified agent ID (`AIAgentId`), an optional time range (`StartTime` and `EndTime`), page size (`PageSize`), and page number (`PageNumber`). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.
 //
-//	Notice: Default values for pagination parameters: PageSize is 10, PageNumber is 1.
+//	Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice>
 //
 // @param request - ListAIAgentInstanceRequest
 //
@@ -10749,11 +10753,11 @@ func (client *Client) ListAIAgentInstanceWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// List user phone resources API.
+// Lists phone number resources of a user.
 //
 // Description:
 //
-// This API allows a User to query phone resources based on the number of records per page (`PageSize`) and the current page number (`PageNumber`). The Return Result includes phone numbers and their corresponding status.
+// This operation allows you to query user phone number resources by specifying the number of records per page (PageSize) and the current page number (PageNumber). The response includes phone numbers and their corresponding statuses.
 //
 // @param request - ListAIAgentPhoneNumberRequest
 //
@@ -10809,7 +10813,7 @@ func (client *Client) ListAIAgentPhoneNumberWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves a list of AI agent voiceprints.
+// Updates the callback configuration.
 //
 // @param request - ListAIAgentVoiceprintsRequest
 //
@@ -10865,7 +10869,7 @@ func (client *Client) ListAIAgentVoiceprintsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Obtains ad insertion configurations.
+// Retrieves a list of ad insertion configurations.
 //
 // @param request - ListAdInsertionsRequest
 //
@@ -10929,7 +10933,11 @@ func (client *Client) ListAdInsertionsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Lists alerts received in MediaWeaver.
+// Retrieves alert information.
+//
+// Description:
+//
+// Calls the ListAlerts operation to retrieve source alert information.
 //
 // @param request - ListAlertsRequest
 //
@@ -11001,7 +11009,7 @@ func (client *Client) ListAlertsWithContext(ctx context.Context, request *ListAl
 
 // Summary:
 //
-// Queries a list of tags of media assets in the public media library.
+// Lists all tags for media assets in the public material library.
 //
 // @param request - ListAllPublicMediaTagsRequest
 //
@@ -11049,7 +11057,7 @@ func (client *Client) ListAllPublicMediaTagsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries a list of digital human training jobs.
+// Queries the list of digital human training tasks under your account.
 //
 // @param request - ListAvatarTrainingJobsRequest
 //
@@ -11101,7 +11109,7 @@ func (client *Client) ListAvatarTrainingJobsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries a list of trained digital humans.
+// Queries the details of all successfully trained digital humans under your account.
 //
 // @param request - ListAvatarsRequest
 //
@@ -11153,7 +11161,7 @@ func (client *Client) ListAvatarsWithContext(ctx context.Context, request *ListA
 
 // Summary:
 //
-// Queries a list of quick video production jobs based on conditions such as the job type and state.
+// Lists one-click video production nodes that meet conditional requirements and supports conditional query based on node type, status, and other conditions.
 //
 // @param request - ListBatchMediaProducingJobsRequest
 //
@@ -11225,7 +11233,11 @@ func (client *Client) ListBatchMediaProducingJobsWithContext(ctx context.Context
 
 // Summary:
 //
-// Lists alerts for resources in a MediaWeaver channel.
+// Retrieves channel alerts.
+//
+// Description:
+//
+// Calls the ListChannelAlerts operation to retrieve the alert information of resources in a channel.
 //
 // @param request - ListChannelAlertsRequest
 //
@@ -11293,7 +11305,11 @@ func (client *Client) ListChannelAlertsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Lists MediaWeaver channels.
+// Lists the channels.
+//
+// Description:
+//
+// Calls the ListChannels operation to list and assemble channels.
 //
 // @param request - ListChannelsRequest
 //
@@ -11365,7 +11381,7 @@ func (client *Client) ListChannelsWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Retrieves a list of user-defined Video on Demand (VOD) media processing templates.
+// Retrieves a list of custom VOD media processing templates.
 //
 // @param request - ListCustomTemplatesRequest
 //
@@ -11433,7 +11449,7 @@ func (client *Client) ListCustomTemplatesWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries a list of human voice cloning jobs.
+// Lists all voice cloning training tasks for the current user.
 //
 // @param request - ListCustomizedVoiceJobsRequest
 //
@@ -11485,7 +11501,7 @@ func (client *Client) ListCustomizedVoiceJobsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries a list of personalized human voices.
+// Lists all personalized voices of the current user.
 //
 // @param request - ListCustomizedVoicesRequest
 //
@@ -11537,7 +11553,7 @@ func (client *Client) ListCustomizedVoicesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a list of media fingerprint libraries.
+// Queries media fingerprint libraries.
 //
 // @param request - ListDNADBRequest
 //
@@ -11597,11 +11613,11 @@ func (client *Client) ListDNADBWithContext(ctx context.Context, request *ListDNA
 
 // Summary:
 //
-// Lists files in a media fingerprint library.
+// Queries DNA files by calling ListDNAFiles.
 //
 // Description:
 //
-// Queries files in a media fingerprint library based on the library ID. The queried results can be paginated.
+// This operation queries the file list by DNA library ID and supports paging.
 //
 // @param request - ListDNAFilesRequest
 //
@@ -11669,7 +11685,7 @@ func (client *Client) ListDNAFilesWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries a list of image animation jobs.
+// Retrieves a list of animated image tasks.
 //
 // @param request - ListDynamicImageJobsRequest
 //
@@ -11737,7 +11753,7 @@ func (client *Client) ListDynamicImageJobsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a list of projects that meet the specified conditions. You can filter projects by project creation time.
+// Lists the editing projects that meet the specified conditions and supports filtering by creation time.
 //
 // @param request - ListEditingProjectsRequest
 //
@@ -11817,21 +11833,21 @@ func (client *Client) ListEditingProjectsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries hotword libraries that meet specific search conditions.
+// Retrieves the information of all hotword libraries based on specified conditions.
 //
 // Description:
 //
-// ## [](#)
+// ## Operation description
 //
-// - Get information about all hotword libraries that you created.
+// - This operation queries the list of all hotword libraries created by users.
 //
-// - The API supports fuzzy search by `Name`, filtering by creation time range, and pagination.
+// - You can use the `Name` parameter for fuzzy search. Pagination and time range filtering are supported.
 //
-// - By default, the results are sorted by creation time in descending order. You can set `SortBy` to change the sorting order.
+// - By default, the results are sorted in descending order of creation time. You can use the `SortBy` parameter to adjust the sorting method.
 //
-// - The maximum number of entries returned for each request is 100. Default value: 10.
+// - The maximum number of records returned per request is 100. The default value is 10.
 //
-// - Use `NextToken` for pagination.
+// - You can use the `NextToken` parameter to read data in pages.
 //
 // @param request - ListHotwordLibrariesRequest
 //
@@ -11907,11 +11923,11 @@ func (client *Client) ListHotwordLibrariesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries live package channel groups by page. Fuzzy search by name or description and sorting are supported.
+// Performs a paging query on the channel groups in the real-time packaging service, and supports fuzzy search and sorting by name or description.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Request description.
 //
 // @param request - ListLivePackageChannelGroupsRequest
 //
@@ -11967,23 +11983,23 @@ func (client *Client) ListLivePackageChannelGroupsWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries live package channels by channel group and keyword. Paging and sorting are supported.
+// Queries the list of real-time packaging channels by channel group and keyword, with support for pagination and sorting.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-// This API operation allows you to query live package channels by **GroupName*	- and **Keyword**. Keyword is optional. You can sort the channels by creation time in ascending or descending order and paginate the results. This facilitates the management of channels and retrieval of channel information.
+// This operation allows you to query the list of real-time packaging channels based on the specified **GroupName*	- and an optional **Keyword**. The results can be sorted in ascending or descending order by creation time, and paged query is supported to facilitate management and retrieve a large amount of channel information.
 //
-// - **GroupName*	- is required to specify the channel group to which the channel belongs.
+// - **GroupName*	- is required and specifies the channel group to which the channels belong.
 //
-// - **Keyword*	- supports fuzzy match of channel names or descriptions, which helps quickly filter desired channels.
+// - **Keyword*	- supports fuzzy match for channel names or descriptions, which helps quickly filter the required channels.
 //
-// - **PageNo*	- and **PageSize*	- can help control the paging of returned results to facilitate batch processing of data.
+// - The **PageNo*	- and **PageSize*	- parameters help control the paging of returned results, facilitating batch data processing.
 //
-// - **SortBy*	- allows you to customize how the results are sorted. By default, the results are sorted in descending order.
+// - The **SortBy*	- parameter allows you to customize the sorting order of the results. The default value is descending order.
 //
-// **RequestId*	- in the response is used for subsequent troubleshooting. **TotalCount*	- indicates the total number of channels that meet the conditions.
+// Check the returned **RequestId*	- for subsequent troubleshooting, and pay attention to **TotalCount*	- to understand the total number of channels that meet the conditional requirements.
 //
 // @param request - ListLivePackageChannelsRequest
 //
@@ -12043,13 +12059,13 @@ func (client *Client) ListLivePackageChannelsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries origin endpoints by channel group and channel name. Paging and sorting are supported.
+// Queries the origin endpoints for live packaging by channel group and channel name, with support for pagination and sorting.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Request description
 //
-// This API operation allows you to query origin endpoints associated with a live package channel. The results include detailed configurations about the origin endpoints, such as access URL, protocol, and security policies. Paging and sorting by creation time are supported.
+// This operation allows you to query the origin endpoints in the real-time packaging service based on a specified channel. The response includes detailed configuration information about the origin endpoints, such as the access URL, protocol type, and security policy. In addition, paging and sorting by creation time are supported.
 //
 // @param request - ListLivePackageOriginEndpointsRequest
 //
@@ -12153,7 +12169,7 @@ func (client *Client) ListLiveRecordFilesWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries a list of live stream recording jobs by page.
+// Queries a paginated list of real-time recording jobs.
 //
 // @param request - ListLiveRecordJobsRequest
 //
@@ -12193,7 +12209,7 @@ func (client *Client) ListLiveRecordJobsWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Call `ListLiveRecordTemplates` to retrieve a list of your real-time recording templates.
+// Queries live recording templates.
 //
 // @param request - ListLiveRecordTemplatesRequest
 //
@@ -12233,7 +12249,7 @@ func (client *Client) ListLiveRecordTemplatesWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries a list of live stream snapshot files by page.
+// Queries a paginated list of live snapshot files.
 //
 // @param request - ListLiveSnapshotFilesRequest
 //
@@ -12273,7 +12289,7 @@ func (client *Client) ListLiveSnapshotFilesWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves a paginated list of live snapshot jobs.
+// Queries a paginated list of real-time snapshot jobs.
 //
 // @param request - ListLiveSnapshotJobsRequest
 //
@@ -12313,7 +12329,7 @@ func (client *Client) ListLiveSnapshotJobsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Returns a paginated list of Live Snapshot templates.
+// Queries a list of live snapshot templates. Pagination is supported.
 //
 // @param request - ListLiveSnapshotTemplatesRequest
 //
@@ -12353,7 +12369,7 @@ func (client *Client) ListLiveSnapshotTemplatesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the list of real-time media transcoding tasks by calling ListLiveTranscodeJobs.
+// Queries a list of real-time media transcoding jobs.
 //
 // @param request - ListLiveTranscodeJobsRequest
 //
@@ -12421,7 +12437,7 @@ func (client *Client) ListLiveTranscodeJobsWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries a list of live stream transcoding templates.
+// Queries real-time media transcoding templates.
 //
 // @param request - ListLiveTranscodeTemplatesRequest
 //
@@ -12489,17 +12505,17 @@ func (client *Client) ListLiveTranscodeTemplatesWithContext(ctx context.Context,
 
 // Summary:
 //
-// Returns basic information about media assets that match the specified parameters.
+// Queries the basic information of all media assets that match the specified parameters.
 //
 // Description:
 //
-// - If the `includeFileBasicInfo` field is set to true, the response also includes basic source file information, such as its duration and file size.
+// - If the includeFileBasicInfo field is set to true, the basic information of the source file, such as the duration and file size, is also returned.
 //
-// - Returns a maximum of 100 matching media assets.
+// - A maximum of 100 matching records are returned.
 //
-// - The query returns only media assets that exactly match all specified non-empty fields. The fields that support exact matching are media type, source, business type, category, and resource status.
+// - All matching media assets must exactly match all non-empty fields. The fields that support exact match include the media type, source, business type, category, and resource status of the media asset.
 //
-// - If the result set is too large for a single response, use the returned `nextToken` to retrieve the next page of results.
+// - If all information cannot be returned at a time, you can use nextToken to query the next page.
 //
 // @param request - ListMediaBasicInfosRequest
 //
@@ -12587,7 +12603,7 @@ func (client *Client) ListMediaBasicInfosWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// This operation lists media convert jobs.
+// Queries a list of media conversion jobs.
 //
 // @param request - ListMediaConvertJobsRequest
 //
@@ -12655,7 +12671,7 @@ func (client *Client) ListMediaConvertJobsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the list of media information tasks.
+// Queries the list of media information jobs.
 //
 // @param request - ListMediaInfoJobsRequest
 //
@@ -12723,13 +12739,15 @@ func (client *Client) ListMediaInfoJobsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries MediaLive channels.
+// Queries a list of media live channels.
 //
 // Description:
 //
-// ## QPS limit
+// - Call this operation to query a list of media live channels.
 //
-// This operation can be called up to 50 times per second for each Alibaba Cloud account. Requests that exceed this limit are dropped and you may experience service interruptions. We recommend that you take note of this limit when you call this operation.
+// ## QPS limits
+//
+// The queries per second (QPS) limit per user is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - ListMediaLiveChannelsRequest
 //
@@ -12931,7 +12949,7 @@ func (client *Client) ListMediaLiveInputsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries a list of marks of a media asset.
+// Lists all mark information of a media asset.
 //
 // @param request - ListMediaMarksRequest
 //
@@ -13059,7 +13077,7 @@ func (client *Client) ListMediaProducingJobsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries packaging jobs.
+// Queries the list of packaging jobs.
 //
 // @param request - ListPackageJobsRequest
 //
@@ -13127,7 +13145,7 @@ func (client *Client) ListPackageJobsWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// Queries a list of ApsaraVideo Media Processing (MPS) queues.
+// Queries the list of pipelines.
 //
 // @param request - ListPipelinesRequest
 //
@@ -13231,7 +13249,7 @@ func (client *Client) ListProgramsWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries a list of media assets in the public media library that meet the specified conditions. A maximum of 100 media assets can be returned.
+// Lists the basic information of up to 100 media assets in the public material library that meet the specified conditions.
 //
 // @param request - ListPublicMediaBasicInfosRequest
 //
@@ -13299,13 +13317,13 @@ func (client *Client) ListPublicMediaBasicInfosWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Lists entities in a specified recognition library. Pagination is supported.
+// Performs a paged query to retrieve all entity information in a specified recognition library by using paging.
 //
 // Description:
 //
-// - This operation is supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
+// - This API operation is currently supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
 //
-// - Supports up to 50 calls per second per account. Requests that exceed this limit are dropped and you may experience service interruptions. For more information, see [QPS limits](https://help.aliyun.com/zh/mps/developer-reference/qps-limits?spm=a2c4g.11186623.0.0.647e1081YGcerb).
+// - The queries per second (QPS) limit per user is 50. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListRecognitionEntitiesRequest
 //
@@ -13377,13 +13395,13 @@ func (client *Client) ListRecognitionEntitiesWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Perform a paged query to retrieve information about all Custom detection libraries under the current User.
+// Queries all custom recognition library information of the current user by paging.
 //
 // Description:
 //
-// - This API currently supports the following Regions: China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen). Other Regions are not supported at this time.
+// - This API operation currently supports the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions. Other regions are not supported.
 //
-// - The queries per second (QPS) limit for this API is 50 per User. If this limit is exceeded, API calls will be subject to Rate Limiting, which may Impact your business. Please invoke the API appropriately. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+// - The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation properly. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListRecognitionLibsRequest
 //
@@ -13455,13 +13473,13 @@ func (client *Client) ListRecognitionLibsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves all samples of a custom entity. Pagination is supported.
+// Queries all recognition samples of a specified entity by using paging.
 //
 // Description:
 //
-// - This API is supported only in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions.
+// - This API operation is currently available in the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions. Other regions are not supported.
 //
-// - You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you may experience service interruptions.
+// - The queries per second (QPS) limit per user is 50. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListRecognitionSamplesRequest
 //
@@ -13541,7 +13559,11 @@ func (client *Client) ListRecognitionSamplesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Lists the program schedule of a MediaWeaver channel.
+// Retrieves the program schedule.
+//
+// Description:
+//
+// Calls the ListSchedules operation to retrieve the program schedule.
 //
 // @param request - ListSchedulesRequest
 //
@@ -13597,7 +13619,7 @@ func (client *Client) ListSchedulesWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Retrieves a list of search libraries.
+// Queries the search library list by paging and returns the name, status, configuration, and index information of each search library.
 //
 // @param request - ListSearchLibRequest
 //
@@ -13685,7 +13707,7 @@ func (client *Client) ListSmartJobsWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Retrieves a paginated list of system digital avatars.
+// Retrieves a list of system digital humans and supports paging.
 //
 // @param request - ListSmartSysAvatarModelsRequest
 //
@@ -13737,7 +13759,7 @@ func (client *Client) ListSmartSysAvatarModelsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves a list of available smart voices, including their names, genders, and sample audio. The voices are grouped by scenario.
+// Lists intelligent speech voice information, including voice names, genders, and sample audio. The list is grouped by scenario.
 //
 // @param request - ListSmartVoiceGroupsRequest
 //
@@ -13777,7 +13799,7 @@ func (client *Client) ListSmartVoiceGroupsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a list of snapshot jobs.
+// Retrieves a list of snapshot jobs.
 //
 // @param request - ListSnapshotJobsRequest
 //
@@ -14105,15 +14127,15 @@ func (client *Client) ListSystemTemplatesWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries a list of templates that meet the specified conditions. You can query templates based on information such as the template status and creation source.
+// Lists templates that meet specified conditions. You can query templates by status, creation source, and other information.
 //
 // Description:
 //
-// A template is an encapsulation of the timeline of a media editing and production job. You can define a common timeline as a template. When you have the same requirements, you need to only specify key parameters and materials to produce videos.
+// Template Factory encapsulates editing and synthesis timelines. You can define commonly used timelines as templates. When similar requirements arise, you only need to pass key parameters and media assets to produce videos.
 //
-// - For more information about how to use a regular template, see [Create and use a regular template](https://help.aliyun.com/document_detail/445399.html).
+// - To use standard templates, refer to [Quick start for standard templates](https://help.aliyun.com/document_detail/270942.html).
 //
-// - For more information about how to use an advanced template, see [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+// - To use advanced templates, refer to [Create and use advanced templates](https://help.aliyun.com/document_detail/291418.html).
 //
 // @param request - ListTemplatesRequest
 //
@@ -14181,7 +14203,7 @@ func (client *Client) ListTemplatesWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Lists the transcoding jobs for a media file.
+// Queries a list of transcoding jobs for media files.
 //
 // @param request - ListTranscodeJobsRequest
 //
@@ -14309,7 +14331,7 @@ func (client *Client) ListVodPackagingAssetsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Lists VOD packaging configurations.
+// Lists the video-on-demand packaging configurations.
 //
 // @param request - ListVodPackagingConfigurationsRequest
 //
@@ -14425,11 +14447,11 @@ func (client *Client) ListVodPackagingGroupsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves workflow tasks.
+// Lists workflow task instances.
 //
 // Description:
 //
-// This API only returns data from the last 90 days.
+// This operation returns only the instances executed within the last 90 days.
 //
 // @param request - ListWorkflowTasksRequest
 //
@@ -14549,7 +14571,7 @@ func (client *Client) ListYikeAssetFoldersWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves the list of Yike projects.
+// Retrieves a list of projects.
 //
 // @param request - ListYikeProductionsRequest
 //
@@ -14609,13 +14631,13 @@ func (client *Client) ListYikeProductionsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Enables Source Failover for a MediaConnect flow.
+// Enables input dual-stream disaster recovery for a MediaConnect instance.
 //
 // Description:
 //
-// - Before this operation, you must add a source to the flow.
+// - Add an input before calling this operation to enable dual-stream disaster recovery.
 //
-// - After Source Failover is enabled, you can add an additional source. The input type of the two sources must be identical.
+// - After you enable dual-stream disaster recovery, you can add another input. The input types of the two inputs must be the same.
 //
 // @param request - OpenMediaConnectFlowFailoverRequest
 //
@@ -14707,7 +14729,7 @@ func (client *Client) PrecheckYikeAIAppJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a job for extracting a copyright watermark.
+// Queries copyright watermark extraction jobs.
 //
 // @param request - QueryCopyrightExtractJobRequest
 //
@@ -14819,7 +14841,7 @@ func (client *Client) QueryCopyrightJobListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries a list of media fingerprint analysis jobs.
+// Queries DNA jobs.
 //
 // @param request - QueryDNAJobListRequest
 //
@@ -14879,7 +14901,7 @@ func (client *Client) QueryDNAJobListWithContext(ctx context.Context, request *Q
 
 // Summary:
 //
-// Call `QueryIProductionJob` to get the status and result of an intelligent production job.
+// Queries the status and results of an intelligent production job.
 //
 // @param request - QueryIProductionJobRequest
 //
@@ -14927,7 +14949,7 @@ func (client *Client) QueryIProductionJobWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Query IPC usage.
+// Queries the IPC usage.
 //
 // @param request - QueryIpcQuotaRequest
 //
@@ -14987,11 +15009,11 @@ func (client *Client) QueryIpcQuotaWithContext(ctx context.Context, request *Que
 
 // Summary:
 //
-// Queries the information about a content moderation job.
+// Queries the details of a content moderation job.
 //
 // Description:
 //
-// In the content moderation results, the moderation results of the video are sorted in ascending order by time into a timeline. If the video is long, the content moderation results are paginated, and the first page is returned. Call this operation again to query the remaining moderation results of the video.
+// In the content moderation results, the video section forms a timeline sorted by time in ascending order. If the video is very long, the query returns the first page of information by default. To query the full results of the video section in detail, you can call this operation separately.
 //
 // @param request - QueryMediaCensorJobDetailRequest
 //
@@ -15147,7 +15169,7 @@ func (client *Client) QueryMediaCensorJobListWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the indexing jobs enabled for a media asset.
+// Queries the index task information of a specified media asset and returns the processing status, submission time, and completion time of various index tasks.
 //
 // @param request - QueryMediaIndexJobRequest
 //
@@ -15195,7 +15217,7 @@ func (client *Client) QueryMediaIndexJobWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Gets details about a search index.
+// Queries the details of a specific type of index in a specified search library, including the index status and the number of associated media assets.
 //
 // @param request - QuerySearchIndexRequest
 //
@@ -15243,7 +15265,7 @@ func (client *Client) QuerySearchIndexWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Gets information about a search library.
+// Queries the configuration and status of a specified search library, and returns the search library information, index configuration status, and index resource readiness status.
 //
 // @param request - QuerySearchLibRequest
 //
@@ -15287,7 +15309,7 @@ func (client *Client) QuerySearchLibWithContext(ctx context.Context, request *Qu
 
 // Summary:
 //
-// Querying a smart tag task.
+// Queries a smart tag job.
 //
 // @param request - QuerySmarttagJobRequest
 //
@@ -15403,11 +15425,11 @@ func (client *Client) QueryTraceAbJobListWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries a job for extracting a trace watermark.
+// Queries tracing watermark extraction jobs.
 //
 // Description:
 //
-// This operation is supported only in the China (Shanghai) and China (Beijing) regions.
+// Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.
 //
 // @param request - QueryTraceExtractJobRequest
 //
@@ -15451,13 +15473,13 @@ func (client *Client) QueryTraceExtractJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries jobs for generating M3U8 files containing specific trace watermark information.
+// Queries video tracing watermark m3u8 jobs.
 //
 // Description:
 //
-// - This operation is supported only in the China (Shanghai) and China (Beijing) regions.
+// - Currently, API operations related to digital watermarking are only supported in the China (Shanghai) and China (Beijing) regions.
 //
-// - The M3U8 file with absolute paths generated by the SubmitTraceM3u8Job API has a signed URL with an authentication validity period of 24 hours, starting from the moment the job is completed. After the signature expires, the M3U8 file will become inaccessible. You must submit a new M3U8 generation job.
+// - The signature authentication for the absolute path of the m3u8 file generated by the video tracing watermark m3u8 job is valid for 24 hours (starting from the completion of processing). Query it promptly. After the signature authentication expires, the m3u8 file generated by the job cannot be accessed. If you need the file after expiration, commit the video tracing watermark m3u8 job again.
 //
 // @param request - QueryTraceM3u8JobListRequest
 //
@@ -15517,7 +15539,7 @@ func (client *Client) QueryTraceM3u8JobListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// # Querying video understanding task results
+// Queries the result of a video understanding job.
 //
 // @param tmpReq - QueryVideoCognitionJobRequest
 //
@@ -15835,7 +15857,7 @@ func (client *Client) RegisterYikeAssetMediaInfoWithContext(ctx context.Context,
 
 // Summary:
 //
-// Resumes an output of a MediaConnect flow. When resumed, the output can deliver the live stream to the destination.
+// Resumes an output of a MediaConnect instance and restores the normal output of live streaming signals.
 //
 // @param request - ResumeMediaConnectFlowOutputRequest
 //
@@ -15883,7 +15905,7 @@ func (client *Client) ResumeMediaConnectFlowOutputWithContext(ctx context.Contex
 
 // Summary:
 //
-// Resumes a storyboard job.
+// Resumes the execution of a storyboard task.
 //
 // @param request - ResumeYikeStoryboardJobRequest
 //
@@ -15927,7 +15949,7 @@ func (client *Client) ResumeYikeStoryboardJobWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries online editing projects by creation time and status.
+// Searches for cloud editing projects by creation time and status.
 //
 // @param request - SearchEditingProjectRequest
 //
@@ -16003,7 +16025,7 @@ func (client *Client) SearchEditingProjectWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Reanalyzes search index tasks for specified media assets in batches. You can rerun index tasks for up to 20 media assets per request.
+// Resubmits the index processing tasks for specified media assets, supporting the specification of index types and batch submission of media asset IDs.
 //
 // @param request - SearchIndexJobRerunRequest
 //
@@ -16059,11 +16081,11 @@ func (client *Client) SearchIndexJobRerunWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Returns media asset information that matches the specified filter conditions.
+// Retrieves media assets based on conditional criteria such as the title, creation time, and custom property, and returns the information of the matched media assets. Sorting and paging are supported in the paged query.
 //
 // Description:
 //
-// To use the multimodal search feature of Alibaba Cloud Intelligent Media Services or to consult about related issues, search for DingTalk group (30415005038) and join the Intelligent Media Services multimodal search customer support group to contact us.
+// For questions or consultations about the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group ID 30415005038 to join the Intelligent Media Services multimodal search customer Q&A group and retrieve support from us.
 //
 // @param request - SearchMediaRequest
 //
@@ -16135,11 +16157,11 @@ func (client *Client) SearchMediaWithContext(ctx context.Context, request *Searc
 
 // Summary:
 //
-// You can perform multimodal search based on person names, captions, and AI categorization.
+// Retrieves media assets based on recognized content such as person names, on-screen text, or AI categories. Supports returning matched media assets and hit segments within specified media assets.
 //
 // Description:
 //
-// You can perform multimodal search based on person names, captions, and AI categorization. Coarse search supports returning results at the media asset granularity, while fine search supports returning hit segment information within media assets.
+// Performs multimodal search based on person names, subtitles, and AI categories. Coarse search returns results at the media asset level, while fine search returns hit segment information within media assets.
 //
 // @param request - SearchMediaByAILabelRequest
 //
@@ -16231,11 +16253,11 @@ func (client *Client) SearchMediaByAILabelWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Searches for media assets by face image (coarse search). Accepts a face image as input and returns information about media assets that contain the person.
+// Retrieves candidate media assets based on an input face image and returns the IDs of the candidate media assets. To obtain the video clips in which the person appears, call SearchMediaClipByFace.
 //
 // Description:
 //
-// To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or to consult about related issues, search for DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
+// For usage inquiries or consultations regarding the intelligent media asset search feature of Intelligent Media Services (IMS), search for the DingTalk group (30415005038) to join the IMS multimodal search customer support group and contact us.
 //
 // @param request - SearchMediaByFaceRequest
 //
@@ -16315,11 +16337,11 @@ func (client *Client) SearchMediaByFaceWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Hybrid media asset search. Combines the text search capability of DataQ - Smart Tag Service and the LLM-based search capability to perform multi-channel recall, allowing users to search using natural language descriptions.
+// Queries relevant media assets by combining intelligent tag-based text retrieval and large model retrieval, and supports querying the hit details of a specified media asset.
 //
 // Description:
 //
-// For questions about or assistance with the Intelligent Media Services intelligent media asset search feature on Alibaba Cloud, please search for the DingTalk group (30415005038) and join the Intelligent Media Services multimodal search Customer support DingTalk group to contact us.
+// To use the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services or consult about related issues, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&A group and contact us.
 //
 // @param request - SearchMediaByHybridRequest
 //
@@ -16395,11 +16417,11 @@ func (client *Client) SearchMediaByHybridWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// LLM search. You can use natural language descriptions to perform searches.
+// Retrieves semantically related visual content based on natural language descriptions and returns matching media assets and clip information.
 //
 // Description:
 //
-// For questions about the Intelligent Media Services intelligent media asset search feature or related issues, search for the DingTalk group (30415005038) and join the Intelligent Media Services multimodal search Customer support DingTalk group to contact us.
+// For usage inquiries or consultations regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group and contact us.
 //
 // @param request - SearchMediaByMultimodalRequest
 //
@@ -16471,11 +16493,11 @@ func (client *Client) SearchMediaByMultimodalWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Searches for media asset clips by face image (precise search). Returns relevant person clip information in the media asset based on the coarse search results.
+// Queries the matching clips of a target person in specified candidate media assets based on face coarse search results, and returns the appearance time intervals and related face information.
 //
 // Description:
 //
-// For questions about the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer support group.
+// For usage or consultation regarding the intelligent media asset search feature of Alibaba Cloud Intelligent Media Services, search for the DingTalk group (30415005038) to join the Intelligent Media Services multimodal search customer Q&A group and contact us.
 //
 // @param request - SearchMediaClipByFaceRequest
 //
@@ -16539,7 +16561,7 @@ func (client *Client) SearchMediaClipByFaceWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Searches for media assets that match the specified conditions.
+// Searches for media assets that match the specified parameters.
 //
 // @param request - SearchPublicMediaInfoRequest
 //
@@ -16611,7 +16633,7 @@ func (client *Client) SearchPublicMediaInfoWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Sends a DataChannel message to an AI agent.
+// Sends a DataChannel message to an agent call.
 //
 // @param request - SendAIAgentDataChannelMessageRequest
 //
@@ -16659,19 +16681,19 @@ func (client *Client) SendAIAgentDataChannelMessageWithContext(ctx context.Conte
 
 // Summary:
 //
-// Instructs a specified agent instance to immediately play back a text message, with support for interrupt settings.
+// Instructs a specified agent instance to immediately broadcast a text message, with support for interruption settings.
 //
 // Description:
 //
-// You can use this API to immediately instruct an AI agent instance to perform voice playback by passing in the specified text content. You can optionally allow this playback to interrupt any currently playing audio. By default, interruption is allowed.
+// Use this operation to immediately instruct an AI agent instance to broadcast a voice message by passing specified text content. You can optionally allow this broadcast to interrupt the current voice playback. By default, interruption is allowed.
 //
 // **Note:**
 //
-// - The `InstanceId` must be valid and correspond to an existing agent instance.
+// - InstanceId must be valid and correspond to an existing agent instance.
 //
-// - The `Text` content must comply with specifications and must not contain sensitive or inappropriate information.
+// - The content of Text must comply with specifications and avoid sensitive or inappropriate information.
 //
-// - If you do not want the new playback to interrupt the current audio, you must explicitly set `EnableInterrupt` to `false`.
+// - To prevent the new broadcast from interrupting the current voice, explicitly set EnableInterrupt to false.
 //
 // @param request - SendAIAgentSpeechRequest
 //
@@ -16727,7 +16749,7 @@ func (client *Client) SendAIAgentSpeechWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Sends a message as input to the large language model (LLM).
+// Passes a message as input to the LLM.
 //
 // @param request - SendAIAgentTextRequest
 //
@@ -16775,7 +16797,7 @@ func (client *Client) SendAIAgentTextWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Sends an instruction for a real-time snapshot task.
+// Sends a command for a real-time snapshot task.
 //
 // @param request - SendLiveSnapshotJobCommandRequest
 //
@@ -16823,7 +16845,7 @@ func (client *Client) SendLiveSnapshotJobCommandWithContext(ctx context.Context,
 
 // Summary:
 //
-// Sends a command to process a live stream transcoding job.
+// Sends a real-time video transcoding task instruction.
 //
 // @param request - SendLiveTranscodeJobCommandRequest
 //
@@ -16871,7 +16893,7 @@ func (client *Client) SendLiveTranscodeJobCommandWithContext(ctx context.Context
 
 // Summary:
 //
-// Sends a message to the client.
+// Sends a message to an IM client.
 //
 // @param request - SendMessageChatTextRequest
 //
@@ -16939,7 +16961,7 @@ func (client *Client) SendMessageChatTextWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Registers a voiceprint.
+// Sets a voiceprint.
 //
 // @param tmpReq - SetAIAgentVoiceprintRequest
 //
@@ -16993,7 +17015,7 @@ func (client *Client) SetAIAgentVoiceprintWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Configures settings for Intelligent Content Analysis.
+// Calls SetContentAnalyzeConfig to set the configuration for intelligent content analysis.
 //
 // @param request - SetContentAnalyzeConfigRequest
 //
@@ -17045,7 +17067,7 @@ func (client *Client) SetContentAnalyzeConfigWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Sets a custom template as the default template.
+// Sets the default custom template for VOD media processing.
 //
 // @param request - SetDefaultCustomTemplateRequest
 //
@@ -17217,13 +17239,13 @@ func (client *Client) SetEventCallbackWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Enables or disables event notifications for an AI Agent and sets the Callback URL and the Event Types to subscribe to.
+// Enables or disables agent event notifications, and configures the callback URL and event types of interest.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// This operation configures event notification settings for an AI Agent instance. You can enable or disable event notifications, specify the Callback URL, and define the Event Types to subscribe to. You can also provide an Authentication Token for enhanced security. A successful request returns a unique Request ID for tracking and troubleshooting.
+// This operation configures the event notification settings for an agent instance. You can use this operation to enable or disable the event notification feature (`EnableNotify`), set the callback URL for receiving notifications (`CallbackUrl`), and specify the types of event notifications to receive (`EventTypes`). Additionally, you can pass a verification token (`Token`) to enhance security. Upon a successful request, a unique request ID (`RequestId`) is returned for subsequent tracking.
 //
 // @param request - SetNotifyConfigRequest
 //
@@ -17291,7 +17313,7 @@ func (client *Client) SetNotifyConfigWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Sets a user role.
+// Sets the user role.
 //
 // @param request - SetYikeUserRoleRequest
 //
@@ -17339,11 +17361,11 @@ func (client *Client) SetYikeUserRoleWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Start an AI agent instance configured in IMS.
+// Starts an AI agent instance configured in IMS.
 //
 // Description:
 //
-// You can use this API to start a configured AI agent instance and join it to a chat. Specify the agent ID (`AIAgentId`), runtime configuration (`RuntimeConfig`), and optionally a template configuration (`TemplateConfig`) and user-defined data (`UserData`). After the agent instance starts successfully, the API returns a unique `InstanceId` for tracking or further operations.
+// You can use this API to start a configured AI agent instance and add it to a conversation. You must specify the agent ID (`AIAgentId`) and runtime configuration (`RuntimeConfig`). Optional parameters include the template configuration (`TemplateConfig`) and user data (`UserData`). After the agent instance is successfully started, a unique `InstanceId` is returned for subsequent tracking or operations.
 //
 // @param tmpReq - StartAIAgentInstanceRequest
 //
@@ -17429,11 +17451,11 @@ func (client *Client) StartAIAgentInstanceWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Initiates an AI agent outbound call from a specific caller number to a called number and returns the call\\"s InstanceId.
+// Initiates an outbound call by using an AI agent to call a specified callee number from a caller number and returns the instance ID of the call.
 //
 // Description:
 //
-// Use this API to start a configured AI agent instance and place an outbound call to a specified called number. Upon successful startup, the API returns a unique `InstanceId` for tracking or subsequent operations. Each caller number supports **up to 15 concurrent calls**.
+// You can use this API operation to start a configured AI agent instance and initiate an outbound call to a specified callee number. After the agent instance is started, a unique `InstanceId` is returned for subsequent tracking or operations. Each caller number **supports up to 15 concurrent calls**.
 //
 // @param tmpReq - StartAIAgentOutboundCallRequest
 //
@@ -17507,11 +17529,11 @@ func (client *Client) StartAIAgentOutboundCallWithContext(ctx context.Context, t
 
 // Summary:
 //
-// Initiates a workflow task for automated media processing based on a workflow template.
+// Submits an intelligent workflow task to automate the Intelligent Media Services process based on an intelligent workflow template.
 //
 // Description:
 //
-// - You must specify a workflow template. To create one, go to the [Intelligent Media Services (IMS)](https://ims.console.aliyun.com/ai-workflow/template) console.
+// - When you initiate an intelligent workflow task, you must specify an intelligent workflow template. You can create an intelligent workflow template in the [Intelligent Media Services console](https://ims.console.aliyun.com/ai-workflow/template).
 //
 // @param request - StartAIWorkflowRequest
 //
@@ -17663,7 +17685,7 @@ func (client *Client) StartMediaLiveChannelWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Starts an RTC interactive AI agent instance and joins an RTC call.
+// Starts a Real-time Conversational AI agent instance and joins an RTC call.
 //
 // @param tmpReq - StartRtcRobotInstanceRequest
 //
@@ -17847,11 +17869,11 @@ func (client *Client) StopAIAgentInstanceWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Manually stops a workflow task.
+// Stops an intelligent workflow task.
 //
 // Description:
 //
-// This operation is only used to stop workflow tasks in real-time scenarios such as live streaming and RTC. It cannot be used to stop tasks in offline scenarios.
+// This operation stops intelligent workflow tasks only in real-time scenarios such as live streaming and RTC, and does not support stopping tasks in offline scenarios.
 //
 // @param request - StopAIWorkflowTaskRequest
 //
@@ -17895,7 +17917,11 @@ func (client *Client) StopAIWorkflowTaskWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Stops a MediaWeaver channel.
+// Stops a channel.
+//
+// Description:
+//
+// Calls the StopChannel operation to stop a channel.
 //
 // @param request - StopChannelRequest
 //
@@ -17939,13 +17965,17 @@ func (client *Client) StopChannelWithContext(ctx context.Context, request *StopC
 
 // Summary:
 //
-// Stops a MediaLive channel.
+// Stops a media live channel.
 //
 // Description:
 //
-// ## QPS limit
+// - Call this operation to stop a media live channel.
 //
-// This operation can be called up to 50 times per second for each Alibaba Cloud account. Requests that exceed this limit are dropped and you may experience service interruptions. We recommend that you take note of this limit when you call this operation.
+// - You can call this operation to stop a media live channel only after it is started. You cannot stop a channel that is not started.
+//
+// ## QPS limits
+//
+// The QPS limit per user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - StopMediaLiveChannelRequest
 //
@@ -17989,7 +18019,7 @@ func (client *Client) StopMediaLiveChannelWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Stop an RTC interactive AI agent instance.
+// Stops a Real-time Conversational AI agent instance.
 //
 // @param request - StopRtcRobotInstanceRequest
 //
@@ -18081,11 +18111,11 @@ func (client *Client) SubYikeUserCreditWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Submits a video to a specified AI agent for content moderation. This operation supports video input from OSS and delivers the results asynchronously via callbacks. You can define custom frame-capturing policies and moderation prompts.
+// Submits a video moderation task that uses an AI agent to review video content. This operation supports Object Storage Service (OSS) input, allows you to customize video frame capture policies and moderation rules, and returns moderation results through asynchronous callbacks.
 //
 // Description:
 //
-// Call SubmitAIAgentVideoAuditTask to submit a video moderation task with configurations such as a video URL, frame-capturing policies, and review interval. The system returns a unique JobId for tracking. When the task is complete, the service will push the results, including the moderation status and AI-generated analysis, to the configured callback URL. Only OSS URLs are supported as input. The underlying multi-modal large language model (MLLM) only supports interaction via the non-streaming OpenAI protocol.
+// You can call the SubmitAIAgentVideoAuditTask operation to submit a moderation task with configurations such as the video URL, frame capture policy, and moderation interval. The system returns a unique JobId for task tracking. After the task is completed, the system pushes the moderation results, including the moderation status and AI evaluation content, to your configured callback URL. Only OSS video URLs are supported. Multimodal large language models (MLLMs) support only the non-streaming OpenAI protocol. For more information about the response of the non-streaming OpenAI protocol, refer to [Standard API reference for self-developed models](https://help.aliyun.com/document_detail/2839094.html).
 //
 // @param tmpReq - SubmitAIAgentVideoAuditTaskRequest
 //
@@ -18163,11 +18193,11 @@ func (client *Client) SubmitAIAgentVideoAuditTaskWithContext(ctx context.Context
 
 // Summary:
 //
-// Extracts time start and end points along with corresponding text information from video speech.
+// Extracts the start and end timestamps and the corresponding text from video audio.
 //
 // Description:
 //
-// This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the task status by calling [Get intelligent task results](https://help.aliyun.com/document_detail/441172.html).
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you commit a node, a node ID is returned. The node is not completed at this time, enters the background queue, and will execute asynchronously. The final result is notified through a callback. You can also call the [Retrieve smart task result](https://help.aliyun.com/document_detail/441172.html) operation to actively query the node status.
 //
 // @param request - SubmitASRJobRequest
 //
@@ -18235,11 +18265,11 @@ func (client *Client) SubmitASRJobWithContext(ctx context.Context, request *Subm
 
 // Summary:
 //
-// Converts provided text content into a high-quality speech audio file.
+// Converts the provided text content into high-quality speech audio files.
 //
 // Description:
 //
-// This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the task status by calling [GetSmartHandleJob](https://help.aliyun.com/document_detail/441172.html).
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a task is submitted, a task ID is returned. The task is not completed at this point and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the task status by calling the [Query intelligent task results](https://help.aliyun.com/document_detail/441172.html) operation.
 //
 // @param request - SubmitAudioProduceJobRequest
 //
@@ -18355,17 +18385,17 @@ func (client *Client) SubmitAvatarTrainingJobWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Renders an avatar video from text or an audio file.
+// Renders a digital human video by using human voice audio or text as input.
 //
 // Description:
 //
-// - This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the API returns a job ID and queues the job for background processing. The service delivers the final result through a [callback notification](https://help.aliyun.com/document_detail/3027141.html). You can also query the job status by calling the [GetSmartJobResult](https://help.aliyun.com/document_detail/441172.html) operation.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a node is committed, a node ID is returned. The node is not completed immediately and enters a background queue to execute asynchronously. The final result is sent through a callback notification. You can also call the [Get smart node task result](https://help.aliyun.com/document_detail/441172.html) operation to query the node status.
 //
-// - The input can be text or an audio file in MP3 or WAV format.
+// - Currently, only text or human voice audio is supported as input. Audio files support only the MP3 or WAV format.
 //
-// - The output supports both MP4 and WebM formats. When the output format is MP4, the job produces a video of the avatar against a green screen and a separate [alpha mask video]() for post-production. We recommend this option. When the output format is WebM, the job produces a single video with a transparent [alpha channel](), which is suitable for front-end display. Rendering in WebM format is slower due to encoding complexity.
+// - Both MP4 and WebM output formats are supported. When the output format is MP4, the final video has a green screen background, and a mask video of the virtual human is also generated for subsequent use. This method is recommended. When the output format is WebM, the final video is a WebM file with a transparent channel, which is active for frontend display. However, the synthesis is slower due to WebM encoding issues.
 //
-// - The output includes [sentence-level timestamps]() for the generated speech, useful for subsequent video editing.
+// - The output result includes sentence UNIX timestamps of the human voice for subsequent use in editing.
 //
 // @param request - SubmitAvatarVideoJobRequest
 //
@@ -18517,9 +18547,9 @@ func (client *Client) SubmitBatchMediaProducingJobWithContext(ctx context.Contex
 //
 // Description:
 //
-// - The digital watermark APIs are available only in the China (Shanghai) and China (Beijing) regions.
+// - Digital watermarking API operations are currently supported only in the China (Shanghai) and China (Beijing) regions.
 //
-// - This is an [asynchronous interface](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the service returns a job ID. The service then queues the job for asynchronous processing. You can get the final results through a [callback notification](https://help.aliyun.com/document_detail/3027141.html) or query the job status by calling the [QueryCopyrightExtractJob](https://help.aliyun.com/document_detail/2862132.html) operation.
+// - This is an [asynchronous API operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also actively query the job status by calling the [Query a copyright watermark extraction job](https://help.aliyun.com/document_detail/2862132.html) operation.
 //
 // @param tmpReq - SubmitCopyrightExtractJobRequest
 //
@@ -18581,13 +18611,13 @@ func (client *Client) SubmitCopyrightExtractJobWithContext(ctx context.Context, 
 //
 // Description:
 //
-// - By default, this operation supports only videos 3 minutes or longer. Submitting a job for a shorter video may fail or produce no output. To watermark shorter videos, use the `Params` parameter.
+// - By default, committing a video copyright watermark job supports only videos that are 3 minutes or longer. If the video is too short, it may result in a failed API invocation or no output. To add a copyright watermark to a short video of less than 3 minutes, specify the parameter in Params. For more information, see the parameter description.
 //
-// - You can submit a watermark job for only one video per API call.
+// - Each time you invoke the API to commit a video copyright watermark job, a watermark is added to a single video. Committing multiple videos at the same time is not supported.
 //
-// - Currently, digital watermark-related APIs are available only in the China (Shanghai) and China (Beijing) regions.
+// - Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.
 //
-// - This is an [asynchronous interface](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the system returns a job ID and queues the job for background processing. Results are delivered via callback notification. Alternatively, you can call the [Query Video Copyright Job List](https://help.aliyun.com/document_detail/2862135.html) operation to check the job status.
+// - This is an [asynchronous API operation](https://help.aliyun.com/document_detail/3027141.html). After you commit the node, a node ID is returned. The node is not completed at this time and enters the background queue to execute asynchronously. The final result is notified by a callback. You can also actively query the node status by calling the [List video copyright watermark jobs](https://help.aliyun.com/document_detail/2862135.html) operation.
 //
 // @param tmpReq - SubmitCopyrightJobRequest
 //
@@ -18673,13 +18703,15 @@ func (client *Client) SubmitCopyrightJobWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Submits a CosyVoice voice cloning training task.
+// Submits a CosyVoice voice cloning training job.
 //
 // Description:
 //
-// - During training, you can call the [GetCustomizedVoiceJob](https://help.aliyun.com/document_detail/2384473.html) operation to check whether the current task is complete and to obtain the training status.
+// - During training, you can call the [GetCustomizedVoiceJob - Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) operation to check the job completion and training status.
 //
-// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit the task, a task ID is returned. The task is not yet complete at this point and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the [GetCustomizedVoiceJob](https://help.aliyun.com/document_detail/2384473.html) operation to query the task status.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call [Query a voice cloning job](https://help.aliyun.com/document_detail/2384473.html) to query the job status and obtain the final result.
+//
+// - Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.
 //
 // @param request - SubmitCosyVoiceCustomizedVoiceJobRequest
 //
@@ -18801,11 +18833,11 @@ func (client *Client) SubmitCustomizedVoiceJobWithContext(ctx context.Context, r
 //
 // Description:
 //
-// - This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the system returns a job ID and queues the job for asynchronous execution in the background. You receive the final result in a [callback notification](https://help.aliyun.com/document_detail/3027141.html). You can also call the [ListDNAJobs](https://help.aliyun.com/document_detail/479279.html) operation to query the job status.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also call the [List DNA jobs](https://help.aliyun.com/document_detail/479279.html) operation to query the task status.
 //
-// - This operation is available in the following regions: China (Beijing), China (Hangzhou), and China (Shanghai).
+// - This operation is currently supported in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.
 //
-// - Text-based DNA jobs are currently supported only in the China (Shanghai) region.
+// - Submitting text DNA jobs is currently supported only in the China (Shanghai) region.
 //
 // @param tmpReq - SubmitDNAJobRequest
 //
@@ -18895,37 +18927,37 @@ func (client *Client) SubmitDNAJobWithContext(ctx context.Context, tmpReq *Submi
 
 // Summary:
 //
-// Submits a job to generate a dynamic chart video, such as a Line Chart, Pie Chart, or Bar Chart, from Excel data. You can customize chart elements like line colors and fonts.
+// Generates videos of line charts, pie charts, and bar charts based on Excel data, and supports modifying line colors, fonts, and other settings.
 //
 // Description:
 //
-// This operation generates a dynamic chart video from Excel data. This feature is available only in the Shanghai Region.
+// Generates chart videos based on Excel data. Line charts, bar charts, and pie charts are supported. This feature is available only in the China (Shanghai) region.
 //
-// - Customize text elements including the Chart Title, Subtitle, Data Source, and Unit. You can also specify the Font and Font Size. For supported fonts, see the [Font List](https://help.aliyun.com/document_detail/449567.html).
+// - Supports setting text such as the chart title, subtitle, data source, and unit, and allows you to set the font and font size of the text. For supported fonts, see [Font list](https://help.aliyun.com/document_detail/449567.html).
 //
-// - Supports five built-in styles: Normal, Mystery, Lively, Business, and Green.
+// - Supports five built-in styles. Valid values: Normal, Mystery, Lively, Business, and Green.
 //
-// - Set a custom Background Color or Background Image.
+// - Supports setting the background color and background image.
 //
-// - Configure output video properties such as Video Duration, Dimensions, and Bitrate.
+// - Supports setting the video duration, dimensions, and bitrate.
 //
 // Examples:
 //
-// - Line Chart: [Excel Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/line.xlsx), [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/line.mp4).
+// - Line chart: [Excel sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/line.xlsx), [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/line.mp4).
 //
-// - Bar Chart: [Excel Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/histgram.xlsx), [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/histgram.mp4).
+// - Bar chart: [Excel sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/histgram.xlsx), [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/histgram.mp4).
 //
-// - Pie Chart: [Excel Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/pie.xlsx), [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/pie.mp4).
+// - Pie chart: [Excel sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/pie.xlsx), [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/pie.mp4).
 //
-// - Normal style: [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Normal.mp4).
+// - Normal style: [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Normal.mp4).
 //
-// - Mystery style: [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Mystery.mp4).
+// - Mystery style: [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Mystery.mp4).
 //
-// - Lively style: [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Lively.mp4).
+// - Lively style: [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Lively.mp4).
 //
-// - Business style: [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Business.mp4).
+// - Business style: [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Business.mp4).
 //
-// - Green style: [Result Sample](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Green.mp4).
+// - Green style: [Generated video](https://ice-public-media.oss-cn-shanghai.aliyuncs.com/smart/dynamicChart/Green.mp4).
 //
 // @param request - SubmitDynamicChartJobRequest
 //
@@ -19017,11 +19049,11 @@ func (client *Client) SubmitDynamicChartJobWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Use this API to submit a task to generate a dynamic image.
+// Submits a task to generate an animated image.
 //
 // Description:
 //
-// This is an [asynchronous interface](https://help.aliyun.com/document_detail/3027141.html). When you submit a task, you will immediately receive a task ID while the task is queued for asynchronous execution in the background. The final result is sent via a callback notification, or you can poll the task status by [querying the dynamic image task details](https://help.aliyun.com/document_detail/441199.html).
+// This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. At this point, the task is not yet complete and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the task status by calling [Query animated image task details](https://help.aliyun.com/document_detail/441199.html).
 //
 // @param tmpReq - SubmitDynamicImageJobRequest
 //
@@ -19103,11 +19135,11 @@ func (client *Client) SubmitDynamicImageJobWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Submits a highlight extraction job.
+// Submits a highlight extraction task.
 //
 // Description:
 //
-// This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). When you submit a job, the API returns a job ID. The system then queues the job for background processing and sends the final result via a callback notification. You can also query the job status by calling the [Get Smart Task Result](https://help.aliyun.com/document_detail/441172.html) operation.
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After the task is submitted, a task ID is returned. The task is not completed immediately and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the [Query intelligent task results](https://help.aliyun.com/document_detail/441172.html) operation to query the task status.
 //
 // @param request - SubmitHighlightExtractionJobRequest
 //
@@ -19165,11 +19197,11 @@ func (client *Client) SubmitHighlightExtractionJobWithContext(ctx context.Contex
 
 // Summary:
 //
-// Submits an intelligent production job by calling SubmitIProductionJob.
+// Submits an intelligent production job.
 //
 // Description:
 //
-// This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, a job ID is returned. The job is not yet complete at this point and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the job status by calling [QueryIProductionJob](https://help.aliyun.com/document_detail/441215.html).
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a job is submitted, a job ID is returned. The job is not yet complete and enters a background queue for asynchronous execution. The final result is delivered through a callback notification. You can also proactively query the job status by calling [Query an intelligent production job](https://help.aliyun.com/document_detail/441215.html).
 //
 // @param tmpReq - SubmitIProductionJobRequest
 //
@@ -19333,15 +19365,15 @@ func (client *Client) SubmitLiveEditingJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Submits a real-time recording task to record a live stream by calling SubmitLiveRecordJob.
+// Submits a real-time recording task to record a live stream.
 //
 // Description:
 //
-// This operation supports recording of Alibaba Cloud live streams or third-party RTMP live streams. Start the stream before calling this operation to submit a recording task. If the live stream address cannot be pulled, the task attempts to pull the stream for 3 minutes. After the timeout, the recording service stops recording.
+// This operation supports recording live streams from ApsaraVideo Live or third-party RTMP live streams. Ingest the stream before calling this operation to submit a recording task. If no stream is available at the live stream URL, the task attempts to pull the stream for 3 minutes. After the timeout period elapses, the recording service stops recording.
 //
-// Before submitting a recording task, prepare an Alibaba Cloud OSS or VOD storage space. Use the storage address configured in Intelligent Media Services to facilitate management and processing of recorded files.
+// Before you submit a recording task, prepare an Alibaba Cloud OSS bucket or ApsaraVideo VOD storage space. Use the storage address configured in Intelligent Media Services to facilitate the management and processing of the recorded files.
 //
-// If the preset recording templates do not meet your requirements, create a custom recording template.
+// If the preset recording templates do not meet your requirements, you can create a custom recording template.
 //
 // @param tmpReq - SubmitLiveRecordJobRequest
 //
@@ -19411,7 +19443,7 @@ func (client *Client) SubmitLiveRecordJobWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Submits a real-time snapshot task. If submitted during an active stream, the task starts automatically and asynchronously. Otherwise, the task remains in an unstarted state.
+// Submits a real-time snapshot task. If the task is submitted during an active stream, it is automatically started asynchronously. Otherwise, the task remains in an unstarted state.
 //
 // @param tmpReq - SubmitLiveSnapshotJobRequest
 //
@@ -19481,13 +19513,13 @@ func (client *Client) SubmitLiveSnapshotJobWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Submits a live stream transcoding job.
+// Submits a real-time transcoding task.
 //
 // Description:
 //
-// - When you submit a transcoding job that immediately takes effect, make sure that the input stream can be streamed.
+// - When submitting a transcoding task that takes effect immediately, ensure that the input source stream is playable.
 //
-// - When you submit a timed transcoding job, make sure that the input stream can be streamed before the specified time.
+// - When submitting a delayed transcoding task, ensure that the source stream is playable before the specified time.
 //
 // @param tmpReq - SubmitLiveTranscodeJobRequest
 //
@@ -19565,7 +19597,7 @@ func (client *Client) SubmitLiveTranscodeJobWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Perform structured analysis on media assets to enable speaker analysis, video translation, paragraph summarization, and other analyses on videos.
+// Performs structural analysis on media assets, such as speaker diarization, video translation, and paragraph summarization for videos.
 //
 // @param request - SubmitMediaAiAnalysisJobRequest
 //
@@ -19771,13 +19803,13 @@ func (client *Client) SubmitMediaConvertJobWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Creates an asynchronous job to retrieve media information.
+// Submits an asynchronous media information task.
 //
 // Description:
 //
-// - This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). When you submit a task, the API returns a task ID and queues the task for background processing. You can retrieve the final result via a callback or by [querying media information tasks](https://help.aliyun.com/document_detail/441200.html).
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not completed immediately and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the [media information task query](https://help.aliyun.com/document_detail/441200.html) operation to query the task status.
 //
-// - Use this API to perform media analysis on input files. It is ideal for use cases that are not time-sensitive or that require high concurrency.
+// - You can call this operation to perform media analysis on input files by using callbacks or re-querying the task status. This operation is suitable for scenarios where timeliness requirements are relatively low or concurrency is high.
 //
 // @param tmpReq - SubmitMediaInfoJobRequest
 //
@@ -19843,47 +19875,47 @@ func (client *Client) SubmitMediaInfoJobWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Commits a media editing and compositing job. When you need to perform editing, compositing, or other forms of post-production on video or audio materials, you can invoke this API operation to automate the processing.
+// Submits a media editing and producing job. This API operation automates the editing, producing, and other post-production processes for video or audio materials.
 //
 // Description:
 //
-// - **Billing: Video clip editing is billed based on the duration of the produced video. For details, see [Video clip](https://help.aliyun.com/document_detail/2840899.html). No fees are charged for failed jobs.**
+// - **Billing: Video editing is billed based on the duration of the produced video. For more information, see [Video editing](https://help.aliyun.com/document_detail/2840899.html). No fees are charged if the processing fails.**
 //
-// - Diverse editing capabilities: When you need to arrange and design materials based on your creative ideas, invoke this operation. This operation supports flexible [Timeline configurations](https://help.aliyun.com/document_detail/198823.html) to meet complex video clip editing requirements.
+// - Diverse editing capabilities: Invoke this API operation when you need to arrange and design materials based on personalized ideas. This API operation supports flexible [timeline configurations](https://help.aliyun.com/document_detail/198823.html) to meet complex video editing requirements.
 //
-// - Material reference rules: Materials referenced in the cloud editing timeline can be media assets in the media library or OSS files. External URLs or CDN URLs are not supported. When the material is an OSS file, MediaUrl supports only OSS URL format, such as https://your-bucket.oss-region-name.aliyuncs.com/your-object.ext.
+// - Material reference rules: Materials referenced in the cloud editing timeline can be media assets in the media asset library, OSS files (recommended), or other public URLs. If the material is an OSS file, MediaUrl only supports the OSS address format, such as https://your-bucket.oss-region-name.aliyuncs.com/your-object.ext. If the material is another public URL, the task duration increases.
 //
-// - Asynchronous task execution: This operation is an [asynchronous task](https://help.aliyun.com/document_detail/3027141.html). After you commit a task, a task ID is returned (the task is not yet completed and enters a background queue for asynchronous execution). The final result is sent through a callback notification. You can also proactively query the task status by calling [GetMediaProducingJob](https://help.aliyun.com/document_detail/441149.html).
+// - Asynchronously execute tasks: - This API operation is an [asynchronous task](https://help.aliyun.com/document_detail/3027141.html). After you submit the task, a task ID is returned (the task is not completed at this time and enters the background queue to execute asynchronously). The final result is notified through a callback. You can also invoke the [query media editing and producing jobs](https://help.aliyun.com/document_detail/441149.html) operation to actively query the task status.
 //
 // - Task status query:
 //
-//  1. Invoke [GetMediaProducingJob](https://help.aliyun.com/document_detail/441149.html) and pass in the JobId to query the task status and result.
+//  1. Invoke the [query media editing and producing jobs](https://help.aliyun.com/document_detail/441149.html) operation and pass the JobId parameter to query the task status and result.
 //
-//  1. When committing a media producing job, you can set **UserData*	- in the request parameters to include a callback URL. When the editing task is completed or fails, the system sends a notification to the callback URL. You can process the callback data to obtain the task status.
+//  2. When submitting a media editing and producing job, you can set **UserData*	- in the request parameters to include a callback URL. When the editing task is completed or fails, the system sends a notification to this callback URL. You can process the callback data to obtain the task status.
 //
-// - Media asset registration and analysis: After video compositing is completed, the media asset is automatically registered. At this point, the media asset is still in the analyzing state. After the analysis is completed, you can obtain the duration and resolution of the produced video based on the MediaId.
+// - Media asset registration and analysis: After the video is produced, the media asset is automatically registered. At this time, the media asset is in the analyzing state. After the analysis is completed, you can obtain the duration and resolution information of the produced video based on the MediaId.
 //
 // ## Limits
 //
-// - The throttling limit of this operation is 30 QPS (requests per second for submitting tasks). Submitted tasks enter a background queue and are processed asynchronously.
+// - The rate limit for this API operation is 30 QPS (requests per second for submitting tasks). Submitted tasks enter the background queue and are processed asynchronously.
 //
-//	>If this limit is exceeded, you may encounter a "Throttling.User" error. For more information, see [Throttling.User error when submitting an editing task](https://help.aliyun.com/document_detail/453484.html).
+//	>If this limit is exceeded, you may encounter the "Throttling.User" error. For more information, see [Throttling.User error when submitting an editing task](https://help.aliyun.com/document_detail/453484.html).
 //
-// - When you submit a large number of tasks (such as 1,000 or 10,000), the system dynamically scales up, but there may be some queuing time.
+// - When you submit a large number of tasks (such as 1,000 or 10,000), the system dynamically scales out, but a certain queue time may be required.
 //
-// - The maximum number of tracks for video tracks, image tracks, and subtitle tracks is 100 each.
+// - The maximum number of tracks for video, image, and subtitle tracks is 100 each.
 //
-// - There is no limit on the number of materials, but the total file size of all materials cannot exceed 1 TB.
+// - There is no limit on the number of materials, but the total size of material files cannot exceed 1 TB.
 //
-// - The region of the input or output OSS bucket must be the same as the region where IMS is used.
+// - The region of the input or output OSS bucket must be the same as the region where Intelligent Media Services (IMS) is used.
 //
-// - When the output is a video, the following resolution limits apply to the produced video:
+// - When the output is a video, the resolution of the produced video has the following limits:
 //
-//   - Both width and height must be at least 128 px.
+//   - The width and height cannot be less than 128 pixels.
 //
-//   - Both width and height cannot exceed 4096 px.
+//   - The width and height cannot be greater than 4,096 pixels.
 //
-//   - The short side cannot exceed 2160 px.
+//   - The short side cannot be greater than 2,160 pixels.
 //
 // @param request - SubmitMediaProducingJobRequest
 //
@@ -20165,13 +20197,13 @@ func (client *Client) SubmitSceneBatchEditingJobWithContext(ctx context.Context,
 
 // Summary:
 //
-// Selects suitable clips based on the submitted videos, images, and voiceovers, and returns the selection results. Two scenarios are supported: image-text matching and highlight mashup.
+// Selects appropriate material segments based on input materials such as videos, images, and voiceovers, and returns the selection results. Supports two scenarios: intelligent matching and highlight mashup.
 //
 // Description:
 //
-// - After a job is submitted, you can call [ListBatchMediaProducingJob](https://help.aliyun.com/document_detail/2803751.html) to query submitted jobs, or [GetBatchMediaProducingJob](https://help.aliyun.com/document_detail/2693269.html) to query the job status and results.
+// - After you submit a scenario-based material selection task, you can call [ListBatchMediaProducingJob](https://help.aliyun.com/document_detail/2803751.html) to obtain a list of all matching tasks. Call [GetBatchMediaProducingJob](https://help.aliyun.com/document_detail/2693269.html) to obtain the task details, including the task status, synthesized media asset ID, and URL.
 //
-//   - The feature is in public preview and charges no fees.
+// - This feature is in public preview and is free of charge.
 //
 // @param request - SubmitSceneMediaSelectionJobRequest
 //
@@ -20233,13 +20265,13 @@ func (client *Client) SubmitSceneMediaSelectionJobWithContext(ctx context.Contex
 
 // Summary:
 //
-// Arranges media assets, including videos, images, background music, and voiceovers, into a complete timeline based on media selection results, and creates an editing project for preview. Two scenarios are supported: image-text matching and highlight mashup.
+// Organizes materials such as videos, images, background music, and voiceovers into a complete timeline based on material selection results and creates an editing project for preview. This operation supports two scenarios: intelligent matching and high-energy mashup.
 //
 // Description:
 //
-// - After submitting a job, you can call [ListBatchMediaProducingJob](https://help.aliyun.com/document_detail/2803751.html) to retrieve matching jobs. To get detailed information for a specific job, including its status, output media asset IDs, and URLs, call [GetBatchMediaProducingJob](https://help.aliyun.com/document_detail/2693269.html).
+// - After you submit a scenario-based timeline orchestration task, you can call [ListBatchMediaProducingJob](https://help.aliyun.com/document_detail/2803751.html) to obtain a list of all matching tasks. Call [GetBatchMediaProducingJob](https://help.aliyun.com/document_detail/2693269.html) to obtain the task details, including the task status, synthesized media asset ID, and URL.
 //
-//   - The feature is in public preview and does not charge fees.
+// - This feature is in public preview and is free of charge.
 //
 // @param request - SubmitSceneTimelineOrganizationJobRequest
 //
@@ -20305,11 +20337,11 @@ func (client *Client) SubmitSceneTimelineOrganizationJobWithContext(ctx context.
 
 // Summary:
 //
-// Analyzes media assets, such as short-form dramas, to automatically identify highlight clips and generate a highlight compilation.
+// Submits a task to automatically identify highlight clips from video materials such as short dramas and synthesize them into high-energy compilation videos.
 //
 // Description:
 //
-// This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the system returns a job ID and queues the job for asynchronous processing. Once the job is complete, the system sends the final result through a callback notification.
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a task is submitted, a task ID is returned. The task is not completed immediately and enters a background queue for asynchronous execution. The final result is delivered through a callback notification.
 //
 // @param request - SubmitScreenMediaHighlightsJobRequest
 //
@@ -20367,11 +20399,11 @@ func (client *Client) SubmitScreenMediaHighlightsJobWithContext(ctx context.Cont
 
 // Summary:
 //
-// Submits a job to segment a long video into multiple video segments. The output can be multiple video files or a new media asset.
+// Splits a long video into multiple video clips and outputs multiple video files or media assets.
 //
 // Description:
 //
-// This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the system returns a job ID and processes the job in the background. You can get the results through a [callback notification](https://help.aliyun.com/document_detail/3027141.html) or by calling the [Get smart task results](https://help.aliyun.com/document_detail/441172.html) operation.
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also proactively query the task status by calling the [Query intelligent task results](https://help.aliyun.com/document_detail/441172.html) operation.
 //
 // @param request - SubmitSegmentationJobRequest
 //
@@ -20437,17 +20469,17 @@ func (client *Client) SubmitSegmentationJobWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// ### Prerequisites
+// ### Before you begin
 //
-// Before submitting a smart tagging job, you must configure the analysis types in a template. For more information, see [CreateCustomTemplate](https://help.aliyun.com/document_detail/441184.html).
+// To submit a smart tagging job by calling this operation, you must first configure the analysis type by using a template. For more information, see [CreateCustomTemplate](https://help.aliyun.com/document_detail/441184.html).
 //
-// ### Limitations
+// ### Limits
 //
 // - The smart tagging feature is available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.
 //
-// - The default concurrency for the smart tagging pipeline is 2. To request a higher concurrency limit, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?spm=a2c4g.11186623.0.0.645019b6Btnu4q).
+// - The default concurrency of smart tagging pipelines is 2. If you require a higher concurrency, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?spm=a2c4g.11186623.0.0.645019b6Btnu4q) to contact Alibaba Cloud technical support for evaluation and configuration.
 //
-// - Smart tagging jobs and their results are retained for 180 days, after which they are automatically deleted.
+// - Smart tagging jobs and related results are retained for 180 days and are automatically deleted after the retention period expires.
 //
 // @param tmpReq - SubmitSmarttagJobRequest
 //
@@ -20541,11 +20573,11 @@ func (client *Client) SubmitSmarttagJobWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// This API submits a snapshot job. Specify a media file by its ID or URL, a time point, and the desired format. The API then generates the snapshot and saves it to the specified location.
+// Submits a snapshot job. You can specify the ID or URL of a media file, the snapshot time, and the format. The system generates snapshots based on these parameters and saves them to the specified location.
 //
 // Description:
 //
-// This is an [asynchronous interface](https://help.aliyun.com/document_detail/3027141.html). Submitting a task returns a task ID and queues it for asynchronous processing. A callback delivers the final result. Alternatively, you can check the task status by [querying screenshot task details](https://help.aliyun.com/document_detail/441203.html).
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, a job ID is returned. The job is not completed immediately and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the operation to [query the details of a snapshot job](https://help.aliyun.com/document_detail/441203.html) to actively query the job status.
 //
 // @param tmpReq - SubmitSnapshotJobRequest
 //
@@ -20627,11 +20659,11 @@ func (client *Client) SubmitSnapshotJobWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Starts a job to generate a highlight video from sports footage with commentary.
+// Generates a sports highlights video from sports event footage that contains commentary.
 //
 // Description:
 //
-// This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the API immediately returns a job ID. The job is then queued for asynchronous processing. A callback delivers the final result.
+// This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a background queue for asynchronous execution. The final result is returned through a callback notification.
 //
 // @param request - SubmitSportsHighlightsJobRequest
 //
@@ -20749,11 +20781,11 @@ func (client *Client) SubmitStandardCustomizedVoiceJobWithContext(ctx context.Co
 
 // Summary:
 //
-// Submits a media file in synchronous mode for media information analysis.
+// Submits a media file for media information analysis in synchronous mode.
 //
 // Description:
 //
-// Analyze an input media file in synchronous mode. This operation is suitable for scenarios that require high real-time performance and low concurrency. If it takes an extended period of time to obtain the media information about the input media file, the request may time out or the obtained information may be inaccurate. We recommend that you call the [SubmitMediaInfoJob](https://help.aliyun.com/document_detail/441222.html) operation to obtain media information.
+// You can call this operation to analyze input files in synchronous mode. This operation is suitable for scenarios that require high real-time performance and have low concurrency. If obtaining media information from the source file takes a long time, the request may time out, resulting in missing or inaccurate information. In this case, call the [SubmitMediaInfoJob - Submit an asynchronous media information job](https://help.aliyun.com/document_detail/441222.html) operation to obtain media information.
 //
 // @param tmpReq - SubmitSyncMediaInfoJobRequest
 //
@@ -20819,15 +20851,15 @@ func (client *Client) SubmitSyncMediaInfoJobWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Generates marketing copy based on the provided keywords, text length, and number of copy variations. Due to the complexities of the Chinese language, the length of the output text may differ from the requested length. After submitting the job, call the `GetSmartHandleJob` operation with the returned job ID to query the job status and retrieve the results.
+// Expands marketing copy based on the submitted keywords, word count, and number of copies. Due to the characteristics of the Chinese language, the word count of the generated copy may differ from the requested word count. After you submit the task, call the GetSmartHandleJob operation by using the job ID to query the task status and results.
 //
 // Description:
 //
-// - Before you call this operation, you must purchase the enterprise subscription service to obtain the required permissions<props="china">. For more information, see [subscription billing](~~439260#3285adfad70dw~~).
+// - Before you call this operation, you must purchase the Enterprise Subscription Service to obtain the permissions to use this feature<props="china">. For more information, see [Subscription billing](~~439260#3285adfad70dw~~).
 //
-// - This operation is billed based on the number of tokens in the generated content. The number of tokens is positively correlated with the number of characters in the generated text. For more information, see [smart video creation](https://help.aliyun.com/document_detail/2840901.html). No charges are incurred for failed jobs.
+// - This operation is billed based on the number of tokens in the generated content. The number of tokens is positively correlated with the word count of the generated text. For more information, see [Intelligent one-click video generation](https://help.aliyun.com/document_detail/2840901.html). If the synthesis task fails, no fees are incurred.
 //
-// - This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the operation returns a job ID. The job is then queued for background processing. The service delivers results via a callback. You can also call [GetSmartHandleJob](https://help.aliyun.com/document_detail/441172.html) to actively poll for the job status.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit a task, a task ID is returned. The task is not completed at this time and is queued for asynchronous execution in the background. The final result is notified through a callback. You can also call the [Obtain intelligent task results](https://help.aliyun.com/document_detail/441172.html) operation to actively query the task status.
 //
 // @param request - SubmitTextGenerateJobRequest
 //
@@ -21037,17 +21069,17 @@ func (client *Client) SubmitTraceExtractJobWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Submits a job to process an M3U8 file for video watermarking for tracing.
+// Submits a video tracing watermark m3u8 file job.
 //
 // Description:
 //
-// - You must first obtain a media ID by submitting a job for an A/B stream with video watermarking for tracing. This operation uses the returned media ID for processing.
+// - Before invoking this operation, invoke the operation to commit a video tracing watermark AB stream job to obtain the media ID of the processed AB stream, and then invoke this operation.
 //
-// - Currently, digital watermarking-related operations are supported only in the China (Shanghai) and China (Beijing) regions.
+// - Digital watermarking-related operations are supported only in the China (Shanghai) and China (Beijing) regions.
 //
-// - This is an [asynchronous call](https://help.aliyun.com/document_detail/3027141.html). When you submit a job, the system returns a task ID and processes the job in the background. The initial response does not mean the job is complete. You can get the final result through a [callback notification](https://help.aliyun.com/document_detail/2862136.html) or by calling the [QueryTraceM3u8JobList](https://help.aliyun.com/document_detail/2862136.html) operation to check the job\\"s status.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a node is committed, a node ID is returned. The node is not completed immediately and enters a background queue to be executed asynchronously. The final result is sent through a callback notification. You can also invoke the [List video tracing watermark m3u8 jobs](https://help.aliyun.com/document_detail/2862136.html) operation to query the node status.
 //
-// - The signature for an M3U8 file generated by a video watermarking for tracing job is valid for 24 hours after job completion. You must query and use the watermarking information within this period. If the signature expires, you can no longer retrieve the watermarking information. To regain access, you must submit a new job.
+// - The signature authentication for the m3u8 file generated by the video tracing watermark m3u8 job is valid for 24 hours starting from the completion of the processing. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. If you need the information after the expiration, recommit the video tracing watermark m3u8 job.
 //
 // @param tmpReq - SubmitTraceM3u8JobRequest
 //
@@ -21113,11 +21145,13 @@ func (client *Client) SubmitTraceM3u8JobWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Submits a transcoding job for a video or audio file to Intelligent Media Services by specifying the source file, output format, and related parameters.
+// Submits a video or audio transcoding job to Intelligent Media Services (IMS) by specifying the source file to be transcoded, the output format, and related parameters.
 //
 // Description:
 //
-// - <props="intl">This operation will be discontinued on December 31, 2025. Call [SubmitMediaConvertJob - Submit a media transcoding job](https://help.aliyun.com/document_detail/2867673.html) instead.
+// - <props="intl">This operation will be retired on December 31, 2025. Call [SubmitMediaConvertJob - Submit a media transcoding job](https://help.aliyun.com/document_detail/2867673.html) instead.
+//
+// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After you submit the job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also call [Query a transcoding job](https://help.aliyun.com/document_detail/441206.html) to actively query the job status.
 //
 // @param tmpReq - SubmitTranscodeJobRequest
 //
@@ -21195,11 +21229,11 @@ func (client *Client) SubmitTranscodeJobWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Submits a video cognition job.
+// Submits a video understanding task.
 //
 // Description:
 //
-// This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the service returns a job ID and queues it for processing. The final results are delivered via a callback notification. You can also check the job status by calling the [QueryIntelligentContentUnderstandingTask](https://help.aliyun.com/document_detail/2975154.html) operation.
+// This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a task is submitted, a task ID is returned. The task is not immediately completed and is queued for asynchronous execution in the background. The final result is delivered through a callback notification. You can also query the task status by calling the [Query intelligent content understanding tasks](https://help.aliyun.com/document_detail/2975154.html) operation.
 //
 // @param tmpReq - SubmitVideoCognitionJobRequest
 //
@@ -21269,27 +21303,19 @@ func (client *Client) SubmitVideoCognitionJobWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Call this operation to submit a video translation job. This service can translate subtitles and spoken content, and generate lip-sync for the translated audio.
+// Submits a video translation task. This operation supports subtitle-level translation (translating subtitles in a video into a specified language), voice-level translation (translating spoken content in audio into a specified language), and face-level translation (lip-sync adaptation).
 //
 // Description:
 //
-// - The region in each media asset\\"s OSS URL must match the region of the API endpoint you call.
+// - For this operation, the region in the OSS URL of all media assets must match the region of the OpenAPI endpoint.
 //
-// - This operation supports up to 30 requests per second (QPS). If you submit a large number of jobs, they are automatically queued and processed with dynamic scaling. Job concurrency is unlimited.
+// - This operation supports 30 queries per second (QPS). When a large number of tasks are submitted, they are automatically queued and processed with dynamic scaling. There is no limit on the number of concurrent executions.
 //
-// - This is an [asynchronous API](https://help.aliyun.com/document_detail/3027141.html). After you submit a job, the operation returns a job ID and queues the job for background processing. The final result is delivered through a callback. You can also poll for the job status by calling the [GetAIJobResult](https://help.aliyun.com/document_detail/441172.html) operation.
+// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027141.html). After a task is submitted, a task ID is returned. The task is not completed at this point and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call [Get intelligent task results](https://help.aliyun.com/document_detail/441172.html) to proactively query the task status.
 //
-//	Notice:
+//	Notice: For detailed metric descriptions and examples of this operation, refer to the following document: <props="china">[Introduction and examples of video translation parameters](https://www.alibabacloud.com/help/en/ims/use-cases/introduction-and-examples-of-video-translation-parameters)
 //
-// # For detailed parameter descriptions and examples, see
-//
-// <props="china">
-//
-// [Introduction and Examples of Video Translation Parameters](https://help.aliyun.com/zh/ims/use-cases/introduction-and-examples-of-video-translation-parameters)
-//
-// <props="intl">
-//
-// [Introduction and Examples of Video Translation Parameters](https://help.aliyun.com/document_detail/2852702.html)
+// <props="intl">[Introduction and examples of video translation parameters](https://help.aliyun.com/document_detail/2852702.html)
 //
 // @param request - SubmitVideoTranslationJobRequest
 //
@@ -21583,11 +21609,11 @@ func (client *Client) TakeoverAIAgentCallWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Modifies the configuration of a specified AI agent instance.
+// Updates the configuration of a specified AI agent instance.
 //
 // Description:
 //
-// This operation updates the configuration of an AI agent instance, such as its voice.
+// Allows you to update the configuration of an agent, such as the voice, by specifying the agent instance ID and configuration.
 //
 // @param tmpReq - UpdateAIAgentInstanceRequest
 //
@@ -21653,7 +21679,7 @@ func (client *Client) UpdateAIAgentInstanceWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Modifies an ad insertion configuration.
+// Updates the ad insertion configuration.
 //
 // @param request - UpdateAdInsertionRequest
 //
@@ -21729,7 +21755,7 @@ func (client *Client) UpdateAdInsertionWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Modifies a digital human training job. You can modify the basic information or update parameters such as Video and Transparent for retraining if the training failed.
+// Updates the information of a digital human training task. This operation allows you to: 1. Modify basic information. 2. Update parameters such as Video and Transparent to retrain the digital human after a training failure.
 //
 // @param request - UpdateAvatarTrainingJobRequest
 //
@@ -21801,7 +21827,7 @@ func (client *Client) UpdateAvatarTrainingJobWithContext(ctx context.Context, re
 //
 // Description:
 //
-// After you create a media asset category, you can call this operation to locate and update the name of the media asset category by category ID.
+// After you create a media asset category, you can call this operation to locate and update the name of the category by its ID.
 //
 // @param request - UpdateCategoryRequest
 //
@@ -22013,7 +22039,7 @@ func (client *Client) UpdateCustomizedVoiceWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Modifies a cloud editing project. You can modify the title, timeline, and cover image of the project.
+// Modifies a cloud editing project, including the title, timeline, and cover.
 //
 // @param request - UpdateEditingProjectRequest
 //
@@ -22087,21 +22113,21 @@ func (client *Client) UpdateEditingProjectWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Modifies a specified hotword library, including its name, description, and hotword list.
+// Updates the information of a specified hotword library, including the name, description, and hotword list.
 //
 // Description:
 //
-// ## [](#)
+// ## Request description
 //
-// - Modify a specified hotword library.
+// - This operation allows you to update the information of an existing hotword library.
 //
-// - The hotword library ID (`HotwordLibraryId`) is required to identify the library that requires modification.
+// - You must provide the hotword library ID (`HotwordLibraryId`), which is a required parameter.
 //
-// - You can modify its name (`Name` ), description (`Description` ), and hotword list (`HotWords`).
+// - You can simultaneously update the name (`Name`), description (`Description`), and hotword list (`HotWords`) of the hotword library.
 //
-// - Each hotword in the list can also be modified, including its content (`Text`), weight (`Weight`), language (`Language`), and translation results (`TranspositionResultList`).
+// - For each hotword in the hotword list, you can set its text content (`Text`), weight (`Weight`), language (`Language`), and translation and transposition results (`TranspositionResultList`).
 //
-// - A single account supports up to 100 hotword libraries, each containing a maximum of 300 hotword entries. In a library, the combination of `language` and `text` of an entry must be unique. The combination of `TranslatedText` and `TargetLanguage` in `TranspositionResultList` must also be unique.
+// - Note: You can create up to 100 hotword libraries under a single account, and add up to 300 hotwords to a single hotword library. Within a single hotword library, the combination of `language` and `text` for a hotword must be unique. In addition, within a single hotword library, the combination of `TranslatedText` and `TargetLanguage` in the `TranspositionResultList` of a hotword must also be unique.
 //
 // @param tmpReq - UpdateHotwordLibraryRequest
 //
@@ -22163,13 +22189,13 @@ func (client *Client) UpdateHotwordLibraryWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Updates the channel configuration in the live packaging service, including the protocol, duration, and segment count.
+// Updates the channel configurations in the live packaging service, including the protocol, duration, and segment count.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// You can call this API operation to modify the configuration of a specified channel in the live packaging service. You must provide the channel group name, channel name, and the protocol type, segment duration, and segment count to update. You can also optionally add or modify the channel description. Ensure that the channel group name and channel name comply with the naming conventions.
+// You can use this API to update the configurations of a specified channel in the live packaging service. You must provide the name of the channel group to which the channel belongs, the channel name, and the protocol type, segment duration, and segment count to be updated. You can also optionally add or modify the description of the channel. Make sure that the provided channel group name and channel name meet the format requirements.
 //
 // @param request - UpdateLivePackageChannelRequest
 //
@@ -22291,13 +22317,13 @@ func (client *Client) UpdateLivePackageChannelCredentialsWithContext(ctx context
 
 // Summary:
 //
-// Updates the information about a live package channel group including its description.
+// Updates the channel group information in the Live Packaging service, including the description.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-// This API operation allows you to modify the name and description of a live package channel group. The channel group name must conform to the naming conventions and can be up to 1,000 characters. The API response includes the updated channel group details and unique identifier of the request.
+// You can use this API operation to update the name and description of an existing channel group in the Live Packaging service. The channel group name must comply with specific character rules, and the description cannot exceed 1,000 characters in length. The API response returns the updated channel group details and the unique identifier (RequestId) of the operation request.
 //
 // @param request - UpdateLivePackageChannelGroupRequest
 //
@@ -22345,13 +22371,13 @@ func (client *Client) UpdateLivePackageChannelGroupWithContext(ctx context.Conte
 
 // Summary:
 //
-// Updates the origin endpoint configuration of a channel group for live packaging, including protocol, time-shifting settings, and access control.
+// Updates the live packaging origin endpoint configuration for a channel group, supporting protocol, time-shift settings, and access control.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// This operation modifies the origin endpoint configuration of the live packaging service under a specified channel group. You can use this operation to adjust the back-to-origin protocol, set the number of time-shifting days, define playlist names, and configure IP blacklists and whitelists to achieve fine-grained management of live streaming distribution. Some parameters are required. You must specify at least one of the IP whitelist and the back-to-origin request header.
+// This operation updates the origin endpoint configuration of the live packaging service for a specified channel group. You can use this operation to adjust the back-to-origin protocol, set the time-shift days, define the playlist name, and configure IP blacklists and whitelists to achieve fine-grained management of live streaming distribution. Note that some parameters are required, and you must specify at least one of the IP whitelist and the back-to-origin authorization code.
 //
 // @param tmpReq - UpdateLivePackageOriginEndpointRequest
 //
@@ -22503,7 +22529,7 @@ func (client *Client) UpdateLiveRecordTemplateWithContext(ctx context.Context, t
 
 // Summary:
 //
-// Updates the information about a live stream snapshot template.
+// Updates a real-time snapshot template.
 //
 // @param request - UpdateLiveSnapshotTemplateRequest
 //
@@ -22643,7 +22669,7 @@ func (client *Client) UpdateLiveTranscodeJobWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Updates the information about a live stream transcoding template.
+// Updates a real-time transcoding template.
 //
 // @param tmpReq - UpdateLiveTranscodeTemplateRequest
 //
@@ -22701,13 +22727,13 @@ func (client *Client) UpdateLiveTranscodeTemplateWithContext(ctx context.Context
 
 // Summary:
 //
-// # Modify the input information of a specific MediaConnect flow
+// Modifies the input of a MediaConnect flow instance.
 //
 // Description:
 //
-// - The input can only be modified when the Flow instance status is offline.
+// - You can modify the input only when the flow instance status is offline.
 //
-// - The input type cannot be modified.
+// - You cannot modify the input type.
 //
 // @param request - UpdateMediaConnectFlowInputRequest
 //
@@ -22779,13 +22805,13 @@ func (client *Client) UpdateMediaConnectFlowInputWithContext(ctx context.Context
 
 // Summary:
 //
-// Modifies an output of a MediaConnect flow.
+// Modifies an output of a MediaConnect flow instance.
 //
 // Description:
 //
-// - You can modify an output only when the flow is in the offline state.
+// - You can modify an output only when the instance status of the flow is offline.
 //
-// - The output type cannot be modified.
+// - You cannot modify the output type.
 //
 // @param request - UpdateMediaConnectFlowOutputRequest
 //
@@ -22857,7 +22883,7 @@ func (client *Client) UpdateMediaConnectFlowOutputWithContext(ctx context.Contex
 
 // Summary:
 //
-// Modifies the state of a MediaConnect flow.
+// Modifies the status of a MediaConnect flow instance.
 //
 // @param request - UpdateMediaConnectFlowStatusRequest
 //
@@ -22997,15 +23023,17 @@ func (client *Client) UpdateMediaInfoWithContext(ctx context.Context, request *U
 
 // Summary:
 //
-// Modifies a MediaLive channel.
+// Updates a media live channel.
 //
 // Description:
 //
-// - You can modify a MediaLive channel only when it is not running.
+// - Call this operation to update a media live channel.
+//
+// - You can update a channel only when it is not started. You cannot update a running channel.
 //
 // ## QPS limit
 //
-// This operation can be called up to 50 times per second for each Alibaba Cloud account. Requests that exceed this limit are dropped and you may experience service interruptions. We recommend that you take note of this limit when you call this operation.
+// The queries per second (QPS) limit per user for this API operation is 50. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param tmpReq - UpdateMediaLiveChannelRequest
 //
@@ -23279,7 +23307,7 @@ func (client *Client) UpdateMediaMarksWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Update media asset information in the search library.
+// Updates the information of an existing media asset in a specified search library. Specifies the target media asset by its ID and submits the updates in the message body.
 //
 // @param request - UpdateMediaToSearchLibRequest
 //
@@ -23391,7 +23419,11 @@ func (client *Client) UpdatePipelineWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Modifies a program in a MediaWeaver channel.
+// Updates a program.
+//
+// Description:
+//
+// Calls the UpdateProgram API operation to create a program.
 //
 // @param request - UpdateProgramRequest
 //
@@ -23463,7 +23495,7 @@ func (client *Client) UpdateProgramWithContext(ctx context.Context, request *Upd
 
 // Summary:
 //
-// Updates the configuration of an RTC AI Agent instance, such as its voice and greeting.
+// Updates the configuration of a Real-time Conversational AI agent instance, such as the voice and greeting.
 //
 // @param tmpReq - UpdateRtcRobotInstanceRequest
 //
@@ -23629,13 +23661,13 @@ func (client *Client) UpdateSourceLocationWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Modifies an online editing template. You can modify the template title and template configurations.
+// Modifies a cloud editing template, including the template title and configuration.
 //
 // Description:
 //
-// - For more information about how to use a regular template, see [Create and use a regular template](https://help.aliyun.com/document_detail/445399.html).
+// - To use common templates, refer to [Quick start for common templates](https://help.aliyun.com/document_detail/270942.html).
 //
-// - For more information about how to use an advanced template, see [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+// - To use advanced templates, refer to [Create and use advanced templates](https://help.aliyun.com/document_detail/291418.html).
 //
 // @param request - UpdateTemplateRequest
 //

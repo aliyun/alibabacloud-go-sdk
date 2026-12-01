@@ -20,9 +20,9 @@ type iGetMediaConnectFlowAllOutputNameResponseBody interface {
 }
 
 type GetMediaConnectFlowAllOutputNameResponseBody struct {
-	// The response body, as an array of strings.
+	// The response body, which is an array of strings.
 	Content []*string `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
-	// The call description.
+	// The description of the API call.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type GetMediaConnectFlowAllOutputNameResponseBody struct {
 	//
 	// 559E9828-245D-5CBA-9C7A-4E01453F091F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates the call is successful.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//

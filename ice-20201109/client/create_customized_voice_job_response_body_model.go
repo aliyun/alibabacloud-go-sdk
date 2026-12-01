@@ -26,11 +26,11 @@ type CreateCustomizedVoiceJobResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - true: The call was successful.
+	// - true: The call is successful.
 	//
-	// - false: The call failed.
+	// - false: The call fails.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *CreateCustomizedVoiceJobResponseBody) Validate() error {
 }
 
 type CreateCustomizedVoiceJobResponseBodyData struct {
-	// The voice cloning task ID.
+	// The ID of the voice cloning task.
 	//
 	// example:
 	//

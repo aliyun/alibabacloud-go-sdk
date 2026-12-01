@@ -24,7 +24,7 @@ type iSubmitLiveTranscodeJobRequest interface {
 }
 
 type SubmitLiveTranscodeJobRequest struct {
-	// The name of the transcoding job.
+	// The name of the task.
 	//
 	// This parameter is required.
 	//
@@ -32,11 +32,11 @@ type SubmitLiveTranscodeJobRequest struct {
 	//
 	// task1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The start mode of the transcoding job.
+	// The start mode. Valid values:
 	//
-	// - 0: The transcoding job immediately starts.
+	// - 0: Starts the task immediately.
 	//
-	// - 1: The transcoding job starts at the scheduled time.
+	// - 1: Starts the task at a scheduled time.
 	//
 	// This parameter is required.
 	//
@@ -44,11 +44,11 @@ type SubmitLiveTranscodeJobRequest struct {
 	//
 	// 0
 	StartMode *int32 `json:"StartMode,omitempty" xml:"StartMode,omitempty"`
-	// The information about the input stream.
+	// The stream input information.
 	//
 	// This parameter is required.
 	StreamInput *SubmitLiveTranscodeJobRequestStreamInput `json:"StreamInput,omitempty" xml:"StreamInput,omitempty" type:"Struct"`
-	// The template ID.
+	// The ID of the template.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,11 @@ type SubmitLiveTranscodeJobRequest struct {
 	//
 	// ****96e8864746a0b6f3****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The configuration of a timed transcoding job. This parameter is required if you set StartMode to 1.
+	// The configuration of the scheduled task.
+	//
+	// This parameter is required when StartMode is set to 1.
 	TimedConfig *SubmitLiveTranscodeJobRequestTimedConfig `json:"TimedConfig,omitempty" xml:"TimedConfig,omitempty" type:"Struct"`
-	// The information about the transcoding output.
+	// The transcoding output information.
 	//
 	// This parameter is required.
 	TranscodeOutput *SubmitLiveTranscodeJobRequestTranscodeOutput `json:"TranscodeOutput,omitempty" xml:"TranscodeOutput,omitempty" type:"Struct"`
@@ -154,7 +156,7 @@ type SubmitLiveTranscodeJobRequestStreamInput struct {
 	//
 	// rtmp://mydomain/app/stream1
 	InputUrl *string `json:"InputUrl,omitempty" xml:"InputUrl,omitempty"`
-	// The type of the input stream. The value can only be rtmp.
+	// The type of the input stream. Only RTMP is supported.
 	//
 	// This parameter is required.
 	//
@@ -195,13 +197,17 @@ func (s *SubmitLiveTranscodeJobRequestStreamInput) Validate() error {
 }
 
 type SubmitLiveTranscodeJobRequestTimedConfig struct {
-	// The stop time of the transcoding job. Note: The time span between the stop time and the current time cannot exceed seven days.
+	// The stop time of the transcoding task.
+	//
+	// 	Notice: The interval between the stop time and the current time cannot exceed 7 days.</notice>. The time is in ISO 8601 format and must be in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-20T08:20:32Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The start time of the transcoding job. Note: The time span between the start time and the current time cannot exceed seven days.
+	// The start time of the transcoding task.
+	//
+	// 	Notice: The interval between the start time and the current time cannot exceed 7 days.</notice>. The time is in ISO 8601 format and must be in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -240,13 +246,17 @@ func (s *SubmitLiveTranscodeJobRequestTimedConfig) Validate() error {
 }
 
 type SubmitLiveTranscodeJobRequestTranscodeOutput struct {
-	// The streaming domain name of ApsaraVideo Live.
+	// The streaming domain name for ApsaraVideo Live.
 	//
 	// example:
 	//
 	// mydomain
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The type of the output stream. A value of LiveCenter indicates that the URL of the output stream is generated based on the domain name of ApsaraVideo Live. The value can only be LiveCenter.
+	// The type of the output stream.
+	//
+	// LiveCenter: the URL generated based on the ApsaraVideo Live domain name.
+	//
+	// > Currently, only LiveCenter is supported.
 	//
 	// This parameter is required.
 	//

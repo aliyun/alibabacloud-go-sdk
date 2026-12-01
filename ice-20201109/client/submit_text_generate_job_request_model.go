@@ -22,63 +22,55 @@ type iSubmitTextGenerateJobRequest interface {
 }
 
 type SubmitTextGenerateJobRequest struct {
-	// The job description, with a maximum length of 1,024 bytes (UTF-8 encoded).
+	// The description of the task. The description can be up to 1,024 bytes in length and must be encoded in UTF-8.
 	//
 	// example:
 	//
-	// Test description
+	// Test Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The generation configuration, in JSON format.
+	// The generation configuration. When Type is set to Title or MarketingCopy, you must specify the following fields:
 	//
-	// If `Type` is set to `Title` or `MarketingCopy`, specify the following fields:
+	// - keywords: the keywords used to generate the title or marketing copy. Required.
 	//
-	// - `keywords`: The keywords used to generate the title or marketing copy. This parameter is required.
+	// - textLength: the word count of the generated copy. Valid values: 5 to 1000. The actual word count of the generated copy may be slightly less than or equal to this value, but will not exceed it. Required.
 	//
-	// - `textLength`: The target length of the generated text, in characters. Valid values: 5 to 1,000. The actual length of the output is less than or equal to this value. This parameter is required.
+	// - targetCount: the number of copies to generate. Valid values: 1 to 1000. Required.
 	//
-	// - `targetCount`: The number of copy variations to generate. Valid values: 1 to 1,000. This parameter is required.
+	// When Type is set to StoryboardScript, you must specify the following field:
 	//
-	// If `Type` is set to `StoryboardScript`, specify the following field:
-	//
-	// - `originText`: The original text used to generate the storyboard script. This parameter is required.
+	// - originText: the original copy used to generate the storyboard script. Required.
 	//
 	// example:
 	//
-	// {"keywords":"New cake shop, animal cream","textLength":100,"targetCount":3}
-	//
-	// or
-	//
-	// {"originText": "A new cake shop just opened on the street, selling cream cakes, fruit cakes, bread, muffins, etc. A coffee shop opened across from the cake shop, with a steady stream of customers."}
+	// {"keywords":"New store cake,Animal cream","textLength":100,"targetCount":3} or {"originText": "A new cake shop has opened on the street,Selling cream cakes,Fruit cake,Bread,Muffins, etc..A coffee shop has opened across from the cake shop,An endless stream of customers."}
 	GenerateConfig *string `json:"GenerateConfig,omitempty" xml:"GenerateConfig,omitempty"`
-	// The job title.
+	// The title of the task.
 	//
-	// \\- The maximum length is 128 bytes.
+	// - The length cannot exceed 128 bytes.
 	//
-	// \\- UTF-8 encoding is required.
+	// - The title must be encoded in UTF-8.
 	//
 	// example:
 	//
-	// Test title
+	// Test Title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The job type.
+	// The type of the task. Valid values:
 	//
-	// **Valid values:**
+	// - MarketingCopy: marketing copy
 	//
-	// - `MarketingCopy`: Generates marketing copy.
+	// - Title: short video title
 	//
-	// - `Title`: Generates a short video title.
-	//
-	// - `StoryboardScript`: Generates a storyboard script from text.
+	// - StoryboardScript: storyboard script generated from copy
 	//
 	// example:
 	//
 	// MarketingCopy
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The custom settings in JSON format. The maximum length is 512 bytes. You can use this parameter to specify a [custom callback address](https://help.aliyun.com/document_detail/451631.html).
+	// The custom settings in JSON format. The length cannot exceed 512 bytes. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
 	//
 	// example:
 	//
-	// {"NotifyAddress":"http://xx.xx.xxx"} or {"NotifyAddress":"https://xx.xx.xxx"} or {"NotifyAddress":"ice-callback-demo"}
+	// {"NotifyAddress":"http://xx.xx.xxx"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 }
 

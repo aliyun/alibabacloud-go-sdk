@@ -16,7 +16,7 @@ type iGetEditingProjectRequest interface {
 }
 
 type GetEditingProjectRequest struct {
-	// The ID of the online editing project.
+	// The ID of the cloud editing project.
 	//
 	// This parameter is required.
 	//
@@ -24,11 +24,11 @@ type GetEditingProjectRequest struct {
 	//
 	// ****fb2101bf24b2754cb318787dc****
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The ID of the request source. Valid values:
+	// The identifier of the request source. Valid values:
 	//
-	// \\- OpenAPI (default): Timeline conversion is not performed.
+	// - OpenAPI: Default. No timeline conversion is performed.
 	//
-	// \\- WebSDK: If you specify this value, the project timeline is automatically converted into the frontend style, and the materials in the timeline are associated with the project to enable preview by using frontend web SDKs.
+	// - WebSDK: If this field is passed, the project timeline is automatically converted to the frontend style, and the associated media assets in the timeline are bound to the project for preview in the frontend WebSDK.
 	//
 	// example:
 	//

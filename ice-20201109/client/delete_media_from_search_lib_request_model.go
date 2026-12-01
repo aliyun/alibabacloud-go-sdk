@@ -20,7 +20,7 @@ type iDeleteMediaFromSearchLibRequest interface {
 }
 
 type DeleteMediaFromSearchLibRequest struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -28,19 +28,19 @@ type DeleteMediaFromSearchLibRequest struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The message body.
+	// The message body of the media asset information.
 	//
 	// example:
 	//
 	// {}
 	MsgBody *string `json:"MsgBody,omitempty" xml:"MsgBody,omitempty"`
-	// Namespace.
+	// The namespace.
 	//
 	// example:
 	//
 	// name-1
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The name of the search library. Default value: ims-default-search-lib.
+	// The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.
 	//
 	// example:
 	//

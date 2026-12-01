@@ -34,7 +34,7 @@ type iUpdateLivePackageOriginEndpointShrinkRequest interface {
 }
 
 type UpdateLivePackageOriginEndpointShrinkRequest struct {
-	// The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. Maximum length: 200 characters. Format: [A-Za-z0-9-_.]+
+	// The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. The code can be up to 200 characters in length. Format: [A-Za-z0-9-_.]+.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type UpdateLivePackageOriginEndpointShrinkRequest struct {
 	//
 	// example:
 	//
-	// This is an origin endpoint.
+	// This is an origin endpoint
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the origin endpoint. The name can contain uppercase and lowercase letters, digits, hyphens (-), and underscores (_). The name must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+
+	// The name of the origin endpoint. The name must be 1 to 200 characters in length and can contain only uppercase and lowercase letters, digits, hyphens (-), and underscores (_). Format: [A-Za-z0-9_-]+.
 	//
 	// This parameter is required.
 	//
@@ -70,13 +70,13 @@ type UpdateLivePackageOriginEndpointShrinkRequest struct {
 	//
 	// channel-group-1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The IP blacklist. Subnet masks are supported. Separate multiple IP addresses with commas (,).
+	// The IP blacklist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).
 	//
 	// example:
 	//
 	// 103.0.0.0/8
 	IpBlacklist *string `json:"IpBlacklist,omitempty" xml:"IpBlacklist,omitempty"`
-	// The IP whitelist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. Maximum length: 1000 characters.
+	// The IP whitelist. CIDR blocks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses or CIDR blocks with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. The whitelist can be up to 1,000 characters in length.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ type UpdateLivePackageOriginEndpointShrinkRequest struct {
 	IpWhitelist *string `json:"IpWhitelist,omitempty" xml:"IpWhitelist,omitempty"`
 	// The live packaging configuration.
 	LivePackagingConfigShrink *string `json:"LivePackagingConfig,omitempty" xml:"LivePackagingConfig,omitempty"`
-	// The playlist name. Default value: manifest.
+	// The name of the playlist. Default value: manifest.
 	//
 	// example:
 	//
 	// manifest
 	ManifestName *string `json:"ManifestName,omitempty" xml:"ManifestName,omitempty"`
-	// The protocol. Currently, only HLS is supported.
+	// The protocol. Only HTTP Live Streaming (HLS) is supported.
 	//
 	// This parameter is required.
 	//
@@ -98,7 +98,7 @@ type UpdateLivePackageOriginEndpointShrinkRequest struct {
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of time-shifting days. Maximum value: 30.
+	// The number of time-shift days. Maximum value: 30.
 	//
 	// example:
 	//

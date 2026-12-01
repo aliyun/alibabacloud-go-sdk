@@ -34,7 +34,7 @@ type UpdateMediaConnectFlowInputRequest struct {
 	//
 	// 19.168.1.1/32,18.168.1.1/16
 	Cidrs *string `json:"Cidrs,omitempty" xml:"Cidrs,omitempty"`
-	// The flow ID.
+	// The instance ID of the flow.
 	//
 	// This parameter is required.
 	//
@@ -42,37 +42,37 @@ type UpdateMediaConnectFlowInputRequest struct {
 	//
 	// 34900dc6-90ec-4968-af3c-fcd87f231a5f
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The source URL. You can modify this parameter only when the source type is RTMP-PULL or SRT-Listener.
+	// The input URL. You can modify this parameter when the input type is RTMP-PULL or SRT-Listener.
 	//
 	// example:
 	//
 	// rtmp://pull.test.alivecdn.com/live/alitest
 	InputFromUrl *string `json:"InputFromUrl,omitempty" xml:"InputFromUrl,omitempty"`
-	// Input name. This parameter is required only when primary/standby input is enabled for the instance.
+	// The input name. This parameter is required only when primary and secondary inputs are enabled for the instance.
 	//
 	// example:
 	//
 	// input1
 	InputName *string `json:"InputName,omitempty" xml:"InputName,omitempty"`
-	// The maximum bitrate. Unit: bit/s.
+	// The input bitrate.
 	//
 	// example:
 	//
 	// 2000000
 	MaxBitrate *int32 `json:"MaxBitrate,omitempty" xml:"MaxBitrate,omitempty"`
-	// The latency for the SRT stream. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+	// The SRT latency. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// 1000
 	SrtLatency *int32 `json:"SrtLatency,omitempty" xml:"SrtLatency,omitempty"`
-	// The SRT key. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+	// The SRT encryption passphrase. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// FICUBPX4Q77DYHRF
 	SrtPassphrase *string `json:"SrtPassphrase,omitempty" xml:"SrtPassphrase,omitempty"`
-	// The encryption key length. You can modify this parameter only when the source type is SRT-Listener or SRT-Caller.
+	// The SRT encryption key length. You can modify this parameter when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iDeleteSourceLocationRequest interface {
 }
 
 type DeleteSourceLocationRequest struct {
-	// Specifies whether to use delete markers.
+	// The soft delete flag.
 	//
 	// example:
 	//

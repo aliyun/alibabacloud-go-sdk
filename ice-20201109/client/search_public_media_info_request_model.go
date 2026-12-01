@@ -28,33 +28,33 @@ type iSearchPublicMediaInfoRequest interface {
 }
 
 type SearchPublicMediaInfoRequest struct {
-	// Specifies whether the user has purchased a resource plan that includes this media asset.
+	// Specifies whether the user has purchased a resource plan that includes the media asset.
 	//
 	// example:
 	//
 	// true
 	Authorized *bool `json:"Authorized,omitempty" xml:"Authorized,omitempty"`
-	// The dynamic metadata search matching conditions.
+	// The matching conditions for dynamic metadata search.
 	//
 	// example:
 	//
-	// "ApprovalStatus=\\"Available\\"&amp;MaterialBags=\\"boutiquemusic\\"&amp;Mood=\\"Nervous\\""
+	// "ApprovalStatus=\"Available\"&amp;MaterialBags=\"boutiquemusic\"&amp;Mood=\"Nervous\""
 	DynamicMetaDataMatchFields *string `json:"DynamicMetaDataMatchFields,omitempty" xml:"DynamicMetaDataMatchFields,omitempty"`
-	// The entity ID that identifies different types of public copyright media assets. Valid values:
+	// The entity ID, which is used to identify different types of public copyright media assets. Valid values:
 	//
-	// - Copyright_Music: public copyright music
+	// - Copyright_Music: public copyright music.
 	//
 	// example:
 	//
 	// Copyright_Music
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// Specifies whether the user has added the media asset to favorites.
+	// Specifies whether the user has added the media asset to their favorites.
 	//
 	// example:
 	//
 	// true
 	Favorite *bool `json:"Favorite,omitempty" xml:"Favorite,omitempty"`
-	// The IMS media asset IDs. Separate multiple IDs with commas (,).
+	// The IDs of the IMS media assets. Separate multiple IDs with commas.
 	//
 	// example:
 	//
@@ -72,19 +72,19 @@ type SearchPublicMediaInfoRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sorting method for results in the format of <field>:<order>. Valid values:
+	// The sorting method for the results. Format: <field>:<order>. Valid values:
 	//
 	// field:
 	//
-	// - "UsageCount": usage count
+	// - UsageCount: usage count.
 	//
-	// - "UnitPrice": unit price
+	// - UnitPrice: unit price.
 	//
 	// order:
 	//
-	// - "Desc": descending order
+	// - Desc: descending order.
 	//
-	// - "Asc": ascending order
+	// - Asc: ascending order.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type SubmitAIAgentVideoAuditTaskResponseBody struct {
 	//
 	// **********fb04483915d4f2**********
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

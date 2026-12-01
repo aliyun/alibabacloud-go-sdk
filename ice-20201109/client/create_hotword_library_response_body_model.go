@@ -22,7 +22,7 @@ type CreateHotwordLibraryResponseBody struct {
 	//
 	// ****96e8864746a0b6f3****
 	HotwordLibraryId *string `json:"HotwordLibraryId,omitempty" xml:"HotwordLibraryId,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//

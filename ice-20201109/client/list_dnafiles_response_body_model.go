@@ -18,9 +18,9 @@ type iListDNAFilesResponseBody interface {
 }
 
 type ListDNAFilesResponseBody struct {
-	// The queried files.
+	// The file list.
 	FileList []*ListDNAFilesResponseBodyFileList `json:"FileList,omitempty" xml:"FileList,omitempty" type:"Repeated"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The token for the next page.
 	//
 	// example:
 	//
@@ -83,9 +83,9 @@ func (s *ListDNAFilesResponseBody) Validate() error {
 }
 
 type ListDNAFilesResponseBodyFileList struct {
-	// The Object Storage Service (OSS) information about the input file.
+	// The OSS information of the input file.
 	InputFile *ListDNAFilesResponseBodyFileListInputFile `json:"InputFile,omitempty" xml:"InputFile,omitempty" type:"Struct"`
-	// The primary key of the file.
+	// The user primary key of the DNA file.
 	//
 	// example:
 	//
@@ -129,19 +129,19 @@ func (s *ListDNAFilesResponseBodyFileList) Validate() error {
 }
 
 type ListDNAFilesResponseBodyFileListInputFile struct {
-	// The name of the OSS bucket in which the input file is stored.
+	// The OSS bucket of the input file.
 	//
 	// example:
 	//
 	// example-bucket
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The OSS region in which the input file resides.
+	// The OSS location of the input file.
 	//
 	// example:
 	//
 	// oss-cn-beijing
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The name of the OSS object that is used as the input file.
+	// The OSS object of the input file.
 	//
 	// example:
 	//

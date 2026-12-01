@@ -40,7 +40,7 @@ type AddMediaConnectFlowOutputRequest struct {
 	//
 	// 83.17.231.31/32
 	Cidrs *string `json:"Cidrs,omitempty" xml:"Cidrs,omitempty"`
-	// The flow ID.
+	// The flow instance ID.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type AddMediaConnectFlowOutputRequest struct {
 	//
 	// 34900dc6-90ec-4968-af3c-fcd87f231a5f
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The output name.
+	// The name of the output.
 	//
 	// This parameter is required.
 	//
@@ -56,19 +56,7 @@ type AddMediaConnectFlowOutputRequest struct {
 	//
 	// AliTestOutput
 	OutputName *string `json:"OutputName,omitempty" xml:"OutputName,omitempty"`
-	// The output type.
-	//
-	// Valid values:
-	//
-	// - RTMP-PUSH
-	//
-	// - SRT-Caller
-	//
-	// - RTMP-PULL
-	//
-	// - SRT-Listener
-	//
-	// - Flow
+	// The output protocol.
 	//
 	// This parameter is required.
 	//
@@ -76,43 +64,43 @@ type AddMediaConnectFlowOutputRequest struct {
 	//
 	// RTMP-PULL
 	OutputProtocol *string `json:"OutputProtocol,omitempty" xml:"OutputProtocol,omitempty"`
-	// The output URL. This parameter is required when OutputProtocol is set to RTMP-PUSH or SRT-Caller.
+	// The output URL. This parameter is required when the output type is RTMP-PUSH or SRT-Caller.
 	//
 	// example:
 	//
 	// rtmp://push.test.alivecdn.com/live/alitest
 	OutputToUrl *string `json:"OutputToUrl,omitempty" xml:"OutputToUrl,omitempty"`
-	// The ID of the destination flow. This parameter is required when OutputProtocol is set to Flow.
+	// The peer flow instance ID. This parameter is required when the output type is Flow.
 	//
 	// example:
 	//
 	// 8666ec062190f00e263012666319a5be
 	PairFlowId *string `json:"PairFlowId,omitempty" xml:"PairFlowId,omitempty"`
-	// The source name of the destination flow. This parameter is required when OutputProtocol is set to Flow.
+	// The input name of the peer flow. This parameter is required when the output type is Flow.
 	//
 	// example:
 	//
 	// AliTestInput
 	PairInputName *string `json:"PairInputName,omitempty" xml:"PairInputName,omitempty"`
-	// The maximum number of viewers.
+	// The maximum number of concurrent players.
 	//
 	// example:
 	//
 	// 5
 	PlayerLimit *int32 `json:"PlayerLimit,omitempty" xml:"PlayerLimit,omitempty"`
-	// The latency for the SRT stream. This parameter is required when the source type is SRT-Listener or SRT-Caller.
+	// The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// 1000
 	SrtLatency *int32 `json:"SrtLatency,omitempty" xml:"SrtLatency,omitempty"`
-	// The SRT key. This parameter is required when the source type is SRT-Listener or SRT-Caller.
+	// The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// BETTERG08S01
 	SrtPassphrase *string `json:"SrtPassphrase,omitempty" xml:"SrtPassphrase,omitempty"`
-	// The encryption key length. This parameter is required when the source type is SRT-Listener or SRT-Caller.
+	// The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//

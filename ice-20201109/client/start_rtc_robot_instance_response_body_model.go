@@ -16,13 +16,13 @@ type iStartRtcRobotInstanceResponseBody interface {
 }
 
 type StartRtcRobotInstanceResponseBody struct {
-	// The instance\\"s unique identifier.
+	// The instance ID.
 	//
 	// example:
 	//
 	// 727dc0e296014bb58670940a3da95592
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//

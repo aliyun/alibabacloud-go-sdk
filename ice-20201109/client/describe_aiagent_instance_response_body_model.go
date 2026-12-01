@@ -16,7 +16,7 @@ type iDescribeAIAgentInstanceResponseBody interface {
 }
 
 type DescribeAIAgentInstanceResponseBody struct {
-	// Information about the AI agent instance.
+	// The agent instance information.
 	Instance *DescribeAIAgentInstanceResponseBodyInstance `json:"Instance,omitempty" xml:"Instance,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,9 +62,9 @@ func (s *DescribeAIAgentInstanceResponseBody) Validate() error {
 }
 
 type DescribeAIAgentInstanceResponseBodyInstance struct {
-	// The configuration of the AI agent.
+	// The template configuration of the agent.
 	AgentConfig *AIAgentConfig `json:"AgentConfig,omitempty" xml:"AgentConfig,omitempty"`
-	// Information about the call.
+	// The PSTN call details. This parameter may be empty if the call has not ended.
 	CallInfo *AIAgentCallInfo `json:"CallInfo,omitempty" xml:"CallInfo,omitempty"`
 	// The URL of the call log.
 	//
@@ -84,19 +84,19 @@ type DescribeAIAgentInstanceResponseBodyInstance struct {
 	//
 	// 2025-07-18T06:40:12.000+00:00
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The runtime configuration of the AI agent.
+	// The runtime configuration of the agent.
 	//
 	// example:
 	//
 	// {"VoiceChat":{"AgentUserId":"voice_agent_001","ChannelId":"voice_channel_001","AuthToken":"your_voice_chat_auth_token"}}
 	RuntimeConfig *AIAgentRuntimeConfig `json:"RuntimeConfig,omitempty" xml:"RuntimeConfig,omitempty"`
-	// The session ID for the conversation. This parameter is empty by default.
+	// The unique identifier of the conversation. Default value: none.
 	//
 	// example:
 	//
 	// 955535**************
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The status of the AI agent instance, such as `Finished` or `Executing`.
+	// The status of the agent instance, such as Finished and Executing.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ type DescribeAIAgentInstanceResponseBodyInstance struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// Deprecated
 	//
-	// The AI agent template configuration.
+	// The template configuration of the agent.
 	//
 	// example:
 	//
 	// {"VoiceChat": {"AppId": "your_voice_chat_app_id"}}
 	TemplateConfig *AIAgentTemplateConfig `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty"`
-	// The user data.
+	// The custom user data.
 	//
 	// example:
 	//

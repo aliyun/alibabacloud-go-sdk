@@ -83,7 +83,7 @@ func (s *SearchPublicMediaInfoResponseBody) Validate() error {
 }
 
 type SearchPublicMediaInfoResponseBodyPublicMediaInfos struct {
-	// Indicates whether a resource plan that includes this media asset has been purchased.
+	// Indicates whether the user has purchased a resource plan that includes the media asset.
 	//
 	// example:
 	//
@@ -225,15 +225,15 @@ type SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoDynamicMetaData s
 	//
 	// example:
 	//
-	// "{\\"AuditionUrl\\": \\"http://xxx\\", \\"AuditionCount\\": 3...}"
+	// "{\"AuditionUrl\": \"http://xxx\", \"AuditionCount\": 3...}"
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The type. Valid values:
 	//
-	// - "ai": AI data that is generated after unified processing of AI raw results.
+	// - ai: AI data processed from original AI results.
 	//
-	// - "user-defined": user-defined metadata.
+	// - user-defined: user-defined metadata.
 	//
-	// - "system": system built-in metadata.
+	// - system: system-provided metadata.
 	//
 	// example:
 	//
@@ -278,31 +278,31 @@ type SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoMediaBasicInfo st
 	//
 	// general
 	BusinessType *string `json:"BusinessType,omitempty" xml:"BusinessType,omitempty"`
-	// The category of the media asset.
+	// The category.
 	//
 	// example:
 	//
 	// category
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The cover URL of the media asset.
+	// The cover URL.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The time when the media asset was created.
+	// The creation time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T06:04:49Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the media asset was deleted.
+	// The deletion time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-29T06:04:49Z
 	DeletedTime *string `json:"DeletedTime,omitempty" xml:"DeletedTime,omitempty"`
-	// The content description of the media asset.
+	// The content description.
 	//
 	// example:
 	//
@@ -314,11 +314,11 @@ type SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoMediaBasicInfo st
 	//
 	// icepublic-****87b921bb4a55908a72a0537e****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The tags of the media asset.
+	// The tags.
 	//
 	// example:
 	//
-	// tag1
+	// tag,tag1
 	MediaTags *string `json:"MediaTags,omitempty" xml:"MediaTags,omitempty"`
 	// The media type of the media asset.
 	//
@@ -326,37 +326,37 @@ type SearchPublicMediaInfoResponseBodyPublicMediaInfosMediaInfoMediaBasicInfo st
 	//
 	// audio
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was last modified.
+	// The modification time of the media asset. The time is in the ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T06:04:50Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The source of the media asset.
+	// The source.
 	//
 	// example:
 	//
 	// oss
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The sprite images of the media asset.
+	// The sprite images.
 	//
 	// example:
 	//
 	// [{"bucket":"example-bucket","count":"32","iceJobId":"******83ec44d58b2069def2e******","location":"oss-cn-shanghai","snapshotRegular":"example/example-{Count}.jpg","spriteRegular":"example/example-{TileCount}.jpg","templateId":"******e438b14ff39293eaec25******","tileCount":"1"}]
 	SpriteImages *string `json:"SpriteImages,omitempty" xml:"SpriteImages,omitempty"`
-	// The status of the resource.
+	// The resource status.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The title of the media asset.
+	// The title.
 	//
 	// example:
 	//
 	// title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The user data of the media asset.
+	// The user data.
 	//
 	// example:
 	//

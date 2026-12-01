@@ -41,6 +41,8 @@ type iAIAgentConfig interface {
 	GetLlmConfig() *AIAgentConfigLlmConfig
 	SetMaxIdleTime(v int32) *AIAgentConfig
 	GetMaxIdleTime() *int32
+	SetTransferCallConfig(v *AIAgentConfigTransferCallConfig) *AIAgentConfig
+	GetTransferCallConfig() *AIAgentConfigTransferCallConfig
 	SetTtsConfig(v *AIAgentConfigTtsConfig) *AIAgentConfig
 	GetTtsConfig() *AIAgentConfigTtsConfig
 	SetTurnDetectionConfig(v *AIAgentConfigTurnDetectionConfig) *AIAgentConfig
@@ -62,21 +64,21 @@ type iAIAgentConfig interface {
 }
 
 type AIAgentConfig struct {
-	// Configuration for ambient sound during the call.
+	// The ambient sound configuration for calls.
 	AmbientSoundConfig *AIAgentConfigAmbientSoundConfig `json:"AmbientSoundConfig,omitempty" xml:"AmbientSoundConfig,omitempty" type:"Struct"`
-	// Configuration for automatic speech recognition (ASR).
+	// The automatic speech recognition (ASR) configuration.
 	AsrConfig *AIAgentConfigAsrConfig `json:"AsrConfig,omitempty" xml:"AsrConfig,omitempty" type:"Struct"`
-	// Configuration for the agent\\"s automatic speech, including prompts for LLM latency and long periods of user silence.
+	// The automatic speech configuration module for the agent, including LLM wait prompts and user long-silence inquiries.
 	AutoSpeechConfig *AIAgentConfigAutoSpeechConfig `json:"AutoSpeechConfig,omitempty" xml:"AutoSpeechConfig,omitempty" type:"Struct"`
-	// Configuration for the avatar. This takes effect only if the workflow includes an avatar node.
+	// The digital human configuration. This configuration takes effect only when the workflow includes a digital human node.
 	AvatarConfig *AIAgentConfigAvatarConfig `json:"AvatarConfig,omitempty" xml:"AvatarConfig,omitempty" type:"Struct"`
-	// The URL of the avatar to display during voice calls. If omitted, no avatar is displayed.
+	// The avatar URL of the agent for voice calls. Default value: none.
 	//
 	// example:
 	//
 	// http://example.com/a.jpg
 	AvatarUrl *string `json:"AvatarUrl,omitempty" xml:"AvatarUrl,omitempty"`
-	// The type of the avatar URL. By default, this parameter is not set.
+	// The type of the agent avatar URL. Default value: none.
 	//
 	// example:
 	//
@@ -84,97 +86,97 @@ type AIAgentConfig struct {
 	AvatarUrlType *string `json:"AvatarUrlType,omitempty" xml:"AvatarUrlType,omitempty"`
 	// Deprecated
 	//
-	// 	Notice:
-	//
-	// 已废弃，请使用 BackChannelingConfigs
+	// **[Deprecated]*	- Use BackChannelingConfigs instead.
 	BackChannelingConfig []*AIAgentConfigBackChannelingConfig `json:"BackChannelingConfig,omitempty" xml:"BackChannelingConfig,omitempty" type:"Repeated"`
-	// Configuration for back-channeling. When enabled, the system plays short, responsive phrases at specific trigger points.
+	// The backchanneling feature configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger moments.
 	BackChannelingConfigs []*AIAgentConfigBackChannelingConfigs `json:"BackChannelingConfigs,omitempty" xml:"BackChannelingConfigs,omitempty" type:"Repeated"`
-	// Specifies whether to enable intelligent segmentation. When enabled, short user utterances are merged into a single sentence. Default: `true`.
+	// Specifies whether to enable intelligent segmentation. When enabled, fragmented speech from the user is intelligently merged into a single sentence. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableIntelligentSegment *bool `json:"EnableIntelligentSegment,omitempty" xml:"EnableIntelligentSegment,omitempty"`
-	// Specifies whether to enable push-to-talk mode. Default: `false`.
+	// Specifies whether to enable the push-to-talk mode. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnablePushToTalk *bool `json:"EnablePushToTalk,omitempty" xml:"EnablePushToTalk,omitempty"`
-	// Parameters for experimental features. Contact support for assistance.
+	// The experimental feature parameters. Contact technical support if you have any requirements.
 	//
 	// example:
 	//
 	// ""
 	ExperimentalConfig *string `json:"ExperimentalConfig,omitempty" xml:"ExperimentalConfig,omitempty"`
-	// Specifies whether to enable graceful shutdown. Default: `false`.
+	// Specifies whether to enable graceful shutdown. Default value: false.
 	//
-	// If enabled, the AI agent completes its current utterance before disconnecting when the task is stopped. The agent will not speak for more than 10 seconds.
+	// Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before stopping, with a maximum speaking duration of 10 seconds.
 	//
 	// example:
 	//
 	// false
 	GracefulShutdown *bool `json:"GracefulShutdown,omitempty" xml:"GracefulShutdown,omitempty"`
-	// The welcome message the AI agent plays when joining the session. Changes apply to subsequent sessions. If omitted, no welcome message is played.
+	// The greeting message. Changes take effect in the next session. Default value: none.
 	//
 	// example:
 	//
-	// 你好
+	// hello
 	Greeting *string `json:"Greeting,omitempty" xml:"Greeting,omitempty"`
-	// Configuration for the speech interruption policy.
+	// The voice interruption policy configuration.
 	InterruptConfig *AIAgentConfigInterruptConfig `json:"InterruptConfig,omitempty" xml:"InterruptConfig,omitempty" type:"Struct"`
-	// Configuration for the large language model (LLM).
+	// The large language model (LLM) configuration.
 	LlmConfig *AIAgentConfigLlmConfig `json:"LlmConfig,omitempty" xml:"LlmConfig,omitempty" type:"Struct"`
-	// The maximum idle duration in seconds before the AI agent disconnects. If the agent receives no user interaction within this period, it ends the task. Default: 600.
+	// The maximum idle time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.
 	//
 	// example:
 	//
 	// 600
 	MaxIdleTime *int32 `json:"MaxIdleTime,omitempty" xml:"MaxIdleTime,omitempty"`
-	// Configuration for text-to-speech (TTS).
+	// The RTC call transfer configuration. When you call ForwardAIAgentCall to transfer an RTC call (CallMode=0) to a regular phone call, this configuration specifies the line and the caller number. The transfer requires CallerNumber to be configured. If CallerNumber is not configured, calling the transfer API returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. For inbound and outbound calls, use InboundCallConfig and OutboundCallConfig respectively.
+	TransferCallConfig *AIAgentConfigTransferCallConfig `json:"TransferCallConfig,omitempty" xml:"TransferCallConfig,omitempty" type:"Struct"`
+	// The speech synthesis configuration.
 	TtsConfig *AIAgentConfigTtsConfig `json:"TtsConfig,omitempty" xml:"TtsConfig,omitempty" type:"Struct"`
-	// Configuration for conversational turn detection.
+	// The conversation turn detection configuration.
 	TurnDetectionConfig *AIAgentConfigTurnDetectionConfig `json:"TurnDetectionConfig,omitempty" xml:"TurnDetectionConfig,omitempty" type:"Struct"`
-	// The duration in seconds the AI agent waits before terminating the task after a user leaves the session. Default: 5.
+	// The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
 	//
 	// example:
 	//
 	// 5
 	UserOfflineTimeout *int32 `json:"UserOfflineTimeout,omitempty" xml:"UserOfflineTimeout,omitempty"`
-	// The duration in seconds the AI agent waits for a user to join. If the user does not join within this time, the agent terminates the task. Default: 60.
+	// The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
 	//
 	// example:
 	//
 	// 60
 	UserOnlineTimeout *int32 `json:"UserOnlineTimeout,omitempty" xml:"UserOnlineTimeout,omitempty"`
-	// Configuration for video content recognition. This enables the system to send callbacks to the client about events detected in the video stream.
+	// The video content recognition feature configuration. This configuration supports calling back the content recognized by the algorithm in the video to the client.
 	VcrConfig *AIAgentConfigVcrConfig `json:"VcrConfig,omitempty" xml:"VcrConfig,omitempty" type:"Struct"`
-	// Configuration for voiceprint recognition.
+	// The voiceprint configuration.
 	VoiceprintConfig *AIAgentConfigVoiceprintConfig `json:"VoiceprintConfig,omitempty" xml:"VoiceprintConfig,omitempty" type:"Struct"`
-	// The speaking volume of the AI agent.
+	// The volume of the agent\"s speech.
 	//
-	// - If not set, the adaptive volume mode recommended by Alibaba Cloud is used by default.
+	// - If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.
 	//
-	// - If set, the value must be in the range of 0 to 400. The final output volume is calculated as: `(Workflow volume) 	- (volume / 100)`. For example:
+	// - If specified: The valid range is 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
 	//
-	// 1. If `volume` is 0, the output volume is 0.
+	// 1. If volume=0, the output volume is 0.
 	//
-	// 2. If `volume` is 100, the output volume is the same as the original volume.
+	// 2. If volume=100, the output volume is the original volume.
 	//
-	// 3. If `volume` is 200, the output volume is twice the original volume.
+	// 3. If volume=200, the output volume is twice the original volume.
 	//
 	// example:
 	//
 	// 100
 	Volume *int64 `json:"Volume,omitempty" xml:"Volume,omitempty"`
-	// A user-provided command that the AI agent responds to immediately after the call starts.
+	// The user instruction before the call starts. The agent responds to this instruction immediately after the call starts.
 	//
 	// example:
 	//
-	// 今天天气怎么样？
+	// How’s the weather today?
 	WakeUpQuery *string `json:"WakeUpQuery,omitempty" xml:"WakeUpQuery,omitempty"`
-	// A JSON string containing parameters to override the default workflow configuration.
+	// The workflow override parameters. Default value: none.
 	//
 	// example:
 	//
@@ -252,6 +254,10 @@ func (s *AIAgentConfig) GetLlmConfig() *AIAgentConfigLlmConfig {
 
 func (s *AIAgentConfig) GetMaxIdleTime() *int32 {
 	return s.MaxIdleTime
+}
+
+func (s *AIAgentConfig) GetTransferCallConfig() *AIAgentConfigTransferCallConfig {
+	return s.TransferCallConfig
 }
 
 func (s *AIAgentConfig) GetTtsConfig() *AIAgentConfigTtsConfig {
@@ -370,6 +376,11 @@ func (s *AIAgentConfig) SetMaxIdleTime(v int32) *AIAgentConfig {
 	return s
 }
 
+func (s *AIAgentConfig) SetTransferCallConfig(v *AIAgentConfigTransferCallConfig) *AIAgentConfig {
+	s.TransferCallConfig = v
+	return s
+}
+
 func (s *AIAgentConfig) SetTtsConfig(v *AIAgentConfigTtsConfig) *AIAgentConfig {
 	s.TtsConfig = v
 	return s
@@ -464,6 +475,11 @@ func (s *AIAgentConfig) Validate() error {
 			return err
 		}
 	}
+	if s.TransferCallConfig != nil {
+		if err := s.TransferCallConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.TtsConfig != nil {
 		if err := s.TtsConfig.Validate(); err != nil {
 			return err
@@ -488,13 +504,13 @@ func (s *AIAgentConfig) Validate() error {
 }
 
 type AIAgentConfigAmbientSoundConfig struct {
-	// The ID of the ambient sound resource. You can obtain this ID from the advanced settings of the agent configuration in the console.
+	// The ID of the ambient sound for calls. You can obtain this ID in the advanced settings of the agent configuration in the console.
 	//
 	// example:
 	//
 	// f67901c595834************
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The volume of the ambient sound. Range: 0–100. A value of 0 disables the sound.
+	// The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is turned off.
 	//
 	// example:
 	//
@@ -533,54 +549,67 @@ func (s *AIAgentConfigAmbientSoundConfig) Validate() error {
 }
 
 type AIAgentConfigAsrConfig struct {
-	// A list of hotwords to improve ASR accuracy. You can specify a maximum of 128 hotwords.
+	// The ASR context enhancement.
+	//
+	// example:
+	//
+	// [{"role":"user","content":[{"type":"input_text","text":"Alibaba Cloud, Qwen, Qwen-Audio"}]},{"role":"assistant","content":[{"type":"text","text":"Okay, I will incorporate these terms into our conversation."}]}]
+	AsrContext *string `json:"AsrContext,omitempty" xml:"AsrContext,omitempty"`
+	// The ASR hot word list. The list supports a maximum of 128 hot words.
 	AsrHotWords []*string `json:"AsrHotWords,omitempty" xml:"AsrHotWords,omitempty" type:"Repeated"`
-	// The language for ASR. Valid values:
+	// The ASR language ID. Valid values:
 	//
-	// - `zh_mandarin`: Chinese (Mandarin)
+	// - zh_mandarin: Chinese
 	//
-	// - `en`: English
+	// - en: English
 	//
-	// - `zh_en`: Chinese-English mixed
+	// - zh_en: mixed Chinese and English
 	//
-	// - `es`: Spanish
+	// - es: Spanish
 	//
-	// - `jp`: Japanese
+	// - jp: Japanese
 	//
 	// example:
 	//
 	// zh_mandarin
 	AsrLanguageId *string `json:"AsrLanguageId,omitempty" xml:"AsrLanguageId,omitempty"`
-	// The maximum duration of silence in milliseconds before the ASR engine finalizes an utterance. A pause longer than this value signals a sentence break. Range: 200–1200. Default: 400.
+	// The silence duration threshold for speech segmentation. Silence exceeding this threshold is considered a pause. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
 	//
 	// example:
 	//
 	// 400
 	AsrMaxSilence *int32 `json:"AsrMaxSilence,omitempty" xml:"AsrMaxSilence,omitempty"`
-	// Passthrough parameters for proprietary ASR integrations.
+	// The instance-level real-time hot words and their weights for ASR.
+	//
+	// example:
+	//
+	// {"Qwen":4,"Qwen-Audio":5,"Alibaba Cloud Speech Lab":50}
+	AsrVocabulary *string `json:"AsrVocabulary,omitempty" xml:"AsrVocabulary,omitempty"`
+	// The pass-through parameters for the proprietary ASR integration.
 	//
 	// example:
 	//
 	// mode=fast&sample=16000&format=wav
 	CustomParams *string `json:"CustomParams,omitempty" xml:"CustomParams,omitempty"`
-	// The minimum duration in milliseconds of continuous user speech required to trigger an interruption. This controls interruption sensitivity. A value of 0 disables this feature. Range: 200–2000. A common range is 200–500 ms, which typically corresponds to 1 to 4 Chinese characters. If omitted, this feature is disabled.
+	// The minimum duration threshold for voice activity detection, used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000. Unit: milliseconds. Common values: 200 to 500, which correspond to 1 to 4 words. Default value: empty (does not take effect).
 	//
 	// example:
 	//
 	// 300
 	VadDuration *int32 `json:"VadDuration,omitempty" xml:"VadDuration,omitempty"`
-	// The Voice Activity Detection (VAD) threshold for interruptions. Range: 0–11. Default: 11.
+	// The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
 	//
-	// - `0`: Disables VAD.
+	// - 0: Disables the voice activity detection (VAD) feature.
 	//
-	// - `1`–`10`: Sets the interruption sensitivity. A higher value makes the agent harder to interrupt.
+	// - 1 to 10: A higher value indicates that it is more difficult to interrupt the agent.
 	//
-	// - `11`: An enhanced mode with lower audio distortion and stronger noise resistance.
+	// - 11: Significantly different from previous values, providing lower speech distortion during pre-processing and stronger anti-interference capability.
 	//
 	// example:
 	//
 	// 11
-	VadLevel *int32 `json:"VadLevel,omitempty" xml:"VadLevel,omitempty"`
+	VadLevel *int32  `json:"VadLevel,omitempty" xml:"VadLevel,omitempty"`
+	VadModel *string `json:"VadModel,omitempty" xml:"VadModel,omitempty"`
 }
 
 func (s AIAgentConfigAsrConfig) String() string {
@@ -589,6 +618,10 @@ func (s AIAgentConfigAsrConfig) String() string {
 
 func (s AIAgentConfigAsrConfig) GoString() string {
 	return s.String()
+}
+
+func (s *AIAgentConfigAsrConfig) GetAsrContext() *string {
+	return s.AsrContext
 }
 
 func (s *AIAgentConfigAsrConfig) GetAsrHotWords() []*string {
@@ -603,6 +636,10 @@ func (s *AIAgentConfigAsrConfig) GetAsrMaxSilence() *int32 {
 	return s.AsrMaxSilence
 }
 
+func (s *AIAgentConfigAsrConfig) GetAsrVocabulary() *string {
+	return s.AsrVocabulary
+}
+
 func (s *AIAgentConfigAsrConfig) GetCustomParams() *string {
 	return s.CustomParams
 }
@@ -613,6 +650,15 @@ func (s *AIAgentConfigAsrConfig) GetVadDuration() *int32 {
 
 func (s *AIAgentConfigAsrConfig) GetVadLevel() *int32 {
 	return s.VadLevel
+}
+
+func (s *AIAgentConfigAsrConfig) GetVadModel() *string {
+	return s.VadModel
+}
+
+func (s *AIAgentConfigAsrConfig) SetAsrContext(v string) *AIAgentConfigAsrConfig {
+	s.AsrContext = &v
+	return s
 }
 
 func (s *AIAgentConfigAsrConfig) SetAsrHotWords(v []*string) *AIAgentConfigAsrConfig {
@@ -627,6 +673,11 @@ func (s *AIAgentConfigAsrConfig) SetAsrLanguageId(v string) *AIAgentConfigAsrCon
 
 func (s *AIAgentConfigAsrConfig) SetAsrMaxSilence(v int32) *AIAgentConfigAsrConfig {
 	s.AsrMaxSilence = &v
+	return s
+}
+
+func (s *AIAgentConfigAsrConfig) SetAsrVocabulary(v string) *AIAgentConfigAsrConfig {
+	s.AsrVocabulary = &v
 	return s
 }
 
@@ -645,14 +696,19 @@ func (s *AIAgentConfigAsrConfig) SetVadLevel(v int32) *AIAgentConfigAsrConfig {
 	return s
 }
 
+func (s *AIAgentConfigAsrConfig) SetVadModel(v string) *AIAgentConfigAsrConfig {
+	s.VadModel = &v
+	return s
+}
+
 func (s *AIAgentConfigAsrConfig) Validate() error {
 	return dara.Validate(s)
 }
 
 type AIAgentConfigAutoSpeechConfig struct {
-	// Configuration for prompts to play during LLM response latency.
+	// The broadcast configuration for LLM response delays.
 	LlmPending *AIAgentConfigAutoSpeechConfigLlmPending `json:"LlmPending,omitempty" xml:"LlmPending,omitempty" type:"Struct"`
-	// Configuration for prompts to play when the user is silent for an extended period.
+	// The inquiry broadcast configuration for long user silence.
 	UserIdle *AIAgentConfigAutoSpeechConfigUserIdle `json:"UserIdle,omitempty" xml:"UserIdle,omitempty" type:"Struct"`
 }
 
@@ -697,11 +753,19 @@ func (s *AIAgentConfigAutoSpeechConfig) Validate() error {
 }
 
 type AIAgentConfigAutoSpeechConfigLlmPending struct {
-	// A collection of prompt messages. A maximum of 10 messages are supported, each up to 100 characters. The sum of all probabilities must be 100%.
+	// The collection of inquiry prompts. A maximum of 10 prompts are supported. Each prompt can be up to 100 characters in length. The sum of probabilities must be 100%.
 	Messages []*AIAgentConfigAutoSpeechConfigLlmPendingMessages `json:"Messages,omitempty" xml:"Messages,omitempty" type:"Repeated"`
-	// The mode for handling LLM latency prompts. `random`: Plays a random message from the list. `sequence`: Plays messages in order. This is a required field.
+	// The mode for selecting the soothing message (LlmPending.Messages) to broadcast while waiting for the agent to reply. Valid values:
+	//
+	// 	- ai_select (default): The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values equals 1, but WaitTime must not be less than 800 milliseconds.
+	//
+	// 	- probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must equal 1.0.
+	//
+	// example:
+	//
+	// ai_select
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The wait time threshold for LLM responses. If the threshold is exceeded, a prompt is played. This is a required field. Unit: ms. Range: 500–10000. Set this value based on the actual performance of your LLM.
+	// The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Configure this parameter based on the actual usage of the large language model.
 	//
 	// example:
 	//
@@ -758,17 +822,17 @@ func (s *AIAgentConfigAutoSpeechConfigLlmPending) Validate() error {
 }
 
 type AIAgentConfigAutoSpeechConfigLlmPendingMessages struct {
-	// The probability of this message being selected. Range: 0–1, corresponding to 0%–100%.
+	// The selection probability of the prompt. Valid values: 0 to 1, which corresponds to 0% to 100%.
 	//
 	// example:
 	//
 	// 0.5
 	Probability *float64 `json:"Probability,omitempty" xml:"Probability,omitempty"`
-	// The text of the prompt message, up to 100 characters.
+	// The text of the inquiry prompt. Maximum length: 100 characters.
 	//
 	// example:
 	//
-	// 稍等一下
+	// Just a moment
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -803,21 +867,21 @@ func (s *AIAgentConfigAutoSpeechConfigLlmPendingMessages) Validate() error {
 }
 
 type AIAgentConfigAutoSpeechConfigUserIdle struct {
-	// A farewell message played before hanging up due to user inactivity.
+	// The hang-up closing remark. This remark is broadcast before hanging up after a long period of user unresponsiveness. Maximum length: 200 characters.
 	//
 	// example:
 	//
-	// 我挂了，再见
+	// I\"m hanging up, bye
 	HangupEndWord *string `json:"HangupEndWord,omitempty" xml:"HangupEndWord,omitempty"`
-	// The maximum number of times the prompt can be repeated. Range: 0–10. This is a required field. If the limit is exceeded, the call is terminated.
+	// The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this limit is exceeded, no more inquiries are triggered and the call is closed directly.
 	//
 	// example:
 	//
 	// 5
 	MaxRepeats *int32 `json:"MaxRepeats,omitempty" xml:"MaxRepeats,omitempty"`
-	// A collection of prompt messages. A maximum of 10 messages are supported, each up to 100 characters. The sum of all probabilities must be 100%.
+	// The collection of inquiry prompts. A maximum of 10 prompts are supported. Each prompt can be up to 100 characters in length. The sum of probabilities must be 100%.
 	Messages []*AIAgentConfigAutoSpeechConfigUserIdleMessages `json:"Messages,omitempty" xml:"Messages,omitempty" type:"Repeated"`
-	// The silence duration threshold in milliseconds. If the user is silent for longer than this period, a prompt is triggered. Range: 5000–600000. This is a required field.
+	// The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence exceeds this duration. Valid values: 5000 to 600000.
 	//
 	// example:
 	//
@@ -883,17 +947,17 @@ func (s *AIAgentConfigAutoSpeechConfigUserIdle) Validate() error {
 }
 
 type AIAgentConfigAutoSpeechConfigUserIdleMessages struct {
-	// The probability of this message being selected. Range: 0–1, corresponding to 0%–100%.
+	// The selection probability of the prompt. Valid values: 0 to 1, which corresponds to 0% to 100%.
 	//
 	// example:
 	//
 	// 0.5
 	Probability *float64 `json:"Probability,omitempty" xml:"Probability,omitempty"`
-	// The text of the prompt message, up to 100 characters.
+	// The text of the inquiry prompt. Maximum length: 100 characters.
 	//
 	// example:
 	//
-	// 您还在吗？
+	// Are you still there?
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -928,12 +992,32 @@ func (s *AIAgentConfigAutoSpeechConfigUserIdleMessages) Validate() error {
 }
 
 type AIAgentConfigAvatarConfig struct {
-	// The model ID of the avatar.
+	// The model ID of the digital human.
 	//
 	// example:
 	//
 	// 5257
 	AvatarId *string `json:"AvatarId,omitempty" xml:"AvatarId,omitempty"`
+	// The resolution of the digital human video stream. The value must be strictly in lowercase and must be passed together with AvatarId. Valid values:
+	//
+	// 	- 360p
+	//
+	// 	- 480p
+	//
+	// 	- 720p
+	//
+	// 	- 1080p
+	//
+	// example:
+	//
+	// 1080p
+	Resolution *string `json:"Resolution,omitempty" xml:"Resolution,omitempty"`
+	// The digital human template ID, used to specify which template to use when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also verified by the provider.
+	//
+	// example:
+	//
+	// tpl-9527
+	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
 }
 
 func (s AIAgentConfigAvatarConfig) String() string {
@@ -948,8 +1032,26 @@ func (s *AIAgentConfigAvatarConfig) GetAvatarId() *string {
 	return s.AvatarId
 }
 
+func (s *AIAgentConfigAvatarConfig) GetResolution() *string {
+	return s.Resolution
+}
+
+func (s *AIAgentConfigAvatarConfig) GetTemplateId() *string {
+	return s.TemplateId
+}
+
 func (s *AIAgentConfigAvatarConfig) SetAvatarId(v string) *AIAgentConfigAvatarConfig {
 	s.AvatarId = &v
+	return s
+}
+
+func (s *AIAgentConfigAvatarConfig) SetResolution(v string) *AIAgentConfigAvatarConfig {
+	s.Resolution = &v
+	return s
+}
+
+func (s *AIAgentConfigAvatarConfig) SetTemplateId(v string) *AIAgentConfigAvatarConfig {
+	s.TemplateId = &v
 	return s
 }
 
@@ -958,27 +1060,27 @@ func (s *AIAgentConfigAvatarConfig) Validate() error {
 }
 
 type AIAgentConfigBackChannelingConfig struct {
-	// 是否启用附和功能。必填，取值 true/false。
+	// Specifies whether the backchanneling feature is enabled. This parameter is required. Valid values: true and false.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// 功能触发概率。范围 0.0–1.0。必填。
+	// The trigger probability of the feature. Valid values: 0.0 to 1.0. This parameter is required.
 	//
 	// example:
 	//
 	// 0.5
 	Probability *float64 `json:"Probability,omitempty" xml:"Probability,omitempty"`
-	// 附和触发的时机。可选值：
+	// The trigger moment for backchanneling. Valid values:
 	//
-	// - pause_detected（检测到说话短暂停顿）
+	// 	- pause_detected: A short pause in speech is detected.
 	//
 	// example:
 	//
 	// pause_detected
 	TriggerStage *string `json:"TriggerStage,omitempty" xml:"TriggerStage,omitempty"`
-	// 附和短语集合。最大 10 条，每条短语长度 ≤ 20 字符，概率总和为 1.0。
+	// The collection of backchanneling phrases. A maximum of 10 phrases are supported. Each phrase can be up to 20 characters in length. The sum of probabilities must be 1.0.
 	Words []*AIAgentConfigBackChannelingConfigWords `json:"Words,omitempty" xml:"Words,omitempty" type:"Repeated"`
 }
 
@@ -1040,17 +1142,17 @@ func (s *AIAgentConfigBackChannelingConfig) Validate() error {
 }
 
 type AIAgentConfigBackChannelingConfigWords struct {
-	// 本短语的触发概率，范围 0.0–1.0，必填。
+	// The trigger probability of this phrase. Valid values: 0.0 to 1.0. This parameter is required.
 	//
 	// example:
 	//
 	// 0.3
 	Probability *float64 `json:"Probability,omitempty" xml:"Probability,omitempty"`
-	// 短语文本，长度 ≤ 20 字符，支持多语言。必填。
+	// The text of the phrase. Maximum length: 20 characters. Multiple languages are supported. This parameter is required.
 	//
 	// example:
 	//
-	// 嗯嗯
+	// ok
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -1085,27 +1187,27 @@ func (s *AIAgentConfigBackChannelingConfigWords) Validate() error {
 }
 
 type AIAgentConfigBackChannelingConfigs struct {
-	// Specifies whether to enable this back-channeling rule. This is a required field.
+	// Specifies whether the backchanneling feature is enabled. This parameter is required. Valid values: true and false.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The trigger probability. Range: 0.0–1.0. This is a required field.
+	// The trigger probability of the feature. Valid values: 0.0 to 1.0. This parameter is required.
 	//
 	// example:
 	//
 	// 0.5
 	Probability *float64 `json:"Probability,omitempty" xml:"Probability,omitempty"`
-	// The trigger for the back-channeling. Valid value:
+	// The trigger moment for backchanneling. Valid values:
 	//
-	// - `pause_detected`: Triggered when a short pause in speech is detected.
+	// 	- pause_detected: A short pause in speech is detected.
 	//
 	// example:
 	//
 	// pause_detected
 	TriggerStage *string `json:"TriggerStage,omitempty" xml:"TriggerStage,omitempty"`
-	// A collection of acknowledgment phrases. You can specify a maximum of 10 phrases. Each phrase must be 20 characters or less, and the sum of their probabilities must be 1.0.
+	// The collection of backchanneling phrases. A maximum of 10 phrases are supported. Each phrase can be up to 20 characters in length. The sum of probabilities must be 1.0.
 	Words []*AIAgentConfigBackChannelingConfigsWords `json:"Words,omitempty" xml:"Words,omitempty" type:"Repeated"`
 }
 
@@ -1167,17 +1269,17 @@ func (s *AIAgentConfigBackChannelingConfigs) Validate() error {
 }
 
 type AIAgentConfigBackChannelingConfigsWords struct {
-	// 本短语的触发概率，范围 0.0–1.0，必填。
+	// The trigger probability of this phrase. Valid values: 0.0 to 1.0. This parameter is required.
 	//
 	// example:
 	//
 	// 0.3
 	Probability *float64 `json:"Probability,omitempty" xml:"Probability,omitempty"`
-	// 短语文本，长度 ≤ 20 字符，支持多语言。必填。
+	// The text of the phrase. Maximum length: 20 characters. Multiple languages are supported. This parameter is required.
 	//
 	// example:
 	//
-	// 嗯嗯
+	// ok
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -1212,29 +1314,29 @@ func (s *AIAgentConfigBackChannelingConfigsWords) Validate() error {
 }
 
 type AIAgentConfigInterruptConfig struct {
-	// Specifies whether to enable speech interruption. Default: `true`.
+	// Specifies whether to support voice interruption. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableVoiceInterrupt *bool `json:"EnableVoiceInterrupt,omitempty" xml:"EnableVoiceInterrupt,omitempty"`
-	// A list of specific words or phrases that trigger an interruption.
+	// The list of specific words or phrases that trigger conversation interruption.
 	InterruptWords []*string `json:"InterruptWords,omitempty" xml:"InterruptWords,omitempty" type:"Repeated"`
-	// Specifies whether to include the interrupt words in the text sent to the LLM. Default: `false` (words are discarded).
+	// Specifies whether to retain the interruption words and send them to the LLM. Default value: discard.
 	//
-	// > For example, if "hold on" is an interrupt word and the user says "hold on, what is the weather like today?", setting this to `false` results in only "what is the weather like today?" being sent to the LLM.
+	// > Example: If the interruption word is "wait", the phrase "wait how is the weather today" becomes "how is the weather today" after the interruption word is discarded and sent to the LLM.
 	//
 	// example:
 	//
 	// true
 	KeepInterruptWordsForLLM *bool `json:"KeepInterruptWordsForLLM,omitempty" xml:"KeepInterruptWordsForLLM,omitempty"`
-	// Specifies how to handle user speech that occurs during a non-interruptible section of the agent\\"s utterance.
+	// The ASR processing policy in <No Interrupting> mode.
 	//
-	// - `cache`: Caches the user\\"s speech and processes it in the next conversational turn.
+	// - cache: Caches the ASR text. After the current turn ends, the cached ASR text is processed together in the next turn.
 	//
-	// - `discard`: Discards the user\\"s speech.
+	// - discard: Directly discards the ASR text.
 	//
-	// Default: `cache`.
+	// Default value: cache.
 	//
 	// example:
 	//
@@ -1291,19 +1393,19 @@ func (s *AIAgentConfigInterruptConfig) Validate() error {
 }
 
 type AIAgentConfigLlmConfig struct {
-	// Parameters for Alibaba Cloud Model Studio, provided as a JSON string. For the parameter format, see
+	// The parameters for Alibaba Cloud Model Studio Application Center. The type is a JSON string. For the parameter format, refer to:
 	//
-	// [Alibaba Cloud Model Studio Parameters](https://help.aliyun.com/document_detail/2858132.html)
+	// [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
 	//
 	// example:
 	//
-	// "{\\"biz_params\\":{\\"user_defined_params\\":{\\"your_plugin_id\\":{\\"article_index\\":2}}},\\"memory_id\\":\\"your_memory_id\\",\\"image_list\\":[\\"https://your_image_url\\"],\\"rag_options\\":{\\"pipeline_ids\\":[\\"your_id\\"],\\"file_ids\\":[\\"文档ID1\\",\\"文档ID2\\"],\\"metadata_filter\\":{\\"name\\":\\"张三\\"},\\"structured_filter\\":{\\"key1\\":\\"value1\\",\\"key2\\":\\"value2\\"},\\"tags\\":[\\"标签1\\",\\"标签2\\"]}}"
+	// "{\"biz_params\":{\"user_defined_params\":{\"your_plugin_id\":{\"article_index\":2}}},\"memory_id\":\"your_memory_id\",\"image_list\":[\"https://your_image_url\"],\"rag_options\":{\"pipeline_ids\":[\"your_id\"],\"file_ids\":[\"DocumentID1\",\"DocumentID2\"],\"metadata_filter\":{\"name\":\"ZhangSan\"},\"structured_filter\":{\"key1\":\"value1\",\"key2\":\"value2\"},\"tags\":[\"Tag1\",\"Tag2\"]}}"
 	BailianAppParams *string `json:"BailianAppParams,omitempty" xml:"BailianAppParams,omitempty"`
-	// Maps built-in agent functions to custom LLM functions. Currently, this only supports function calling for custom, OpenAI-compatible LLMs.
+	// The function mapping list, used to map agent capabilities to LLM functions. Currently, only function calling with user-defined OpenAI-compatible LLMs is supported.
 	FunctionMap []*AIAgentConfigLlmConfigFunctionMap `json:"FunctionMap,omitempty" xml:"FunctionMap,omitempty" type:"Repeated"`
-	// Specifies whether the LLM message history is synchronized with the content played by the TTS. Default: `false`. When enabled, the saved LLM messages match the content actually played by the TTS.
+	// Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. When enabled, the saved LLM messages remain consistent with the TTS playback content.
 	//
-	// > When a user interrupts the agent, the `<ims_agent_interrupted>` tag is inserted into the message history at the point of interruption. This affects the next message sent to the LLM. For example:
+	// > In the LLM message history, when the user interrupts the agent, the next message sent to the LLM will include the <ims_agent_interrupted> tag inserted at the interruption point. Example:
 	//
 	// ```
 	//
@@ -1311,9 +1413,9 @@ type AIAgentConfigLlmConfig struct {
 	//
 	//   {"role": "user", "content": "Tell me a story."},
 	//
-	//   {"role": "assistant", "content": "Okay, I can tell you a story about the Three Kingdoms. Would you<ims_agent_interrupted> like that?"},
+	//   {"role": "assistant", "content": "Sure, let me tell you a story about Romance of the Three Kingdoms. Do you<ims_agent_interrupted> want to listen?"},
 	//
-	//   {"role": "user", "content": "Tell me a different one."}
+	//   {"role": "user", "content": "Tell me another one."}
 	//
 	// ]
 	//
@@ -1323,15 +1425,15 @@ type AIAgentConfigLlmConfig struct {
 	//
 	// false
 	HistorySyncWithTTS *bool `json:"HistorySyncWithTTS,omitempty" xml:"HistorySyncWithTTS,omitempty"`
-	// When set to `true`, the agent sends the entire LLM response in a single message after it is fully generated, rather than streaming it. This setting does not affect the streaming of subtitles.
+	// Specifies whether to send the complete LLM result to the client after the LLM generates the full response. When enabled, the agent sends the complete result. This switch does not affect the streaming generation of subtitles.
 	//
 	// example:
 	//
 	// true
 	LlmCompleteReply *bool `json:"LlmCompleteReply,omitempty" xml:"LlmCompleteReply,omitempty"`
-	// The conversation history context for the LLM/MLLM.
+	// The LLM or multimodal LLM (MLLM) historical conversation context.
 	LlmHistory []*AIAgentConfigLlmConfigLlmHistory `json:"LlmHistory,omitempty" xml:"LlmHistory,omitempty" type:"Repeated"`
-	// The maximum number of recent conversational turns to include in the LLM/MLLM context. Default: 10.
+	// The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
 	//
 	// example:
 	//
@@ -1341,21 +1443,21 @@ type AIAgentConfigLlmConfig struct {
 	//
 	// example:
 	//
-	// 你是一位友好且乐于助人的助手，专注于为用户提供准确的信息和建议。
+	// You are the 1 friendly and helpful assistant, focused on providing accurate information and advice to users.
 	LlmSystemPrompt *string `json:"LlmSystemPrompt,omitempty" xml:"LlmSystemPrompt,omitempty"`
-	// Additional query parameters for an OpenAI-compatible LLM. Parameters must be provided as a URL query string (e.g., `key1=value1&key2=value2`). All values must be strings.
+	// The additional query parameters for the OpenAI-compatible LLM. Parameters must be in the key=value format. Multiple parameters are connected with an ampersand (&). All values must be of the string type.
 	//
 	// example:
 	//
 	// api-version=2024-02-01&api-key=sk-xxx
 	OpenAIExtraQuery *string `json:"OpenAIExtraQuery,omitempty" xml:"OpenAIExtraQuery,omitempty"`
-	// The maximum delay in milliseconds before buffered text is sent to the TTS engine, even if `OutputMinLength` is not met. Range: 1000–10000. A value of `0` or omitting this parameter disables the delay limit. Default: Not set.
+	// The maximum delay time for text output in milliseconds. If this time is exceeded, the cached text is forcibly output. Valid values: 1000 to 10000. A value of 0 or empty indicates no limit. Default value: empty.
 	//
 	// example:
 	//
 	// 2000
 	OutputMaxDelay *int32 `json:"OutputMaxDelay,omitempty" xml:"OutputMaxDelay,omitempty"`
-	// The minimum number of characters in a text chunk before it is sent to the TTS engine. Shorter chunks are buffered. Range: 0–100. A value of `0` or omitting this parameter disables buffering. Default: Not set.
+	// The minimum length of text output in characters. Text shorter than this length is cached and waiting to be concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.
 	//
 	// example:
 	//
@@ -1484,13 +1586,13 @@ func (s *AIAgentConfigLlmConfig) Validate() error {
 }
 
 type AIAgentConfigLlmConfigFunctionMap struct {
-	// The name of a built-in function provided by the AI agent system. Currently, only `hangup` is supported.
+	// The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup (hang up) is supported.
 	//
 	// example:
 	//
 	// hangup
 	Function *string `json:"Function,omitempty" xml:"Function,omitempty"`
-	// The name of the custom LLM function that maps to the agent\\"s built-in function. For details on the custom LLM protocol, see [LLM Standard Interface](https://help.aliyun.com/document_detail/2839094.html).
+	// The name of the LLM function that corresponds to this feature. This name is customized by the user and used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to [LLM standard API](https://help.aliyun.com/document_detail/2839094.html).
 	//
 	// example:
 	//
@@ -1529,25 +1631,25 @@ func (s *AIAgentConfigLlmConfigFunctionMap) Validate() error {
 }
 
 type AIAgentConfigLlmConfigLlmHistory struct {
-	// The text content of the message from this role.
+	// The actual text content of the conversation, which records the specific expression or response of the role in the conversation.
 	//
 	// example:
 	//
-	// 你好
+	// hello
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The role of the participant in the conversation. Valid values:
+	// The role of the conversation participant. Valid values:
 	//
-	// - `user`
+	// - user: user
 	//
-	// - `assistant`
+	// - assistant: assistant
 	//
-	// - `system`
+	// - system: system
 	//
-	// - `function`
+	// - function: function
 	//
-	// - `plugin`
+	// - plugin: plugin
 	//
-	// - `tool`
+	// - tool: tool
 	//
 	// example:
 	//
@@ -1585,86 +1687,192 @@ func (s *AIAgentConfigLlmConfigLlmHistory) Validate() error {
 	return dara.Validate(s)
 }
 
+type AIAgentConfigTransferCallConfig struct {
+	// The default transfer number. This is a backup number. You must still explicitly pass the called number when calling the transfer API.
+	//
+	// example:
+	//
+	// 0571xxxxxxx
+	CalledNumber *string `json:"CalledNumber,omitempty" xml:"CalledNumber,omitempty"`
+	// The caller number used for call transfers. Configuring this field enables the RTC call transfer capability. If this field is not configured, the behavior remains exactly the same as before the change.
+	//
+	// example:
+	//
+	// 0571xxxxxxx
+	CallerNumber *string `json:"CallerNumber,omitempty" xml:"CallerNumber,omitempty"`
+	// Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone party) after the transfer is connected. When enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:
+	//
+	// 	- true (default): Enabled.
+	//
+	// 	- false: Disabled. No subtitles or call records are generated during the transfer.
+	//
+	// example:
+	//
+	// false
+	ForwardTranscriptionEnabled *bool `json:"ForwardTranscriptionEnabled,omitempty" xml:"ForwardTranscriptionEnabled,omitempty"`
+	// The custom SIP egress gateway address. This parameter is required only when Type is set to 1.
+	//
+	// example:
+	//
+	// sip.example.com:5060
+	SipDomain *string `json:"SipDomain,omitempty" xml:"SipDomain,omitempty"`
+	// Valid values:
+	//
+	// 	- 0 (default): Alibaba Cloud communication line.
+	//
+	// 	- 1: Custom SIP line.
+	//
+	// example:
+	//
+	// 1
+	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
+}
+
+func (s AIAgentConfigTransferCallConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s AIAgentConfigTransferCallConfig) GoString() string {
+	return s.String()
+}
+
+func (s *AIAgentConfigTransferCallConfig) GetCalledNumber() *string {
+	return s.CalledNumber
+}
+
+func (s *AIAgentConfigTransferCallConfig) GetCallerNumber() *string {
+	return s.CallerNumber
+}
+
+func (s *AIAgentConfigTransferCallConfig) GetForwardTranscriptionEnabled() *bool {
+	return s.ForwardTranscriptionEnabled
+}
+
+func (s *AIAgentConfigTransferCallConfig) GetSipDomain() *string {
+	return s.SipDomain
+}
+
+func (s *AIAgentConfigTransferCallConfig) GetType() *int32 {
+	return s.Type
+}
+
+func (s *AIAgentConfigTransferCallConfig) SetCalledNumber(v string) *AIAgentConfigTransferCallConfig {
+	s.CalledNumber = &v
+	return s
+}
+
+func (s *AIAgentConfigTransferCallConfig) SetCallerNumber(v string) *AIAgentConfigTransferCallConfig {
+	s.CallerNumber = &v
+	return s
+}
+
+func (s *AIAgentConfigTransferCallConfig) SetForwardTranscriptionEnabled(v bool) *AIAgentConfigTransferCallConfig {
+	s.ForwardTranscriptionEnabled = &v
+	return s
+}
+
+func (s *AIAgentConfigTransferCallConfig) SetSipDomain(v string) *AIAgentConfigTransferCallConfig {
+	s.SipDomain = &v
+	return s
+}
+
+func (s *AIAgentConfigTransferCallConfig) SetType(v int32) *AIAgentConfigTransferCallConfig {
+	s.Type = &v
+	return s
+}
+
+func (s *AIAgentConfigTransferCallConfig) Validate() error {
+	return dara.Validate(s)
+}
+
 type AIAgentConfigTtsConfig struct {
-	// This parameter applies only to the Minimax provider. Supported emotions include:
+	// The emotion. Currently, only minimax is supported. minimax supports the following 7 emotions:
 	//
-	// - `happy`
+	// - happy: happy
 	//
-	// - `sad`
+	// - sad: sad
 	//
-	// - `angry`
+	// - angry: angry
 	//
-	// - `fearful`
+	// - fearful: fearful
 	//
-	// - `disgusted`
+	// - disgusted: disgusted
 	//
-	// - `surprised`
+	// - surprised: surprised
 	//
-	// - `calm`
+	// - calm: neutral
 	//
 	// example:
 	//
 	// happy
 	Emotion *string `json:"Emotion,omitempty" xml:"Emotion,omitempty"`
-	// This parameter is for the minimax provider only. It enhances recognition for specific low-resource languages and dialects. If the language is unknown, set this to `auto` for automatic detection. By default, this parameter is not set. Supported values include:
+	// The TTS pronunciation correction and text replacement.
+	//
+	// example:
+	//
+	// {"pronunciation":[{"weather":"tian1 qi4"}],"replace":[{"today":"jin tian"}]}
+	HotFix *string `json:"HotFix,omitempty" xml:"HotFix,omitempty"`
+	// The TTS natural language instruction control.
+	//
+	// example:
+	//
+	// Please use a gentle and friendly female voice, and speak at a slightly slower pace
+	Instruction *string `json:"Instruction,omitempty" xml:"Instruction,omitempty"`
+	// The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, improving speech performance in those scenarios. If the specific minority language is unknown, you can set this parameter to "auto", and the model will automatically determine the language type. Valid values:
 	//
 	// <details>
 	//
-	// <summary>
+	// <summary>Supported languages</summary>
 	//
-	// Supported languages
-	//
-	// </summary>
-	//
-	// - Chinese
+	// - Chinese: Chinese
 	//
 	// - Chinese,Yue: Cantonese
 	//
-	// - English
+	// - English: English
 	//
-	// - Arabic
+	// - Arabic: Arabic
 	//
-	// - Russian
+	// - Russian: Russian
 	//
-	// - Spanish
+	// - Spanish: Spanish
 	//
-	// - French
+	// - French: French
 	//
-	// - Portuguese
+	// - Portuguese: Portuguese
 	//
-	// - German
+	// - German: German
 	//
-	// - Turkish
+	// - Turkish: Turkish
 	//
-	// - Dutch
+	// - Dutch: Dutch
 	//
-	// - Ukrainian
+	// - Ukrainian: Ukrainian
 	//
-	// - Vietnamese
+	// - Vietnamese: Vietnamese
 	//
-	// - Indonesian
+	// - Indonesian: Indonesian
 	//
-	// - Japanese
+	// - Japanese: Japanese
 	//
-	// - Italian
+	// - Italian: Italian
 	//
-	// - Korean
+	// - Korean: Korean
 	//
-	// - Thai
+	// - Thai: Thai
 	//
-	// - Polish
+	// - Polish: Polish
 	//
-	// - Romanian
+	// - Romanian: Romanian
 	//
-	// - Greek
+	// - Greek: Greek
 	//
-	// - Czech
+	// - Czech: Czech
 	//
-	// - Finnish
+	// - Finnish: Finnish
 	//
-	// - Hindi
+	// - Hindi: Hindi
 	//
-	// - auto
+	// - auto: auto-detect
 	//
 	// </details>
 	//
@@ -1672,29 +1880,33 @@ type AIAgentConfigTtsConfig struct {
 	//
 	// Chinese
 	LanguageId *string `json:"LanguageId,omitempty" xml:"LanguageId,omitempty"`
-	// This parameter applies only to the Minimax provider. Valid values:
+	// The model ID. Currently, only minimax is supported. Valid values:
 	//
-	// `speech-01-turbo`, `speech-02-turbo`
+	// speech-01-turbo and speech-02-turbo.
 	//
 	// example:
 	//
 	// speech-01-turbo
 	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// A list of TTS pronunciation rules, executed in order. You can specify a maximum of 20 rules.
+	// The TTS pronunciation rules. The array length cannot exceed 20. The rules are executed in sequence.
 	PronunciationRules []*AIAgentConfigTtsConfigPronunciationRules `json:"PronunciationRules,omitempty" xml:"PronunciationRules,omitempty" type:"Repeated"`
-	// The speech rate, where a value of 1.0 is normal speed. The supported range can vary by provider. For CosyVoice, the range is 0.5 to 2.0 (default: 1.0). For Minimax, the range is 0.5 to 2.0 (default: 1.0).
+	// The speech rate. Supported on all platforms.
+	//
+	// For cosyvoice, the default value is 1.0, and the valid range is 0.5 to 2.0.
+	//
+	// For minimax, the default value is 1.0, and the valid range is 0.5 to 2.0.
 	//
 	// example:
 	//
 	// 1.0
 	SpeechRate *float64 `json:"SpeechRate,omitempty" xml:"SpeechRate,omitempty"`
-	// The ID of the preset TTS voice. Changes apply to the next utterance. If omitted, the voice from the AI agent template is used. The ID can be a maximum of 64 characters. For available voices, see [Intelligent Voice Samples](https://help.aliyun.com/document_detail/449563.html).
+	// The voice ID. Changes take effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
 	//
 	// example:
 	//
 	// longcheng_v2
 	VoiceId *string `json:"VoiceId,omitempty" xml:"VoiceId,omitempty"`
-	// A list of available voices.
+	// The list of available voices.
 	VoiceIdList []*string `json:"VoiceIdList,omitempty" xml:"VoiceIdList,omitempty" type:"Repeated"`
 }
 
@@ -1708,6 +1920,14 @@ func (s AIAgentConfigTtsConfig) GoString() string {
 
 func (s *AIAgentConfigTtsConfig) GetEmotion() *string {
 	return s.Emotion
+}
+
+func (s *AIAgentConfigTtsConfig) GetHotFix() *string {
+	return s.HotFix
+}
+
+func (s *AIAgentConfigTtsConfig) GetInstruction() *string {
+	return s.Instruction
 }
 
 func (s *AIAgentConfigTtsConfig) GetLanguageId() *string {
@@ -1736,6 +1956,16 @@ func (s *AIAgentConfigTtsConfig) GetVoiceIdList() []*string {
 
 func (s *AIAgentConfigTtsConfig) SetEmotion(v string) *AIAgentConfigTtsConfig {
 	s.Emotion = &v
+	return s
+}
+
+func (s *AIAgentConfigTtsConfig) SetHotFix(v string) *AIAgentConfigTtsConfig {
+	s.HotFix = &v
+	return s
+}
+
+func (s *AIAgentConfigTtsConfig) SetInstruction(v string) *AIAgentConfigTtsConfig {
+	s.Instruction = &v
 	return s
 }
 
@@ -1783,27 +2013,27 @@ func (s *AIAgentConfigTtsConfig) Validate() error {
 }
 
 type AIAgentConfigTtsConfigPronunciationRules struct {
-	// The replacement pronunciation. It must be 1 to 9 Chinese characters long and cannot contain spaces.
+	// The target pronunciation. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.
 	//
 	// example:
 	//
-	// 幺幺零
+	// 110
 	Pronunciation *string `json:"Pronunciation,omitempty" xml:"Pronunciation,omitempty"`
-	// The type of pronunciation rule.
+	// The specific pronunciation rule type.
 	//
-	// Valid value:
+	// Valid values:
 	//
-	// - `replacement`: Replaces the specified `Word` with the `Pronunciation`.
+	// - replacement: directly replaces the Word with the Pronunciation.
 	//
 	// example:
 	//
 	// replacement
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The word to be replaced. It must be 1 to 9 Chinese characters long and cannot contain spaces.
+	// The word to be replaced. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.
 	//
 	// example:
 	//
-	// 一一零
+	// 110
 	Word *string `json:"Word,omitempty" xml:"Word,omitempty"`
 }
 
@@ -1847,43 +2077,43 @@ func (s *AIAgentConfigTtsConfigPronunciationRules) Validate() error {
 }
 
 type AIAgentConfigTurnDetectionConfig struct {
-	// Controls the agent\\"s response speed after detecting a user pause. This parameter applies only in `Semantic` mode. A higher setting results in a faster response but increases the risk of interrupting the user:
+	// The eagerness level. This parameter takes effect only in Semantic mode. It controls how quickly the AI starts responding after detecting a pause:
 	//
-	// - `Low`: Waits patiently with a maximum wait time of 6 seconds, reducing the risk of interruption.
+	// - "Low": Patient waiting. The maximum waiting time is 6 seconds, which reduces the risk of being interrupted.
 	//
-	// - `Medium`: A balanced wait time (up to 4 seconds), suitable for most scenarios.
+	// - "Medium": Balanced waiting. The maximum waiting time is 4 seconds, which is suitable for most scenarios.
 	//
-	// - `High`: Responds quickly (up to 2 seconds), which improves speed but may increase the risk of incorrect turn-taking.
+	// - "High": Fast response. The maximum waiting time is 2 seconds, which improves speed but may increase the risk of false cuts.
 	//
-	// This field is empty by default.
+	// Default value: empty.
 	//
 	// example:
 	//
 	// High
 	Eagerness *string `json:"Eagerness,omitempty" xml:"Eagerness,omitempty"`
-	// The conversational turn detection mode.
+	// The turn detection mode.
 	//
-	// - `Normal` (Default): The agent relies on pauses to detect the end of a user\\"s turn.
+	// - Normal (default): Normal mode. AI is not used to determine semantics.
 	//
-	// - `Semantic`: The agent uses AI to analyze conversational context to determine if the user has finished speaking.
+	// - Semantic: Semantic mode. AI is used to determine whether the user has finished speaking based on the context semantics.
 	//
 	// example:
 	//
 	// Semantic
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The pause detection time in AI mode, in milliseconds. Default: -1.
+	// The pause determination time in AI mode. Unit: milliseconds. Default value: -1.
 	//
-	// - -1: The AI automatically determines a suitable wait time.
+	// - -1: AI automatically determines the appropriate waiting time.
 	//
-	// - 0–10000: A custom wait time. A range of 0–1500 ms is recommended.
+	// - 0 to 10000: Custom waiting time. Recommended range: 0 to 1500 milliseconds.
 	//
-	// > This parameter has no effect in `Normal` mode.
+	// > This parameter is invalid in Normal mode.
 	//
 	// example:
 	//
 	// -1
 	SemanticWaitDuration *int32 `json:"SemanticWaitDuration,omitempty" xml:"SemanticWaitDuration,omitempty"`
-	// A list of keywords used to determine the end of a user\\"s conversational turn.
+	// The list of keywords used to determine the end of a user\"s turn.
 	TurnEndWords []*string `json:"TurnEndWords,omitempty" xml:"TurnEndWords,omitempty" type:"Repeated"`
 }
 
@@ -1936,17 +2166,17 @@ func (s *AIAgentConfigTurnDetectionConfig) Validate() error {
 }
 
 type AIAgentConfigVcrConfig struct {
-	// Configuration for device identification.
+	// The device recognition configuration.
 	Equipment *AIAgentConfigVcrConfigEquipment `json:"Equipment,omitempty" xml:"Equipment,omitempty" type:"Struct"`
-	// Configuration for head motion detection.
+	// The head motion recognition configuration.
 	HeadMotion *AIAgentConfigVcrConfigHeadMotion `json:"HeadMotion,omitempty" xml:"HeadMotion,omitempty" type:"Struct"`
-	// Configuration for invalid frame detection.
+	// The invalid frame detection parameter settings.
 	InvalidFrameMotion *AIAgentConfigVcrConfigInvalidFrameMotion `json:"InvalidFrameMotion,omitempty" xml:"InvalidFrameMotion,omitempty" type:"Struct"`
-	// Configuration for look-away detection.
+	// The look-away detection configuration.
 	LookAway *AIAgentConfigVcrConfigLookAway `json:"LookAway,omitempty" xml:"LookAway,omitempty" type:"Struct"`
-	// Configuration for the people counting feature.
+	// The people counting feature configuration.
 	PeopleCount *AIAgentConfigVcrConfigPeopleCount `json:"PeopleCount,omitempty" xml:"PeopleCount,omitempty" type:"Struct"`
-	// Configuration for still frame detection.
+	// The still frame detection configuration.
 	StillFrameMotion *AIAgentConfigVcrConfigStillFrameMotion `json:"StillFrameMotion,omitempty" xml:"StillFrameMotion,omitempty" type:"Struct"`
 }
 
@@ -2047,7 +2277,7 @@ func (s *AIAgentConfigVcrConfig) Validate() error {
 }
 
 type AIAgentConfigVcrConfigEquipment struct {
-	// Specifies whether to enable device identification. Default: `false`.
+	// Specifies whether prohibited device detection is enabled. Default value: false.
 	//
 	// example:
 	//
@@ -2077,7 +2307,7 @@ func (s *AIAgentConfigVcrConfigEquipment) Validate() error {
 }
 
 type AIAgentConfigVcrConfigHeadMotion struct {
-	// Specifies whether to enable head motion detection. Default: `false`.
+	// Specifies whether head motion recognition is enabled. Default value: false.
 	//
 	// example:
 	//
@@ -2107,13 +2337,13 @@ func (s *AIAgentConfigVcrConfigHeadMotion) Validate() error {
 }
 
 type AIAgentConfigVcrConfigInvalidFrameMotion struct {
-	// The duration in milliseconds that an invalid frame must persist before a notification is sent. If not specified, the setting from the console is used. Range: 200–5000.
+	// The delay for invalid frame detection notifications. If specified, the notification is triggered only after the invalid frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
 	//
 	// example:
 	//
 	// 3000
 	CallbackDelay *int32 `json:"CallbackDelay,omitempty" xml:"CallbackDelay,omitempty"`
-	// Specifies whether to enable invalid frame detection.
+	// Specifies whether invalid frame detection is enabled.
 	//
 	// example:
 	//
@@ -2152,7 +2382,7 @@ func (s *AIAgentConfigVcrConfigInvalidFrameMotion) Validate() error {
 }
 
 type AIAgentConfigVcrConfigLookAway struct {
-	// Specifies whether to enable look-away detection. Default: `false`.
+	// Specifies whether look-away detection is enabled. Default value: false.
 	//
 	// example:
 	//
@@ -2182,7 +2412,7 @@ func (s *AIAgentConfigVcrConfigLookAway) Validate() error {
 }
 
 type AIAgentConfigVcrConfigPeopleCount struct {
-	// Specifies whether to enable people counting. Default: `false`.
+	// Specifies whether people counting is enabled. Default value: false.
 	//
 	// example:
 	//
@@ -2212,13 +2442,13 @@ func (s *AIAgentConfigVcrConfigPeopleCount) Validate() error {
 }
 
 type AIAgentConfigVcrConfigStillFrameMotion struct {
-	// The duration in milliseconds that a frame must remain still before a notification is sent. If not specified, the setting from the console is used. Range: 200–5000.
+	// The delay for still frame detection notifications. If specified, the notification is triggered only after the still frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
 	//
 	// example:
 	//
 	// 3000
 	CallbackDelay *int32 `json:"CallbackDelay,omitempty" xml:"CallbackDelay,omitempty"`
-	// Specifies whether to enable still frame detection. Default: `false`.
+	// Specifies whether still frame detection is enabled. Default value: false.
 	//
 	// example:
 	//
@@ -2257,27 +2487,27 @@ func (s *AIAgentConfigVcrConfigStillFrameMotion) Validate() error {
 }
 
 type AIAgentConfigVoiceprintConfig struct {
-	// The voiceprint registration mode. Default: `Explicit`.
+	// The voiceprint registration mode. Default value: Explicit.
 	//
-	// | Value      | Description                                                                                                         |
+	//   | Value | Description |
 	//
-	// | ---------- | ------------------------------------------------------------------------------------------------------------------- |
+	//   |-------|-------------|
 	//
-	// | `Explicit` | In `Explicit` mode, the user must register their voiceprint in advance by using the voiceprint registration API.    |
+	//   | Explicit | Explicit registration mode. The user must upload audio through the voiceprint registration API in advance to complete the registration. |
 	//
-	// | `Implicit` | In `Implicit` mode, the system automatically collects user speech during the conversation to register a voiceprint. |
+	//   | Implicit | Implicit registration mode. The user\"s voice is automatically collected during the conversation to generate voiceprint features. |
 	//
 	// example:
 	//
 	// Explicit
 	RegistrationMode *string `json:"RegistrationMode,omitempty" xml:"RegistrationMode,omitempty"`
-	// Specifies whether to enable voiceprint recognition. Default: `false`. If set to `true`, you must also provide a valid `VoiceprintId`.
+	// Specifies whether to enable voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be passed.
 	//
 	// example:
 	//
 	// false
 	UseVoiceprint *bool `json:"UseVoiceprint,omitempty" xml:"UseVoiceprint,omitempty"`
-	// The unique identifier for the voiceprint. This is not set by default. The ID must correspond to a voiceprint registered using the voiceprint registration API. For more information, see [Register a voiceprint](https://help.aliyun.com/document_detail/2964738.html).
+	// The unique identity ID for voiceprint recognition. Default value: empty. The passed voiceprint ID must have been registered through the voiceprint registration API. For the API documentation, refer to [Register voiceprint](https://help.aliyun.com/document_detail/2964738.html).
 	//
 	// example:
 	//

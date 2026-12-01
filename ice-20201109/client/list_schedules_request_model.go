@@ -20,7 +20,7 @@ type iListSchedulesRequest interface {
 }
 
 type ListSchedulesRequest struct {
-	// The name of the channel.
+	// The channel name.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ListSchedulesRequest struct {
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListSchedulesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The time window of the program schedule.
+	// The duration of the schedule window.
 	//
 	// This parameter is required.
 	//

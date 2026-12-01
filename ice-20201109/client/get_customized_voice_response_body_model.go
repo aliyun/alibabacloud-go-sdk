@@ -18,7 +18,7 @@ type iGetCustomizedVoiceResponseBody interface {
 }
 
 type GetCustomizedVoiceResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetCustomizedVoiceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type GetCustomizedVoiceResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *GetCustomizedVoiceResponseBody) Validate() error {
 }
 
 type GetCustomizedVoiceResponseBodyData struct {
-	// The personalized human voice.
+	// The customized voice.
 	CustomizedVoice *GetCustomizedVoiceResponseBodyDataCustomizedVoice `json:"CustomizedVoice,omitempty" xml:"CustomizedVoice,omitempty" type:"Struct"`
 }
 
@@ -114,7 +114,7 @@ func (s *GetCustomizedVoiceResponseBodyData) Validate() error {
 }
 
 type GetCustomizedVoiceResponseBodyDataCustomizedVoice struct {
-	// The media asset ID of the sample audio file.
+	// The ID of the sample audio media asset.
 	//
 	// example:
 	//
@@ -122,23 +122,21 @@ type GetCustomizedVoiceResponseBodyDataCustomizedVoice struct {
 	DemoAudioMediaId *string `json:"DemoAudioMediaId,omitempty" xml:"DemoAudioMediaId,omitempty"`
 	// The gender. Valid values:
 	//
-	// - female
+	// - female: Female.
 	//
-	// - male
+	// - male: Male.
 	//
 	// example:
 	//
 	// female
 	Gender *string `json:"Gender,omitempty" xml:"Gender,omitempty"`
-	// The demonstration scenario.
+	// The demonstration scenario. Valid values:
 	//
-	// Valid values:
+	// - **story**: Story.
 	//
-	// - **story**
+	// - **interaction**: Interaction.
 	//
-	// - **interaction**
-	//
-	// - **navigation**
+	// - **navigation**: Navigation.
 	//
 	// example:
 	//
@@ -148,7 +146,7 @@ type GetCustomizedVoiceResponseBodyDataCustomizedVoice struct {
 	//
 	// example:
 	//
-	// 这是一个个性化人声
+	// It\"s a personalized vocal
 	VoiceDesc *string `json:"VoiceDesc,omitempty" xml:"VoiceDesc,omitempty"`
 	// The voice ID.
 	//
@@ -160,7 +158,7 @@ type GetCustomizedVoiceResponseBodyDataCustomizedVoice struct {
 	//
 	// example:
 	//
-	// Basic
+	// The voice name.
 	VoiceName *string `json:"VoiceName,omitempty" xml:"VoiceName,omitempty"`
 }
 

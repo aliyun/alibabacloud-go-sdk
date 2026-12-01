@@ -18,25 +18,19 @@ type iListAvatarsRequest interface {
 }
 
 type ListAvatarsRequest struct {
-	// - The type of the digital human.
-	//
-	// - 2DAvatar
+	// The type of the digital human. Valid value: 2DAvatar.
 	//
 	// example:
 	//
 	// 2DAvatar
 	AvatarType *string `json:"AvatarType,omitempty" xml:"AvatarType,omitempty"`
-	// - The page number.
-	//
-	// - Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// - The number of entries per page.
-	//
-	// - Default value: 10.
+	// The number of entries per page. Default value: 10.
 	//
 	// example:
 	//

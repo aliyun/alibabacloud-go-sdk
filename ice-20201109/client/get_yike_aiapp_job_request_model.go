@@ -14,7 +14,7 @@ type iGetYikeAIAppJobRequest interface {
 }
 
 type GetYikeAIAppJobRequest struct {
-	// The task ID.
+	// The job ID.
 	//
 	// example:
 	//

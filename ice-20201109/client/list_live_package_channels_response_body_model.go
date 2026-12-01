@@ -24,7 +24,7 @@ type iListLivePackageChannelsResponseBody interface {
 }
 
 type ListLivePackageChannelsResponseBody struct {
-	// The live package channels.
+	// The list of real-time packaging channels.
 	LivePackageChannels []*ListLivePackageChannelsResponseBodyLivePackageChannels `json:"LivePackageChannels,omitempty" xml:"LivePackageChannels,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -38,19 +38,19 @@ type ListLivePackageChannelsResponseBody struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
-	// ******11-DB8D-4A9A-875B-275798******
+	// Example value of RequestId
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sort order. Valid values: asc and desc (default).
+	// The sorting order. Valid values: asc (ascending) and desc (descending, default).
 	//
 	// example:
 	//
 	// asc/desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -134,51 +134,51 @@ func (s *ListLivePackageChannelsResponseBody) Validate() error {
 }
 
 type ListLivePackageChannelsResponseBodyLivePackageChannels struct {
-	// The channel name.
+	// The name of the channel.
 	//
 	// example:
 	//
 	// ch3
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The time when the channel was created.
+	// The creation time. The time is in ISO 8601 format and uses UTC time (ending with Z).
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The channel description.
+	// The description of the channel.
 	//
 	// example:
 	//
 	// Test channel
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// example:
 	//
 	// channel-group-1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The ingest endpoints.
+	// The array of ingest endpoints.
 	IngestEndpoints []*ListLivePackageChannelsResponseBodyLivePackageChannelsIngestEndpoints `json:"IngestEndpoints,omitempty" xml:"IngestEndpoints,omitempty" type:"Repeated"`
-	// The time when the channel was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The ingest protocol. Only HLS is supported.
+	// The input protocol, such as HLS.
 	//
 	// example:
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of M3U8 segments.
+	// The number of m3u8 segments in the input stream.
 	//
 	// example:
 	//
 	// 3
 	SegmentCount *int32 `json:"SegmentCount,omitempty" xml:"SegmentCount,omitempty"`
-	// The segment duration.
+	// The duration of segments in the input stream.
 	//
 	// example:
 	//
@@ -289,7 +289,7 @@ func (s *ListLivePackageChannelsResponseBodyLivePackageChannels) Validate() erro
 }
 
 type ListLivePackageChannelsResponseBodyLivePackageChannelsIngestEndpoints struct {
-	// The ingest endpoint ID.
+	// The ID of the ingest endpoint.
 	//
 	// example:
 	//
@@ -301,7 +301,7 @@ type ListLivePackageChannelsResponseBodyLivePackageChannelsIngestEndpoints struc
 	//
 	// 2F9e9******18b569c8
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The ingest endpoint URL.
+	// The URL of the ingest endpoint.
 	//
 	// example:
 	//

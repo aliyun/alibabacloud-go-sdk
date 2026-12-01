@@ -14,7 +14,7 @@ type iStopAIWorkflowTaskRequest interface {
 }
 
 type StopAIWorkflowTaskRequest struct {
-	// The ID of the workflow task.
+	// The ID of the intelligent workflow task.
 	//
 	// example:
 	//

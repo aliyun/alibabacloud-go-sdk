@@ -16,7 +16,7 @@ type iListDNADBResponseBody interface {
 }
 
 type ListDNADBResponseBody struct {
-	// The queried media fingerprint libraries.
+	// The list of media fingerprint libraries.
 	DBList []*ListDNADBResponseBodyDBList `json:"DBList,omitempty" xml:"DBList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -80,13 +80,13 @@ type ListDNADBResponseBodyDBList struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The model of the media fingerprint library. Valid values:
 	//
-	// - **Video**
+	// - **Video**: Video.
 	//
-	// - **Audio**
+	// - **Audio**: Audio.
 	//
-	// - **Image**
+	// - **Image**: Image.
 	//
-	// - **Text*	- (supported only in the China (Shanghai) region)
+	// - **Text**: Text. Only supported in the China (Shanghai) region.
 	//
 	// example:
 	//
@@ -98,13 +98,13 @@ type ListDNADBResponseBodyDBList struct {
 	//
 	// example-name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The state of the media fingerprint library. Default value: **offline**. \\*\\*\\*\\*Valid values:
+	// The status of the media fingerprint library. Default value: **offline**. **active*	- indicates that the library is available. Valid values:
 	//
-	// - **offline**: The media fingerprint library is offline.
+	// - **offline**: Offline.
 	//
-	// - **active**: The media fingerprint library is online.
+	// - **active**: Online.
 	//
-	// - **deleted**: The media fingerprint library is deleted.
+	// - **deleted**: Deleted.
 	//
 	// example:
 	//

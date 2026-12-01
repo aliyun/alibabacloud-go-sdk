@@ -22,18 +22,23 @@ type iLivePackagingConfig interface {
 }
 
 type LivePackagingConfig struct {
-	// The DRM encryption provider configuration. If encryption is not required, leave all fields empty.
+	// The DRM encryption provider configuration. If encryption is not used, leave all fields empty.
 	DrmConfig *LivePackagingConfigDrmConfig `json:"DrmConfig,omitempty" xml:"DrmConfig,omitempty" type:"Struct"`
-	// The live manifest configurations. A maximum of one configuration is supported.
+	// The live streaming manifest configuration. Up to one configuration is supported.
 	LiveManifestConfigs []*LiveManifestConfig `json:"LiveManifestConfigs,omitempty" xml:"LiveManifestConfigs,omitempty" type:"Repeated"`
-	PartDurationMs      *int32                `json:"PartDurationMs,omitempty" xml:"PartDurationMs,omitempty"`
-	// The duration of each segment, in seconds. Default value: the channel segment duration. The actual segment duration is the nearest multiple of the source segment duration that is greater than or equal to the configured value. Valid values: 1 to 30.
+	// The duration of an LL-HLS part or an LL-DASH chunk in milliseconds. The value must be no less than 200 and no greater than the segment duration in milliseconds.
+	//
+	// example:
+	//
+	// 350
+	PartDurationMs *int32 `json:"PartDurationMs,omitempty" xml:"PartDurationMs,omitempty"`
+	// The duration of each segment in seconds. Default value: the segment duration of the channel. The actual segment duration is the nearest multiple of the source segment duration that is greater than or equal to the configured value. Valid values: 1 to 30.
 	//
 	// example:
 	//
 	// 6
 	SegmentDuration *int32 `json:"SegmentDuration,omitempty" xml:"SegmentDuration,omitempty"`
-	// Specifies whether to separate audio tracks in TS segments.
+	// Specifies whether to separate audio tracks for TS segments.
 	//
 	// example:
 	//
@@ -113,7 +118,7 @@ func (s *LivePackagingConfig) Validate() error {
 }
 
 type LivePackagingConfigDrmConfig struct {
-	// The content ID in the DRM system. Format: [A-Za-z0-9_-]+. Maximum length: 256 characters. Ensure that the content ID is unique. Otherwise, DRM playback may fail.
+	// The content ID in the DRM system. Format: [A-Za-z0-9_-]+. Maximum length: 256 characters. You must ensure the uniqueness of the content ID. Otherwise, DRM playback may fail.
 	//
 	// example:
 	//
@@ -129,27 +134,27 @@ type LivePackagingConfigDrmConfig struct {
 	//
 	// SAMPLE_AES
 	EncryptionMethod *string `json:"EncryptionMethod,omitempty" xml:"EncryptionMethod,omitempty"`
-	// An optional 128-bit (16-byte) hexadecimal value represented by a 32-character string. This value is used together with the key to encrypt data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
+	// The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
 	//
 	// example:
 	//
 	// 00000000000000000000000000000000
 	IV *string `json:"IV,omitempty" xml:"IV,omitempty"`
-	// The DRM key rotation interval. Unit: seconds. Default value: 0, which indicates that key rotation is disabled.
+	// The DRM key rotation interval in seconds. Default value: 0, which indicates that keys are not rotated.
 	//
 	// example:
 	//
 	// 0
 	RotatePeriod *int32 `json:"RotatePeriod,omitempty" xml:"RotatePeriod,omitempty"`
-	// The DRM system IDs, determined by the protocol type.
+	// The DRM system IDs, which are determined by the protocol type used.
 	//
-	// - DASH: supports Google Widevine and Microsoft PlayReady.
+	// - DASH: supports Google Widevine and Microsoft PlayReady
 	//
-	// - HLS: not supported.
+	// - HLS: not supported
 	//
-	// - HLS_CMAF: supports Apple FairPlay, Google Widevine, and Microsoft PlayReady.
+	// - HLS_CMAF: supports Apple FairPlay, Google Widevine, and Microsoft PlayReady
 	//
-	// Three DRM systems are supported: Apple FairPlay, Google Widevine, and Microsoft PlayReady. The corresponding system IDs are:
+	// The following three DRM systems are supported, with their corresponding system IDs:
 	//
 	// - Apple FairPlay:
 	//

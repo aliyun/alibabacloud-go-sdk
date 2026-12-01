@@ -20,7 +20,7 @@ type iDescribeMeterImsMediaConvertUHDUsageRequest interface {
 }
 
 type DescribeMeterImsMediaConvertUHDUsageRequest struct {
-	// The end of the time range to query. The value is a 10-digit timestamp.
+	// The end timestamp, which is a 10-digit UNIX timestamp.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,11 @@ type DescribeMeterImsMediaConvertUHDUsageRequest struct {
 	//
 	// 1656995036
 	EndTs *int64 `json:"EndTs,omitempty" xml:"EndTs,omitempty"`
-	// The time granularity of the query. Valid values: 3600 (hour) and 86400 (day).
+	// The time granularity of the query. Valid values:
+	//
+	// - 3600: hourly
+	//
+	// - 86400: daily
 	//
 	// This parameter is required.
 	//
@@ -36,13 +40,13 @@ type DescribeMeterImsMediaConvertUHDUsageRequest struct {
 	//
 	// 3600
 	Interval *string `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// This parameter does not take effect. By default, the usage data of all regions is returned.
+	// This parameter does not take effect. By default, the usage data for all regions is returned.
 	//
 	// example:
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range to query. The value is a 10-digit timestamp.
+	// The start timestamp, which is a 10-digit UNIX timestamp.
 	//
 	// This parameter is required.
 	//

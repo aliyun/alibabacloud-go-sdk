@@ -26,7 +26,7 @@ type iSendMessageChatTextRequest interface {
 }
 
 type SendMessageChatTextRequest struct {
-	// The ID of the AI agent.
+	// The agent ID.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type SendMessageChatTextRequest struct {
 	//
 	// 39f8e0bc005e4f309379701645f4****
 	AIAgentId *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
-	// The mode of message sending. Valid values:
+	// The sending mode. Valid values:
 	//
-	// - online
+	// - online: online message
 	//
-	// - offline
+	// - offline: offline message
 	//
 	// Default value: offline.
 	//
@@ -46,13 +46,13 @@ type SendMessageChatTextRequest struct {
 	//
 	// online
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// Specifies whether to archive chat records. Default value: true.
+	// Specifies whether to archive the chat history. Default value: true.
 	//
 	// example:
 	//
 	// true
 	NeedArchiving *bool `json:"NeedArchiving,omitempty" xml:"NeedArchiving,omitempty"`
-	// The ID of the user who receives the message. The ID can be up to 64 bytes in length and can contain letters and digits.
+	// The ID of the user who receives the message. The ID can contain uppercase and lowercase letters and digits and must not exceed 64 bytes in length.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type SendMessageChatTextRequest struct {
 	//
 	// 60000042053
 	ReceiverId *string `json:"ReceiverId,omitempty" xml:"ReceiverId,omitempty"`
-	// The ID of the session.
+	// The session ID.
 	//
 	// This parameter is required.
 	//
@@ -68,19 +68,19 @@ type SendMessageChatTextRequest struct {
 	//
 	// f27f9b9be28642a88e18****
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The content of the message.
+	// The text content to send.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Hello.
+	// hello
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The type of the message. Valid values:
+	// The type of the message to send. Valid values:
 	//
-	// - announcement: notification.
+	// - announcement: proactive notification text
 	//
-	// - custom: custom message.
+	// - custom: custom message
 	//
 	// This parameter is required.
 	//

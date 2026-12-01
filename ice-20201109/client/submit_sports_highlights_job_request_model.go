@@ -20,13 +20,13 @@ type iSubmitSportsHighlightsJobRequest interface {
 }
 
 type SubmitSportsHighlightsJobRequest struct {
-	// A client-generated token to ensure request idempotency.
+	// The client token that is used to ensure the idempotence of the request.
 	//
 	// example:
 	//
 	// ****12e8864746a0a398****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The input configuration. For more information, see [input configuration parameters](~~2843158#5cbc796a9cuu8~~).
+	// The input configuration. For more information, see [InputConfig parameter description](~~2843158#5cbc796a9cuu8~~).
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type SubmitSportsHighlightsJobRequest struct {
 	//
 	//       "OriginalName": "IND",
 	//
-	//       "TransferName": "印第安纳步行者"
+	//       "TransferName": "Indiana Pacers"
 	//
 	//     }
 	//
@@ -68,7 +68,7 @@ type SubmitSportsHighlightsJobRequest struct {
 	//
 	// }
 	InputConfig *string `json:"InputConfig,omitempty" xml:"InputConfig,omitempty"`
-	// The output configuration. For more information, see [output configuration parameters](~~2843158#b7dad99fe5q0r~~).
+	// The output configuration. For more information, see [OutputConfig parameter description](~~2843158#b7dad99fe5q0r~~).
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type SubmitSportsHighlightsJobRequest struct {
 	//
 	// }
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
-	// The user data, containing business and callback configurations. For more information about the structure, see [user data configuration](https://help.aliyun.com/document_detail/357745.html).
+	// The user business configuration and callback configuration. For more information about the structure, see [UserData configuration](https://help.aliyun.com/document_detail/357745.html).
 	//
 	// example:
 	//

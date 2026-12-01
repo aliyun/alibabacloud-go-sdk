@@ -26,7 +26,7 @@ type iDescribeRtcRobotInstanceResponseBody interface {
 }
 
 type DescribeRtcRobotInstanceResponseBody struct {
-	// The authentication token for the RTC Channel.
+	// The authentication token for joining the RTC channel.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DescribeRtcRobotInstanceResponseBody struct {
 	//
 	// testId
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The advanced configurations of the AI agent.
+	// The advanced configuration of the AI agent.
 	Config *DescribeRtcRobotInstanceResponseBodyConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -46,17 +46,17 @@ type DescribeRtcRobotInstanceResponseBody struct {
 	//
 	// 20B3A1B6-4BD2-5DE6-BCBC-098C9B4F4E91
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the instance. Valid values:
+	// The instance status. Valid values:
 	//
-	// - `Executing`: The instance is running.
+	// - Executing: Running.
 	//
-	// - `Finished`: The instance has stopped.
+	// - Finished: Finished.
 	//
 	// example:
 	//
 	// Executing
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The custom user data.
+	// The custom user information.
 	//
 	// example:
 	//
@@ -151,13 +151,13 @@ func (s *DescribeRtcRobotInstanceResponseBody) Validate() error {
 }
 
 type DescribeRtcRobotInstanceResponseBodyConfig struct {
-	// Specifies whether to allow voice interruption.
+	// Specifies whether voice interruption is allowed.
 	//
 	// example:
 	//
 	// true
 	EnableVoiceInterrupt *bool `json:"EnableVoiceInterrupt,omitempty" xml:"EnableVoiceInterrupt,omitempty"`
-	// The welcome message.
+	// The greeting message.
 	//
 	// example:
 	//

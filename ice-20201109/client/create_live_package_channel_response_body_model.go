@@ -18,7 +18,7 @@ type iCreateLivePackageChannelResponseBody interface {
 type CreateLivePackageChannelResponseBody struct {
 	// The details of the live packaging channel.
 	LivePackageChannel *CreateLivePackageChannelResponseBodyLivePackageChannel `json:"LivePackageChannel,omitempty" xml:"LivePackageChannel,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,25 +62,25 @@ func (s *CreateLivePackageChannelResponseBody) Validate() error {
 }
 
 type CreateLivePackageChannelResponseBodyLivePackageChannel struct {
-	// The channel name.
+	// The name of the channel.
 	//
 	// example:
 	//
 	// example-channel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+	// The time when the channel was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description.
+	// The description of the channel.
 	//
 	// example:
 	//
-	// This is a test channel.
+	// This is a test channel
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// example:
 	//
@@ -88,25 +88,25 @@ type CreateLivePackageChannelResponseBodyLivePackageChannel struct {
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	// The ingest endpoints.
 	IngestEndpoints []*CreateLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints `json:"IngestEndpoints,omitempty" xml:"IngestEndpoints,omitempty" type:"Repeated"`
-	// The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+	// The time when the channel was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The input protocol. Valid value: HLS.
+	// The ingest protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP.
 	//
 	// example:
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of m3u8 segments for the input stream.
+	// The number of m3u8 segments for the ingest stream.
 	//
 	// example:
 	//
 	// 3
 	SegmentCount *int32 `json:"SegmentCount,omitempty" xml:"SegmentCount,omitempty"`
-	// The segment duration of the input stream.
+	// The segment duration for the ingest stream.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ func (s *CreateLivePackageChannelResponseBodyLivePackageChannel) Validate() erro
 }
 
 type CreateLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints struct {
-	// The ingest endpoint ID.
+	// The ID of the ingest endpoint.
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type CreateLivePackageChannelResponseBodyLivePackageChannelIngestEndpoints struc
 	//
 	// 2F9e******b569c8
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The ingest endpoint URL.
+	// The URL of the ingest endpoint.
 	//
 	// example:
 	//

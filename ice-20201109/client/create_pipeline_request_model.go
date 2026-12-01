@@ -18,7 +18,7 @@ type iCreatePipelineRequest interface {
 }
 
 type CreatePipelineRequest struct {
-	// The pipeline name.
+	// The name of the pipeline.
 	//
 	// This parameter is required.
 	//
@@ -26,19 +26,19 @@ type CreatePipelineRequest struct {
 	//
 	// test-pipeline
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The priority, ranging from 1 to 10. Default value: 6. A larger value indicates a higher priority.
+	// The priority of the pipeline. Valid values: 1 to 10. Default value: 6. A larger value indicates a higher priority.
 	//
 	// example:
 	//
 	// 6
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The pipeline type. Valid values:
+	// The type of the pipeline. Valid values:
 	//
-	// - Standard: standard pipeline.
+	// - Standard: standard pipeline
 	//
-	// - Boost: double-speed transcoding pipeline.
+	// - Boost: accelerated transcoding pipeline
 	//
-	// - NarrowBandHDV2: Narrowband HD 2.0 pipeline.
+	// - NarrowBandHDV2: Narrowband HD 2.0 pipeline
 	//
 	// This parameter is required.
 	//

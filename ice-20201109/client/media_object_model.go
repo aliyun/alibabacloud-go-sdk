@@ -16,23 +16,23 @@ type iMediaObject interface {
 }
 
 type MediaObject struct {
-	// The identifier for the media file.
+	// The file media asset.
 	//
-	// 	- If Type is set to OSS, the value is the URL of the media file. The following formats are supported: oss://... and https://...
+	// - If Type is OSS, Media is a URL and supports the OSS and HTTP protocols.
 	//
-	// 	- If Type is set to Media, the value is the ID of the media asset.
+	// - If Type is Media, Media is a media asset ID.
 	//
 	// example:
 	//
 	// http://bucket.loction.aliyuncs.com/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of media source. Valid values:
+	// The input type. Valid values:
 	//
-	// 	- OSS: an OSS object.
+	// - OSS: Alibaba Cloud OSS file
 	//
-	// 	- Media: a media asset.
+	// - Media: Media asset
 	//
-	// 	- ExternalURL: a publicly accessible external URL. This is not available for public use.
+	// - ExternalURL: External URL, not currently publicly supported
 	//
 	// example:
 	//

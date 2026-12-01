@@ -14,7 +14,7 @@ type iGetTranscodeJobRequest interface {
 }
 
 type GetTranscodeJobRequest struct {
-	// Job ID
+	// The job ID.
 	//
 	// example:
 	//

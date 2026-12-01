@@ -26,7 +26,7 @@ type ResumeMediaConnectFlowOutputResponseBody struct {
 	//
 	// ""
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The call description.
+	// The description of the API call.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ResumeMediaConnectFlowOutputResponseBody struct {
 	//
 	// 31E30781-9495-5E2D-A84D-759B0A01E262
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates the call is successful.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//

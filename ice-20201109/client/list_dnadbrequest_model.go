@@ -22,7 +22,7 @@ type iListDNADBRequest interface {
 }
 
 type ListDNADBRequest struct {
-	// The IDs of the media fingerprint libraries. We recommend that you query at most 10 libraries at a time. Separate multiple library IDs with commas (,).
+	// The list of media fingerprint library IDs. We recommend that you specify a maximum of 10 IDs at a time. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//

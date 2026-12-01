@@ -26,7 +26,7 @@ type ForbidMediaConnectFlowOutputResponseBody struct {
 	//
 	// ""
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The call description.
+	// The description of the API call.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ForbidMediaConnectFlowOutputResponseBody struct {
 	//
 	// 1BCA0CFC-CBD4-5656-9D04-21B1FADBB92A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates the call is successful.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iForwardAIAgentCallResponseBody interface {
 }
 
 type ForwardAIAgentCallResponseBody struct {
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//

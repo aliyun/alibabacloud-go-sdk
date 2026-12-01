@@ -14,7 +14,7 @@ type iStopMediaLiveChannelResponseBody interface {
 }
 
 type StopMediaLiveChannelResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

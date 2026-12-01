@@ -62,41 +62,41 @@ func (s *CreateEditingProjectResponseBody) Validate() error {
 }
 
 type CreateEditingProjectResponseBodyProject struct {
-	// The business configuration of the project. This parameter can be ignored for standard editing projects.
+	// The business configuration of the project. You can ignore this parameter for standard editing projects.
 	//
 	// example:
 	//
 	// { "OutputMediaConfig" :    { "StorageLocation": "test-bucket.oss-cn-shanghai.aliyuncs.com", "Path": "test-path"   }, "OutputMediaTarget": "oss-object", "ReservationTime": "2021-06-21T08:05:00Z" }
 	BusinessConfig *string `json:"BusinessConfig,omitempty" xml:"BusinessConfig,omitempty"`
-	// The business status of the project. This parameter can be ignored for standard editing projects.
+	// The business status of the project. You can ignore this parameter for standard editing projects.
 	//
-	// - Reserving: The live stream is being reserved.
+	// - Reserving
 	//
-	// - ReservationCanceled: The reservation is canceled.
+	// - ReservationCanceled
 	//
-	// - BroadCasting: The live stream is broadcasting.
+	// - BroadCasting
 	//
-	// - LoadingFailed: Loading failed.
+	// - LoadingFailed
 	//
-	// - LiveFinished: The live stream has ended.
+	// - LiveFinished
 	//
 	// example:
 	//
 	// Reserving
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The template material parameters.
+	// The material parameters for the template.
 	//
 	// example:
 	//
-	// See the template user guide.
+	// See the template documentation
 	ClipsParam *string `json:"ClipsParam,omitempty" xml:"ClipsParam,omitempty"`
-	// The cover URL of the cloud editing project.
+	// The cover of the cloud editing project.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The creation source of the cloud editing project.
+	// The method used to create the cloud editing project.
 	//
 	// - OpenAPI
 	//
@@ -112,7 +112,7 @@ type CreateEditingProjectResponseBodyProject struct {
 	//
 	// WebSDK
 	CreateSource *string `json:"CreateSource,omitempty" xml:"CreateSource,omitempty"`
-	// The creation time of the cloud editing project.
+	// The time when the cloud editing project was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type CreateEditingProjectResponseBodyProject struct {
 	//
 	// 3.4200000
 	Duration *float32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The modification source of the cloud editing project.
+	// The method used to modify the cloud editing project.
 	//
 	// - OpenAPI
 	//
@@ -146,7 +146,7 @@ type CreateEditingProjectResponseBodyProject struct {
 	//
 	// WebSDK
 	ModifiedSource *string `json:"ModifiedSource,omitempty" xml:"ModifiedSource,omitempty"`
-	// The modification time of the cloud editing project.
+	// The time when the cloud editing project was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type CreateEditingProjectResponseBodyProject struct {
 	//
 	// - EditingProject: standard editing project.
 	//
-	// - LiveEditingProject: live editing project.
+	// - LiveEditingProject: live streaming editing project.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type CreateEditingProjectResponseBodyProject struct {
 	ProjectType *string `json:"ProjectType,omitempty" xml:"ProjectType,omitempty"`
 	// The status of the cloud editing project.
 	//
-	// Valid values:
+	// All cloud editing project statuses:
 	//
 	// - 1: Draft.
 	//
@@ -188,7 +188,7 @@ type CreateEditingProjectResponseBodyProject struct {
 	//
 	// 2
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The status name of the cloud editing project, corresponding to the status name in the status list.
+	// The name of the cloud editing status, which corresponds to the status name in the status list.
 	//
 	// example:
 	//

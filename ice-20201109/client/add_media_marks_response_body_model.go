@@ -18,13 +18,13 @@ type iAddMediaMarksResponseBody interface {
 }
 
 type AddMediaMarksResponseBody struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// 53afdf003a******6a16b5feac6402
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The IDs of the marks that are added.
+	// The IDs of the added marks.
 	//
 	// example:
 	//

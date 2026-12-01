@@ -22,21 +22,21 @@ type iListHotwordLibrariesResponseBody interface {
 }
 
 type ListHotwordLibrariesResponseBody struct {
-	// The hotword libraries.
+	// The list of hotword libraries.
 	HotwordLibraryList []*ListHotwordLibrariesResponseBodyHotwordLibraryList `json:"HotwordLibraryList,omitempty" xml:"HotwordLibraryList,omitempty" type:"Repeated"`
-	// The maximum number of hotword libraries that can be returned.
+	// The maximum number of hotword library information records returned.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token that can be used in the next request to retrieve a new page of results. If it is empty, all results are returned.
+	// The position to which the current call has read. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// CBB6BC61D08
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -117,17 +117,17 @@ func (s *ListHotwordLibrariesResponseBody) Validate() error {
 }
 
 type ListHotwordLibrariesResponseBodyHotwordLibraryList struct {
-	// The time when the hotword library was created.
+	// The creation time. The time is in ISO 8601 format and uses UTC time (ending with Z).
 	//
 	// example:
 	//
 	// 2017-01-11T12:00:00Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The description of the hotword library. It can be up to 200 characters in length.
+	// The description. The maximum length is 200 characters.
 	//
 	// example:
 	//
-	// Lexicon containing celebrity names
+	// Hotword library for celebrities
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the hotword library.
 	//
@@ -135,7 +135,7 @@ type ListHotwordLibrariesResponseBodyHotwordLibraryList struct {
 	//
 	// a93b91141c0f422fa114af203f8b****
 	HotwordLibraryId *string `json:"HotwordLibraryId,omitempty" xml:"HotwordLibraryId,omitempty"`
-	// The time when the hotword library was last modified.
+	// The modification time. The time is in ISO 8601 format and uses UTC time (ending with Z).
 	//
 	// example:
 	//
@@ -147,13 +147,15 @@ type ListHotwordLibrariesResponseBodyHotwordLibraryList struct {
 	//
 	// my_hotwords
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The usage scenario of the hotword library. Valid values:
+	// The scenarios of the hotword library. Valid values:
 	//
-	// - ASR: Automatic Speech Recognition
+	// - ASR: ASR intelligent text recognition.
 	//
-	// - StructuredMediaAssets: structured media analysis
+	// - StructuredMediaAssets: Structured media assets.
 	//
-	// - VideoTranslation: Video translation This field cannot be modified after the hotword library is created.
+	// - VideoTranslation: Video translation.
+	//
+	// Once a hotword library is created, this field cannot be modified.
 	//
 	// example:
 	//

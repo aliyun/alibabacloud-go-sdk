@@ -18,7 +18,7 @@ type iGetLivePackageOriginEndpointRequest interface {
 }
 
 type GetLivePackageOriginEndpointRequest struct {
-	// The channel name.
+	// The name of the channel.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type GetLivePackageOriginEndpointRequest struct {
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The endpoint name.
+	// The name of the endpoint.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type GetLivePackageOriginEndpointRequest struct {
 	//
 	// endpoint-1
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// This parameter is required.
 	//

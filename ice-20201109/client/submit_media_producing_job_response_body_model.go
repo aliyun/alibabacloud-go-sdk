@@ -22,7 +22,7 @@ type iSubmitMediaProducingJobResponseBody interface {
 }
 
 type SubmitMediaProducingJobResponseBody struct {
-	// The producing job ID.
+	// The ID of the producing job.
 	//
 	// example:
 	//
@@ -34,19 +34,19 @@ type SubmitMediaProducingJobResponseBody struct {
 	//
 	// ****c469e944b5a856828dc2****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The editing project ID.
+	// The ID of the editing project.
 	//
 	// example:
 	//
 	// ****b4549d46c88681030f6e****
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// ****36-3C1E-4417-BDB2-1E034F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The VOD media asset ID. This parameter is returned when the video output location is VOD.
+	// The ID of the VOD media asset. This parameter is returned if the video output location is VOD.
 	//
 	// example:
 	//

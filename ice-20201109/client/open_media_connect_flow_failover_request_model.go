@@ -14,7 +14,7 @@ type iOpenMediaConnectFlowFailoverRequest interface {
 }
 
 type OpenMediaConnectFlowFailoverRequest struct {
-	// The ID of the MediaConnect flow.
+	// The MediaConnect instance ID.
 	//
 	// example:
 	//

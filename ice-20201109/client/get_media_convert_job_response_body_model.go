@@ -62,49 +62,49 @@ func (s *GetMediaConvertJobResponseBody) Validate() error {
 }
 
 type GetMediaConvertJobResponseBodyJob struct {
-	// The idempotency parameter for the job creation request.
+	// The idempotency parameter for the media transcoding job creation request.
 	//
 	// example:
 	//
 	// 780018cb-55ba-466d-8acc-946c0c319a0e
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The error code if the job fails.
+	// The media transcoding failure code.
 	//
 	// example:
 	//
 	// InvalidParameter.ResourceContentBad
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The job configuration.
+	// The configuration of the media transcoding job.
 	Config *GetMediaConvertJobResponseBodyJobConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The time when the job was created, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The creation time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
 	//
 	// example:
 	//
 	// 2024-12-07T13:01:07Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the job finished, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The completion time of the job, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
 	//
 	// example:
 	//
 	// 2024-12-07T13:01:07Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The job ID. This is a 32-character string.
+	// The ID of the media transcoding job, which is a 32-character string.
 	//
 	// example:
 	//
 	// ******4579b5e748b99a27f6d6******
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The error message detailing the failure.
+	// The detailed information about the media transcoding failure.
 	//
 	// example:
 	//
 	// The resource operated InputFile is bad
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The execution results of the outputs specified in the job configuration.
+	// The list of media transcoding output result details, which correspond to the execution results of the transcoding output list in the transcoding configuration.
 	OutputDetails []*MediaConvertOutputDetail `json:"OutputDetails,omitempty" xml:"OutputDetails,omitempty" type:"Repeated"`
-	// The execution results of the output groups specified in the job configuration.
+	// The list of media transcoding output group results, which correspond to the execution results of the transcoding output group list in the transcoding configuration.
 	OutputGroupDetails []*MediaConvertOutputGroupDetail `json:"OutputGroupDetails,omitempty" xml:"OutputGroupDetails,omitempty" type:"Repeated"`
-	// The completion percentage.
+	// The completion percentage of the job.
 	//
 	// example:
 	//
@@ -116,23 +116,23 @@ type GetMediaConvertJobResponseBodyJob struct {
 	//
 	// 83500cb2a3b94fabb0956e38d64bd16d
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The ID of the job creation request.
+	// The request ID for creating the media transcoding job.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The job state. Valid values:
+	// The status of the media transcoding job. Valid values:
 	//
-	// - Inited: The job is initialized.
+	// - Inited: Initialized.
 	//
-	// - Running: The job is in progress.
+	// - Running: Running.
 	//
-	// - Complete: The job finished successfully.
+	// - Complete: Transcoding completed.
 	//
-	// - Error: The job failed.
+	// - Error: Transcoding error.
 	//
-	// - Cancelled: The job was cancelled.
+	// - Cancelled: Canceled.
 	//
 	// example:
 	//
@@ -308,17 +308,17 @@ func (s *GetMediaConvertJobResponseBodyJob) Validate() error {
 }
 
 type GetMediaConvertJobResponseBodyJobConfig struct {
-	// The job inputs.
+	// The list of inputs for the media transcoding job.
 	Inputs []*MediaConvertInput `json:"Inputs,omitempty" xml:"Inputs,omitempty" type:"Repeated"`
-	// The job name.
+	// The name of the job.
 	//
 	// example:
 	//
 	// job-1-20241205-102045
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
-	// The job output group configurations.
+	// The list of output group configurations for the media transcoding job.
 	OutputGroups []*MediaConvertOutputGroup `json:"OutputGroups,omitempty" xml:"OutputGroups,omitempty" type:"Repeated"`
-	// The job output configurations.
+	// The list of output configurations for the media transcoding job.
 	Outputs []*MediaConvertOutput `json:"Outputs,omitempty" xml:"Outputs,omitempty" type:"Repeated"`
 }
 

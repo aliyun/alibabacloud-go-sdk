@@ -24,17 +24,17 @@ type iSubmitSnapshotJobShrinkRequest interface {
 }
 
 type SubmitSnapshotJobShrinkRequest struct {
-	// The input for the snapshot job.
+	// The snapshot input.
 	//
 	// This parameter is required.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The name of the snapshot job.
+	// The name of the job.
 	//
 	// example:
 	//
 	// SampleJob
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output destination for the snapshot job.
+	// The snapshot output.
 	//
 	// This parameter is required.
 	OutputShrink *string `json:"Output,omitempty" xml:"Output,omitempty"`
@@ -44,7 +44,7 @@ type SubmitSnapshotJobShrinkRequest struct {
 	//
 	// This parameter is required.
 	TemplateConfigShrink *string `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty"`
-	// Custom user data, passed as a JSON-formatted string.
+	// The custom user data.
 	//
 	// example:
 	//

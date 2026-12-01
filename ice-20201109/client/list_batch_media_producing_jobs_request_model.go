@@ -28,71 +28,65 @@ type iListBatchMediaProducingJobsRequest interface {
 }
 
 type ListBatchMediaProducingJobsRequest struct {
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The end time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2023-06-05T15:59:59Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the quick video production job.
+	// The ID of the one-click video production job.
 	//
 	// example:
 	//
 	// ****d80e4e4044975745c14b****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The job type.
+	// The job type. Valid values:
 	//
-	// Valid values:
+	// - Script: script-based material editing
 	//
-	// - Script: script-based editing job that mixes media assets.
-	//
-	// - Smart_Mix: intelligent editing job that mixes media assets.
+	// - Smart_Mix: intelligent material editing
 	//
 	// example:
 	//
 	// Script
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The maximum number of entries to return.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The token that indicates the position from which the current call starts to read data. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// mRZkKAovub0xWVfH14he4Q==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The sorting parameter. Valid values:
+	// The sorting order of the query results. Valid values:
 	//
-	// - desc (default): sorted by creation time in descending order.
+	// - desc: sorts the results in descending order of creation time. This is the default value.
 	//
-	// - asc: sorted by creation time in ascending order.
-	//
-	// <!---->
+	// - asc: sorts the results in ascending order of creation time.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The start time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-02-02T00:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The job state.
+	// The job status. Valid values:
 	//
-	// Valid values:
+	// - Finished: The job is completed.
 	//
-	// - Finished
+	// - Init: The job is initialized.
 	//
-	// - Init
+	// - Failed: The job failed.
 	//
-	// - Failed
-	//
-	// - Processing
+	// - Processing: The job is being processed.
 	//
 	// example:
 	//

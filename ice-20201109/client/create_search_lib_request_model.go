@@ -16,15 +16,15 @@ type iCreateSearchLibRequest interface {
 }
 
 type CreateSearchLibRequest struct {
-	// The configuration of the search library. The value is in JSON string format. Fields:
+	// The configuration of the search library. The value is a JSON string that contains the following field:
 	//
-	// - faceGroupIds: the IDs of self-registered face libraries created by calling CreateRecognitionLib. A maximum of three self-registered face library IDs are supported, separated by commas (,).
+	// - faceGroupIds: the IDs of self-registered face libraries. The face libraries are created by calling CreateRecognitionLib. You can specify up to three self-registered face libraries. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//
 	// {"faceGroupIds":"xxx1,xxx2,xx3"}
 	SearchLibConfig *string `json:"SearchLibConfig,omitempty" xml:"SearchLibConfig,omitempty"`
-	// The name of the search library. The name must be a combination of letters and digits. For network monitoring camera (IPC) scenarios, the prefix must be "IPCamera_". For other scenarios, you can customize the name.
+	// The name of the search library. It must be a combination of digits and letters. For IP camera (IPC) scenarios, the prefix must be "IPCamera_". For other scenarios, you can customize the name.
 	//
 	// This parameter is required.
 	//

@@ -62,19 +62,19 @@ func (s *GetMediaInfoJobResponseBody) Validate() error {
 }
 
 type GetMediaInfoJobResponseBodyMediaInfoJob struct {
-	// Indicates whether asynchronous processing was performed.
+	// Indicates whether the job is processed asynchronously.
 	//
 	// example:
 	//
 	// true
 	Async *bool `json:"Async,omitempty" xml:"Async,omitempty"`
-	// The time when the job was complete.
+	// The job completion time in ISO 8601 format, in UTC.
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The input of the job.
+	// The job input.
 	Input *GetMediaInfoJobResponseBodyMediaInfoJobInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 	// The job ID.
 	//
@@ -82,7 +82,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJob struct {
 	//
 	// ab4802364a2e49208c99efab82dfa8e8
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The details of the media information.
+	// The media information details.
 	MediaInfoProperty *GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoProperty `json:"MediaInfoProperty,omitempty" xml:"MediaInfoProperty,omitempty" type:"Struct"`
 	// The job name.
 	//
@@ -98,7 +98,13 @@ type GetMediaInfoJobResponseBodyMediaInfoJob struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The scheduling information.
 	ScheduleConfig *GetMediaInfoJobResponseBodyMediaInfoJobScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
-	// The state of the job. Valid values: Init (the job is submitted), Success (the job is successful), and Fail (the job failed).
+	// The job status. Valid values:
+	//
+	// - Init: Submitted.
+	//
+	// - Success: Succeeded.
+	//
+	// - Fail: Failed.
 	//
 	// example:
 	//
@@ -106,13 +112,19 @@ type GetMediaInfoJobResponseBodyMediaInfoJob struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The job submission information.
 	SubmitResultJson map[string]interface{} `json:"SubmitResultJson,omitempty" xml:"SubmitResultJson,omitempty"`
-	// The time when the job was submitted.
+	// The job submission time in ISO 8601 format, in UTC.
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	SubmitTime *string `json:"SubmitTime,omitempty" xml:"SubmitTime,omitempty"`
-	// The source of the job. Valid values: API, WorkFlow, and Console.
+	// The job source. Valid values:
+	//
+	// - API: API.
+	//
+	// - WorkFlow: Workflow.
+	//
+	// - Console: Console.
 	//
 	// example:
 	//
@@ -271,17 +283,25 @@ func (s *GetMediaInfoJobResponseBodyMediaInfoJob) Validate() error {
 }
 
 type GetMediaInfoJobResponseBodyMediaInfoJobInput struct {
-	// The media object. If Type is set to OSS, the URL of an OSS object is returned. Both the OSS and HTTP protocols are supported. If Type is set to Media, the ID of a media asset is returned.
+	// The media value:
+	//
+	//
+	//
+	// - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	//
+	//
+	// - If the type is Media, the value is a media asset ID.
 	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the media object. Valid values:
+	// The media object type. Valid values:
 	//
-	// - OSS: an Object Storage Service (OSS) object.
+	// - OSS: OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: Media asset ID.
 	//
 	// example:
 	//
@@ -320,11 +340,11 @@ func (s *GetMediaInfoJobResponseBodyMediaInfoJobInput) Validate() error {
 }
 
 type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoProperty struct {
-	// The information about the audio stream.
+	// The audio stream information.
 	AudioStreamInfoList []*GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoList `json:"AudioStreamInfoList,omitempty" xml:"AudioStreamInfoList,omitempty" type:"Repeated"`
 	// The basic file information.
 	FileBasicInfo *GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
-	// The information about the video stream.
+	// The video stream information.
 	VideoStreamInfoList []*GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList `json:"VideoStreamInfoList,omitempty" xml:"VideoStreamInfoList,omitempty" type:"Repeated"`
 }
 
@@ -397,61 +417,61 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoList
 	//
 	// 0.f
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The sound channel layout.
+	// The channel layout.
 	//
 	// example:
 	//
 	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// The number of sound channels.
+	// The number of channels.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The name of the encoding format.
+	// The codec long name.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The encoding format.
+	// The codec name.
 	//
 	// example:
 	//
 	// aac
 	CodecName *string `json:"CodecName,omitempty" xml:"CodecName,omitempty"`
-	// The encoder tag.
+	// The codec tag.
 	//
 	// example:
 	//
 	// 0x000f
 	CodecTag *string `json:"CodecTag,omitempty" xml:"CodecTag,omitempty"`
-	// The name of the encoder tag.
+	// The codec tag string.
 	//
 	// example:
 	//
 	// [15][0][0][0]
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
-	// The time base of the encoder.
+	// The codec time base.
 	//
 	// example:
 	//
 	// 1/44100
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration of the stream. Unit: seconds.
+	// The duration, in seconds.
 	//
 	// example:
 	//
 	// 403.039989
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The sequence number of the stream.
+	// The stream index.
 	//
 	// example:
 	//
 	// 1
 	Index *string `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The language of the stream.
+	// The language.
 	//
 	// example:
 	//
@@ -463,13 +483,13 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoList
 	//
 	// fltp
 	SampleFmt *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
-	// The sampling rate. Unit: Hz.
+	// The sample rate in Hz.
 	//
 	// example:
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time of the stream.
+	// The start time, in seconds.
 	//
 	// example:
 	//
@@ -637,7 +657,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo struc
 	//
 	// 888.563
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The duration of the video. Unit: seconds.
+	// The video duration in seconds.
 	//
 	// example:
 	//
@@ -655,7 +675,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo struc
 	//
 	// 31737
 	FileSize *string `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// The state of the file.
+	// The file status.
 	//
 	// example:
 	//
@@ -667,37 +687,37 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo struc
 	//
 	// source_file
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The URL of the file.
+	// The file URL.
 	//
 	// example:
 	//
 	// http://bucket.oss-cn-shanghai.aliyuncs.com/path/to/file.m3u8
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The name of the video format.
+	// The video format name.
 	//
 	// example:
 	//
 	// hls,applehttp
 	FormatName *string `json:"FormatName,omitempty" xml:"FormatName,omitempty"`
-	// The height of the output video.
+	// The height.
 	//
 	// example:
 	//
 	// 478
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// e520090207114cc7a392d44f0b211574
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The region in which the file resides.
+	// The region where the file is located.
 	//
 	// example:
 	//
 	// cn-shanghai
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The width of the output video.
+	// The width.
 	//
 	// example:
 	//
@@ -838,31 +858,31 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// 888.563
 	BitRate *string `json:"Bit_rate,omitempty" xml:"Bit_rate,omitempty"`
-	// The name of the encoding format.
+	// The codec long name.
 	//
 	// example:
 	//
 	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"Codec_long_name,omitempty" xml:"Codec_long_name,omitempty"`
-	// The encoding format.
+	// The codec name.
 	//
 	// example:
 	//
 	// h264
 	CodecName *string `json:"Codec_name,omitempty" xml:"Codec_name,omitempty"`
-	// The tag of the encoding format.
+	// The codec tag.
 	//
 	// example:
 	//
 	// 0x001b
 	CodecTag *string `json:"Codec_tag,omitempty" xml:"Codec_tag,omitempty"`
-	// The tag string of the encoding format.
+	// The codec tag string.
 	//
 	// example:
 	//
 	// [27][0][0][0]
 	CodecTagString *string `json:"Codec_tag_string,omitempty" xml:"Codec_tag_string,omitempty"`
-	// The time base of the encoder.
+	// The codec time base.
 	//
 	// example:
 	//
@@ -874,7 +894,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// 16:9
 	Dar *string `json:"Dar,omitempty" xml:"Dar,omitempty"`
-	// The duration of the file.
+	// The duration.
 	//
 	// example:
 	//
@@ -886,37 +906,37 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// 25.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// Indicates whether the video stream contains bidirectional frames (B-frames). Valid values:
+	// Indicates whether B-frames exist. Valid values:
 	//
-	// - 0: The stream contains no B-frames.
+	// - 0: No B-frames.
 	//
-	// - 1: The stream contains one B-frame.
+	// - 1: One B-frame.
 	//
-	// - 2: The stream contains multiple consecutive B-frames.
+	// - 2: Multiple consecutive B-frames.
 	//
 	// example:
 	//
 	// 2
 	HasBFrames *string `json:"Has_b_frames,omitempty" xml:"Has_b_frames,omitempty"`
-	// The height of the output video.
+	// The height.
 	//
 	// example:
 	//
 	// 478
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The sequence number of the stream.
+	// The stream index.
 	//
 	// example:
 	//
 	// 0
 	Index *string `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The language of the stream.
+	// The language.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The codec level.
+	// The encoding level.
 	//
 	// example:
 	//
@@ -940,19 +960,19 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The rotation angle of the video image.
+	// The video rotation angle.
 	//
 	// example:
 	//
 	// 0
 	Rotate *string `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
-	// The aspect ratio of the area from which the sampling points are collected.
+	// The sample aspect ratio.
 	//
 	// example:
 	//
 	// 478:477
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time of the stream.
+	// The start time, in seconds.
 	//
 	// example:
 	//
@@ -964,7 +984,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// 1/90000
 	TimeBase *string `json:"Time_base,omitempty" xml:"Time_base,omitempty"`
-	// The width of the output video.
+	// The width.
 	//
 	// example:
 	//
@@ -1192,13 +1212,13 @@ func (s *GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfo
 }
 
 type GetMediaInfoJobResponseBodyMediaInfoJobScheduleConfig struct {
-	// The ID of the MPS queue to which the job was submitted.
+	// The pipeline ID.
 	//
 	// example:
 	//
 	// e37ebee5d98b4781897f6086e89f9c56
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.
+	// The job priority. A larger value indicates a higher priority. Valid values: 1 to 10.
 	//
 	// example:
 	//

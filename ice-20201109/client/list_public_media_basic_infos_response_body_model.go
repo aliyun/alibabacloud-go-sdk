@@ -22,15 +22,15 @@ type iListPublicMediaBasicInfosResponseBody interface {
 }
 
 type ListPublicMediaBasicInfosResponseBody struct {
-	// The maximum number of entries returned.
+	// The maximum number of records returned for the current request.
 	//
 	// example:
 	//
 	// 2
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The media assets that meet the specified conditions.
+	// The collection of matching media assets.
 	MediaInfos []*ListPublicMediaBasicInfosResponseBodyMediaInfos `json:"MediaInfos,omitempty" xml:"MediaInfos,omitempty" type:"Repeated"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+	// The token that indicates the position from which the next query starts. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListPublicMediaBasicInfosResponseBody struct {
 	//
 	// ******B7-7F87-4792-BFE9-63CD21******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of media assets that meet the specified conditions.
+	// The total number of matching media assets.
 	//
 	// example:
 	//
@@ -117,11 +117,11 @@ func (s *ListPublicMediaBasicInfosResponseBody) Validate() error {
 }
 
 type ListPublicMediaBasicInfosResponseBodyMediaInfos struct {
-	// The file information of the media asset.
+	// The file information.
 	FileInfoList []*ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoList `json:"FileInfoList,omitempty" xml:"FileInfoList,omitempty" type:"Repeated"`
-	// The basic information of the media asset.
+	// The basic media asset information.
 	MediaBasicInfo *ListPublicMediaBasicInfosResponseBodyMediaInfosMediaBasicInfo `json:"MediaBasicInfo,omitempty" xml:"MediaBasicInfo,omitempty" type:"Struct"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
@@ -183,7 +183,7 @@ func (s *ListPublicMediaBasicInfosResponseBodyMediaInfos) Validate() error {
 }
 
 type ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoList struct {
-	// The basic information of the file, such as the duration and size.
+	// The basic file information, including duration and size.
 	FileBasicInfo *ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 }
 
@@ -232,7 +232,7 @@ type ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoListFileBasicInfo st
 	//
 	// example.mp4
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file size. Unit: bytes.
+	// The file size in bytes.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoListFileBasicInfo st
 	//
 	// source_file
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The Object Storage Service (OSS) URL of the file.
+	// The OSS URL of the file.
 	//
 	// example:
 	//
@@ -268,7 +268,7 @@ type ListPublicMediaBasicInfosResponseBodyMediaInfosFileInfoListFileBasicInfo st
 	//
 	// 1080
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The region in which the file resides.
+	// The storage region of the file.
 	//
 	// example:
 	//
@@ -400,91 +400,91 @@ type ListPublicMediaBasicInfosResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// general
 	BusinessType *string `json:"BusinessType,omitempty" xml:"BusinessType,omitempty"`
-	// The category of the media asset.
+	// The category.
 	//
 	// example:
 	//
 	// video
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The thumbnail URL of the media asset.
+	// The URL of the cover image.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The time when the media asset was created.
+	// The time when the media asset was created. The time follows the ISO 8601 standard and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-01-08T16:52:04Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the media asset was deleted.
+	// The time when the media asset was deleted. The time follows the ISO 8601 standard and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-01-08T16:52:04Z
 	DeletedTime *string `json:"DeletedTime,omitempty" xml:"DeletedTime,omitempty"`
-	// The description of the media asset.
+	// The description.
 	//
 	// example:
 	//
 	// description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The URL of the media asset in another service.
+	// The URL of the media asset to be registered in the corresponding system.
 	//
 	// example:
 	//
 	// https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// ****019b82e24b37a1c2958dec38****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The tags of the media asset.
+	// The tags.
 	//
 	// example:
 	//
 	// sticker-daily
 	MediaTags *string `json:"MediaTags,omitempty" xml:"MediaTags,omitempty"`
-	// The type of the media asset.
+	// The media type of the media asset.
 	//
 	// example:
 	//
 	// video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was last modified.
+	// The time when the media asset was modified. The time follows the ISO 8601 standard and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-01-08T16:52:04Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The snapshots of the media asset.
+	// The snapshots.
 	//
 	// example:
 	//
 	// null
 	Snapshots *string `json:"Snapshots,omitempty" xml:"Snapshots,omitempty"`
-	// The source of the media asset.
+	// The source.
 	//
 	// example:
 	//
 	// oss
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The status of the media asset.
+	// The status of the resource.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The title of the media asset.
+	// The title.
 	//
 	// example:
 	//
-	// My video title
+	// Sample title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The transcoding status of the media asset.
+	// The transcoding status.
 	//
 	// example:
 	//

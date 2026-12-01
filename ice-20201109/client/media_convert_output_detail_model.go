@@ -28,55 +28,55 @@ type iMediaConvertOutputDetail interface {
 }
 
 type MediaConvertOutputDetail struct {
-	// The error code for a failed task.
+	// The error code for a transcoding failure.
 	//
 	// example:
 	//
 	// InvalidParameter.ResourceContentBad
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time the output task was created, in UTC format (*yyyy-MM-dd*T*HH:mm:ss*Z)
+	// The time when the output was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
 	// 2024-12-07T06:06:58Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time the output task finished, in UTC format (*yyyy-MM-dd*T*HH:mm:ss*Z)
+	// The time when the output was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
 	// 2024-12-07T13:01:07Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The reason for a task failure.
+	// The detailed cause of the transcoding failure.
 	//
 	// example:
 	//
 	// The resource operated InputFile is bad
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The name of the output.
+	// The name of the transcoding output.
 	//
 	// example:
 	//
 	// 720P-mp4
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The detailed output results.
+	// The details of the output result.
 	Result *MediaConvertOutputDetailResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// The task status. Valid values:
 	//
-	// 	- Init: Initializing the task.
+	// - Init: Initialized.
 	//
-	// 	- Scheduled: The task is scheduled for processing.
+	// - Scheduled: Scheduled.
 	//
-	// 	- Success: The task is completed.
+	// - Success: Succeeded.
 	//
-	// 	- Failed: The task failed.
+	// - Failed: Failed.
 	//
-	// 	- Skipped: The task was skipped.
+	// - Skipped: Skipped.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task ID.
+	// The ID of the transcoding output task.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ func (s *MediaConvertOutputDetail) Validate() error {
 type MediaConvertOutputDetailResult struct {
 	// The metadata of the audio and video streams.
 	OutFileMeta *MediaConvertOutputDetailFileMeta `json:"OutFileMeta,omitempty" xml:"OutFileMeta,omitempty"`
-	// Details about the generated output file.
+	// The details of the output file.
 	OutputFile *MediaConvertOutputDetailResultOutputFile `json:"OutputFile,omitempty" xml:"OutputFile,omitempty" type:"Struct"`
 }
 
@@ -221,27 +221,27 @@ func (s *MediaConvertOutputDetailResult) Validate() error {
 }
 
 type MediaConvertOutputDetailResultOutputFile struct {
-	// The value depends on the Type field:
+	// The media value.
 	//
-	// 	- If Type is set to OSS, the value is the URL of the output file. The following formats are supported: oss://... and https://...
+	// - When Type is set to OSS, the URL supports the OSS and HTTP protocols.
 	//
-	// 	- If Type is set to Media, the value is the ID of the media asset.
+	// - When Type is set to Media, the value is the media asset ID.
 	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the output file. Valid values:
+	// The media object type. Valid values:
 	//
-	// 	- OSS: an Object Storage Service (OSS) object.
+	// - OSS: OSS file.
 	//
-	// 	- Media: a media asset.
+	// - Media: Media asset ID.
 	//
 	// example:
 	//
 	// OSS
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// If Type is set to Media, this field provides the actual storage URL of the media asset.
+	// The actual file URL when Type is set to Media.
 	//
 	// example:
 	//

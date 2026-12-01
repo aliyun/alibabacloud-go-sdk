@@ -22,27 +22,27 @@ type iListMediaLiveChannelsResponseBody interface {
 }
 
 type ListMediaLiveChannelsResponseBody struct {
-	// The channels.
+	// The channel configurations.
 	Channels []*ListMediaLiveChannelsResponseBodyChannels `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
-	// The number of entries returned per page.
+	// The number of entries returned per page during paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The pagination token.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the conditions of a conditional query with paging.
 	//
 	// example:
 	//
@@ -119,41 +119,41 @@ func (s *ListMediaLiveChannelsResponseBody) Validate() error {
 type ListMediaLiveChannelsResponseBodyChannels struct {
 	// The audio settings.
 	AudioSettings []*ListMediaLiveChannelsResponseBodyChannelsAudioSettings `json:"AudioSettings,omitempty" xml:"AudioSettings,omitempty" type:"Repeated"`
-	// The ID of the channel.
+	// The channel ID.
 	//
 	// example:
 	//
 	// SEGK5KA6KYKAWQQH
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The time when the channel was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the channel was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0.
 	//
 	// example:
 	//
 	// 2024-12-03T06:56:42Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The inputs associated with the channel.
+	// The input attachment settings.
 	InputAttachments []*ListMediaLiveChannelsResponseBodyChannelsInputAttachments `json:"InputAttachments,omitempty" xml:"InputAttachments,omitempty" type:"Repeated"`
-	// The time when the channel was last started. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. If the channel has never been started since it was created, an empty string is returned.
+	// The last time when the channel was started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0. If the channel has never been started since it was created, an empty string is returned.
 	//
 	// example:
 	//
 	// 2024-12-03T06:56:42Z
 	LastStartTime *string `json:"LastStartTime,omitempty" xml:"LastStartTime,omitempty"`
-	// The time when the channel was last stopped. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. If the channel has never stopped since it was created, an empty string is returned.
+	// The last time when the channel was stopped. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format (RFC 3339 format) and in UTC+0. If the channel has never been stopped since it was created, an empty string is returned.
 	//
 	// example:
 	//
 	// 2024-12-03T06:56:42Z
 	LastStopTime *string `json:"LastStopTime,omitempty" xml:"LastStopTime,omitempty"`
-	// The name of the channel.
+	// The channel name.
 	//
 	// example:
 	//
 	// mych
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output groups.
+	// The output group configurations.
 	OutputGroups []*ListMediaLiveChannelsResponseBodyChannelsOutputGroups `json:"OutputGroups,omitempty" xml:"OutputGroups,omitempty" type:"Repeated"`
-	// The state of the channel. Valid values: IDLE, STARTING, RUNNING, RECOVERING, and STOPPING.
+	// The channel status. Valid values: IDLE, STARTING, RUNNING, RECOVERING, and STOPPING.
 	//
 	// example:
 	//
@@ -308,27 +308,27 @@ type ListMediaLiveChannelsResponseBodyChannelsAudioSettings struct {
 	//
 	// aac
 	AudioCodec *string `json:"AudioCodec,omitempty" xml:"AudioCodec,omitempty"`
-	// The audio encoding settings.
+	// The audio codec settings.
 	AudioCodecSetting *ListMediaLiveChannelsResponseBodyChannelsAudioSettingsAudioCodecSetting `json:"AudioCodecSetting,omitempty" xml:"AudioCodecSetting,omitempty" type:"Struct"`
-	// The name of the audio selector.
+	// The audio selector name.
 	//
 	// example:
 	//
 	// myselector
 	AudioSelectorName *string `json:"AudioSelectorName,omitempty" xml:"AudioSelectorName,omitempty"`
-	// A three-letter ISO 639-2 language code.
+	// The ISO 639-2 language code. The code consists of three characters.
 	//
 	// example:
 	//
 	// eng
 	LanguageCode *string `json:"LanguageCode,omitempty" xml:"LanguageCode,omitempty"`
-	// The name of the language.
+	// The language name. This parameter is valid only for RTMP inputs and specifies the name tag used by the output.
 	//
 	// example:
 	//
 	// English
 	LanguageName *string `json:"LanguageName,omitempty" xml:"LanguageName,omitempty"`
-	// The name of the audio settings.
+	// The audio setting name.
 	//
 	// example:
 	//
@@ -408,7 +408,7 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsAudioSettings) Validate() erro
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsAudioSettingsAudioCodecSetting struct {
-	// The audio bitrate. Unit: bit/s.
+	// The audio bitrate.
 	//
 	// example:
 	//
@@ -420,7 +420,7 @@ type ListMediaLiveChannelsResponseBodyChannelsAudioSettingsAudioCodecSetting str
 	//
 	// AAC-LOW
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The audio sample rate. Unit: Hz.
+	// The audio sample rate.
 	//
 	// example:
 	//
@@ -470,7 +470,7 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsAudioSettingsAudioCodecSetting
 type ListMediaLiveChannelsResponseBodyChannelsInputAttachments struct {
 	// The audio selectors.
 	AudioSelectors []*ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectors `json:"AudioSelectors,omitempty" xml:"AudioSelectors,omitempty" type:"Repeated"`
-	// The ID of the input.
+	// The ID of the attached input.
 	//
 	// This parameter is required.
 	//
@@ -478,13 +478,13 @@ type ListMediaLiveChannelsResponseBodyChannelsInputAttachments struct {
 	//
 	// SEGK5KA6KYKAWQQH
 	InputId *string `json:"InputId,omitempty" xml:"InputId,omitempty"`
-	// The name of the input.
+	// The input name.
 	//
 	// example:
 	//
 	// myinput
 	InputName *string `json:"InputName,omitempty" xml:"InputName,omitempty"`
-	// The name of the language.
+	// The language name. This parameter is valid only for RTMP inputs and specifies the name tag used by the output.
 	//
 	// example:
 	//
@@ -550,13 +550,13 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsInputAttachments) Validate() e
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectors struct {
-	// The audio language selection.
+	// The language selector.
 	AudioLanguageSelection *ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAudioLanguageSelection `json:"AudioLanguageSelection,omitempty" xml:"AudioLanguageSelection,omitempty" type:"Struct"`
-	// The audio PID selection.
+	// The PID selector.
 	AudioPidSelection *ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAudioPidSelection `json:"AudioPidSelection,omitempty" xml:"AudioPidSelection,omitempty" type:"Struct"`
-	// The audio track selection.
+	// The audio track selector.
 	AudioTrackSelection []*ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAudioTrackSelection `json:"AudioTrackSelection,omitempty" xml:"AudioTrackSelection,omitempty" type:"Repeated"`
-	// The name of the audio selector.
+	// The audio selector name.
 	//
 	// This parameter is required.
 	//
@@ -634,7 +634,7 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectors
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAudioLanguageSelection struct {
-	// A three-letter ISO 639-2 language code from within an audio source.
+	// The ISO 639-2 language code. The code consists of three characters.
 	//
 	// This parameter is required.
 	//
@@ -666,7 +666,7 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectors
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAudioPidSelection struct {
-	// A PID from within a source.
+	// The PID of the input source stream.
 	//
 	// This parameter is required.
 	//
@@ -698,7 +698,7 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectors
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectorsAudioTrackSelection struct {
-	// The track ID from within a source.
+	// The track ID of the input source stream.
 	//
 	// This parameter is required.
 	//
@@ -730,21 +730,21 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsInputAttachmentsAudioSelectors
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsOutputGroups struct {
-	// The MediaPackage destination.
+	// The output group settings when the output group type is MediaPackage.
 	MediaPackageGroupSetting *ListMediaLiveChannelsResponseBodyChannelsOutputGroupsMediaPackageGroupSetting `json:"MediaPackageGroupSetting,omitempty" xml:"MediaPackageGroupSetting,omitempty" type:"Struct"`
-	// The URL for monitoring the output group. The parameter is returned only when the output gourp type is MediaPackage.
+	// The output group monitoring URL for monitoring. This URL is returned only when the output group type is MediaPackage and you query the channel details.
 	//
 	// example:
 	//
 	// rtmp://xxx
 	MonitorUrl *string `json:"MonitorUrl,omitempty" xml:"MonitorUrl,omitempty"`
-	// The name of the output group.
+	// The output group name.
 	//
 	// example:
 	//
 	// group1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The outputs in the output group.
+	// The output settings.
 	Outputs []*ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputs `json:"Outputs,omitempty" xml:"Outputs,omitempty" type:"Repeated"`
 	// The output group type.
 	//
@@ -826,13 +826,13 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsOutputGroups) Validate() error
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsOutputGroupsMediaPackageGroupSetting struct {
-	// ChannelName in MediaPackage.
+	// The channel name of the referenced MediaPackage.
 	//
 	// example:
 	//
 	// myPackageChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// GroupName in MediaPackage.
+	// The group name of the referenced MediaPackage.
 	//
 	// example:
 	//
@@ -871,9 +871,9 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsOutputGroupsMediaPackageGroupS
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputs struct {
-	// The referenced AudioSettings.
+	// The list of referenced audio setting names.
 	AudioSettingNames []*string `json:"AudioSettingNames,omitempty" xml:"AudioSettingNames,omitempty" type:"Repeated"`
-	// The settings of the output delivered to MediaPackage.
+	// The output settings when the output group type is MediaPackage.
 	MediaPackageOutputSetting *ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputsMediaPackageOutputSetting `json:"MediaPackageOutputSetting,omitempty" xml:"MediaPackageOutputSetting,omitempty" type:"Struct"`
 	// The media type of the output.
 	//
@@ -881,13 +881,13 @@ type ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputs struct {
 	//
 	// 0
 	MediaType *int32 `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The name of the output.
+	// The output name.
 	//
 	// example:
 	//
 	// output1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The name of the referenced VideoSettings.
+	// The name of the referenced video setting.
 	//
 	// example:
 	//
@@ -958,13 +958,13 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputs) Validate(
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputsMediaPackageOutputSetting struct {
-	// The manifest audio group ID.
+	// The audio group ID in the manifest.
 	//
 	// example:
 	//
 	// audiogroup
 	AudioGroupId *string `json:"AudioGroupId,omitempty" xml:"AudioGroupId,omitempty"`
-	// The manifest name modifier. The child manifests include this modifier in their M3U8 file names.
+	// The manifest suffix.
 	//
 	// example:
 	//
@@ -1003,33 +1003,33 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsOutputGroupsOutputsMediaPackag
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsVideoSettings struct {
-	// The height of the video in pixels.
+	// The height of the video resolution.
 	//
 	// example:
 	//
 	// 720
 	Height *int32 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The name of the video settings.
+	// The name of the video setting.
 	//
 	// example:
 	//
 	// video1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The video codec.
+	// The video codec type.
 	//
 	// example:
 	//
 	// H264
 	VideoCodec *string `json:"VideoCodec,omitempty" xml:"VideoCodec,omitempty"`
-	// The video encoding settings.
+	// The video codec settings.
 	VideoCodecSetting *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSetting `json:"VideoCodecSetting,omitempty" xml:"VideoCodecSetting,omitempty" type:"Struct"`
-	// The video transcoding method. Valid values: NORMAL (regular transcoding) and NBHD (Narrowband HD™ transcoding).
+	// The video transcoding method, such as standard transcoding and Narrowband HD transcoding.
 	//
 	// example:
 	//
 	// NORMAL
 	VideoCodecType *string `json:"VideoCodecType,omitempty" xml:"VideoCodecType,omitempty"`
-	// The width of the video in pixels.
+	// The width of the video resolution.
 	//
 	// example:
 	//
@@ -1109,13 +1109,13 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsVideoSettings) Validate() erro
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSetting struct {
-	// The video encoding settings.
+	// The video codec detail settings.
 	CodecDetail *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingCodecDetail `json:"CodecDetail,omitempty" xml:"CodecDetail,omitempty" type:"Struct"`
-	// The frame rate.
+	// The video frame rate settings.
 	Framerate *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingFramerate `json:"Framerate,omitempty" xml:"Framerate,omitempty" type:"Struct"`
-	// The GOP setting.
+	// The video GOP settings.
 	Gop *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingGop `json:"Gop,omitempty" xml:"Gop,omitempty" type:"Struct"`
-	// The video encoding rate.
+	// The video codec rate settings.
 	Rate *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingRate `json:"Rate,omitempty" xml:"Rate,omitempty" type:"Struct"`
 }
 
@@ -1188,13 +1188,13 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSetting
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingCodecDetail struct {
-	// The video encoding level. It is not supported yet.
+	// The video codec level. This parameter is not supported.
 	//
 	// example:
 	//
 	// H264_LEVEL_AUTO
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The H.264 profile.
+	// The video codec profile.
 	//
 	// example:
 	//
@@ -1233,19 +1233,19 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSetting
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingFramerate struct {
-	// The frame rate mode.
+	// The video frame rate control mode.
 	//
 	// example:
 	//
 	// SPECIFIED
 	FramerateControl *string `json:"FramerateControl,omitempty" xml:"FramerateControl,omitempty"`
-	// The denominator of the fixed frame rate.
+	// The video frame rate denominator.
 	//
 	// example:
 	//
 	// 1
 	FramerateDenominator *int32 `json:"FramerateDenominator,omitempty" xml:"FramerateDenominator,omitempty"`
-	// The numerator of the fixed frame rate.
+	// The video frame rate numerator.
 	//
 	// example:
 	//
@@ -1293,19 +1293,19 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSetting
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingGop struct {
-	// The number of B frames.
+	// The number of B-frames.
 	//
 	// example:
 	//
 	// 3
 	BframesNum *int32 `json:"BframesNum,omitempty" xml:"BframesNum,omitempty"`
-	// The GOP size.
+	// The video GOP size.
 	//
 	// example:
 	//
 	// 90
 	GopSize *int32 `json:"GopSize,omitempty" xml:"GopSize,omitempty"`
-	// The GOP size unit.
+	// The unit of the video GOP size.
 	//
 	// example:
 	//
@@ -1353,25 +1353,25 @@ func (s *ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSetting
 }
 
 type ListMediaLiveChannelsResponseBodyChannelsVideoSettingsVideoCodecSettingRate struct {
-	// The video bitrate. Unit: bit/s.
+	// The video bitrate.
 	//
 	// example:
 	//
 	// 2500000
 	Bitrate *int32 `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The video buffer size. Unit: bit/s.
+	// The video codec buffer size.
 	//
 	// example:
 	//
 	// 6000000
 	BufferSize *int32 `json:"BufferSize,omitempty" xml:"BufferSize,omitempty"`
-	// The maximum bitrate. Unit: bit/s.
+	// The maximum video bitrate.
 	//
 	// example:
 	//
 	// 6000000
 	MaxBitrate *int32 `json:"MaxBitrate,omitempty" xml:"MaxBitrate,omitempty"`
-	// The bitrate control mode.
+	// The video codec rate control mode.
 	//
 	// example:
 	//

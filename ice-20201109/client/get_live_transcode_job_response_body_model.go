@@ -16,7 +16,7 @@ type iGetLiveTranscodeJobResponseBody interface {
 }
 
 type GetLiveTranscodeJobResponseBody struct {
-	// The information about the transcoding job.
+	// The transcoding job information.
 	Job *GetLiveTranscodeJobResponseBodyJob `json:"Job,omitempty" xml:"Job,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *GetLiveTranscodeJobResponseBody) Validate() error {
 }
 
 type GetLiveTranscodeJobResponseBodyJob struct {
-	// The time when the job was created.
+	// The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
@@ -80,27 +80,27 @@ type GetLiveTranscodeJobResponseBodyJob struct {
 	//
 	// task1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The information about the output stream.
+	// The output stream information.
 	OutputStream *GetLiveTranscodeJobResponseBodyJobOutputStream `json:"OutputStream,omitempty" xml:"OutputStream,omitempty" type:"Struct"`
-	// The start mode of the job.
+	// The start mode.
 	//
 	// example:
 	//
 	// 0
 	StartMode *int32 `json:"StartMode,omitempty" xml:"StartMode,omitempty"`
-	// The state of the job.
+	// The job status. Valid values:
 	//
-	// - 0: The job is not started.
+	// - 0: Not started.
 	//
-	// - 1: The job is in progress.
+	// - 1: Running.
 	//
-	// - 2: The job is stopped.
+	// - 2: Stopped.
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The information about the input stream.
+	// The input stream information.
 	StreamInput *GetLiveTranscodeJobResponseBodyJobStreamInput `json:"StreamInput,omitempty" xml:"StreamInput,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -108,13 +108,13 @@ type GetLiveTranscodeJobResponseBodyJob struct {
 	//
 	// b6491d5b3e514b7d895d14b5453ea119
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//
 	// basic
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The type of the template.
+	// The templatetype.
 	//
 	// example:
 	//
@@ -235,7 +235,7 @@ func (s *GetLiveTranscodeJobResponseBodyJob) Validate() error {
 }
 
 type GetLiveTranscodeJobResponseBodyJobOutputStream struct {
-	// The information about the output stream.
+	// The output stream information.
 	StreamInfos []*GetLiveTranscodeJobResponseBodyJobOutputStreamStreamInfos `json:"StreamInfos,omitempty" xml:"StreamInfos,omitempty" type:"Repeated"`
 }
 
@@ -270,13 +270,13 @@ func (s *GetLiveTranscodeJobResponseBodyJobOutputStream) Validate() error {
 }
 
 type GetLiveTranscodeJobResponseBodyJobOutputStreamStreamInfos struct {
-	// The URL of the output stream.
+	// The output stream URL.
 	//
 	// example:
 	//
 	// rtmp://mydomain/app/mytranscode1
 	OutputUrl *string `json:"OutputUrl,omitempty" xml:"OutputUrl,omitempty"`
-	// The type of the output stream protocol. Only the RTMP protocol is supported.
+	// The output stream protocol type. Currently, only the RTMP protocol is supported.
 	//
 	// example:
 	//
@@ -315,13 +315,13 @@ func (s *GetLiveTranscodeJobResponseBodyJobOutputStreamStreamInfos) Validate() e
 }
 
 type GetLiveTranscodeJobResponseBodyJobStreamInput struct {
-	// The URL of the input stream.
+	// The input stream URL.
 	//
 	// example:
 	//
 	// rtmp://mydomain/app/stream1
 	InputUrl *string `json:"InputUrl,omitempty" xml:"InputUrl,omitempty"`
-	// The type of the input stream.
+	// The input stream type.
 	//
 	// example:
 	//

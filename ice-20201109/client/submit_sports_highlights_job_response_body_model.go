@@ -16,7 +16,7 @@ type iSubmitSportsHighlightsJobResponseBody interface {
 }
 
 type SubmitSportsHighlightsJobResponseBody struct {
-	// The sports highlight job ID.
+	// The sports highlights job ID.
 	//
 	// example:
 	//

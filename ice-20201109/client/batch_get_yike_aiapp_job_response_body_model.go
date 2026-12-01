@@ -16,9 +16,9 @@ type iBatchGetYikeAIAppJobResponseBody interface {
 }
 
 type BatchGetYikeAIAppJobResponseBody struct {
-	// The list of jobs. Each object mirrors the details returned by the `GetYikeAIAppJob` operation.
+	// The list of tasks. Each element in the list matches the result of GetYikeAIAppJob.
 	JobList []*BatchGetYikeAIAppJobResponseBodyJobList `json:"JobList,omitempty" xml:"JobList,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -66,61 +66,61 @@ func (s *BatchGetYikeAIAppJobResponseBody) Validate() error {
 }
 
 type BatchGetYikeAIAppJobResponseBodyJobList struct {
-	// The ID of the application.
+	// The application ID.
 	//
 	// example:
 	//
 	// 9e09955d662a
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The AI application\\"s input parameters, formatted as a JSON-serialized string.
+	// The input parameters for running the AI application, formatted as a string after you serialize the parameters in JSON.
 	//
 	// example:
 	//
-	// {\\"LoadImage.1.TargetImage\\":\\"MediaId1\\"}
+	// {\"LoadImage.1.TargetImage\":\"MediaId1\"}
 	AppInputConfig *string `json:"AppInputConfig,omitempty" xml:"AppInputConfig,omitempty"`
-	// The time the job execution finished. The time is in UTC and formatted as `yyyy-MM-ddTHH:mm:ssZ`.
+	// The task start time, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time).
 	//
 	// example:
 	//
 	// 2026-02-06T18:53:34.001+08:00
 	ExecutionFinishTime *string `json:"ExecutionFinishTime,omitempty" xml:"ExecutionFinishTime,omitempty"`
-	// The time the job execution started. The time is in UTC and formatted as `yyyy-MM-ddTHH:mm:ssZ`.
+	// The task end time, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time).
 	//
 	// example:
 	//
 	// 2026-02-06T18:53:18.809+08:00
 	ExecutionStartTime *string `json:"ExecutionStartTime,omitempty" xml:"ExecutionStartTime,omitempty"`
-	// The ID of the folder.
+	// The folder ID.
 	//
 	// example:
 	//
 	// pd_0617169475
 	FolderId *string `json:"FolderId,omitempty" xml:"FolderId,omitempty"`
-	// The ID of the job.
+	// The task ID.
 	//
 	// example:
 	//
 	// ****a046-263c-3560-978a-fb287782****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the project.
+	// The project ID.
 	//
 	// example:
 	//
 	// pd_0617169475
 	ProductionId *string `json:"ProductionId,omitempty" xml:"ProductionId,omitempty"`
-	// The execution result of the job.
+	// The task execution result.
 	Result *BatchGetYikeAIAppJobResponseBodyJobListResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// The status of the job. Valid values are:
+	// The task status. Valid values:
 	//
-	// - `Created`: The job has been created.
+	// - Created: The task was just created.
 	//
-	// - `Queuing`: The job is in the queue.
+	// - Queuing: The task is in the queue.
 	//
-	// - `Executing`: The job is executing.
+	// - Executing: The task is being executed.
 	//
-	// - `Finished`: The job completed successfully.
+	// - Finished: The task execution is complete.
 	//
-	// - `Failed`: The job failed to complete.
+	// - Failed: The task execution failed.
 	//
 	// example:
 	//
@@ -227,11 +227,11 @@ func (s *BatchGetYikeAIAppJobResponseBodyJobList) Validate() error {
 }
 
 type BatchGetYikeAIAppJobResponseBodyJobListResult struct {
-	// The audio result.
+	// The audio task result.
 	AudioResult []*BatchGetYikeAIAppJobResponseBodyJobListResultAudioResult `json:"AudioResult,omitempty" xml:"AudioResult,omitempty" type:"Repeated"`
-	// The image result.
+	// The image task result.
 	ImageResult []*BatchGetYikeAIAppJobResponseBodyJobListResultImageResult `json:"ImageResult,omitempty" xml:"ImageResult,omitempty" type:"Repeated"`
-	// The video result.
+	// The video task result.
 	VideoResult []*BatchGetYikeAIAppJobResponseBodyJobListResultVideoResult `json:"VideoResult,omitempty" xml:"VideoResult,omitempty" type:"Repeated"`
 }
 
@@ -302,13 +302,13 @@ func (s *BatchGetYikeAIAppJobResponseBodyJobListResult) Validate() error {
 }
 
 type BatchGetYikeAIAppJobResponseBodyJobListResultAudioResult struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// bb1dfa20a0c971f08c94e7f6d6496202
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The output URL.
+	// The output file URL.
 	//
 	// example:
 	//
@@ -347,13 +347,13 @@ func (s *BatchGetYikeAIAppJobResponseBodyJobListResultAudioResult) Validate() er
 }
 
 type BatchGetYikeAIAppJobResponseBodyJobListResultImageResult struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// 318d6350a57d71f08c9ae7f7d4496302
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The output URL.
+	// The output file URL.
 	//
 	// example:
 	//
@@ -392,13 +392,13 @@ func (s *BatchGetYikeAIAppJobResponseBodyJobListResultImageResult) Validate() er
 }
 
 type BatchGetYikeAIAppJobResponseBodyJobListResultVideoResult struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// ec2de25068fd71f0a48cf7e6c4596302
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The output URL.
+	// The output file URL.
 	//
 	// example:
 	//

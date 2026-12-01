@@ -18,7 +18,7 @@ type iCreateCustomTemplateResponseBody interface {
 type CreateCustomTemplateResponseBody struct {
 	// The template information.
 	CustomTemplate *CreateCustomTemplateResponseBodyCustomTemplate `json:"CustomTemplate,omitempty" xml:"CustomTemplate,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,31 +62,31 @@ func (s *CreateCustomTemplateResponseBody) Validate() error {
 }
 
 type CreateCustomTemplateResponseBodyCustomTemplate struct {
-	// The time when the template was created.
+	// The time when the template was created. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-04-19T02:04:31Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether the template is a default template.
+	// Indicates whether the template is the default template.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The time when the template was last modified.
+	// The time when the template was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-04-19T02:04:31Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The template status.
+	// The status of the template.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The template subtype name.
+	// The name of the template subtype.
 	//
 	// example:
 	//
@@ -98,13 +98,13 @@ type CreateCustomTemplateResponseBodyCustomTemplate struct {
 	//
 	// {"Container":{"Format":"flv"},"Video":{},"Audio":{}}
 	TemplateConfig *string `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty"`
-	// The template ID.
+	// The ID of the template.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//

@@ -62,19 +62,19 @@ func (s *GetYikeUserResponseBody) Validate() error {
 }
 
 type GetYikeUserResponseBodyUserInfo struct {
-	// The user\\"s nickname.
+	// The nickname.
 	//
 	// example:
 	//
 	// nick
 	Nickname *string `json:"Nickname,omitempty" xml:"Nickname,omitempty"`
-	// The user name.
+	// The username.
 	//
 	// example:
 	//
 	// name
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// The ID of the workspace.
+	// The workspace ID.
 	//
 	// example:
 	//

@@ -18,15 +18,15 @@ type iGetIpcDeviceInfoResponseBody interface {
 }
 
 type GetIpcDeviceInfoResponseBody struct {
-	// List of device identity information.
+	// The list of device identification information.
 	DeviceInfos []*GetIpcDeviceInfoResponseBodyDeviceInfos `json:"DeviceInfos,omitempty" xml:"DeviceInfos,omitempty" type:"Repeated"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -83,25 +83,25 @@ func (s *GetIpcDeviceInfoResponseBody) Validate() error {
 }
 
 type GetIpcDeviceInfoResponseBodyDeviceInfos struct {
-	// Capability. Valid values:
+	// The capability. Valid values:
 	//
-	// - understand: understanding
+	// - understand: Understanding.
 	//
-	// - understand-reid: understanding with reid
+	// - understand-reid: Understanding with ReID.
 	//
-	// - search: search
+	// - search: Search.
 	//
 	// example:
 	//
 	// understand
 	Capability *string `json:"Capability,omitempty" xml:"Capability,omitempty"`
-	// Device ID.
+	// The device ID.
 	//
 	// example:
 	//
 	// d123
 	DeviceId *string `json:"DeviceId,omitempty" xml:"DeviceId,omitempty"`
-	// Expiration Time. UTC time in the format yyyy-MM-ddTHH:mm:ssZ.
+	// The expiration time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//

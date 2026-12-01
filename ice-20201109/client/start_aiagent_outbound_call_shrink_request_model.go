@@ -26,7 +26,7 @@ type iStartAIAgentOutboundCallShrinkRequest interface {
 }
 
 type StartAIAgentOutboundCallShrinkRequest struct {
-	// The AI agent ID configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
+	// The ID of the AI agent configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type StartAIAgentOutboundCallShrinkRequest struct {
 	//
 	// ***********e4f309379701645f4****
 	AIAgentId *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
-	// The called number.
+	// The callee number.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type StartAIAgentOutboundCallShrinkRequest struct {
 	//
 	// 173*****533
 	CalledNumber *string `json:"CalledNumber,omitempty" xml:"CalledNumber,omitempty"`
-	// The caller number. Only numbers from mainland China are supported.
+	// The caller number. Only phone numbers in the Chinese mainland are supported.
 	//
 	// This parameter is required.
 	//
@@ -50,25 +50,25 @@ type StartAIAgentOutboundCallShrinkRequest struct {
 	//
 	// 183*****333
 	CallerNumber *string `json:"CallerNumber,omitempty" xml:"CallerNumber,omitempty"`
-	// The AI agent outbound call configuration.
+	// The outbound call configuration of the AI agent.
 	ConfigShrink *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// xx
 	ImsAIAgentFreeObCall *string `json:"ImsAIAgentFreeObCall,omitempty" xml:"ImsAIAgentFreeObCall,omitempty"`
-	// A unique identifier for the session. You can use this ID to store, query, and synchronize chat history across multiple calls. This parameter is optional.
+	// The unique identifier of the conversation, which can be used to store, query, and synchronize chat records across multiple calls. Default value: none.
 	//
 	// example:
 	//
 	// f213fbc005e4f309379701645f4****
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The user-defined data.
+	// The user-defined message.
 	//
 	// example:
 	//
-	// {"city":"Hangzhou"}
+	// {"city":"hangzhou"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 }
 

@@ -22,7 +22,7 @@ type iQueryDNAJobListRequest interface {
 }
 
 type QueryDNAJobListRequest struct {
-	// The IDs of the media fingerprint analysis jobs that you want to query. We recommend that you query at most 10 jobs at a time. Separate multiple job IDs with commas (,).
+	// The IDs of the DNA jobs to query. You can query up to 10 job IDs at a time. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//

@@ -16,17 +16,17 @@ type iSetContentAnalyzeConfigResponseBody interface {
 }
 
 type SetContentAnalyzeConfigResponseBody struct {
-	// The Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 953CFD27-4A2C-54AD-857F-B79EF3A338E0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the configuration succeeded. Valid values:
+	// Indicates whether the configuration is set successfully. Valid values:
 	//
-	// - true: Success
+	// - true: Succeeded.
 	//
-	// - false: Failed
+	// - false: Failed.
 	//
 	// example:
 	//

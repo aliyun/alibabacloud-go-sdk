@@ -26,7 +26,7 @@ type iQuerySearchLibResponseBody interface {
 }
 
 type QuerySearchLibResponseBody struct {
-	// The status code.
+	// The return code.
 	//
 	// example:
 	//
@@ -52,17 +52,23 @@ type QuerySearchLibResponseBody struct {
 	//
 	// test1
 	SearchLibName *string `json:"SearchLibName,omitempty" xml:"SearchLibName,omitempty"`
-	// The status of the search library.
+	// The status. Valid values:
+	//
+	// - Normal
+	//
+	// - Deleting
+	//
+	// - Deletion failed
 	//
 	// example:
 	//
 	// normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - true: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - false: The call fails.
 	//
 	// example:
 	//
@@ -155,23 +161,23 @@ func (s *QuerySearchLibResponseBody) Validate() error {
 }
 
 type QuerySearchLibResponseBodyIndexInfo struct {
-	// The readiness status of the index. Valid values:
+	// The index readiness status. Valid values:
 	//
-	// - Initializing: The index is being initialized.
+	// - Initializing: Initializing.
 	//
-	// - Normal: The index is ready.
+	// - Normal: Normal.
 	//
-	// - Fail: The index failed to be created.
+	// - Fail: Failed.
 	//
 	// example:
 	//
 	// Normal
 	IndexReadiness *string `json:"IndexReadiness,omitempty" xml:"IndexReadiness,omitempty"`
-	// The status of the index. Valid values:
+	// The index status. Valid values:
 	//
-	// - Active: The index is active.
+	// - Active: Active.
 	//
-	// - Deactive: The index is inactive.
+	// - Deactive: Inactive.
 	//
 	// example:
 	//
@@ -179,11 +185,11 @@ type QuerySearchLibResponseBodyIndexInfo struct {
 	IndexStatus *string `json:"IndexStatus,omitempty" xml:"IndexStatus,omitempty"`
 	// The index type. Valid values:
 	//
-	// - mm: Large language model (LLM).
+	// - mm: Large model.
 	//
-	// - face: Face recognition.
+	// - face: Face.
 	//
-	// - aiLabel: Smart tagging.
+	// - aiLabel: Intelligent tag.
 	//
 	// example:
 	//

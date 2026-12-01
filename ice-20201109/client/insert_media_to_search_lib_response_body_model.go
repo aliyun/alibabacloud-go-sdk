@@ -20,7 +20,7 @@ type iInsertMediaToSearchLibResponseBody interface {
 }
 
 type InsertMediaToSearchLibResponseBody struct {
-	// The status code returned.
+	// The return code.
 	//
 	// example:
 	//
@@ -32,17 +32,17 @@ type InsertMediaToSearchLibResponseBody struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// *****ACB-44F2-5F2D-88D7-1283E70*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true
+	// - true: The call was successful.
 	//
-	// - false
+	// - false: The call failed.
 	//
 	// example:
 	//

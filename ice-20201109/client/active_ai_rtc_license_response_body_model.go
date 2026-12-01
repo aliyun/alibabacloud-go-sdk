@@ -24,7 +24,7 @@ type iActiveAiRtcLicenseResponseBody interface {
 }
 
 type ActiveAiRtcLicenseResponseBody struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ActiveAiRtcLicenseResponseBody struct {
 	//
 	// 4F9C14FE-1147-15AC-8EDF-A590FF12***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

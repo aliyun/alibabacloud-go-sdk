@@ -30,7 +30,7 @@ type ListLiveRecordTemplatesResponseBody struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of templates per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type ListLiveRecordTemplatesResponseBody struct {
 	//
 	// BEA98A0C-7870-15FE-B96F-8880BB600A2C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sort order. By default, templates are sorted by creation time in descending order.
+	// The sorting parameter. By default, templates are sorted in descending order of creation time.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The total number of templates.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListLiveRecordTemplatesResponseBody) Validate() error {
 }
 
 type ListLiveRecordTemplatesResponseBodyRecordTemplateList struct {
-	// The time the template was created.
+	// The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -142,7 +142,7 @@ type ListLiveRecordTemplatesResponseBodyRecordTemplateList struct {
 	//
 	// 2022-07-20T02:48:58Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time the template was last modified.
+	// The last modified time.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -164,7 +164,7 @@ type ListLiveRecordTemplatesResponseBodyRecordTemplateList struct {
 	//
 	// 69e1f9fe-1e97-11ed-ba64-0c42a1b73d66
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The template type.
+	// The templatetype.
 	//
 	// example:
 	//
@@ -248,31 +248,31 @@ func (s *ListLiveRecordTemplatesResponseBodyRecordTemplateList) Validate() error
 }
 
 type ListLiveRecordTemplatesResponseBodyRecordTemplateListRecordFormatList struct {
-	// The duration of the recording cycle, in seconds.
+	// The cycle recording duration. Unit: seconds.
 	//
 	// example:
 	//
 	// 21600
 	CycleDuration *int32 `json:"CycleDuration,omitempty" xml:"CycleDuration,omitempty"`
-	// The recording file format.
+	// The format.
 	//
 	// example:
 	//
 	// m3u8
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The object prefix for the recording file stored in Object Storage Service (OSS).
+	// The name of the recording file stored in OSS.
 	//
 	// example:
 	//
 	// record/{JobId}/{Sequence}_{EscapedStartTime}_{EscapedEndTime}
 	OssObjectPrefix *string `json:"OssObjectPrefix,omitempty" xml:"OssObjectPrefix,omitempty"`
-	// The duration of each slice, in seconds.
+	// The duration of a single slice. Unit: seconds.
 	//
 	// example:
 	//
 	// 30
 	SliceDuration *int32 `json:"SliceDuration,omitempty" xml:"SliceDuration,omitempty"`
-	// The object prefix for the Transport Stream (TS) slice.
+	// The name of the TS slice.
 	//
 	// example:
 	//

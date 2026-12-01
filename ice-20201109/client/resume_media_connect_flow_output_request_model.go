@@ -16,7 +16,7 @@ type iResumeMediaConnectFlowOutputRequest interface {
 }
 
 type ResumeMediaConnectFlowOutputRequest struct {
-	// The ID of the MediaConnect flow.
+	// The Flow instance ID.
 	//
 	// example:
 	//

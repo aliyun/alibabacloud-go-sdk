@@ -22,13 +22,13 @@ type iListWorkflowTasksResponseBody interface {
 }
 
 type ListWorkflowTasksResponseBody struct {
-	// The maximum number of entries returned in this response.
+	// The maximum number of tasks returned for the current request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token.
+	// The pagination token for the next page.
 	//
 	// This parameter is required.
 	//
@@ -42,9 +42,9 @@ type ListWorkflowTasksResponseBody struct {
 	//
 	// C0C02296-113C-5838-8FE9-8F3A32998DDC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The media workflow tasks.
+	// The list of media workflow tasks.
 	TaskList []*ListWorkflowTasksResponseBodyTaskList `json:"TaskList,omitempty" xml:"TaskList,omitempty" type:"Repeated"`
-	// The total number of entries returned. By default, this parameter is not returned.
+	// The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//
@@ -119,31 +119,29 @@ func (s *ListWorkflowTasksResponseBody) Validate() error {
 }
 
 type ListWorkflowTasksResponseBodyTaskList struct {
-	// The time the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2024-07-15T09:45:48Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time the task was completed. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the task was created. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2024-12-07T10:53:45Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The task state.
+	// The status of the task. Valid values:
 	//
-	// **Valid values**:
+	// - Init: The task is initialized.
 	//
-	// - Init: Initializing
+	// - Failed: The task failed.
 	//
-	// - Failed
+	// - Canceled: The task is canceled.
 	//
-	// - Canceled
+	// - Processing: The task is being executed.
 	//
-	// - Processing
-	//
-	// - Succeed
+	// - Succeed: The task succeeded.
 	//
 	// example:
 	//
@@ -155,13 +153,13 @@ type ListWorkflowTasksResponseBodyTaskList struct {
 	//
 	// *****4c93d2f404f8345b16a965*****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The input data for the workflow task.
+	// The input of the workflow task.
 	//
 	// example:
 	//
-	// {\\"Type\\":\\"Media\\",\\"Media\\":\\"****8b40884171efb0d9e7f7f458****\\"}
+	// {\"Type\":\"Media\",\"Media\":\"****8b40884171efb0d9e7f7f458****\"}
 	TaskInput *string `json:"TaskInput,omitempty" xml:"TaskInput,omitempty"`
-	// The custom data that was passed when the task was submitted.
+	// The custom fields specified when the workflow task is submitted.
 	//
 	// example:
 	//
@@ -252,23 +250,23 @@ func (s *ListWorkflowTasksResponseBodyTaskList) Validate() error {
 }
 
 type ListWorkflowTasksResponseBodyTaskListWorkflow struct {
-	// The creation time of the workflow template.
+	// The time when the workflow template was created. The time is in ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2025-03-21T01:48:49Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The source of the media file. Valid values:
+	// The media source. Valid values:
 	//
-	// - OSS: an OSS object.
+	// - OSS: OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: Media asset.
 	//
 	// example:
 	//
 	// OSS
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The last modification time of the workflow template.
+	// The time when the workflow template was last modified. The time is in YYYY-MM-DD HH:mm:ss Z format and includes the time zone offset.
 	//
 	// example:
 	//
@@ -286,13 +284,13 @@ type ListWorkflowTasksResponseBodyTaskListWorkflow struct {
 	//
 	// Active
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the workflow template.
+	// The templatetype of the workflow.
 	//
 	// example:
 	//
 	// Common
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The workflow ID.
+	// The ID of the workflow.
 	//
 	// example:
 	//

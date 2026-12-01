@@ -26,7 +26,7 @@ type OpenMediaConnectFlowFailoverResponseBody struct {
 	//
 	// ""
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The call description.
+	// The description of the operation call.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type OpenMediaConnectFlowFailoverResponseBody struct {
 	//
 	// 11357BE8-4C54-58EA-890A-5AB646EDE4B2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates the call is successful.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//

@@ -28,17 +28,17 @@ type iAddTemplateRequest interface {
 }
 
 type AddTemplateRequest struct {
-	// - The standard template Config is an encapsulation based on the cloud editing Timeline. Custom template Config provides more flexibility. If you have special requirements, familiarize yourself with the Config structure and customize the template. For details, see [Standard template Config details](https://help.aliyun.com/document_detail/456193.html).
+	// - The Config of a common template is an encapsulation based on the cloud editing timeline. A custom template Config provides more flexibility. If you have specific requirements, familiarize yourself with the Config structure and customize the template. For more information, see [Config details for common templates](https://help.aliyun.com/document_detail/456193.html).
 	//
-	// - For more template Config examples, see [Common standard template Config examples](https://help.aliyun.com/document_detail/451634.html).
+	// - For more template Config examples, see [Common Config examples for common templates](https://help.aliyun.com/document_detail/451634.html).
 	//
-	// - For one-click video production template Config configurations, see [One-click video production template configuration parameter description](https://help.aliyun.com/document_detail/2878274.html).
+	// - For the Config configuration of a one-click video generation template, see [Metric description of configuration parameters for one-click video generation templates](https://help.aliyun.com/document_detail/2878274.html).
 	//
 	// example:
 	//
-	// See the Timeline template Config documentation
+	// See Config documentation
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The template cover URL.
+	// The template cover.
 	//
 	// example:
 	//
@@ -48,15 +48,15 @@ type AddTemplateRequest struct {
 	//
 	// example:
 	//
-	// Template name
+	// TemplateName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The media asset ID of the template preview video.
+	// The media ID of the template preview video.
 	//
 	// example:
 	//
 	// ****01bf24bf41c78b2754cb3187****
 	PreviewMedia *string `json:"PreviewMedia,omitempty" xml:"PreviewMedia,omitempty"`
-	// The media assets associated with the template, used by the standard template editor.
+	// The materials associated with the template, used by the common template editor.
 	//
 	// example:
 	//
@@ -64,11 +64,11 @@ type AddTemplateRequest struct {
 	RelatedMediaids *string `json:"RelatedMediaids,omitempty" xml:"RelatedMediaids,omitempty"`
 	// The template creation source. Valid values:
 	//
-	// - OpenAPI: created by using OpenAPI.
+	// - OpenAPI: Created through OpenAPI.
 	//
-	// - AliyunConsole: created by using the Alibaba Cloud Management Console.
+	// - AliyunConsole: Created in the Alibaba Cloud Management Console.
 	//
-	// - WebSDK: created by using WebSDK.
+	// - WebSDK: Created through WebSDK.
 	//
 	// example:
 	//
@@ -76,17 +76,17 @@ type AddTemplateRequest struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The template status. Valid values:
 	//
-	// - Available: normal.
+	// - Available: Normal.
 	//
-	// - Created: created but not yet available.
+	// - Created: Created but unavailable.
 	//
-	// - Uploading: uploading.
+	// - Uploading: Uploading.
 	//
-	// - Processing: advanced template is being analyzed.
+	// - Processing: The advanced template is being analyzed.
 	//
-	// - UploadFailed: upload failed.
+	// - UploadFailed: Upload failed.
 	//
-	// - ProcessFailed: advanced template analysis failed.
+	// - ProcessFailed: Advanced template analysis failed.
 	//
 	// example:
 	//
@@ -94,11 +94,11 @@ type AddTemplateRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The templatetype. Valid values:
 	//
-	// - Timeline (standard template): a template created based on the Timeline of a video clip node (multiple materials on multiple tracks are concatenated in sequence). This templatetype can be used to implement effects such as image-to-video conversion, photo albums, intros and outros, and default watermarks.
+	// - Timeline: common template. Created based on the timeline of a video clip project, where multiple materials are spliced across multiple layers. It supports effects such as text-and-image-to-video conversion, photo albums, opening and ending credits, and default watermarks.
 	//
-	// - VETemplate (advanced template): a template created based on Adobe After Effects (AE) effects. This templatetype can be used to implement advanced media effects with complex animations.
+	// - VETemplate: advanced template. Created based on Adobe After Effects (AE) effects to achieve advanced media effects with complex animation styles.
 	//
-	// - BatchEditing (one-click video production template): supports configurations for sticker watermarks, background music, background images, narration subtitle styles, title subtitle styles, and output resolution parameters. These configurations are automatically applied when you commit a one-click video production node.
+	// - BatchEditing: one-click video generation template. Supports configuring parameters such as sticker watermarks, background music, background images, voiceover subtitle styles, title subtitle styles, and output resolution. These parameters are automatically applied when a one-click video generation node is committed.
 	//
 	// example:
 	//

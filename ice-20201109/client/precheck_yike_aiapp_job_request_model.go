@@ -22,11 +22,11 @@ type PrecheckYikeAIAppJobRequest struct {
 	//
 	// app-1000000
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The application\\"s runtime parameters, serialized as a JSON string.
+	// The application\"s runtime parameters, serialized as a JSON string.
 	//
 	// example:
 	//
-	// {\\"LoadImage.1.TargetImage\\":\\"794da8a01b8c71f1b973e6e7c7586301\\"}
+	// {\"LoadImage.1.TargetImage\":\"794da8a01b8c71f1b973e6e7c7586301\"}
 	AppParams *string `json:"AppParams,omitempty" xml:"AppParams,omitempty"`
 }
 

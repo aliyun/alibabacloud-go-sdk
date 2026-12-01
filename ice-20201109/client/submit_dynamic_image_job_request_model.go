@@ -24,17 +24,17 @@ type iSubmitDynamicImageJobRequest interface {
 }
 
 type SubmitDynamicImageJobRequest struct {
-	// The job input.
+	// The task input.
 	//
 	// This parameter is required.
 	Input *SubmitDynamicImageJobRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The job name.
+	// The task name.
 	//
 	// example:
 	//
 	// SampleJob
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The job output.
+	// The task output.
 	//
 	// This parameter is required.
 	Output *SubmitDynamicImageJobRequestOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
@@ -44,7 +44,7 @@ type SubmitDynamicImageJobRequest struct {
 	//
 	// This parameter is required.
 	TemplateConfig *SubmitDynamicImageJobRequestTemplateConfig `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty" type:"Struct"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//
@@ -139,21 +139,21 @@ func (s *SubmitDynamicImageJobRequest) Validate() error {
 }
 
 type SubmitDynamicImageJobRequestInput struct {
-	// The input media resource.
+	// The input media.
 	//
-	// - If `Type` is set to `OSS`, specify the OSS URL of the input file.
+	// - If Type is set to OSS, specify an OSS URL.
 	//
-	// - If `Type` is set to `Media`, specify the media asset ID.
+	// - If Type is set to Media, specify a media asset ID.
 	//
-	// An OSS URL must be in one of the following formats:
+	// OSS URL format:
 	//
-	// 1. `oss://bucket/object`
+	// 1. oss://bucket/object
 	//
-	// 2. `http(s)://bucket.oss-[RegionId].aliyuncs.com/object`
+	// 1. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
 	//
-	// In these formats, `bucket` is the name of an OSS bucket in the same region as the current project, and `object` is the file path.
+	// In the URL, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
-	// > The specified OSS bucket must be registered in IMS [storage management](https://help.aliyun.com/document_detail/609918.html).
+	// > Before you use the OSS bucket in the URL, add it to IMS [storage management](https://help.aliyun.com/document_detail/609918.html).
 	//
 	// This parameter is required.
 	//
@@ -161,11 +161,11 @@ type SubmitDynamicImageJobRequestInput struct {
 	//
 	// oss://bucket/object.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the job input. Valid values:
+	// The input type. Valid values:
 	//
-	// - `OSS`: An Object Storage Service (OSS) file URL.
+	// - OSS: an OSS file URL.
 	//
-	// - `Media`: A media asset ID.
+	// - Media: a media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -206,15 +206,17 @@ func (s *SubmitDynamicImageJobRequestInput) Validate() error {
 }
 
 type SubmitDynamicImageJobRequestOutput struct {
-	// The destination OSS URL for the output file. This parameter is required when `Type` is set to `OSS`. The URL must be in one of the following formats:
+	// The output media. Both OSS URLs and media asset IDs are supported.
 	//
-	// - `oss://bucket/object`
+	// OSS URL format:
 	//
-	// - `http(s)://bucket.oss-[regionId].aliyuncs.com/object`
+	// - oss://bucket/object
 	//
-	// In these formats, `bucket` is the name of an OSS bucket in the same region as the current project, and `object` is the file path.
+	// - http(s)://bucket.oss-[regionId].aliyuncs.com/object
 	//
-	// > The specified OSS bucket must be registered in IMS [storage management](https://help.aliyun.com/document_detail/609918.html).
+	// In the URL, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
+	//
+	// > Before you use the OSS bucket in the URL, add it to IMS [storage management](https://help.aliyun.com/document_detail/609918.html).
 	//
 	// This parameter is required.
 	//
@@ -222,11 +224,11 @@ type SubmitDynamicImageJobRequestOutput struct {
 	//
 	// ****96e8864746a0b6f3****
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the job output. Valid values:
+	// The output type. Valid values:
 	//
-	// - `OSS`: The output is an OSS file.
+	// - OSS: an OSS file URL.
 	//
-	// - `Media`: The output is a new media asset.
+	// - Media: a media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -273,7 +275,7 @@ type SubmitDynamicImageJobRequestScheduleConfig struct {
 	//
 	// ****96e8864746a0b6f3****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority of the job. Valid range: [1, 10]. A higher value indicates a higher priority. Default value: 6.
+	// The priority. Valid values: 1 to 10. Default value: 6. A larger value indicates a higher priority.
 	//
 	// example:
 	//
@@ -312,7 +314,7 @@ func (s *SubmitDynamicImageJobRequestScheduleConfig) Validate() error {
 }
 
 type SubmitDynamicImageJobRequestTemplateConfig struct {
-	// The overwrite parameters.
+	// The override parameters.
 	OverwriteParams *SubmitDynamicImageJobRequestTemplateConfigOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -362,35 +364,35 @@ func (s *SubmitDynamicImageJobRequestTemplateConfig) Validate() error {
 type SubmitDynamicImageJobRequestTemplateConfigOverwriteParams struct {
 	// The animated image format. Valid values:
 	//
-	// - `gif`
+	// - gif
 	//
-	// - `webp`
+	// - webp
 	//
 	// example:
 	//
 	// gif
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The frame rate. Valid range: [1, 60].
+	// The frame rate. Valid values: 1 to 60.
 	//
 	// example:
 	//
 	// 15
 	Fps *int32 `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// The height of the output animated image. Valid range: [128, 4096].
+	// The height of the output animated image. Valid values: 128 to 4096.
 	//
 	// example:
 	//
 	// 720
 	Height *int32 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Specifies whether to enable adaptive orientation based on the long and short edges of the video. Valid values:
+	// Specifies whether to enable auto-rotation (long-short side mode). Valid values:
 	//
-	// - **true**: Enables adaptive orientation.
+	// - **true**: Enables auto-rotation.
 	//
-	// - **false**: Disables adaptive orientation.
+	// - **false**: Disables auto-rotation.
 	//
 	// Default value: **true**.
 	//
-	// > When enabled, this mode sets the output width to the source video\\"s long edge and the output height to its short edge. For a portrait video, its height is treated as the long edge and its width as the short edge.
+	// > The width of the transcoding output corresponds to the long side of the input source (the height for portrait videos), and the height corresponds to the short side of the input source (the width for portrait videos).
 	//
 	// example:
 	//
@@ -398,17 +400,17 @@ type SubmitDynamicImageJobRequestTemplateConfigOverwriteParams struct {
 	LongShortMode *bool `json:"LongShortMode,omitempty" xml:"LongShortMode,omitempty"`
 	// The scan mode. Valid values:
 	//
-	// - **interlaced**: Interlaced scanning.
+	// - **interlaced**: interlaced scan.
 	//
-	// - **progressive**: Progressive scanning. This is the default value.
+	// - **progressive**: progressive scan. This is the default value.
 	//
 	// example:
 	//
 	// progressive
 	ScanMode *string `json:"ScanMode,omitempty" xml:"ScanMode,omitempty"`
-	// Specifies the time range of the video to process for the animated image.
+	// The timeline parameters.
 	TimeSpan *SubmitDynamicImageJobRequestTemplateConfigOverwriteParamsTimeSpan `json:"TimeSpan,omitempty" xml:"TimeSpan,omitempty" type:"Struct"`
-	// The width of the output animated image. Valid range: [128, 4096].
+	// The width of the output animated image. Valid values: 128 to 4096.
 	//
 	// example:
 	//
@@ -497,31 +499,31 @@ func (s *SubmitDynamicImageJobRequestTemplateConfigOverwriteParams) Validate() e
 }
 
 type SubmitDynamicImageJobRequestTemplateConfigOverwriteParamsTimeSpan struct {
-	// The duration of the video segment to be processed.
+	// The duration.
 	//
 	// - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
 	//
-	// - Valid range: `[00:00:00.000,23:59:59.999]` or `[0.000,86399.999]`.
+	// - Valid values: `[00:00:00.000,23:59:59.999]` or `[0.000,86399.999]`.
 	//
 	// example:
 	//
 	// 01:59:59.999 or 32000.23
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The end time of the video segment to be processed. If this parameter is set, the `Duration` parameter is ignored.
+	// The tail trimming duration, which specifies the length of time to trim from the end. When this parameter is set, the Duration parameter becomes invalid.
 	//
 	// - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
 	//
-	// - Valid range: `[00:00:00.000,23:59:59.999]` or `[0.000,86399.999]`.
+	// - Valid values: `[00:00:00.000,23:59:59.999]` or `[0.000,86399.999]`.
 	//
 	// example:
 	//
 	// 01:59:59.999 or 32000.23
 	End *string `json:"End,omitempty" xml:"End,omitempty"`
-	// The start time of the video segment to be processed.
+	// The start time.
 	//
 	// - Format: `hh:mm:ss[.SSS]` or `sssss[.SSS]`.
 	//
-	// - Valid range: `[00:00:00.000,23:59:59.999]` or `[0.000,86399.999]`.
+	// - Valid values: `[00:00:00.000,23:59:59.999]` or `[0.000,86399.999]`.
 	//
 	// example:
 	//

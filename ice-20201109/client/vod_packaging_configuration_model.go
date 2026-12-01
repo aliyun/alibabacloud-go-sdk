@@ -24,12 +24,35 @@ type iVodPackagingConfiguration interface {
 }
 
 type VodPackagingConfiguration struct {
-	ConfigurationName *string             `json:"ConfigurationName,omitempty" xml:"ConfigurationName,omitempty"`
-	CreateTime        *string             `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	Description       *string             `json:"Description,omitempty" xml:"Description,omitempty"`
-	GroupName         *string             `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	PackageConfig     *VodPackagingConfig `json:"PackageConfig,omitempty" xml:"PackageConfig,omitempty"`
-	Protocol          *string             `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
+	// The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.
+	//
+	// example:
+	//
+	// example-config
+	ConfigurationName *string `json:"ConfigurationName,omitempty" xml:"ConfigurationName,omitempty"`
+	// The creation time.
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The description of the packaging configuration.
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.
+	//
+	// example:
+	//
+	// example-group
+	GroupName     *string             `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	PackageConfig *VodPackagingConfig `json:"PackageConfig,omitempty" xml:"PackageConfig,omitempty"`
+	// The packaging type. Valid values:
+	//
+	// - HLS: HLS protocol playback format.
+	//
+	// - HLS_CMAF: CMAF playback format for the HLS protocol.
+	//
+	// - DASH: DASH protocol playback format.
+	//
+	// example:
+	//
+	// HLS
+	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 }
 
 func (s VodPackagingConfiguration) String() string {

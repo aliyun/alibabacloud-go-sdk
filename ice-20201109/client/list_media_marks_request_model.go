@@ -16,13 +16,13 @@ type iListMediaMarksRequest interface {
 }
 
 type ListMediaMarksRequest struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// 411bed50018971edb60b0764a0ec6***
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The mark ID. You can specify multiple IDs separated with commas (,). This parameter is discontinued.
+	// **[Deprecated]*	- The mark IDs. You can specify multiple IDs separated by commas.
 	//
 	// example:
 	//

@@ -18,9 +18,9 @@ type iQueryVideoCognitionJobRequest interface {
 }
 
 type QueryVideoCognitionJobRequest struct {
-	// A container for parameters that determine which algorithm results to include in the response.
+	// Specifies whether to include the complete algorithm results in the query results.
 	IncludeResults *QueryVideoCognitionJobRequestIncludeResults `json:"IncludeResults,omitempty" xml:"IncludeResults,omitempty" type:"Struct"`
-	// The ID of the intelligent tagging job. You can obtain this ID from the response of the [SubmitIntelligentTaggingJob](https://help.aliyun.com/document_detail/478786.html) operation.
+	// The ID of the intelligent tagging job to query. You can obtain the ID from the response parameters of the [Submit a smart tagging job](https://help.aliyun.com/document_detail/478786.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type QueryVideoCognitionJobRequest struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// Additional request parameters, specified as a JSON string.
+	// The additional request parameters, represented as a JSON string.
 	//
 	// example:
 	//
@@ -81,19 +81,19 @@ func (s *QueryVideoCognitionJobRequest) Validate() error {
 }
 
 type QueryVideoCognitionJobRequestIncludeResults struct {
-	// Specifies whether to return the ASR results.
+	// Specifies whether to display the automatic speech recognition (ASR) results.
 	//
 	// example:
 	//
 	// true
 	NeedAsr *bool `json:"NeedAsr,omitempty" xml:"NeedAsr,omitempty"`
-	// Specifies whether to return the OCR results.
+	// Specifies whether to display the optical character recognition (OCR) results.
 	//
 	// example:
 	//
 	// true
 	NeedOcr *bool `json:"NeedOcr,omitempty" xml:"NeedOcr,omitempty"`
-	// Specifies whether to return a link to the raw operator results.
+	// Specifies whether to display the links to the original results of the operators.
 	//
 	// example:
 	//

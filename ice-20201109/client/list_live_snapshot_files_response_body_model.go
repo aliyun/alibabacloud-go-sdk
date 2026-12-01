@@ -20,13 +20,13 @@ type iListLiveSnapshotFilesResponseBody interface {
 type ListLiveSnapshotFilesResponseBody struct {
 	// The list of files.
 	FileList []*ListLiveSnapshotFilesResponseBodyFileList `json:"FileList,omitempty" xml:"FileList,omitempty" type:"Repeated"`
-	// The start time of the next page. If no value is returned, the pagination ends.
+	// The start time of the next page. If this parameter is not returned, all pages have been returned. The time is in UTC and follows the ISO 8601 standard, ending with Z.
 	//
 	// example:
 	//
 	// 2022-02-02T22:22:22Z
 	NextStartTime *string `json:"NextStartTime,omitempty" xml:"NextStartTime,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -83,19 +83,19 @@ func (s *ListLiveSnapshotFilesResponseBody) Validate() error {
 }
 
 type ListLiveSnapshotFilesResponseBodyFileList struct {
-	// The time when the template was created.
+	// The creation time. The time is in UTC and follows the ISO 8601 standard, ending with Z.
 	//
 	// example:
 	//
 	// 2022-02-02T22:22:22Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The creation timestamp that is used as an input parameter for a delete API operation.
+	// The creation timestamp, which is used as a parameter in the delete operation.
 	//
 	// example:
 	//
 	// 1619503516000
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// Specifies whether to overlay snapshots.
+	// Indicates whether the snapshot is overwritten.
 	//
 	// example:
 	//
@@ -107,13 +107,13 @@ type ListLiveSnapshotFilesResponseBodyFileList struct {
 	//
 	// testbucket
 	OssBucket *string `json:"OssBucket,omitempty" xml:"OssBucket,omitempty"`
-	// The Object Storage Service (OSS) domain name.
+	// The OSS endpoint.
 	//
 	// example:
 	//
 	// oss-cn-shanghai.aliyuncs.com
 	OssEndpoint *string `json:"OssEndpoint,omitempty" xml:"OssEndpoint,omitempty"`
-	// The location in which the OSS object is stored.
+	// The path of the OSS object.
 	OssObject *string `json:"OssObject,omitempty" xml:"OssObject,omitempty"`
 }
 

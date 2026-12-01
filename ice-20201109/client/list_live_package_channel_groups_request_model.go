@@ -20,13 +20,13 @@ type iListLivePackageChannelGroupsRequest interface {
 }
 
 type ListLivePackageChannelGroupsRequest struct {
-	// The channel group name or description. Fuzzy match is supported.
+	// The name or description of the channel group. Fuzzy matching is supported.
 	//
 	// example:
 	//
 	// channel-group
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Valid values: integers greater than or equal to 1. Default value: 1.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListLivePackageChannelGroupsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sort order by creation time. Default value: desc.
+	// The sort order by creation time. Default value: desc, which indicates descending order.
 	//
 	// example:
 	//

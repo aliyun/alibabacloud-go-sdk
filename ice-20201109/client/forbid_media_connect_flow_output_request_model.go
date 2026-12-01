@@ -16,7 +16,7 @@ type iForbidMediaConnectFlowOutputRequest interface {
 }
 
 type ForbidMediaConnectFlowOutputRequest struct {
-	// The ID of the MediaConnect flow.
+	// The instance ID of the flow.
 	//
 	// example:
 	//

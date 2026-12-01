@@ -18,7 +18,7 @@ type iGetAvatarTrainingJobResponseBody interface {
 }
 
 type GetAvatarTrainingJobResponseBody struct {
-	// The data returned if the request was successful.
+	// The data returned upon a successful call.
 	Data *GetAvatarTrainingJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -79,7 +79,7 @@ func (s *GetAvatarTrainingJobResponseBody) Validate() error {
 }
 
 type GetAvatarTrainingJobResponseBodyData struct {
-	// The information about the digital human training job.
+	// The digital human training task.
 	AvatarTrainingJob *GetAvatarTrainingJobResponseBodyDataAvatarTrainingJob `json:"AvatarTrainingJob,omitempty" xml:"AvatarTrainingJob,omitempty" type:"Struct"`
 }
 
@@ -114,7 +114,7 @@ type GetAvatarTrainingJobResponseBodyDataAvatarTrainingJob struct {
 	//
 	// example:
 	//
-	// This is a digital human used for a specific scenario.
+	// This is a digital man, used in such and such a scene.
 	AvatarDescription *string `json:"AvatarDescription,omitempty" xml:"AvatarDescription,omitempty"`
 	// The ID of the digital human.
 	//
@@ -126,7 +126,7 @@ type GetAvatarTrainingJobResponseBodyDataAvatarTrainingJob struct {
 	//
 	// example:
 	//
-	// Decimal
+	// Digital person Name
 	AvatarName *string `json:"AvatarName,omitempty" xml:"AvatarName,omitempty"`
 	// The type of the digital human.
 	//
@@ -134,23 +134,19 @@ type GetAvatarTrainingJobResponseBodyDataAvatarTrainingJob struct {
 	//
 	// 2DAvatar
 	AvatarType *string `json:"AvatarType,omitempty" xml:"AvatarType,omitempty"`
-	// - The time when the first training was initiated.
-	//
-	// - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the training was first initiated. The time is in UTC.
 	//
 	// example:
 	//
 	// 2020-12-23T13:33:40Z
 	FirstTrainingTime *string `json:"FirstTrainingTime,omitempty" xml:"FirstTrainingTime,omitempty"`
-	// The ID of the digital human training job.
+	// The ID of the digital human task.
 	//
 	// example:
 	//
 	// ****55d86f7f4587943ce7734d6b****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// - The time when the last training was initiated.
-	//
-	// - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time of the most recent training. The time is in UTC.
 	//
 	// example:
 	//
@@ -160,35 +156,43 @@ type GetAvatarTrainingJobResponseBodyDataAvatarTrainingJob struct {
 	//
 	// example:
 	//
-	// Training succeeded
+	// Successful training
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The media asset ID of the portrait image.
+	// The media asset ID of the profile picture.
 	//
 	// example:
 	//
 	// ****571c704445f9a0ee011406c2****
 	Portrait *string `json:"Portrait,omitempty" xml:"Portrait,omitempty"`
-	// - The state of the digital human training job.
+	// The status of the digital human training task. Valid values:
 	//
-	// - Valid values: Init, Queuing, Training, Success, and Fail.
+	// - Init: initialized or draft
+	//
+	// - Queuing: queuing
+	//
+	// - Training: training
+	//
+	// - Success: succeeded
+	//
+	// - Fail: failed
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The thumbnail URL.
+	// The URL of the thumbnail.
 	//
 	// example:
 	//
 	// https://your-bucket.oss-cn-hangzhou.aliyuncs.com/thumbnail.png
 	Thumbnail *string `json:"Thumbnail,omitempty" xml:"Thumbnail,omitempty"`
-	// Indicates whether the input video supports alpha channels.
+	// Indicates whether the input video supports a transparent channel.
 	//
 	// example:
 	//
 	// true
 	Transparent *bool `json:"Transparent,omitempty" xml:"Transparent,omitempty"`
-	// The ID of the video used for training.
+	// The media asset ID of the training video.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iDescribeMeterImsEditUsageResponseBody interface {
 }
 
 type DescribeMeterImsEditUsageResponseBody struct {
-	// The usage statistics of IMS on VOD editing.
+	// The usage data of IMS VOD video editing.
 	Data []*DescribeMeterImsEditUsageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,19 +66,19 @@ func (s *DescribeMeterImsEditUsageResponseBody) Validate() error {
 }
 
 type DescribeMeterImsEditUsageResponseBodyData struct {
-	// The usage duration, in minutes.
+	// The duration. Unit: minutes.
 	//
 	// example:
 	//
 	// 1.23
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The video profile.
+	// The specification.
 	//
 	// example:
 	//
 	// 1080P
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The beginning time of usage. The value is a 10-digit timestamp.
+	// The start timestamp of the time period. The value is a 10-digit UNIX timestamp.
 	//
 	// example:
 	//

@@ -62,7 +62,7 @@ func (s *GetLiveRecordTemplateResponseBody) Validate() error {
 }
 
 type GetLiveRecordTemplateResponseBodyRecordTemplate struct {
-	// The time when the job was created.
+	// The creation time. The time follows the ISO 8601 standard in UTC and ends with Z.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -70,7 +70,7 @@ type GetLiveRecordTemplateResponseBodyRecordTemplate struct {
 	//
 	// 2022-07-20T03:26:36Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the template was last modified.
+	// The last modified time.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -92,13 +92,7 @@ type GetLiveRecordTemplateResponseBodyRecordTemplate struct {
 	//
 	// 69e1f9fe-1e97-11ed-ba64-0c42a1b73d66
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The type of the template.
-	//
-	// Valid values:
-	//
-	// - system
-	//
-	// - custom
+	// The templatetype.
 	//
 	// example:
 	//
@@ -182,31 +176,31 @@ func (s *GetLiveRecordTemplateResponseBodyRecordTemplate) Validate() error {
 }
 
 type GetLiveRecordTemplateResponseBodyRecordTemplateRecordFormatList struct {
-	// The duration of the recording cycle. Unit: seconds. If you do not specify this parameter, the default value 6 hours is used.
+	// The cycle recording duration. Unit: seconds. If this parameter is not specified, the default value is 6 hours.
 	//
 	// example:
 	//
 	// 7200
 	CycleDuration *int32 `json:"CycleDuration,omitempty" xml:"CycleDuration,omitempty"`
-	// The output file format.
+	// The format.
 	//
 	// example:
 	//
 	// m3u8
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The name of the recording file that is stored in Object Storage Service (OSS).
+	// The name of the recording file stored in OSS.
 	//
 	// example:
 	//
 	// record/{JobId}/{Sequence}{EscapedStartTime}{EscapedEndTime}
 	OssObjectPrefix *string `json:"OssObjectPrefix,omitempty" xml:"OssObjectPrefix,omitempty"`
-	// The duration of a single segment. Unit: seconds.
+	// The duration of a single slice. Unit: seconds.
 	//
 	// example:
 	//
 	// 30
 	SliceDuration *int32 `json:"SliceDuration,omitempty" xml:"SliceDuration,omitempty"`
-	// The name of the TS segment.
+	// The name of the TS slice.
 	//
 	// example:
 	//

@@ -26,34 +26,42 @@ type iQueryVideoCognitionJobResponseBody interface {
 }
 
 type QueryVideoCognitionJobResponseBody struct {
-	// The input file.
+	// The input media asset information of the task.
 	Input *QueryVideoCognitionJobResponseBodyInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The job status. Valid values:
+	// The status of the task. Valid values:
 	//
-	// - **Success**: The job succeeded.
+	// - **Success**: The task is processed successfully.
 	//
-	// - **Fail**: The job failed.
+	// - **Fail**: The task fails to be processed.
 	//
-	// - **Processing**: The job is in progress.
+	// - **Processing**: The task is being processed.
 	//
-	// - **Submitted**: The job has been submitted and is awaiting processing.
+	// - **Submitted**: The task is submitted and waiting to be processed.
 	//
 	// example:
 	//
 	// Success
 	JobStatus *string `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
-	// The request parameters.
+	// The extended parameters.
+	//
+	// example:
+	//
+	// {"directOssAccess":true}
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string                                    `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	Results   *QueryVideoCognitionJobResponseBodyResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Struct"`
-	// The template ID.
+	// The ID of the smart tagging template.
+	//
+	// example:
+	//
+	// S00000101-100040
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The user data.
+	// The custom user information.
 	//
 	// example:
 	//
@@ -148,8 +156,16 @@ func (s *QueryVideoCognitionJobResponseBody) Validate() error {
 
 type QueryVideoCognitionJobResponseBodyInput struct {
 	// The URL of the input file.
+	//
+	// example:
+	//
+	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/test/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the input file. Valid value: OSS.
+	// The type of the input file. Valid values: OSS.
+	//
+	// example:
+	//
+	// OSS
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

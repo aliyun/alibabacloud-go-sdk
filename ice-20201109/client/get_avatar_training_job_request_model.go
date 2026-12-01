@@ -14,7 +14,7 @@ type iGetAvatarTrainingJobRequest interface {
 }
 
 type GetAvatarTrainingJobRequest struct {
-	// The ID of the digital human training job.
+	// The ID of the digital human training task.
 	//
 	// This parameter is required.
 	//

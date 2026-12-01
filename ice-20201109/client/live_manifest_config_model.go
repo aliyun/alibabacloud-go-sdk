@@ -40,68 +40,69 @@ type LiveManifestConfig struct {
 	//
 	// - NONE: removes ad markers.
 	//
-	// - DATE_RANGE: uses the EXT-X-DATERANGE tag defined in the HLS specification. This value is available when the endpoint protocol is HLS/HLS_CMAF.
+	// - DATE_RANGE: uses the EXT-X-DATERANGE marker in the HLS specification. Available when the endpoint protocol is HLS or HLS_CMAF.
 	//
-	// - XML: uses the XML ad markers defined in the DASH specification. This value is available when the endpoint protocol is DASH.
+	// - XML: uses XML ad markers in the DASH specification. Available when the endpoint protocol is DASH.
 	//
 	// example:
 	//
 	// NONE
 	AdMarkers *string `json:"AdMarkers,omitempty" xml:"AdMarkers,omitempty"`
-	// The interval (in seconds) for inserting the EXT-X-PROGRAM-DATE-TIME time tag. By default, the tag is not inserted. Valid values: 1 to 3600. This parameter applies to the HLS/HLS_CMAF protocol.
+	// The interval at which the EXT-X-PROGRAM-DATE-TIME time tag is inserted, in seconds. By default, no tag is inserted. Valid values: 1 to 3600. Applicable to the HLS and HLS_CMAF protocols.
 	//
 	// example:
 	//
 	// 5
 	DateTimeInterval *int32 `json:"DateTimeInterval,omitempty" xml:"DateTimeInterval,omitempty"`
-	// The maximum time-shift duration during live streaming. Unit: seconds. Valid values: 1 to 3600. Default value: 60. This parameter applies to DASH.
+	// The maximum time-shift duration during live streaming, in seconds. Valid values: 1 to 3600. Default value: 60. Applicable to DASH.
 	//
 	// example:
 	//
 	// 60
 	ManifestDuration *int32 `json:"ManifestDuration,omitempty" xml:"ManifestDuration,omitempty"`
-	// The maximum input bitrate threshold (unit: bit/s). A video track must have a bitrate less than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. By default, this parameter is empty and no maximum bitrate limit is set.
+	// The maximum input bitrate threshold, in bit/s. The video track must have a bitrate less than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. Default value: empty, which indicates that no maximum bitrate is set.
 	//
 	// example:
 	//
 	// 8000000
 	MaxVideoBitrate *int32 `json:"MaxVideoBitrate,omitempty" xml:"MaxVideoBitrate,omitempty"`
-	// The minimum buffer time. Unit: seconds. Valid values: 1 to 30. Default value: 2 segment durations. This parameter applies only to DASH.
-	//
-	// >  An excessively small minimum buffer time may cause playback stuttering. Set this parameter to a value no less than 2 segment durations.
+	// The minimum buffer time, in seconds. Valid values: 1 to 30. Default value: the duration of two segments. Applicable only to DASH. Note: A small minimum buffer time may cause stuttering during playback. Set this value to no less than the duration of two segments.
 	//
 	// example:
 	//
 	// 8
 	MinBufferTime *int32 `json:"MinBufferTime,omitempty" xml:"MinBufferTime,omitempty"`
-	// The minimum update interval. Unit: seconds. Valid values: 1 to 3600. Default value: 2 segment durations. This parameter applies to DASH.
-	//
-	// >  Set this parameter to a value less than the minimum buffer time. An excessively large value may cause DASH playback stuttering.
+	// The minimum update interval, in seconds. Valid values: 1 to 3600. Default value: the duration of two segments. Applicable to DASH. Note: Set this parameter to a value less than the minimum buffer time. A large value may cause stuttering during DASH playback.
 	//
 	// example:
 	//
 	// 8
 	MinUpdatePeriod *int32 `json:"MinUpdatePeriod,omitempty" xml:"MinUpdatePeriod,omitempty"`
-	// The minimum input bitrate threshold (unit: bit/s). A video track must have a bitrate greater than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. By default, this parameter is empty and no minimum bitrate is set.
+	// The minimum input bitrate threshold, in bit/s. The video track must have a bitrate greater than or equal to this threshold to be played from this endpoint. Valid values: integers greater than 0. Default value: empty, which indicates that no minimum bitrate is set.
 	//
 	// example:
 	//
 	// 1000000
 	MinVideoBitrate *int32 `json:"MinVideoBitrate,omitempty" xml:"MinVideoBitrate,omitempty"`
-	PartHoldBackMs  *int32 `json:"PartHoldBackMs,omitempty" xml:"PartHoldBackMs,omitempty"`
-	// The suggested presentation delay. Unit: seconds. Valid values: 1 to 60. Default value: 3 segment durations.
+	// The part segment cache duration, in milliseconds. The minimum value is twice the PartDurationMs, and the maximum value is three times the SegmentDuration. Applicable only to LL_HLS_CMAF.
+	//
+	// example:
+	//
+	// 1100
+	PartHoldBackMs *int32 `json:"PartHoldBackMs,omitempty" xml:"PartHoldBackMs,omitempty"`
+	// The recommended playback start delay, in seconds. Valid values: 1 to 60. Default value: the duration of three segments.
 	//
 	// example:
 	//
 	// 12
 	PresentationDelay *int32 `json:"PresentationDelay,omitempty" xml:"PresentationDelay,omitempty"`
-	// The number of segments. This parameter applies to the HLS/HLS_CMAF protocol. By default, the channel configuration is used. Valid values: 2 to 100.
+	// The number of segments. Applicable to the HLS and HLS_CMAF protocols. By default, the configuration of the channel is used. Valid values: 2 to 100.
 	//
 	// example:
 	//
 	// 3
 	SegmentCount *int32 `json:"SegmentCount,omitempty" xml:"SegmentCount,omitempty"`
-	// The segment template. Currently, only NUMBER_TIMELINE (default) is supported. This parameter applies to DASH.
+	// The segment template. Currently, only NUMBER_TIMELINE is supported. Default value: NUMBER_TIMELINE. Applicable to DASH.
 	//
 	// example:
 	//
@@ -109,11 +110,11 @@ type LiveManifestConfig struct {
 	SegmentTemplateFormat *string `json:"SegmentTemplateFormat,omitempty" xml:"SegmentTemplateFormat,omitempty"`
 	// The stream sorting rule. Valid values:
 	//
-	// - ORIGINAL: retains the original order of the input sub-manifest.
+	// - ORIGINAL: keeps the sorting of the input sub-playlists.
 	//
-	// - VIDEO_BITRATE_ASCENDING: sorts by video stream bitrate in ascending order.
+	// - VIDEO_BITRATE_ASCENDING: sorts video streams in ascending order of bitrate.
 	//
-	// - VIDEO_BITRATE_DESCENDING: sorts by video stream bitrate in descending order.
+	// - VIDEO_BITRATE_DESCENDING: sorts video streams in descending order of bitrate.
 	//
 	// example:
 	//

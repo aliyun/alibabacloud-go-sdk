@@ -162,9 +162,9 @@ type SubmitTraceAbJobRequestInput struct {
 	//
 	// The supported OSS URL formats are:
 	//
-	// 1\\. `oss://<bucket>/<object>`
+	// 1\. `oss://<bucket>/<object>`
 	//
-	// 2\\. `http(s)://<bucket>.oss-[regionId].aliyuncs.com/<object>`
+	// 2\. `http(s)://<bucket>.oss-[regionId].aliyuncs.com/<object>`
 	//
 	// In these formats, `<bucket>` is the name of the OSS bucket, which must be in the same region as your project, and `<object>` is the path to the file.
 	//
@@ -221,9 +221,9 @@ func (s *SubmitTraceAbJobRequestInput) Validate() error {
 type SubmitTraceAbJobRequestOutput struct {
 	// The output path. Specify an OSS directory URL or a media asset ID. If you specify an OSS URL, use one of the following formats for the output directory:
 	//
-	// 1\\. `oss://<bucket>/<dir>/`
+	// 1\. `oss://<bucket>/<dir>/`
 	//
-	// 2\\. `http(s)://<bucket>.oss-[regionId].aliyuncs.com/<dir>/`
+	// 2\. `http(s)://<bucket>.oss-[regionId].aliyuncs.com/<dir>/`
 	//
 	// In these formats, `<bucket>` is the name of the OSS bucket, which must be in the same region as your project, and `<dir>` is the output directory path.
 	//

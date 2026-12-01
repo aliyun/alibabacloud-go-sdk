@@ -20,7 +20,7 @@ type iUpdateMediaToSearchLibResponseBody interface {
 }
 
 type UpdateMediaToSearchLibResponseBody struct {
-	// The status code returned.
+	// The return code.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type UpdateMediaToSearchLibResponseBody struct {
 	//
 	// 4E84BE44-58A7-****-****-FBEBEA16EF94
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//

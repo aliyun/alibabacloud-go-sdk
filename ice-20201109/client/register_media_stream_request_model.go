@@ -26,7 +26,7 @@ type RegisterMediaStreamRequest struct {
 	//
 	// http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
 	//
-	// oss\\://example-bucket/example.mp4: In this format, it is considered by default that the region of the OSS bucket in which the media asset resides is the same as the region in which IMS is activated.
+	// oss\://example-bucket/example.mp4: In this format, it is considered by default that the region of the OSS bucket in which the media asset resides is the same as the region in which IMS is activated.
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
 	// The ID of the media asset.
 	//

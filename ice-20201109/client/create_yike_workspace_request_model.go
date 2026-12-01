@@ -16,7 +16,7 @@ type iCreateYikeWorkspaceRequest interface {
 }
 
 type CreateYikeWorkspaceRequest struct {
-	// The workspace title.
+	// The project title.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type CreateYikeWorkspaceRequest struct {
 	//
 	// title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The maximum number of users in the workspace.
+	// The maximum number of users in the workspace team.
 	//
 	// This parameter is required.
 	//

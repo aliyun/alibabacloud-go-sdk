@@ -14,7 +14,7 @@ type iSendAIAgentDataChannelMessageResponseBody interface {
 }
 
 type SendAIAgentDataChannelMessageResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

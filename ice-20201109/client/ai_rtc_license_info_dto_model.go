@@ -94,7 +94,7 @@ type AiRtcLicenseInfoDTO struct {
 	//
 	// 	- 1: Active
 	//
-	// 	- 2\\. Expired
+	// 	- 2\. Expired
 	//
 	// example:
 	//

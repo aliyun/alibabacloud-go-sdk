@@ -18,7 +18,7 @@ type iGetAdInsertionResponseBody interface {
 type GetAdInsertionResponseBody struct {
 	// The ad insertion configuration.
 	Config *GetAdInsertionResponseBodyConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,21 +62,21 @@ func (s *GetAdInsertionResponseBody) Validate() error {
 }
 
 type GetAdInsertionResponseBodyConfig struct {
-	// Indicates whether ad marker passthrough is enabled.
+	// The ad marker passthrough.
 	//
 	// example:
 	//
 	// ON
 	AdMarkerPassthrough *string `json:"AdMarkerPassthrough,omitempty" xml:"AdMarkerPassthrough,omitempty"`
-	// The URL of the ad decision server (ADS).
+	// The URL of the ad policy server.
 	//
 	// example:
 	//
 	// http://ads.com/ad1?param1=[palyer_params.p1]
 	AdsUrl *string `json:"AdsUrl,omitempty" xml:"AdsUrl,omitempty"`
-	// The CDN configurations.
+	// The CDN configuration.
 	CdnConfig *GetAdInsertionResponseBodyConfigCdnConfig `json:"CdnConfig,omitempty" xml:"CdnConfig,omitempty" type:"Struct"`
-	// The aliases for dynamic variable replacement.
+	// The dynamic configuration aliases.
 	//
 	// example:
 	//
@@ -90,39 +90,39 @@ type GetAdInsertionResponseBodyConfig struct {
 	//
 	// }
 	ConfigAliases *string `json:"ConfigAliases,omitempty" xml:"ConfigAliases,omitempty"`
-	// The prefix of the source URL.
+	// The content URL prefix.
 	//
 	// example:
 	//
 	// https://source.com/
 	ContentUrlPrefix *string `json:"ContentUrlPrefix,omitempty" xml:"ContentUrlPrefix,omitempty"`
-	// The time when the configuration was created.
+	// The creation time in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2024-06-13T08:26:09Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the configuration was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
 	// 2024-06-13T08:26:09Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The playback endpoint prefix for accessing manifests.
+	// The manifest endpoint configuration.
 	ManifestEndpointConfig *GetAdInsertionResponseBodyConfigManifestEndpointConfig `json:"ManifestEndpointConfig,omitempty" xml:"ManifestEndpointConfig,omitempty" type:"Struct"`
-	// The name of the configuration.
+	// The name of the ad insertion configuration.
 	//
 	// example:
 	//
 	// my_ad
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The personalization threshold.
+	// The personalization configuration threshold.
 	//
 	// example:
 	//
 	// 5
 	PersonalizationThreshold *int32 `json:"PersonalizationThreshold,omitempty" xml:"PersonalizationThreshold,omitempty"`
-	// The URL of the slate ad.
+	// The slate ad URL.
 	//
 	// example:
 	//
@@ -252,13 +252,13 @@ func (s *GetAdInsertionResponseBodyConfig) Validate() error {
 }
 
 type GetAdInsertionResponseBodyConfigCdnConfig struct {
-	// The CDN prefix for accessing ad segments.
+	// The CDN prefix for ad segments.
 	//
 	// example:
 	//
 	// http://cdn.com/
 	AdSegmentUrlPrefix *string `json:"AdSegmentUrlPrefix,omitempty" xml:"AdSegmentUrlPrefix,omitempty"`
-	// The CDN prefix for accessing content segments.
+	// The CDN prefix for video content segments.
 	//
 	// example:
 	//
@@ -297,9 +297,9 @@ func (s *GetAdInsertionResponseBodyConfigCdnConfig) Validate() error {
 }
 
 type GetAdInsertionResponseBodyConfigManifestEndpointConfig struct {
-	// DASH manifest playback endpoint prefix
+	// The DASH manifest endpoint prefix.
 	DashPrefix *string `json:"DashPrefix,omitempty" xml:"DashPrefix,omitempty"`
-	// The playback endpoint prefix for accessing HLS manifests.
+	// The HLS manifest endpoint prefix.
 	HlsPrefix *string `json:"HlsPrefix,omitempty" xml:"HlsPrefix,omitempty"`
 }
 

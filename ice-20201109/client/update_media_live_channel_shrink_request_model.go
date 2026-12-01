@@ -26,7 +26,7 @@ type iUpdateMediaLiveChannelShrinkRequest interface {
 type UpdateMediaLiveChannelShrinkRequest struct {
 	// The audio settings.
 	AudioSettingsShrink *string `json:"AudioSettings,omitempty" xml:"AudioSettings,omitempty"`
-	// The ID of the channel.
+	// The channel ID.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type UpdateMediaLiveChannelShrinkRequest struct {
 	//
 	// SEGK5KA6KYKAWQQH
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The inputs associated with the channel.
+	// The input attachment settings.
 	//
 	// This parameter is required.
 	InputAttachmentsShrink *string `json:"InputAttachments,omitempty" xml:"InputAttachments,omitempty"`
-	// The name of the channel. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+	// The channel name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type UpdateMediaLiveChannelShrinkRequest struct {
 	//
 	// mych
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output groups.
+	// The output group configuration.
 	//
 	// This parameter is required.
 	OutputGroupsShrink *string `json:"OutputGroups,omitempty" xml:"OutputGroups,omitempty"`

@@ -26,35 +26,37 @@ type iListChannelAlertsRequest interface {
 }
 
 type ListChannelAlertsRequest struct {
-	// The alert type.
+	// The alert type. Valid values:
+	//
+	// - Scheduling Error: An error occurred while building the schedule.
+	//
+	// - PlayBack Warning: An exception occurred when pulling the address while adding a source.
+	//
+	// - info: Information.
 	//
 	// example:
 	//
-	// Scheduling Error: An error occurred when building the schedule.
-	//
-	// PlayBack Warning: Address pull exception when adding source.
-	//
-	// info: Information.
+	// Scheduling Error
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The end of the time range to query.
+	// The end time.
 	//
 	// example:
 	//
 	// 2024-11-21T16:10:45Z
 	GmtEnd *string `json:"GmtEnd,omitempty" xml:"GmtEnd,omitempty"`
-	// The beginning of the time range to query.
+	// The start time.
 	//
 	// example:
 	//
 	// 2024-11-21T16:10:45Z
 	GmtStart *string `json:"GmtStart,omitempty" xml:"GmtStart,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -68,7 +70,7 @@ type ListChannelAlertsRequest struct {
 	//
 	// acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The sorting order by modification time. Valid values: asc and desc.
+	// Sorts the results by modification time.
 	//
 	// example:
 	//

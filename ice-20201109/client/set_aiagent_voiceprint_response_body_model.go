@@ -22,7 +22,7 @@ type SetAIAgentVoiceprintResponseBody struct {
 	//
 	// 550e8400********55440000
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the registered voiceprint.
+	// The voiceprint ID registered by the user.
 	//
 	// example:
 	//

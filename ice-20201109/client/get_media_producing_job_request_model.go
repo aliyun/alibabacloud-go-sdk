@@ -14,7 +14,7 @@ type iGetMediaProducingJobRequest interface {
 }
 
 type GetMediaProducingJobRequest struct {
-	// The ID of the media producing job.
+	// The ID of the video editing and producing job.
 	//
 	// example:
 	//

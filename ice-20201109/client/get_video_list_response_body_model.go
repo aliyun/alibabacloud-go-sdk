@@ -22,13 +22,13 @@ type iGetVideoListResponseBody interface {
 }
 
 type GetVideoListResponseBody struct {
-	// The status code returned.
+	// The return code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The information about the audio and video files.
+	// The list of media asset information.
 	MediaList []*GetVideoListResponseBodyMediaList `json:"MediaList,omitempty" xml:"MediaList,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -38,15 +38,15 @@ type GetVideoListResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: The request is successful.
 	//
-	// - false
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of audio and video files that meet the conditions.
+	// The total number of media assets that meet the filter conditions.
 	//
 	// example:
 	//
@@ -121,37 +121,37 @@ func (s *GetVideoListResponseBody) Validate() error {
 }
 
 type GetVideoListResponseBodyMediaList struct {
-	// The ID of the application. Default value: app-1000000.
+	// The application ID. Default value: app-1000000.
 	//
 	// example:
 	//
 	// app-1000000
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The ID of the category.
+	// The category ID.
 	//
 	// example:
 	//
 	// 3679
 	CateId *int64 `json:"CateId,omitempty" xml:"CateId,omitempty"`
-	// The name of the category.
+	// The category name.
 	//
 	// example:
 	//
-	// Category1
+	// Cate1
 	CateName *string `json:"CateName,omitempty" xml:"CateName,omitempty"`
-	// The URL of the thumbnail.
+	// The URL of the cover image.
 	//
 	// example:
 	//
 	// http://example.aliyundoc.com/snapshot/****.jpg?auth_key=1498476426-0-0-f00b9455c49a423ce69cf4e27333****
 	CoverUrl *string `json:"CoverUrl,omitempty" xml:"CoverUrl,omitempty"`
-	// The time when the audio or video file was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2017-11-14T09:15:50Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The description of the audio or video file.
+	// The description.
 	//
 	// example:
 	//
@@ -163,13 +163,13 @@ type GetVideoListResponseBodyMediaList struct {
 	//
 	// 135.6
 	Duration *float32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The ID of the audio or video file.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// 1c6ce34007d571ed94667630a6bc****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The time when the audio or video file was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
@@ -183,53 +183,29 @@ type GetVideoListResponseBodyMediaList struct {
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
 	// The array of video snapshot URLs.
 	Snapshots []*string `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
-	// The status of the video.
-	//
-	// Valid values:
-	//
-	// - PrepareFail: The file is abnormal.
-	//
-	// - UploadFail: The video failed to be uploaded.
-	//
-	// - UploadSucc: The video is uploaded.
-	//
-	// - Transcoding: The video is being transcoded.
-	//
-	// - TranscodeFail: The video failed to be transcoded.
-	//
-	// - ProduceFail: The video failed to be produced.
-	//
-	// - Normal: The video is normal.
-	//
-	// - Uploading: The video is being uploaded.
-	//
-	// - Preparing: The file is being generated.
-	//
-	// - Blocked: The video is blocked.
-	//
-	// - checking: The video is being reviewed.
+	// The video status.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The storage address.
+	// The storage location.
 	//
 	// example:
 	//
 	// out-****.oss-cn-shanghai.aliyuncs.com
 	StorageLocation *string `json:"StorageLocation,omitempty" xml:"StorageLocation,omitempty"`
-	// The tags of the audio or video file.
+	// The list of tags.
 	//
 	// example:
 	//
-	// Tag 1, Tag 2
+	// Tag1, Tag2
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The title of the audio or video file.
+	// The title.
 	//
 	// example:
 	//
-	// The best music player ever
+	// The greatest music player in history
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

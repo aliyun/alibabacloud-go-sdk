@@ -14,15 +14,7 @@ type iListPipelinesRequest interface {
 }
 
 type ListPipelinesRequest struct {
-	// The type of the MPS queue.
-	//
-	// Valid values:
-	//
-	// - Boost: MPS queue with transcoding speed boosted.
-	//
-	// - Standard: standard MPS queue.
-	//
-	// - NarrowBandHDV2: MPS queue that supports Narrowband HD 2.0.
+	// The pipeline type.
 	//
 	// example:
 	//

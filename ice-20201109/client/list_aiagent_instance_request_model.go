@@ -30,7 +30,7 @@ type ListAIAgentInstanceRequest struct {
 	//
 	// 39f8e0bc005e4f309379701645f4***
 	AIAgentId *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
-	// The end time of the query in ISO 8601 format. No default value.
+	// The end time of the query in ISO 8601 format. Default value: none.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListAIAgentInstanceRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start time of the query in ISO 8601 format. No default value.
+	// The start time of the query in ISO 8601 format. Default value: none.
 	//
 	// example:
 	//

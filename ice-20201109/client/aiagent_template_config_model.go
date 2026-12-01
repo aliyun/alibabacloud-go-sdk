@@ -18,11 +18,11 @@ type iAIAgentTemplateConfig interface {
 }
 
 type AIAgentTemplateConfig struct {
-	// 3D avatar parameters.
+	// The 3D digital human parameters.
 	AvatarChat3D *AIAgentTemplateConfigAvatarChat3D `json:"AvatarChat3D,omitempty" xml:"AvatarChat3D,omitempty" type:"Struct"`
-	// Vision agent parameters.
+	// The visual agent parameters.
 	VisionChat *AIAgentTemplateConfigVisionChat `json:"VisionChat,omitempty" xml:"VisionChat,omitempty" type:"Struct"`
-	// Voice chat parameters.
+	// The voice call parameters.
 	VoiceChat *AIAgentTemplateConfigVoiceChat `json:"VoiceChat,omitempty" xml:"VoiceChat,omitempty" type:"Struct"`
 }
 
@@ -81,164 +81,173 @@ func (s *AIAgentTemplateConfig) Validate() error {
 }
 
 type AIAgentTemplateConfigAvatarChat3D struct {
-	// A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+	// The ASR hot word list. The hot word list supports a maximum of 128 words.
 	AsrHotWords []*string `json:"AsrHotWords,omitempty" xml:"AsrHotWords,omitempty" type:"Repeated"`
-	// The language ID for Automatic Speech Recognition (ASR). Possible values:
+	// The ASR language ID.
 	//
-	// - `zh_mandarin`: Chinese
+	// Valid values:
 	//
-	// - `en`: English
+	// - zh_mandarin: Chinese.
 	//
-	// - `zh_en`: Chinese-English
+	// - en: English.
 	//
-	// - `es`: Spanish
+	// - zh_en: Mixed Chinese and English.
 	//
-	// - `jp`: Japanese
+	// - es: Spanish.
+	//
+	// - jp: Japanese.
 	//
 	// example:
 	//
 	// zh_mandarin
 	AsrLanguageId *string `json:"AsrLanguageId,omitempty" xml:"AsrLanguageId,omitempty"`
-	// The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+	// The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
 	//
 	// example:
 	//
 	// 400
 	AsrMaxSilence *int32 `json:"AsrMaxSilence,omitempty" xml:"AsrMaxSilence,omitempty"`
-	// The ID of the avatar model.
+	// The ID of the digital human model.
 	//
 	// example:
 	//
 	// 1231
 	AvatarId *string `json:"AvatarId,omitempty" xml:"AvatarId,omitempty"`
-	// Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+	// The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
 	//
 	// example:
 	//
 	// {}
 	BailianAppParams *string `json:"BailianAppParams,omitempty" xml:"BailianAppParams,omitempty"`
-	CharBreak        *bool   `json:"CharBreak,omitempty" xml:"CharBreak,omitempty"`
-	// Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+	// Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
+	//
+	// example:
+	//
+	// true
+	CharBreak *bool `json:"CharBreak,omitempty" xml:"CharBreak,omitempty"`
+	// Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableIntelligentSegment *bool `json:"EnableIntelligentSegment,omitempty" xml:"EnableIntelligentSegment,omitempty"`
-	// Specifies whether to enable Push-to-Talk mode. Default: `false`.
+	// Specifies whether to enable the push-to-talk mode. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnablePushToTalk *bool `json:"EnablePushToTalk,omitempty" xml:"EnablePushToTalk,omitempty"`
-	// Specifies whether to enable voice interruption. Default: `true`.
+	// Specifies whether to support voice interruption. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableVoiceInterrupt *bool `json:"EnableVoiceInterrupt,omitempty" xml:"EnableVoiceInterrupt,omitempty"`
-	// Specifies whether to enable graceful shutdown. Default: `false`.
+	// Specifies whether to enable graceful shutdown. Default value: false.
 	//
-	// - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+	// - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
 	//
 	// example:
 	//
 	// false
 	GracefulShutdown *bool `json:"GracefulShutdown,omitempty" xml:"GracefulShutdown,omitempty"`
-	// The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+	// The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
 	//
 	// example:
 	//
-	// 早上好，我的朋友！
+	// Good morning, my friend!
 	Greeting *string `json:"Greeting,omitempty" xml:"Greeting,omitempty"`
-	// A list of specific words or phrases that trigger a conversation interruption.
+	// The list of specific words or phrases that trigger conversation interruption.
 	InterruptWords []*string `json:"InterruptWords,omitempty" xml:"InterruptWords,omitempty" type:"Repeated"`
-	// The LLM/MLLM conversation history.
+	// The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
 	LlmHistory []*AIAgentTemplateConfigAvatarChat3DLlmHistory `json:"LlmHistory,omitempty" xml:"LlmHistory,omitempty" type:"Repeated"`
-	// The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+	// The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	LlmHistoryLimit *int32 `json:"LlmHistoryLimit,omitempty" xml:"LlmHistoryLimit,omitempty"`
-	// The system prompt for the LLM, applied when the call starts.
+	// The system prompt for the LLM after the call starts.
 	//
 	// example:
 	//
-	// 你是一位友好且乐于助人的助手，专注于为用户提供准确的信息和建议。
+	// You are a friendly and helpful assistant, focused on providing users with accurate information and advice.
 	LlmSystemPrompt *string `json:"LlmSystemPrompt,omitempty" xml:"LlmSystemPrompt,omitempty"`
-	// The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+	// The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
 	//
 	// example:
 	//
 	// 600
 	MaxIdleTime *int32 `json:"MaxIdleTime,omitempty" xml:"MaxIdleTime,omitempty"`
-	// Specifies whether to use voiceprint recognition. Default: `false`.
+	// Specifies whether to enable voiceprint recognition. Default value: false.
 	//
 	// example:
 	//
 	// false
 	UseVoiceprint *bool `json:"UseVoiceprint,omitempty" xml:"UseVoiceprint,omitempty"`
-	// The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+	// The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
 	//
 	// example:
 	//
 	// 5
 	UserOfflineTimeout *int32 `json:"UserOfflineTimeout,omitempty" xml:"UserOfflineTimeout,omitempty"`
-	// The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+	// The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
 	//
 	// example:
 	//
 	// 60
 	UserOnlineTimeout *int32 `json:"UserOnlineTimeout,omitempty" xml:"UserOnlineTimeout,omitempty"`
-	// The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+	// The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
 	//
-	// - `0`: Disables VAD.
+	// - 0: Disables the VAD feature.
 	//
-	// - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
+	// - 1 to 10: A higher value indicates that it is more difficult to interrupt.
 	//
-	// - `11`: Offers lower audio distortion and stronger resistance to interference.
+	// - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
 	//
 	// example:
 	//
 	// 0
 	VadLevel *int32 `json:"VadLevel,omitempty" xml:"VadLevel,omitempty"`
-	// The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+	// The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
 	//
 	// example:
 	//
 	// zhixiaoxia
 	VoiceId *string `json:"VoiceId,omitempty" xml:"VoiceId,omitempty"`
-	// A list of available voices.
+	// The list of available voices.
 	VoiceIdList []*string `json:"VoiceIdList,omitempty" xml:"VoiceIdList,omitempty" type:"Repeated"`
-	// The unique ID for voiceprint recognition. Default: not specified.
+	// The unique identity ID for voiceprint recognition. Default value: none.
 	//
 	// example:
 	//
 	// uniqueId
 	VoiceprintId *string `json:"VoiceprintId,omitempty" xml:"VoiceprintId,omitempty"`
-	// The speaking volume of the agent.
+	// The volume of the agent\"s speech.
 	//
-	// - If omitted, the system uses adaptive volume mode.
+	// - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
 	//
-	// - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\	- (`volume`/100). For example:
+	// - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
 	//
-	// 1. If `volume` is `0`, the output is silent.
+	// 1. If volume is set to 0, the output volume is 0.
 	//
-	// 2. If `volume` is `100`, the output volume is the original volume.
 	//
-	// 3. If `volume` is `200`, the output volume is twice the original volume.
+	//
+	// 2. If volume is set to 100, the output volume is the original volume.
+	//
+	// 3. If volume is set to 200, the output volume is twice the original volume.
 	//
 	// example:
 	//
 	// 100
 	Volume *int64 `json:"Volume,omitempty" xml:"Volume,omitempty"`
-	// An initial user query that the agent addresses immediately when the call starts.
+	// The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
 	//
 	// example:
 	//
-	// 今天天气怎么样？
+	// How’s the weather today?
 	WakeUpQuery *string `json:"WakeUpQuery,omitempty" xml:"WakeUpQuery,omitempty"`
-	// Workflow override parameters. Default: empty.
+	// The workflow override parameters. Default value: none.
 	//
 	// example:
 	//
@@ -502,25 +511,25 @@ func (s *AIAgentTemplateConfigAvatarChat3D) Validate() error {
 }
 
 type AIAgentTemplateConfigAvatarChat3DLlmHistory struct {
-	// The text content of the message.
+	// The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
 	//
 	// example:
 	//
-	// 你好
+	// hello
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The role of the conversation participant. Valid values:
 	//
-	// - `user`: The user.
+	// - user: User.
 	//
-	// - `assistant`: The AI assistant.
+	// - assistant: Assistant.
 	//
-	// - `system`: The system.
+	// - system: System.
 	//
-	// - `function`: A function call.
+	// - function: Function.
 	//
-	// - `plugin`: A plugin.
+	// - plugin: Plug-in.
 	//
-	// - `tool`: A tool.
+	// - tool: Tool.
 	//
 	// example:
 	//
@@ -559,158 +568,165 @@ func (s *AIAgentTemplateConfigAvatarChat3DLlmHistory) Validate() error {
 }
 
 type AIAgentTemplateConfigVisionChat struct {
-	// A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+	// The ASR hot word list. The hot word list supports a maximum of 128 words.
 	AsrHotWords []*string `json:"AsrHotWords,omitempty" xml:"AsrHotWords,omitempty" type:"Repeated"`
-	// The language ID for Automatic Speech Recognition (ASR). Possible values:
+	// The ASR language ID.
 	//
-	// - `zh_mandarin`: Chinese
+	// Valid values:
 	//
-	// - `en`: English
+	// - zh_mandarin: Chinese.
 	//
-	// - `zh_en`: Chinese-English
+	// - en: English.
 	//
-	// - `es`: Spanish
+	// - zh_en: Mixed Chinese and English.
 	//
-	// - `jp`: Japanese
+	// - es: Spanish.
+	//
+	// - jp: Japanese.
 	//
 	// example:
 	//
 	// zh_mandarin
 	AsrLanguageId *string `json:"AsrLanguageId,omitempty" xml:"AsrLanguageId,omitempty"`
-	// The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+	// The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
 	//
 	// example:
 	//
 	// 400
 	AsrMaxSilence *int32 `json:"AsrMaxSilence,omitempty" xml:"AsrMaxSilence,omitempty"`
-	// Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+	// The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
 	//
 	// example:
 	//
 	// {}
 	BailianAppParams *string `json:"BailianAppParams,omitempty" xml:"BailianAppParams,omitempty"`
-	CharBreak        *bool   `json:"CharBreak,omitempty" xml:"CharBreak,omitempty"`
-	// Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+	// Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
+	//
+	// example:
+	//
+	// true
+	CharBreak *bool `json:"CharBreak,omitempty" xml:"CharBreak,omitempty"`
+	// Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableIntelligentSegment *bool `json:"EnableIntelligentSegment,omitempty" xml:"EnableIntelligentSegment,omitempty"`
-	// Specifies whether to enable Push-to-Talk mode. Default: `false`.
+	// Specifies whether to enable the push-to-talk mode. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnablePushToTalk *bool `json:"EnablePushToTalk,omitempty" xml:"EnablePushToTalk,omitempty"`
-	// Specifies whether to enable voice interruption. Default: `true`.
+	// Specifies whether to support voice interruption. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableVoiceInterrupt *bool `json:"EnableVoiceInterrupt,omitempty" xml:"EnableVoiceInterrupt,omitempty"`
-	// Specifies whether to enable graceful shutdown. Default: `false`.
+	// Specifies whether to enable graceful shutdown. Default value: false.
 	//
-	// - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+	// Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
 	//
 	// example:
 	//
 	// false
 	GracefulShutdown *bool `json:"GracefulShutdown,omitempty" xml:"GracefulShutdown,omitempty"`
-	// The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+	// The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
 	//
 	// example:
 	//
-	// 早上好，我的朋友！
+	// Good morning, my friend!
 	Greeting *string `json:"Greeting,omitempty" xml:"Greeting,omitempty"`
-	// A list of specific words or phrases that trigger a conversation interruption.
+	// The list of specific words or phrases that trigger conversation interruption.
 	InterruptWords []*string `json:"InterruptWords,omitempty" xml:"InterruptWords,omitempty" type:"Repeated"`
-	// The LLM/MLLM conversation history.
+	// The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
 	LlmHistory []*AIAgentTemplateConfigVisionChatLlmHistory `json:"LlmHistory,omitempty" xml:"LlmHistory,omitempty" type:"Repeated"`
-	// The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+	// The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	LlmHistoryLimit *int32 `json:"LlmHistoryLimit,omitempty" xml:"LlmHistoryLimit,omitempty"`
-	// The system prompt for the LLM, applied when the call starts.
+	// The system prompt for the LLM after the call starts.
 	//
 	// example:
 	//
-	// 你是一位友好且乐于助人的助手，专注于为用户提供准确的信息和建议。
+	// You are a friendly and helpful assistant, focused on providing users with accurate information and advice.
 	LlmSystemPrompt *string `json:"LlmSystemPrompt,omitempty" xml:"LlmSystemPrompt,omitempty"`
-	// The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+	// The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
 	//
 	// example:
 	//
 	// 600
 	MaxIdleTime *int32 `json:"MaxIdleTime,omitempty" xml:"MaxIdleTime,omitempty"`
-	// Specifies whether to use voiceprint recognition. Default: `false`.
+	// Specifies whether to enable voiceprint recognition. Default value: false.
 	//
 	// example:
 	//
 	// false
 	UseVoiceprint *bool `json:"UseVoiceprint,omitempty" xml:"UseVoiceprint,omitempty"`
-	// The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+	// The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
 	//
 	// example:
 	//
 	// 5
 	UserOfflineTimeout *int32 `json:"UserOfflineTimeout,omitempty" xml:"UserOfflineTimeout,omitempty"`
-	// The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+	// The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
 	//
 	// example:
 	//
 	// 60
 	UserOnlineTimeout *int32 `json:"UserOnlineTimeout,omitempty" xml:"UserOnlineTimeout,omitempty"`
-	// The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+	// The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
 	//
-	// - `0`: Disables VAD.
+	// - 0: Disables the VAD feature.
 	//
-	// - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
+	// - 1 to 10: A higher value indicates that it is more difficult to interrupt.
 	//
-	// - `11`: Offers lower audio distortion and stronger resistance to interference.
+	// - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
 	//
 	// example:
 	//
 	// 0
 	VadLevel *int32 `json:"VadLevel,omitempty" xml:"VadLevel,omitempty"`
-	// The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+	// The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
 	//
 	// example:
 	//
 	// zhixiaoxia
 	VoiceId *string `json:"VoiceId,omitempty" xml:"VoiceId,omitempty"`
-	// A list of available voices.
+	// The list of available voices.
 	VoiceIdList []*string `json:"VoiceIdList,omitempty" xml:"VoiceIdList,omitempty" type:"Repeated"`
-	// The unique ID for voiceprint recognition. Default: not specified.
+	// The unique identity ID for voiceprint recognition. Default value: none.
 	//
 	// example:
 	//
 	// uniqueId
 	VoiceprintId *string `json:"VoiceprintId,omitempty" xml:"VoiceprintId,omitempty"`
-	// The speaking volume of the agent.
+	// The volume of the agent\"s speech.
 	//
-	// - If omitted, the system uses adaptive volume mode.
+	// If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
 	//
-	// - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\	- (`volume`/100). For example:
+	// If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
 	//
-	// 1. If `volume` is `0`, the output is silent.
+	// If volume is set to 0, the output volume is 0.
 	//
-	// 2. If `volume` is `100`, the output volume is the original volume.
+	// If volume is set to 100, the output volume is the original volume.
 	//
-	// 3. If `volume` is `200`, the output volume is twice the original volume.
+	// If volume is set to 200, the output volume is twice the original volume.
 	//
 	// example:
 	//
 	// 100
 	Volume *int64 `json:"Volume,omitempty" xml:"Volume,omitempty"`
-	// An initial user query that the agent addresses immediately when the call starts.
+	// The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
 	//
 	// example:
 	//
-	// 今天天气怎么样？
+	// How’s the weather today?
 	WakeUpQuery *string `json:"WakeUpQuery,omitempty" xml:"WakeUpQuery,omitempty"`
-	// Workflow override parameters. Default: empty.
+	// The workflow override parameters. Default value: none.
 	//
 	// example:
 	//
@@ -965,25 +981,25 @@ func (s *AIAgentTemplateConfigVisionChat) Validate() error {
 }
 
 type AIAgentTemplateConfigVisionChatLlmHistory struct {
-	// The text content of the message.
+	// The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
 	//
 	// example:
 	//
-	// 你好
+	// hello
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The role of the conversation participant. Valid values:
 	//
-	// - `user`: The user.
+	// - user: User.
 	//
-	// - `assistant`: The AI assistant.
+	// - assistant: Assistant.
 	//
-	// - `system`: The system.
+	// - system: System.
 	//
-	// - `function`: A function call.
+	// - function: Function.
 	//
-	// - `plugin`: A plugin.
+	// - plugin: Plug-in.
 	//
-	// - `tool`: A tool.
+	// - tool: Tool.
 	//
 	// example:
 	//
@@ -1022,172 +1038,179 @@ func (s *AIAgentTemplateConfigVisionChatLlmHistory) Validate() error {
 }
 
 type AIAgentTemplateConfigVoiceChat struct {
-	// A list of hot words to improve ASR accuracy. A maximum of 128 words is supported.
+	// The ASR hot word list. The hot word list supports a maximum of 128 words.
 	AsrHotWords []*string `json:"AsrHotWords,omitempty" xml:"AsrHotWords,omitempty" type:"Repeated"`
-	// The language ID for Automatic Speech Recognition (ASR).
+	// The ASR language ID.
 	//
-	// Possible values:
+	// Valid values:
 	//
-	// - `zh_mandarin`: Chinese
+	// - zh_mandarin: Chinese.
 	//
-	// - `en`: English
+	// - en: English.
 	//
-	// - `zh_en`: Chinese-English
+	// - zh_en: Mixed Chinese and English.
 	//
-	// - `es`: Spanish
+	// - es: Spanish.
 	//
-	// - `jp`: Japanese
+	// - jp: Japanese.
 	//
 	// example:
 	//
 	// zh_mandarin
 	AsrLanguageId *string `json:"AsrLanguageId,omitempty" xml:"AsrLanguageId,omitempty"`
-	// The maximum duration of silence in milliseconds before a sentence break is detected. Range: 200 to 1,200. Default: 400.
+	// The speech segmentation detection threshold. Silence that exceeds this threshold is treated as a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
 	//
 	// example:
 	//
 	// 400
 	AsrMaxSilence *int32 `json:"AsrMaxSilence,omitempty" xml:"AsrMaxSilence,omitempty"`
-	// The URL of the agent\\"s avatar for voice chat. Default: none.
+	// The avatar URL of the agent for voice calls. Default value: none.
 	//
 	// example:
 	//
 	// http://example.com/a.jpg
 	AvatarUrl *string `json:"AvatarUrl,omitempty" xml:"AvatarUrl,omitempty"`
-	// The type of the agent\\"s avatar URL. Default: none.
+	// The type of the avatar URL for the agent. Default value: none.
 	//
 	// example:
 	//
 	// USER
 	AvatarUrlType *string `json:"AvatarUrlType,omitempty" xml:"AvatarUrlType,omitempty"`
-	// Parameters for Alibaba Cloud Bailian. For details, see [Bailian App Params](https://help.aliyun.com/document_detail/2858132.html).
+	// The parameters for Alibaba Cloud Model Studio Application Center. For the parameter format, refer to [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html).
 	//
 	// example:
 	//
 	// {}
 	BailianAppParams *string `json:"BailianAppParams,omitempty" xml:"BailianAppParams,omitempty"`
-	CharBreak        *bool   `json:"CharBreak,omitempty" xml:"CharBreak,omitempty"`
-	// Specifies whether to enable intelligent segmentation. If enabled, this feature intelligently merges pauses in a user\\"s speech into a single, complete sentence. Default: `true`.
+	// Specifies whether to enable the single-character interruption filtering policy. Default value: `true`.
+	//
+	// example:
+	//
+	// true
+	CharBreak *bool `json:"CharBreak,omitempty" xml:"CharBreak,omitempty"`
+	// Specifies whether to enable intelligent segmentation. After this feature is enabled, sentence breaks in user speech are intelligently merged into a single sentence. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableIntelligentSegment *bool `json:"EnableIntelligentSegment,omitempty" xml:"EnableIntelligentSegment,omitempty"`
-	// Specifies whether to enable Push-to-Talk mode. Default: `false`.
+	// Specifies whether to enable the push-to-talk mode. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnablePushToTalk *bool `json:"EnablePushToTalk,omitempty" xml:"EnablePushToTalk,omitempty"`
-	// Specifies whether to enable voice interruption. Default: `true`.
+	// Specifies whether to support voice interruption. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableVoiceInterrupt *bool `json:"EnableVoiceInterrupt,omitempty" xml:"EnableVoiceInterrupt,omitempty"`
-	// Specifies whether to enable graceful shutdown. Default: `false`.
+	// Specifies whether to enable graceful shutdown. Default value: false.
 	//
-	// - If enabled, the agent finishes its current speech (up to 10 seconds) before stopping.
+	// - Graceful shutdown: When the agent is stopped, it finishes broadcasting the current speech before stopping, with a maximum broadcast time of 10 seconds.
 	//
 	// example:
 	//
 	// false
 	GracefulShutdown *bool `json:"GracefulShutdown,omitempty" xml:"GracefulShutdown,omitempty"`
-	// The greeting message delivered when a user joins the session. If this parameter is omitted, the greeting configured in the agent template is used. Maximum length: 128 characters.
+	// The greeting message, which takes effect when joining the session. If left empty, the greeting configured in the agent template is used. Maximum length: 128 characters.
 	//
 	// example:
 	//
-	// 早上好，我的朋友
+	// Good morning, my friend
 	Greeting *string `json:"Greeting,omitempty" xml:"Greeting,omitempty"`
-	// A list of specific words or phrases that trigger a conversation interruption.
+	// The list of specific words or phrases that trigger conversation interruption.
 	InterruptWords []*string `json:"InterruptWords,omitempty" xml:"InterruptWords,omitempty" type:"Repeated"`
-	// The LLM/MLLM conversation history.
+	// The historical conversation context of the LLM or MLLM.
 	LlmHistory []*AIAgentTemplateConfigVoiceChatLlmHistory `json:"LlmHistory,omitempty" xml:"LlmHistory,omitempty" type:"Repeated"`
-	// The maximum number of conversation turns to retain in the LLM/MLLM history. Default: 10.
+	// The maximum number of retained rounds for the LLM or MLLM historical conversation context. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	LlmHistoryLimit *int32 `json:"LlmHistoryLimit,omitempty" xml:"LlmHistoryLimit,omitempty"`
-	// The system prompt for the LLM, applied when the call starts.
+	// The system prompt for the LLM after the call starts.
 	//
 	// example:
 	//
-	// 你是一位友好且乐于助人的助手，专注于为用户提供准确的信息和建议。
+	// You are a friendly and helpful assistant, focused on providing users with accurate information and advice.
 	LlmSystemPrompt *string `json:"LlmSystemPrompt,omitempty" xml:"LlmSystemPrompt,omitempty"`
-	// The maximum idle time in seconds with no interaction before the agent goes offline. Default: 600.
+	// The maximum waiting time without interaction with the agent. If this timeout is reached, the agent goes offline. Unit: seconds. Default value: 600.
 	//
 	// example:
 	//
 	// 600
 	MaxIdleTime *int32 `json:"MaxIdleTime,omitempty" xml:"MaxIdleTime,omitempty"`
-	// Specifies whether to use voiceprint recognition. Default: `false`.
+	// Specifies whether to enable voiceprint recognition. Default value: false.
 	//
 	// example:
 	//
 	// false
 	UseVoiceprint *bool `json:"UseVoiceprint,omitempty" xml:"UseVoiceprint,omitempty"`
-	// The time in seconds that the agent waits after a user leaves before closing the task. Default: 5.
+	// The timeout period for the agent to close the task after the user leaves the session. Unit: seconds. Default value: 5.
 	//
 	// example:
 	//
 	// 5
 	UserOfflineTimeout *int32 `json:"UserOfflineTimeout,omitempty" xml:"UserOfflineTimeout,omitempty"`
-	// The time in seconds that the agent waits for a user to join before closing the task. Default: 60.
+	// The timeout period for the agent to close the task if the user does not join the session. Unit: seconds. Default value: 60.
 	//
 	// example:
 	//
 	// 60
 	UserOnlineTimeout *int32 `json:"UserOnlineTimeout,omitempty" xml:"UserOnlineTimeout,omitempty"`
-	// The interruption sensitivity threshold. A higher value makes it more difficult to interrupt the agent. Range: 0 to 11. Default: 11.
+	// The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
 	//
-	// - `0`: Disables Voice Activity Detection (VAD).
+	// - 0: Disables the VAD feature.
 	//
-	// - `1` to `10`: A higher value makes it more difficult to interrupt the agent.
+	// - 1 to 10: A higher value indicates that it is more difficult to interrupt.
 	//
-	// - `11`: Offers lower audio distortion and stronger resistance to interference.
+	// - 11: Significantly different from previous values, featuring lower speech damage in pre-processing and stronger anti-interference capabilities.
 	//
 	// example:
 	//
 	// 11
 	VadLevel *int32 `json:"VadLevel,omitempty" xml:"VadLevel,omitempty"`
-	// The ID of the Text-to-Speech (TTS) voice. Changes take effect on the next utterance. If omitted, the default voice from the agent template is used. This parameter applies only to preset TTS voices. Maximum length: 64 characters. For available values, see [Intelligent voice effect samples](https://help.aliyun.com/document_detail/449563.html).
+	// The voice ID, which takes effect on the next sentence after modification. If left empty, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
 	//
 	// example:
 	//
 	// zhixiaoxia
 	VoiceId *string `json:"VoiceId,omitempty" xml:"VoiceId,omitempty"`
-	// A list of available voices.
+	// The list of available voices.
 	VoiceIdList []*string `json:"VoiceIdList,omitempty" xml:"VoiceIdList,omitempty" type:"Repeated"`
-	// The unique ID for voiceprint recognition. Default: not specified.
+	// The unique identity ID for voiceprint recognition. Default value: none.
 	//
 	// example:
 	//
 	// uniqueId
 	VoiceprintId *string `json:"VoiceprintId,omitempty" xml:"VoiceprintId,omitempty"`
-	// The speaking volume of the agent.
+	// The volume of the agent\"s speech.
 	//
-	// - If omitted, the system uses adaptive volume mode.
+	// - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
 	//
-	// - If specified, the valid range is 0 to 400. The output volume is calculated as: `Output Volume in Workflow` \\	- (`volume`/100). For example:
+	// - If specified: Valid values are 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:
 	//
-	// 1. If `volume` is `0`, the output is silent.
+	// 1. If volume is set to 0, the output volume is 0.
 	//
-	// 2. If `volume` is `100`, the output volume is the original volume.
 	//
-	// 3. If `volume` is `200`, the output volume is twice the original volume.
+	//
+	// 2. If volume is set to 100, the output volume is the original volume.
+	//
+	// 3. If volume is set to 200, the output volume is twice the original volume.
 	//
 	// example:
 	//
 	// 100
 	Volume *int64 `json:"Volume,omitempty" xml:"Volume,omitempty"`
-	// An initial user query that the agent addresses immediately when the call starts.
+	// The user instruction before the call starts, which is used for the agent to respond immediately after the call starts.
 	//
 	// example:
 	//
-	// 今天天气怎么样？
+	// How’s the weather today?
 	WakeUpQuery *string `json:"WakeUpQuery,omitempty" xml:"WakeUpQuery,omitempty"`
-	// Workflow override parameters. Default: empty.
+	// The workflow override parameters. Default value: none.
 	//
 	// example:
 	//
@@ -1460,25 +1483,25 @@ func (s *AIAgentTemplateConfigVoiceChat) Validate() error {
 }
 
 type AIAgentTemplateConfigVoiceChatLlmHistory struct {
-	// The text content of the message.
+	// The actual text of the conversation content, which records the specific expression or response of the role in the conversation.
 	//
 	// example:
 	//
-	// 你好
+	// hello
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The role of the conversation participant. Valid values:
 	//
-	// - `user`: The user.
+	// - user: The user.
 	//
-	// - `assistant`: The AI assistant.
+	// - assistant: The assistant.
 	//
-	// - `system`: The system.
+	// - system: The system.
 	//
-	// - `function`: A function call.
+	// - function: The function.
 	//
-	// - `plugin`: A plugin.
+	// - plugin: The plug-in.
 	//
-	// - `tool`: A tool.
+	// - tool: The tool.
 	//
 	// example:
 	//

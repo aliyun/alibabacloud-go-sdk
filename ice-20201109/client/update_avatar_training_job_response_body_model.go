@@ -18,7 +18,7 @@ type iUpdateAvatarTrainingJobResponseBody interface {
 }
 
 type UpdateAvatarTrainingJobResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *UpdateAvatarTrainingJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type UpdateAvatarTrainingJobResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true
+	// - true: The call was successful.
 	//
-	// - false
+	// - false: The call failed.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *UpdateAvatarTrainingJobResponseBody) Validate() error {
 }
 
 type UpdateAvatarTrainingJobResponseBodyData struct {
-	// The ID of the digital human training job.
+	// The ID of the digital human training task.
 	//
 	// example:
 	//

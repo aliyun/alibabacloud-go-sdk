@@ -24,15 +24,15 @@ type iAddEditingProjectMaterialsResponseBody interface {
 type AddEditingProjectMaterialsResponseBody struct {
 	// The materials associated with the live stream.
 	LiveMaterials []*AddEditingProjectMaterialsResponseBodyLiveMaterials `json:"LiveMaterials,omitempty" xml:"LiveMaterials,omitempty" type:"Repeated"`
-	// The collection of eligible media assets.
+	// The collection of qualified media assets.
 	MediaInfos []*AddEditingProjectMaterialsResponseBodyMediaInfos `json:"MediaInfos,omitempty" xml:"MediaInfos,omitempty" type:"Repeated"`
-	// The ID of the online editing project.
+	// The ID of the cloud editing project.
 	//
 	// example:
 	//
 	// *****67ae06542b9b93e0d1c387*****
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The materials associated with the editing project. After a live stream ends, the live editing project is associated with a standard editing project.
+	// The materials associated with the editing project. A live editing project is associated with a common editing project after the live stream ends.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ func (s *AddEditingProjectMaterialsResponseBody) Validate() error {
 }
 
 type AddEditingProjectMaterialsResponseBodyLiveMaterials struct {
-	// The application name of the live stream.
+	// The name of the live streaming application.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type AddEditingProjectMaterialsResponseBodyLiveMaterials struct {
 	//
 	// rtmp://test.alivecdn.com/testrecord/teststream
 	LiveUrl *string `json:"LiveUrl,omitempty" xml:"LiveUrl,omitempty"`
-	// The stream name of the live stream.
+	// The name of the live stream.
 	//
 	// example:
 	//
@@ -199,9 +199,9 @@ func (s *AddEditingProjectMaterialsResponseBodyLiveMaterials) Validate() error {
 type AddEditingProjectMaterialsResponseBodyMediaInfos struct {
 	// FileInfos
 	FileInfoList []*AddEditingProjectMaterialsResponseBodyMediaInfosFileInfoList `json:"FileInfoList,omitempty" xml:"FileInfoList,omitempty" type:"Repeated"`
-	// The basic information about the media asset.
+	// The basic information of the media asset.
 	MediaBasicInfo *AddEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo `json:"MediaBasicInfo,omitempty" xml:"MediaBasicInfo,omitempty" type:"Struct"`
-	// The media asset ID.
+	// The ID of the media asset.
 	//
 	// example:
 	//
@@ -263,7 +263,7 @@ func (s *AddEditingProjectMaterialsResponseBodyMediaInfos) Validate() error {
 }
 
 type AddEditingProjectMaterialsResponseBodyMediaInfosFileInfoList struct {
-	// The basic file information, including the duration and size.
+	// The basic information of the file, including the duration and size.
 	FileBasicInfo *AddEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 }
 
@@ -306,35 +306,35 @@ type AddEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo s
 	//
 	// 216.206667
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The file name.
+	// The name of the file.
 	//
 	// example:
 	//
 	// example.mp4
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file size, in bytes.
+	// The size of the file in bytes.
 	//
 	// example:
 	//
 	// 30611502
 	FileSize *string `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// The file status.
+	// The status of the file. Valid values:
 	//
-	// - Uploading
+	// - Uploading: uploading
 	//
-	// - Normal
+	// - Normal: normal
 	//
-	// - UploadFail
+	// - UploadFail: upload failed
 	//
-	// - Disable
+	// - Disable: disabled
 	//
-	// - Deleted
+	// - Deleted: deleted
 	//
 	// example:
 	//
 	// Normal
 	FileStatus *string `json:"FileStatus,omitempty" xml:"FileStatus,omitempty"`
-	// The file type.
+	// The type of the file.
 	//
 	// example:
 	//
@@ -346,7 +346,7 @@ type AddEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo s
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The container format.
+	// The encapsulation format.
 	//
 	// example:
 	//
@@ -496,37 +496,37 @@ type AddEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// audio
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The cover URL.
+	// The URL of the cover image.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The time when the media asset was created.
+	// The time when the media asset was created. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-23T03:32:59Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the media asset was deleted.
+	// The time when the media asset was deleted. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-23T03:32:59Z
 	DeletedTime *string `json:"DeletedTime,omitempty" xml:"DeletedTime,omitempty"`
-	// The content description.
+	// The description.
 	//
 	// example:
 	//
 	// sample_description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The address of the media asset to be registered in the corresponding system.
+	// The URL of the media asset to be registered in the corresponding system.
 	//
 	// example:
 	//
 	// http://bucket.oss-cn-shanghai.aliyuncs.com/file.mp4
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// The media asset ID.
+	// The ID of the media asset.
 	//
 	// example:
 	//
@@ -544,7 +544,7 @@ type AddEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// Video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was last modified.
+	// The time when the media asset was modified. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -568,15 +568,15 @@ type AddEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// http://outin-example.oss-cn-shanghai.aliyuncs.com/test.png?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	SpriteImages *string `json:"SpriteImages,omitempty" xml:"SpriteImages,omitempty"`
-	// The media asset status.
+	// The status of the media asset. Valid values:
 	//
-	// - Init
+	// - Init: initialized
 	//
-	// - Preparing
+	// - Preparing: preparing
 	//
-	// - PrepareFail
+	// - PrepareFail: preparation failed
 	//
-	// - Normal
+	// - Normal: normal
 	//
 	// example:
 	//

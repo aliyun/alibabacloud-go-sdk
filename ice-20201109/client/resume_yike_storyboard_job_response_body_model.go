@@ -16,13 +16,13 @@ type iResumeYikeStoryboardJobResponseBody interface {
 }
 
 type ResumeYikeStoryboardJobResponseBody struct {
-	// The ID of the storyboard job. This ID is returned in the response when you submit the job.
+	// The task ID. You can obtain it from the response parameters returned when you submit a storyboard generation task.
 	//
 	// example:
 	//
 	// ****a046-263c-3560-978a-fb287782****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

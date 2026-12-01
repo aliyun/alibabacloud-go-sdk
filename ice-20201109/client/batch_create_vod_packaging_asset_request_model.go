@@ -16,9 +16,9 @@ type iBatchCreateVodPackagingAssetRequest interface {
 }
 
 type BatchCreateVodPackagingAssetRequest struct {
-	// The assets that you want to ingest.
+	// The list of VOD packaging asset configurations.
 	Assets []*BatchCreateVodPackagingAssetRequestAssets `json:"Assets,omitempty" xml:"Assets,omitempty" type:"Repeated"`
-	// The name of the packaging group.
+	// The name of the VOD packaging group.
 	//
 	// example:
 	//
@@ -66,19 +66,19 @@ func (s *BatchCreateVodPackagingAssetRequest) Validate() error {
 }
 
 type BatchCreateVodPackagingAssetRequestAssets struct {
-	// The name of the asset. The name must be unique and can be up to 128 characters in length. Letters, digits, underscores (_), and hyphens (-) are supported.
+	// The name of the asset. It must be unique per user and can be up to 128 characters in length. The value must match the regular expression [A-Za-z0-9_-]+.
 	//
 	// example:
 	//
 	// 30min_movie
 	AssetName *string `json:"AssetName,omitempty" xml:"AssetName,omitempty"`
-	// The content ID in the digital rights management (DRM) system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported.
+	// The content ID in the digital rights management (DRM) system. It can be up to 256 characters in length and must match the regular expression [A-Za-z0-9_-]+.
 	//
 	// example:
 	//
 	// movie
 	ContentId *string `json:"ContentId,omitempty" xml:"ContentId,omitempty"`
-	// The asset input configurations.
+	// The asset input configuration.
 	Input *BatchCreateVodPackagingAssetRequestAssetsInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 }
 
@@ -127,7 +127,7 @@ func (s *BatchCreateVodPackagingAssetRequestAssets) Validate() error {
 }
 
 type BatchCreateVodPackagingAssetRequestAssetsInput struct {
-	// The URL of the media file. You can only specify a M3U8 file stored in Object Storage Service (OSS).
+	// The input media asset. Only Object Storage Service (OSS) paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
 	// The input type. Only OSS is supported.
 	//

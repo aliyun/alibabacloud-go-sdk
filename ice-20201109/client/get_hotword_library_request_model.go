@@ -14,7 +14,7 @@ type iGetHotwordLibraryRequest interface {
 }
 
 type GetHotwordLibraryRequest struct {
-	// The ID of the hotword library.
+	// The hotword library ID.
 	//
 	// This parameter is required.
 	//

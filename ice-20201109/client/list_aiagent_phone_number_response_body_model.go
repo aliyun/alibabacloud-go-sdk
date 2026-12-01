@@ -22,27 +22,27 @@ type iListAIAgentPhoneNumberResponseBody interface {
 }
 
 type ListAIAgentPhoneNumberResponseBody struct {
-	// Array of returned Data.
+	// The returned data array.
 	Data []*ListAIAgentPhoneNumberResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Page number.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// Number of records returned per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// ************16-412C-B127-******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Total number of phone numbers found in the query.
+	// The total number of phone numbers returned.
 	//
 	// example:
 	//
@@ -117,21 +117,21 @@ func (s *ListAIAgentPhoneNumberResponseBody) Validate() error {
 }
 
 type ListAIAgentPhoneNumberResponseBodyData struct {
-	// Phone number.
+	// The phone number.
 	//
 	// example:
 	//
 	// 132*****683
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// Phone number status.
+	// The phone number status. Valid values:
 	//
-	// - 1: "Activation in progress".
+	// - 1: Activation in progress.
 	//
-	// - 2: "Normal".
+	// - 2: Normal.
 	//
-	// - 3: "Deactivation in progress".
+	// - 3: Unregistering.
 	//
-	// - 4: "Deactivated".
+	// - 4: Unregistered.
 	//
 	// example:
 	//

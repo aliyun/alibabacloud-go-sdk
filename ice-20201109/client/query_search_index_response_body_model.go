@@ -26,29 +26,29 @@ type iQuerySearchIndexResponseBody interface {
 }
 
 type QuerySearchIndexResponseBody struct {
-	// The status code returned.
+	// The return code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The state of the index. Valid values:
+	// The index status. Valid values:
 	//
-	// - active: the index is enabled.
+	// - Active: Active.
 	//
-	// - Deactive: the index is not enabled.
+	// - Deactive: Inactive.
 	//
 	// example:
 	//
 	// Active
 	IndexStatus *string `json:"IndexStatus,omitempty" xml:"IndexStatus,omitempty"`
-	// The category of the index. Valid values:
+	// The index type. Valid values:
 	//
-	// - mm: large visual model.
+	// - mm: Large model.
 	//
-	// - face: face recognition.
+	// - face: Face.
 	//
-	// - aiLabel: smart tagging.
+	// - aiLabel: Smart tag.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type QuerySearchIndexResponseBody struct {
 	//
 	// 12
 	MediaTotal *string `json:"MediaTotal,omitempty" xml:"MediaTotal,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -72,11 +72,11 @@ type QuerySearchIndexResponseBody struct {
 	//
 	// test1
 	SearchLibName *string `json:"SearchLibName,omitempty" xml:"SearchLibName,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//

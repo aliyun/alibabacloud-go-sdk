@@ -22,27 +22,27 @@ type iSearchMediaByAILabelResponseBody interface {
 }
 
 type SearchMediaByAILabelResponseBody struct {
-	// The status code returned.
+	// The return code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The media assets that contain the specified content.
+	// The matched media assets.
 	MediaList []*SearchMediaByAILabelResponseBodyMediaList `json:"MediaList,omitempty" xml:"MediaList,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of audio and video files that meet the conditions.
+	// The total number of matched media assets.
 	//
 	// example:
 	//
@@ -117,27 +117,27 @@ func (s *SearchMediaByAILabelResponseBody) Validate() error {
 }
 
 type SearchMediaByAILabelResponseBodyMediaList struct {
-	// The details of the AI job.
+	// The detailed AI information.
 	AiData *SearchMediaByAILabelResponseBodyMediaListAiData `json:"AiData,omitempty" xml:"AiData,omitempty" type:"Struct"`
-	// The ID of the application. Default value: app-1000000.
+	// The application ID. Default value: app-1000000.
 	//
 	// example:
 	//
 	// app-1000000
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The URL of the thumbnail.
+	// The cover URL.
 	//
 	// example:
 	//
 	// http://example.aliyundoc.com/snapshot/****.jpg?auth_key=1498476426-0-0-f00b9455c49a423ce69cf4e27333****
 	CoverUrl *string `json:"CoverUrl,omitempty" xml:"CoverUrl,omitempty"`
-	// The time when the media asset was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2017-11-14T09:15:50Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The description of the media asset.
+	// The description.
 	//
 	// example:
 	//
@@ -149,13 +149,13 @@ type SearchMediaByAILabelResponseBodyMediaList struct {
 	//
 	// 12.2
 	Duration *float32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// 1c6ce34007d571ed94667630a6bc****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The time when the media asset was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The modification time. The format is yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
@@ -169,55 +169,29 @@ type SearchMediaByAILabelResponseBodyMediaList struct {
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
 	// The array of video snapshot URLs.
 	Snapshots []*string `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
-	// The status of the video.
-	//
-	// Valid values:
-	//
-	// - PrepareFail
-	//
-	// - UploadFail
-	//
-	// - Init
-	//
-	// - UploadSucc
-	//
-	// - Transcoding
-	//
-	// - TranscodeFail
-	//
-	// - Deleted
-	//
-	// - Normal
-	//
-	// - Uploading
-	//
-	// - Preparing
-	//
-	// - Blocked
-	//
-	// - Checking
+	// The video status.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The storage address.
+	// The storage location.
 	//
 	// example:
 	//
 	// out-****.oss-cn-shanghai.aliyuncs.com
 	StorageLocation *string `json:"StorageLocation,omitempty" xml:"StorageLocation,omitempty"`
-	// The tags of the media asset.
+	// The list of tags.
 	//
 	// example:
 	//
-	// Tag 1, Tag 2
+	// Tag1, Tag2
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The title of the media asset.
+	// The title.
 	//
 	// example:
 	//
-	// The best music player ever
+	// The greatest music player in history.
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -365,11 +339,11 @@ func (s *SearchMediaByAILabelResponseBodyMediaList) Validate() error {
 }
 
 type SearchMediaByAILabelResponseBodyMediaListAiData struct {
-	// The tags of the AI job.
+	// The list of AI label information.
 	AiLabelInfo []*SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo `json:"AiLabelInfo,omitempty" xml:"AiLabelInfo,omitempty" type:"Repeated"`
-	// The information about audio files.
+	// The list of speech information.
 	AsrInfo []*SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo `json:"AsrInfo,omitempty" xml:"AsrInfo,omitempty" type:"Repeated"`
-	// The information about subtitle files.
+	// The list of subtitle information.
 	OcrInfo []*SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo `json:"OcrInfo,omitempty" xml:"OcrInfo,omitempty" type:"Repeated"`
 }
 
@@ -444,33 +418,33 @@ type SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo struct {
 	//
 	// example:
 	//
-	// Vehicle
+	// Means of transportation
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The ID of the face.
+	// The face ID.
 	//
 	// example:
 	//
 	// 5FE19530C7A422197535FE74F5DB****
 	FaceId *string `json:"FaceId,omitempty" xml:"FaceId,omitempty"`
-	// The ID of the entity.
+	// The entity ID.
 	//
 	// example:
 	//
 	// 103102503**
 	LabelId *string `json:"LabelId,omitempty" xml:"LabelId,omitempty"`
-	// The name of the entity.
+	// The entity name.
 	//
 	// example:
 	//
 	// Car
 	LabelName *string `json:"LabelName,omitempty" xml:"LabelName,omitempty"`
-	// The type of the tag.
+	// The label type.
 	//
 	// example:
 	//
-	// Object
+	// object
 	LabelType *string `json:"LabelType,omitempty" xml:"LabelType,omitempty"`
-	// The information about the clips.
+	// The clip information.
 	Occurrences []*SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences `json:"Occurrences,omitempty" xml:"Occurrences,omitempty" type:"Repeated"`
 	// The source.
 	//
@@ -565,17 +539,17 @@ func (s *SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfo) Validate() 
 }
 
 type SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences struct {
-	// The ID of the clip.
+	// The clip ID.
 	//
 	// example:
 	//
 	// 158730355E4B82257D8AA1583A58****
 	ClipId *string `json:"ClipId,omitempty" xml:"ClipId,omitempty"`
-	// The content of the text.
+	// The text content.
 	//
 	// example:
 	//
-	// Test content
+	// Smart label test
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The fine-grained ID of the entity.
 	//
@@ -595,7 +569,7 @@ type SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences struc
 	//
 	// 1.4
 	From *float64 `json:"From,omitempty" xml:"From,omitempty"`
-	// The image that contains the most face information.
+	// The optimal face image.
 	//
 	// example:
 	//
@@ -607,7 +581,7 @@ type SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences struc
 	//
 	// 0.75287705
 	Score *float64 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The sequence ID of the vector table.
+	// The vector table sequence ID.
 	//
 	// example:
 	//
@@ -619,7 +593,7 @@ type SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences struc
 	//
 	// 2.5
 	To *float64 `json:"To,omitempty" xml:"To,omitempty"`
-	// The tracks.
+	// The track sequence.
 	Tracks []*SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrencesTracks `json:"Tracks,omitempty" xml:"Tracks,omitempty" type:"Repeated"`
 }
 
@@ -735,13 +709,13 @@ func (s *SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrences) 
 }
 
 type SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrencesTracks struct {
-	// The coordinates of the bounding box.
+	// The position coordinates of the bounding box.
 	//
 	// example:
 	//
 	// 468.0;67.0;615.0;267.0
 	Position *string `json:"Position,omitempty" xml:"Position,omitempty"`
-	// The size of the bounding box.
+	// The area of the face bounding box.
 	//
 	// example:
 	//
@@ -795,17 +769,17 @@ func (s *SearchMediaByAILabelResponseBodyMediaListAiDataAiLabelInfoOccurrencesTr
 }
 
 type SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo struct {
-	// The ID of the clip.
+	// The clip ID.
 	//
 	// example:
 	//
 	// 5FE19530C7A422197535FE74F5DB****
 	ClipId *string `json:"ClipId,omitempty" xml:"ClipId,omitempty"`
-	// The content of the audio.
+	// The text content.
 	//
 	// example:
 	//
-	// 智能标签测试
+	// Smart label test
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The start time of the clip.
 	//
@@ -885,13 +859,13 @@ func (s *SearchMediaByAILabelResponseBodyMediaListAiDataAsrInfo) Validate() erro
 }
 
 type SearchMediaByAILabelResponseBodyMediaListAiDataOcrInfo struct {
-	// The ID of the clip.
+	// The clip ID.
 	//
 	// example:
 	//
 	// 5FE19530C7A422197535FE74F5DB****
 	ClipId *string `json:"ClipId,omitempty" xml:"ClipId,omitempty"`
-	// The content of the text.
+	// The text content.
 	//
 	// example:
 	//

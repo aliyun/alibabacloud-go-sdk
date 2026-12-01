@@ -22,7 +22,7 @@ type iCreateYikeUserRequest interface {
 }
 
 type CreateYikeUserRequest struct {
-	// The user\\"s nickname.
+	// The user\"s nickname.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type CreateYikeUserRequest struct {
 	//
 	// nick
 	Nickname *string `json:"Nickname,omitempty" xml:"Nickname,omitempty"`
-	// The user\\"s password.
+	// The user\"s password.
 	//
 	// This parameter is required.
 	//

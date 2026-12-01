@@ -106,7 +106,7 @@ type GetCategoriesResponseBodyCategory struct {
 	//
 	// example:
 	//
-	// First-level category
+	// 一级分类
 	CateName *string `json:"CateName,omitempty" xml:"CateName,omitempty"`
 	// The level of the category. A value of **0*	- indicates a level-1 category, a value of **1*	- indicates a level-2 category, and a value of **2*	- indicates a level-3 category.
 	//

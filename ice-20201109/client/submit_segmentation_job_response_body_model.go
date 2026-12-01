@@ -16,13 +16,13 @@ type iSubmitSegmentationJobResponseBody interface {
 }
 
 type SubmitSegmentationJobResponseBody struct {
-	// The ID of the segmentation job.
+	// The ID of the video splitting task.
 	//
 	// example:
 	//
 	// ****cdb3e74639973036bc84****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

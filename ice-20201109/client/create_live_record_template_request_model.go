@@ -16,9 +16,13 @@ type iCreateLiveRecordTemplateRequest interface {
 }
 
 type CreateLiveRecordTemplateRequest struct {
-	// The template name.
+	// The name of the template.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// test-record-template
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The list of recording formats.
 	//
@@ -66,11 +70,11 @@ func (s *CreateLiveRecordTemplateRequest) Validate() error {
 }
 
 type CreateLiveRecordTemplateRequestRecordFormat struct {
-	// The cycle recording duration. Unit: seconds. If this parameter is not specified, the default value is 6 hours.
+	// The duration of a recording cycle. Unit: seconds. If you do not specify this parameter, the default value is 6 hours.
 	//
 	// > - If a live stream is interrupted during a recording cycle but resumes within 3 minutes, the recording continues in the same recording file.
 	//
-	// - A live stream must be interrupted for more than 3 minutes before the last recording file is generated. If you need to modify the default 3-minute interruption time, submit a ticket.
+	// - A live stream must be interrupted for more than 3 minutes before the last recording file is generated. If you need to change the default 3-minute interruption threshold, submit a ticket.
 	//
 	// example:
 	//
@@ -78,7 +82,7 @@ type CreateLiveRecordTemplateRequestRecordFormat struct {
 	CycleDuration *int32 `json:"CycleDuration,omitempty" xml:"CycleDuration,omitempty"`
 	// The format.
 	//
-	// >If you select the m3u8 format, you must also set the request parameters SliceOssObjectPrefix and SliceDuration.
+	// > If you select the m3u8 format, you must also set the SliceOssObjectPrefix and SliceDuration request parameters.
 	//
 	// This parameter is required.
 	//
@@ -88,9 +92,9 @@ type CreateLiveRecordTemplateRequestRecordFormat struct {
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
 	// The name of the recording file stored in OSS.
 	//
-	// - The file name must be less than 256 bytes and supports variable matching, including {JobId}, {Sequence}, {StartTime}, {EndTime}, {EscapedStartTime}, and {EscapedEndTime}.
+	// - The file name must be less than 256 bytes in size and supports variable matching. Supported variables include {JobId}, {Sequence}, {StartTime}, {EndTime}, {EscapedStartTime}, and {EscapedEndTime}.
 	//
-	// - The parameter value must contain {StartTime} or {EscapedStartTime} and {EndTime} or {EscapedEndTime}.
+	// - The parameter value must contain {StartTime} or {EscapedStartTime}, and {EndTime} or {EscapedEndTime}.
 	//
 	// example:
 	//
@@ -98,9 +102,9 @@ type CreateLiveRecordTemplateRequestRecordFormat struct {
 	OssObjectPrefix *string `json:"OssObjectPrefix,omitempty" xml:"OssObjectPrefix,omitempty"`
 	// The duration of a single slice. Unit: seconds.
 	//
-	// >This parameter takes effect only when Format is set to m3u8.
+	// > This parameter is valid only when Format is set to m3u8.
 	//
-	// If this parameter is not specified, the default value is 30 seconds. Valid values: 5 to 30.
+	// If you do not specify this parameter, the default value is 30 seconds. Valid values: 5 to 30.
 	//
 	// example:
 	//
@@ -108,9 +112,9 @@ type CreateLiveRecordTemplateRequestRecordFormat struct {
 	SliceDuration *int32 `json:"SliceDuration,omitempty" xml:"SliceDuration,omitempty"`
 	// The name of the TS slice.
 	//
-	// >This parameter is required only when Format is set to m3u8.
+	// > You need to configure this parameter only when Format is set to m3u8.
 	//
-	// - The default slice duration is 30 seconds. The name must be less than 256 bytes and supports variable matching, including {JobId}, {UnixTimestamp}, and {Sequence}.
+	// - By default, a slice is generated every 30 seconds. The name must be less than 256 bytes in size and supports variable matching. Supported variables include {JobId}, {UnixTimestamp}, and {Sequence}.
 	//
 	// - The parameter value must contain the {UnixTimestamp} and {Sequence} variables.
 	//

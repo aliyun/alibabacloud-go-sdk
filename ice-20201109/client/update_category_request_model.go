@@ -16,9 +16,9 @@ type iUpdateCategoryRequest interface {
 }
 
 type UpdateCategoryRequest struct {
-	// The category ID. You can obtain the category ID by using the following methods:
+	// The category ID. You can obtain the ID by using one of the following methods:
 	//
-	// - Log on to the [IMS console](https://ims.console.aliyun.com), and choose **Media Asset Management*	- > **Category Management*	- to view the category ID.
+	// - Log on to the [IMS console](https://ims.console.aliyun.com) and choose **Media assets*	- > **Categories*	- to view the category ID.
 	//
 	// - When you create a category by calling the create category operation, the category ID is the value of the CateId response parameter.
 	//
@@ -30,7 +30,7 @@ type UpdateCategoryRequest struct {
 	//
 	// 43
 	CateId *int64 `json:"CateId,omitempty" xml:"CateId,omitempty"`
-	// The category name.
+	// The name of the category.
 	//
 	// This parameter is required.
 	//

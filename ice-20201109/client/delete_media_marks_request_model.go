@@ -22,9 +22,7 @@ type DeleteMediaMarksRequest struct {
 	//
 	// ****c469e944b5a856828dc2****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The mark IDs. Multiple IDs are separated by commas.
-	//
-	// If MediaMarkIds is empty, all mark information of the media asset is deleted by default.
+	// The mark IDs. Multiple values are supported and separated by commas. If MediaMarkIds is empty, all mark information of the media asset is deleted by default.
 	//
 	// example:
 	//

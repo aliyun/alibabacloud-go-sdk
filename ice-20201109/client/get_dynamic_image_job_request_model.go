@@ -14,7 +14,7 @@ type iGetDynamicImageJobRequest interface {
 }
 
 type GetDynamicImageJobRequest struct {
-	// The job ID.
+	// The ID of the dynamic image task.
 	//
 	// example:
 	//

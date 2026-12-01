@@ -24,9 +24,9 @@ type ListTemplatesResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried templates.
+	// The list of templates.
 	Templates []*ListTemplatesResponseBodyTemplates `json:"Templates,omitempty" xml:"Templates,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries that meet the request conditions.
 	//
 	// example:
 	//
@@ -83,59 +83,43 @@ func (s *ListTemplatesResponseBody) Validate() error {
 }
 
 type ListTemplatesResponseBodyTemplates struct {
-	// The clip parameters.
+	// The editing parameters.
 	//
 	// example:
 	//
 	// {"Media1":"mediaId","Text1":"text"}
 	ClipsParam *string `json:"ClipsParam,omitempty" xml:"ClipsParam,omitempty"`
-	// The template configurations.
+	// The template configuration.
 	//
 	// example:
 	//
-	// See Timeline template configuration details.
+	// Refer to Timeline template configuration details
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The thumbnail URL.
+	// The cover URL.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The source from which the template was created.
-	//
-	// Valid values:
-	//
-	// - AliyunConsole
-	//
-	// - WebSDK
-	//
-	// - OpenAPI
+	// The creation source.
 	//
 	// example:
 	//
 	// OpenAPI
 	CreateSource *string `json:"CreateSource,omitempty" xml:"CreateSource,omitempty"`
-	// The time when the template was created.
+	// The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:10Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The source from which the template was modified.
-	//
-	// Valid values:
-	//
-	// - AliyunConsole
-	//
-	// - WebSDK
-	//
-	// - OpenAPI
+	// The modification source.
 	//
 	// example:
 	//
 	// OpenAPI
 	ModifiedSource *string `json:"ModifiedSource,omitempty" xml:"ModifiedSource,omitempty"`
-	// The time when the template was last modified.
+	// The modification time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
@@ -147,43 +131,19 @@ type ListTemplatesResponseBodyTemplates struct {
 	//
 	// Cloud editing template
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The preview media asset.
+	// The preview media.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	PreviewMedia *string `json:"PreviewMedia,omitempty" xml:"PreviewMedia,omitempty"`
-	// The state of the preview media asset.
-	//
-	// Valid values:
-	//
-	// - PrepareFail
-	//
-	// - Init
-	//
-	// - Normal
-	//
-	// - Preparing
+	// The preview media status.
 	//
 	// example:
 	//
 	// Normal
 	PreviewMediaStatus *string `json:"PreviewMediaStatus,omitempty" xml:"PreviewMediaStatus,omitempty"`
-	// The template state.
-	//
-	// Valid values:
-	//
-	// - UploadFailed: Failed to upload the video.
-	//
-	// - ProcessFailed: Failed to process the advanced template.
-	//
-	// - Available: The template is available.
-	//
-	// - Uploading: The video is being uploaded.
-	//
-	// - Created: The template is created but not ready for use.
-	//
-	// - Processing: The advanced template is being processed.
+	// The template status.
 	//
 	// example:
 	//
@@ -195,13 +155,7 @@ type ListTemplatesResponseBodyTemplates struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The template type.
-	//
-	// Valid values:
-	//
-	// - Timeline: regular template.
-	//
-	// - VETemplate: advanced template.
+	// The templatetype.
 	//
 	// example:
 	//

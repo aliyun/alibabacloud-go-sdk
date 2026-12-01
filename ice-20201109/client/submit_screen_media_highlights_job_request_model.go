@@ -20,7 +20,7 @@ type iSubmitScreenMediaHighlightsJobRequest interface {
 }
 
 type SubmitScreenMediaHighlightsJobRequest struct {
-	// Specifies the editing configuration. For more information, see [EditingConfig Parameter Description](~~2863940#9b05519d46e0x~~).
+	// The editing configuration. For more information, see [EditingConfig parameter description](~~2863940#9b05519d46e0x~~).
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type SubmitScreenMediaHighlightsJobRequest struct {
 	//
 	// }
 	EditingConfig *string `json:"EditingConfig,omitempty" xml:"EditingConfig,omitempty"`
-	// Specifies the input configuration. For more information, see [InputConfig Parameter Description](~~2863940#dda38bf6ec2pk~~).
+	// The input configuration. For more information, see [InputConfig parameter description](~~2863940#dda38bf6ec2pk~~).
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type SubmitScreenMediaHighlightsJobRequest struct {
 	//
 	// }
 	InputConfig *string `json:"InputConfig,omitempty" xml:"InputConfig,omitempty"`
-	// Specifies the output configuration. For more information, see [OutputConfig Parameter Description](~~2863940#4111a373d0xbz~~).
+	// The output configuration. For more information, see [OutputConfig parameter description](~~2863940#4111a373d0xbz~~).
 	//
 	// example:
 	//
@@ -74,11 +74,11 @@ type SubmitScreenMediaHighlightsJobRequest struct {
 	//
 	// }
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
-	// Specifies the user data and callback configuration. For details about the structure, see [UserData Configuration](https://help.aliyun.com/document_detail/357745.html).
+	// The user business configuration and callback configuration. For the specific structure definition, see [UserData configuration](https://help.aliyun.com/document_detail/357745.html).
 	//
 	// example:
 	//
-	// {"NotifyAddress":"http://xx.xx.xxx"} or {"NotifyAddress":"https://xx.xx.xxx"} or {"NotifyAddress":"ice-callback-demo"}
+	// {"NotifyAddress":"http://xx.xx.xxx"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 }
 

@@ -14,7 +14,7 @@ type iSendLiveSnapshotJobCommandResponseBody interface {
 }
 
 type SendLiveSnapshotJobCommandResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

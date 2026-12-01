@@ -16,7 +16,7 @@ type iDescribeMeterImsMpsAiUsageResponseBody interface {
 }
 
 type DescribeMeterImsMpsAiUsageResponseBody struct {
-	// The usage statistics of IMS on AI processing of MPS.
+	// The MPS-AI metering data in IMS.
 	Data []*DescribeMeterImsMpsAiUsageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,13 +66,13 @@ func (s *DescribeMeterImsMpsAiUsageResponseBody) Validate() error {
 }
 
 type DescribeMeterImsMpsAiUsageResponseBodyData struct {
-	// The usage duration, in minutes.
+	// The duration, in minutes.
 	//
 	// example:
 	//
 	// 644
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The beginning time of usage. The value is a 10-digit timestamp.
+	// The start timestamp of the time period, which is a 10-digit UNIX timestamp.
 	//
 	// example:
 	//
@@ -80,11 +80,13 @@ type DescribeMeterImsMpsAiUsageResponseBodyData struct {
 	Time *int64 `json:"Time,omitempty" xml:"Time,omitempty"`
 	// The AI type. Valid values:
 	//
+	// - Censor: moderation.
+	//
+	// - Product: production.
+	//
 	// example:
 	//
-	// Censor：审核类型
-	//
-	// Product：生产类型
+	// Censor
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

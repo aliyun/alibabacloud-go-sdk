@@ -62,19 +62,19 @@ func (s *GetSystemTemplateResponseBody) Validate() error {
 }
 
 type GetSystemTemplateResponseBodySystemTemplate struct {
-	// The template state.
+	// The template status.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The subtype ID of the template.
+	// The template subtype ID.
 	//
 	// example:
 	//
 	// 1
 	Subtype *int32 `json:"Subtype,omitempty" xml:"Subtype,omitempty"`
-	// The subtype name of the template.
+	// The template subtype name.
 	//
 	// example:
 	//
@@ -98,13 +98,13 @@ type GetSystemTemplateResponseBodySystemTemplate struct {
 	//
 	// M3U8-2K
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The type ID of the template.
+	// The templatetype ID.
 	//
 	// example:
 	//
 	// 1
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The type name of the template.
+	// The templatetype name.
 	//
 	// example:
 	//

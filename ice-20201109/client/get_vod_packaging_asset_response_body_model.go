@@ -16,9 +16,9 @@ type iGetVodPackagingAssetResponseBody interface {
 }
 
 type GetVodPackagingAssetResponseBody struct {
-	// The information about the asset.
+	// The details of the VOD packaging asset.
 	Asset *GetVodPackagingAssetResponseBodyAsset `json:"Asset,omitempty" xml:"Asset,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,25 +62,25 @@ func (s *GetVodPackagingAssetResponseBody) Validate() error {
 }
 
 type GetVodPackagingAssetResponseBodyAsset struct {
-	// The name of the asset.
+	// The name of the packaging asset.
 	//
 	// example:
 	//
 	// 30min_movie
 	AssetName *string `json:"AssetName,omitempty" xml:"AssetName,omitempty"`
-	// The content ID in the DRM system. The maximum length is 256 characters. Letters, digits, underscores (_), and hyphens (-) are supported.
+	// The content ID in the Digital Rights Management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
 	//
 	// example:
 	//
 	// movie
 	ContentId *string `json:"ContentId,omitempty" xml:"ContentId,omitempty"`
-	// The time when the asset was created. It follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the asset was created. The format is 2024-11-21T06:45:32Z, which indicates 2024-11-21 14:45:32 in UTC+8.
 	//
 	// example:
 	//
 	// 2024-11-21T06:45:32Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The egress endpoints, each corresponding to a packaging configuration.
+	// The list of output endpoints for asset packaging and playback. Each packaging configuration corresponds to one packaging playback endpoint.
 	EgressEndpoints []*GetVodPackagingAssetResponseBodyAssetEgressEndpoints `json:"EgressEndpoints,omitempty" xml:"EgressEndpoints,omitempty" type:"Repeated"`
 	// The name of the packaging group.
 	//
@@ -88,7 +88,7 @@ type GetVodPackagingAssetResponseBodyAsset struct {
 	//
 	// vod_hls
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The asset input configurations.
+	// The input of the packaging asset.
 	Input *GetVodPackagingAssetResponseBodyAssetInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 }
 
@@ -179,19 +179,19 @@ type GetVodPackagingAssetResponseBodyAssetEgressEndpoints struct {
 	//
 	// hls_3s
 	ConfigurationName *string `json:"ConfigurationName,omitempty" xml:"ConfigurationName,omitempty"`
-	// The asset status. Valid values:
+	// The status. Valid values:
 	//
-	// - Queuing: The asset is waiting for packaging.
+	// - Queuing: Queued for processing.
 	//
-	// - Playable: The asset is packaged and playable.
+	// - Playable: Playable.
 	//
-	// - Failed: The asset fails to be packaged.
+	// - Failed: Packaging failed and playback is unavailable.
 	//
 	// example:
 	//
 	// Playable
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The playback URL. If the asset fails to be packaged, no playback URL is returned.
+	// The playback URL. If asset packaging fails, the corresponding playback URL is not returned.
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 
@@ -235,9 +235,9 @@ func (s *GetVodPackagingAssetResponseBodyAssetEgressEndpoints) Validate() error 
 }
 
 type GetVodPackagingAssetResponseBodyAssetInput struct {
-	// The URL of the media file. Only M3U8 files stored in OSS are supported.
+	// The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The input type. Only Object Storage Service (OSS) is supported.
+	// The input type. Currently, only Object Storage Service (OSS) is supported.
 	//
 	// example:
 	//

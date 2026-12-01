@@ -20,9 +20,9 @@ type iListBatchMediaProducingJobsResponseBody interface {
 }
 
 type ListBatchMediaProducingJobsResponseBody struct {
-	// The queried quick video production jobs.
+	// The list of one-click video production jobs.
 	EditingBatchJobList []*ListBatchMediaProducingJobsResponseBodyEditingBatchJobList `json:"EditingBatchJobList,omitempty" xml:"EditingBatchJobList,omitempty" type:"Repeated"`
-	// The number of entries per page. Valid values: 1 to 100.
+	// The number of entries per page. Maximum value: 100.
 	//
 	// Default value: 10.
 	//
@@ -30,13 +30,13 @@ type ListBatchMediaProducingJobsResponseBody struct {
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The pagination token for the next query.
 	//
 	// example:
 	//
 	// 8EqYpQbZ6Eh7+Zz8DxVYoQ==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
@@ -102,19 +102,19 @@ func (s *ListBatchMediaProducingJobsResponseBody) Validate() error {
 }
 
 type ListBatchMediaProducingJobsResponseBodyEditingBatchJobList struct {
-	// The time when the job was complete. The time follows the ISO 8601 standard in the *yyyy-MM-dd*T*HH:mm:ss*Z format. The time is displayed in UTC.
+	// The completion time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
 	//
 	// example:
 	//
 	// 2023-06-09T06:38:09Z
 	CompleteTime *string `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2023-06-09T06:36:48Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The editing configurations. For more information, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
+	// The editing configurations. For more information about the structure, see [EditingConfig](~~2692547#1be9bba03b7qu~~).
 	//
 	// example:
 	//
@@ -146,41 +146,41 @@ type ListBatchMediaProducingJobsResponseBodyEditingBatchJobList struct {
 	//
 	// {}
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
-	// The input configurations.
+	// The input configuration for user synthesis.
 	//
 	// example:
 	//
 	// {
 	//
-	//   "MediaGroupArray": [{
+	//   "MediaGroupArray": [{
 	//
-	//       "MediaArray": [
+	//       "MediaArray": [
 	//
-	//         "****9d46c886b45481030f6e****",
+	//         "****9d46c886b45481030f6e****",
 	//
-	//         "****6c886b4549d481030f6e****" ]
+	//         "****6c886b4549d481030f6e****" ]
 	//
-	//     }, {
+	//     }, {
 	//
-	//       "MediaArray": [
+	//       "MediaArray": [
 	//
-	//         "****d46c886810b454930f6e****",
+	//         "****d46c886810b454930f6e****",
 	//
-	//         "****4549d886810b46c30f6e****" ]
+	//         "****4549d886810b46c30f6e****" ]
 	//
-	//   }],
+	//   }],
 	//
-	//   "TitleArray": [
+	//   "TitleArray": [
 	//
-	//       "Hema Fresh grand opening at Huilongguan"],
+	//       "Hema Fresh in Huilongguan is now open"],
 	//
-	//   "SpeechTextArray": [
+	//   "SpeechTextArray": [
 	//
-	//       "A new Hema Fresh store just opened at the nearby mall, today is the first day of business"]
+	//       "A new Hema Fresh store has opened in the nearby mall, and today is its first day of business"]
 	//
 	// }
 	InputConfig *string `json:"InputConfig,omitempty" xml:"InputConfig,omitempty"`
-	// The ID of the quick video production job.
+	// The ID of the one-click video production job.
 	//
 	// example:
 	//
@@ -188,23 +188,17 @@ type ListBatchMediaProducingJobsResponseBodyEditingBatchJobList struct {
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	// The job type.
 	//
-	// Valid values:
-	//
-	// - Script: script-based editing job that mixes media assets.
-	//
-	// - Smart_Mix: intelligent editing job that mixes media assets.
-	//
 	// example:
 	//
 	// Script
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The time when the job was last modified.
+	// The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2023-06-09T06:37:58Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The output configurations. For more information, see [OutputConfig](~~2692547#447b928fcbuoa~~).
+	// The output configurations. For more information about the structure, see [OutputConfig](~~2692547#447b928fcbuoa~~).
 	//
 	// example:
 	//
@@ -224,27 +218,17 @@ type ListBatchMediaProducingJobsResponseBodyEditingBatchJobList struct {
 	//
 	// }
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
-	// The job state.
-	//
-	// Valid values:
-	//
-	// - Finished
-	//
-	// - Init
-	//
-	// - Failed
-	//
-	// - Processing
+	// The job status.
 	//
 	// example:
 	//
 	// Finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The user-defined data in the JSON format, which can be up to 512 bytes in length. You can specify a custom callback URL. For more information, see [Configure a callback upon editing completion](https://help.aliyun.com/document_detail/451631.html).
+	// The custom settings in JSON format. The maximum length is 512 bytes. You can configure a [custom callback URL](~~451631#section-fbd-xz2-xum~~).
 	//
 	// example:
 	//
-	// {"NotifyAddress":"http://xx.xx.xxx"} or {"NotifyAddress":"https://xx.xx.xxx"} or {"NotifyAddress":"ice-callback-demo"}
+	// {"NotifyAddress":"http://xx.xx.xxx"}, {"NotifyAddress":"https://xx.xx.xxx"}, or {"NotifyAddress":"ice-callback-demo"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 }
 

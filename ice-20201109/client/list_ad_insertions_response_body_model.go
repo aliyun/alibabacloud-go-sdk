@@ -28,15 +28,15 @@ type iListAdInsertionsResponseBody interface {
 }
 
 type ListAdInsertionsResponseBody struct {
-	// Array
+	// The list of ad insertion configurations.
 	Configs []*ListAdInsertionsResponseBodyConfigs `json:"Configs,omitempty" xml:"Configs,omitempty" type:"Repeated"`
-	// The maximum number of entries to retrieve in a subsequent request. If this parameter is used, the pagination parameters become invalid.
+	// The maximum number of entries to return for the next page of results. When this parameter is specified, pagination parameters are ignored.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used in the next request to retrieve a new page of results. If this parameter is used, the pagination parameters become invalid.
+	// The token used to retrieve the next page of results. When this parameter is specified, pagination parameters are ignored.
 	//
 	// example:
 	//
@@ -54,19 +54,19 @@ type ListAdInsertionsResponseBody struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sorting order of the configurations by creation time. asc: ascending. desc: descending.
+	// The sort order. Valid values: asc (ascending order by creation time) and desc (descending order by creation time).
 	//
 	// example:
 	//
 	// asc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -168,21 +168,21 @@ func (s *ListAdInsertionsResponseBody) Validate() error {
 }
 
 type ListAdInsertionsResponseBodyConfigs struct {
-	// Indicates whether ad marker passthrough is enabled.
+	// The ad marker passthrough settings.
 	//
 	// example:
 	//
 	// ON
 	AdMarkerPassthrough *string `json:"AdMarkerPassthrough,omitempty" xml:"AdMarkerPassthrough,omitempty"`
-	// The request URL of the ad decision server (ADS).
+	// The URL of the ad decision server.
 	//
 	// example:
 	//
 	// http://ads.com/ad1?param1=[palyer_params.p1]
 	AdsUrl *string `json:"AdsUrl,omitempty" xml:"AdsUrl,omitempty"`
-	// The CDN configurations.
+	// The CDN configuration.
 	CdnConfig *ListAdInsertionsResponseBodyConfigsCdnConfig `json:"CdnConfig,omitempty" xml:"CdnConfig,omitempty" type:"Struct"`
-	// The player parameter variables and aliases.
+	// The aliases of the dynamic configuration.
 	//
 	// example:
 	//
@@ -196,25 +196,25 @@ type ListAdInsertionsResponseBodyConfigs struct {
 	//
 	// }
 	ConfigAliases *string `json:"ConfigAliases,omitempty" xml:"ConfigAliases,omitempty"`
-	// The URL prefix for the source content.
+	// The prefix of the content URL.
 	//
 	// example:
 	//
 	// https://source.com/
 	ContentUrlPrefix *string `json:"ContentUrlPrefix,omitempty" xml:"ContentUrlPrefix,omitempty"`
-	// The time when the configuration was created.
+	// The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2024-06-13T08:26:09Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the configuration was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
 	// 2024-06-13T08:26:09Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The playback endpoint configuration.
+	// The manifest endpoint configuration.
 	ManifestEndpointConfig *ListAdInsertionsResponseBodyConfigsManifestEndpointConfig `json:"ManifestEndpointConfig,omitempty" xml:"ManifestEndpointConfig,omitempty" type:"Struct"`
 	// The name of the ad insertion configuration.
 	//
@@ -222,7 +222,7 @@ type ListAdInsertionsResponseBodyConfigs struct {
 	//
 	// my_ad
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The personalization threshold that defines the maximum duration of underfilled time allowed in an ad break.
+	// The threshold for personalization configuration.
 	//
 	// example:
 	//
@@ -364,7 +364,7 @@ type ListAdInsertionsResponseBodyConfigsCdnConfig struct {
 	//
 	// http://cdn.com/
 	AdSegmentUrlPrefix *string `json:"AdSegmentUrlPrefix,omitempty" xml:"AdSegmentUrlPrefix,omitempty"`
-	// The CDN prefix for content segments.
+	// The CDN prefix for video content segments.
 	//
 	// example:
 	//
@@ -403,9 +403,9 @@ func (s *ListAdInsertionsResponseBodyConfigsCdnConfig) Validate() error {
 }
 
 type ListAdInsertionsResponseBodyConfigsManifestEndpointConfig struct {
-	// DASH manifest playback endpoint prefix
+	// The prefix of the DASH manifest endpoint.
 	DashPrefix *string `json:"DashPrefix,omitempty" xml:"DashPrefix,omitempty"`
-	// The prefix of the playback endpoint for HLS manifests.
+	// The prefix of the HLS manifest endpoint.
 	HlsPrefix *string `json:"HlsPrefix,omitempty" xml:"HlsPrefix,omitempty"`
 }
 

@@ -16,7 +16,7 @@ type iGetMediaProducingJobResponseBody interface {
 }
 
 type GetMediaProducingJobResponseBody struct {
-	// The media producing job information.
+	// The cloud editing project information.
 	MediaProducingJob *GetMediaProducingJobResponseBodyMediaProducingJob `json:"MediaProducingJob,omitempty" xml:"MediaProducingJob,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,13 +62,13 @@ func (s *GetMediaProducingJobResponseBody) Validate() error {
 }
 
 type GetMediaProducingJobResponseBodyMediaProducingJob struct {
-	// The template parameters of the media producing job.
+	// The template parameters corresponding to the video editing and producing job.
 	//
 	// example:
 	//
 	// {"VideoArray":["****05512043f49f697f7425****","****05512043f49f697f7425****","****05512043f49f697f7425****"]}
 	ClipsParam *string `json:"ClipsParam,omitempty" xml:"ClipsParam,omitempty"`
-	// The error code of the media producing job.
+	// The error code of the video editing and producing job.
 	//
 	// 	Notice: Check this field when the job fails.
 	//
@@ -76,49 +76,49 @@ type GetMediaProducingJobResponseBodyMediaProducingJob struct {
 	//
 	// ExceededMaximumValue
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the media producing job was completed, in UTC.
+	// The time when the video editing and producing job was completed. The time is displayed in UTC.
 	//
-	// Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+	// Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
 	//
 	// example:
 	//
 	// 2020-12-23T13:33:52Z
 	CompleteTime *string `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The time when the media producing job was created, in UTC.
+	// The time when the video editing and producing job was created. The time is displayed in UTC.
 	//
-	// Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+	// Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
 	//
 	// example:
 	//
 	// 2020-12-23T13:33:40Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The duration of the output media asset.
+	// The duration of the produced media asset.
 	//
-	// 	Notice: This field has a value only when the producing job succeeds and the output media asset type is audio or video.
+	// 	Notice: This field has a value only when the producing task is successful and the produced media asset is an audio or video file.
 	//
 	// example:
 	//
 	// 30.500000
 	Duration *float32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The ID of the media producing job.
+	// The ID of the video editing and producing job.
 	//
 	// example:
 	//
 	// ****cdb3e74639973036bc84****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The resource ID of the output media asset.
+	// The resource ID of the produced media asset.
 	//
 	// example:
 	//
 	// ****0cc6ba49eab379332c5b****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The resource file URL of the output media asset.
+	// The URL of the resource file for the produced media asset.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example2.mp4
 	MediaURL *string `json:"MediaURL,omitempty" xml:"MediaURL,omitempty"`
-	// The error message of the media producing job.
+	// The error message of the video editing and producing job.
 	//
 	// 	Notice: Check this field when the job fails.
 	//
@@ -126,62 +126,67 @@ type GetMediaProducingJobResponseBodyMediaProducingJob struct {
 	//
 	// The specified "Width_Height" has exceeded maximum value.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The time when the media producing job was last modified, in UTC.
+	// The time when the video editing and producing job was modified. The time is displayed in UTC.
 	//
-	// Format: "YYYY-MM-DD\\"T\\"hh:mm:ss\\"Z\\"".
+	// Format: "YYYY-MM-DD\"T\"hh:mm:ss\"Z\"".
 	//
 	// example:
 	//
 	// 2020-12-23T13:33:49Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	Progress     *int32  `json:"Progress,omitempty" xml:"Progress,omitempty"`
+	// The processing progress of the task. Valid values: 0 to 100. A value of 0 indicates that the task has not started, and a value of 100 indicates that the task is completed.
+	//
+	// example:
+	//
+	// 100
+	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
 	// The ID of the cloud editing project.
 	//
 	// example:
 	//
 	// ****fddd7748b58bf1d47e95****
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The status of the media producing job. Valid values:
+	// The status of the video editing and producing job. Valid values:
 	//
-	// - Init: init state.
+	// - Init: Initial state.
 	//
-	// - Queuing: queuing.
+	// - Queuing: Queuing.
 	//
-	// - Processing: processing.
+	// - Processing: Processing.
 	//
-	// - Success: succeeded.
+	// - Success: Succeeded.
 	//
-	// - Failed: failed.
+	// - Failed: Failed.
 	//
 	// example:
 	//
 	// Failed
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// If this media producing job is a subtask of a batch intelligent one-click video production job, this field returns the material information used by the subtask, such as the narration text and title.
+	// The material information used by the subtask, such as the voiceover script and title. This field is returned when the editing task is a subtask of a batch intelligent one-click video producing task.
 	//
 	// example:
 	//
-	// {"Title": "Title", "SpeechText": "Narration text for batch intelligent one-click video production"}
+	// {"Title": "title", "SpeechText": "Batch intelligent one-click into a piece of oral copy"}
 	SubJobMaterials *string `json:"SubJobMaterials,omitempty" xml:"SubJobMaterials,omitempty"`
-	// The template ID of the media producing job.
+	// The ID of the template corresponding to the video editing and producing job.
 	//
 	// example:
 	//
 	// ****6e76134d739cc3e85d3e****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The timeline of the media producing job.
+	// The timeline corresponding to the video editing and producing job.
 	//
 	// example:
 	//
 	// {"VideoTracks":[{"VideoTrackClips":[{"MediaId":"****4d7cf14dc7b83b0e801c****"},{"MediaId":"****4d7cf14dc7b83b0e801c****"}]}]}
 	Timeline *string `json:"Timeline,omitempty" xml:"Timeline,omitempty"`
-	// The custom settings in JSON format.
+	// The custom user settings in JSON format.
 	//
 	// example:
 	//
 	// {"NotifyAddress":"http://xx.xx.xxx","Key":"Valuexxx"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// If the output of the media producing job is delivered to ApsaraVideo VOD, the output is registered as a VOD media asset. The vodMediaId is the media asset ID in VOD.
+	// The media asset ID in ApsaraVideo VOD. If the produced media asset of the editing task is exported to ApsaraVideo VOD, the produced media asset is registered as a media asset in ApsaraVideo VOD. This field indicates the ID of the media asset in ApsaraVideo VOD.
 	//
 	// example:
 	//

@@ -20,9 +20,21 @@ type iVodPackagingConfig interface {
 }
 
 type VodPackagingConfig struct {
-	DrmProvider     *VodPackagingConfigDrmProvider     `json:"DrmProvider,omitempty" xml:"DrmProvider,omitempty" type:"Struct"`
-	ManifestName    *string                            `json:"ManifestName,omitempty" xml:"ManifestName,omitempty"`
-	SegmentDuration *int64                             `json:"SegmentDuration,omitempty" xml:"SegmentDuration,omitempty"`
+	// The DRM encryption provider configuration.
+	DrmProvider *VodPackagingConfigDrmProvider `json:"DrmProvider,omitempty" xml:"DrmProvider,omitempty" type:"Struct"`
+	// The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and cannot exceed 128 characters in length.
+	//
+	// example:
+	//
+	// index
+	ManifestName *string `json:"ManifestName,omitempty" xml:"ManifestName,omitempty"`
+	// The duration of each segment in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.
+	//
+	// example:
+	//
+	// 6
+	SegmentDuration *int64 `json:"SegmentDuration,omitempty" xml:"SegmentDuration,omitempty"`
+	// The stream selection configuration for packaging output.
 	StreamSelection *VodPackagingConfigStreamSelection `json:"StreamSelection,omitempty" xml:"StreamSelection,omitempty" type:"Struct"`
 }
 
@@ -85,10 +97,46 @@ func (s *VodPackagingConfig) Validate() error {
 }
 
 type VodPackagingConfigDrmProvider struct {
-	EncryptionMethod *string   `json:"EncryptionMethod,omitempty" xml:"EncryptionMethod,omitempty"`
-	IV               *string   `json:"IV,omitempty" xml:"IV,omitempty"`
-	SystemIds        []*string `json:"SystemIds,omitempty" xml:"SystemIds,omitempty" type:"Repeated"`
-	Url              *string   `json:"Url,omitempty" xml:"Url,omitempty"`
+	// The encryption algorithm. Valid values:
+	//
+	// - AES_128
+	//
+	// - SAMPLE_AES
+	//
+	// example:
+	//
+	// AES_128
+	EncryptionMethod *string `json:"EncryptionMethod,omitempty" xml:"EncryptionMethod,omitempty"`
+	// The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, which is used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.
+	//
+	// example:
+	//
+	// 0123456789abcdef0123456789abcdef
+	IV *string `json:"IV,omitempty" xml:"IV,omitempty"`
+	// The DRM system IDs. The number of system IDs depends on the protocol type used:
+	//
+	// - DASH: up to two
+	//
+	// - HLS: one
+	//
+	// - HLS_CMAF: up to two
+	//
+	// Only the following three DRM systems are supported: Apple FairPlay, Google Widevine, and Microsoft PlayReady. The corresponding system IDs are:
+	//
+	// Apple FairPlay:
+	//
+	// 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
+	//
+	// Google Widevine:
+	//
+	// edef8ba9-79d6-4ace-a3c8-27dcd51d21ed
+	//
+	// Microsoft PlayReady:
+	//
+	// 9a04f079-9840-4286-ab92-e65be0885f95.
+	SystemIds []*string `json:"SystemIds,omitempty" xml:"SystemIds,omitempty" type:"Repeated"`
+	// The URL of the DRM key provider.
+	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 
 func (s VodPackagingConfigDrmProvider) String() string {
@@ -140,9 +188,30 @@ func (s *VodPackagingConfigDrmProvider) Validate() error {
 }
 
 type VodPackagingConfigStreamSelection struct {
-	MaxVideoBitsPerSecond *int64  `json:"MaxVideoBitsPerSecond,omitempty" xml:"MaxVideoBitsPerSecond,omitempty"`
-	MinVideoBitsPerSecond *int64  `json:"MinVideoBitsPerSecond,omitempty" xml:"MinVideoBitsPerSecond,omitempty"`
-	StreamOrder           *string `json:"StreamOrder,omitempty" xml:"StreamOrder,omitempty"`
+	// The maximum video stream bitrate in bps.
+	//
+	// example:
+	//
+	// 1000000000
+	MaxVideoBitsPerSecond *int64 `json:"MaxVideoBitsPerSecond,omitempty" xml:"MaxVideoBitsPerSecond,omitempty"`
+	// The minimum video stream bitrate in bps.
+	//
+	// example:
+	//
+	// 100000
+	MinVideoBitsPerSecond *int64 `json:"MinVideoBitsPerSecond,omitempty" xml:"MinVideoBitsPerSecond,omitempty"`
+	// The stream sorting rule. Valid values:
+	//
+	// - ORIGINAL: Keeps the input sequence number.
+	//
+	// - VIDEO_BITRATE_ASCENDING: Sorts streams by video bitrate in ascending order.
+	//
+	// - VIDEO_BITRATE_DESCENDING: Sorts streams by video bitrate in descending order.
+	//
+	// example:
+	//
+	// ORIGINAL
+	StreamOrder *string `json:"StreamOrder,omitempty" xml:"StreamOrder,omitempty"`
 }
 
 func (s VodPackagingConfigStreamSelection) String() string {

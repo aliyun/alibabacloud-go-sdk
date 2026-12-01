@@ -22,7 +22,7 @@ type iListSearchLibResponseBody interface {
 }
 
 type ListSearchLibResponseBody struct {
-	// The status code.
+	// The return code.
 	//
 	// example:
 	//
@@ -34,15 +34,15 @@ type ListSearchLibResponseBody struct {
 	//
 	// ******3B-0E1A-586A-AC29-742247******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Search library information.
+	// The list of search library information.
 	SearchLibInfoList []*ListSearchLibResponseBodySearchLibInfoList `json:"SearchLibInfoList,omitempty" xml:"SearchLibInfoList,omitempty" type:"Repeated"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -125,13 +125,19 @@ type ListSearchLibResponseBodySearchLibInfoList struct {
 	//
 	// {"faceGroupIds":"xxx1,xxx2,xx3"}
 	SearchLibConfig *string `json:"SearchLibConfig,omitempty" xml:"SearchLibConfig,omitempty"`
-	// The search library.
+	// The search library name.
 	//
 	// example:
 	//
 	// faceSearchLib
 	SearchLibName *string `json:"SearchLibName,omitempty" xml:"SearchLibName,omitempty"`
-	// The status of the search library.
+	// The status. Valid values:
+	//
+	// - normal: Normal.
+	//
+	// - deleting: Deleting.
+	//
+	// - deleteFail: Deletion failed.
 	//
 	// example:
 	//
@@ -197,25 +203,23 @@ func (s *ListSearchLibResponseBodySearchLibInfoList) Validate() error {
 }
 
 type ListSearchLibResponseBodySearchLibInfoListIndexInfo struct {
-	// The readiness status of the index. Valid values:
+	// The index readiness status. Valid values:
 	//
-	// - Initializing: The index is being initialized.
+	// - Initializing: Active.
 	//
-	// - Normal: The index is ready.
+	// - Normal: Inactive.
 	//
-	// - Fail: The index failed to be created.
+	// - Fail: Failed.
 	//
 	// example:
 	//
 	// Normal
 	IndexReadiness *string `json:"IndexReadiness,omitempty" xml:"IndexReadiness,omitempty"`
-	// The index status.
+	// The index status. Default value: Active. Valid values:
 	//
-	// Default value: Active. Valid values:
+	// - Active: Active.
 	//
-	// - Active: The index is active.
-	//
-	// - Deactive: The index is inactive.
+	// - Deactive: Inactive.
 	//
 	// example:
 	//
@@ -223,11 +227,11 @@ type ListSearchLibResponseBodySearchLibInfoListIndexInfo struct {
 	IndexStatus *string `json:"IndexStatus,omitempty" xml:"IndexStatus,omitempty"`
 	// The index type. Valid values:
 	//
-	// - mm: Large language model (LLM).
+	// - mm: Large model.
 	//
-	// - face: Face recognition.
+	// - face: Face.
 	//
-	// - aiLabel: Smart tagging.
+	// - aiLabel: Intelligent tag.
 	//
 	// example:
 	//

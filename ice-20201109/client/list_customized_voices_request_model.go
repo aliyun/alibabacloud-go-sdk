@@ -24,19 +24,19 @@ type ListCustomizedVoicesRequest struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Valid values: 1 to 100.
+	// The number of entries per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// - The voice type. Valid values:
+	// The voice type. Valid values:
 	//
-	//   - Basic
+	// - Basic: Basic edition.
 	//
-	//   - Standard
+	// - Standard: Standard edition.
 	//
-	// - If you do not specify this parameter, the default value Basic is used.
+	// If you do not specify this parameter, the default value Basic is used.
 	//
 	// example:
 	//

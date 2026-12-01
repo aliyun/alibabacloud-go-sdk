@@ -46,47 +46,47 @@ type iQueryIProductionJobResponseBody interface {
 }
 
 type QueryIProductionJobResponseBody struct {
-	// The time when the job was created, in UTC.
+	// The creation time in GMT.
 	//
 	// example:
 	//
 	// 2022-07-07T07:16:11Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the job was completed, in UTC.
+	// The completion time in GMT.
 	//
 	// example:
 	//
 	// 2021-11-26T14:50:25Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The name of the algorithm to use. Valid values:
+	// The name of the algorithm feature to use. Valid values:
 	//
-	// - **Cover**: smart cover
+	// - **Cover**: Intelligent cover
 	//
-	// - **VideoClip**: video summary
+	// - **VideoClip**: Video synopsis
 	//
-	// - **VideoDelogo**: video logo removal
+	// - **VideoDelogo**: Video icon removal
 	//
-	// - **VideoDetext**: video text removal
+	// - **VideoDetext**: Video subtitle removal
 	//
-	// - **CaptionExtraction**: caption extraction
+	// - **CaptionExtraction**: Subtitle fetch
 	//
-	// - **VideoGreenScreenMatting**: green screen matting
+	// - **VideoGreenScreenMatting**: Image matting
 	//
-	// - **FaceBeauty**: video beautification
+	// - **FaceBeauty**: Video face beautification
 	//
-	// - **VideoH2V**: horizontal-to-vertical video conversion
+	// - **VideoH2V**: Video landscape-to-portrait conversion
 	//
-	// - **MusicSegmentDetect**: chorus detection
+	// - **MusicSegmentDetect**: Chorus detection
 	//
-	// - **AudioBeatDetection**: beat detection
+	// - **AudioBeatDetection**: Beat detection
 	//
-	// - **AudioQualityAssessment**: audio quality assessment
+	// - **AudioQualityAssessment**: Audio quality assessment
 	//
-	// - **SpeechDenoise**: speech denoising
+	// - **SpeechDenoise**: Speech noise reduction
 	//
-	// - **AudioMixing**: audio mixing
+	// - **AudioMixing**: Audio mixing
 	//
-	// - **MusicDemix**: music source separation
+	// - **MusicDemix**: Vocal and accompaniment separation
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type QueryIProductionJobResponseBody struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// A JSON object that contains the parameters for the algorithm job. The specific parameters vary depending on the selected algorithm.
+	// The algorithm job parameters. This is a JSON object. The parameters vary based on the algorithm.
 	//
 	// example:
 	//
@@ -114,31 +114,35 @@ type QueryIProductionJobResponseBody struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The output media.
 	Output *QueryIProductionJobResponseBodyOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
-	// An array of output file paths.
+	// The output file array.
 	OutputFiles []*string `json:"OutputFiles,omitempty" xml:"OutputFiles,omitempty" type:"Repeated"`
-	// The output media asset IDs.
+	// The list of media asset IDs output by the job.
 	OutputMediaIds []*string `json:"OutputMediaIds,omitempty" xml:"OutputMediaIds,omitempty" type:"Repeated"`
-	// An array of output file URLs.
+	// The output file URL array.
 	OutputUrls []*string `json:"OutputUrls,omitempty" xml:"OutputUrls,omitempty" type:"Repeated"`
 	// The request ID.
+	//
+	// example:
+	//
+	// 01A0E5D1-4B3C-599D-8017-2DA186EA1053
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The algorithm output, returned as a JSON string. The structure of the output varies based on the `FunctionName`. For more information, see the additional notes below.
+	// The result information output by the algorithm. The output varies based on FunctionName and is in JSON format. For more information, see the following sections.
 	//
 	// example:
 	//
 	// {}
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
-	// The job configuration.
+	// The job configuration information.
 	ScheduleConfig *QueryIProductionJobResponseBodyScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
 	// The job status. Valid values:
 	//
-	// - Queuing: The job is awaiting processing.
+	// - Queuing: The job is queued.
 	//
-	// - Analyzing: The job is being processed.
+	// - Analysing: The job is being analyzed.
 	//
-	// - Fail: The job failed to complete.
+	// - Fail: The job failed.
 	//
-	// - Success: The job completed successfully.
+	// - Success: The job succeeded.
 	//
 	// example:
 	//
@@ -150,7 +154,7 @@ type QueryIProductionJobResponseBody struct {
 	//
 	// ****96e8864746a0b6f3****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The user data. The system returns this value unchanged.
+	// The user-defined data. This data is returned as-is when the result is retrieved.
 	//
 	// example:
 	//
@@ -339,15 +343,15 @@ func (s *QueryIProductionJobResponseBody) Validate() error {
 }
 
 type QueryIProductionJobResponseBodyInput struct {
-	// The source file for the job. Set this to an OSS file URL if `Type` is `OSS`, or a media asset ID if `Type` is `Media`.
+	// The input media. If Type is set to OSS, enter the OSS URL. If Type is set to Media, enter the media asset ID.
 	//
-	// Valid OSS URL formats:
+	// The OSS URL must be in one of the following formats:
 	//
-	// 1. oss\\://bucket/object
+	// - oss://bucket/object
 	//
-	// 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+	// - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
 	//
-	//    In these formats, `bucket` is the name of the OSS bucket in the same region as the current project, and `object` is the file path.
+	// where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
 	// example:
 	//
@@ -355,9 +359,9 @@ type QueryIProductionJobResponseBodyInput struct {
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
 	// The input type. Valid values:
 	//
-	// 1. OSS: An OSS file URL.
+	// - OSS: OSS file URL.
 	//
-	// 2. Media: A media asset ID.
+	// - Media: media asset ID.
 	//
 	// example:
 	//
@@ -396,27 +400,27 @@ func (s *QueryIProductionJobResponseBodyInput) Validate() error {
 }
 
 type QueryIProductionJobResponseBodyOutput struct {
-	// The service that the media asset belongs to.
+	// The business to which the media asset belongs.
 	//
 	// example:
 	//
 	// IMS
 	Biz *string `json:"Biz,omitempty" xml:"Biz,omitempty"`
-	// The destination for the output. If the output `Type` is `OSS`, this parameter returns an OSS file URL. If the output `Type` is `Media`, it returns the specified or a newly generated media asset ID.
+	// The output media. If Type is set to OSS, the OSS URL is returned. If Type is set to Media, the specified media asset ID or a newly generated media asset ID is returned.
 	//
-	// Valid OSS URL formats:
+	// The OSS URL must be in one of the following formats:
 	//
-	// 1. oss\\://bucket/object
+	// - oss://bucket/object
 	//
-	// 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+	// - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
 	//
-	//    In these formats, `bucket` is the name of the OSS bucket in the same region as the current project, and `object` is the file path.
+	// where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
 	// example:
 	//
 	// oss://bucket/object
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The OSS URL of the output file. This value is returned only when `Type` is `Media`.
+	// The OSS URL of the specified output file when Type is set to Media.
 	//
 	// example:
 	//
@@ -424,9 +428,9 @@ type QueryIProductionJobResponseBodyOutput struct {
 	OutputUrl *string `json:"OutputUrl,omitempty" xml:"OutputUrl,omitempty"`
 	// The media type. Valid values:
 	//
-	// - OSS: An OSS file URL.
+	// - OSS: OSS path.
 	//
-	// - Media: A media asset ID.
+	// - Media: media asset ID.
 	//
 	// example:
 	//
@@ -489,11 +493,11 @@ type QueryIProductionJobResponseBodyScheduleConfig struct {
 	//
 	// a54fdc9c9aab413caef0d1150f565e86
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The job\\"s priority within the pipeline.
+	// The priority of the job in its corresponding pipeline.
 	//
-	// - A larger value indicates a higher priority. The highest priority is 10.
+	// - Highest priority: 10.
 	//
-	// - Default: **6**.
+	// - Default value: **6**.
 	//
 	// example:
 	//

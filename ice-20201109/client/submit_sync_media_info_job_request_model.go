@@ -24,7 +24,7 @@ type SubmitSyncMediaInfoJobRequest struct {
 	//
 	// This parameter is required.
 	Input *SubmitSyncMediaInfoJobRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The job name.
+	// The name of the job.
 	//
 	// example:
 	//
@@ -99,13 +99,13 @@ func (s *SubmitSyncMediaInfoJobRequest) Validate() error {
 }
 
 type SubmitSyncMediaInfoJobRequestInput struct {
-	// The media object.
+	// The media value.
 	//
-	// - If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported.
+	// - If Type is set to OSS, the value is a URL. Both OSS and HTTP protocols are supported.
 	//
-	// > Before you use the OSS bucket in the URL, you must add the bucket on the [Storage Management](https://help.aliyun.com/document_detail/609918.html) page of the Intelligent Media Services (IMS) console.
+	// > The OSS bucket in the URL must be added to [Storage Management](https://help.aliyun.com/document_detail/609918.html) in IMS before use.
 	//
-	// - If Type is set to Media, set this parameter to the ID of a media asset.
+	// - If Type is set to Media, the value is a media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -113,11 +113,11 @@ type SubmitSyncMediaInfoJobRequestInput struct {
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the media object.
+	// The media object type. Valid values:
 	//
-	// - OSS: an Object Storage Service (OSS) object.
+	// - OSS: OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -158,13 +158,13 @@ func (s *SubmitSyncMediaInfoJobRequestInput) Validate() error {
 }
 
 type SubmitSyncMediaInfoJobRequestScheduleConfig struct {
-	// The ID of the MPS queue to which the job was submitted.
+	// The ID of the pipeline.
 	//
 	// example:
 	//
 	// e37ebee5d98b4781897f6086e89f9c56
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.
+	// The priority of the job. A larger value indicates a higher priority. Valid values: 1 to 10.
 	//
 	// example:
 	//

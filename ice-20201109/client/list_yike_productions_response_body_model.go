@@ -20,19 +20,19 @@ type iListYikeProductionsResponseBody interface {
 }
 
 type ListYikeProductionsResponseBody struct {
-	// The maximum number of results to return.
+	// The maximum number of results.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next page.
+	// The next token.
 	//
 	// example:
 	//
 	// Token
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The project list.
+	// The list of projects.
 	ProductionList []*ListYikeProductionsResponseBodyProductionList `json:"ProductionList,omitempty" xml:"ProductionList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -112,7 +112,7 @@ type ListYikeProductionsResponseBodyProductionList struct {
 	//
 	// https://tagvvcloud-material-center-prod.oss-cn-hangzhou.aliyuncs.com/sumvideo/utils_image/sumvideo-video-cover.png
 	CoverUrl *string `json:"CoverUrl,omitempty" xml:"CoverUrl,omitempty"`
-	// The creation time.
+	// The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
 	//
 	// example:
 	//

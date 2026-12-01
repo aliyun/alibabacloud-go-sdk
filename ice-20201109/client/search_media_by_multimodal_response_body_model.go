@@ -22,27 +22,31 @@ type iSearchMediaByMultimodalResponseBody interface {
 }
 
 type SearchMediaByMultimodalResponseBody struct {
-	// The status code returned.
+	// The return code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The media assets that contain the specified content.
+	// The collection of media assets that meet the search criteria.
 	MediaList []*SearchMediaByMultimodalResponseBodyMediaList `json:"MediaList,omitempty" xml:"MediaList,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true false
+	// Indicates whether the operation is successful. Valid values:
+	//
+	// - true: The operation is successful.
+	//
+	// - false: The operation fails.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of data records that meet the specified filter condition.
+	// The total number of media assets that meet the search criteria.
 	//
 	// example:
 	//
@@ -117,9 +121,9 @@ func (s *SearchMediaByMultimodalResponseBody) Validate() error {
 }
 
 type SearchMediaByMultimodalResponseBodyMediaList struct {
-	// The information about the clip.
+	// The clip information.
 	ClipInfo []*SearchMediaByMultimodalResponseBodyMediaListClipInfo `json:"ClipInfo,omitempty" xml:"ClipInfo,omitempty" type:"Repeated"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//

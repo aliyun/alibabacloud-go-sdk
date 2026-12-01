@@ -14,7 +14,7 @@ type iGetPublicMediaInfoRequest interface {
 }
 
 type GetPublicMediaInfoRequest struct {
-	// IMS media asset ID
+	// The IMS media asset ID.
 	//
 	// example:
 	//

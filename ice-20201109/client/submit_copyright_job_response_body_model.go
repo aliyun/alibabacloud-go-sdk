@@ -20,7 +20,7 @@ type iSubmitCopyrightJobResponseBody interface {
 }
 
 type SubmitCopyrightJobResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *SubmitCopyrightJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The response message.
 	//
@@ -28,7 +28,7 @@ type SubmitCopyrightJobResponseBody struct {
 	//
 	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

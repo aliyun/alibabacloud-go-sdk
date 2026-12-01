@@ -62,13 +62,13 @@ func (s *AddTemplateResponseBody) Validate() error {
 }
 
 type AddTemplateResponseBodyTemplate struct {
-	// See the Timeline template Config documentation.
+	// The Timeline template Config documentation.
 	//
 	// example:
 	//
-	// See the Config documentation
+	// See Config documentation
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The template cover URL.
+	// The template cover.
 	//
 	// example:
 	//
@@ -90,9 +90,9 @@ type AddTemplateResponseBodyTemplate struct {
 	//
 	// example:
 	//
-	// Template name
+	// TemplateName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The media asset ID of the preview video.
+	// The media ID of the preview video.
 	//
 	// example:
 	//

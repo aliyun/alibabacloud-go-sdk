@@ -26,13 +26,13 @@ type iListTranscodeJobsRequest interface {
 }
 
 type ListTranscodeJobsRequest struct {
-	// The end of the time range to filter jobs by their creation time. The time must be in UTC and formatted as `yyyy-MM-ddTHH:mm:ssZ`.
+	// The end time for filtering jobs by creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-15T00:00:00Z
 	EndOfCreateTime *string `json:"EndOfCreateTime,omitempty" xml:"EndOfCreateTime,omitempty"`
-	// The token for the next page of results. Not required for the first page.
+	// The mark for the next page during continuous paging in a paged query. This parameter is not required for the first page.
 	//
 	// example:
 	//
@@ -40,27 +40,27 @@ type ListTranscodeJobsRequest struct {
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	// The sort order. Valid values:
 	//
-	// - `CreateTimeDesc`: Sorts by creation time in descending order.
+	// - CreateTimeDesc: Sorts by creation time in descending order.
 	//
-	// - `CreateTimeAsc`: Sorts by creation time in ascending order.
+	// - CreateTimeAsc: Sorts by creation time in ascending order.
 	//
 	// example:
 	//
 	// CreateTimeDesc
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The number of entries per page. Valid values: 1-100. Default: 20.
+	// The number of entries per page. Valid values: 0 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Filters by job ID.
+	// The ID of the parent job used to filter results.
 	//
 	// example:
 	//
 	// 7b38a5d86f1e47838927b6e7ccb1****
 	ParentJobId *string `json:"ParentJobId,omitempty" xml:"ParentJobId,omitempty"`
-	// The start of the time range to filter jobs by their creation time. The time must be in UTC and formatted as `yyyy-MM-ddTHH:mm:ssZ`.
+	// The start time for filtering jobs by creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type ListTranscodeJobsRequest struct {
 	StartOfCreateTime *string `json:"StartOfCreateTime,omitempty" xml:"StartOfCreateTime,omitempty"`
 	// The job status. Valid values:
 	//
-	// - `Init`: Submitted.
+	// - Init: Submitted.
 	//
-	// - `Success`: Succeeded.
+	// - Success: Succeeded.
 	//
-	// - `Fail`: Failed.
+	// - Fail: Failed.
 	//
 	// example:
 	//

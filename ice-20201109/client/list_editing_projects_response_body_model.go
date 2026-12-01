@@ -20,13 +20,13 @@ type iListEditingProjectsResponseBody interface {
 }
 
 type ListEditingProjectsResponseBody struct {
-	// The maximum number of entries returned.
+	// The maximum number of records returned for the current request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+	// The token for the next query. An empty value indicates that all data has been read.
 	//
 	// This parameter is required.
 	//
@@ -34,9 +34,9 @@ type ListEditingProjectsResponseBody struct {
 	//
 	// Nzv3rcKla9wHUGua9YXHNA==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The queried online editing projects.
+	// The list of cloud editing projects.
 	ProjectList []*ListEditingProjectsResponseBodyProjectList `json:"ProjectList,omitempty" xml:"ProjectList,omitempty" type:"Repeated"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
@@ -102,73 +102,73 @@ func (s *ListEditingProjectsResponseBody) Validate() error {
 }
 
 type ListEditingProjectsResponseBodyProjectList struct {
-	// The business configuration of the project. This parameter can be ignored for general editing projects.
+	// The business configuration of the project. You can ignore this parameter for regular editing projects.
 	//
 	// example:
 	//
 	// {}
 	BusinessConfig *string `json:"BusinessConfig,omitempty" xml:"BusinessConfig,omitempty"`
-	// The business status of the project. This parameter can be ignored for general editing projects.
+	// The business status of the project. You can ignore this parameter for regular editing projects.
 	//
 	// example:
 	//
 	// {}
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The thumbnail URL of the online editing project.
+	// The URL of the cover image for the cloud editing project.
 	//
 	// example:
 	//
 	// https://xxx.com/cover/xxx.jpg
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The method for editing the online editing project. Valid values:
+	// The creation source of the cloud editing project. Valid values:
 	//
-	// \\- OpenAPI
+	// - OpenAPI
 	//
-	// \\- AliyunConsole
+	// - AliyunConsole
 	//
-	// \\- WebSDK
+	// - WebSDK
 	//
 	// example:
 	//
 	// OpenAPI
 	CreateSource *string `json:"CreateSource,omitempty" xml:"CreateSource,omitempty"`
-	// The time when the online editing project was created.
+	// The creation time of the cloud editing project. The time is in the ISO 8601 standard and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2017-01-11T12:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the online editing project.
+	// The description of the cloud editing project.
 	//
 	// example:
 	//
-	// 工程描述
+	// Project description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The error code returned if the production of the online editing project failed.
+	// The error code returned when the production of the cloud editing project fails.
 	//
 	// example:
 	//
 	// InvalidParameter
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the production of the online editing project failed.
+	// The error message returned when the production of the cloud editing project fails.
 	//
 	// example:
 	//
-	// The specified parameter \\"LiveStreamConfig\\" is not valid. specified parameter example is not valid.
+	// The specified parameter \"LiveStreamConfig\" is not valid. specified parameter example is not valid.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The method for modifying the online editing project last time.
+	// The source of the last modification.
 	//
 	// example:
 	//
 	// OpenAPI
 	ModifiedSource *string `json:"ModifiedSource,omitempty" xml:"ModifiedSource,omitempty"`
-	// The time when the online editing project was last modified.
+	// The last modification time of the cloud editing project. The time is in the ISO 8601 standard and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2017-01-11T12:00:00Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The ID of the online editing project.
+	// The ID of the cloud editing project.
 	//
 	// example:
 	//
@@ -176,41 +176,41 @@ type ListEditingProjectsResponseBodyProjectList struct {
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The type of the editing project. Valid values:
 	//
-	// - EditingProject: a regular editing project.
+	// - EditingProject: regular editing project.
 	//
-	// - LiveEditingProject: a live stream editing project.
+	// - LiveEditingProject: live editing project.
 	//
 	// example:
 	//
 	// EditingProject
 	ProjectType *string `json:"ProjectType,omitempty" xml:"ProjectType,omitempty"`
-	// The status of the online editing project. Valid values:
+	// The status of the cloud editing project. Valid values:
 	//
-	// \\- Draft
+	// - Draft
 	//
-	// \\- Editing
+	// - Editing
 	//
-	// \\- Producing
+	// - Producing
 	//
-	// \\- Produced
+	// - Produced
 	//
-	// \\- ProduceFailed
+	// - ProduceFailed
 	//
 	// example:
 	//
 	// Produced
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The template type. Valid values:
+	// The templatetype. Valid values:
 	//
-	// - Timeline: a regular template.
+	// - Timeline: regular template.
 	//
-	// - VETemplate: an advanced template.
+	// - VETemplate: advanced template.
 	//
 	// example:
 	//
 	// Timeline
 	TemplateType *string `json:"TemplateType,omitempty" xml:"TemplateType,omitempty"`
-	// The title of the online editing project.
+	// The title of the cloud editing project.
 	//
 	// example:
 	//

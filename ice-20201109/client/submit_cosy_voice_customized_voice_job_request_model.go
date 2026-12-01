@@ -22,17 +22,17 @@ type iSubmitCosyVoiceCustomizedVoiceJobRequest interface {
 }
 
 type SubmitCosyVoiceCustomizedVoiceJobRequest struct {
-	// The media asset ID of the training audio material. Currently, only one audio material can be used for training.
+	// The media asset ID of the audio material for training. Currently, only one audio material is supported for training.
 	//
 	// example:
 	//
 	// ****571c704445f9a0ee011406c2****
 	Audios *string `json:"Audios,omitempty" xml:"Audios,omitempty"`
-	// The sample audio output address.
+	// The sample audio output URL.
 	//
-	// - If you specify this parameter, a sample audio file is generated at the specified OSS address after training succeeds.
+	// - If you specify this parameter, a sample audio file is generated at the specified OSS URL after the training job succeeds.
 	//
-	// 	Notice: The address must be a valid public OSS address under your account.
+	// 	Notice: The URL must be a valid public OSS URL under your account.</notice>
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type SubmitCosyVoiceCustomizedVoiceJobRequest struct {
 	DemoAudioMediaURL *string `json:"DemoAudioMediaURL,omitempty" xml:"DemoAudioMediaURL,omitempty"`
 	// The gender. Valid values:
 	//
-	// - female
+	// - female: Female.
 	//
-	// - male
+	// - male: Male.
 	//
 	// example:
 	//
@@ -62,11 +62,11 @@ type SubmitCosyVoiceCustomizedVoiceJobRequest struct {
 	//
 	// cosyvoice-v3-plus
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The voice name. The name can be up to 32 characters in length.
+	// The name of the voice. The name cannot exceed 32 characters in length.
 	//
 	// example:
 	//
-	// 小专
+	// voice name
 	VoiceName *string `json:"VoiceName,omitempty" xml:"VoiceName,omitempty"`
 }
 

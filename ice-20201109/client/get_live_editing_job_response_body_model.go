@@ -66,7 +66,7 @@ type GetLiveEditingJobResponseBodyLiveEditingJob struct {
 	//
 	// example:
 	//
-	// [{\\"StartTime\\": \\" 2021-06-21T08:01:00Z\\",  \\"EndTime\\": \\" 2021-06-21T08:03:00Z\\" }]
+	// [{\"StartTime\": \" 2021-06-21T08:01:00Z\",  \"EndTime\": \" 2021-06-21T08:03:00Z\" }]
 	Clips *string `json:"Clips,omitempty" xml:"Clips,omitempty"`
 	// The response code. Note: Pay attention to this parameter if the job failed.
 	//
@@ -138,7 +138,7 @@ type GetLiveEditingJobResponseBodyLiveEditingJob struct {
 	//
 	// example:
 	//
-	// {"key": "value\\"}
+	// {"key": "value\"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 }
 
@@ -419,7 +419,7 @@ type GetLiveEditingJobResponseBodyLiveEditingJobOutputMediaConfig struct {
 	//
 	// https://testice-testbucket.oss-cn-shanghai.aliyuncs.com/test.mp4
 	MediaURL *string `json:"MediaURL,omitempty" xml:"MediaURL,omitempty"`
-	// If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http\\://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.
+	// If OutputMediaTarget is set to vod-media, this parameter indicates the storage location of the media asset in ApsaraVideo VOD. The storage location is the path of the file in ApsaraVideo VOD, excluding the prefix http\://. Example: outin-xxxxxx.oss-cn-shanghai.aliyuncs.com.
 	//
 	// example:
 	//

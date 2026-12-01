@@ -28,17 +28,17 @@ type iListRecognitionLibsRequest interface {
 }
 
 type ListRecognitionLibsRequest struct {
-	// The type of recognition algorithm. Valid values:
+	// The recognition type. Valid values:
 	//
-	// - landmark
+	// - landmark: custom landmark
 	//
-	// - object
+	// - object: custom object
 	//
-	// - logo
+	// - logo: custom logo
 	//
-	// - face
+	// - face: custom face
 	//
-	// - label
+	// - label: custom label
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ListRecognitionLibsRequest struct {
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// Library ID. If provided, the query returns only this specific library. A list of IDs separated by commas (",") is also supported.
+	// The ID of the library. If you specify this parameter, the system queries the specified library. You can specify multiple IDs separated by commas (,).
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListRecognitionLibsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 50.
+	// The number of entries per page. The maximum number of entries per page is 50.
 	//
 	// This parameter is required.
 	//

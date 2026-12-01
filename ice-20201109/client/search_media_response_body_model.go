@@ -24,13 +24,13 @@ type iSearchMediaResponseBody interface {
 }
 
 type SearchMediaResponseBody struct {
-	// The return code.
+	// The response code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The collection of media assets that meet the specified criteria.
+	// The matching media assets.
 	MediaInfoList []*SearchMediaResponseBodyMediaInfoList `json:"MediaInfoList,omitempty" xml:"MediaInfoList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -50,7 +50,7 @@ type SearchMediaResponseBody struct {
 	//
 	// True
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of media assets that meet the specified conditions.
+	// The total number of media assets that meet the conditions.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *SearchMediaResponseBody) Validate() error {
 }
 
 type SearchMediaResponseBodyMediaInfoList struct {
-	// The AI details.
+	// The detailed AI information.
 	AiData *SearchMediaResponseBodyMediaInfoListAiData `json:"AiData,omitempty" xml:"AiData,omitempty" type:"Struct"`
 	// The AI summary data.
 	AiRoughData *SearchMediaResponseBodyMediaInfoListAiRoughData `json:"AiRoughData,omitempty" xml:"AiRoughData,omitempty" type:"Struct"`
@@ -142,9 +142,9 @@ type SearchMediaResponseBodyMediaInfoList struct {
 	//
 	// example:
 	//
-	// {\\"intField1\\":12,\\"strField1\\":\\"abc\\"}
+	// {\"intField1\":12,\"strField1\":\"abc\"}
 	CustomFields *string `json:"CustomFields,omitempty" xml:"CustomFields,omitempty"`
-	// FileInfos。
+	// The file information.
 	FileInfoList []*SearchMediaResponseBodyMediaInfoListFileInfoList `json:"FileInfoList,omitempty" xml:"FileInfoList,omitempty" type:"Repeated"`
 	// The list of index statuses.
 	IndexStatusList []*SearchMediaResponseBodyMediaInfoListIndexStatusList `json:"IndexStatusList,omitempty" xml:"IndexStatusList,omitempty" type:"Repeated"`
@@ -269,7 +269,7 @@ func (s *SearchMediaResponseBodyMediaInfoList) Validate() error {
 type SearchMediaResponseBodyMediaInfoListAiData struct {
 	// The list of AI label information.
 	AiLabelInfo []*SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfo `json:"AiLabelInfo,omitempty" xml:"AiLabelInfo,omitempty" type:"Repeated"`
-	// The list of speech recognition information.
+	// The list of ASR information.
 	AsrInfo []*SearchMediaResponseBodyMediaInfoListAiDataAsrInfo `json:"AsrInfo,omitempty" xml:"AsrInfo,omitempty" type:"Repeated"`
 	// The list of subtitle information.
 	OcrInfo []*SearchMediaResponseBodyMediaInfoListAiDataOcrInfo `json:"OcrInfo,omitempty" xml:"OcrInfo,omitempty" type:"Repeated"`
@@ -346,7 +346,7 @@ type SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfo struct {
 	//
 	// example:
 	//
-	// Vehicle
+	// Means of transportation
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The face ID.
 	//
@@ -370,9 +370,9 @@ type SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfo struct {
 	//
 	// example:
 	//
-	// Object
+	// object
 	LabelType *string `json:"LabelType,omitempty" xml:"LabelType,omitempty"`
-	// The list of segments.
+	// The list of occurrences.
 	Occurrences []*SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences `json:"Occurrences,omitempty" xml:"Occurrences,omitempty" type:"Repeated"`
 	// The source.
 	//
@@ -485,7 +485,7 @@ type SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences struct {
 	//
 	// Car
 	FinegrainName *string `json:"FinegrainName,omitempty" xml:"FinegrainName,omitempty"`
-	// The start time of the segment.
+	// The start time of the clip.
 	//
 	// example:
 	//
@@ -503,21 +503,21 @@ type SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrences struct {
 	//
 	// 0.75287705
 	Score *float64 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The vector table sequence ID.
+	// The sequence ID of the vector table.
 	//
 	// example:
 	//
 	// 85010D1
 	TableBatchSeqId *string `json:"TableBatchSeqId,omitempty" xml:"TableBatchSeqId,omitempty"`
-	// The end time of the segment.
+	// The end time of the clip.
 	//
 	// example:
 	//
 	// 2.5
 	To *float64 `json:"To,omitempty" xml:"To,omitempty"`
-	// The track sequence.
+	// The list of tracks.
 	Tracks []*SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrencesTracks `json:"Tracks,omitempty" xml:"Tracks,omitempty" type:"Repeated"`
-	// The segment ID.
+	// The clip ID.
 	//
 	// example:
 	//
@@ -697,7 +697,7 @@ func (s *SearchMediaResponseBodyMediaInfoListAiDataAiLabelInfoOccurrencesTracks)
 }
 
 type SearchMediaResponseBodyMediaInfoListAiDataAsrInfo struct {
-	// The segment ID.
+	// The clip ID.
 	//
 	// example:
 	//
@@ -707,21 +707,21 @@ type SearchMediaResponseBodyMediaInfoListAiDataAsrInfo struct {
 	//
 	// example:
 	//
-	// I am Pipi.
+	// I am Pippi.
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The start time of the segment.
+	// The start time of the clip.
 	//
 	// example:
 	//
 	// 1.4
 	From *float64 `json:"From,omitempty" xml:"From,omitempty"`
-	// The timestamp of the segment.
+	// The timestamp of the clip.
 	//
 	// example:
 	//
 	// 1.4
 	Timestamp *float64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The end time of the segment.
+	// The end time of the clip.
 	//
 	// example:
 	//
@@ -787,7 +787,7 @@ func (s *SearchMediaResponseBodyMediaInfoListAiDataAsrInfo) Validate() error {
 }
 
 type SearchMediaResponseBodyMediaInfoListAiDataOcrInfo struct {
-	// The segment ID.
+	// The clip ID.
 	//
 	// example:
 	//
@@ -797,21 +797,21 @@ type SearchMediaResponseBodyMediaInfoListAiDataOcrInfo struct {
 	//
 	// example:
 	//
-	// I am Pipi
+	// I am Pippi.
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The start time of the segment.
+	// The start time of the clip.
 	//
 	// example:
 	//
 	// 1.4
 	From *float64 `json:"From,omitempty" xml:"From,omitempty"`
-	// The timestamp of the segment.
+	// The timestamp of the clip.
 	//
 	// example:
 	//
 	// 1.4
 	Timestamp *float64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The end time of the segment.
+	// The end time of the clip.
 	//
 	// example:
 	//
@@ -877,7 +877,7 @@ func (s *SearchMediaResponseBodyMediaInfoListAiDataOcrInfo) Validate() error {
 }
 
 type SearchMediaResponseBodyMediaInfoListAiRoughData struct {
-	// The AI category.
+	// The TV series.
 	//
 	// example:
 	//
@@ -895,7 +895,7 @@ type SearchMediaResponseBodyMediaInfoListAiRoughData struct {
 	//
 	// http://xxxx.json
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
-	// The save type.
+	// The storage type.
 	//
 	// example:
 	//
@@ -967,7 +967,7 @@ func (s *SearchMediaResponseBodyMediaInfoListAiRoughData) Validate() error {
 }
 
 type SearchMediaResponseBodyMediaInfoListFileInfoList struct {
-	// The basic file information, including duration and size.
+	// The basic information of the file, including the duration and size.
 	FileBasicInfo *SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 }
 
@@ -1004,7 +1004,7 @@ type SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo struct {
 	//
 	// 1912.13
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The creation time.
+	// The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -1064,7 +1064,7 @@ type SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo struct {
 	//
 	// {}
 	ImagesInput *string `json:"ImagesInput,omitempty" xml:"ImagesInput,omitempty"`
-	// The last modified time.
+	// The last modification time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -1225,11 +1225,23 @@ func (s *SearchMediaResponseBodyMediaInfoListFileInfoListFileBasicInfo) Validate
 type SearchMediaResponseBodyMediaInfoListIndexStatusList struct {
 	// The index status. Valid values:
 	//
+	// - Running: Running.
+	//
+	// - Fail: Failed.
+	//
+	// - Success: Successful.
+	//
 	// example:
 	//
 	// Success
 	IndexStatus *string `json:"IndexStatus,omitempty" xml:"IndexStatus,omitempty"`
 	// The index type. Valid values:
+	//
+	// - mm: Large model.
+	//
+	// - face: Face.
+	//
+	// - aiLabel: Smart label.
 	//
 	// example:
 	//
@@ -1290,7 +1302,7 @@ type SearchMediaResponseBodyMediaInfoListMediaBasicInfo struct {
 	//
 	// example:
 	//
-	// Subcategory 1
+	// Subcategory1
 	CateName *string `json:"CateName,omitempty" xml:"CateName,omitempty"`
 	// The category.
 	//
@@ -1304,13 +1316,13 @@ type SearchMediaResponseBodyMediaInfoListMediaBasicInfo struct {
 	//
 	// https://dtlive-bj.oss-cn-beijing.aliyuncs.com/cover/e694372e-4f5b-4821-ae09-efd064f2****_large_cover_url.jpg
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The time when the media asset was created.
+	// The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-01T19:48Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the media asset was deleted.
+	// The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -1320,9 +1332,9 @@ type SearchMediaResponseBodyMediaInfoListMediaBasicInfo struct {
 	//
 	// example:
 	//
-	// Transcoded this video
+	// This video has been transcoded
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The address of the media asset to be registered in the corresponding system.
+	// The URL of the media asset to be registered in the corresponding system.
 	//
 	// example:
 	//
@@ -1346,7 +1358,7 @@ type SearchMediaResponseBodyMediaInfoListMediaBasicInfo struct {
 	//
 	// video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was last modified.
+	// The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -1358,7 +1370,7 @@ type SearchMediaResponseBodyMediaInfoListMediaBasicInfo struct {
 	//
 	// name-1
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The custom ID. Only lowercase letters, uppercase letters, digits, hyphens, and underscores are supported. The length must be 6 to 64 characters. The ID is unique at the user level.
+	// The custom ID. It must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique per user.
 	//
 	// example:
 	//
@@ -1422,7 +1434,7 @@ type SearchMediaResponseBodyMediaInfoListMediaBasicInfo struct {
 	//
 	// example:
 	//
-	// Soccer goal
+	// Football goal
 	VisionDescription *string `json:"VisionDescription,omitempty" xml:"VisionDescription,omitempty"`
 }
 

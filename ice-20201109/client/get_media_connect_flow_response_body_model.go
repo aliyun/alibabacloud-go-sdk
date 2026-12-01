@@ -28,13 +28,13 @@ type GetMediaConnectFlowResponseBody struct {
 	//
 	// OK
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//
 	// FB503AEF-118E-1516-89E2-7B227EA1AC20
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The return code. A value of 0 indicates success.
+	// The returned status code. A value of 0 indicates success.
 	//
 	// example:
 	//
@@ -96,38 +96,43 @@ func (s *GetMediaConnectFlowResponseBody) Validate() error {
 }
 
 type GetMediaConnectFlowResponseBodyContent struct {
-	// The creation time of the MediaConnect Flow instance.
+	// The creation time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2024-07-18T01:29:24Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether Input Failover is enabled for the flow. Valid values: `yes` and `no`.
+	// Indicates whether dual-stream disaster recovery is enabled for the flow input. Valid values: yes and no.
 	//
 	// example:
 	//
 	// yes
 	FlowFailover *string `json:"FlowFailover,omitempty" xml:"FlowFailover,omitempty"`
-	// The ID of the MediaConnect Flow instance.
+	// The flow instance ID.
 	//
 	// example:
 	//
 	// 34900dc6-90ec-4968-af3c-fcd87f231a5f
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the MediaConnect Flow instance.
+	// The name of the flow instance.
 	//
 	// example:
 	//
 	// AliTestFlow
-	FlowName   *string `json:"FlowName,omitempty" xml:"FlowName,omitempty"`
+	FlowName *string `json:"FlowName,omitempty" xml:"FlowName,omitempty"`
+	// The region to which the flow instance belongs.
+	//
+	// example:
+	//
+	// me-east-1
 	FlowRegion *string `json:"FlowRegion,omitempty" xml:"FlowRegion,omitempty"`
-	// The status of the MediaConnect Flow instance.
+	// The status of the flow.
 	//
 	// example:
 	//
 	// online
 	FlowStatus *string `json:"FlowStatus,omitempty" xml:"FlowStatus,omitempty"`
-	// The start time of the MediaConnect Flow instance.
+	// The start time of the flow. The time is in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iCreateDNADBResponseBody interface {
 }
 
 type CreateDNADBResponseBody struct {
-	// The details of the DNA database.
+	// The details of the DNA library.
 	DBInfo *CreateDNADBResponseBodyDBInfo `json:"DBInfo,omitempty" xml:"DBInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,31 +62,31 @@ func (s *CreateDNADBResponseBody) Validate() error {
 }
 
 type CreateDNADBResponseBodyDBInfo struct {
-	// The DNA database ID. Save this ID for use in subsequent API calls.
+	// The ID of the DNA library. Save this ID for subsequent calls to related operations.
 	//
 	// example:
 	//
 	// 88c6ca184c0e47098a5b665e2a12****
 	DBId *string `json:"DBId,omitempty" xml:"DBId,omitempty"`
-	// The description of the DNA database.
+	// The description of the DNA library.
 	//
 	// example:
 	//
-	// 这是一个视频DNA库。
+	// This is a video DNA library.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The DNA database model.
+	// The model of the DNA library.
 	//
 	// example:
 	//
 	// Video
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The name of the DNA database.
+	// The name of the DNA library.
 	//
 	// example:
 	//
 	// example name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// After you create the database, its status is `offline` by default. The status automatically changes to `active` after the backend completes processing.
+	// The status of the DNA library. After the library is created, the default status is offline. The status automatically transforms to active after spooling is complete.
 	//
 	// example:
 	//

@@ -24,39 +24,39 @@ type iListLiveSnapshotTemplatesRequest interface {
 }
 
 type ListLiveSnapshotTemplatesRequest struct {
-	// The page number. The value must be greater than or equal to 1. Default value: 1.
+	// The page number. Valid values: [1, n). Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100. Default value: 10.
+	// The number of items per page. Valid values: [1, 100]. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The search keyword. You can perform a fuzzy search by template ID or template name.
+	// The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.
 	//
-	// - Maximum length: 128 characters.
+	// - The maximum length is 128 characters.
 	//
 	// example:
 	//
 	// ****a046-263c-3560-978a-fb287782****
 	SearchKeyWord *string `json:"SearchKeyWord,omitempty" xml:"SearchKeyWord,omitempty"`
-	// The sorting method. By default, results are sorted by creation time in descending order.
+	// The sort order. By default, the results are sorted by CreateTime in descending order.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The template IDs.
+	// The template IDs used for the query.
 	//
-	// - This parameter does not take effect if `SearchKeyWord` is specified.
+	// - If SearchKeyWord is specified, this parameter does not take effect.
 	//
-	// - You can specify a maximum of 200 template IDs.
+	// - The maximum array length is 200.
 	TemplateIds []*string `json:"TemplateIds,omitempty" xml:"TemplateIds,omitempty" type:"Repeated"`
-	// The type of the template. By default, templates of all types are queried.
+	// The templatetype. By default, all types are queried.
 	//
 	// example:
 	//

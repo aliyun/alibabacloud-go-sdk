@@ -20,7 +20,7 @@ type iDescribeMeterImsMediaConvertUsageRequest interface {
 }
 
 type DescribeMeterImsMediaConvertUsageRequest struct {
-	// The end of the time range to query. The value is a 10-digit timestamp. The maximum query range is 31 days. The duration between StartTs and EndTs cannot exceed 31 days.
+	// The end timestamp, which is a 10-digit UNIX timestamp. The maximum query interval is 31 days, which means the interval between this parameter and StartTs cannot exceed 31 days.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type DescribeMeterImsMediaConvertUsageRequest struct {
 	//
 	// 1656995036
 	EndTs *int64 `json:"EndTs,omitempty" xml:"EndTs,omitempty"`
-	// The time granularity of the query. Valid values: 3600 (hour) and 86400 (day).
+	// The time granularity for the query. Valid values: 3600 (hourly) and 86400 (daily).
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type DescribeMeterImsMediaConvertUsageRequest struct {
 	//
 	// 86400
 	Interval *int64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// This parameter does not take effect. By default, the usage data of all regions is returned.
+	// This parameter does not take effect. By default, the usage data for all regions is returned.
 	//
 	// example:
 	//
 	// cn-shanghai
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The beginning of the time range to query. The value is a 10-digit timestamp. You can query data within the last 90 days.
+	// The start timestamp, which is a 10-digit UNIX timestamp. You can query data from up to 90 days ago.
 	//
 	// This parameter is required.
 	//

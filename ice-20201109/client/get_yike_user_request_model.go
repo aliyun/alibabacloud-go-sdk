@@ -14,7 +14,7 @@ type iGetYikeUserRequest interface {
 }
 
 type GetYikeUserRequest struct {
-	// The user name of the sub-account.
+	// The username of the RAM user.
 	//
 	// example:
 	//

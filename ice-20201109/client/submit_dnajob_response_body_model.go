@@ -16,13 +16,13 @@ type iSubmitDNAJobResponseBody interface {
 }
 
 type SubmitDNAJobResponseBody struct {
-	// The ID of the DNA job. Save this ID for subsequent API calls.
+	// The ID of the video DNA job. Save this ID for subsequent calls to other related operations.
 	//
 	// example:
 	//
 	// 88c6ca184c0e47098a5b665e2****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

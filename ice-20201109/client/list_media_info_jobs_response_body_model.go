@@ -20,7 +20,7 @@ type iListMediaInfoJobsResponseBody interface {
 type ListMediaInfoJobsResponseBody struct {
 	// The list of media information jobs.
 	Jobs []*ListMediaInfoJobsResponseBodyJobs `json:"Jobs,omitempty" xml:"Jobs,omitempty" type:"Repeated"`
-	// The token used to retrieve the next page. Leave this parameter empty for the first request. The token for the next page is returned after the first query.
+	// The next page token. Leave this parameter empty for the first request. The next page token is returned after the first query.
 	//
 	// example:
 	//
@@ -83,13 +83,13 @@ func (s *ListMediaInfoJobsResponseBody) Validate() error {
 }
 
 type ListMediaInfoJobsResponseBodyJobs struct {
-	// Indicates whether the job is processed asynchronously.
+	// Specifies whether the job is processed asynchronously.
 	//
 	// example:
 	//
 	// true
 	Async *bool `json:"Async,omitempty" xml:"Async,omitempty"`
-	// The job completion time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The job completion time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -119,7 +119,13 @@ type ListMediaInfoJobsResponseBodyJobs struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The scheduling information.
 	ScheduleConfig *ListMediaInfoJobsResponseBodyJobsScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
-	// The task status.
+	// The job status. Valid values:
+	//
+	// - Init: Submitted.
+	//
+	// - Success: Succeeded.
+	//
+	// - Fail: Failed.
 	//
 	// example:
 	//
@@ -127,13 +133,19 @@ type ListMediaInfoJobsResponseBodyJobs struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The job submission information.
 	SubmitResultJson map[string]interface{} `json:"SubmitResultJson,omitempty" xml:"SubmitResultJson,omitempty"`
-	// The job submission time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	SubmitTime *string `json:"SubmitTime,omitempty" xml:"SubmitTime,omitempty"`
-	// The job source.
+	// The job source. Valid values:
+	//
+	// - API: API.
+	//
+	// - WorkFlow: workflow.
+	//
+	// - Console: console.
 	//
 	// example:
 	//
@@ -292,17 +304,21 @@ func (s *ListMediaInfoJobsResponseBodyJobs) Validate() error {
 }
 
 type ListMediaInfoJobsResponseBodyJobsInput struct {
-	// The media value:
+	// The media value.
 	//
-	// - If type is set to OSS, the value is a URL that supports the OSS protocol and HTTP protocol.
+	// - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
 	//
-	// - If type is set to Media, the value is a media asset ID.
+	// - If the type is Media, the value is a media asset ID.
 	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file.
+	//
+	// - Media: media asset ID.
 	//
 	// example:
 	//
@@ -424,13 +440,13 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList struc
 	//
 	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// The number of audio channels.
+	// The number of channels.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The codec format name.
+	// The full codec name.
 	//
 	// example:
 	//
@@ -460,7 +476,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList struc
 	//
 	// 1/44100
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration. Unit: seconds.
+	// The duration, in seconds.
 	//
 	// example:
 	//
@@ -490,7 +506,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList struc
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time.
+	// The start time, in seconds.
 	//
 	// example:
 	//
@@ -684,6 +700,10 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyFileBasicInfo struct {
 	FileStatus *string `json:"FileStatus,omitempty" xml:"FileStatus,omitempty"`
 	// The file type. Valid values:
 	//
+	// - source_file: source file.
+	//
+	// - transcode_file: transcoded file.
+	//
 	// example:
 	//
 	// source_file
@@ -712,7 +732,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyFileBasicInfo struct {
 	//
 	// 4765337007f571edbfdf81848c01****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The region where the file is stored.
+	// The region where the file is located.
 	//
 	// example:
 	//
@@ -859,7 +879,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	//
 	// 888.563
 	BitRate *string `json:"Bit_rate,omitempty" xml:"Bit_rate,omitempty"`
-	// The codec format name.
+	// The full codec name.
 	//
 	// example:
 	//
@@ -889,13 +909,13 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	//
 	// 1/50
 	CodecTimeBase *string `json:"Codec_time_base,omitempty" xml:"Codec_time_base,omitempty"`
-	// The display aspect ratio (DAR).
+	// The display aspect ratio.
 	//
 	// example:
 	//
 	// 16:9
 	Dar *string `json:"Dar,omitempty" xml:"Dar,omitempty"`
-	// The duration. Unit: seconds.
+	// The duration, in seconds.
 	//
 	// example:
 	//
@@ -907,13 +927,13 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	//
 	// 25.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// Indicates whether B-frames exist. Valid values:
+	// Indicates whether B-frames are present. Valid values:
 	//
-	// - 0: no B-frames.
+	// - 0: No B-frames.
 	//
-	// - 1: one B-frame.
+	// - 1: One B-frame.
 	//
-	// - 2: multiple consecutive B-frames.
+	// - 2: Multiple consecutive B-frames.
 	//
 	// example:
 	//
@@ -963,17 +983,21 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
 	// The video rotation angle.
 	//
+	// - Valid values: 0, 90, 180, and 270.
+	//
+	// - Default value: 0.
+	//
 	// example:
 	//
 	// 0
 	Rotate *string `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
-	// The sample aspect ratio (SAR).
+	// The sample aspect ratio.
 	//
 	// example:
 	//
 	// 478:477
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time.
+	// The start time, in seconds.
 	//
 	// example:
 	//

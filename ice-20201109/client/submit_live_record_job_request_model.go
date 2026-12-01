@@ -36,15 +36,15 @@ type SubmitLiveRecordJobRequest struct {
 	//
 	// https://example.com/imsnotify
 	NotifyUrl *string `json:"NotifyUrl,omitempty" xml:"NotifyUrl,omitempty"`
-	// The recording storage address.
+	// The storage URL for the recording.
 	//
 	// This parameter is required.
 	RecordOutput *SubmitLiveRecordJobRequestRecordOutput `json:"RecordOutput,omitempty" xml:"RecordOutput,omitempty" type:"Struct"`
-	// The live stream address.
+	// The live stream URL.
 	//
 	// This parameter is required.
 	StreamInput *SubmitLiveRecordJobRequestStreamInput `json:"StreamInput,omitempty" xml:"StreamInput,omitempty" type:"Struct"`
-	// The recording template ID.
+	// The ID of the recording template.
 	//
 	// This parameter is required.
 	//
@@ -128,13 +128,13 @@ type SubmitLiveRecordJobRequestRecordOutput struct {
 	//
 	// imsbucket1
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The storage service endpoint.
+	// The endpoint of the storage service.
 	//
 	// example:
 	//
 	// oss-cn-hangzhou.aliyuncs.com
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The type of the storage address.
+	// The type of the storage URL.
 	//
 	// This parameter is required.
 	//
@@ -184,7 +184,7 @@ func (s *SubmitLiveRecordJobRequestRecordOutput) Validate() error {
 }
 
 type SubmitLiveRecordJobRequestStreamInput struct {
-	// The type of the live stream address. Currently, only rtmp is supported.
+	// The type of the live stream URL. Valid value: rtmp.
 	//
 	// This parameter is required.
 	//
@@ -192,7 +192,7 @@ type SubmitLiveRecordJobRequestStreamInput struct {
 	//
 	// rtmp
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The live stream address.
+	// The live stream URL.
 	//
 	// example:
 	//

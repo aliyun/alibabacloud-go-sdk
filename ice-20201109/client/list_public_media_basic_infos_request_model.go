@@ -28,23 +28,23 @@ type iListPublicMediaBasicInfosRequest interface {
 type ListPublicMediaBasicInfosRequest struct {
 	// The business type of the media asset. Valid values:
 	//
-	// - sticker
+	// - sticker: sticker
 	//
-	// - bgm
+	// - bgm: background music
 	//
-	// - bgi
+	// - bgi: background image
 	//
 	// example:
 	//
 	// sticker
 	BusinessType *string `json:"BusinessType,omitempty" xml:"BusinessType,omitempty"`
-	// Specifies whether to return the basic information of the media asset.
+	// Specifies whether to include basic file information in the response.
 	//
 	// example:
 	//
 	// true
 	IncludeFileBasicInfo *bool `json:"IncludeFileBasicInfo,omitempty" xml:"IncludeFileBasicInfo,omitempty"`
-	// The maximum number of entries to return.
+	// The maximum number of entries to return for a single request.
 	//
 	// Maximum value: 100. Default value: 10.
 	//
@@ -52,65 +52,65 @@ type ListPublicMediaBasicInfosRequest struct {
 	//
 	// 5
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The media tag. All media assets that contain the specified media tag are returned. Valid values:
+	// The media asset tag. The system matches media assets based on this mediaTagId and returns all media assets that contain this tag. Valid values:
 	//
-	// - Sticker tags:
+	// - sticker: stickers
 	//
-	//   - sticker-atmosphere
+	//   - sticker-atmosphere: atmosphere
 	//
-	//   - sticker-bubble
+	//   - sticker-bubble: bubble
 	//
-	//   - sticker-cute
+	//   - sticker-cute: cute
 	//
-	//   - sticker-daily
+	//   - sticker-daily: daily
 	//
-	//   - sticker-expression
+	//   - sticker-expression: expression
 	//
-	//   - sticker-gif
+	//   - sticker-gif: GIF
 	//
-	// - Background music (BGM) tags:
+	// - bgm: background music
 	//
-	//   - bgm-romantic
+	//   - bgm-romantic: romantic
 	//
-	//   - bgm-cuisine
+	//   - bgm-cuisine: cuisine
 	//
-	//   - bgm-chinese-style
+	//   - bgm-chinese-style: Chinese style
 	//
-	//   - bgm-upbeat
+	//   - bgm-upbeat: upbeat
 	//
-	//   - bgm-dynamic
+	//   - bgm-dynamic: dynamic
 	//
-	//   - bgm-relaxing
+	//   - bgm-relaxing: relaxing
 	//
-	//   - bgm-quirky
+	//   - bgm-quirky: quirky
 	//
-	//   - bgm-beauty
+	//   - bgm-beauty: fashion and beauty
 	//
-	// - Background image (BGI) tags:
+	// - bgi: background images
 	//
-	//   - bgi-grad
+	//   - bgi-grad: gradient background
 	//
-	//   - bgi-solid
+	//   - bgi-solid: solid color background
 	//
-	//   - bgi-pic
+	//   - bgi-pic: image background
 	//
 	// example:
 	//
 	// sticker-atmosphere
 	MediaTagId *string `json:"MediaTagId,omitempty" xml:"MediaTagId,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.
+	// The token that indicates the position from which the next query starts. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// pSa1SQ0wCe5pzVrQ6mWZEw==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number. Default value: 1
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 100.
+	// The number of entries to return on each page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//

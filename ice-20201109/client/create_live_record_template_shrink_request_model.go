@@ -16,9 +16,13 @@ type iCreateLiveRecordTemplateShrinkRequest interface {
 }
 
 type CreateLiveRecordTemplateShrinkRequest struct {
-	// The template name.
+	// The name of the template.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// test-record-template
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The list of recording formats.
 	//

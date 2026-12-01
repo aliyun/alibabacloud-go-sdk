@@ -14,7 +14,7 @@ type iDeleteVodPackagingConfigurationResponseBody interface {
 }
 
 type DeleteVodPackagingConfigurationResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

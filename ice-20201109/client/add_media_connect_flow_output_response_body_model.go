@@ -22,19 +22,19 @@ type iAddMediaConnectFlowOutputResponseBody interface {
 type AddMediaConnectFlowOutputResponseBody struct {
 	// The response body.
 	Content *AddMediaConnectFlowOutputResponseBodyContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// The call description.
+	// The description of the API call.
 	//
 	// example:
 	//
 	// ok
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 11AA9E73-FBA0-58DC-97BA-D606D847BCB6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates that the call is successful.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//

@@ -22,19 +22,19 @@ type iCreateMediaConnectFlowResponseBody interface {
 type CreateMediaConnectFlowResponseBody struct {
 	// The response body.
 	Content *CreateMediaConnectFlowResponseBodyContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// The returned message.
+	// The description returned in the response.
 	//
 	// example:
 	//
 	// OK
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 86D92F9D-65E8-58A2-85D1-9DEEECC172E8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates the call is successful.
+	// The error code returned. A value of 0 indicates success.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *CreateMediaConnectFlowResponseBody) Validate() error {
 }
 
 type CreateMediaConnectFlowResponseBodyContent struct {
-	// The flow ID.
+	// The flow instance ID.
 	//
 	// example:
 	//

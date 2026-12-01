@@ -36,15 +36,15 @@ type SubmitLiveRecordJobShrinkRequest struct {
 	//
 	// https://example.com/imsnotify
 	NotifyUrl *string `json:"NotifyUrl,omitempty" xml:"NotifyUrl,omitempty"`
-	// The recording storage address.
+	// The storage URL for the recording.
 	//
 	// This parameter is required.
 	RecordOutputShrink *string `json:"RecordOutput,omitempty" xml:"RecordOutput,omitempty"`
-	// The live stream address.
+	// The live stream URL.
 	//
 	// This parameter is required.
 	StreamInputShrink *string `json:"StreamInput,omitempty" xml:"StreamInput,omitempty"`
-	// The recording template ID.
+	// The ID of the recording template.
 	//
 	// This parameter is required.
 	//

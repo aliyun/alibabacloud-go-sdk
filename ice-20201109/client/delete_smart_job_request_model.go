@@ -14,7 +14,7 @@ type iDeleteSmartJobRequest interface {
 }
 
 type DeleteSmartJobRequest struct {
-	// The IDs of the jobs to delete. Separate multiple IDs with commas (,).
+	// The job ID. Separate multiple job IDs with commas.
 	//
 	// example:
 	//

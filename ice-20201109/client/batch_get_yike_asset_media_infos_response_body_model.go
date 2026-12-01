@@ -20,7 +20,7 @@ type iBatchGetYikeAssetMediaInfosResponseBody interface {
 type BatchGetYikeAssetMediaInfosResponseBody struct {
 	// The list of IDs that failed to be retrieved.
 	IgnoredList []*string `json:"IgnoredList,omitempty" xml:"IgnoredList,omitempty" type:"Repeated"`
-	// The collection of media assets that meet the requirements.
+	// The collection of media assets that meet the specified criteria.
 	MediaInfos []*BatchGetYikeAssetMediaInfosResponseBodyMediaInfos `json:"MediaInfos,omitempty" xml:"MediaInfos,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,7 +83,7 @@ type BatchGetYikeAssetMediaInfosResponseBodyMediaInfos struct {
 	BizData *BatchGetYikeAssetMediaInfosResponseBodyMediaInfosBizData `json:"BizData,omitempty" xml:"BizData,omitempty" type:"Struct"`
 	// The file list information.
 	FileInfoList []*BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoList `json:"FileInfoList,omitempty" xml:"FileInfoList,omitempty" type:"Repeated"`
-	// The basic information about the media asset.
+	// The basic information of the media asset.
 	MediaBasicInfo *BatchGetYikeAssetMediaInfosResponseBodyMediaInfosMediaBasicInfo `json:"MediaBasicInfo,omitempty" xml:"MediaBasicInfo,omitempty" type:"Struct"`
 	// The media asset ID.
 	//
@@ -161,19 +161,19 @@ func (s *BatchGetYikeAssetMediaInfosResponseBodyMediaInfos) Validate() error {
 }
 
 type BatchGetYikeAssetMediaInfosResponseBodyMediaInfosBizData struct {
-	// The audit label.
+	// The moderation label.
 	//
 	// example:
 	//
 	// Label
 	AuditBlockedLabel *string `json:"AuditBlockedLabel,omitempty" xml:"AuditBlockedLabel,omitempty"`
-	// The audit status.
+	// The moderation status.
 	//
 	// example:
 	//
 	// pass
 	AuditStatus *string `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// The ID of the creation task.
+	// The ID of the creation job.
 	//
 	// example:
 	//
@@ -185,13 +185,13 @@ type BatchGetYikeAssetMediaInfosResponseBodyMediaInfosBizData struct {
 	//
 	// pd_0617169475
 	FolderId *string `json:"FolderId,omitempty" xml:"FolderId,omitempty"`
-	// Indicates whether the media asset is marked as a favorite.
+	// Specifies whether the media asset is favorited.
 	//
 	// example:
 	//
 	// 1
 	IsFavorite *string `json:"IsFavorite,omitempty" xml:"IsFavorite,omitempty"`
-	// Indicates whether the media asset is logically deleted.
+	// Indicates whether the item is logically deleted.
 	//
 	// example:
 	//
@@ -356,7 +356,7 @@ func (s *BatchGetYikeAssetMediaInfosResponseBodyMediaInfosBizData) Validate() er
 }
 
 type BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoList struct {
-	// The basic file information, including duration and size.
+	// The basic file information, including the duration and size.
 	FileBasicInfo *BatchGetYikeAssetMediaInfosResponseBodyMediaInfosFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 }
 
@@ -603,13 +603,13 @@ type BatchGetYikeAssetMediaInfosResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// 2021-01-08T16:52:07Z
 	DeletedTime *string `json:"DeletedTime,omitempty" xml:"DeletedTime,omitempty"`
-	// The content description.
+	// The description.
 	//
 	// example:
 	//
 	// sample_description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The address of the media asset to be registered in the corresponding system.
+	// The URL of the media asset to be registered in the corresponding system.
 	//
 	// example:
 	//
@@ -633,7 +633,7 @@ type BatchGetYikeAssetMediaInfosResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was last modified.
+	// The time when the media asset was modified.
 	//
 	// example:
 	//

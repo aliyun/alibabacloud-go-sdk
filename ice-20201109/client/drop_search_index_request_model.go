@@ -16,13 +16,13 @@ type iDropSearchIndexRequest interface {
 }
 
 type DropSearchIndexRequest struct {
-	// The category of the index. Valid values:
+	// The type of the index. Valid values:
 	//
-	// - mm: large visual model.
+	// - mm: large model.
 	//
-	// - face: face recognition.
+	// - face: face.
 	//
-	// - aiLabel: smart tagging.
+	// - aiLabel: smart tag.
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,9 @@ type DropSearchIndexRequest struct {
 	IndexType *string `json:"IndexType,omitempty" xml:"IndexType,omitempty"`
 	// The name of the search library.
 	//
-	// - If you leave this parameter empty, the search index is created in the default search library of Intelligent Media Service (IMS). Default value: ims-default-search-lib.
+	// - If you do not specify the search library name, the search index is created in the default search library of Intelligent Media Services (IMS) by default. Default value: ims-default-search-lib.
 	//
-	// - To query information about an existing search library, call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) API operation.
+	// - You can also call the [QuerySearchLib](https://help.aliyun.com/document_detail/2584455.html) operation to query existing search libraries.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type ListLiveTranscodeTemplatesResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of transcoding templates.
 	TemplateContentList []*ListLiveTranscodeTemplatesResponseBodyTemplateContentList `json:"TemplateContentList,omitempty" xml:"TemplateContentList,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -83,33 +83,33 @@ func (s *ListLiveTranscodeTemplatesResponseBody) Validate() error {
 }
 
 type ListLiveTranscodeTemplatesResponseBodyTemplateContentList struct {
-	// The category of the template. Valid values:
+	// The category of the template.
 	//
 	// example:
 	//
 	// system
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The time when the job was created.
+	// The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-20T03:26:36Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//
 	// my_template
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The configuration of the template.
+	// The template configuration.
 	TemplateConfig *ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfig `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty" type:"Struct"`
-	// The template ID.
+	// The ID of the template.
 	//
 	// example:
 	//
 	// 9b1571b513cb44f7a1ba6ae561ff46f7
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The type of the template.
+	// The templatetype.
 	//
 	// example:
 	//
@@ -242,7 +242,7 @@ type ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfigAudi
 	//
 	// 1000
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The number of sound channels.
+	// The number of audio channels.
 	//
 	// example:
 	//
@@ -254,13 +254,13 @@ type ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfigAudi
 	//
 	// AAC
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// The encoding profile.
+	// The codec profile.
 	//
 	// example:
 	//
 	// aac_low
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The audio sampling rate.
+	// The audio sample rate.
 	//
 	// example:
 	//
@@ -332,7 +332,7 @@ type ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfigVide
 	//
 	// 2500
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The encoding format.
+	// The video codec.
 	//
 	// example:
 	//
@@ -344,25 +344,25 @@ type ListLiveTranscodeTemplatesResponseBodyTemplateContentListTemplateConfigVide
 	//
 	// 30
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// The group of pictures (GOP) of the output video. Unit: frame.
+	// The video GOP. Unit: frames.
 	//
 	// example:
 	//
 	// 1000
 	Gop *string `json:"Gop,omitempty" xml:"Gop,omitempty"`
-	// The vertical resolution of the video.
+	// The video height.
 	//
 	// example:
 	//
 	// 1280
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The encoding profile.
+	// The codec profile.
 	//
 	// example:
 	//
 	// 3
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The horizontal resolution of the video.
+	// The video width.
 	//
 	// example:
 	//

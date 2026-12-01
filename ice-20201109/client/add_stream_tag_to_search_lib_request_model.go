@@ -20,13 +20,13 @@ type iAddStreamTagToSearchLibRequest interface {
 }
 
 type AddStreamTagToSearchLibRequest struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// ******b48fb04483915d4f2cd8******
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The message body.
+	// The message body for media asset information.
 	//
 	// example:
 	//

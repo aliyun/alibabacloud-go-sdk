@@ -38,73 +38,73 @@ type iSearchMediaByAILabelRequest interface {
 }
 
 type SearchMediaByAILabelRequest struct {
-	// Custom filters. A JSON string. The following backing fields are supported: intField1 (integer type), strField1 and strField2 (string type). For the same field, only one matching method can be specified. Filters on different fields are combined with a logical AND relationship.
+	// The custom filters. The value is a JSON string. Supported fields include the integer field intField1 and the string fields strField1 and strField2. You can select at most one matching method for the same field. Filters for different fields use the AND logical operator.
 	//
-	// - Exact match, for example: {"intField1":12,"strField1":"abc"}
+	// - Exact match, such as {"intField1":12,"strField1":"abc"}.
 	//
-	// - Multi-value match, for example: {"intField1":[12,13],"strField1":["abc","cd"]}
+	// - Multi-value match, such as {"intField1":[12,13],"strField1":["abc","cd"]}.
 	//
-	// - Range match, for example: {"intField1":{"gte":12,"lte":13}}
+	// - Range match, such as {"intField1":{"gte":12,"lte":13}}.
 	//
 	// example:
 	//
 	// {"intField1":{"gte":12,"lte":13},"strField2":["cd","de"],"strField1":"abc"}
 	CustomFilters *string `json:"CustomFilters,omitempty" xml:"CustomFilters,omitempty"`
-	// Matching pattern. The default value is fuzzy for Fuzzy Matching. Valid values:
+	// The matching mode. Default value: fuzzy. Valid values:
 	//
-	// - fuzzy: Fuzzy Matching
+	// - fuzzy: Fuzzy match.
 	//
-	// - precise: Precise matching. This pattern applies only to newly added media assets.
+	// - precise: Exact match. This mode takes effect only for newly added media assets.
 	//
 	// example:
 	//
 	// fuzzy
 	MatchingMode *string `json:"MatchingMode,omitempty" xml:"MatchingMode,omitempty"`
-	// The ID of the media asset. This parameter is required if you want to query media asset clips.
+	// The media asset ID. This parameter is required for fine search.
 	//
 	// example:
 	//
 	// ****c469e944b5a856828dc2****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The type of the media assets. Valid values:
+	// The media asset type. Valid values:
 	//
-	// - image
+	// - image: Image.
 	//
-	// - video
+	// - video: Video.
 	//
-	// - audio
+	// - audio: Audio.
 	//
 	// example:
 	//
 	// video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The type of query. Valid values:
+	// The multimodal search type. Default value: FullSearch. Valid values:
 	//
-	// - PersonName: queries media assets based on character names.
+	// - PersonName: Search by person name.
 	//
-	// - Ocr: queries media assets based on subtitles.
+	// - Ocr: Search by subtitle.
 	//
-	// - AiCategory: queries media assets based on AI categories.
+	// - AiCategory: Search by AI categorization.
 	//
-	// - FullSearch (default): queries all media assets.
+	// - FullSearch: full text search.
 	//
 	// example:
 	//
 	// Ocr
 	MultimodalSearchType *string `json:"MultimodalSearchType,omitempty" xml:"MultimodalSearchType,omitempty"`
-	// Namespace.
+	// The namespace.
 	//
 	// example:
 	//
 	// name-1
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 50.
+	// The number of entries to return on each page. Default value: 10. Maximum value: 50.
 	//
 	// example:
 	//
@@ -116,35 +116,35 @@ type SearchMediaByAILabelRequest struct {
 	//
 	// test-1
 	SearchLibName *string `json:"SearchLibName,omitempty" xml:"SearchLibName,omitempty"`
-	// The sorting method of the results. Valid values:
+	// The sorting method for query results. Valid values:
 	//
-	// - CreationTime:Desc (default): sorts results in reverse chronological order.
+	// - CreationTime:Desc: Sorts by creation time in descending order. This is the default value.
 	//
-	// - CreationTime:Asc: sorts results in chronological order.
+	// - CreationTime:Asc: Sorts by creation time in ascending order.
 	//
 	// example:
 	//
 	// CreationTime:Desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// Specifies whether to query media asset clips. Valid values:
+	// Specifies whether to perform a fine search. Valid values:
 	//
-	// - true
+	// - true: Performs a fine search.
 	//
-	// - false
+	// - false: Performs a coarse search.
 	//
 	// example:
 	//
 	// true
 	SpecificSearch *bool `json:"SpecificSearch,omitempty" xml:"SpecificSearch,omitempty"`
-	// The content that you want to query.
+	// The search content.
 	//
 	// example:
 	//
-	// Kite
+	// kite
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// Creation time, in milliseconds UNIX timestamp. Use gte for greater than or equal to, and lte for less than or equal to.
+	// The creation time. The value is a timestamp in milliseconds. gte indicates greater than or equal to, and lte indicates less than or equal to.
 	//
-	// - Example range: {"gte":1761205662998,"lte":1771205662998}
+	// - Range match, such as {"gte":1761205662998,"lte":1771205662998}.
 	//
 	// example:
 	//

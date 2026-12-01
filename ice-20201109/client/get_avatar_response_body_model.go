@@ -18,7 +18,7 @@ type iGetAvatarResponseBody interface {
 }
 
 type GetAvatarResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetAvatarResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type GetAvatarResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**
+	// - **true**: The call was successful.
 	//
-	// - **false**
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *GetAvatarResponseBody) Validate() error {
 }
 
 type GetAvatarResponseBodyData struct {
-	// The information about the digital human.
+	// The digital human.
 	Avatar *GetAvatarResponseBodyDataAvatar `json:"Avatar,omitempty" xml:"Avatar,omitempty" type:"Struct"`
 }
 
@@ -120,7 +120,7 @@ type GetAvatarResponseBodyDataAvatar struct {
 	//
 	// This is a digital human used for a specific scenario.
 	AvatarDescription *string `json:"AvatarDescription,omitempty" xml:"AvatarDescription,omitempty"`
-	// The ID of the digital human.
+	// The digital human ID.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type GetAvatarResponseBodyDataAvatar struct {
 	//
 	// 2DAvatar
 	AvatarType *string `json:"AvatarType,omitempty" xml:"AvatarType,omitempty"`
-	// The height of the digital human image in pixels.
+	// The height of the digital human image, in pixels.
 	//
 	// example:
 	//
@@ -156,13 +156,13 @@ type GetAvatarResponseBodyDataAvatar struct {
 	//
 	// https://your-bucket.oss-cn-hangzhou.aliyuncs.com/thumbnail.png
 	Thumbnail *string `json:"Thumbnail,omitempty" xml:"Thumbnail,omitempty"`
-	// Indicates whether the digital human supports alpha channels.
+	// Indicates whether the digital human supports the alpha channel.
 	//
 	// example:
 	//
 	// true
 	Transparent *bool `json:"Transparent,omitempty" xml:"Transparent,omitempty"`
-	// The width of the digital human image in pixels.
+	// The width of the digital human image, in pixels.
 	//
 	// example:
 	//

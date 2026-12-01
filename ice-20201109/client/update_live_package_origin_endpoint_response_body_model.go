@@ -16,7 +16,7 @@ type iUpdateLivePackageOriginEndpointResponseBody interface {
 }
 
 type UpdateLivePackageOriginEndpointResponseBody struct {
-	// The origin endpoint information.
+	// The origin endpoint type.
 	LivePackageOriginEndpoint *UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint `json:"LivePackageOriginEndpoint,omitempty" xml:"LivePackageOriginEndpoint,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -74,7 +74,7 @@ type UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The time when the endpoint was created.
+	// The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	//
 	// example:
 	//
-	// This is an origin endpoint.
+	// This is an origin endpoint
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The endpoint name.
 	//
@@ -104,19 +104,19 @@ type UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	//
 	// channel-group-1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The IP blacklist. Subnet masks are supported. Separate multiple IP addresses with commas (,).
+	// The IP blacklist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).
 	//
 	// example:
 	//
 	// 10.21.222.1/32,192.168.100.0/24
 	IpBlacklist *string `json:"IpBlacklist,omitempty" xml:"IpBlacklist,omitempty"`
-	// The IP whitelist. Subnet masks are supported. Multiple IP addresses are separated with commas (,).
+	// The IP whitelist. CIDR blocks are supported. Separate multiple IP addresses or CIDR blocks with commas (,).
 	//
 	// example:
 	//
 	// 192.168.1.0/24,10.0.0.1/24
 	IpWhitelist *string `json:"IpWhitelist,omitempty" xml:"IpWhitelist,omitempty"`
-	// The time when the endpoint was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
@@ -124,19 +124,19 @@ type UpdateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
 	// The live packaging configuration.
 	LivePackagingConfig *LivePackagingConfig `json:"LivePackagingConfig,omitempty" xml:"LivePackagingConfig,omitempty"`
-	// The playlist name. Default value: manifest.
+	// The name of the playlist. Default value: manifest.
 	//
 	// example:
 	//
 	// manifest
 	ManifestName *string `json:"ManifestName,omitempty" xml:"ManifestName,omitempty"`
-	// The protocol. Currently, only HLS is supported.
+	// The protocol. Only HTTP Live Streaming (HLS) is supported.
 	//
 	// example:
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of time-shifting days. Maximum value: 30.
+	// The number of time-shift days. Maximum value: 30.
 	//
 	// example:
 	//

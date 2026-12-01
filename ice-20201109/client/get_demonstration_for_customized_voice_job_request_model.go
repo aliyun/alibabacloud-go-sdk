@@ -14,15 +14,13 @@ type iGetDemonstrationForCustomizedVoiceJobRequest interface {
 }
 
 type GetDemonstrationForCustomizedVoiceJobRequest struct {
-	// The demonstration scenario.
+	// The demonstration scenario. Valid values:
 	//
-	// Valid values:
+	// - **story**: Story.
 	//
-	// - **story**
+	// - **interaction**: Interaction.
 	//
-	// - **interaction**
-	//
-	// - **navigation**
+	// - **navigation**: Navigation.
 	//
 	// This parameter is required.
 	//

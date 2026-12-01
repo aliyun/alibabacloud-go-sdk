@@ -18,7 +18,7 @@ type iGetProjectExportJobResponseBody interface {
 type GetProjectExportJobResponseBody struct {
 	// The project export task.
 	ProjectExportJob *GetProjectExportJobResponseBodyProjectExportJob `json:"ProjectExportJob,omitempty" xml:"ProjectExportJob,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ func (s *GetProjectExportJobResponseBody) Validate() error {
 type GetProjectExportJobResponseBodyProjectExportJob struct {
 	// The error code of the project export task.
 	//
-	// 	Notice: Check this field when the task fails.
+	// 	Notice: Check this field if the task fails.</notice>
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type GetProjectExportJobResponseBodyProjectExportJob struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The export result.
 	ExportResult *GetProjectExportJobResponseBodyProjectExportJobExportResult `json:"ExportResult,omitempty" xml:"ExportResult,omitempty" type:"Struct"`
-	// The type of the project export. Valid values:
+	// The export type of the project. Valid values:
 	//
 	// - **BaseTimeline**: timeline.
 	//
@@ -90,13 +90,13 @@ type GetProjectExportJobResponseBodyProjectExportJob struct {
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	// The error message of the project export task.
 	//
-	// 	Notice: Check this field when the task fails.
+	// 	Notice: Check this field if the task fails.</notice>
 	//
 	// example:
 	//
 	// The specified parameter is not valid.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the online editing project.
+	// The ID of the cloud editing project.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type GetProjectExportJobResponseBodyProjectExportJob struct {
 	//
 	// - **Processing**: processing.
 	//
-	// - **Success**: succeeded.
+	// - **Success**: successful.
 	//
 	// - **Failed**: failed.
 	//
@@ -116,7 +116,7 @@ type GetProjectExportJobResponseBodyProjectExportJob struct {
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The custom settings in JSON format.
+	// The custom user data in JSON format.
 	//
 	// example:
 	//
@@ -214,15 +214,21 @@ func (s *GetProjectExportJobResponseBodyProjectExportJob) Validate() error {
 }
 
 type GetProjectExportJobResponseBodyProjectExportJobExportResult struct {
+	// The URL of the exported audio file.
+	//
+	// example:
+	//
+	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp3?Expires=1750331685&....
 	AudioUrl *string `json:"AudioUrl,omitempty" xml:"AudioUrl,omitempty"`
-	// The file URL of the exported project, which is typically an authenticated OSS URL. This field is returned when the export type is AdobePremierePro.
+	// The file URL of the exported project, which is typically an OSS URL with authentication. This field is returned when the export type is AdobePremierePro.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example_prefix/exported_project_1e8c39a502c3436c84f88290cd713bf3.zip?Expires=1750331685&....
-	ProjectUrl *string                                                               `json:"ProjectUrl,omitempty" xml:"ProjectUrl,omitempty"`
-	SrtList    []*GetProjectExportJobResponseBodyProjectExportJobExportResultSrtList `json:"SrtList,omitempty" xml:"SrtList,omitempty" type:"Repeated"`
-	// The online editing timeline. This field is returned when the export type is BaseTimeline. For more information about the structure, see [Timeline configuration](https://help.aliyun.com/document_detail/198823.html).
+	ProjectUrl *string `json:"ProjectUrl,omitempty" xml:"ProjectUrl,omitempty"`
+	// The list of exported subtitle files.
+	SrtList []*GetProjectExportJobResponseBodyProjectExportJobExportResultSrtList `json:"SrtList,omitempty" xml:"SrtList,omitempty" type:"Repeated"`
+	// The cloud editing timeline. This field is returned when the export type is BaseTimeline. For the specific structure definition, see [Timeline configuration](https://help.aliyun.com/document_detail/198823.html).
 	//
 	// example:
 	//
@@ -288,8 +294,18 @@ func (s *GetProjectExportJobResponseBodyProjectExportJobExportResult) Validate()
 }
 
 type GetProjectExportJobResponseBodyProjectExportJobExportResultSrtList struct {
+	// The URL of the subtitle file.
+	//
+	// example:
+	//
+	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.srt?Expires=1750331685&....
 	SrtUrl *string `json:"SrtUrl,omitempty" xml:"SrtUrl,omitempty"`
-	Tag    *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
+	// The language tag of the subtitle.
+	//
+	// example:
+	//
+	// Title
+	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
 }
 
 func (s GetProjectExportJobResponseBodyProjectExportJobExportResultSrtList) String() string {

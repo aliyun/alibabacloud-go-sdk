@@ -24,17 +24,17 @@ type iSubmitDynamicImageJobShrinkRequest interface {
 }
 
 type SubmitDynamicImageJobShrinkRequest struct {
-	// The job input.
+	// The task input.
 	//
 	// This parameter is required.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The job name.
+	// The task name.
 	//
 	// example:
 	//
 	// SampleJob
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The job output.
+	// The task output.
 	//
 	// This parameter is required.
 	OutputShrink *string `json:"Output,omitempty" xml:"Output,omitempty"`
@@ -44,7 +44,7 @@ type SubmitDynamicImageJobShrinkRequest struct {
 	//
 	// This parameter is required.
 	TemplateConfigShrink *string `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//

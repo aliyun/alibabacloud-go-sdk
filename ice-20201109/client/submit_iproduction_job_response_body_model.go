@@ -16,7 +16,7 @@ type iSubmitIProductionJobResponseBody interface {
 }
 
 type SubmitIProductionJobResponseBody struct {
-	// The intelligent production job ID.
+	// The intelligent job ID.
 	//
 	// example:
 	//

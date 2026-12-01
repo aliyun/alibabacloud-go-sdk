@@ -16,13 +16,13 @@ type iSubmitVideoCognitionJobResponseBody interface {
 }
 
 type SubmitVideoCognitionJobResponseBody struct {
-	// The ID of the job.
+	// The task ID.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

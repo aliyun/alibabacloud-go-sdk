@@ -14,7 +14,7 @@ type iGetEditingProjectMaterialsRequest interface {
 }
 
 type GetEditingProjectMaterialsRequest struct {
-	// ID of the online editing project.
+	// The ID of the cloud editing project.
 	//
 	// This parameter is required.
 	//

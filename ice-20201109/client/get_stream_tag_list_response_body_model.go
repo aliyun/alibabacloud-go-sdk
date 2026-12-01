@@ -30,31 +30,31 @@ type GetStreamTagListResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The pagination token.
 	//
 	// example:
 	//
 	// ****73f33c91-d59383e8280b****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The tag information.
+	// The list of tagging records.
 	StreamTagList []*GetStreamTagListResponseBodyStreamTagList `json:"StreamTagList,omitempty" xml:"StreamTagList,omitempty" type:"Repeated"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - true
+	// - true: The call is successful.
 	//
-	// - false
+	// - false: The call failed.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries that are returned.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -138,13 +138,13 @@ func (s *GetStreamTagListResponseBody) Validate() error {
 }
 
 type GetStreamTagListResponseBodyStreamTagList struct {
-	// The end time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The end time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
 	//
 	// example:
 	//
 	// 2025-02-25T02:24:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The start time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The start time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
 	//
 	// example:
 	//

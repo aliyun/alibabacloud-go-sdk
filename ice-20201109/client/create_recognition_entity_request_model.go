@@ -28,17 +28,17 @@ type iCreateRecognitionEntityRequest interface {
 }
 
 type CreateRecognitionEntityRequest struct {
-	// The type of recognition algorithm. Valid values:
+	// The recognition type. Valid values:
 	//
-	// - landmark
+	// - landmark: custom landmark
 	//
-	// - object
+	// - object: custom object
 	//
-	// - logo
+	// - logo: custom logo
 	//
-	// - face
+	// - face: custom face
 	//
-	// - label
+	// - label: custom label
 	//
 	// This parameter is required.
 	//
@@ -46,21 +46,21 @@ type CreateRecognitionEntityRequest struct {
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The extra information about the custom entity, provided as a JSON string. Max length: 256 bytes.
+	// The additional information about the custom recognition entity. The value is a JSON string and can be up to 256 bytes in length.
 	//
 	// example:
 	//
-	// {"description": "Book classification"}
+	// {"description": "book classification"}
 	EntityInfo *string `json:"EntityInfo,omitempty" xml:"EntityInfo,omitempty"`
-	// The name of the custom entity. Max length: 64 bytes.
+	// The name of the custom recognition entity. The name can be up to 64 bytes in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Custom library entity name
+	// RecognitionEntity name
 	EntityName *string `json:"EntityName,omitempty" xml:"EntityName,omitempty"`
-	// The ID of the recognition library.
+	// The ID of the recognition library. You can call the [ListRecognitionLibs](https://help.aliyun.com/document_detail/2926699.html) operation to obtain the ID.
 	//
 	// This parameter is required.
 	//

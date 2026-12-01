@@ -14,7 +14,7 @@ type iGetWorkflowTaskRequest interface {
 }
 
 type GetWorkflowTaskRequest struct {
-	// The ID of the workflow task.
+	// The workflow task ID.
 	//
 	// example:
 	//

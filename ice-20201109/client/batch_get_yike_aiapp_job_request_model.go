@@ -14,7 +14,7 @@ type iBatchGetYikeAIAppJobRequest interface {
 }
 
 type BatchGetYikeAIAppJobRequest struct {
-	// A list of job IDs, separated by commas.
+	// The list of task IDs. Separate multiple IDs with commas.
 	//
 	// example:
 	//

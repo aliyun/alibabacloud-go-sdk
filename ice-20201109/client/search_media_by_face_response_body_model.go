@@ -28,7 +28,7 @@ type SearchMediaByFaceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The list of media assets that match the search criteria.
+	// The collection of media assets that meet the search conditions.
 	MediaInfoList []*SearchMediaByFaceResponseBodyMediaInfoList `json:"MediaInfoList,omitempty" xml:"MediaInfoList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -36,13 +36,13 @@ type SearchMediaByFaceResponseBody struct {
 	//
 	// 7CA7D615-CFB1-5437-9A12-2D185C3EE6CB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values: true: The operation was successful. false: The operation failed.
+	// Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of media assets that match the search criteria.
+	// The total number of media assets that meet the search conditions.
 	//
 	// example:
 	//

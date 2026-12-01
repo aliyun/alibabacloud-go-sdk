@@ -20,7 +20,7 @@ type iSearchIndexJobRerunRequest interface {
 }
 
 type SearchIndexJobRerunRequest struct {
-	// The media asset IDs. Separate multiple IDs with commas (,).
+	// The media asset IDs. Separate multiple IDs with commas.
 	//
 	// This parameter is required.
 	//
@@ -40,13 +40,13 @@ type SearchIndexJobRerunRequest struct {
 	//
 	// test-1
 	SearchLibName *string `json:"SearchLibName,omitempty" xml:"SearchLibName,omitempty"`
-	// The task type. Separate multiple types with commas (,). Valid values:
+	// The task types. Separate multiple types with commas. Valid values:
 	//
-	// - aiLabel: intelligent tagging.
+	// - aiLabel: Intelligent tagging.
 	//
-	// - face: face recognition.
+	// - face: Face.
 	//
-	// - mm: foundation model.
+	// - mm: Large model.
 	//
 	// example:
 	//

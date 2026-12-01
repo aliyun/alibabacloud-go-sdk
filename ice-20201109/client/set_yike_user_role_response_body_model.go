@@ -22,11 +22,11 @@ type SetYikeUserRoleResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation succeeded.
+	// Indicates whether the user role is set successfully. Valid values:
 	//
-	// - true: Success
+	// - true: Success.
 	//
-	// - false: Failure
+	// - false: Failure.
 	//
 	// example:
 	//

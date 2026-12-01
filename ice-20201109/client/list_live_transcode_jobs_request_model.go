@@ -26,7 +26,7 @@ type iListLiveTranscodeJobsRequest interface {
 }
 
 type ListLiveTranscodeJobsRequest struct {
-	// The search keyword. You can search by task ID or name. Name supports fuzzy match.
+	// The search keyword. You can search by job ID or name. Fuzzy match is supported for job names.
 	//
 	// example:
 	//
@@ -44,47 +44,47 @@ type ListLiveTranscodeJobsRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sort order. Sorts by CreateTime. Default value: desc.
+	// The sort order based on CreateTime. Default value: desc. Valid values:
 	//
-	// - asc: ascending order
+	// - asc: Ascending order.
 	//
-	// - desc: descending order
+	// - desc: Descending order.
 	//
 	// example:
 	//
 	// asc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The start mode.
+	// The start mode. Valid values:
 	//
-	// - 0: start immediately
+	// - 0: Starts immediately.
 	//
-	// - 1: scheduled start
+	// - 1: Starts at a scheduled time.
 	//
 	// example:
 	//
 	// 0
 	StartMode *int32 `json:"StartMode,omitempty" xml:"StartMode,omitempty"`
-	// The task status.
+	// The job status. Valid values:
 	//
-	// - 0: not started
+	// - 0: Not started.
 	//
-	// - 1: running
+	// - 1: Running.
 	//
-	// - 2: stopped
+	// - 2: Stopped.
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The template type corresponding to the transcoding task.
+	// The template type corresponding to the transcoding job. Valid values:
 	//
-	// - normal: standard
+	// - normal: Standard template.
 	//
-	// - narrow-band: narrow bandwidth high definition
+	// - narrow-band: Narrowband HD template.
 	//
-	// - audio-only: audio only
+	// - audio-only: Audio-only template.
 	//
-	// - origin: original quality
+	// - origin: Original quality template.
 	//
 	// example:
 	//

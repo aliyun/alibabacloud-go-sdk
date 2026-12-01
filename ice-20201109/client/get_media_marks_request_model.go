@@ -16,13 +16,13 @@ type iGetMediaMarksRequest interface {
 }
 
 type GetMediaMarksRequest struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The mark ID. You can specify multiple mark IDs separated with commas (,).
+	// The mark IDs. Separate multiple values with commas.
 	//
 	// example:
 	//

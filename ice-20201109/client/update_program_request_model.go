@@ -28,13 +28,13 @@ type iUpdateProgramRequest interface {
 }
 
 type UpdateProgramRequest struct {
-	// The information about ad breaks.
+	// The ad break information.
 	//
 	// example:
 	//
 	// [{"MessageType":"SPLICE_INSERT","OffsetMillis":1000,"SourceLocationName":"MySourceLocation","SourceName":"MyAdSource","SpliceInsertSettings":{"AvailNumber":0,"AvailExpected":0,"SpliceEventID":1,"UniqueProgramID":0}}]
 	AdBreaks *string `json:"AdBreaks,omitempty" xml:"AdBreaks,omitempty"`
-	// The name of the channel.
+	// The channel name.
 	//
 	// This parameter is required.
 	//
@@ -42,13 +42,13 @@ type UpdateProgramRequest struct {
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// Extracts a clip from the source.
+	// The clip range information.
 	//
 	// example:
 	//
 	// {StartOffsetMillis: 213123, EndOffsetMillis: 213134}
 	ClipRange *string `json:"ClipRange,omitempty" xml:"ClipRange,omitempty"`
-	// The name of the program.
+	// The program name.
 	//
 	// This parameter is required.
 	//
@@ -56,25 +56,25 @@ type UpdateProgramRequest struct {
 	//
 	// program1
 	ProgramName *string `json:"ProgramName,omitempty" xml:"ProgramName,omitempty"`
-	// The name of the source location.
+	// The source location name.
 	//
 	// example:
 	//
 	// MySourceLcation
 	SourceLocationName *string `json:"SourceLocationName,omitempty" xml:"SourceLocationName,omitempty"`
-	// The name of the source.
+	// The source name.
 	//
 	// example:
 	//
 	// MySource
 	SourceName *string `json:"SourceName,omitempty" xml:"SourceName,omitempty"`
-	// The source type of the program. Valid values: vodSource and liveSource.
+	// The source type of the program.
 	//
 	// example:
 	//
 	// vodSource
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The program transition method.
+	// The program transition information.
 	//
 	// example:
 	//

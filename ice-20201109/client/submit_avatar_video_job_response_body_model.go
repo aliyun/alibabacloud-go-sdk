@@ -18,19 +18,19 @@ type iSubmitAvatarVideoJobResponseBody interface {
 }
 
 type SubmitAvatarVideoJobResponseBody struct {
-	// The [smart job]() ID.
+	// The ID of the smart job.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the output video\\"s [media asset]().
+	// The media asset ID of the final video.
 	//
 	// example:
 	//
 	// ******70dcc471edaf00e6f6f4******
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

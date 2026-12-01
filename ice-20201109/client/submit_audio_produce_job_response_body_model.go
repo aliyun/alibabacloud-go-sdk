@@ -20,7 +20,7 @@ type iSubmitAudioProduceJobResponseBody interface {
 }
 
 type SubmitAudioProduceJobResponseBody struct {
-	// The job ID.
+	// The task ID.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type SubmitAudioProduceJobResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The job status. Valid values:
+	// The task status. Valid values:
 	//
 	// - Created
 	//

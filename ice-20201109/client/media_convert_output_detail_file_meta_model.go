@@ -20,7 +20,7 @@ type iMediaConvertOutputDetailFileMeta interface {
 type MediaConvertOutputDetailFileMeta struct {
 	// The audio stream information.
 	AudioStreamInfoList []*MediaConvertOutputDetailFileMetaAudioStreamInfoList `json:"AudioStreamInfoList,omitempty" xml:"AudioStreamInfoList,omitempty" type:"Repeated"`
-	// The basic information of the media file.
+	// The basic file information.
 	FileBasicInfo *MediaConvertOutputDetailFileMetaFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 	// The video stream information.
 	VideoStreamInfoList []*MediaConvertOutputDetailFileMetaVideoStreamInfoList `json:"VideoStreamInfoList,omitempty" xml:"VideoStreamInfoList,omitempty" type:"Repeated"`
@@ -95,85 +95,85 @@ type MediaConvertOutputDetailFileMetaAudioStreamInfoList struct {
 	//
 	// 0.f
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The layout of the audio channels.
+	// The channel layout.
 	//
 	// example:
 	//
 	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// The number of audio channels.
+	// The number of channels.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The full name of the codec.
+	// The codec long name.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The short name of the codec.
+	// The codec name.
 	//
 	// example:
 	//
 	// aac
 	CodecName *string `json:"CodecName,omitempty" xml:"CodecName,omitempty"`
-	// The tag of the codec.
+	// The codec tag.
 	//
 	// example:
 	//
 	// 0x000f
 	CodecTag *string `json:"CodecTag,omitempty" xml:"CodecTag,omitempty"`
-	// The tag of the codec.
+	// The codec tag string.
 	//
 	// example:
 	//
 	// [15][0][0][0]
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
-	// The time base used by the codec.
+	// The codec time base.
 	//
 	// example:
 	//
 	// 1/44100
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration of the stream. Unit: seconds.
+	// The duration in seconds.
 	//
 	// example:
 	//
 	// 403.039989
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The index of this stream within the file.
+	// The stream index.
 	//
 	// example:
 	//
 	// 1
 	Index *string `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The language code for the stream.
+	// The language.
 	//
 	// example:
 	//
 	// cn
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The audio sample format.
+	// The sample format.
 	//
 	// example:
 	//
 	// fltp
 	SampleFmt *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
-	// The sample rate. Unit: Hz.
+	// The sample rate in Hz.
 	//
 	// example:
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time of the stream. Unit: seconds.
+	// The start time.
 	//
 	// example:
 	//
 	// 1.473556
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time base of the stream\\"s presentation timestamps.
+	// The time base.
 	//
 	// example:
 	//
@@ -335,67 +335,67 @@ type MediaConvertOutputDetailFileMetaFileBasicInfo struct {
 	//
 	// 888.563
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The total duration of the media file. Unit: seconds.
+	// The video duration in seconds.
 	//
 	// example:
 	//
 	// 403.039999
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The name of the file.
+	// The file name.
 	//
 	// example:
 	//
 	// file.m3u8
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file size. Unit: bytes.
+	// The file size in bytes.
 	//
 	// example:
 	//
 	// 31737
 	FileSize *string `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// The status of the file.
+	// The file status.
 	//
 	// example:
 	//
 	// Normal
 	FileStatus *string `json:"FileStatus,omitempty" xml:"FileStatus,omitempty"`
-	// Indicates if this is the source or a transcoded output. Valid values: source_file and transcode_file.
+	// The file type. Valid values: source_file, transcode_file.
 	//
 	// example:
 	//
 	// source_file
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The URL of the file.
+	// The file URL.
 	//
 	// example:
 	//
 	// http://bucket.oss-cn-shanghai.aliyuncs.com/path/to/file.m3u8
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The container format name.
+	// The video format name.
 	//
 	// example:
 	//
 	// hls,applehttp
 	FormatName *string `json:"FormatName,omitempty" xml:"FormatName,omitempty"`
-	// The height of the video, in pixels.
+	// The height.
 	//
 	// example:
 	//
 	// 478
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// 9066406c306771f0bfa35107e0c90102
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The storage region of the file.
+	// The region where the file is located.
 	//
 	// example:
 	//
 	// cn-shanghai
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The width of the video, in pixels.
+	// The width.
 	//
 	// example:
 	//
@@ -536,31 +536,31 @@ type MediaConvertOutputDetailFileMetaVideoStreamInfoList struct {
 	//
 	// 888.563
 	BitRate *string `json:"Bit_rate,omitempty" xml:"Bit_rate,omitempty"`
-	// The full name of the codec.
+	// The codec long name.
 	//
 	// example:
 	//
 	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"Codec_long_name,omitempty" xml:"Codec_long_name,omitempty"`
-	// The short name of the codec.
+	// The codec name.
 	//
 	// example:
 	//
 	// h264
 	CodecName *string `json:"Codec_name,omitempty" xml:"Codec_name,omitempty"`
-	// The tag of the codec.
+	// The codec tag.
 	//
 	// example:
 	//
 	// 0x001b
 	CodecTag *string `json:"Codec_tag,omitempty" xml:"Codec_tag,omitempty"`
-	// The tag of the codec.
+	// The codec tag string.
 	//
 	// example:
 	//
 	// [27][0][0][0]
 	CodecTagString *string `json:"Codec_tag_string,omitempty" xml:"Codec_tag_string,omitempty"`
-	// The time base used by the codec.
+	// The codec time base.
 	//
 	// example:
 	//
@@ -572,7 +572,7 @@ type MediaConvertOutputDetailFileMetaVideoStreamInfoList struct {
 	//
 	// 16:9
 	Dar *string `json:"Dar,omitempty" xml:"Dar,omitempty"`
-	// The duration of the stream. Unit: seconds.
+	// The duration in seconds.
 	//
 	// example:
 	//
@@ -584,37 +584,37 @@ type MediaConvertOutputDetailFileMetaVideoStreamInfoList struct {
 	//
 	// 25.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// Indicates whether the video stream contains B-frames. Valid value:
+	// Specifies whether B-frames are included. Valid values:
 	//
-	// 	- 0: None.
+	// - 0: No B-frames.
 	//
-	// 	- 1: One B-frame.
+	// - 1: One B-frame.
 	//
-	// 	- 2: Multiple consecutive B-frames.
+	// - 2: Multiple consecutive B-frames.
 	//
 	// example:
 	//
 	// 2
 	HasBFrames *string `json:"Has_b_frames,omitempty" xml:"Has_b_frames,omitempty"`
-	// The height of the video stream, in pixels.
+	// The height.
 	//
 	// example:
 	//
 	// 478
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The index of this stream within the file.
+	// The stream index.
 	//
 	// example:
 	//
 	// 0
 	Index *string `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The language code for the stream.
+	// The language.
 	//
 	// example:
 	//
 	// cn
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The codec level.
+	// The encoding level.
 	//
 	// example:
 	//
@@ -632,13 +632,13 @@ type MediaConvertOutputDetailFileMetaVideoStreamInfoList struct {
 	//
 	// yuv420p
 	PixFmt *string `json:"PixFmt,omitempty" xml:"PixFmt,omitempty"`
-	// The codec profile.
+	// The encoder profile.
 	//
 	// example:
 	//
 	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The rotation angle applied to the video. Valid values: 0, 90, 180, and 270. Default value: 0.
+	// The video rotation angle. Valid values: 0, 90, 180, and 270. Default value: 0.
 	//
 	// example:
 	//
@@ -650,19 +650,19 @@ type MediaConvertOutputDetailFileMetaVideoStreamInfoList struct {
 	//
 	// 478:477
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time of the stream.
+	// The start time.
 	//
 	// example:
 	//
 	// 1.473556
 	StartTime *string `json:"Start_time,omitempty" xml:"Start_time,omitempty"`
-	// The time base of the stream\\"s presentation timestamps.
+	// The time base.
 	//
 	// example:
 	//
 	// 1/90000
 	TimeBase *string `json:"Time_base,omitempty" xml:"Time_base,omitempty"`
-	// The width of the video stream, in pixels.
+	// The width.
 	//
 	// example:
 	//

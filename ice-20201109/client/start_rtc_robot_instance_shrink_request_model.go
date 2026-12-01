@@ -24,7 +24,7 @@ type iStartRtcRobotInstanceShrinkRequest interface {
 }
 
 type StartRtcRobotInstanceShrinkRequest struct {
-	// The authentication token required to join the RTC call. You must generate this token using your RTC AppKey.
+	// The RTC join token. You must generate this token by using the RTC AppKey.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type StartRtcRobotInstanceShrinkRequest struct {
 	//
 	// **********
 	AuthToken *string `json:"AuthToken,omitempty" xml:"AuthToken,omitempty"`
-	// The RTC channel\\"s unique identifier.
+	// The RTC channel ID.
 	//
 	// This parameter is required.
 	//
@@ -40,9 +40,9 @@ type StartRtcRobotInstanceShrinkRequest struct {
 	//
 	// testId
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// Specifies advanced call configurations that override the agent\\"s default configurations. If you omit this parameter, the agent uses its default configurations.
+	// The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.
 	ConfigShrink *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The AI agent\\"s unique identifier.
+	// The AI agent ID.
 	//
 	// This parameter is required.
 	//
@@ -50,13 +50,13 @@ type StartRtcRobotInstanceShrinkRequest struct {
 	//
 	// ca28b08ad3464ebcb42e5c0f7c6d2e89
 	RobotId *string `json:"RobotId,omitempty" xml:"RobotId,omitempty"`
-	// User-defined information.
+	// The custom user information.
 	//
 	// example:
 	//
 	// {}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The AI agent\\"s unique identifier within the channel.
+	// The ID of the AI agent in the channel.
 	//
 	// This parameter is required.
 	//

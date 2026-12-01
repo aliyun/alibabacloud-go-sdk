@@ -20,13 +20,13 @@ type iQueryMediaIndexJobResponseBody interface {
 }
 
 type QueryMediaIndexJobResponseBody struct {
-	// The response code.
+	// The return code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The indexing jobs enabled for the media asset.
+	// The list of index task information.
 	IndexJobInfoList []*QueryMediaIndexJobResponseBodyIndexJobInfoList `json:"IndexJobInfoList,omitempty" xml:"IndexJobInfoList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -34,11 +34,11 @@ type QueryMediaIndexJobResponseBody struct {
 	//
 	// 4E84BE44-58A7-****-****-FBEBEA16EF94
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -104,37 +104,37 @@ func (s *QueryMediaIndexJobResponseBody) Validate() error {
 }
 
 type QueryMediaIndexJobResponseBodyIndexJobInfoList struct {
-	// The end time of the indexing job.
+	// The completion time.
 	//
 	// example:
 	//
 	// 2023-11-21 11:33:51
 	GmtFinish *string `json:"GmtFinish,omitempty" xml:"GmtFinish,omitempty"`
-	// The time when the index job was submitted.
+	// The submission time.
 	//
 	// example:
 	//
 	// 2023-11-21 11:33:50
 	GmtSubmit *string `json:"GmtSubmit,omitempty" xml:"GmtSubmit,omitempty"`
-	// The index type. Valid values:
+	// The index category. Valid values:
 	//
-	// - mm: large visual model.
+	// - mm: Large model.
 	//
-	// - face: face recognition.
+	// - face: Face.
 	//
-	// - aiLabel: smart tagging.
+	// - aiLabel: Intelligent tag.
 	//
 	// example:
 	//
 	// mm
 	IndexType *string `json:"IndexType,omitempty" xml:"IndexType,omitempty"`
-	// The job status. Valid values:
+	// The task status. Valid values:
 	//
-	// - Running
+	// - Running: Running.
 	//
-	// - Success
+	// - Success: Successful.
 	//
-	// - Fail
+	// - Fail: Failed.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iGetCustomizedVoiceJobRequest interface {
 }
 
 type GetCustomizedVoiceJobRequest struct {
-	// The ID of the human voice cloning job.
+	// The ID of the voice cloning task.
 	//
 	// This parameter is required.
 	//

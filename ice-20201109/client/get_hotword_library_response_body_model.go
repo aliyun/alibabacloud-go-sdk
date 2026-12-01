@@ -26,7 +26,7 @@ type iGetHotwordLibraryResponseBody interface {
 }
 
 type GetHotwordLibraryResponseBody struct {
-	// The time when the hotword library was created.
+	// The creation time of the hotword library. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
@@ -36,15 +36,15 @@ type GetHotwordLibraryResponseBody struct {
 	//
 	// example:
 	//
-	// 热词库描述
+	// Hotword library description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the hotword library.
+	// The hotword library ID.
 	//
 	// example:
 	//
 	// ****05512043f49f697f7425****
 	HotwordLibraryId *string `json:"HotwordLibraryId,omitempty" xml:"HotwordLibraryId,omitempty"`
-	// The hotword list.
+	// The list of hotwords.
 	Hotwords []*Hotword `json:"Hotwords,omitempty" xml:"Hotwords,omitempty" type:"Repeated"`
 	// The name of the hotword library.
 	//
@@ -52,13 +52,13 @@ type GetHotwordLibraryResponseBody struct {
 	//
 	// Hotword library name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
 	// ****12e8864746a0a398****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The usage scenario of the hotword library.
+	// The scenarios of the hotword library.
 	//
 	// example:
 	//

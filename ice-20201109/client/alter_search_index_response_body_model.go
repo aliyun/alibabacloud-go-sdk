@@ -32,9 +32,9 @@ type AlterSearchIndexResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: successful.
+	// - true: The call was successful.
 	//
-	// - false: failed.
+	// - false: The call failed.
 	//
 	// example:
 	//

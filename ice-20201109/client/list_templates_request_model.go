@@ -26,21 +26,13 @@ type iListTemplatesRequest interface {
 }
 
 type ListTemplatesRequest struct {
-	// The source from which the template was created.
-	//
-	// Valid values:
-	//
-	// - AliyunConsole
-	//
-	// - WebSDK
-	//
-	// - OpenAPI
+	// The creation source.
 	//
 	// example:
 	//
 	// OpenAPI
 	CreateSource *string `json:"CreateSource,omitempty" xml:"CreateSource,omitempty"`
-	// The search keyword. You can use the template ID or title as the keyword to search for templates.
+	// The search keyword. You can search by template ID and title.
 	//
 	// example:
 	//
@@ -54,45 +46,19 @@ type ListTemplatesRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sorting parameter. By default, the query results are sorted by creation time in descending order.
-	//
-	// Valid values:
-	//
-	// - CreationTime:Asc: sorted by creation time in ascending order.
-	//
-	// - CreationTime:Desc: sorted by creation time in descending order.
+	// The sort parameter. By default, templates are sorted in descending order of creation time.
 	//
 	// example:
 	//
 	// CreationTime:Desc
 	SortType *string `json:"SortType,omitempty" xml:"SortType,omitempty"`
-	// The template state.
-	//
-	// Valid values:
-	//
-	// - UploadFailed: Failed to upload the video.
-	//
-	// - ProcessFailed: Failed to process the advanced template.
-	//
-	// - Available: The template is available.
-	//
-	// - Uploading: The video is being uploaded.
-	//
-	// - Created: The template is created but not ready for use.
-	//
-	// - Processing: The advanced template is being processed.
+	// The template status.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The template type.
-	//
-	// Valid values:
-	//
-	// - Timeline
-	//
-	// - VETemplate
+	// The templatetype.
 	//
 	// example:
 	//

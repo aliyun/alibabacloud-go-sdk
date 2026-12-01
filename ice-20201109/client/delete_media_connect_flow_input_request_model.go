@@ -16,7 +16,7 @@ type iDeleteMediaConnectFlowInputRequest interface {
 }
 
 type DeleteMediaConnectFlowInputRequest struct {
-	// The flow ID.
+	// The flow instance ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteMediaConnectFlowInputRequest struct {
 	//
 	// 0381f478-7d53-4076-9d5f-27680a6f73e7
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// Input name. Required when primary/standby input is enabled for the instance.
+	// The name of the input. This parameter is required when active/standby inputs are enabled for the instance.
 	//
 	// example:
 	//

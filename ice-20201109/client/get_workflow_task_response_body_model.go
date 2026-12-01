@@ -16,13 +16,13 @@ type iGetWorkflowTaskResponseBody interface {
 }
 
 type GetWorkflowTaskResponseBody struct {
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
 	// ******0C-7870-15FE-B96F-8880BB******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the workflow task.
+	// The workflow task information.
 	WorkflowTask *GetWorkflowTaskResponseBodyWorkflowTask `json:"WorkflowTask,omitempty" xml:"WorkflowTask,omitempty" type:"Struct"`
 }
 
@@ -62,49 +62,37 @@ func (s *GetWorkflowTaskResponseBody) Validate() error {
 }
 
 type GetWorkflowTaskResponseBodyWorkflowTask struct {
-	// The results for all nodes of the workflow task.
+	// The results of each node in the workflow task, in JSON format. The content varies based on the workflow configuration.
 	//
 	// example:
 	//
-	// Json格式，内容根据工作流配置有变化。
+	// {"ActivityResults": "Success"}
 	ActivityResults *string `json:"ActivityResults,omitempty" xml:"ActivityResults,omitempty"`
-	// The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2023-01-04T02:05:17Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the task was complete. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The task completion time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2023-01-04T02:06:19Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The task state.
-	//
-	// Valid values:
-	//
-	// - Init: The task is being initialized.
-	//
-	// - Failed: The task failed.
-	//
-	// - Canceled: The task is canceled.
-	//
-	// - Processing: The task is in progress.
-	//
-	// - Succeed: The task is successful.
+	// The task status.
 	//
 	// example:
 	//
 	// Succeed
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the workflow task.
+	// The workflow task ID.
 	//
 	// example:
 	//
 	// ******4215e042b3966ca5441e******
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The input of the workflow task.
+	// The workflow task input.
 	//
 	// example:
 	//
@@ -116,13 +104,13 @@ type GetWorkflowTaskResponseBodyWorkflowTask struct {
 	//
 	// }
 	TaskInput *string `json:"TaskInput,omitempty" xml:"TaskInput,omitempty"`
-	// The user-defined field that was specified when the workflow task was submitted.
+	// The custom fields specified when the workflow task was submitted.
 	//
 	// example:
 	//
 	// {"NotifyAddress":"http://xx.xx.xxx"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The workflow Information.
+	// The workflow information.
 	Workflow *GetWorkflowTaskResponseBodyWorkflowTaskWorkflow `json:"Workflow,omitempty" xml:"Workflow,omitempty" type:"Struct"`
 }
 
@@ -216,13 +204,13 @@ func (s *GetWorkflowTaskResponseBodyWorkflowTask) Validate() error {
 }
 
 type GetWorkflowTaskResponseBodyWorkflowTaskWorkflow struct {
-	// The time when the workflow was created.
+	// The workflow creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-11-27T10:02:12Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the workflow was last modified.
+	// The time when the workflow was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -234,27 +222,13 @@ type GetWorkflowTaskResponseBodyWorkflowTaskWorkflow struct {
 	//
 	// Super-resolution transcoding workflow
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The workflow state.
-	//
-	// Valid values:
-	//
-	// - Active
-	//
-	// - Inactive
+	// The workflow status.
 	//
 	// example:
 	//
 	// Active
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The workflow type.
-	//
-	// Valid values:
-	//
-	// - Customize: custom workflow.
-	//
-	// - System: system workflow.
-	//
-	// - Common: user-created workflow.
 	//
 	// example:
 	//

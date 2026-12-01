@@ -16,7 +16,7 @@ type iAddYikeUserCreditRequest interface {
 }
 
 type AddYikeUserCreditRequest struct {
-	// The number of credits to add. The value must be greater than 0.
+	// The number of credits to increase. The value must be greater than 0.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type AddYikeUserCreditRequest struct {
 	//
 	// 50
 	Credit *int32 `json:"Credit,omitempty" xml:"Credit,omitempty"`
-	// The user ID of the sub-account.
+	// The ID of the RAM user.
 	//
 	// This parameter is required.
 	//

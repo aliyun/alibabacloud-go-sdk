@@ -16,7 +16,7 @@ type iCreateLivePackageOriginEndpointResponseBody interface {
 }
 
 type CreateLivePackageOriginEndpointResponseBody struct {
-	// The LivePackageOriginEndpoint object.
+	// The LivePackageOriginEndpoint type.
 	LivePackageOriginEndpoint *CreateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint `json:"LivePackageOriginEndpoint,omitempty" xml:"LivePackageOriginEndpoint,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -74,7 +74,7 @@ type CreateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The time when the endpoint was created.
+	// The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type CreateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	//
 	// example:
 	//
-	// This is an origin endpoint.
+	// This is an origin endpoint
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The name of the endpoint.
 	//
@@ -110,13 +110,13 @@ type CreateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	//
 	// 103.21.222.1/32,192.168.100.0/24
 	IpBlacklist *string `json:"IpBlacklist,omitempty" xml:"IpBlacklist,omitempty"`
-	// The IP whitelist.
+	// The IP address whitelist.
 	//
 	// example:
 	//
 	// 192.168.1.0/24,10.0.0.1/24
 	IpWhitelist *string `json:"IpWhitelist,omitempty" xml:"IpWhitelist,omitempty"`
-	// The time when the endpoint was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type CreateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
 	// The live packaging configuration.
 	LivePackagingConfig *LivePackagingConfig `json:"LivePackagingConfig,omitempty" xml:"LivePackagingConfig,omitempty"`
-	// The manifest name.
+	// The name of the manifest.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type CreateLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of days for time-shifting. Maximum value: 30.
+	// The time-shift duration in days. Maximum value: 30.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iSubmitMediaAiAnalysisJobResponseBody interface {
 }
 
 type SubmitMediaAiAnalysisJobResponseBody struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// ******b48fb04483915d4f2cd8******
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

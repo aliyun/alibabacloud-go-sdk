@@ -16,13 +16,13 @@ type iGetStorageListResponseBody interface {
 }
 
 type GetStorageListResponseBody struct {
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
 	// ******73-8B78-5D86-A50C-49B96C******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The storage configurations.
+	// The list of storage configurations.
 	StorageInfoList []*GetStorageListResponseBodyStorageInfoList `json:"StorageInfoList,omitempty" xml:"StorageInfoList,omitempty" type:"Repeated"`
 }
 
@@ -72,31 +72,31 @@ type GetStorageListResponseBodyStorageInfoList struct {
 	//
 	// app-****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The time when the configuration was created.
+	// The creation time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2024-06-06T01:55:07Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// Indicates whether it is the default storage location.
+	// Indicates whether the storage is the default storage.
 	//
 	// example:
 	//
 	// true
 	DefaultStorage *bool `json:"DefaultStorage,omitempty" xml:"DefaultStorage,omitempty"`
-	// Indicates whether temporary files created during editing processes are stored in this location.
+	// Indicates whether the storage is the default storage for editing.
 	//
 	// example:
 	//
 	// false
 	EditingTempFileStorage *bool `json:"EditingTempFileStorage,omitempty" xml:"EditingTempFileStorage,omitempty"`
-	// The time when the configuration was last modified.
+	// The last modification time. The time follows the ISO 8601 standard and is in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2024-06-06T03:07:07Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The file path.
+	// The OSS path.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type GetStorageListResponseBodyStorageInfoList struct {
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The bucket.
+	// The OSS storage.
 	//
 	// example:
 	//

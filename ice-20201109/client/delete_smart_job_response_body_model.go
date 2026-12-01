@@ -14,7 +14,7 @@ type iDeleteSmartJobResponseBody interface {
 }
 
 type DeleteSmartJobResponseBody struct {
-	// The request ID.
+	// RequestId
 	//
 	// example:
 	//

@@ -78,9 +78,9 @@ type GetAIWorkflowTaskResponseBodyWorkflowTask struct {
 	//
 	// example:
 	//
-	// {\\"source_language_id\\":\\"en\\",\\"live_id\\":123,\\"live_url\\":{\\"url\\":\\"rtmp://test.com.cn/video/638d9088fe4f15ce\\"}}
+	// {\"source_language_id\":\"en\",\"live_id\":123,\"live_url\":{\"url\":\"rtmp://test.com.cn/video/638d9088fe4f15ce\"}}
 	Inputs *string `json:"Inputs,omitempty" xml:"Inputs,omitempty"`
-	// The results of the workflow nodes. The structure of this JSON varies based on the workflow\\"s configuration.
+	// The results of the workflow nodes. The structure of this JSON varies based on the workflow\"s configuration.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type GetAIWorkflowTaskResponseBodyWorkflowTaskWorkflow struct {
 	//
 	// 2025-08-20T01:35:04Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The workflow\\"s topological structure.
+	// The workflow\"s topological structure.
 	//
 	// example:
 	//

@@ -32,27 +32,27 @@ type SubmitAIAgentVideoAuditTaskRequest struct {
 	//
 	// *******3b3d94abda22******
 	AIAgentId *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
-	// The interval, in milliseconds, at which to submit captured frames to the AI agent. Valid values: 0 to 5000. Default value: 3000. If it is set to 0, all captured frames are sent to the model in a single batch request. Otherwise, frames are sent sequentially with the specified interval between each request.
+	// The moderation interval, in milliseconds. Valid values: 0 to 5000. Default value: 3000. If you set this parameter to 0, all captured frame data specified in CapturePolicies is sent to the large model in the corresponding agent at a time. If you set this parameter to a non-zero value, such as 3000, all captured frame data is sent to the large model in sequence at an interval of 3,000 milliseconds.
 	//
 	// example:
 	//
 	// 3000
 	AuditInterval *int32 `json:"AuditInterval,omitempty" xml:"AuditInterval,omitempty"`
-	// Callback configurations.
+	// The callback configuration.
 	//
 	// example:
 	//
 	// {"Url":"https://yourcallback","Token":"yourtoken"}
 	CallbackConfig *SubmitAIAgentVideoAuditTaskRequestCallbackConfig `json:"CallbackConfig,omitempty" xml:"CallbackConfig,omitempty" type:"Struct"`
-	// An array of frame-capturing policies. Each policy defines a set of frames to be analyzed and will generate a separate result from the model.
+	// The array of moderation policies. Each policy generates a model result.
 	//
 	// This parameter is required.
 	CapturePolicies []*SubmitAIAgentVideoAuditTaskRequestCapturePolicies `json:"CapturePolicies,omitempty" xml:"CapturePolicies,omitempty" type:"Repeated"`
-	// The details of the input file.
+	// The input file.
 	//
 	// This parameter is required.
 	Input *SubmitAIAgentVideoAuditTaskRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//
@@ -146,13 +146,13 @@ func (s *SubmitAIAgentVideoAuditTaskRequest) Validate() error {
 }
 
 type SubmitAIAgentVideoAuditTaskRequestCallbackConfig struct {
-	// The authentication token for callback.
+	// The authentication token for the callback.
 	//
 	// example:
 	//
 	// Bearer Token
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
-	// The URL for receiving callback notifications.
+	// The URL where you want to receive callback notifications.
 	//
 	// example:
 	//
@@ -191,7 +191,7 @@ func (s *SubmitAIAgentVideoAuditTaskRequestCallbackConfig) Validate() error {
 }
 
 type SubmitAIAgentVideoAuditTaskRequestCapturePolicies struct {
-	// The duration over which to capture the specified number of frames. Unit: seconds.
+	// The duration of a single frame capture, in seconds.
 	//
 	// example:
 	//
@@ -203,13 +203,13 @@ type SubmitAIAgentVideoAuditTaskRequestCapturePolicies struct {
 	//
 	// 2
 	FrameCount *int32 `json:"FrameCount,omitempty" xml:"FrameCount,omitempty"`
-	// The text prompt to send to the MLLM along with the captured frames.
+	// The text parameter used when you call the multimodal large model.
 	//
 	// example:
 	//
-	// 请分析视频中的场景
+	// Please analyze the scene in the video
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// The timestamp in the video at which to start capturing frames. Unit: seconds.
+	// The time when frame capture is triggered, in seconds.
 	//
 	// example:
 	//
@@ -266,17 +266,19 @@ func (s *SubmitAIAgentVideoAuditTaskRequestCapturePolicies) Validate() error {
 }
 
 type SubmitAIAgentVideoAuditTaskRequestInput struct {
-	// The OSS URL of the input file. Format:
+	// The information about the input file. OSS URLs are supported. The URL format is as follows:
 	//
 	// http(s)://{BucketName}.{Endpoint}/{ObjectName}
+	//
+	// Only OSS buckets in the same region as the service are supported. For example, the API service in the China (Shanghai) region supports only OSS buckets in the China (Shanghai) region.
 	//
 	// example:
 	//
 	// http://my-bucket.oss-cn-shanghai.aliyuncs.com/object-id.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the input file. Valid values:
+	// The input type. Valid values:
 	//
-	// - OSS: an OSS object.
+	// - OSS: the URL of an OSS file.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iListAIAgentDialoguesRequest interface {
 }
 
 type ListAIAgentDialoguesRequest struct {
-	// The end Unix timestamp (inclusive), in milliseconds.
+	// The end UNIX timestamp in milliseconds. The value is inclusive.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ListAIAgentDialoguesRequest struct {
 	//
 	// 17358082464030
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The sort order. Valid values: `ASC` (ascending) and `DESC` (descending). Default value: `DESC`.
+	// The sort order. Valid values: ASC for ascending order and DESC for descending order. Default value: DESC.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type ListAIAgentDialoguesRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of items per page. Maximum value: 100. Default value: 20.
+	// The page size. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The number of most recent dialogue rounds to return. This value must be a positive integer. This parameter is mutually exclusive with pagination parameters; if specified, it overrides them.
+	// The limit on dialogue rounds. Specifies the number of most recent dialogue rounds to return. The value must be a positive integer. This parameter is mutually exclusive with pagination parameters. If this parameter is specified, pagination parameters are ignored.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ListAIAgentDialoguesRequest struct {
 	//
 	// f27f9b9be28642a88e18****
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The start Unix timestamp (inclusive), in milliseconds.
+	// The start UNIX timestamp in milliseconds. The value is inclusive.
 	//
 	// This parameter is required.
 	//

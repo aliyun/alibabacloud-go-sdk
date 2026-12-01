@@ -34,13 +34,15 @@ type iSubmitDNAJobRequest interface {
 }
 
 type SubmitDNAJobRequest struct {
-	// The DNA configuration in JSON format. If specified, these settings override the corresponding template parameters.
+	// The DNA configuration, which is a JSON object.
+	//
+	// If you specify this parameter, it overwrites the template parameters.
 	//
 	// example:
 	//
 	// {"SaveType": "save","MediaType":"video"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The DNA library ID. To create a DNA library, see [CreateDNADB](https://help.aliyun.com/document_detail/479275.html).
+	// The ID of the DNA library. To create a DNA library, see [CreateDNADB - Create a DNA library](https://help.aliyun.com/document_detail/479275.html).
 	//
 	// This parameter is required.
 	//
@@ -54,13 +56,13 @@ type SubmitDNAJobRequest struct {
 	Input        *SubmitDNAJobRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 	OwnerAccount *string                   `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64                    `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The pipeline ID.
+	// The ID of the pipeline.
 	//
 	// example:
 	//
 	// 5246b8d12a62433ab77845074039****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The unique primary key for the video. You are responsible for ensuring its uniqueness.
+	// The unique primary key of the video. You must ensure its uniqueness.
 	//
 	// This parameter is required.
 	//
@@ -70,13 +72,13 @@ type SubmitDNAJobRequest struct {
 	PrimaryKey           *string `json:"PrimaryKey,omitempty" xml:"PrimaryKey,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The template ID.
+	// The ID of the template.
 	//
 	// example:
 	//
 	// S00000101-100060
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The user-defined data. The maximum length is 128 bytes.
+	// The custom user data. The maximum length is 128 bytes.
 	//
 	// example:
 	//
@@ -201,13 +203,15 @@ func (s *SubmitDNAJobRequest) Validate() error {
 }
 
 type SubmitDNAJobRequestInput struct {
-	// The media ID or OSS file url of the input file.
+	// The information about the input file. OSS URLs and media asset IDs are supported.
 	//
-	// 1\\. `oss://bucket/object`
+	// OSS URL formats:
 	//
-	// 2\\. `http(s)://bucket.oss-[regionId].aliyuncs.com/object`
+	// - oss://bucket/object
 	//
-	// In these formats, `bucket` is the name of an OSS bucket in the same region as your project, and `object` is the file path.
+	// - http(s)://bucket.oss-[regionId].aliyuncs.com/object
+	//
+	// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
 	// This parameter is required.
 	//
@@ -217,9 +221,9 @@ type SubmitDNAJobRequestInput struct {
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
 	// The type of the input file. Valid values:
 	//
-	// 1. `OSS`: The input is an OSS file url.
+	// - OSS: the URL of an OSS file.
 	//
-	// 2. `Media`: The input is a media ID.
+	// - Media: the ID of a media asset.
 	//
 	// This parameter is required.
 	//

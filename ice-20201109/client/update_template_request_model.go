@@ -28,7 +28,7 @@ type iUpdateTemplateRequest interface {
 }
 
 type UpdateTemplateRequest struct {
-	// The template configurations. For more information, see [Config object of a regular template](https://help.aliyun.com/document_detail/456193.html).
+	// The template configuration. For more information, see [Common template configuration details](https://help.aliyun.com/document_detail/456193.html).
 	//
 	// example:
 	//
@@ -62,63 +62,63 @@ type UpdateTemplateRequest struct {
 	//
 	// }
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The URL of the template thumbnail.
+	// The URL of the template cover.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/cover.jpg
 	CoverUrl *string `json:"CoverUrl,omitempty" xml:"CoverUrl,omitempty"`
-	// The name of the online editing template.
+	// The name of the cloud editing template.
 	//
 	// example:
 	//
-	// Cloud editing template 1
+	// Cloud Clip Template 1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the preview video.
+	// The ID of the preview video media asset.
 	//
 	// example:
 	//
 	// 1ae320b48fb04483915d4f2cd8ac****
 	PreviewMedia *string `json:"PreviewMedia,omitempty" xml:"PreviewMedia,omitempty"`
-	// The IDs of the materials associated with the template for use by the regular template editor.
+	// The media assets associated with the template, used by the common template editor.
 	//
 	// example:
 	//
 	// {"video":["f64c6acc840247edb6b12f575c66****","9675dcf040ba4525bb037c29d156****"],"audio":["62a54019d9114009a5ae9bcfd70b****"],"image":["743ffbeb7e004c758cdc1fb34c04****"]}
 	RelatedMediaids *string `json:"RelatedMediaids,omitempty" xml:"RelatedMediaids,omitempty"`
-	// The source from which the template is modified. Default value: OpenAPI. Valid values:
+	// The update source. Default value: OpenAPI. Valid values:
 	//
-	// - AliyunConsole
+	// - AliyunConsole: Created through the Alibaba Cloud Management Console.
 	//
-	// - OpenAPI
+	// - OpenAPI: Created through OpenAPI.
 	//
-	// - WebSDK
+	// - WebSDK: Created through WebSDK.
 	//
 	// example:
 	//
 	// OpenAPI
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The template state. Valid values:
+	// The template status. Valid values:
 	//
-	// - Available: The template is available.
+	// - Available: Normal.
 	//
-	// - Created: The template is created but not ready for use.
+	// - Created: Created but unavailable.
 	//
-	// - Uploading: The video is being uploaded.
+	// - Uploading: Uploading.
 	//
-	// - Processing: The advanced template is being processed.
+	// - Processing: Analyzing the advanced template.
 	//
-	// - UploadFailed: Failed to upload the video.
+	// - UploadFailed: Upload failed.
 	//
-	// - ProcessFailed: Failed to process the advanced template.
+	// - ProcessFailed: Advanced template analysis failed.
 	//
-	// > After an advanced template is created, it enters the Processing state. In this case, the template is unavailable. The template can be used only when it is in the Available state. The time required for template processing varies based on the size of the template file. Generally, it ranges from 10 seconds to 5 minutes.
+	// > After an advanced template is created, it requires analysis time and its status is Processing. The template is unavailable during this period and can only be used when its status changes to Available. The analysis time depends on the template file size and typically ranges from 10 seconds to 5 minutes.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the online editing template. You can obtain the template ID in the [Intelligent Media Services (IMS) console](https://ice.console.aliyun.com/production/template/list/common) or the response parameters of the [AddTemplate](https://help.aliyun.com/document_detail/441161.html) operation.
+	// The ID of the cloud editing template. You can obtain the ID from the [Intelligent Media Services console](https://ice.console.aliyun.com/production/template/list/common) or the response parameters of the [CreateTemplate](https://help.aliyun.com/document_detail/441161.html) operation.
 	//
 	// example:
 	//

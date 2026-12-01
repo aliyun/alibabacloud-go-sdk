@@ -30,29 +30,25 @@ type iSubmitCopyrightJobRequest interface {
 }
 
 type SubmitCopyrightJobRequest struct {
-	// A description of the watermark job.
+	// The description of the watermark information.
 	//
 	// example:
 	//
 	// Task description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The input video file to be watermarked.
+	// The video file to which the watermark is to be added.
 	//
-	// > - The OSS object or media asset must be in the same region as the service call.
+	// > - The region of the OSS file or media asset must be the same as the region of the current IMS.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// {"Bucket":"example-bucket","Location":"oss-cn-shanghai","Object":"example.mp4"}
 	Input *SubmitCopyrightJobRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The watermark level, which specifies the embedding channel. Valid values are 0, 1, and 2, which correspond to the U, UV, and YUV channels, respectively.
+	// The watermark level, which indicates the embedding channel. Valid values: 0 (0u), 1 (1uv), and 2 (2yuv).
 	//
 	// example:
 	//
 	// 0
 	Level *int64 `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The watermark content to embed.
+	// The watermark information to be added.
 	//
 	// This parameter is required.
 	//
@@ -60,41 +56,37 @@ type SubmitCopyrightJobRequest struct {
 	//
 	// Copyright watermark test
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The location of the output file.
+	// The URL of the output file.
 	//
-	// > - The OSS bucket must be in the same region as the service call.
+	// > - The region of OSS must be the same as the region of the current IMS.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// {"Bucket":"example-bucket","Location":"oss-cn-shanghai","Object":"example_result.mp4"}
 	Output *SubmitCopyrightJobRequestOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
-	// The parameters for the watermark job, specified as a JSON string. The following parameter is supported:
+	// The parameters of the watermark job, in the JSON string format. The following parameters are supported:
 	//
-	// - `algoType`: The algorithm type. Defaults to `v1`.
+	// - algoType: the algorithm type. Default value: v1.
 	//
-	//   - `v1`: For videos 3 minutes or longer.
+	//   - v1: long video copyright watermark, which supports only videos longer than 3 minutes.
 	//
-	//   - `v2`: For short videos.
+	//   - v2: short video copyright watermark.
 	//
 	// example:
 	//
 	// {"algoType":"v2"}
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
-	// The start time of the watermark in seconds. Defaults to 0.
+	// The start time of the watermark, in seconds. If you do not specify this parameter, the default value is 0.
 	//
 	// example:
 	//
 	// 0
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The end time of the watermark in seconds. If unspecified, the watermark is applied until the video ends.
+	// The end time of the watermark, in seconds. If you do not specify this parameter, the default value is the duration of the video.
 	//
 	// example:
 	//
 	// 10
 	TotalTime *int64 `json:"TotalTime,omitempty" xml:"TotalTime,omitempty"`
-	// The user data. The value can be up to 1,024 bytes in length.
+	// The user-defined data, with a maximum length of 1,024 bytes.
 	//
 	// example:
 	//
@@ -206,13 +198,15 @@ func (s *SubmitCopyrightJobRequest) Validate() error {
 }
 
 type SubmitCopyrightJobRequestInput struct {
-	// The input file, specified as either an OSS URL or a media asset ID. The following formats are supported for OSS URLs:
+	// The information about the input file. Both OSS URLs and media asset IDs are supported.
 	//
-	// 1\\. `oss://bucket/object`
+	// The OSS URL rules are as follows:
 	//
-	// 2\\. `http(s)://bucket.oss-[regionId].aliyuncs.com/object`
+	// 1. oss://bucket/object
 	//
-	// In these formats, `bucket` specifies the name of an OSS bucket in the same region as the service, and `object` specifies the file path.
+	// 2. http(s)://bucket.oss-[regionId].aliyuncs.com/object
+	//
+	// In the URLs, bucket is the name of the OSS bucket that is in the same region as the current project, and object is the file path.
 	//
 	// This parameter is required.
 	//
@@ -222,9 +216,9 @@ type SubmitCopyrightJobRequestInput struct {
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
 	// The type of the input file. Valid values:
 	//
-	// 1. `OSS`: The URL of an OSS object.
+	// 1. OSS: the URL of the OSS file.
 	//
-	// 2. `Media`: The media asset ID.
+	// 2. Media: the ID of the media asset.
 	//
 	// This parameter is required.
 	//
@@ -265,11 +259,13 @@ func (s *SubmitCopyrightJobRequestInput) Validate() error {
 }
 
 type SubmitCopyrightJobRequestOutput struct {
-	// The OSS URL for the output file. The following formats are supported:
+	// The information about the output file. Only OSS URLs are supported. The OSS URL rules are as follows:
 	//
-	// 1\\. `oss://bucket/object`
+	// 1. oss://bucket/object
 	//
-	// 2\\. `http(s)://bucket.oss-[regionId].aliyuncs.com/object`<br>In these formats, `bucket` specifies the name of an OSS bucket in the same region as the service, and `object` specifies the file path.<br>
+	// 2. http(s)://bucket.oss-[regionId].aliyuncs.com/object
+	//
+	// In the URLs, bucket is the name of the OSS bucket that is in the same region as the current project, and object is the file path.
 	//
 	// This parameter is required.
 	//
@@ -277,9 +273,9 @@ type SubmitCopyrightJobRequestOutput struct {
 	//
 	// oss://test-bucket/output.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the output file. Valid value:
+	// The type of the output file. Valid values:
 	//
-	// 1. `OSS`: The URL of an OSS object.
+	// 1. OSS: the URL of the OSS file.
 	//
 	// This parameter is required.
 	//

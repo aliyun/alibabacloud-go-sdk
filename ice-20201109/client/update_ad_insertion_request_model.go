@@ -30,19 +30,13 @@ type iUpdateAdInsertionRequest interface {
 }
 
 type UpdateAdInsertionRequest struct {
-	// Specifies whether to enable ad marker passthrough. Default value: OFF.
-	//
-	// Valid values:
-	//
-	// - OFF: Disable.
-	//
-	// - ON: Enable.
+	// Specifies whether to pass through ad markers. Valid values: ON and OFF. Default value: OFF.
 	//
 	// example:
 	//
 	// ON
 	AdMarkerPassthrough *string `json:"AdMarkerPassthrough,omitempty" xml:"AdMarkerPassthrough,omitempty"`
-	// The request URL of the ad decision server (ADS). HTTP and HTTPS are supported. The maximum length is 2,048 characters.
+	// The URL of the ad decision server. HTTP and HTTPS protocols are supported. The maximum length is 2,048 characters.
 	//
 	// This parameter is required.
 	//
@@ -50,25 +44,25 @@ type UpdateAdInsertionRequest struct {
 	//
 	// http://ads.com/ad1?param1=[palyer_params.p1]
 	AdsUrl *string `json:"AdsUrl,omitempty" xml:"AdsUrl,omitempty"`
-	// The CDN prefix for ad segments. HTTP and HTTPS are supported. The maximum length is 512 characters.
+	// The CDN prefix for ad segments. HTTP and HTTPS protocols are supported. The maximum length is 512 characters.
 	//
 	// example:
 	//
 	// http://cdn.com/
 	CdnAdSegmentUrlPrefix *string `json:"CdnAdSegmentUrlPrefix,omitempty" xml:"CdnAdSegmentUrlPrefix,omitempty"`
-	// The CDN prefix for content segments. HTTP and HTTPS are supported. The maximum length is 512 characters.
+	// The CDN prefix for video content segments. HTTP and HTTPS protocols are supported. The maximum length is 512 characters.
 	//
 	// example:
 	//
 	// http://cdn.com/
 	CdnContentSegmentUrlPrefix *string `json:"CdnContentSegmentUrlPrefix,omitempty" xml:"CdnContentSegmentUrlPrefix,omitempty"`
-	// A JSON string that specifies the player parameter variables and aliases. Format: { "player_params.{name}": { "{key}": "{value}" } }. You can add up to 20 player_params.{name} entries. The name field can be up to 150 characters in length. Each player parameter can include up to 50 key-value pairs. A key can be up to 150 characters long, and a value can be up to 500 characters.
+	// The aliases for dynamic configurations. The value is a JSON string. You can add up to 20 player_params.{name} entries. The name part is limited to 150 characters. Under each player_params.xxx, you can add up to 50 key-value pairs. The key is limited to 150 characters, and the value is limited to 500 characters. Example: { "player_params.{name}": { "{key}": "{value}" } }
 	//
 	// example:
 	//
 	// { "player_params.p1": { "1": "abc" } }
 	ConfigAliases *string `json:"ConfigAliases,omitempty" xml:"ConfigAliases,omitempty"`
-	// The URL prefix for the source content. HTTP and HTTPS are supported. The maximum length is 512 characters.
+	// The prefix of the content URL. HTTP and HTTPS protocols are supported. The maximum length is 512 characters.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +70,7 @@ type UpdateAdInsertionRequest struct {
 	//
 	// https://source.com/
 	ContentUrlPrefix *string `json:"ContentUrlPrefix,omitempty" xml:"ContentUrlPrefix,omitempty"`
-	// The configuration name, which cannot be modified.
+	// The name of the configuration. This parameter cannot be modified.
 	//
 	// This parameter is required.
 	//
@@ -84,13 +78,13 @@ type UpdateAdInsertionRequest struct {
 	//
 	// my_ad
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Specifies the maximum duration of underfilled time allowed in an ad break. Unit: seconds. Default value: 8 seconds.
+	// The threshold for personalization configuration, in seconds. Default value: 8.
 	//
 	// example:
 	//
 	// 5
 	PersonalizationThreshold *int32 `json:"PersonalizationThreshold,omitempty" xml:"PersonalizationThreshold,omitempty"`
-	// The HTTP or HTTPS URL of the slate ad. Only MP4 format is supported. The maximum length is 2,048 characters.
+	// The URL of the slate ad. HTTP and HTTPS protocols are supported. Only MP4 files (.mp4) are supported. The maximum length is 2,048 characters.
 	//
 	// example:
 	//

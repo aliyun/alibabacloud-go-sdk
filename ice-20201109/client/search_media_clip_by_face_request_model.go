@@ -30,7 +30,7 @@ type SearchMediaClipByFaceRequest struct {
 	//
 	// 2d3bf1e35a1e42b5ab338d701efa****
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The value must be the same as the FaceSearchToken value in the [coarse search operation](https://help.aliyun.com/document_detail/612893.html). This parameter is used to determine paginated results under the same search condition.
+	// The value must be the same as the FaceSearchToken value in the [coarse search operation](https://help.aliyun.com/document_detail/612893.html). This parameter is used to determine whether the paginated results are returned under the same search conditions.
 	//
 	// This parameter is required.
 	//
@@ -46,13 +46,13 @@ type SearchMediaClipByFaceRequest struct {
 	//
 	// 3b187b3620c8490886cfc2a9578c****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 50.
+	// The number of entries to return on each page. Default value: 10. Maximum value: 50.
 	//
 	// example:
 	//

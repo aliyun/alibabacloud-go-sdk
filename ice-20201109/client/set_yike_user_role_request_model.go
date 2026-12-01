@@ -18,17 +18,17 @@ type iSetYikeUserRoleRequest interface {
 type SetYikeUserRoleRequest struct {
 	// The user role. Valid values:
 	//
-	// - SuperAdmin: Super Admin.
+	// - SuperAdmin: Primary administrator.
 	//
-	// - Admin: Admin.
+	// - Admin: Administrator.
 	//
-	// - RegularUser: Regular User.
+	// - RegularUser: Regular member.
 	//
 	// example:
 	//
 	// Admin
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// The sub-account user ID.
+	// The ID of the RAM user.
 	//
 	// example:
 	//

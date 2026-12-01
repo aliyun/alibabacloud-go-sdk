@@ -24,7 +24,7 @@ type iListLivePackageOriginEndpointsRequest interface {
 }
 
 type ListLivePackageOriginEndpointsRequest struct {
-	// The channel name.
+	// The name of the channel.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type ListLivePackageOriginEndpointsRequest struct {
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,13 @@ type ListLivePackageOriginEndpointsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sort order by creation time. Valid values: asc and desc (default).
+	// The sorting order by creation time. Valid values:
+	//
+	// - asc: Ascending order.
+	//
+	// - desc: Descending order.
+	//
+	// Default value: desc.
 	//
 	// example:
 	//

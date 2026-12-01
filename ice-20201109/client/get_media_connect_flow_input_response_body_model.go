@@ -28,13 +28,13 @@ type GetMediaConnectFlowInputResponseBody struct {
 	//
 	// OK
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// D4C231DF-103A-55FF-8D09-E699552457DE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The error code returned. A value of 0 indicates success.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//
@@ -96,39 +96,85 @@ func (s *GetMediaConnectFlowInputResponseBody) Validate() error {
 }
 
 type GetMediaConnectFlowInputResponseBodyContent struct {
-	// The IP address whitelist for the backup input.
+	// The IP address whitelist of the backup input.
+	//
+	// example:
+	//
+	// 10.211.0.0/17
 	BackupCidrs *string `json:"BackupCidrs,omitempty" xml:"BackupCidrs,omitempty"`
 	// The time when the backup input was created.
-	BackupCreateTime    *string `json:"BackupCreateTime,omitempty" xml:"BackupCreateTime,omitempty"`
+	//
+	// example:
+	//
+	// 2024-07-18T01:29:24Z
+	BackupCreateTime *string `json:"BackupCreateTime,omitempty" xml:"BackupCreateTime,omitempty"`
+	// The internal IP address for pushing the backup stream. This parameter is valid only when cloud access is established through an Express Connect circuit.
+	//
+	// example:
+	//
+	// ""
 	BackupInnerInputUrl *string `json:"BackupInnerInputUrl,omitempty" xml:"BackupInnerInputUrl,omitempty"`
 	// The name of the backup input.
+	//
+	// example:
+	//
+	// AliTestInput-sub
 	BackupInputName *string `json:"BackupInputName,omitempty" xml:"BackupInputName,omitempty"`
-	// The status of the backup input. It indicates whether the backup stream is being pushed.
+	// The status of the backup input, which indicates whether the backup stream is being pushed.
+	//
+	// example:
+	//
+	// online
 	BackupInputStatus *string `json:"BackupInputStatus,omitempty" xml:"BackupInputStatus,omitempty"`
 	// The URL of the backup input.
+	//
+	// example:
+	//
+	// rtmp://1.2.3.4:1935/live/AliTestInput_8666ec062190f00e263012666319a5be_backup
 	BackupInputUrl *string `json:"BackupInputUrl,omitempty" xml:"BackupInputUrl,omitempty"`
-	// The bitrate of the backup input.
+	// The maximum bitrate of the backup input.
+	//
+	// example:
+	//
+	// 2000000
 	BackupMaxBitrate *int32 `json:"BackupMaxBitrate,omitempty" xml:"BackupMaxBitrate,omitempty"`
-	// The SRT latency for the backup input.
+	// The SRT latency of the backup input.
+	//
+	// example:
+	//
+	// 120
 	BackupSrtLatency *int32 `json:"BackupSrtLatency,omitempty" xml:"BackupSrtLatency,omitempty"`
-	// The SRT encryption key for the backup input.
+	// The SRT encryption passphrase of the backup input.
+	//
+	// example:
+	//
+	// FICUBPX4Q77DYHRF
 	BackupSrtPassphrase *string `json:"BackupSrtPassphrase,omitempty" xml:"BackupSrtPassphrase,omitempty"`
-	// The SRT encryption key length for the backup input.
+	// The SRT encryption key length of the backup input.
+	//
+	// example:
+	//
+	// 32
 	BackupSrtPbkeyLen *int32 `json:"BackupSrtPbkeyLen,omitempty" xml:"BackupSrtPbkeyLen,omitempty"`
-	// The IP address whitelist in CIDR format. Separate multiple IP address segments with commas.
+	// The IP address whitelist in CIDR format. Multiple CIDR blocks are separated by commas (,).
 	//
 	// example:
 	//
 	// 10.211.0.0/17
 	Cidrs *string `json:"Cidrs,omitempty" xml:"Cidrs,omitempty"`
-	// The time when the input was created.
+	// The time when the input was created. The time is displayed in UTC and formatted in accordance with ISO 8601, ending with Z.
 	//
 	// example:
 	//
 	// 2024-07-18T01:29:24Z
-	CreateTime    *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
+	//
+	// example:
+	//
+	// ""
 	InnerInputUrl *string `json:"InnerInputUrl,omitempty" xml:"InnerInputUrl,omitempty"`
-	// The input name.
+	// The name of the input.
 	//
 	// example:
 	//
@@ -140,39 +186,43 @@ type GetMediaConnectFlowInputResponseBodyContent struct {
 	//
 	// RTMP-PUSH
 	InputProtocol *string `json:"InputProtocol,omitempty" xml:"InputProtocol,omitempty"`
-	// The input status. It indicates whether the primary stream is being pushed.
+	// The input status, which indicates whether the primary stream is being pushed.
+	//
+	// example:
+	//
+	// online
 	InputStatus *string `json:"InputStatus,omitempty" xml:"InputStatus,omitempty"`
-	// The input URL.
+	// The URL of the input.
 	//
 	// example:
 	//
 	// rtmp://1.2.3.4:1935/live/AliTestInput_8666ec062190f00e263012666319a5be
 	InputUrl *string `json:"InputUrl,omitempty" xml:"InputUrl,omitempty"`
-	// The input bitrate, in bps.
+	// The maximum bitrate of the input, in bps.
 	//
 	// example:
 	//
 	// 2000000
 	MaxBitrate *int32 `json:"MaxBitrate,omitempty" xml:"MaxBitrate,omitempty"`
-	// The ID of the peer Flow instance. This parameter is required only if the output type is Flow.
+	// The instance ID of the peer flow. This parameter is required when the output type is Flow.
 	//
 	// example:
 	//
 	// 05c3adf4-aa0e-421d-a991-48ceae3e642e
 	PairFlowId *string `json:"PairFlowId,omitempty" xml:"PairFlowId,omitempty"`
-	// The output name of the peer Flow. This parameter is required only when the input type is Flow.
+	// The output name of the peer flow. This parameter is required only when the input type is Flow.
 	//
 	// example:
 	//
 	// AliTestOutput
 	PairOutputName *string `json:"PairOutputName,omitempty" xml:"PairOutputName,omitempty"`
-	// The SRT latency in milliseconds (ms). This parameter is required only when the input type is SRT-Listener or SRT-Caller.
+	// The SRT latency, in milliseconds. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// 1000
 	SrtLatency *int32 `json:"SrtLatency,omitempty" xml:"SrtLatency,omitempty"`
-	// The SRT encryption key. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
+	// The SRT encryption passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//

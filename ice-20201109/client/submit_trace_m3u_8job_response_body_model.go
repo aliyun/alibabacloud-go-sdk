@@ -26,7 +26,7 @@ type SubmitTraceM3u8JobResponseBody struct {
 	//
 	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

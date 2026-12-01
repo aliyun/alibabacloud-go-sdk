@@ -26,27 +26,27 @@ type iCreateDNADBRequest interface {
 }
 
 type CreateDNADBRequest struct {
-	// The description of the DNA database.
+	// The description of the DNA library.
 	//
 	// example:
 	//
-	// 这是一个视频DNA库。
+	// This is a video DNA library.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The DNA database model. Valid values:
+	// The model of the DNA library. Valid values:
 	//
-	// - **Video**: For video content.
+	// - **Video**: Video.
 	//
-	// - **Audio**: For audio content.
+	// - **Audio**: Audio.
 	//
-	// - **Image**: For image content. (Deprecated)
+	// - **Image**: **[Deprecated]*	- Image.
 	//
-	// - **Text**: For text content. Supported only in the China (Shanghai) region. (Deprecated)
+	// - **Text**: **[Deprecated]*	- Text. Supported only in the China (Shanghai) region.
 	//
 	// example:
 	//
 	// Video
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The name of the DNA database.
+	// The name of the DNA library.
 	//
 	// This parameter is required.
 	//

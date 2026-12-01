@@ -26,19 +26,19 @@ type iListMediaInfoJobsRequest interface {
 }
 
 type ListMediaInfoJobsRequest struct {
-	// The end time for filtering by task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
+	// The end time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-15T00:00:00Z
 	EndOfCreateTime *string `json:"EndOfCreateTime,omitempty" xml:"EndOfCreateTime,omitempty"`
-	// Filters by jobId.
+	// The job ID used to filter results.
 	//
 	// example:
 	//
 	// 7b38a5d86f1e47838927b6e7ccb1****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The token for the next page in consecutive paging query requests. This parameter is not required for the first page.
+	// The mark for the next page during consecutive paging. This parameter is not required for the first paged query.
 	//
 	// example:
 	//
@@ -46,27 +46,33 @@ type ListMediaInfoJobsRequest struct {
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	// The sort order. Valid values:
 	//
-	// - CreateTimeDesc: sorts by creation time in descending order.
+	// - CreateTimeDesc: Sorts by creation time in descending order.
 	//
-	// - CreateTimeAsc: sorts by creation time in ascending order.
+	// - CreateTimeAsc: Sorts by creation time in ascending order.
 	//
 	// example:
 	//
 	// CreateTimeDesc
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The page size. Default value: 10.
+	// The number of entries per page. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start time for filtering by task creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
+	// The start time of the job creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-01T00:00:00Z
 	StartOfCreateTime *string `json:"StartOfCreateTime,omitempty" xml:"StartOfCreateTime,omitempty"`
-	// The task status.
+	// The job status. Valid values:
+	//
+	// - Init: Submitted.
+	//
+	// - Success: Succeeded.
+	//
+	// - Fail: Failed.
 	//
 	// example:
 	//

@@ -62,9 +62,9 @@ func (s *GetMediaInfoResponseBody) Validate() error {
 }
 
 type GetMediaInfoResponseBodyMediaInfo struct {
-	// The AI analysis raw data.
+	// The raw data of AI analysis.
 	AiRoughData *GetMediaInfoResponseBodyMediaInfoAiRoughData `json:"AiRoughData,omitempty" xml:"AiRoughData,omitempty" type:"Struct"`
-	// The list of FileInfo objects.
+	// The file information list.
 	FileInfoList []*GetMediaInfoResponseBodyMediaInfoFileInfoList `json:"FileInfoList,omitempty" xml:"FileInfoList,omitempty" type:"Repeated"`
 	// BasicInfo
 	MediaBasicInfo *GetMediaInfoResponseBodyMediaInfoMediaBasicInfo `json:"MediaBasicInfo,omitempty" xml:"MediaBasicInfo,omitempty" type:"Struct"`
@@ -146,11 +146,25 @@ func (s *GetMediaInfoResponseBodyMediaInfo) Validate() error {
 type GetMediaInfoResponseBodyMediaInfoAiRoughData struct {
 	// The AI category. Valid values:
 	//
+	// - Daily life
+	//
+	// - Appearance
+	//
+	// - Cute pets
+	//
+	// - News
+	//
+	// - Advertisement
+	//
+	// - Environment and resources
+	//
+	// - Automobiles
+	//
 	// example:
 	//
 	// Life
 	AiCategory *string `json:"AiCategory,omitempty" xml:"AiCategory,omitempty"`
-	// The AI job ID.
+	// The ID of the AI task.
 	//
 	// example:
 	//
@@ -162,15 +176,35 @@ type GetMediaInfoResponseBodyMediaInfoAiRoughData struct {
 	//
 	// https://sample-bucket.cn-shanghai.aliyuncs.com/result.json
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
-	// The storage type. Specifies whether to store the results in the search library after intelligent analysis is complete. Valid values:
+	// The storage type. Specifies whether to store the data in the search library after intelligent analysis is complete. Valid values:
+	//
+	// - TEXT: text library.
 	//
 	// example:
 	//
 	// TEXT
 	SaveType *string `json:"SaveType,omitempty" xml:"SaveType,omitempty"`
-	// The smart tagging job.
+	// The tagging task.
 	StandardSmartTagJob *GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJob `json:"StandardSmartTagJob,omitempty" xml:"StandardSmartTagJob,omitempty" type:"Struct"`
 	// The AI analysis status. Valid values:
+	//
+	// - Analyzing: The analysis is in progress.
+	//
+	// - AnalyzeSuccess: The analysis succeeded.
+	//
+	// - AnalyzeFailed: The analysis failed.
+	//
+	// - Saving: The data is being stored.
+	//
+	// - SaveSuccess: The data is stored.
+	//
+	// - SaveFailed: The data failed to be stored.
+	//
+	// - Deleting: The data is being deleted.
+	//
+	// - DeleteSuccess: The data is deleted.
+	//
+	// - DeleteFailed: The data failed to be deleted.
 	//
 	// example:
 	//
@@ -250,7 +284,7 @@ func (s *GetMediaInfoResponseBodyMediaInfoAiRoughData) Validate() error {
 }
 
 type GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJob struct {
-	// The AI job ID.
+	// The ID of the AI task.
 	//
 	// example:
 	//
@@ -265,6 +299,12 @@ type GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJob struct {
 	// The list of tag recognition results.
 	Results []*GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJobResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
 	// The AI analysis status. Valid values:
+	//
+	// - Analyzing: The analysis is in progress.
+	//
+	// - AnalyzeSuccess: The analysis succeeded.
+	//
+	// - AnalyzeFailed: The analysis failed.
 	//
 	// example:
 	//
@@ -330,13 +370,23 @@ func (s *GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJob) Valida
 }
 
 type GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJobResults struct {
-	// The specific data of the analysis result, represented as a JSON character string. The data structures for different Type values are described in [Result parameter description](~~478787#api-detail-40~~).
+	// The specific data of the analysis result, represented as a JSON string. For more information about the data structures of different types, see [Result parameter description](~~478787#api-detail-40~~).
 	//
 	// example:
 	//
 	// {"autoChapters": [...]}
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The tag recognition type. Valid values:
+	//
+	// - NLP: NLP processing result.
+	//
+	// - TextLabel: text tag.
+	//
+	// - VideoLabel: video tag.
+	//
+	// - ASR: raw speech recognition result.
+	//
+	// - OCR: raw text recognition result.
 	//
 	// example:
 	//
@@ -375,9 +425,9 @@ func (s *GetMediaInfoResponseBodyMediaInfoAiRoughDataStandardSmartTagJobResults)
 }
 
 type GetMediaInfoResponseBodyMediaInfoFileInfoList struct {
-	// The audio stream information. A media asset may have multiple audio streams.
+	// The audio stream information. A media asset may contain multiple audio streams.
 	AudioStreamInfoList []*GetMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList `json:"AudioStreamInfoList,omitempty" xml:"AudioStreamInfoList,omitempty" type:"Repeated"`
-	// The basic file information, including duration and size.
+	// The basic file information, including the duration and size.
 	FileBasicInfo *GetMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 	// The subtitle stream information. A media asset may contain multiple subtitle streams.
 	SubtitleStreamInfoList []*GetMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList `json:"SubtitleStreamInfoList,omitempty" xml:"SubtitleStreamInfoList,omitempty" type:"Repeated"`
@@ -478,7 +528,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList struct {
 	//
 	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// The number of audio channels.
+	// The number of channels.
 	//
 	// example:
 	//
@@ -508,7 +558,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList struct {
 	//
 	// mp4a
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
-	// The codec time base.
+	// The time base of the codec.
 	//
 	// example:
 	//
@@ -562,13 +612,13 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListAudioStreamInfoList struct {
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time.
+	// The start time in seconds.
 	//
 	// example:
 	//
 	// 0.000000
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time base.
+	// The timebase.
 	//
 	// example:
 	//
@@ -757,7 +807,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo struct {
 	//
 	// 1132.68
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The creation time of the file.
+	// The creation time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
 	//
 	// example:
 	//
@@ -775,7 +825,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo struct {
 	//
 	// example.mp4
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file size, in bytes.
+	// The file size in bytes.
 	//
 	// example:
 	//
@@ -811,7 +861,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListFileBasicInfo struct {
 	//
 	// 540
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The modification time of the file.
+	// The modification time of the file. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
 	//
 	// example:
 	//
@@ -985,7 +1035,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList struct 
 	//
 	// unicode
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
-	// The codec time base.
+	// The time base of the codec.
 	//
 	// example:
 	//
@@ -997,7 +1047,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList struct 
 	//
 	// 1
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The subtitle stream index.
+	// The index of the subtitle stream.
 	//
 	// example:
 	//
@@ -1009,13 +1059,13 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList struct 
 	//
 	// und
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The start time.
+	// The start time in seconds.
 	//
 	// example:
 	//
 	// 0
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time base.
+	// The timebase.
 	//
 	// example:
 	//
@@ -1162,13 +1212,13 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList struct {
 	//
 	// [0][0][0][0]
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
-	// The codec time base.
+	// The time base of the codec.
 	//
 	// example:
 	//
 	// 1/48
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The display aspect ratio (DAR).
+	// The display aspect ratio.
 	//
 	// example:
 	//
@@ -1198,7 +1248,7 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList struct {
 	//
 	// 540
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The video stream index.
+	// The index of the video stream.
 	//
 	// example:
 	//
@@ -1240,25 +1290,25 @@ type GetMediaInfoResponseBodyMediaInfoFileInfoListVideoStreamInfoList struct {
 	//
 	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The rotation angle.
+	// The rotation.
 	//
 	// example:
 	//
 	// 0
 	Rotate *string `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
-	// The sample aspect ratio (SAR).
+	// The sample aspect ratio.
 	//
 	// example:
 	//
 	// 0:1
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time.
+	// The start time in seconds.
 	//
 	// example:
 	//
 	// 0.081706
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time base.
+	// The timebase.
 	//
 	// example:
 	//
@@ -1537,25 +1587,25 @@ type GetMediaInfoResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.png?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The creation time of the media asset.
+	// The creation time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:08Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The deletion time of the media asset.
+	// The deletion time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:15Z
 	DeletedTime *string `json:"DeletedTime,omitempty" xml:"DeletedTime,omitempty"`
-	// The content description.
+	// The description.
 	//
 	// example:
 	//
 	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The address of the queried media asset in the corresponding system.
+	// The URL of the queried media asset in the corresponding system.
 	//
 	// example:
 	//
@@ -1579,13 +1629,13 @@ type GetMediaInfoResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The modification time of the media asset.
+	// The modification time of the media asset. The time follows the ISO 8601 standard and is displayed in UTC, ending with Z.
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:10Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The custom ID. Only lowercase letters, uppercase letters, digits, hyphens, and underscores are supported. The ID must be 6 to 64 characters in length and is unique at the user level.
+	// The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens, and underscores. The ID must be unique within the user dimension.
 	//
 	// example:
 	//

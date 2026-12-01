@@ -20,7 +20,7 @@ type iCreateYikeAssetUploadResponseBody interface {
 }
 
 type CreateYikeAssetUploadResponseBody struct {
-	// The OSS URL of the file (without authentication).
+	// The OSS URL of the file without authentication.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CreateYikeAssetUploadResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The upload address.
+	// The upload URL.
 	//
 	// example:
 	//

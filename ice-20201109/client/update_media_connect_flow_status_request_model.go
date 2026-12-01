@@ -16,7 +16,7 @@ type iUpdateMediaConnectFlowStatusRequest interface {
 }
 
 type UpdateMediaConnectFlowStatusRequest struct {
-	// The flow ID.
+	// The instance ID of the flow.
 	//
 	// This parameter is required.
 	//
@@ -24,11 +24,11 @@ type UpdateMediaConnectFlowStatusRequest struct {
 	//
 	// 34900dc6-90ec-4968-af3c-fcd87f231a5f
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The flow state. Valid values:
+	// The status of the flow. Valid values:
 	//
-	// - online: starts the flow.
+	// - online: Starts the flow.
 	//
-	// - offline: stops the flow.
+	// - offline: Stops the flow.
 	//
 	// This parameter is required.
 	//

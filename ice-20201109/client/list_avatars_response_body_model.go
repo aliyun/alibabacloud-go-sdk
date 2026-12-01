@@ -18,7 +18,7 @@ type iListAvatarsResponseBody interface {
 }
 
 type ListAvatarsResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *ListAvatarsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type ListAvatarsResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -83,9 +83,9 @@ func (s *ListAvatarsResponseBody) Validate() error {
 }
 
 type ListAvatarsResponseBodyData struct {
-	// The queried digital humans.
+	// The list of digital humans.
 	AvatarList []*ListAvatarsResponseBodyDataAvatarList `json:"AvatarList,omitempty" xml:"AvatarList,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type ListAvatarsResponseBodyDataAvatarList struct {
 	//
 	// example:
 	//
-	// This is a digital human used for a specific scenario.
+	// This is a digital human, intended for use in a certain scenario.
 	AvatarDescription *string `json:"AvatarDescription,omitempty" xml:"AvatarDescription,omitempty"`
 	// The ID of the digital human.
 	//
@@ -149,7 +149,7 @@ type ListAvatarsResponseBodyDataAvatarList struct {
 	//
 	// example:
 	//
-	// Decimal
+	// The name of the digital human.
 	AvatarName *string `json:"AvatarName,omitempty" xml:"AvatarName,omitempty"`
 	// The type of the digital human.
 	//
@@ -157,19 +157,19 @@ type ListAvatarsResponseBodyDataAvatarList struct {
 	//
 	// 2DAvatar
 	AvatarType *string `json:"AvatarType,omitempty" xml:"AvatarType,omitempty"`
-	// The media asset ID of the portrait image.
+	// The media asset ID of the profile picture.
 	//
 	// example:
 	//
 	// ****571c704445f9a0ee011406c2****
 	Portrait *string `json:"Portrait,omitempty" xml:"Portrait,omitempty"`
-	// The thumbnail URL.
+	// The URL of the thumbnail.
 	//
 	// example:
 	//
 	// https://your-bucket.oss-cn-hangzhou.aliyuncs.com/thumbnail.png
 	Thumbnail *string `json:"Thumbnail,omitempty" xml:"Thumbnail,omitempty"`
-	// Indicates whether the digital human image supports the alpha channels.
+	// Indicates whether the current digital human image supports an alpha channel.
 	//
 	// example:
 	//

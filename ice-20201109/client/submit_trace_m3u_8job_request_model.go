@@ -28,31 +28,32 @@ type SubmitTraceM3u8JobRequest struct {
 	//
 	// https://cipher.abc.com
 	KeyUri *string `json:"KeyUri,omitempty" xml:"KeyUri,omitempty"`
-	// The OSS destination for the output M3U8 file.
+	// The OSS output address of the m3u8 file.
 	//
-	// > The OSS bucket must be in the same region as your MPS service.
+	//
+	// > The region of the OSS bucket must be the same as the region of the current MPS.
 	//
 	// This parameter is required.
 	Output *SubmitTraceM3u8JobRequestOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
-	// A JSON string that contains parameters for the watermarking job. The following parameter is supported:
+	// The watermark job parameters. The value is a JSON string. The following parameters are supported:
 	//
-	// - `m3u8Type`: The algorithm type. The default value is `v1`.
+	// - m3u8Type: the algorithm type. Default value: v1.
 	//
-	//   - `v1`: Generates an M3U8 file that uses an absolute path. The file can be played directly. The signature is valid for 24 hours. After expiration, you must submit a new job to get a new M3U8 file.
+	//   - v1: generates an m3u8 file with an absolute path, which can be played directly. The signature authentication is valid for 24 hours. After the authentication expires, you must resubmit the job to obtain the m3u8 file.
 	//
-	//   - `v2`: Generates an M3U8 file that uses a relative path. This file must be stored in the same directory as the TS files.
+	//   - v2: generates an m3u8 file with a relative path, which must be placed in the same directory as the TS files.
 	//
 	// example:
 	//
 	// {"m3u8Type":"v1"}
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
-	// The watermark content to embed.
+	// The tracing watermark information.
 	//
 	// example:
 	//
-	// Trace watermark test
+	// Traceability Watermark Test
 	Trace *string `json:"Trace,omitempty" xml:"Trace,omitempty"`
-	// The media ID of the processed A/B stream for video watermarking for tracing. This ID is returned in the response when you submit the A/B stream job.
+	// The media ID of the processed tracing watermark AB stream. You can obtain this ID from the response parameters of the operation that submits a video tracing watermark AB stream job.
 	//
 	// example:
 	//
@@ -123,11 +124,13 @@ func (s *SubmitTraceM3u8JobRequest) Validate() error {
 }
 
 type SubmitTraceM3u8JobRequestOutput struct {
-	// The output file path. Only OSS paths are supported. You can use one of the following formats:
+	// The output file information. OSS addresses are supported. The OSS address rules are as follows:
 	//
-	// 1\\. `oss://bucket/object`
+	// 1. oss://bucket/object
 	//
-	// 2\\. `http(s)://bucket.oss-[regionId].aliyuncs.com/object`. In these formats, `bucket` specifies the name of an OSS bucket in the same region as your project, and `object` specifies the file path.
+	// 2. http(s)://bucket.oss-[regionId].aliyuncs.com/object
+	//
+	// where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
 	// This parameter is required.
 	//
@@ -135,9 +138,9 @@ type SubmitTraceM3u8JobRequestOutput struct {
 	//
 	// oss://bucket/object
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the output destination. Valid values:
+	// The output file type. Valid values:
 	//
-	// 1. `OSS`: an OSS file location.
+	// 1. OSS: OSS file address.
 	//
 	// This parameter is required.
 	//

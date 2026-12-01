@@ -16,13 +16,13 @@ type iSubmitScreenMediaHighlightsJobResponseBody interface {
 }
 
 type SubmitScreenMediaHighlightsJobResponseBody struct {
-	// The ID of the highlight compilation job.
+	// The ID of the high-energy video compilation task.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// A unique ID for the request.
+	// The request ID.
 	//
 	// example:
 	//

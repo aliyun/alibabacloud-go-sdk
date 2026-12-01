@@ -14,7 +14,7 @@ type iStopMediaLiveChannelRequest interface {
 }
 
 type StopMediaLiveChannelRequest struct {
-	// The ID of the channel.
+	// The channel ID.
 	//
 	// This parameter is required.
 	//

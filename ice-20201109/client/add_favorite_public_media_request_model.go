@@ -14,7 +14,7 @@ type iAddFavoritePublicMediaRequest interface {
 }
 
 type AddFavoritePublicMediaRequest struct {
-	// The IMS media asset IDs.
+	// The IDs of the IMS media assets.
 	//
 	// - Separate multiple IDs with commas (,).
 	//

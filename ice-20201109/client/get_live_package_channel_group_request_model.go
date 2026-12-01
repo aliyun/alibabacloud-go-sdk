@@ -14,7 +14,7 @@ type iGetLivePackageChannelGroupRequest interface {
 }
 
 type GetLivePackageChannelGroupRequest struct {
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// This parameter is required.
 	//

@@ -26,29 +26,29 @@ type iListDynamicImageJobsRequest interface {
 }
 
 type ListDynamicImageJobsRequest struct {
-	// The end of the time range during which the jobs to be queried were created.
+	// The end time of the creation time filter. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-14T00:00:00Z
 	EndOfCreateTime *string `json:"EndOfCreateTime,omitempty" xml:"EndOfCreateTime,omitempty"`
-	// The job ID.
+	// The task ID.
 	//
 	// example:
 	//
 	// ****cdb3e74639973036bc84****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The mark for the next page during continuous paging in a paged query.
 	//
 	// example:
 	//
 	// cdb3e74639973036bc84
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
-	// The order that you use to sort the query results. Valid values:
+	// The sort order. Valid values:
 	//
-	// 1. CreateTimeAsc: sorts the jobs by creation time in ascending order.
+	// - CreateTimeAsc: Sorts by creation time in ascending order.
 	//
-	// 2. CreateTimeDesc: sorts the jobs by creation time in descending order.
+	// - CreateTimeDesc: Sorts by creation time in descending order.
 	//
 	// example:
 	//
@@ -60,21 +60,13 @@ type ListDynamicImageJobsRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The beginning of the time range during which the jobs to be queried were created.
+	// The start time of the creation time filter. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T00:00:00Z
 	StartOfCreateTime *string `json:"StartOfCreateTime,omitempty" xml:"StartOfCreateTime,omitempty"`
-	// The state of the job.
-	//
-	// Valid values:
-	//
-	// - Init: The job is submitted.
-	//
-	// - Success: The job is successful.
-	//
-	// - Fail: The job failed.
+	// The task status.
 	//
 	// example:
 	//

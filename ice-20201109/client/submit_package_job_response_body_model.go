@@ -16,7 +16,7 @@ type iSubmitPackageJobResponseBody interface {
 }
 
 type SubmitPackageJobResponseBody struct {
-	// The job ID.
+	// The packaging job ID.
 	//
 	// example:
 	//

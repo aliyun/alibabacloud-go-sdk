@@ -127,7 +127,7 @@ type ListSmartJobsResponseBodySmartJobList struct {
 	//
 	// example:
 	//
-	// Test description
+	// 测试描述
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The editing configurations.
 	//
@@ -185,7 +185,7 @@ type ListSmartJobsResponseBodySmartJobList struct {
 	//
 	// example:
 	//
-	// Test title
+	// 测试标题
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 	// The user-defined data.
 	//
@@ -342,7 +342,7 @@ type ListSmartJobsResponseBodySmartJobListInputConfig struct {
 	//
 	// example:
 	//
-	// Test keyword
+	// 测试关键词
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
 }
 

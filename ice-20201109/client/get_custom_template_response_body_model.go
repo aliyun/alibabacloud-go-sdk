@@ -16,7 +16,7 @@ type iGetCustomTemplateResponseBody interface {
 }
 
 type GetCustomTemplateResponseBody struct {
-	// The template details.
+	// The template information.
 	CustomTemplate *GetCustomTemplateResponseBodyCustomTemplate `json:"CustomTemplate,omitempty" xml:"CustomTemplate,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,45 +62,45 @@ func (s *GetCustomTemplateResponseBody) Validate() error {
 }
 
 type GetCustomTemplateResponseBodyCustomTemplate struct {
-	// The time when the template was created.
+	// The time when the template was created. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-01-01T10:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Reserved for frontend display.
+	// The reserved information for frontend display.
 	FrontendHint *GetCustomTemplateResponseBodyCustomTemplateFrontendHint `json:"FrontendHint,omitempty" xml:"FrontendHint,omitempty" type:"Struct"`
-	// Indicates whether the template is a default template.
+	// Indicates whether the template is the default template.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The time when the template was last modified.
+	// The time when the template was modified. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-01-01T11:00:00Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The status of the template.
+	// The template status.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the template subtype.
+	// The template subtype ID.
 	//
 	// example:
 	//
 	// 1
 	Subtype *int32 `json:"Subtype,omitempty" xml:"Subtype,omitempty"`
-	// The name of the template subtype.
+	// The template subtype name.
 	//
 	// example:
 	//
 	// Normal
 	SubtypeName *string `json:"SubtypeName,omitempty" xml:"SubtypeName,omitempty"`
-	// The template configuration, in a JSON string.
+	// The template configurations.
 	//
 	// example:
 	//
@@ -116,15 +116,15 @@ type GetCustomTemplateResponseBodyCustomTemplate struct {
 	//
 	// example:
 	//
-	// Test screenshot template
+	// Test snapshot template
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The ID of the template type.
+	// The templatetype ID.
 	//
 	// example:
 	//
 	// 2
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The name of the template type.
+	// The templatetype name.
 	//
 	// example:
 	//
@@ -258,7 +258,7 @@ func (s *GetCustomTemplateResponseBodyCustomTemplate) Validate() error {
 }
 
 type GetCustomTemplateResponseBodyCustomTemplateFrontendHint struct {
-	// Hint for transcoding templates.
+	// The hint information for the transcoding template.
 	TranscodeTemplateHint *GetCustomTemplateResponseBodyCustomTemplateFrontendHintTranscodeTemplateHint `json:"TranscodeTemplateHint,omitempty" xml:"TranscodeTemplateHint,omitempty" type:"Struct"`
 }
 
@@ -290,6 +290,10 @@ func (s *GetCustomTemplateResponseBodyCustomTemplateFrontendHint) Validate() err
 
 type GetCustomTemplateResponseBodyCustomTemplateFrontendHintTranscodeTemplateHint struct {
 	// The bitrate control type.
+	//
+	// example:
+	//
+	// CFR
 	BitrateControlType *string `json:"BitrateControlType,omitempty" xml:"BitrateControlType,omitempty"`
 }
 

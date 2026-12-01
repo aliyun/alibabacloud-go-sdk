@@ -20,21 +20,21 @@ type iGetMediaConnectAvailableRegionResponseBody interface {
 }
 
 type GetMediaConnectAvailableRegionResponseBody struct {
-	// The rsponse body.
+	// The response body.
 	Content *GetMediaConnectAvailableRegionResponseBodyContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// The call description.
+	// The description of the API call.
 	//
 	// example:
 	//
 	// OK
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 41CB9D4C-4650-5723-BA89-D6824F706ACB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates the call is successful.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ func (s *GetMediaConnectAvailableRegionResponseBody) Validate() error {
 }
 
 type GetMediaConnectAvailableRegionResponseBodyContent struct {
-	// The default region. You can ignore the parameter.
+	// The default region information, which can be ignored.
 	//
 	// example:
 	//
 	// cn-shanghai
 	DefaultRegion *string `json:"DefaultRegion,omitempty" xml:"DefaultRegion,omitempty"`
-	// The supported regions.
+	// The region list information.
 	RegionList []*string `json:"RegionList,omitempty" xml:"RegionList,omitempty" type:"Repeated"`
 }
 

@@ -20,15 +20,15 @@ type iQueryTraceM3u8JobListResponseBody interface {
 }
 
 type QueryTraceM3u8JobListResponseBody struct {
-	// The data returned.
+	// The returned data.
 	Data []*QueryTraceM3u8JobListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The message returned.
+	// The returned message.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ func (s *QueryTraceM3u8JobListResponseBody) Validate() error {
 }
 
 type QueryTraceM3u8JobListResponseBodyData struct {
-	// The creation time of the job.
+	// The creation time.
 	//
 	// example:
 	//
 	// 1627357322
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The last modification time of the job.
+	// The modification time.
 	//
 	// example:
 	//
@@ -118,9 +118,9 @@ type QueryTraceM3u8JobListResponseBodyData struct {
 	//
 	// ****d718e2ff4f018ccf419a7b71****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The output video.
+	// The output of the watermarked video.
 	Output *QueryTraceM3u8JobListResponseBodyDataOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
-	// The current status of the job.
+	// The status.
 	//
 	// example:
 	//
@@ -132,19 +132,19 @@ type QueryTraceM3u8JobListResponseBodyData struct {
 	//
 	// test
 	Trace *string `json:"Trace,omitempty" xml:"Trace,omitempty"`
-	// The media ID for the trace watermark.
+	// The tracing media ID.
 	//
 	// example:
 	//
 	// ****437bd2b105d07b12a9a82****
 	TraceMediaId *string `json:"TraceMediaId,omitempty" xml:"TraceMediaId,omitempty"`
-	// The user-defined data.
+	// The user data.
 	//
 	// example:
 	//
 	// 112
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The ID of the user who initiated the job.
+	// The user ID.
 	//
 	// example:
 	//
@@ -251,17 +251,17 @@ func (s *QueryTraceM3u8JobListResponseBodyData) Validate() error {
 }
 
 type QueryTraceM3u8JobListResponseBodyDataOutput struct {
-	// The specific output information.
+	// The output file information.
 	//
 	// example:
 	//
 	// oss://bucket/object
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the output file. Valid values:
+	// The media object type. Valid values:
 	//
-	// - OSS: an OSS object.
+	// - OSS: OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: media asset ID.
 	//
 	// example:
 	//

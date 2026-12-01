@@ -68,13 +68,13 @@ func (s *ListAIAgentInstanceResponseBody) Validate() error {
 type ListAIAgentInstanceResponseBodyInstances struct {
 	// The template configuration used by the agent instance.
 	AgentConfig *AIAgentConfig `json:"AgentConfig,omitempty" xml:"AgentConfig,omitempty"`
-	// The URL of the agent conversation call log file. The file contains the CallLog struct in JSON format.
+	// The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.
 	//
 	// example:
 	//
 	// https://example.com/call_logs/12345.json
 	CallLogUrl *string `json:"CallLogUrl,omitempty" xml:"CallLogUrl,omitempty"`
-	// The runtime configuration required by the agent.
+	// The runtime configuration required for the agent.
 	//
 	// example:
 	//
@@ -82,11 +82,11 @@ type ListAIAgentInstanceResponseBodyInstances struct {
 	RuntimeConfig *AIAgentRuntimeConfig `json:"RuntimeConfig,omitempty" xml:"RuntimeConfig,omitempty"`
 	// The instance status. Valid values:
 	//
-	// - Created: The call is initiated but the connection between the two ends is not established.
+	// - Created: The call is initiated, but the connection between the two parties is not established.
 	//
-	// - Executing: The call is in progress and the connection between the two ends is established.
+	// - Executing: The call is being executed, and the connection between the two parties is established.
 	//
-	// - Finished: The call has ended.
+	// - Finished: The call is finished.
 	//
 	// example:
 	//

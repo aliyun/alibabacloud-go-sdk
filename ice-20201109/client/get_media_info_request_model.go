@@ -22,32 +22,41 @@ type iGetMediaInfoRequest interface {
 }
 
 type GetMediaInfoRequest struct {
+	// The expiration time of the returned file signature, in seconds.
+	//
+	// example:
+	//
+	// 3600
 	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
-	// The address of the media asset in the corresponding system. Before use, the media asset must be registered in the IMS content library and bound to an IMS mediaId.
+	// The URL of the media asset to be queried in the corresponding system. The media asset must be registered in the IMS content library and attached to an IMS media ID before use.
 	//
-	// - OSS address. Two formats are supported:
+	// - OSS URLs: Two formats are supported:
 	//
-	// http(s)://example-bucket.oss-ap-southeast-1.aliyuncs.com/example.mp4 or
+	// http(s)://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4 or
 	//
-	// oss://example-bucket/example.mp4. This format assumes the OSS region is the same as the service access region by default.
+	// oss://example-bucket/example.mp4. In this format, the default OSS region is the same as the service registration area.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// The IMS media asset ID. If this parameter is empty, InputURL is required.
+	// The IMS media asset ID. If this parameter is empty, InputURL must be specified.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The type of the media file address in the response:
+	// The type of the media asset file URL returned in the response. Valid values:
+	//
+	// - oss: Returns an OSS URL. This is the default value.
+	//
+	// - cdn: Returns a CDN URL. A CDN URL is returned only when the media asset is imported from ApsaraVideo VOD and an accelerated domain name is configured in ApsaraVideo VOD.
 	//
 	// example:
 	//
 	// cdn
 	OutputType *string `json:"OutputType,omitempty" xml:"OutputType,omitempty"`
-	// Specifies whether to return detailed information for the corresponding media asset fields. The following fields are supported:
+	// Specifies whether to return detailed information for the corresponding media asset fields. Supported fields:
 	//
 	// AiRoughData.StandardSmartTagJob: Specifies whether to return detailed tagging results if the media asset has been submitted for tag analysis.
 	//

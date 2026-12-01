@@ -24,7 +24,7 @@ type iDeleteDNAFilesRequest interface {
 }
 
 type DeleteDNAFilesRequest struct {
-	// The ID of the media fingerprint library from which you want to delete files.
+	// The ID of the DNA library from which you want to delete files.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DeleteDNAFilesRequest struct {
 	DBId         *string `json:"DBId,omitempty" xml:"DBId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The primary key values of the files that you want to delete. Separate multiple values with commas (,). You can delete up to 50 files at a time.
+	// The primary keys of the files that you want to delete. Separate multiple primary keys with commas (,). You can delete up to 50 files at a time.
 	//
 	// This parameter is required.
 	//

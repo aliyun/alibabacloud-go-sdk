@@ -18,7 +18,7 @@ type iCloseStreamToSearchLibRequest interface {
 }
 
 type CloseStreamToSearchLibRequest struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//

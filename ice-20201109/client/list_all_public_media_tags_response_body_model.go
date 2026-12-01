@@ -16,7 +16,7 @@ type iListAllPublicMediaTagsResponseBody interface {
 }
 
 type ListAllPublicMediaTagsResponseBody struct {
-	// The tags of media assets in the public media library.
+	// The list of tags in the public material library.
 	MediaTagList []*ListAllPublicMediaTagsResponseBodyMediaTagList `json:"MediaTagList,omitempty" xml:"MediaTagList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -72,19 +72,19 @@ type ListAllPublicMediaTagsResponseBodyMediaTagList struct {
 	//
 	// sticker-gif
 	MediaTagId *string `json:"MediaTagId,omitempty" xml:"MediaTagId,omitempty"`
-	// The name of the media tag in Chinese.
+	// The Chinese name of the media tag.
+	//
+	// example:
+	//
+	// 动图
+	MediaTagNameChinese *string `json:"MediaTagNameChinese,omitempty" xml:"MediaTagNameChinese,omitempty"`
+	// The English name of the media tag.
 	//
 	// example:
 	//
 	// Gif
-	MediaTagNameChinese *string `json:"MediaTagNameChinese,omitempty" xml:"MediaTagNameChinese,omitempty"`
-	// The name of the material tag in English.
-	//
-	// example:
-	//
-	// Animated image
 	MediaTagNameEnglish *string `json:"MediaTagNameEnglish,omitempty" xml:"MediaTagNameEnglish,omitempty"`
-	// The options.
+	// The list of options.
 	Options []*ListAllPublicMediaTagsResponseBodyMediaTagListOptions `json:"Options,omitempty" xml:"Options,omitempty" type:"Repeated"`
 }
 
@@ -146,19 +146,19 @@ func (s *ListAllPublicMediaTagsResponseBodyMediaTagList) Validate() error {
 }
 
 type ListAllPublicMediaTagsResponseBodyMediaTagListOptions struct {
-	// The option name in Chinese.
+	// The Chinese name of the filter option.
 	//
 	// example:
 	//
 	// 愤怒
 	OptionChineseName *string `json:"OptionChineseName,omitempty" xml:"OptionChineseName,omitempty"`
-	// The option name in English.
+	// The English name of the filter option.
 	//
 	// example:
 	//
 	// Angry
 	OptionEnglishName *string `json:"OptionEnglishName,omitempty" xml:"OptionEnglishName,omitempty"`
-	// The option ID.
+	// The ID of the filter option.
 	//
 	// example:
 	//

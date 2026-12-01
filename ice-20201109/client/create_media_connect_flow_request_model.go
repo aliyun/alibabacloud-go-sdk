@@ -16,7 +16,7 @@ type iCreateMediaConnectFlowRequest interface {
 }
 
 type CreateMediaConnectFlowRequest struct {
-	// The flow name.
+	// The name of the flow instance.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type CreateMediaConnectFlowRequest struct {
 	//
 	// AliTestFlow
 	FlowName *string `json:"FlowName,omitempty" xml:"FlowName,omitempty"`
-	// The region in which the flow resides.
+	// The region where the flow instance resides.
 	//
 	// This parameter is required.
 	//

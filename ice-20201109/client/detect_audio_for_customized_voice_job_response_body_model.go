@@ -18,7 +18,7 @@ type iDetectAudioForCustomizedVoiceJobResponseBody interface {
 }
 
 type DetectAudioForCustomizedVoiceJobResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *DetectAudioForCustomizedVoiceJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,7 +26,11 @@ type DetectAudioForCustomizedVoiceJobResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true false
+	// Indicates whether the operation was successful. Valid values:
+	//
+	// - true: The operation was successful.
+	//
+	// - false: The operation failed.
 	//
 	// example:
 	//
@@ -79,21 +83,21 @@ func (s *DetectAudioForCustomizedVoiceJobResponseBody) Validate() error {
 }
 
 type DetectAudioForCustomizedVoiceJobResponseBodyData struct {
-	// Indicates whether the audio file passes the check. Valid values:
+	// Indicates whether the audio passed the check. Valid values:
 	//
-	// - true
+	// - true: The audio passed the check.
 	//
-	// - false
+	// - false: The audio failed the check.
 	//
 	// example:
 	//
 	// false
 	Pass *bool `json:"Pass,omitempty" xml:"Pass,omitempty"`
-	// The reason returned if the audio file failed to pass the check.
+	// The specific reason why the audio failed the check.
 	//
 	// example:
 	//
-	// 发音错误，请准确读出文案中的内容
+	// Pronunciation error, please read the contents of the copy accurately
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 }
 

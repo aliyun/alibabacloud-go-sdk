@@ -62,43 +62,43 @@ func (s *CreatePipelineResponseBody) Validate() error {
 }
 
 type CreatePipelineResponseBodyPipeline struct {
-	// The time when the pipeline was created.
+	// The time when the pipeline was created. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:17:54Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the pipeline was last modified.
+	// The time when the pipeline was last modified. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:17:54Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The pipeline name.
+	// The name of the pipeline.
 	//
 	// example:
 	//
 	// test-pipeline
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The pipeline ID.
+	// The ID of the pipeline.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The pipeline priority.
+	// The priority of the pipeline.
 	//
 	// example:
 	//
 	// 6
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The pipeline type.
+	// The type of the pipeline.
 	//
 	// example:
 	//
 	// Standard
 	Speed *string `json:"Speed,omitempty" xml:"Speed,omitempty"`
-	// The pipeline status.
+	// The status of the pipeline.
 	//
 	// example:
 	//

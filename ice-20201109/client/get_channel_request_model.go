@@ -14,7 +14,7 @@ type iGetChannelRequest interface {
 }
 
 type GetChannelRequest struct {
-	// The name of the channel.
+	// The channel name.
 	//
 	// This parameter is required.
 	//

@@ -16,17 +16,17 @@ type iDeleteSourceLocationResponseBody interface {
 }
 
 type DeleteSourceLocationResponseBody struct {
-	// **Request ID**
+	// **The request ID.**
 	//
 	// example:
 	//
 	// xxx-xxxx-xxxxx-xxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid value:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request succeeded.
+	// - true: Successful.
 	//
-	// - false: The request failed.
+	// - false: Failed.
 	//
 	// example:
 	//

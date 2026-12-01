@@ -16,9 +16,9 @@ type iQueryMediaCensorJobDetailResponseBody interface {
 }
 
 type QueryMediaCensorJobDetailResponseBody struct {
-	// The results of the content moderation job.
+	// The list of content moderation job results.
 	MediaCensorJobDetail *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail `json:"MediaCensorJobDetail,omitempty" xml:"MediaCensorJobDetail,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,30 +62,30 @@ func (s *QueryMediaCensorJobDetailResponseBody) Validate() error {
 }
 
 type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail struct {
-	// The moderation results of live comments.
+	// The barrage moderation result.
 	BarrageCensorResult *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult `json:"BarrageCensorResult,omitempty" xml:"BarrageCensorResult,omitempty" type:"Struct"`
-	// The error code returned if the job failed. This parameter is not returned if the job is successful.
+	// The error code returned when the job fails. This parameter is not returned when the job is successful.
 	//
 	// example:
 	//
 	// InvalidParameter.ResourceNotFound
 	Code                    *string                                                                           `json:"Code,omitempty" xml:"Code,omitempty"`
 	CoverImageCensorResults *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailCoverImageCensorResults `json:"CoverImageCensorResults,omitempty" xml:"CoverImageCensorResults,omitempty" type:"Struct"`
-	// The time when the content moderation job was created.
+	// The creation time. The time is in the ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2018-09-13T16:32:24Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The moderation results of descriptions.
+	// The description moderation result.
 	DescCensorResult *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult `json:"DescCensorResult,omitempty" xml:"DescCensorResult,omitempty" type:"Struct"`
-	// The time when the content moderation job was complete.
+	// The completion time. The time is in the ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2018-09-13T16:38:24Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The information about the job input.
+	// The job input.
 	Input *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 	// The ID of the content moderation job.
 	//
@@ -93,49 +93,49 @@ type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail struct {
 	//
 	// f8f166eea7a44e9bb0a4aecf9543****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The error message returned if the job failed. This parameter is not returned if the job is successful.
+	// The error message returned when the job fails. This parameter is not returned when the job is successful.
 	//
 	// example:
 	//
 	// The resource operated cannot be found
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the ApsaraVideo Media Processing (MPS) queue to which the job was submitted.
+	// The pipeline ID.
 	//
 	// example:
 	//
 	// c5b30b7c0d0e4a0abde1d5f9e751****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The job state.
+	// The job status.
 	//
 	// example:
 	//
 	// Success
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The overall result of the content moderation job. Valid values:
+	// The overall moderation result of the job. Valid values:
 	//
 	// - **pass**: The content passes the moderation.
 	//
-	// - **review**: The content needs to be manually reviewed.
+	// - **review**: The content requires manual review.
 	//
-	// - **block**: The content needs to be blocked.
+	// - **block**: The content is blocked.
 	//
-	// > If the moderation result of any type of content is review, the overall result is review. If the moderation result of any type of content is block, the overall result is block.
+	// > If the moderation result of any type is review, the overall result is review. If the moderation result of any type is block, the overall result is block.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The moderation results of titles.
+	// The title moderation result.
 	TitleCensorResult *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult `json:"TitleCensorResult,omitempty" xml:"TitleCensorResult,omitempty" type:"Struct"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//
 	// example userdata ****
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The moderation results of videos.
+	// The video moderation results.
 	VensorCensorResult *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResult `json:"VensorCensorResult,omitempty" xml:"VensorCensorResult,omitempty" type:"Struct"`
-	// The video moderation configurations.
+	// The video moderation configuration.
 	VideoCensorConfig *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfig `json:"VideoCensorConfig,omitempty" xml:"VideoCensorConfig,omitempty" type:"Struct"`
 }
 
@@ -333,19 +333,19 @@ func (s *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetail) Validate() e
 type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResult struct {
 	// The label of the moderation result. Valid values:
 	//
-	// - **normal**: normal content.
+	// - **normal**: normal
 	//
-	// - **spam**: spam.
+	// - **spam**: spam
 	//
-	// - **ad**: ads.
+	// - **ad**: advertisement
 	//
-	// - **abuse**: abuse content.
+	// - **abuse**: abuse
 	//
-	// - **flood**: excessive junk content.
+	// - **flood**: flooding
 	//
-	// - **contraband**: prohibited content.
+	// - **contraband**: contraband
 	//
-	// - **meaningless**: meaningless content.
+	// - **meaningless**: meaningless
 	//
 	// example:
 	//
@@ -357,19 +357,19 @@ type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailBarrageCensorResul
 	//
 	// 99.91
 	Rate *string `json:"Rate,omitempty" xml:"Rate,omitempty"`
-	// The moderation scenario. The value is **antispam**.
+	// The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
 	//
 	// example:
 	//
 	// antispam
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
-	// The recommended subsequent operation. Valid values:
+	// The moderation suggestion. Valid values:
 	//
 	// - **pass**: The content passes the moderation.
 	//
-	// - **review**: The content needs to be manually reviewed.
+	// - **review**: The content requires manual review.
 	//
-	// - **block**: The content needs to be blocked.
+	// - **block**: The content is blocked.
 	//
 	// example:
 	//
@@ -611,19 +611,19 @@ func (s *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailCoverImageCens
 type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult struct {
 	// The label of the moderation result. Valid values:
 	//
-	// - **normal**: normal content.
+	// - **normal**: normal
 	//
-	// - **spam**: spam.
+	// - **spam**: spam
 	//
-	// - **ad**: ads.
+	// - **ad**: advertisement
 	//
-	// - **abuse**: abuse content.
+	// - **abuse**: abuse
 	//
-	// - **flood**: excessive junk content.
+	// - **flood**: flooding
 	//
-	// - **contraband**: prohibited content.
+	// - **contraband**: contraband
 	//
-	// - **meaningless**: meaningless content.
+	// - **meaningless**: meaningless
 	//
 	// example:
 	//
@@ -635,19 +635,19 @@ type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResult s
 	//
 	// 100
 	Rate *string `json:"Rate,omitempty" xml:"Rate,omitempty"`
-	// The moderation scenario. The value is **antispam**.
+	// The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
 	//
 	// example:
 	//
 	// antispam
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
-	// The recommended subsequent operation. Valid values:
+	// The moderation suggestion. Valid values:
 	//
 	// - **pass**: The content passes the moderation.
 	//
-	// - **review**: The content needs to be manually reviewed.
+	// - **review**: The content requires manual review.
 	//
-	// - **block**: The content needs to be blocked.
+	// - **block**: The content is blocked.
 	//
 	// example:
 	//
@@ -704,19 +704,19 @@ func (s *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailDescCensorResu
 }
 
 type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput struct {
-	// The name of the OSS bucket in which the input file is stored.
+	// The OSS bucket of the input file.
 	//
 	// example:
 	//
 	// bucket-test-in-****
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The OSS region in which the input file resides.
+	// The OSS location of the input file.
 	//
 	// example:
 	//
 	// oss-cn-shanghai
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The name of the OSS object that is used as the input file.
+	// The OSS object of the input file.
 	//
 	// example:
 	//
@@ -766,19 +766,19 @@ func (s *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailInput) Validat
 type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult struct {
 	// The label of the moderation result. Valid values:
 	//
-	// - **normal**: normal content.
+	// - **normal**: normal
 	//
-	// - **spam**: spam.
+	// - **spam**: spam
 	//
-	// - **ad**: ads.
+	// - **ad**: advertisement
 	//
-	// - **abuse**: abuse content.
+	// - **abuse**: abuse
 	//
-	// - **flood**: excessive junk content.
+	// - **flood**: flooding
 	//
-	// - **contraband**: prohibited content.
+	// - **contraband**: contraband
 	//
-	// - **meaningless**: meaningless content.
+	// - **meaningless**: meaningless
 	//
 	// example:
 	//
@@ -790,19 +790,19 @@ type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorResult 
 	//
 	// 99.91
 	Rate *string `json:"Rate,omitempty" xml:"Rate,omitempty"`
-	// The moderation scenario. The value is **antispam**.
+	// The moderation scene. Set the value to **antispam**, which indicates text anti-spam.
 	//
 	// example:
 	//
 	// antispam
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
-	// The recommended subsequent operation. Valid values:
+	// The moderation suggestion. Valid values:
 	//
 	// - **pass**: The content passes the moderation.
 	//
-	// - **review**: The content needs to be manually reviewed.
+	// - **review**: The content requires manual review.
 	//
-	// - **block**: The content needs to be blocked.
+	// - **block**: The content is blocked.
 	//
 	// example:
 	//
@@ -860,7 +860,7 @@ func (s *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailTitleCensorRes
 
 type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResult struct {
 	CensorResults *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVensorCensorResultCensorResults `json:"CensorResults,omitempty" xml:"CensorResults,omitempty" type:"Struct"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The token for the next page.
 	//
 	// example:
 	//
@@ -1187,13 +1187,13 @@ type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfig 
 	//
 	// common
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The information about output snapshots.
+	// The storage address of the video snapshot results.
 	OutputFile *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfigOutputFile `json:"OutputFile,omitempty" xml:"OutputFile,omitempty" type:"Struct"`
-	// Indicates whether the video content needs to be moderated. Default value: **true**. Valid values:
+	// Specifies whether to moderate the video content. Default value: **true**. Valid values:
 	//
-	// - **true**: The video content needs to be moderated.
+	// - **true**: Moderate the video content.
 	//
-	// - **false**: The video content does not need to be moderated.
+	// - **false**: Do not moderate the video content.
 	//
 	// example:
 	//
@@ -1246,21 +1246,21 @@ func (s *QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorCon
 }
 
 type QueryMediaCensorJobDetailResponseBodyMediaCensorJobDetailVideoCensorConfigOutputFile struct {
-	// The OSS bucket in which the output snapshot is stored.
+	// The OSS bucket where the snapshot output file is stored.
 	//
 	// example:
 	//
 	// test-bucket-****
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The OSS region in which the output snapshot resides.
+	// The OSS location of the OSS bucket where the snapshot output file is stored.
 	//
 	// example:
 	//
 	// oss-cn-shanghai
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The OSS object that is generated as the output snapshot.
+	// The OSS object of the snapshot output file.
 	//
-	// > In the example, {Count} is a placeholder. The OSS objects that are generated as output snapshots are named `output00001-****.jpg`, `output00002-****.jpg`, and so on.
+	// > In the example, {Count} is a placeholder. The image objects are sequentially named `output00001-****.jpg`, `output00002-****.jpg`, and so on.
 	//
 	// example:
 	//

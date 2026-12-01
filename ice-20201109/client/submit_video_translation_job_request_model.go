@@ -36,64 +36,64 @@ type iSubmitVideoTranslationJobRequest interface {
 }
 
 type SubmitVideoTranslationJobRequest struct {
-	// A client-generated token that ensures the idempotence of the request.
+	// Ensures the idempotence of the request.
 	//
 	// example:
 	//
 	// Test ClientToken
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The job description.
+	// The task description.
 	//
 	// example:
 	//
-	// Test description
+	// Test Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Configuration parameters for the video translation job, specified as a JSON string.
+	// The configuration parameters for the video translation task. Must be in JSON format.
 	//
 	// example:
 	//
 	// {"SourceLanguage":"zh","TargetLanguage":"en","DetextArea":"Auto"}
 	EditingConfig *string `json:"EditingConfig,omitempty" xml:"EditingConfig,omitempty"`
-	// The input parameters for the video translation job.
+	// The input parameters for the video translation task.
 	//
-	// - The input can be a video or a subtitle file.
+	// - Supports videos and subtitle files as input.
 	//
-	// - The value must be a JSON string.
+	// - Must be in JSON format.
 	//
 	// example:
 	//
 	// {"Type":"Video","Video":"1628ae20c36******8f6f7c77a6302"}
 	InputConfig *string `json:"InputConfig,omitempty" xml:"InputConfig,omitempty"`
-	// Output parameters for the video translation job. The output can be a video or a subtitle file.
+	// The output parameters for the video translation task. Supports video and subtitle file types as output.
 	//
 	// example:
 	//
 	// {"MediaURL": "https://your-bucket.oss-cn-shanghai.aliyuncs.com/your-object.mp4"}
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
 	Signature    *string `json:"Signature,omitempty" xml:"Signature,omitempty"`
-	// The system automatically populates this parameter. You do not need to set it.
+	// Automatically populated. You do not need to specify this parameter.
 	//
 	// example:
 	//
 	// Auto-complete, no need to write
 	SignatureMehtod *string `json:"SignatureMehtod,omitempty" xml:"SignatureMehtod,omitempty"`
 	SignatureNonce  *string `json:"SignatureNonce,omitempty" xml:"SignatureNonce,omitempty"`
-	// The system automatically populates this parameter. You do not need to set it.
+	// Automatically populated. You do not need to specify this parameter.
 	//
 	// example:
 	//
 	// Auto-complete, no need to write
 	SignatureType    *string `json:"SignatureType,omitempty" xml:"SignatureType,omitempty"`
 	SignatureVersion *string `json:"SignatureVersion,omitempty" xml:"SignatureVersion,omitempty"`
-	// The job title.
+	// The task title.
 	//
 	// example:
 	//
-	// Test title
+	// Test Title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// User data for the job, provided as a JSON string. The string can be up to 512 bytes long.
+	// The custom information in JSON format. The maximum length is 512 bytes.
 	//
-	// - Use this parameter to [configure a custom callback URL](https://help.aliyun.com/document_detail/451631.html).
+	// - [Supports custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html)
 	//
 	// example:
 	//

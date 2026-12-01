@@ -18,7 +18,7 @@ type iListLiveTranscodeJobsResponseBody interface {
 }
 
 type ListLiveTranscodeJobsResponseBody struct {
-	// The list of transcoding tasks.
+	// The list of transcoding jobs.
 	JobList []*ListLiveTranscodeJobsResponseBodyJobList `json:"JobList,omitempty" xml:"JobList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,19 +83,19 @@ func (s *ListLiveTranscodeJobsResponseBody) Validate() error {
 }
 
 type ListLiveTranscodeJobsResponseBodyJobList struct {
-	// The creation time.
+	// The creation time. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-20T02:48:58Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The task ID.
+	// The job ID.
 	//
 	// example:
 	//
 	// ****a046-263c-3560-978a-fb287782****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The name of the transcoding task.
+	// The name of the transcoding job.
 	//
 	// example:
 	//
@@ -109,7 +109,7 @@ type ListLiveTranscodeJobsResponseBodyJobList struct {
 	//
 	// 0
 	StartMode *int32 `json:"StartMode,omitempty" xml:"StartMode,omitempty"`
-	// The task status.
+	// The job status.
 	//
 	// example:
 	//
@@ -117,19 +117,19 @@ type ListLiveTranscodeJobsResponseBodyJobList struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The input stream information.
 	StreamInput *ListLiveTranscodeJobsResponseBodyJobListStreamInput `json:"StreamInput,omitempty" xml:"StreamInput,omitempty" type:"Struct"`
-	// The template ID corresponding to the transcoding task.
+	// The ID of the template corresponding to the transcoding job.
 	//
 	// example:
 	//
 	// ****a046-263c-3560-978a-fb287666****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//
 	// Template 1
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The type of the transcoding template corresponding to the transcoding task.
+	// The type of the transcoding template corresponding to the transcoding job.
 	//
 	// example:
 	//

@@ -36,13 +36,13 @@ type iAddMediaConnectFlowInputRequest interface {
 }
 
 type AddMediaConnectFlowInputRequest struct {
-	// IP address whitelist in CIDR notation. Separate multiple CIDR blocks with commas.
+	// The IP address whitelist in CIDR format. Separate multiple CIDR blocks with commas (,).
 	//
 	// example:
 	//
 	// 19.168.1.1/32,18.168.1.1/16
 	Cidrs *string `json:"Cidrs,omitempty" xml:"Cidrs,omitempty"`
-	// Flow instance ID
+	// The flow instance ID.
 	//
 	// This parameter is required.
 	//
@@ -50,13 +50,13 @@ type AddMediaConnectFlowInputRequest struct {
 	//
 	// 34900dc6-90ec-4968-af3c-fcd87f231a5f
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// Input URL. Required only when the input type is RTMP-PULL or SRT-Listener.
+	// The input URL. This parameter is required only when the input type is RTMP-PULL or SRT-Listener.
 	//
 	// example:
 	//
 	// rtmp://pull.test.alivecdn.com/live/alitest
 	InputFromUrl *string `json:"InputFromUrl,omitempty" xml:"InputFromUrl,omitempty"`
-	// Input name
+	// The input name.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type AddMediaConnectFlowInputRequest struct {
 	//
 	// AliTestInput
 	InputName *string `json:"InputName,omitempty" xml:"InputName,omitempty"`
-	// Input type
+	// The input type.
 	//
 	// This parameter is required.
 	//
@@ -72,42 +72,47 @@ type AddMediaConnectFlowInputRequest struct {
 	//
 	// RTMP-PUSH
 	InputProtocol *string `json:"InputProtocol,omitempty" xml:"InputProtocol,omitempty"`
-	// Maximum bitrate in bits per second (bps)
+	// The input bitrate, in bit/s.
 	//
 	// example:
 	//
 	// 2000000
 	MaxBitrate *int32 `json:"MaxBitrate,omitempty" xml:"MaxBitrate,omitempty"`
-	// Upstream Flow ID. Required only when the input type is Flow.
+	// The peer flow ID. This parameter is required only when the input type is Flow.
 	//
 	// example:
 	//
 	// 805fbdd0-575e-4146-b35d-ec7f63937b20
 	PairFlowId *string `json:"PairFlowId,omitempty" xml:"PairFlowId,omitempty"`
-	// Upstream Flow output name. Required only when the input type is Flow.
+	// The output name of the peer flow. This parameter is required only when the input type is Flow.
 	//
 	// example:
 	//
 	// AliTestOutput
 	PairOutputName *string `json:"PairOutputName,omitempty" xml:"PairOutputName,omitempty"`
-	// SRT latency in milliseconds. Required only when the input type is SRT-Listener or SRT-Caller.
+	// The SRT latency. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// 1000
 	SrtLatency *int32 `json:"SrtLatency,omitempty" xml:"SrtLatency,omitempty"`
-	// SRT encryption key. Required only when the input type is SRT-Listener or SRT-Caller.
+	// The SRT passphrase. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// BETTERG08S01
 	SrtPassphrase *string `json:"SrtPassphrase,omitempty" xml:"SrtPassphrase,omitempty"`
-	// SRT encryption key length in bytes. Required only when the input type is SRT-Listener or SRT-Caller.
+	// The SRT encryption key length. This parameter is required only when the input type is SRT-Listener or SRT-Caller.
 	//
 	// example:
 	//
 	// 32
-	SrtPbkeyLen     *string `json:"SrtPbkeyLen,omitempty" xml:"SrtPbkeyLen,omitempty"`
+	SrtPbkeyLen *string `json:"SrtPbkeyLen,omitempty" xml:"SrtPbkeyLen,omitempty"`
+	// Specifies whether to return the internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
+	//
+	// example:
+	//
+	// off
 	WithInternalVip *string `json:"WithInternalVip,omitempty" xml:"WithInternalVip,omitempty"`
 }
 

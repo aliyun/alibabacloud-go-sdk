@@ -16,9 +16,9 @@ type iUpdateRtcRobotInstanceShrinkRequest interface {
 }
 
 type UpdateRtcRobotInstanceShrinkRequest struct {
-	// The configuration for the AI Agent instance.
+	// The configuration.
 	ConfigShrink *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The ID of the AI Agent instance to update.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//

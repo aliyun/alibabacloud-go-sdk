@@ -24,7 +24,7 @@ type SubmitSyncMediaInfoJobShrinkRequest struct {
 	//
 	// This parameter is required.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The job name.
+	// The name of the job.
 	//
 	// example:
 	//

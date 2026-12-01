@@ -16,7 +16,7 @@ type iAddMediaMarksRequest interface {
 }
 
 type AddMediaMarksRequest struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type AddMediaMarksRequest struct {
 	//
 	// 53afdf003a2171ed9c6a16b5feac6402
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The mark information. The value must be a JSONArray.
+	// The mark information. The string content must conform to the JSONArray format.
 	//
 	// This parameter is required.
 	//

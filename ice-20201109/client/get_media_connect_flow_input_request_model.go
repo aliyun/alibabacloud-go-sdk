@@ -16,14 +16,19 @@ type iGetMediaConnectFlowInputRequest interface {
 }
 
 type GetMediaConnectFlowInputRequest struct {
-	// The ID of the Flow instance.
+	// The instance ID of the flow.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 34900dc6-90ec-4968-af3c-fcd87f231a5f
-	FlowId          *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
+	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
+	// Specifies whether to return the internal IP address for stream pushing. This parameter is valid only when cloud access is established through an Express Connect circuit.
+	//
+	// example:
+	//
+	// on
 	WithInternalVip *string `json:"WithInternalVip,omitempty" xml:"WithInternalVip,omitempty"`
 }
 

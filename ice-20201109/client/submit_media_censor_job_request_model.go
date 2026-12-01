@@ -215,9 +215,9 @@ type SubmitMediaCensorJobRequestInput struct {
 	//
 	// Valid OSS URL formats:
 	//
-	// 1\\. `oss://bucket/object`
+	// 1\. `oss://bucket/object`
 	//
-	// 2\\. `http(s)://bucket.oss-[regionId].aliyuncs.com/object`
+	// 2\. `http(s)://bucket.oss-[regionId].aliyuncs.com/object`
 	//
 	// The `bucket` must be in the same region as the project, and `object` is the path to the file.
 	//

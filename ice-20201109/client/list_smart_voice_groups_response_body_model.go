@@ -16,13 +16,13 @@ type iListSmartVoiceGroupsResponseBody interface {
 }
 
 type ListSmartVoiceGroupsResponseBody struct {
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
 	// 627B30EB-1D0A-5C6D-8467-431626E0FA10
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// An array of voice groups.
+	// The result set of voice groups.
 	VoiceGroups []*ListSmartVoiceGroupsResponseBodyVoiceGroups `json:"VoiceGroups,omitempty" xml:"VoiceGroups,omitempty" type:"Repeated"`
 }
 
@@ -72,7 +72,7 @@ type ListSmartVoiceGroupsResponseBodyVoiceGroups struct {
 	//
 	// Ultra HD
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The voice list.
+	// The list of voices.
 	VoiceList []*ListSmartVoiceGroupsResponseBodyVoiceGroupsVoiceList `json:"VoiceList,omitempty" xml:"VoiceList,omitempty" type:"Repeated"`
 }
 
@@ -120,38 +120,43 @@ type ListSmartVoiceGroupsResponseBodyVoiceGroupsVoiceList struct {
 	//
 	// example:
 	//
-	// 甜美女声
+	// Female Voice
 	Desc *string `json:"Desc,omitempty" xml:"Desc,omitempty"`
 	// The name of the voice.
 	//
 	// example:
 	//
-	// Zhi Tian
+	// zhitian
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Notes for the voice.
+	// The remarks for the voice.
 	//
 	// example:
 	//
-	// 中文及中英文混合场景
+	// Chinese and English mixed
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The sample rates supported by the voice.
+	// The sample rates supported by the current voice.
 	//
 	// example:
 	//
 	// 48000
 	SupportSampleRate *string `json:"SupportSampleRate,omitempty" xml:"SupportSampleRate,omitempty"`
-	// The tag for the voice category.
+	// The voice type tag.
 	//
 	// example:
 	//
-	// General scenario
+	// General
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The voice ID.
+	// The ID of the voice.
 	//
 	// example:
 	//
 	// zhitian
-	Voice       *string `json:"Voice,omitempty" xml:"Voice,omitempty"`
+	Voice *string `json:"Voice,omitempty" xml:"Voice,omitempty"`
+	// The speech service source of the voice.
+	//
+	// example:
+	//
+	// CosyVoice
 	VoiceSource *string `json:"VoiceSource,omitempty" xml:"VoiceSource,omitempty"`
 	// The voice type.
 	//
@@ -159,7 +164,7 @@ type ListSmartVoiceGroupsResponseBodyVoiceGroupsVoiceList struct {
 	//
 	// Female
 	VoiceType *string `json:"VoiceType,omitempty" xml:"VoiceType,omitempty"`
-	// The URL of the sample audio.
+	// The URL of the sample audio for the voice.
 	//
 	// example:
 	//

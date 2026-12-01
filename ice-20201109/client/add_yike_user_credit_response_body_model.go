@@ -18,9 +18,9 @@ type iAddYikeUserCreditResponseBody interface {
 }
 
 type AddYikeUserCreditResponseBody struct {
-	// The error code returned if the operation fails. The following value is supported:
+	// The error code. This parameter is returned when the increase fails. Valid values:
 	//
-	// - NOT_ENOUGH_ALLOCATE_CREDIT_QUOTA: The credit balance of the main account is insufficient.
+	// - NOT_ENOUGH_ALLOCATE_CREDIT_QUOTA: The credit balance of the Alibaba Cloud account is insufficient.
 	//
 	// example:
 	//
@@ -32,11 +32,11 @@ type AddYikeUserCreditResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful.
+	// Indicates whether the credits are increased successfully. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: Succeeded.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//

@@ -20,13 +20,13 @@ type iSubmitHighlightExtractionJobRequest interface {
 }
 
 type SubmitHighlightExtractionJobRequest struct {
-	// A client token provided by the caller to ensure the idempotence of the request.
+	// The client token that is used to ensure the idempotence of the request.
 	//
 	// example:
 	//
 	// ****12e8864746a0a398****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The input configuration. For more information, see [InputConfig Parameter Description](~~2869391#e72301e3a74mk~~).
+	// The input configuration. For more information, see [InputConfig parameter description](~~2869391#e72301e3a74mk~~).
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type SubmitHighlightExtractionJobRequest struct {
 	//
 	// }
 	InputConfig *string `json:"InputConfig,omitempty" xml:"InputConfig,omitempty"`
-	// The output configuration. For more information, see [OutputConfig Parameter Description](~~2869391#cd08cbc516voq~~).
+	// The output configuration. For more information, see [OutputConfig parameter description](~~2869391#cd08cbc516voq~~).
 	//
 	// example:
 	//
@@ -86,11 +86,11 @@ type SubmitHighlightExtractionJobRequest struct {
 	//
 	// }
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
-	// The user data and callback configuration. For details on the structure, see [UserData Configuration](~~357745#section-urj-v3f-0s1~~).
+	// The user business configuration and callback configuration. For more information about the structure, see [UserData configuration](~~357745#section-urj-v3f-0s1~~).
 	//
 	// example:
 	//
-	// {"NotifyAddress":"http://xx.xx.xxx"} or {"NotifyAddress":"https://xx.xx.xxx"} or {"NotifyAddress":"ice-callback-demo"}
+	// {"NotifyAddress":"http://xx.xx.xxx"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 }
 

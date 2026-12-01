@@ -16,7 +16,7 @@ type iListPipelinesResponseBody interface {
 }
 
 type ListPipelinesResponseBody struct {
-	// The queried MPS queues.
+	// The list of pipelines.
 	PipelineList []*ListPipelinesResponseBodyPipelineList `json:"PipelineList,omitempty" xml:"PipelineList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,49 +66,43 @@ func (s *ListPipelinesResponseBody) Validate() error {
 }
 
 type ListPipelinesResponseBodyPipelineList struct {
-	// The time when the template was created.
+	// The pipeline creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:17:54Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the template was last modified.
+	// The pipeline modification time. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:17:54Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The name of the MPS queue.
+	// The pipeline name.
 	//
 	// example:
 	//
 	// test-pipeline
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the MPS queue.
+	// The pipeline ID.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority of the MPS queue.
+	// The pipeline priority.
 	//
 	// example:
 	//
 	// 6
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The type of the MPS queue.
+	// The pipeline type.
 	//
 	// example:
 	//
 	// Standard
 	Speed *string `json:"Speed,omitempty" xml:"Speed,omitempty"`
-	// The state of the MPS queue.
-	//
-	// Valid values:
-	//
-	// - Active
-	//
-	// - Paused
+	// The pipeline status.
 	//
 	// example:
 	//

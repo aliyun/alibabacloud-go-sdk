@@ -18,17 +18,17 @@ type iBatchGetMediaInfosRequest interface {
 }
 
 type BatchGetMediaInfosRequest struct {
-	// The additional information about the media asset to return in the batch query. By default, only BasicInfo is returned. The additional information includes:
+	// The additional information about the media assets to query. By default, only BasicInfo is returned. Additional file information includes:
 	//
-	// \\-FileInfo
+	// - FileInfo
 	//
-	// \\-DynamicMetaData
+	// - DynamicMetaData
 	//
 	// example:
 	//
 	// FileInfo,DynamicMetaData
 	AdditionType *string `json:"AdditionType,omitempty" xml:"AdditionType,omitempty"`
-	// The authentication expiration time. Unit: seconds.
+	// The authentication expiration time, in seconds.
 	//
 	// - Minimum value: **1**.
 	//

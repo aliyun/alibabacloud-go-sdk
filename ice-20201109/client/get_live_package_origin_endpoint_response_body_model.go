@@ -16,7 +16,7 @@ type iGetLivePackageOriginEndpointResponseBody interface {
 }
 
 type GetLivePackageOriginEndpointResponseBody struct {
-	// The origin endpoint type.
+	// The type of the origin endpoint.
 	LivePackageOriginEndpoint *GetLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint `json:"LivePackageOriginEndpoint,omitempty" xml:"LivePackageOriginEndpoint,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -68,37 +68,37 @@ type GetLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct {
 	//
 	// Abc123Def456
 	AuthorizationCode *string `json:"AuthorizationCode,omitempty" xml:"AuthorizationCode,omitempty"`
-	// The channel name.
+	// The name of the channel.
 	//
 	// example:
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The creation time.
+	// The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The endpoint description.
+	// The description of the endpoint.
 	//
 	// example:
 	//
-	// This is an origin endpoint.
+	// This is an origin endpoint
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The endpoint name.
+	// The name of the endpoint.
 	//
 	// example:
 	//
 	// endpoint-1
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The endpoint URL.
+	// The URL of the endpoint.
 	//
 	// example:
 	//
 	// https://xxx.packagepull-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest
 	EndpointUrl *string `json:"EndpointUrl,omitempty" xml:"EndpointUrl,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type GetLivePackageOriginEndpointResponseBodyLivePackageOriginEndpoint struct {
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
 	// The live packaging configuration.
 	LivePackagingConfig *LivePackagingConfig `json:"LivePackagingConfig,omitempty" xml:"LivePackagingConfig,omitempty"`
-	// The manifest name.
+	// The name of the manifest.
 	//
 	// example:
 	//

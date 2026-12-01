@@ -22,35 +22,35 @@ type iListVodPackagingConfigurationsRequest interface {
 }
 
 type ListVodPackagingConfigurationsRequest struct {
-	// The name of the packaging group.
+	// The name of the video-on-demand packaging group.
 	//
 	// example:
 	//
 	// vod_hls
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The search keyword. The names of the returned packaging configurations contain the keyword.
+	// The search keyword. The system returns the video-on-demand packaging configurations whose names contain the specified keyword.
 	//
 	// example:
 	//
 	// hls
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The page number. Default value: 1.
+	// The page number for paging. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10.
+	// The number of entries to return on each page for paging. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sorting order of the packaging configurations based on the time when they were created. Valid values:
+	// The sort order. Default value: desc. Valid values:
 	//
-	// - desc (default): descending order.
+	// - desc: Sorts the list in descending order of creation time.
 	//
-	// - asc: ascending order.
+	// - asc: Sorts the list in ascending order of creation time.
 	//
 	// example:
 	//

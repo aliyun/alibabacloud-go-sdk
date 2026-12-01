@@ -16,7 +16,7 @@ type iCreateRecognitionLibResponseBody interface {
 }
 
 type CreateRecognitionLibResponseBody struct {
-	// The ID of the recognition library created.
+	// The ID of the created recognition library.
 	//
 	// example:
 	//

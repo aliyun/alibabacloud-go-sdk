@@ -18,7 +18,7 @@ type iDeleteLiveSnapshotFilesResponseBody interface {
 type DeleteLiveSnapshotFilesResponseBody struct {
 	// The list of deletion results.
 	DeleteFileResultList []*DeleteLiveSnapshotFilesResponseBodyDeleteFileResultList `json:"DeleteFileResultList,omitempty" xml:"DeleteFileResultList,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

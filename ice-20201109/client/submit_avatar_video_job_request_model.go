@@ -24,37 +24,39 @@ type iSubmitAvatarVideoJobRequest interface {
 }
 
 type SubmitAvatarVideoJobRequest struct {
-	// The description of the job. The description can be up to 128 bytes in length.
+	// The description of the task. The description can be up to 128 bytes in length.
 	//
 	// example:
 	//
-	// Test description
+	// Test Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The configurations for the avatar job, such as the avatar ID, voice, and speech rate.
+	// The configuration information for the digital human task. You can configure information such as the digital human ID, voice, and speech rate.
 	//
 	// example:
 	//
 	// {"AvatarId":"yunqiao"}
 	EditingConfig *string `json:"EditingConfig,omitempty" xml:"EditingConfig,omitempty"`
-	// Input can be text, an audio file from Object Storage Service (OSS), or a [media asset](). Only MP3 and WAV audio formats are supported.	Notice:  The value of the `Text` parameter must contain at least five characters.
+	// The input parameters for the digital human task. Text, audio files stored in OSS, and media assets are supported as input. Audio files support only the MP3 or WAV format.
+	//
+	// 	Notice: The length of the input text cannot be less than 5 characters.
 	//
 	// example:
 	//
-	// {"Text": "To be or not to be, that is the question."}
+	// {"Text": "Do you not see the Yellow River\"s waters descending from heaven, rushing to the sea never to return.Do you not see in the bright mirror of the high hall, the sad sight of white hair,Hair turns from black to white in the course of a day."}
 	InputConfig *string `json:"InputConfig,omitempty" xml:"InputConfig,omitempty"`
-	// Specifies the output configuration, including the destination URL for the rendered video.
+	// The output information of the task. You can configure the output address.
 	//
 	// example:
 	//
 	// {"MediaURL":"https://your-bucket.oss-cn-shanghai.aliyuncs.com/xxx.mp4"}
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
-	// The title of the job. The title can be up to 128 bytes in length.
+	// The title of the task. The title can be up to 128 bytes in length.
 	//
 	// example:
 	//
-	// Test title
+	// Test Title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// A user-defined JSON string for passing custom business information, such as environment details or job metadata.
+	// The custom settings of the user. You can pass in customer business information, such as the business environment and task information, in JSON string format.
 	//
 	// example:
 	//

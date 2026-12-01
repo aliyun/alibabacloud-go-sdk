@@ -20,7 +20,7 @@ type iGetPlayInfoResponseBody interface {
 type GetPlayInfoResponseBody struct {
 	// The media asset information.
 	MediaBase *GetPlayInfoResponseBodyMediaBase `json:"MediaBase,omitempty" xml:"MediaBase,omitempty" type:"Struct"`
-	// The audio or video playback information (stream information).
+	// The playback information (stream information) of the audio or video.
 	PlayInfoList []*GetPlayInfoResponseBodyPlayInfoList `json:"PlayInfoList,omitempty" xml:"PlayInfoList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -84,25 +84,25 @@ func (s *GetPlayInfoResponseBody) Validate() error {
 }
 
 type GetPlayInfoResponseBodyMediaBase struct {
-	// The category ID. You can obtain the category ID by using the following methods:
+	// The category ID. You can obtain the category ID by using one of the following methods:
 	//
-	// - Log on to the [IMS console](https://ims.console.aliyun.com) and choose **Media Asset Management*	- > **Category Management*	- to view the category ID.
+	// - Log on to the [IMS console](https://ims.console.aliyun.com) and choose **Media Assets*	- > **Categories*	- to view the category ID.
 	//
-	// - When you create a category by calling the create category operation, the category ID is the value of CateId in the response.
+	// - Call the API operation for creating a category. The category ID is the value of the CateId response parameter.
 	//
-	// - When you query a category by calling the get category operation, the category ID is the value of CateId in the response.
+	// - Call the API operation for querying a category. The category ID is the value of the CateId response parameter.
 	//
 	// example:
 	//
 	// 4220
 	CateId *int64 `json:"CateId,omitempty" xml:"CateId,omitempty"`
-	// The cover URL.
+	// The URL of the cover image.
 	//
 	// example:
 	//
 	// https://***.oss-cn-shanghai.aliyuncs.com/cover/281c64d6-b5fb-4c57-97cd-84da56a8b151_large_cover_url.jpg
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The creation time.
+	// The creation time. The time is in the ISO 8601 format and includes the time zone offset.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type GetPlayInfoResponseBodyMediaBase struct {
 	//
 	// desc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The media asset ID.
+	// The media ID.
 	//
 	// example:
 	//
@@ -124,11 +124,11 @@ type GetPlayInfoResponseBodyMediaBase struct {
 	//
 	// - A maximum of 16 tags are supported.
 	//
-	// - Separate multiple tags with commas (,).
+	// - Separate multiple tags with commas.
 	//
-	// - Each tag can be up to 32 bytes in length.
+	// - Each tag cannot exceed 32 bytes in size.
 	//
-	// - UTF-8 encoding is used.
+	// - The tags are encoded in UTF-8.
 	//
 	// example:
 	//
@@ -136,9 +136,9 @@ type GetPlayInfoResponseBodyMediaBase struct {
 	MediaTags *string `json:"MediaTags,omitempty" xml:"MediaTags,omitempty"`
 	// The media file type. Valid values:
 	//
-	// video: video.
+	// video: Video.
 	//
-	// audio: audio only.
+	// audio: Audio only.
 	//
 	// example:
 	//
@@ -146,13 +146,13 @@ type GetPlayInfoResponseBodyMediaBase struct {
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
 	// The resource status. Valid values:
 	//
-	// - Init: The source file is not ready.
+	// - Init: The initial state. The source file is not ready.
 	//
-	// - Preparing: The source file is being prepared, for example, being uploaded or composed.
+	// - Preparing: The source file is being prepared, such as being uploaded or edited and produced.
 	//
-	// - PrepareFail: The source file failed to be prepared, for example, failed to obtain source file information.
+	// - PrepareFail: The preparation of the source file failed, such as a failure to obtain the source file information.
 	//
-	// - Normal: The source file is ready.
+	// - Normal: The normal state. The source file is ready.
 	//
 	// example:
 	//
@@ -272,7 +272,7 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	//
 	// 20
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The creation time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The creation time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -280,25 +280,25 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	// The definition of the video stream. Valid values:
 	//
-	// - **FD**: low definition.
+	// - **FD**: Smooth.
 	//
-	// - **LD**: standard definition.
+	// - **LD**: Standard definition.
 	//
-	// - **SD**: high definition.
+	// - **SD**: High definition.
 	//
-	// - **HD**: ultra-high definition.
+	// - **HD**: Ultra high definition.
 	//
-	// - **OD**: original quality.
+	// - **OD**: Original definition.
 	//
 	// - **2K**: 2K.
 	//
 	// - **4K**: 4K.
 	//
-	// - **SQ**: standard sound quality.
+	// - **SQ**: Standard audio quality.
 	//
-	// - **HQ**: high sound quality.
+	// - **HQ**: High audio quality.
 	//
-	// - **AUTO**: adaptive bitrate.
+	// - **AUTO**: Adaptive bitrate.
 	//
 	// example:
 	//
@@ -310,11 +310,11 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	//
 	// 9.0464
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// Indicates whether the media stream is encrypted. Valid values:
+	// Specifies whether the media stream is encrypted. Valid values:
 	//
-	// - **0**: not encrypted.
+	// - **0**: No.
 	//
-	// - **1**: encrypted.
+	// - **1**: Yes.
 	//
 	// example:
 	//
@@ -326,7 +326,7 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	//
 	// - **HLSEncryption**: HLS standard encryption.
 	//
-	// > If the encryption type is **AliyunVoDEncryption**, only the Alibaba Cloud Player SDK can be used for playback.
+	// > If the encryption type is **AliyunVoDEncryption**, the media stream can be played only by using the ApsaraVideo Player SDK.
 	//
 	// example:
 	//
@@ -342,7 +342,7 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	//
 	// - If the media file is a video, valid values are **mp4*	- and **m3u8**.
 	//
-	// - If the media file is audio only, the value is **mp3**.
+	// - If the media file is an audio file, the value is **mp3**.
 	//
 	// example:
 	//
@@ -384,7 +384,7 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	//
 	// 36c9d38e70bf43ed9f7f8f48d6356***
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The modification time. The time follows the format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The update time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -392,13 +392,13 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	ModificationTime *string `json:"ModificationTime,omitempty" xml:"ModificationTime,omitempty"`
 	// The Narrowband HD type. Valid values:
 	//
-	// - **0**: normal.
+	// - **0**: Standard.
 	//
 	// - **1.0**: Narrowband HD 1.0.
 	//
 	// - **2.0**: Narrowband HD 2.0.
 	//
-	// This parameter takes effect only when the definition of a Narrowband HD 1.0 built-in transcoding template is configured. For more information, see [Transcoding template configuration - Definition](https://help.aliyun.com/document_detail/52839.html).
+	// This parameter takes effect only when the definition of the built-in transcoding template for Narrowband HD 1.0 is configured. For more information, see [Transcoding template configuration - Definition](https://help.aliyun.com/document_detail/52839.html).
 	//
 	// example:
 	//
@@ -416,23 +416,23 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	//
 	// 418112
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The media stream status. Valid values:
+	// The status of the media stream. Valid values:
 	//
-	// - **Normal**: normal.
+	// - **Normal**: Normal.
 	//
-	// - **Invisible**: invisible.
+	// - **Invisible**: Invisible.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The stream tag that identifies the transcoding processing type.
+	// The stream tag, which is used to identify the transcoding processing type.
 	//
 	// example:
 	//
-	// "{\\"ims.audioServiceType\\": \\"AudioEnhancement\\"}"
+	// "{\"ims.audioServiceType\": \"AudioEnhancement\"}"
 	StreamTags *string `json:"StreamTags,omitempty" xml:"StreamTags,omitempty"`
-	// The media stream type. If the media stream is a video, the value is **video**. If the media stream is audio only, the value is **audio**.
+	// The type of the media stream. If the media stream is a video, the value is **video**. If the media stream is an audio file, the value is **audio**.
 	//
 	// example:
 	//
@@ -440,23 +440,23 @@ type GetPlayInfoResponseBodyPlayInfoList struct {
 	StreamType *string `json:"StreamType,omitempty" xml:"StreamType,omitempty"`
 	// The transcoding templatetype. Valid values:
 	//
-	// - Normal: normal template.
+	// - Normal: Standard template.
 	//
-	// - AudioTranscode: audio transcoding.
+	// - AudioTranscode: Audio transcoding.
 	//
-	// - Remux: encapsulation conversion.
+	// - Remux: Re-encapsulation.
 	//
 	// - NarrowBandV1: Narrowband HD 1.0.
 	//
 	// - NarrowBandV2: Narrowband HD 2.0.
 	//
-	// - UHD: audio and video enhancement (ultra-high definition).
+	// - UHD: Audio and video enhancement (Ultra HD).
 	//
 	// example:
 	//
 	// Normal
 	TransTemplateType *string `json:"TransTemplateType,omitempty" xml:"TransTemplateType,omitempty"`
-	// The watermark ID associated with the current media stream.
+	// The ID of the watermark associated with the current media stream.
 	//
 	// example:
 	//

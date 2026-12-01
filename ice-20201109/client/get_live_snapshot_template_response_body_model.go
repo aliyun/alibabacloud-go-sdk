@@ -30,19 +30,19 @@ type iGetLiveSnapshotTemplateResponseBody interface {
 }
 
 type GetLiveSnapshotTemplateResponseBody struct {
-	// The time when the configuration was modified.
+	// The modification time. The time is in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-02-02T22:22:22Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the template was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2022-02-02T22:22:22Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The naming format of the snapshot captured in overwrite mode.
+	// The snapshot file overwrite format.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetLiveSnapshotTemplateResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The naming format of the snapshot captured in time series mode.
+	// The snapshot file sequence format.
 	//
 	// example:
 	//
@@ -72,19 +72,13 @@ type GetLiveSnapshotTemplateResponseBody struct {
 	//
 	// Template 1
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The interval between two adjacent snapshots.
+	// The snapshot time interval, in seconds.
 	//
 	// example:
 	//
 	// 5
 	TimeInterval *int32 `json:"TimeInterval,omitempty" xml:"TimeInterval,omitempty"`
-	// The type of the template.
-	//
-	// Valid values:
-	//
-	// - system
-	//
-	// - custom
+	// The templatetype.
 	//
 	// example:
 	//

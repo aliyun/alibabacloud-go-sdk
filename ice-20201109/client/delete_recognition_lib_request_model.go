@@ -24,17 +24,17 @@ type iDeleteRecognitionLibRequest interface {
 }
 
 type DeleteRecognitionLibRequest struct {
-	// The type of recognition algorithm. Valid values:
+	// The recognition type. Valid values:
 	//
-	// - landmark
+	// - landmark: custom landmark
 	//
-	// - object
+	// - object: custom object
 	//
-	// - logo
+	// - logo: custom logo
 	//
-	// - face
+	// - face: custom face
 	//
-	// - label
+	// - label: custom label
 	//
 	// This parameter is required.
 	//

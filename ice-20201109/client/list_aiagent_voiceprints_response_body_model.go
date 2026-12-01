@@ -24,13 +24,13 @@ type ListAIAgentVoiceprintsResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of matching voiceprints.
+	// The total number of voiceprints.
 	//
 	// example:
 	//
 	// 2
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// A list of voiceprint objects.
+	// The list of voiceprint information.
 	Voiceprints []*ListAIAgentVoiceprintsResponseBodyVoiceprints `json:"Voiceprints,omitempty" xml:"Voiceprints,omitempty" type:"Repeated"`
 }
 
@@ -83,19 +83,19 @@ func (s *ListAIAgentVoiceprintsResponseBody) Validate() error {
 }
 
 type ListAIAgentVoiceprintsResponseBodyVoiceprints struct {
-	// The time the voiceprint was created. The time is in UTC and formatted according to the ISO 8601 standard.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2025-07-28T10:03:58.000+00:00
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time the voiceprint was last modified. The time is in UTC and formatted according to the ISO 8601 standard.
+	// The modification time.
 	//
 	// example:
 	//
 	// 2025-07-28T10:03:58.000+00:00
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The unique voiceprint ID.
+	// The unique ID for voiceprint recognition.
 	//
 	// example:
 	//

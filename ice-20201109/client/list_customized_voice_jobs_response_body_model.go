@@ -18,7 +18,7 @@ type iListCustomizedVoiceJobsResponseBody interface {
 }
 
 type ListCustomizedVoiceJobsResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *ListCustomizedVoiceJobsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,7 +26,11 @@ type ListCustomizedVoiceJobsResponseBody struct {
 	//
 	// ******3B-0E1A-586A-AC29-742247******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true false
+	// Indicates whether the operation was successful. Valid values:
+	//
+	// - true: Successful.
+	//
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -79,9 +83,9 @@ func (s *ListCustomizedVoiceJobsResponseBody) Validate() error {
 }
 
 type ListCustomizedVoiceJobsResponseBodyData struct {
-	// The queried human voice cloning jobs.
+	// The list of voice cloning tasks.
 	CustomizedVoiceJobList []*ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList `json:"CustomizedVoiceJobList,omitempty" xml:"CustomizedVoiceJobList,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -129,9 +133,7 @@ func (s *ListCustomizedVoiceJobsResponseBodyData) Validate() error {
 }
 
 type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
-	// - The time when the job was created.
-	//
-	// - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the task was created. The time is in UTC.
 	//
 	// example:
 	//
@@ -139,93 +141,93 @@ type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The gender. Valid values:
 	//
-	// - female
+	// - female: Female.
 	//
-	// - male
+	// - male: Male.
 	//
 	// example:
 	//
 	// female
 	Gender *string `json:"Gender,omitempty" xml:"Gender,omitempty"`
-	// The time when the job was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2022-06-27T02:42:28Z
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The ID of the human voice cloning job.
+	// The ID of the voice cloning task.
 	//
 	// example:
 	//
 	// 2245ab99a7fd4116a4fd3f499b7a56c5
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The returned message.
+	// The additional description of the status.
 	//
 	// example:
 	//
-	// Training succeeded
+	// Successful training
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The scenario. Valid values:
 	//
-	// - story
+	// - story: Story.
 	//
-	// - interaction
+	// - interaction: Interaction.
 	//
-	// - navigation
+	// - navigation: Navigation.
 	//
 	// example:
 	//
 	// story
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
-	// The job state. Valid values:
+	// The status of the task. Valid values:
 	//
-	// - Initialization
+	// - Initialization: Initialized.
 	//
-	// - AudioDetecting
+	// - AudioDetecting: Audio detection in progress.
 	//
-	// - PreTraining
+	// - PreTraining: Submitted and pending training.
 	//
-	// - Training
+	// - Training: Training in progress.
 	//
-	// - Success
+	// - Success: Training succeeded.
 	//
-	// - Fail
+	// - Fail: Training failed.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// - The voice type. Valid values:
+	// The voice type. Valid values:
 	//
-	//   - Basic
+	// - Basic: Basic edition.
 	//
-	//   - Standard
+	// - Standard: Standard edition.
 	//
 	// example:
 	//
 	// Standard
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The voice description.
+	// The description of the voice.
 	//
-	// - The description can be up to 256 characters in length.
+	// - The description cannot exceed 256 characters in length.
 	//
 	// example:
 	//
-	// 这是这个声音的描述
+	// This is the description of this voice
 	VoiceDesc *string `json:"VoiceDesc,omitempty" xml:"VoiceDesc,omitempty"`
-	// The voice ID.
+	// The ID of the voice.
 	//
 	// example:
 	//
 	// xiaozhuan
 	VoiceId *string `json:"VoiceId,omitempty" xml:"VoiceId,omitempty"`
-	// The voice name.
+	// The name of the voice, which is typically in Chinese.
 	//
-	// - The name can be up to 32 characters in length.
+	// - The name cannot exceed 32 characters in length.
 	//
 	// example:
 	//
-	// 小专
+	// Small Special
 	VoiceName *string `json:"VoiceName,omitempty" xml:"VoiceName,omitempty"`
 }
 

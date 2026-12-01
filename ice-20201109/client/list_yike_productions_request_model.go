@@ -22,13 +22,13 @@ type iListYikeProductionsRequest interface {
 }
 
 type ListYikeProductionsRequest struct {
-	// The maximum number of results to return.
+	// The maximum number of results.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next page.
+	// The next token.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListYikeProductionsRequest struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 50.
+	// The number of entries to return on each page. Default value: 10. Maximum value: 50.
 	//
 	// example:
 	//

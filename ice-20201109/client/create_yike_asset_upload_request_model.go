@@ -16,7 +16,7 @@ type iCreateYikeAssetUploadRequest interface {
 }
 
 type CreateYikeAssetUploadRequest struct {
-	// The file name extension.
+	// The file extension.
 	//
 	// This parameter is required.
 	//
@@ -24,6 +24,8 @@ type CreateYikeAssetUploadRequest struct {
 	//
 	// mp4
 	FileExt *string `json:"FileExt,omitempty" xml:"FileExt,omitempty"`
+	// The file type. Default value: Media.
+	//
 	// example:
 	//
 	// StoryboardInput

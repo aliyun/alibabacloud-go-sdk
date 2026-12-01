@@ -18,9 +18,9 @@ type iListMediaConvertJobsResponseBody interface {
 }
 
 type ListMediaConvertJobsResponseBody struct {
-	// A list of media convert jobs.
+	// The list of jobs.
 	Jobs []*MediaConvertJobWithoutDetail `json:"Jobs,omitempty" xml:"Jobs,omitempty" type:"Repeated"`
-	// The token to retrieve the next page of results. This value is empty when there are no more results to return.
+	// The read position returned by the current call. An empty value indicates that all data has been read.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ListMediaConvertJobsResponseBody struct {
 	//
 	// ****cdb3e74639973036bc84****
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

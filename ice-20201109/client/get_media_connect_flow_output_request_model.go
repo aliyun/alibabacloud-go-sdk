@@ -16,7 +16,7 @@ type iGetMediaConnectFlowOutputRequest interface {
 }
 
 type GetMediaConnectFlowOutputRequest struct {
-	// The flow ID.
+	// The Flow instance ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetMediaConnectFlowOutputRequest struct {
 	//
 	// 0381f478-7d53-4076-9d5f-27680a6f73e7
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the output that you want to query.
+	// The name of the output.
 	//
 	// This parameter is required.
 	//

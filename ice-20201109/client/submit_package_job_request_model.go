@@ -22,7 +22,7 @@ type iSubmitPackageJobRequest interface {
 }
 
 type SubmitPackageJobRequest struct {
-	// The input of the job.
+	// The inputs for the job.
 	//
 	// This parameter is required.
 	Inputs []*SubmitPackageJobRequestInputs `json:"Inputs,omitempty" xml:"Inputs,omitempty" type:"Repeated"`
@@ -36,9 +36,9 @@ type SubmitPackageJobRequest struct {
 	//
 	// This parameter is required.
 	Output *SubmitPackageJobRequestOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
-	// The scheduling settings.
+	// The scheduling configuration.
 	ScheduleConfig *SubmitPackageJobRequestScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ func (s *SubmitPackageJobRequest) Validate() error {
 }
 
 type SubmitPackageJobRequestInputs struct {
-	// The information about the input stream file.
+	// The packaging playback stream file information.
 	//
 	// This parameter is required.
 	Input *SubmitPackageJobRequestInputsInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
@@ -156,11 +156,11 @@ func (s *SubmitPackageJobRequestInputs) Validate() error {
 }
 
 type SubmitPackageJobRequestInputsInput struct {
-	// The media object.
+	// The media value:
 	//
-	// - If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported.
+	// - If the type is OSS, the input source is a URL that supports the OSS and HTTP protocols.
 	//
-	// - If Type is set to Media, set this parameter to the ID of a media asset.
+	// - If the type is Media, the input source is a media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -168,11 +168,11 @@ type SubmitPackageJobRequestInputsInput struct {
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the media object. Valid values:
+	// The media object type. Valid values:
 	//
-	// - OSS: an Object Storage Service (OSS) object.
+	// - OSS: OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -213,7 +213,15 @@ func (s *SubmitPackageJobRequestInputsInput) Validate() error {
 }
 
 type SubmitPackageJobRequestOutput struct {
-	// The media object. If Type is set to OSS, set this parameter to the URL of an OSS object. Both the OSS and HTTP protocols are supported. If Type is set to Media, set this parameter to the ID of a media asset.
+	// The media value:
+	//
+	//
+	//
+	// - If the type is OSS, the media is a URL that supports the OSS and HTTP protocols.
+	//
+	//
+	//
+	// - If the type is Media, the media is a media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -221,11 +229,11 @@ type SubmitPackageJobRequestOutput struct {
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the media object. Valid values:
+	// The media object type. Valid values:
 	//
-	// - OSS: an OSS object.
+	// - OSS: OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -266,13 +274,13 @@ func (s *SubmitPackageJobRequestOutput) Validate() error {
 }
 
 type SubmitPackageJobRequestScheduleConfig struct {
-	// The ID of the MPS queue to which the job was submitted.
+	// The pipeline ID.
 	//
 	// example:
 	//
 	// e37ebee5d98b4781897f6086e89f9c56
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority.
+	// The job priority. A larger value indicates a higher priority. Valid values: 1 to 10.
 	//
 	// example:
 	//

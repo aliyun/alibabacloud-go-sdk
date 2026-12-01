@@ -16,9 +16,9 @@ type iBatchCreateVodPackagingAssetShrinkRequest interface {
 }
 
 type BatchCreateVodPackagingAssetShrinkRequest struct {
-	// The assets that you want to ingest.
+	// The list of VOD packaging asset configurations.
 	AssetsShrink *string `json:"Assets,omitempty" xml:"Assets,omitempty"`
-	// The name of the packaging group.
+	// The name of the VOD packaging group.
 	//
 	// example:
 	//

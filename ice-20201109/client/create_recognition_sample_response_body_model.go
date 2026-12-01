@@ -16,13 +16,13 @@ type iCreateRecognitionSampleResponseBody interface {
 }
 
 type CreateRecognitionSampleResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the sample.
+	// The ID of the created sample.
 	//
 	// example:
 	//

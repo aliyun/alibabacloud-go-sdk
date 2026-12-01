@@ -14,7 +14,7 @@ type iUpdateAIAgentInstanceResponseBody interface {
 }
 
 type UpdateAIAgentInstanceResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

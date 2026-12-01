@@ -16,7 +16,7 @@ type iGetLivePackageChannelRequest interface {
 }
 
 type GetLivePackageChannelRequest struct {
-	// The channel name.
+	// The name of the channel.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetLivePackageChannelRequest struct {
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// This parameter is required.
 	//

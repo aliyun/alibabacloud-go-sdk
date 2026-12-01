@@ -16,13 +16,13 @@ type iClearAIAgentVoiceprintRequest interface {
 }
 
 type ClearAIAgentVoiceprintRequest struct {
-	// The registration mode. The default is `Explicit`.
+	// The voiceprint registration mode. Default value: Explicit.
 	//
 	// example:
 	//
 	// Explicit
 	RegistrationMode *string `json:"RegistrationMode,omitempty" xml:"RegistrationMode,omitempty"`
-	// The unique identifier of the voiceprint to clear.
+	// The identity identifier used to uniquely identify a voiceprint.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iSubmitMediaInfoJobResponseBody interface {
 }
 
 type SubmitMediaInfoJobResponseBody struct {
-	// The media information job.
+	// MediaInfoJobDTO
 	MediaInfoJob *SubmitMediaInfoJobResponseBodyMediaInfoJob `json:"MediaInfoJob,omitempty" xml:"MediaInfoJob,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,19 +62,19 @@ func (s *SubmitMediaInfoJobResponseBody) Validate() error {
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJob struct {
-	// Indicates whether to process the job asynchronously.
+	// Specifies whether the job is processed asynchronously.
 	//
 	// example:
 	//
 	// true
 	Async *bool `json:"Async,omitempty" xml:"Async,omitempty"`
-	// The time when the job was completed.
+	// The task completion time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The job input.
+	// The task input.
 	Input *SubmitMediaInfoJobResponseBodyMediaInfoJobInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 	// The job ID.
 	//
@@ -82,9 +82,9 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJob struct {
 	//
 	// ab4802364a2e49208c99efab82dfa8e8
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// Details of the media information.
+	// The media information details.
 	MediaInfoProperty *SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoProperty `json:"MediaInfoProperty,omitempty" xml:"MediaInfoProperty,omitempty" type:"Struct"`
-	// The job name.
+	// The task name.
 	//
 	// example:
 	//
@@ -96,39 +96,39 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJob struct {
 	//
 	// 4879B9DE-E4B6-19DC-91F5-9D5F4DCE4168
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The scheduling configuration.
+	// The scheduling information.
 	ScheduleConfig *SubmitMediaInfoJobResponseBodyMediaInfoJobScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
 	// The job status. Valid values:
 	//
-	// - `Init`: Submitted.
+	// - Init: Submitted.
 	//
-	// - `Success`: Successful.
+	// - Success: Succeeded.
 	//
-	// - `Fail`: Failed.
+	// - Fail: Failed.
 	//
 	// example:
 	//
 	// Init
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The job submission details.
+	// The job submission information.
 	//
 	// example:
 	//
 	// {}
 	SubmitResultJson map[string]interface{} `json:"SubmitResultJson,omitempty" xml:"SubmitResultJson,omitempty"`
-	// The time when the job was submitted.
+	// The task submission time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	SubmitTime *string `json:"SubmitTime,omitempty" xml:"SubmitTime,omitempty"`
-	// The source of the job. Valid values:
+	// The job source. Valid values:
 	//
-	// - `API`: The job was submitted by calling an API operation.
+	// - API: API.
 	//
-	// - `WorkFlow`: The job was triggered by a workflow.
+	// - WorkFlow: Workflow.
 	//
-	// - `Console`: The job was submitted in the console.
+	// - Console: Console.
 	//
 	// example:
 	//
@@ -287,21 +287,21 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJob) Validate() error {
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobInput struct {
-	// The value of the media object. This value depends on the `Type` parameter.
+	// The media value.
 	//
-	// - If `Type` is `OSS`, this parameter is the URL of the media file. Both the `oss://` and HTTPS protocols are supported.
+	// - If the type is OSS, the value is a URL. The OSS and HTTP protocols are supported.
 	//
-	// - If `Type` is `Media`, this parameter is the media ID.
+	// - If the type is Media, the value is a media asset ID.
 	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of input media. Valid values:
+	// The media object type. Valid values:
 	//
-	// - `OSS`: An Object Storage Service (OSS) file.
+	// - OSS: OSS file.
 	//
-	// - `Media`: A media ID.
+	// - Media: Media asset ID.
 	//
 	// example:
 	//
@@ -340,11 +340,11 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobInput) Validate() error {
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoProperty struct {
-	// A list of audio stream details.
+	// The audio stream information.
 	AudioStreamInfoList []*SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoList `json:"AudioStreamInfoList,omitempty" xml:"AudioStreamInfoList,omitempty" type:"Repeated"`
-	// Basic information about the file.
+	// The basic file information.
 	FileBasicInfo *SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
-	// A list of video stream details.
+	// The video stream information.
 	VideoStreamInfoList []*SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList `json:"VideoStreamInfoList,omitempty" xml:"VideoStreamInfoList,omitempty" type:"Repeated"`
 }
 
@@ -411,7 +411,7 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoProperty) Validate()
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoList struct {
-	// The bitrate of the stream.
+	// The bitrate.
 	//
 	// example:
 	//
@@ -423,19 +423,19 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoL
 	//
 	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// The number of audio channels.
+	// The number of channels.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The full name of the codec.
+	// The codec long name.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The stream\\"s codec.
+	// The codec name.
 	//
 	// example:
 	//
@@ -453,13 +453,13 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoL
 	//
 	// [15][0][0][0]
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
-	// The time base of the codec.
+	// The codec time base.
 	//
 	// example:
 	//
 	// 1/44100
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration of the stream, in seconds.
+	// The duration, in seconds.
 	//
 	// example:
 	//
@@ -471,7 +471,7 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoL
 	//
 	// 1
 	Index *string `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The stream\\"s language.
+	// The language.
 	//
 	// example:
 	//
@@ -483,19 +483,19 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoL
 	//
 	// fltp
 	SampleFmt *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
-	// The sample rate, in Hz.
+	// The sample rate. Unit: Hz.
 	//
 	// example:
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time of the stream, in seconds.
+	// The start time, in seconds.
 	//
 	// example:
 	//
 	// 1.473556
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The stream\\"s time base.
+	// The time base.
 	//
 	// example:
 	//
@@ -651,13 +651,13 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamI
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo struct {
-	// The video bitrate, in Kbit/s.
+	// The video bitrate.
 	//
 	// example:
 	//
 	// 888.563
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The duration of the video, in seconds.
+	// The video duration.
 	//
 	// example:
 	//
@@ -669,7 +669,7 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo st
 	//
 	// file.m3u8
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file size, in bytes.
+	// The file size.
 	//
 	// example:
 	//
@@ -687,37 +687,37 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo st
 	//
 	// source_file
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The URL of the file.
+	// The file URL.
 	//
 	// example:
 	//
 	// http://bucket.oss-cn-shanghai.aliyuncs.com/path/to/file.m3u8
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The name of the video format.
+	// The video format name.
 	//
 	// example:
 	//
 	// hls,applehttp
 	FormatName *string `json:"FormatName,omitempty" xml:"FormatName,omitempty"`
-	// The height of the video, in pixels.
+	// The height.
 	//
 	// example:
 	//
 	// 478
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The media ID.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// 2b36bd19c13f4145b094c0cad80dbce5
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The region where the file is stored.
+	// The region where the file is located.
 	//
 	// example:
 	//
 	// cn-shanghai
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The width of the video, in pixels.
+	// The width.
 	//
 	// example:
 	//
@@ -852,49 +852,49 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoL
 	//
 	// 25.0
 	AvgFps *string `json:"Avg_fps,omitempty" xml:"Avg_fps,omitempty"`
-	// The bitrate of the stream, in Kbit/s.
+	// The bitrate.
 	//
 	// example:
 	//
 	// 888.563
 	BitRate *string `json:"Bit_rate,omitempty" xml:"Bit_rate,omitempty"`
-	// The full name of the codec.
+	// The codec long name.
 	//
 	// example:
 	//
 	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"Codec_long_name,omitempty" xml:"Codec_long_name,omitempty"`
-	// The stream\\"s codec.
+	// The codec name.
 	//
 	// example:
 	//
 	// h264
 	CodecName *string `json:"Codec_name,omitempty" xml:"Codec_name,omitempty"`
-	// The codec tag.
+	// The codec format tag.
 	//
 	// example:
 	//
 	// 0x001b
 	CodecTag *string `json:"Codec_tag,omitempty" xml:"Codec_tag,omitempty"`
-	// The codec tag string.
+	// The codec format tag string.
 	//
 	// example:
 	//
 	// [27][0][0][0]
 	CodecTagString *string `json:"Codec_tag_string,omitempty" xml:"Codec_tag_string,omitempty"`
-	// The time base of the codec.
+	// The codec time base.
 	//
 	// example:
 	//
 	// 1/50
 	CodecTimeBase *string `json:"Codec_time_base,omitempty" xml:"Codec_time_base,omitempty"`
-	// The display aspect ratio (DAR).
+	// The display aspect ratio.
 	//
 	// example:
 	//
 	// 16:9
 	Dar *string `json:"Dar,omitempty" xml:"Dar,omitempty"`
-	// The duration of the stream, in seconds.
+	// The duration.
 	//
 	// example:
 	//
@@ -906,19 +906,19 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoL
 	//
 	// 25.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// Indicates whether the stream contains B-frames. Valid values:
+	// Specifies whether the video stream contains B-frames. Valid values:
 	//
-	// - `0`: The stream does not contain B-frames.
+	// - 0: No B-frames.
 	//
-	// - `1`: The stream contains one B-frame.
+	// - 1: One B-frame.
 	//
-	// - `2`: The stream contains two or more consecutive B-frames.
+	// - 2: Multiple consecutive B-frames.
 	//
 	// example:
 	//
 	// 2
 	HasBFrames *string `json:"Has_b_frames,omitempty" xml:"Has_b_frames,omitempty"`
-	// The height of the video, in pixels.
+	// The height.
 	//
 	// example:
 	//
@@ -930,13 +930,13 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoL
 	//
 	// 0
 	Index *string `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The stream\\"s language.
+	// The language.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The codec level.
+	// The encoding level.
 	//
 	// example:
 	//
@@ -954,37 +954,37 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoL
 	//
 	// yuv420p
 	PixFmt *string `json:"PixFmt,omitempty" xml:"PixFmt,omitempty"`
-	// The codec profile.
+	// The encoder preset.
 	//
 	// example:
 	//
 	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The rotation angle of the video, in degrees.
+	// The video rotation angle.
 	//
 	// example:
 	//
 	// 0
 	Rotate *string `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
-	// The sample aspect ratio (SAR).
+	// The sample aspect ratio.
 	//
 	// example:
 	//
 	// 478:477
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time of the stream, in seconds.
+	// The start time, in seconds.
 	//
 	// example:
 	//
 	// 1.473556
 	StartTime *string `json:"Start_time,omitempty" xml:"Start_time,omitempty"`
-	// The stream\\"s time base.
+	// The time base.
 	//
 	// example:
 	//
 	// 1/90000
 	TimeBase *string `json:"Time_base,omitempty" xml:"Time_base,omitempty"`
-	// The width of the video, in pixels.
+	// The width.
 	//
 	// example:
 	//
@@ -1218,7 +1218,7 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobScheduleConfig struct {
 	//
 	// e37ebee5d98b4781897f6086e89f9c56
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The job priority. Higher values indicate higher priority. Valid values range from 1 to 10.
+	// The task priority. A larger value indicates a higher priority. Valid values: 1 to 10.
 	//
 	// example:
 	//

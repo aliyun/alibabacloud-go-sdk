@@ -26,7 +26,7 @@ type iListSnapshotJobsRequest interface {
 }
 
 type ListSnapshotJobsRequest struct {
-	// The end of the time range during which the jobs to be queried were created.
+	// The end time for filtering jobs by creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
@@ -38,49 +38,35 @@ type ListSnapshotJobsRequest struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The mark for the next page during continuous paging in a paged query.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
-	// The order that you use to sort the query results.
+	// The sort order. Valid values:
 	//
-	// 1. CreateTimeDesc
+	// 1. CreateTimeAsc
 	//
-	// 2. CreateTimeAsc
-	//
-	// Valid values:
-	//
-	// - CreateTimeDesc: sorts the jobs by creation time in descending order
-	//
-	// - CreateTimeAsc: sorts the jobs by creation time in ascending order.
+	// 2. CreateTimeDesc
 	//
 	// example:
 	//
 	// CreateTimeDesc
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The number of entries per page. Default value: 20. Maximum value: 100.
+	// The number of entries to return on each page. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The beginning of the time range during which the jobs to be queried were created.
+	// The start time for filtering jobs by creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T00:00:00Z
 	StartOfCreateTime *string `json:"StartOfCreateTime,omitempty" xml:"StartOfCreateTime,omitempty"`
-	// The state of the job.
-	//
-	// Valid values:
-	//
-	// - Init: The job is submitted.
-	//
-	// - Success: The job is successful.
-	//
-	// - Fail: The job failed.
+	// The job status.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iDescribeNotifyConfigRequest interface {
 }
 
 type DescribeNotifyConfigRequest struct {
-	// The ID of the AIAgent.
+	// The ID of the agent.
 	//
 	// This parameter is required.
 	//

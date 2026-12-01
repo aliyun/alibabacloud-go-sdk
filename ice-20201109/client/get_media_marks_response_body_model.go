@@ -18,15 +18,13 @@ type iGetMediaMarksResponseBody interface {
 }
 
 type GetMediaMarksResponseBody struct {
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The queried marks.
-	//
-	// - The value is in the JSONArray format.
+	// The list of mark information. The string content must be in JSON array format.
 	//
 	// example:
 	//

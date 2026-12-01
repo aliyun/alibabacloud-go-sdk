@@ -16,9 +16,13 @@ type iQueryIProductionJobRequest interface {
 }
 
 type QueryIProductionJobRequest struct {
-	// A token that ensures request idempotence.
+	// The idempotency parameter.
+	//
+	// example:
+	//
+	// ****12e8864746a0a398****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The intelligent job ID.
+	// The ID of the intelligent job.
 	//
 	// This parameter is required.
 	//

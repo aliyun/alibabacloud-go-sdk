@@ -22,9 +22,9 @@ type iListLiveSnapshotFilesRequest interface {
 }
 
 type ListLiveSnapshotFilesRequest struct {
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The end time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
 	//
-	// - The maximum time range that can be specified is one day.
+	// - The time interval between the end time and the start time cannot exceed one day.
 	//
 	// This parameter is required.
 	//
@@ -40,25 +40,19 @@ type ListLiveSnapshotFilesRequest struct {
 	//
 	// ****a046-263c-3560-978a-fb287782****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The number of results to return each time. Valid values: 1 to 100. Default value: 10.
+	// The number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The sorting order. Default value: asc.
-	//
-	// Valid values:
-	//
-	// - asc: sorts the query results by creation time in ascending order.
-	//
-	// - desc: sorts the query results by creation time in descending order.
+	// The sort order. Default value: asc.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The start time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// This parameter is required.
 	//

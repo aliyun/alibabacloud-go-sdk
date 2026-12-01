@@ -30,29 +30,25 @@ type iSearchMediaByHybridRequest interface {
 }
 
 type SearchMediaByHybridRequest struct {
-	// Custom filters. A JSON string. Supported backing fields include integer field intField1 and string fields strField1 and strField2. Only one matching condition can be applied per field, and filters across different fields are combined with a logical AND relationship.
+	// The custom filter. The value is a JSON string. The supported fields include the integer field intField1 and the string fields strField1 and strField2. You can specify at most one match type for a single field. Filters for different fields are combined by using the AND logical operator.
 	//
-	// - Exact match example: {"intField1":12,"strField1":"abc"}
+	// - Exact match. Example: {"intField1":12,"strField1":"abc"}.
 	//
-	// - Multi-value example: {"intField1":[12,13],"strField1":["abc","cd"]}
+	// - Multi-value match. Example: {"intField1":[12,13],"strField1":["abc","cd"]}.
 	//
-	// - Range example: {"intField1":{"gte":12,"lte":13}}
+	// - Range match. Example: {"intField1":{"gte":12,"lte":13}}.
 	//
 	// example:
 	//
 	// {"intField1":{"gte":12,"lte":13},"strField2":["cd","de"],"strField1":"abc"}
 	CustomFilters *string `json:"CustomFilters,omitempty" xml:"CustomFilters,omitempty"`
-	// The ID of the media asset. If provided, the details of the media asset are returned.
+	// The media asset ID. If specified, the detailed hit information of the media asset is returned.
 	//
 	// example:
 	//
 	// ****c469e944b5a856828dc2****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The type of media assets. Valid values:
-	//
-	// - image
-	//
-	// - video
+	// The media asset type.
 	//
 	// example:
 	//
@@ -64,33 +60,39 @@ type SearchMediaByHybridRequest struct {
 	//
 	// name-1
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
+	//
+	// Valid values:
+	//
+	// - image: Images.
+	//
+	// - video: Videos.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Valid values: 1 to 50. Default value: 10.
+	// The number of entries returned per page. Default value: 10. Maximum value: 50.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the search library
+	// The search library.
 	//
 	// example:
 	//
 	// test-1
 	SearchLibName *string `json:"SearchLibName,omitempty" xml:"SearchLibName,omitempty"`
-	// The natural language search query.
+	// The search content.
 	//
 	// example:
 	//
-	// Two pandas are fighting.
+	// Two pandas are fighting
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// Creation time, in milliseconds UNIX timestamp. gte means greater than or equal to, and lte means less than or equal to.
+	// The creation time. The value is a millisecond timestamp. gte indicates greater than or equal to, and lte indicates less than or equal to.
 	//
-	// - Range example: {"gte":1761205662998,"lte":1771205662998}
+	// - Range match. Example: {"gte":1761205662998,"lte":1771205662998}.
 	//
 	// example:
 	//

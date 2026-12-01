@@ -26,11 +26,11 @@ type SubmitCosyVoiceCustomizedVoiceJobResponseBody struct {
 	//
 	// C0C02296-113C-5838-8FE9-8F3A32998DDC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
-	// - false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -83,13 +83,13 @@ func (s *SubmitCosyVoiceCustomizedVoiceJobResponseBody) Validate() error {
 }
 
 type SubmitCosyVoiceCustomizedVoiceJobResponseBodyData struct {
-	// The ID of the voice cloning task.
+	// The ID of the voice cloning job.
 	//
 	// example:
 	//
 	// bfb786c639894f4d80648792021****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The voice ID.
+	// The ID of the voice.
 	//
 	// example:
 	//

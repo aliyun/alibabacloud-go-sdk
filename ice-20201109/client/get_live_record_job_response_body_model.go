@@ -16,9 +16,9 @@ type iGetLiveRecordJobResponseBody interface {
 }
 
 type GetLiveRecordJobResponseBody struct {
-	// The details of the recording job.
+	// The recording job.
 	RecordJob *GetLiveRecordJobResponseBodyRecordJob `json:"RecordJob,omitempty" xml:"RecordJob,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *GetLiveRecordJobResponseBody) Validate() error {
 }
 
 type GetLiveRecordJobResponseBodyRecordJob struct {
-	// The time when the job was created.
+	// The creation time. The time is in the ISO 8601 format and in UTC (ending with Z).
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -80,7 +80,7 @@ type GetLiveRecordJobResponseBodyRecordJob struct {
 	//
 	// example:
 	//
-	// Live event recording task 1
+	// Live Event Recording Task 1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The callback URL.
 	//
@@ -88,23 +88,15 @@ type GetLiveRecordJobResponseBodyRecordJob struct {
 	//
 	// https://example.com/imsnotify
 	NotifyUrl *string `json:"NotifyUrl,omitempty" xml:"NotifyUrl,omitempty"`
-	// The storage address of the recording.
+	// The recording storage URL.
 	RecordOutput *GetLiveRecordJobResponseBodyRecordJobRecordOutput `json:"RecordOutput,omitempty" xml:"RecordOutput,omitempty" type:"Struct"`
-	// The state of the recording job.
-	//
-	// Valid values:
-	//
-	// - paused: The job is paused.
-	//
-	// - initial: The job is not started.
-	//
-	// - started: The job is in progress.
+	// The status of the recording job.
 	//
 	// example:
 	//
 	// paused
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The URL of the live stream.
+	// The live stream URL.
 	StreamInput *GetLiveRecordJobResponseBodyRecordJobStreamInput `json:"StreamInput,omitempty" xml:"StreamInput,omitempty" type:"Struct"`
 	// The ID of the recording template.
 	//
@@ -230,19 +222,13 @@ type GetLiveRecordJobResponseBodyRecordJobRecordOutput struct {
 	//
 	// imsbucket1
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The endpoint of the storage service.
+	// The storage service endpoint.
 	//
 	// example:
 	//
 	// oss-cn-shanghai.aliyuncs.com
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The type of the storage address.
-	//
-	// Valid values:
-	//
-	// - vod
-	//
-	// - oss
+	// The storage URL type.
 	//
 	// example:
 	//
@@ -290,13 +276,13 @@ func (s *GetLiveRecordJobResponseBodyRecordJobRecordOutput) Validate() error {
 }
 
 type GetLiveRecordJobResponseBodyRecordJobStreamInput struct {
-	// The type of the live stream. The value can only be rtmp.
+	// The live stream type. Currently, only RTMP is supported.
 	//
 	// example:
 	//
 	// rtmp
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The URL of the live stream.
+	// The live stream URL.
 	//
 	// example:
 	//

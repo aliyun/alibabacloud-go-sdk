@@ -20,7 +20,7 @@ type iSubmitMediaInfoJobShrinkRequest interface {
 }
 
 type SubmitMediaInfoJobShrinkRequest struct {
-	// The input for the job.
+	// The task input.
 	//
 	// This parameter is required.
 	//
@@ -28,19 +28,19 @@ type SubmitMediaInfoJobShrinkRequest struct {
 	//
 	// job-name
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The job name.
+	// The task name.
 	//
 	// example:
 	//
 	// job-name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The scheduling settings.
+	// The scheduling parameters.
 	//
 	// example:
 	//
 	// user-data
 	ScheduleConfigShrink *string `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty"`
-	// The custom user data.
+	// The user data.
 	//
 	// example:
 	//

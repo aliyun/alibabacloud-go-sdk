@@ -14,7 +14,7 @@ type iGetVodPackagingConfigurationRequest interface {
 }
 
 type GetVodPackagingConfigurationRequest struct {
-	// The name of the packaging configuration.
+	// The name of the VOD packaging configuration.
 	//
 	// example:
 	//

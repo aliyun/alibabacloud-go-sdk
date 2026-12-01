@@ -26,7 +26,7 @@ type iUpdateMediaLiveChannelRequest interface {
 type UpdateMediaLiveChannelRequest struct {
 	// The audio settings.
 	AudioSettings []*UpdateMediaLiveChannelRequestAudioSettings `json:"AudioSettings,omitempty" xml:"AudioSettings,omitempty" type:"Repeated"`
-	// The ID of the channel.
+	// The channel ID.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type UpdateMediaLiveChannelRequest struct {
 	//
 	// SEGK5KA6KYKAWQQH
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The inputs associated with the channel.
+	// The input attachment settings.
 	//
 	// This parameter is required.
 	InputAttachments []*UpdateMediaLiveChannelRequestInputAttachments `json:"InputAttachments,omitempty" xml:"InputAttachments,omitempty" type:"Repeated"`
-	// The name of the channel. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+	// The channel name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type UpdateMediaLiveChannelRequest struct {
 	//
 	// mych
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output groups.
+	// The output group configuration.
 	//
 	// This parameter is required.
 	OutputGroups []*UpdateMediaLiveChannelRequestOutputGroups `json:"OutputGroups,omitempty" xml:"OutputGroups,omitempty" type:"Repeated"`
@@ -157,43 +157,49 @@ func (s *UpdateMediaLiveChannelRequest) Validate() error {
 }
 
 type UpdateMediaLiveChannelRequestAudioSettings struct {
-	// The audio codec. If it is not specified, the source specification is used. Valid values: aac and libfdk_aac.
+	// The audio codec type. If this parameter is left empty, the value is copy, which means the source codec is used.
+	//
+	// Valid values: aac and libfdk_aac.
 	//
 	// example:
 	//
 	// libfdk_aac
 	AudioCodec *string `json:"AudioCodec,omitempty" xml:"AudioCodec,omitempty"`
-	// The audio encoding settings.
+	// The audio codec settings.
 	AudioCodecSetting *UpdateMediaLiveChannelRequestAudioSettingsAudioCodecSetting `json:"AudioCodecSetting,omitempty" xml:"AudioCodecSetting,omitempty" type:"Struct"`
-	// The name of the audio selector.
+	// The audio selector name.
 	//
 	// example:
 	//
 	// a1
 	AudioSelectorName *string `json:"AudioSelectorName,omitempty" xml:"AudioSelectorName,omitempty"`
-	// Enter a three-letter ISO 639-2 language code. If the audio track selected by the audio selector has a language code, the language code specified in the audio selector is used. If the selected audio track does not have a language code, or if the audio selector cannot find a track that matches its criteria, this language code is used.
+	// The ISO 639-2 language code. The code is 3 characters in length.
+	//
+	// If the output corresponding to the audio track selected by the selector has a language code, the language code of the selector takes precedence. If the audio track selected by the selector does not have a language code or no audio track matches the selector, this language code is used.
 	//
 	// example:
 	//
 	// eng
 	LanguageCode *string `json:"LanguageCode,omitempty" xml:"LanguageCode,omitempty"`
-	// The tag that identifies the language of the RTMP input. It can be referenced by the output. The maximum length is 32 characters. Supported characters:
+	// The language name. This parameter is valid only for RTMP inputs and specifies the Name tag used by the output.
 	//
-	// - Unicode letters
+	// The value can be up to 32 characters in length and supports the following character types:
 	//
-	// - Digits (0-9)
+	// - Unicode letters of various languages: including Latin letters (such as English and French), Chinese, Arabic, and letters of other languages.
 	//
-	// - Underscore (_)
+	// - Digits: 0 to 9.
 	//
-	// - Hyphen (-)
+	// - Underscores (_)
 	//
-	// - Space (a space cannot be at the beginning or end)
+	// - Hyphens (-)
+	//
+	// - Spaces: spaces can appear in the middle of the value, but not at the beginning or end.
 	//
 	// example:
 	//
 	// English
 	LanguageName *string `json:"LanguageName,omitempty" xml:"LanguageName,omitempty"`
-	// The name of the audio settings. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+	// The audio setting name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -281,7 +287,11 @@ type UpdateMediaLiveChannelRequestAudioSettingsAudioCodecSetting struct {
 	//
 	// 200000
 	Bitrate *int32 `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The audio codec profile. When AudioCodec is set to aac, AAC-LOW and AAC-MAIN are supported. When AudioCodec is set to libfdk_aac, AAC-LOW, AAC-HE, and AAC-HEV2 are supported.
+	// The audio codec profile.
+	//
+	// When the codec is aac, valid values are AAC-LOW and AAC-MAIN.
+	//
+	// When the codec is libfdk_aac, valid values are AAC-LOW, AAC-HE, and AAC-HEV2.
 	//
 	// example:
 	//
@@ -335,9 +345,9 @@ func (s *UpdateMediaLiveChannelRequestAudioSettingsAudioCodecSetting) Validate()
 }
 
 type UpdateMediaLiveChannelRequestInputAttachments struct {
-	// The audio selectors.
+	// The audio selector list.
 	AudioSelectors []*UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectors `json:"AudioSelectors,omitempty" xml:"AudioSelectors,omitempty" type:"Repeated"`
-	// The ID of the associated input.
+	// The ID of the attached input.
 	//
 	// This parameter is required.
 	//
@@ -345,17 +355,19 @@ type UpdateMediaLiveChannelRequestInputAttachments struct {
 	//
 	// myinput
 	InputId *string `json:"InputId,omitempty" xml:"InputId,omitempty"`
-	// The tag that identifies the language of the RTMP input. It can be referenced by the output. The maximum length is 32 characters. Supported characters:
+	// The language name. This parameter is valid only for RTMP inputs and specifies the Name tag used by the output.
 	//
-	// - Unicode letters
+	// The value can be up to 32 characters in length and supports the following character types:
 	//
-	// - Digits (0-9)
+	// - Unicode letters of various languages: including Latin letters (such as English and French), Chinese, Arabic, and letters of other languages.
 	//
-	// - Underscore (_)
+	// - Digits: 0 to 9.
 	//
-	// - Hyphen (-)
+	// - Underscores (_)
 	//
-	// - Space (a space cannot be at the beginning or end)
+	// - Hyphens (-)
+	//
+	// - Spaces: spaces can appear in the middle of the value, but not at the beginning or end.
 	//
 	// example:
 	//
@@ -412,13 +424,13 @@ func (s *UpdateMediaLiveChannelRequestInputAttachments) Validate() error {
 }
 
 type UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectors struct {
-	// The audio language selection.
+	// The language selector.
 	AudioLanguageSelection *UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioLanguageSelection `json:"AudioLanguageSelection,omitempty" xml:"AudioLanguageSelection,omitempty" type:"Struct"`
-	// The audio PID selection.
+	// The PID selector.
 	AudioPidSelection *UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioPidSelection `json:"AudioPidSelection,omitempty" xml:"AudioPidSelection,omitempty" type:"Struct"`
-	// The audio track selection.
+	// The track selector.
 	AudioTrackSelection []*UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioTrackSelection `json:"AudioTrackSelection,omitempty" xml:"AudioTrackSelection,omitempty" type:"Repeated"`
-	// The name of the audio selector. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+	// The audio selector name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -496,7 +508,7 @@ func (s *UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectors) Validate()
 }
 
 type UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioLanguageSelection struct {
-	// Enter a three-letter ISO 639-2 language code from within an audio source.
+	// The ISO 639-2 language code. The code is 3 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -528,7 +540,7 @@ func (s *UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioLanguag
 }
 
 type UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioPidSelection struct {
-	// Enter a specific PID from within a source.
+	// The PID of the input source stream.
 	//
 	// This parameter is required.
 	//
@@ -560,7 +572,7 @@ func (s *UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioPidSele
 }
 
 type UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioTrackSelection struct {
-	// Specify one or more audio tracks from within a source using Track ID.
+	// The track ID of the input source stream. The value starts from 1.
 	//
 	// This parameter is required.
 	//
@@ -592,9 +604,9 @@ func (s *UpdateMediaLiveChannelRequestInputAttachmentsAudioSelectorsAudioTrackSe
 }
 
 type UpdateMediaLiveChannelRequestOutputGroups struct {
-	// The MediaPackage destination.
+	// The output group settings when the output group type is MediaPackage.
 	MediaPackageGroupSetting *UpdateMediaLiveChannelRequestOutputGroupsMediaPackageGroupSetting `json:"MediaPackageGroupSetting,omitempty" xml:"MediaPackageGroupSetting,omitempty" type:"Struct"`
-	// The name of the output group. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+	// The output group name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -602,11 +614,11 @@ type UpdateMediaLiveChannelRequestOutputGroups struct {
 	//
 	// group1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The outputs in the output group.
+	// The output list settings.
 	//
 	// This parameter is required.
 	Outputs []*UpdateMediaLiveChannelRequestOutputGroupsOutputs `json:"Outputs,omitempty" xml:"Outputs,omitempty" type:"Repeated"`
-	// The output group type. Only MediaPackage is supported.
+	// The output group type. Currently, only MediaPackage is supported.
 	//
 	// This parameter is required.
 	//
@@ -679,7 +691,7 @@ func (s *UpdateMediaLiveChannelRequestOutputGroups) Validate() error {
 }
 
 type UpdateMediaLiveChannelRequestOutputGroupsMediaPackageGroupSetting struct {
-	// ChannelName in MediaPackage.
+	// The ChannelName of the referenced MediaPackage.
 	//
 	// This parameter is required.
 	//
@@ -687,7 +699,7 @@ type UpdateMediaLiveChannelRequestOutputGroupsMediaPackageGroupSetting struct {
 	//
 	// myPackageChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// GroupName in MediaPackage.
+	// The GroupName of the referenced MediaPackage.
 	//
 	// This parameter is required.
 	//
@@ -728,23 +740,23 @@ func (s *UpdateMediaLiveChannelRequestOutputGroupsMediaPackageGroupSetting) Vali
 }
 
 type UpdateMediaLiveChannelRequestOutputGroupsOutputs struct {
-	// The referenced AudioSettings.
+	// The list of referenced audio setting names.
 	AudioSettingNames []*string `json:"AudioSettingNames,omitempty" xml:"AudioSettingNames,omitempty" type:"Repeated"`
-	// The settings of the output delivered to MediaPackage.
+	// The output settings when the output group type is MediaPackage.
 	MediaPackageOutputSetting *UpdateMediaLiveChannelRequestOutputGroupsOutputsMediaPackageOutputSetting `json:"MediaPackageOutputSetting,omitempty" xml:"MediaPackageOutputSetting,omitempty" type:"Struct"`
 	// The media type of the output. Valid values:
 	//
-	// - 0: Audio and Video
+	// - 0: audio and video.
 	//
-	// - 1: Audio If you set the value to 1, you cannot reference VideoSettings.
+	// - 1: audio only. If this value is set, you cannot reference video settings.
 	//
-	// - 2: Video. If you set the value to 2, you cannot reference AudioSettings.
+	// - 2: video only. If this value is set, you cannot reference audio settings.
 	//
 	// example:
 	//
 	// 0
 	MediaType *int32 `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The name of the output. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+	// The output name. The name can contain letters, digits, hyphens (-), and underscores (_). The name can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -752,7 +764,7 @@ type UpdateMediaLiveChannelRequestOutputGroupsOutputs struct {
 	//
 	// output1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The name of the referenced VideoSettings.
+	// The name of the referenced video setting.
 	//
 	// example:
 	//
@@ -823,13 +835,13 @@ func (s *UpdateMediaLiveChannelRequestOutputGroupsOutputs) Validate() error {
 }
 
 type UpdateMediaLiveChannelRequestOutputGroupsOutputsMediaPackageOutputSetting struct {
-	// The manifest audio group ID. To associate several audio tracks into one group, assign the same audio group ID. Viewers can select a track as needed. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 40 characters in length.
+	// The manifest audio group ID settings. By specifying AudioGroupId, you can group multiple audio tracks into the same group to facilitate track selection during playback. The ID can contain letters, digits, hyphens (-), and underscores (_). The ID can be up to 40 characters in length.
 	//
 	// example:
 	//
 	// audiogroup
 	AudioGroupId *string `json:"AudioGroupId,omitempty" xml:"AudioGroupId,omitempty"`
-	// The manifest name modifier. The child manifests include this modifier in their M3U8 file names. Letters, digits, hyphens (-), and underscores (_) are supported. The maximum length is 40 characters.
+	// The manifest suffix, which is generally used for naming child m3u8 files. The suffix can contain letters, digits, hyphens (-), and underscores (_). The suffix can be up to 40 characters in length.
 	//
 	// example:
 	//
@@ -868,19 +880,19 @@ func (s *UpdateMediaLiveChannelRequestOutputGroupsOutputsMediaPackageOutputSetti
 }
 
 type UpdateMediaLiveChannelRequestVideoSettings struct {
-	// The height of the output. If you set it to 0 or leave it empty, the height automatically adapts to the specified width to maintain the original aspect ratio.
+	// The height of the video resolution. If you do not specify this parameter or set it to 0, the height is automatically scaled based on the width.
 	//
 	// Valid values:
 	//
-	// - For regular transcoding, the larger dimension cannot exceed 3840 px, and the smaller one cannot exceed 2160 px.
+	// - For standard transcoding: max(Width, Height) < 3840 and min(Width, Height) < 2160.
 	//
-	// - For Narrowband HD™ transcoding, the larger dimension cannot exceed 1920 px, and the smaller one cannot exceed 1080 px.
+	// - For Narrowband HD transcoding: max(Width, Height) < 1920 and min(Width, Height) < 1080.
 	//
 	// example:
 	//
 	// 720
 	Height *int32 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The name of the video settings. Letters, digits, hyphens (-), and underscores (_) are supported. It can be up to 64 characters in length.
+	// The name of the video setting. The name can contain letters, digits, hyphens (-), and underscores (_). It can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -894,27 +906,27 @@ type UpdateMediaLiveChannelRequestVideoSettings struct {
 	//
 	// H264
 	VideoCodec *string `json:"VideoCodec,omitempty" xml:"VideoCodec,omitempty"`
-	// The video encoding settings.
+	// The video codec settings.
 	VideoCodecSetting *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSetting `json:"VideoCodecSetting,omitempty" xml:"VideoCodecSetting,omitempty" type:"Struct"`
 	// The video transcoding method. Valid values:
 	//
-	// - NORMAL: regular transcoding
+	// - NORMAL: standard transcoding.
 	//
-	// - NBHD: Narrowband HD™ transcoding
+	// - NBHD: Narrowband HD transcoding.
 	//
-	// If not specified, regular transcoding is used by default.
+	// Default value: NORMAL.
 	//
 	// example:
 	//
 	// NORMAL
 	VideoCodecType *string `json:"VideoCodecType,omitempty" xml:"VideoCodecType,omitempty"`
-	// The width of the output. If you set it to 0 or leave it empty, the width automatically adapts to the specified height to maintain the original aspect ratio.
+	// The width of the video resolution. If you do not specify this parameter or set it to 0, the width is automatically scaled based on the height.
 	//
 	// Valid values:
 	//
-	// - For regular transcoding, the larger dimension cannot exceed 3840 px, and the smaller one cannot exceed 2160 px.
+	// - For standard transcoding: max(Width, Height) < 3840 and min(Width, Height) < 2160.
 	//
-	// - For Narrowband HD™ transcoding, the larger dimension cannot exceed 1920 px, and the smaller one cannot exceed 1080 px.
+	// - For Narrowband HD transcoding: max(Width, Height) < 1920 and min(Width, Height) < 1080.
 	//
 	// example:
 	//
@@ -994,13 +1006,13 @@ func (s *UpdateMediaLiveChannelRequestVideoSettings) Validate() error {
 }
 
 type UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSetting struct {
-	// The video encoding settings.
+	// The video codec detail settings.
 	CodecDetail *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingCodecDetail `json:"CodecDetail,omitempty" xml:"CodecDetail,omitempty" type:"Struct"`
-	// The frame rate. If it is not specified, the source specification is used.
+	// The video frame rate settings. If you do not specify this parameter, the frame rate settings of the source video are used.
 	Framerate *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingFramerate `json:"Framerate,omitempty" xml:"Framerate,omitempty" type:"Struct"`
-	// The GOP setting. If it is not specified, the source specification is used.
+	// The video group of pictures (GOP) settings. If you do not specify this parameter, the GOP settings of the source video are used.
 	Gop *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingGop `json:"Gop,omitempty" xml:"Gop,omitempty" type:"Struct"`
-	// The video encoding rate. If it is not specified, the source specification is used.
+	// The video encoding rate settings. If you do not specify this parameter, the rate settings of the source video are used.
 	Rate *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingRate `json:"Rate,omitempty" xml:"Rate,omitempty" type:"Struct"`
 }
 
@@ -1073,13 +1085,13 @@ func (s *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSetting) Validate()
 }
 
 type UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingCodecDetail struct {
-	// The video encoding level. It is not supported yet.
+	// The video encoding level. This parameter is not supported.
 	//
 	// example:
 	//
 	// H264_LEVEL_AUTO
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The H.264 profile. Valid values: BASELINE, HIGH, and MAIN. Default value: MAIN. The parameter takes effect only when the codec is H.264.
+	// The H.264 encoding profile. Valid values: BASELINE, HIGH, and MAIN. Default value: MAIN. This parameter takes effect only when the H.264 encoder is used.
 	//
 	// example:
 	//
@@ -1118,19 +1130,19 @@ func (s *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingCodecDetail)
 }
 
 type UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingFramerate struct {
-	// The frame rate mode. Valid values: SPECIFIED (fixed frame rate) and FROM_SOURCE (use source specification).
+	// The frame rate setting mode. Valid values: SPECIFIED (fixed frame rate) and FROM_SOURCE (same as the source video).
 	//
 	// example:
 	//
 	// SPECIFIED
 	FramerateControl *string `json:"FramerateControl,omitempty" xml:"FramerateControl,omitempty"`
-	// The denominator of the fixed frame rate. The parameter is required when FramerateControl is set to SPECIFIED. Valid values: 1 to 60. The numerator must be divisible by the denominator.
+	// The denominator of the fixed frame rate. This parameter is required when the frame rate setting mode is set to SPECIFIED. Valid values: 1 to 60. The value must be divisible by the numerator.
 	//
 	// example:
 	//
 	// 1
 	FramerateDenominator *int32 `json:"FramerateDenominator,omitempty" xml:"FramerateDenominator,omitempty"`
-	// The numerator of the fixed frame rate. The parameter is required when FramerateControl is set to SPECIFIED. Valid values: 1 to 60. The numerator must be divisible by the denominator.
+	// The numerator of the fixed frame rate. This parameter is required when the frame rate setting mode is set to SPECIFIED. Valid values: 1 to 60. The denominator must be divisible by the numerator.
 	//
 	// example:
 	//
@@ -1178,19 +1190,19 @@ func (s *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingFramerate) V
 }
 
 type UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingGop struct {
-	// The number of B frames. Valid values: 1 to 3.
+	// The number of B-frames. Valid values: 1 to 3.
 	//
 	// example:
 	//
 	// 3
 	BframesNum *int32 `json:"BframesNum,omitempty" xml:"BframesNum,omitempty"`
-	// The GOP size. When GopSizeUnits is set to SECONDS, the value range is from 1 to 20. When GopSizeUnits is set to FRAMES, the value range is from 1 to 3000.
+	// The size of the video GOP. If the length unit is SECONDS, valid values are 1 to 20. If the length unit is FRAMES, valid values are 1 to 3000.
 	//
 	// example:
 	//
 	// 90
 	GopSize *int32 `json:"GopSize,omitempty" xml:"GopSize,omitempty"`
-	// The GOP size unit. Valid values: FRAMES and SECONDS.
+	// The unit of the video GOP length. Valid values: FRAMES (frames) and SECONDS (seconds).
 	//
 	// example:
 	//
@@ -1238,25 +1250,25 @@ func (s *UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingGop) Validat
 }
 
 type UpdateMediaLiveChannelRequestVideoSettingsVideoCodecSettingRate struct {
-	// The video bitrate. Unit: bit/s. If you set it to 0 or leave it empty, the source specification is used. Valid values: 50000 to 6000000. The value must be divisible by 1000.
+	// The video bitrate. Unit: bit/s. If you do not specify this parameter or set it to 0, the bitrate of the source video is used. Valid values: 50000 to 6000000. The value must be a multiple of 1000.
 	//
 	// example:
 	//
 	// 2500000
 	Bitrate *int32 `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The video buffer size. Unit: bit/s. Valid values: 100000 to 6000000. The value must be divisible by 1000.
+	// The buffer size for video encoding. Unit: bit/s. Valid values: 100000 to 6000000. The value must be a multiple of 1000.
 	//
 	// example:
 	//
 	// 6000000
 	BufferSize *int32 `json:"BufferSize,omitempty" xml:"BufferSize,omitempty"`
-	// The maximum bitrate. Unit: bit/s. Valid values: 100000 to 6000000. The value must be divisible by 1000.
+	// The maximum bitrate for video encoding. Unit: bit/s. Valid values: 100000 to 6000000. The value must be a multiple of 1000.
 	//
 	// example:
 	//
 	// 6000000
 	MaxBitrate *int32 `json:"MaxBitrate,omitempty" xml:"MaxBitrate,omitempty"`
-	// The bitrate control mode. Valid values: CBR, ABR, and VBR.
+	// The rate control mode for video encoding. Valid values: CBR, ABR, and VBR.
 	//
 	// example:
 	//

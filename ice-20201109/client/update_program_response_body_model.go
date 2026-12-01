@@ -16,9 +16,9 @@ type iUpdateProgramResponseBody interface {
 }
 
 type UpdateProgramResponseBody struct {
-	// The information about the program.
+	// The program information.
 	Program *ChannelAssemblyProgram `json:"Program,omitempty" xml:"Program,omitempty"`
-	// **Request ID**
+	// **The request ID.**
 	//
 	// example:
 	//

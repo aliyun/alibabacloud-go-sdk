@@ -26,7 +26,7 @@ type iCreateLivePackageChannelRequest interface {
 }
 
 type CreateLivePackageChannelRequest struct {
-	// The channel name. The name can contain only uppercase and lowercase letters, digits, hyphens, and underscores. The name must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+
+	// The name of the channel. The name can contain only uppercase and lowercase letters, digits, hyphens, and underscores. It must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+.
 	//
 	// This parameter is required.
 	//
@@ -34,19 +34,19 @@ type CreateLivePackageChannelRequest struct {
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The idempotency token.
+	// The client token used to ensure request idempotence.
 	//
 	// example:
 	//
 	// ****12e8864746a0a398****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The description. The description can be up to 1000 characters in length.
+	// The description of the channel. It can be up to 1,000 characters in length.
 	//
 	// example:
 	//
-	// This is a test channel.
+	// This is a test channel
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The channel group name. The name can contain only uppercase and lowercase letters, digits, hyphens, and underscores. The name must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+
+	// The name of the channel group. The name can contain only uppercase and lowercase letters, digits, hyphens, and underscores. It must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type CreateLivePackageChannelRequest struct {
 	//
 	// channel-group-1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The input protocol. Currently, only HLS is supported.
+	// The ingest protocol. Valid values: HLS, HLS_CMAF, and SRT_RTMP. If you select SRT_RTMP, you must output the stream to this MediaPackage channel through MediaLive.
 	//
 	// This parameter is required.
 	//
@@ -62,13 +62,13 @@ type CreateLivePackageChannelRequest struct {
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of m3u8 segments for the input stream. Valid values: 2 to 100.
+	// The number of m3u8 segments for the ingest stream. Valid values: 2 to 100. This parameter is required when the ingest protocol is HLS or HLS_CMAF.
 	//
 	// example:
 	//
 	// 3
 	SegmentCount *int32 `json:"SegmentCount,omitempty" xml:"SegmentCount,omitempty"`
-	// The segment duration of the input stream, in seconds. Valid values: 1 to 30.
+	// The segment duration for the ingest stream. Valid values: 1 to 30. This parameter is required when the ingest protocol is HLS or HLS_CMAF.
 	//
 	// example:
 	//

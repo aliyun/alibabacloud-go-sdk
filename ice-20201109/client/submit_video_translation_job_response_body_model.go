@@ -18,7 +18,7 @@ type iSubmitVideoTranslationJobResponseBody interface {
 }
 
 type SubmitVideoTranslationJobResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *SubmitVideoTranslationJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,13 +26,11 @@ type SubmitVideoTranslationJobResponseBody struct {
 	//
 	// ******3B-0E1A-586A-AC29-742247******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the call was successful. Valid values:
 	//
-	// Valid values:
+	// - true: Successful.
 	//
-	// - true: The request was successful.
-	//
-	// - false: The request failed.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -85,7 +83,7 @@ func (s *SubmitVideoTranslationJobResponseBody) Validate() error {
 }
 
 type SubmitVideoTranslationJobResponseBodyData struct {
-	// The video translation job ID.
+	// The ID of the video translation task.
 	//
 	// example:
 	//

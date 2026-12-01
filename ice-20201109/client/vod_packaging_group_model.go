@@ -24,12 +24,42 @@ type iVodPackagingGroup interface {
 }
 
 type VodPackagingGroup struct {
-	ApproximateAssetCount *int64  `json:"ApproximateAssetCount,omitempty" xml:"ApproximateAssetCount,omitempty"`
-	ConfigurationCount    *int64  `json:"ConfigurationCount,omitempty" xml:"ConfigurationCount,omitempty"`
-	CreateTime            *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	Description           *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	DomainName            *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	GroupName             *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	// The approximate number of packaged assets in the packaging group. This value cannot be used as a strict real-time count.
+	//
+	// example:
+	//
+	// 1
+	ApproximateAssetCount *int64 `json:"ApproximateAssetCount,omitempty" xml:"ApproximateAssetCount,omitempty"`
+	// The number of packaging configurations in the packaging group.
+	//
+	// example:
+	//
+	// 1
+	ConfigurationCount *int64 `json:"ConfigurationCount,omitempty" xml:"ConfigurationCount,omitempty"`
+	// The creation time of the packaging group. This value is returned by the service.
+	//
+	// example:
+	//
+	// 2024-11-21T06:45:32Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The description of the packaging group.
+	//
+	// example:
+	//
+	// Course video VOD packaging group
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The playback domain name of the packaging group. All VOD packaged assets in the same packaging group share the same domain name.
+	//
+	// example:
+	//
+	// vod.example.com
+	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The name of the packaging group. It is unique per user, up to 128 characters in length, and matches the format [A-Za-z0-9_-]+.
+	//
+	// example:
+	//
+	// example-group
+	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 }
 
 func (s VodPackagingGroup) String() string {

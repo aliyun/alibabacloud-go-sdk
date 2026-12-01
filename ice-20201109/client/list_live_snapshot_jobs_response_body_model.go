@@ -32,7 +32,7 @@ type ListLiveSnapshotJobsResponseBody struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of jobs to return per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type ListLiveSnapshotJobsResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sort order for the job list. For example, "desc" indicates descending order.
+	// The sort order.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The total number of jobs found.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListLiveSnapshotJobsResponseBody) Validate() error {
 }
 
 type ListLiveSnapshotJobsResponseBodyJobList struct {
-	// The creation time of the job.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard.
 	//
 	// example:
 	//
@@ -150,9 +150,9 @@ type ListLiveSnapshotJobsResponseBodyJobList struct {
 	//
 	// example:
 	//
-	// Screenshot task1
+	// Snapshot job 1
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
-	// Details of the snapshot output.
+	// The output information.
 	SnapshotOutput *ListLiveSnapshotJobsResponseBodyJobListSnapshotOutput `json:"SnapshotOutput,omitempty" xml:"SnapshotOutput,omitempty" type:"Struct"`
 	// The job status.
 	//
@@ -172,7 +172,7 @@ type ListLiveSnapshotJobsResponseBodyJobList struct {
 	//
 	// Template 1
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The interval between snapshots, in seconds.
+	// The snapshot interval. Unit: seconds.
 	//
 	// example:
 	//
@@ -270,19 +270,19 @@ func (s *ListLiveSnapshotJobsResponseBodyJobList) Validate() error {
 }
 
 type ListLiveSnapshotJobsResponseBodyJobListSnapshotOutput struct {
-	// The name of the OSS Bucket.
+	// The output bucket. If the storage type is OSS, the OSS bucket name is returned.
 	//
 	// example:
 	//
 	// testbucket
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The domain name of the OSS endpoint.
+	// The output endpoint. If the storage type is OSS, the OSS domain name is returned.
 	//
 	// example:
 	//
 	// oss-cn-shanghai.aliyuncs.com
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The storage type. Only Object Storage Service (OSS) is supported.
+	// The storage type. Only OSS is supported.
 	//
 	// example:
 	//

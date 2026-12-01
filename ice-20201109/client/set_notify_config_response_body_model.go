@@ -14,7 +14,7 @@ type iSetNotifyConfigResponseBody interface {
 }
 
 type SetNotifyConfigResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

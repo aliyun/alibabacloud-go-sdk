@@ -46,7 +46,7 @@ type GetLiveSnapshotJobResponseBody struct {
 	//
 	// http://www.aliyun.com/snapshot/callback
 	CallbackUrl *string `json:"CallbackUrl,omitempty" xml:"CallbackUrl,omitempty"`
-	// The time when the file was created.
+	// The creation time. The time is in ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -58,19 +58,19 @@ type GetLiveSnapshotJobResponseBody struct {
 	//
 	// ****a046-263c-3560-978a-fb287782****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The name of the job.
+	// The job name.
 	//
 	// example:
 	//
-	// Screenshot task 1
+	// Snapshot job 1
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
-	// The time when the file was last modified.
+	// The last modified time.
 	//
 	// example:
 	//
 	// 2022-02-02T22:22:22Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The naming format of the snapshot captured in overwrite mode.
+	// The overwrite snapshot format.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type GetLiveSnapshotJobResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The naming format of the snapshot captured in time series mode.
+	// The sequence snapshot format.
 	//
 	// example:
 	//
@@ -90,15 +90,7 @@ type GetLiveSnapshotJobResponseBody struct {
 	SequenceFormat *string `json:"SequenceFormat,omitempty" xml:"SequenceFormat,omitempty"`
 	// The output information.
 	SnapshotOutput *GetLiveSnapshotJobResponseBodySnapshotOutput `json:"SnapshotOutput,omitempty" xml:"SnapshotOutput,omitempty" type:"Struct"`
-	// The state of the job.
-	//
-	// Valid values:
-	//
-	// - init: The job is not started.
-	//
-	// - paused: The job is paused.
-	//
-	// - started: The job is in progress.
+	// The job status.
 	//
 	// example:
 	//
@@ -112,13 +104,13 @@ type GetLiveSnapshotJobResponseBody struct {
 	//
 	// ****a046-263c-3560-978a-fb287666****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The name of the template.
+	// The template name.
 	//
 	// example:
 	//
 	// Template 1
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The interval between two adjacent snapshots.
+	// The snapshot interval. Unit: seconds.
 	//
 	// example:
 	//
@@ -275,19 +267,19 @@ func (s *GetLiveSnapshotJobResponseBody) Validate() error {
 }
 
 type GetLiveSnapshotJobResponseBodySnapshotOutput struct {
-	// The bucket of the output endpoint. If the storage type is set to oss, the OSS bucket is returned.
+	// The bucket of the output endpoint. The OSS bucket is returned when the type is oss.
 	//
 	// example:
 	//
 	// testbucket
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The output endpoint. If the storage type is set to oss, the Object Storage Service (OSS) domain name is returned.
+	// The output endpoint. The OSS domain name is returned when the type is oss.
 	//
 	// example:
 	//
 	// oss-cn-shanghai.aliyuncs.com
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The storage type. The value can only be oss.
+	// The storage type. Currently, only OSS is supported.
 	//
 	// example:
 	//
@@ -335,13 +327,13 @@ func (s *GetLiveSnapshotJobResponseBodySnapshotOutput) Validate() error {
 }
 
 type GetLiveSnapshotJobResponseBodyStreamInput struct {
-	// The type of the input stream. The value can only be rtmp.
+	// The input type. Currently, only RTMP is supported.
 	//
 	// example:
 	//
 	// rtmp
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The URL of the input stream.
+	// The input URL.
 	//
 	// example:
 	//

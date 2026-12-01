@@ -16,13 +16,13 @@ type iStopAIWorkflowTaskResponseBody interface {
 }
 
 type StopAIWorkflowTaskResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the workflow task.
+	// The ID of the intelligent workflow task.
 	//
 	// example:
 	//

@@ -22,27 +22,27 @@ type iListAlertsResponseBody interface {
 }
 
 type ListAlertsResponseBody struct {
-	// The alerts.
+	// The alert list.
 	Alerts []*ListAlertsResponseBodyAlerts `json:"Alerts,omitempty" xml:"Alerts,omitempty" type:"Repeated"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Valid values: 1 to 100.
+	// The number of entries per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// **Request ID**
+	// **The request ID.**
 	//
 	// example:
 	//
 	// xxx-xxxx-xxxxx-xxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the conditions.
 	//
 	// example:
 	//
@@ -117,15 +117,17 @@ func (s *ListAlertsResponseBody) Validate() error {
 }
 
 type ListAlertsResponseBodyAlerts struct {
-	// The alert type.
+	// The category. Valid values:
+	//
+	// - Scheduling Error: An error occurred while building the schedule.
+	//
+	// - PlayBack Warning: An exception occurred while pulling the address when adding a source.
+	//
+	// - info: Information.
 	//
 	// example:
 	//
-	// Scheduling Error: An error occurred when building the schedule.
-	//
-	// PlayBack Warning: Address pull exception when adding source.
-	//
-	// info: Information.
+	// Scheduling Error
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The error code.
 	//
@@ -133,13 +135,13 @@ type ListAlertsResponseBodyAlerts struct {
 	//
 	// ScheduleError
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the alert was received in UTC.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2024-07-16T10:03Z
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the alert was modified in UTC.
+	// The modification time.
 	//
 	// example:
 	//
@@ -151,13 +153,13 @@ type ListAlertsResponseBodyAlerts struct {
 	//
 	// xxxxx
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ARN of the related resource.
+	// The ARNs of related resources.
 	//
 	// example:
 	//
 	// acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
 	RelatedResourceArns *string `json:"RelatedResourceArns,omitempty" xml:"RelatedResourceArns,omitempty"`
-	// The ARN of the resource.
+	// The resource ARN.
 	//
 	// example:
 	//

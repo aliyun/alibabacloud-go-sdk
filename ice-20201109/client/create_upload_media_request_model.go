@@ -50,7 +50,7 @@ type CreateUploadMediaRequest struct {
 	//
 	// example:
 	//
-	// {\\"Type\\":\\"video\\",\\"Name\\":\\"test\\",\\"Size\\":108078336,\\"Ext\\":\\"mp4\\"}
+	// {\"Type\":\"video\",\"Name\":\"test\",\"Size\":108078336,\"Ext\":\"mp4\"}
 	FileInfo *string `json:"FileInfo,omitempty" xml:"FileInfo,omitempty"`
 	// The metadata of the media asset to upload, in JSON format.
 	//
@@ -100,7 +100,7 @@ type CreateUploadMediaRequest struct {
 	//
 	// example:
 	//
-	// {\\"Title\\": \\"UploadTest\\", \\"Description\\": \\"UploadImageTest\\", \\"Tags\\": \\"tag1,tag2\\",\\"BusinessType\\":\\"cover\\"}
+	// {\"Title\": \"UploadTest\", \"Description\": \"UploadImageTest\", \"Tags\": \"tag1,tag2\",\"BusinessType\":\"cover\"}
 	MediaMetaData *string `json:"MediaMetaData,omitempty" xml:"MediaMetaData,omitempty"`
 	// Specifies the post-upload processing action when Type = video or audio.
 	//
@@ -112,7 +112,7 @@ type CreateUploadMediaRequest struct {
 	//
 	// example:
 	//
-	// {\\"ProcessType\\":\\"Workflow\\",\\"ProcessID\\":\\"74ba870f1a4873a3ba238e0bf6fa9***\\"}
+	// {\"ProcessType\":\"Workflow\",\"ProcessID\":\"74ba870f1a4873a3ba238e0bf6fa9***\"}
 	PostProcessConfig *string `json:"PostProcessConfig,omitempty" xml:"PostProcessConfig,omitempty"`
 	// The destination storage address.
 	//
@@ -122,7 +122,7 @@ type CreateUploadMediaRequest struct {
 	//
 	// example:
 	//
-	// {\\"StorageType\\":\\"oss\\",\\"StorageLocation\\":\\"outin-***.oss-cn-shanghai.aliyuncs.com\\"}
+	// {\"StorageType\":\"oss\",\"StorageLocation\":\"outin-***.oss-cn-shanghai.aliyuncs.com\"}
 	UploadTargetConfig *string `json:"UploadTargetConfig,omitempty" xml:"UploadTargetConfig,omitempty"`
 	// The custom settings. The value is a JSON string that supports settings such as message callbacks.
 	//

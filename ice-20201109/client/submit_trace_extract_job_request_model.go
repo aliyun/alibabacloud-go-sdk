@@ -93,7 +93,7 @@ type SubmitTraceExtractJobRequestInput struct {
 	//
 	// An OSS object URL can be in one of the following formats:
 	//
-	// 1\\. oss\\://bucket/object
+	// 1\. oss\://bucket/object
 	//
 	// In these formats, `bucket` is the name of an OSS bucket in the same region as your IMS service, and `object` is the path of the OSS object.
 	//

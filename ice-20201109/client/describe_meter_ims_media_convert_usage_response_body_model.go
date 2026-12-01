@@ -16,7 +16,7 @@ type iDescribeMeterImsMediaConvertUsageResponseBody interface {
 }
 
 type DescribeMeterImsMediaConvertUsageResponseBody struct {
-	// The usage statistics of IMS on VOD transcoding.
+	// The metering data for VOD transcoding in IMS.
 	Data []*DescribeMeterImsMediaConvertUsageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,19 +66,19 @@ func (s *DescribeMeterImsMediaConvertUsageResponseBody) Validate() error {
 }
 
 type DescribeMeterImsMediaConvertUsageResponseBodyData struct {
-	// The usage duration, in minutes.
+	// The duration, in minutes.
 	//
 	// example:
 	//
 	// 20
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The transcoding specifications.
+	// The transcoding specification.
 	//
 	// example:
 	//
 	// H264.HD
 	Specification *string `json:"Specification,omitempty" xml:"Specification,omitempty"`
-	// The beginning time of usage. The value is a 10-digit timestamp.
+	// The start timestamp of the time period, which is a 10-digit UNIX timestamp.
 	//
 	// example:
 	//

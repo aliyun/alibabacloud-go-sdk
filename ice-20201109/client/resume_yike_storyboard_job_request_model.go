@@ -14,7 +14,7 @@ type iResumeYikeStoryboardJobRequest interface {
 }
 
 type ResumeYikeStoryboardJobRequest struct {
-	// The ID of the storyboard job.
+	// The job ID of the storyboard generation task.
 	//
 	// example:
 	//

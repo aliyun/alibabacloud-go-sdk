@@ -22,11 +22,28 @@ type iVodPackagingAsset interface {
 }
 
 type VodPackagingAsset struct {
-	AssetName  *string                 `json:"AssetName,omitempty" xml:"AssetName,omitempty"`
-	ContentId  *string                 `json:"ContentId,omitempty" xml:"ContentId,omitempty"`
-	CreateTime *string                 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	GroupName  *string                 `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	Input      *VodPackagingAssetInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
+	// The asset name. It must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.
+	//
+	// example:
+	//
+	// example-asset
+	AssetName *string `json:"AssetName,omitempty" xml:"AssetName,omitempty"`
+	// The content ID in the DRM system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
+	//
+	// example:
+	//
+	// example-content
+	ContentId *string `json:"ContentId,omitempty" xml:"ContentId,omitempty"`
+	// The creation time. The format is 2024-11-21T06:45:32Z, which indicates 2024-11-21 14:45:32 in UTC+8.
+	//
+	// example:
+	//
+	// 2024-11-21T06:45:32Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The name of the packaging group.
+	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	// The input configuration of the asset.
+	Input *VodPackagingAssetInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 }
 
 func (s VodPackagingAsset) String() string {
@@ -92,8 +109,18 @@ func (s *VodPackagingAsset) Validate() error {
 }
 
 type VodPackagingAssetInput struct {
+	// The input media asset. Currently, only OSS paths are supported, such as OSS://test-bucket/video/202208/test.m3u8. Only inputs with the .m3u8 extension are supported.
+	//
+	// example:
+	//
+	// OSS://test-bucket/video/202208/test.m3u8
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	Type  *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The input type. Currently, only OSS is supported.
+	//
+	// example:
+	//
+	// OSS
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s VodPackagingAssetInput) String() string {

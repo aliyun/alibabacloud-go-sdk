@@ -18,7 +18,7 @@ type iListAvatarTrainingJobsResponseBody interface {
 }
 
 type ListAvatarTrainingJobsResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *ListAvatarTrainingJobsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type ListAvatarTrainingJobsResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: successful
 	//
-	// - false
+	// - false: failed
 	//
 	// example:
 	//
@@ -83,9 +83,9 @@ func (s *ListAvatarTrainingJobsResponseBody) Validate() error {
 }
 
 type ListAvatarTrainingJobsResponseBodyData struct {
-	// The list of digital human training jobs.
+	// The list of digital human training tasks.
 	AvatarTrainingJobList []*ListAvatarTrainingJobsResponseBodyDataAvatarTrainingJobList `json:"AvatarTrainingJobList,omitempty" xml:"AvatarTrainingJobList,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type ListAvatarTrainingJobsResponseBodyDataAvatarTrainingJobList struct {
 	//
 	// example:
 	//
-	// This is a digital human used for a specific scenario.
+	// This is a digital human, intended for use in a certain scenario.
 	AvatarDescription *string `json:"AvatarDescription,omitempty" xml:"AvatarDescription,omitempty"`
 	// The ID of the digital human.
 	//
@@ -149,7 +149,7 @@ type ListAvatarTrainingJobsResponseBodyDataAvatarTrainingJobList struct {
 	//
 	// example:
 	//
-	// Decimal
+	// The name of the digital human.
 	AvatarName *string `json:"AvatarName,omitempty" xml:"AvatarName,omitempty"`
 	// The type of the digital human.
 	//
@@ -157,31 +157,25 @@ type ListAvatarTrainingJobsResponseBodyDataAvatarTrainingJobList struct {
 	//
 	// 2DAvatar
 	AvatarType *string `json:"AvatarType,omitempty" xml:"AvatarType,omitempty"`
-	// - The time when the job was created.
-	//
-	// - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the task was created, in UTC.
 	//
 	// example:
 	//
 	// 2020-12-23T13:33:40Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// - The time when the first training was initiated.
-	//
-	// - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the training was first initiated, in UTC.
 	//
 	// example:
 	//
 	// 2020-12-23T13:33:40Z
 	FirstTrainingTime *string `json:"FirstTrainingTime,omitempty" xml:"FirstTrainingTime,omitempty"`
-	// The ID of the digital human training job.
+	// The ID of the digital human training task.
 	//
 	// example:
 	//
 	// *****aded114489ea02e0addf93*****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// - The time when the last training was initiated.
-	//
-	// - The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time of the most recent training, in UTC.
 	//
 	// example:
 	//
@@ -191,15 +185,15 @@ type ListAvatarTrainingJobsResponseBodyDataAvatarTrainingJobList struct {
 	//
 	// example:
 	//
-	// Training succeeded
+	// Training successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The media asset ID of the portrait image.
+	// The media asset ID of the profile picture.
 	//
 	// example:
 	//
 	// *****aded114489ea02e0addf93*****
 	Portrait *string `json:"Portrait,omitempty" xml:"Portrait,omitempty"`
-	// The state of the digital human training job.
+	// The status of the digital human training task.
 	//
 	// example:
 	//

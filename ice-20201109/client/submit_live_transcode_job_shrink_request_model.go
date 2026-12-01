@@ -24,7 +24,7 @@ type iSubmitLiveTranscodeJobShrinkRequest interface {
 }
 
 type SubmitLiveTranscodeJobShrinkRequest struct {
-	// The name of the transcoding job.
+	// The name of the task.
 	//
 	// This parameter is required.
 	//
@@ -32,11 +32,11 @@ type SubmitLiveTranscodeJobShrinkRequest struct {
 	//
 	// task1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The start mode of the transcoding job.
+	// The start mode. Valid values:
 	//
-	// - 0: The transcoding job immediately starts.
+	// - 0: Starts the task immediately.
 	//
-	// - 1: The transcoding job starts at the scheduled time.
+	// - 1: Starts the task at a scheduled time.
 	//
 	// This parameter is required.
 	//
@@ -44,11 +44,11 @@ type SubmitLiveTranscodeJobShrinkRequest struct {
 	//
 	// 0
 	StartMode *int32 `json:"StartMode,omitempty" xml:"StartMode,omitempty"`
-	// The information about the input stream.
+	// The stream input information.
 	//
 	// This parameter is required.
 	StreamInputShrink *string `json:"StreamInput,omitempty" xml:"StreamInput,omitempty"`
-	// The template ID.
+	// The ID of the template.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,11 @@ type SubmitLiveTranscodeJobShrinkRequest struct {
 	//
 	// ****96e8864746a0b6f3****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The configuration of a timed transcoding job. This parameter is required if you set StartMode to 1.
+	// The configuration of the scheduled task.
+	//
+	// This parameter is required when StartMode is set to 1.
 	TimedConfigShrink *string `json:"TimedConfig,omitempty" xml:"TimedConfig,omitempty"`
-	// The information about the transcoding output.
+	// The transcoding output information.
 	//
 	// This parameter is required.
 	TranscodeOutputShrink *string `json:"TranscodeOutput,omitempty" xml:"TranscodeOutput,omitempty"`

@@ -20,7 +20,7 @@ type iCreateCustomTemplateRequest interface {
 }
 
 type CreateCustomTemplateRequest struct {
-	// The template name.
+	// The name of the template.
 	//
 	// This parameter is required.
 	//
@@ -28,39 +28,39 @@ type CreateCustomTemplateRequest struct {
 	//
 	// test-template
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The template subtype.
+	// The subtype of the template.
 	//
-	// Transcoding template subtypes:
+	// Subtypes of transcoding templates:
 	//
 	// - 1: normal transcoding template (Normal)
 	//
 	// - 2: audio transcoding template (AudioTranscode)
 	//
-	// - 3: container format conversion (Remux)
+	// - 3: remuxing (Remux)
 	//
-	// - 4: Narrowband HD 1.0 (NarrowBandV1)
+	// - 4: Narrow Band HD 1.0 (NarrowBandV1)
 	//
-	// - 5: Narrowband HD 2.0 (NarrowBandV2)
+	// - 5: Narrow Band HD 2.0 (NarrowBandV2)
 	//
-	// Snapshot template subtypes:
+	// Subtypes of snapshot templates:
 	//
-	// - 1: normal snapshot/static snapshot (Normal)
+	// - 1: normal snapshot or static snapshot (Normal)
 	//
 	// - 2: sprite snapshot (Sprite)
 	//
 	// - 3: WebVTT snapshot (WebVtt)
 	//
-	// AI review template subtypes:
+	// Subtypes of AI-based content moderation templates:
 	//
-	// - 1: video review (Video)
+	// - 1: video moderation (Video)
 	//
-	// - 2: audio review (Audio)
+	// - 2: audio moderation (Audio)
 	//
-	// - 3: image review (Image)
+	// - 3: image moderation (Image)
 	//
-	// AI intelligent erasure template subtypes:
+	// Subtypes of AI-based smart erasure templates:
 	//
-	// - 1: logo erasure (VideoDelogo)
+	// - 1: icon erasure (VideoDelogo)
 	//
 	// - 2: subtitle erasure (VideoDetext)
 	//
@@ -90,15 +90,15 @@ type CreateCustomTemplateRequest struct {
 	//
 	// - 6: subtitle template
 	//
-	// - 7: AI intelligent review
+	// - 7: AI-based content moderation
 	//
-	// - 8: AI intelligent cover
+	// - 8: AI-based smart thumbnail
 	//
-	// - 9: AI intelligent erasure
+	// - 9: AI-based smart erasure
 	//
-	// - 10: AI intelligent DNA template
+	// - 10: AI-based DNA template
 	//
-	// - 11: AI intelligent label template
+	// - 11: AI-based label template
 	//
 	// This parameter is required.
 	//

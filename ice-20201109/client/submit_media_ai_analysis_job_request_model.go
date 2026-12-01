@@ -18,13 +18,13 @@ type iSubmitMediaAiAnalysisJobRequest interface {
 }
 
 type SubmitMediaAiAnalysisJobRequest struct {
-	// The analysis parameters.
+	// The media asset analysis parameters.
 	//
 	// example:
 	//
 	// {"nlpParams":{"sourceLanguage":"cn","diarizationEnabled":true,"speakerCount":0,"summarizationEnabled":false,"translationEnabled":false}}
 	AnalysisParams *string `json:"AnalysisParams,omitempty" xml:"AnalysisParams,omitempty"`
-	// The media asset that you want to analyze. You can specify an Object Storage Service (OSS) URL, a media asset ID, or an external URL.
+	// The input media. Only OSS URLs and media asset IDs in the same region are supported.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type SubmitMediaAiAnalysisJobRequest struct {
 	//
 	// {"Type":"Media","Media":"adbf5a778175ee757c34d0eba4******"}
 	Input *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// Custom settings in JSON format, with a maximum length of 512 bytes. Supports [custom webhook address configuration](https://help.aliyun.com/document_detail/451631.html).
+	// The custom settings in JSON format. The maximum length is 512 bytes. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
 	//
 	// example:
 	//

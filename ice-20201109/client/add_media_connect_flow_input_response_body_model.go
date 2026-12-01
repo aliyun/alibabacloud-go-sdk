@@ -20,21 +20,21 @@ type iAddMediaConnectFlowInputResponseBody interface {
 }
 
 type AddMediaConnectFlowInputResponseBody struct {
-	// Response body
+	// The response body.
 	Content *AddMediaConnectFlowInputResponseBodyContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// API call description
+	// The API call description.
 	//
 	// example:
 	//
 	// OK
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//
 	// 11357BE8-4C54-58EA-890A-5AB646EDE4B2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Error code. A value of 0 indicates success.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//
@@ -96,8 +96,13 @@ func (s *AddMediaConnectFlowInputResponseBody) Validate() error {
 }
 
 type AddMediaConnectFlowInputResponseBodyContent struct {
+	// The internal network push IP address. This parameter is valid only when cloud access is established through an Express Connect circuit.
+	//
+	// example:
+	//
+	// ""
 	InnerInputUrl *string `json:"InnerInputUrl,omitempty" xml:"InnerInputUrl,omitempty"`
-	// Input URL
+	// The input URL.
 	//
 	// example:
 	//

@@ -20,15 +20,15 @@ type iSendAIAgentSpeechRequest interface {
 }
 
 type SendAIAgentSpeechRequest struct {
-	// Specifies whether the broadcast can interrupt the ongoing speech. Default value: true
+	// Specifies whether this proactive broadcast can interrupt the current voice playback. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableInterrupt *bool `json:"EnableInterrupt,omitempty" xml:"EnableInterrupt,omitempty"`
-	// Agent instance ID.
+	// The instance ID of the agent.
 	//
-	// > The InstanceId is the unique ID returned after successfully starting an agent instance. For details about starting an agent instance, see [StartAIAgentInstance](https://help.aliyun.com/document_detail/2846201.html) and [GenerateAIAgentCall](https://help.aliyun.com/document_detail/2846209.html).
+	// > InstanceId is the unique ID returned after an agent instance is successfully started. For the operations used to start an agent instance, see [StartAIAgentInstance](https://help.aliyun.com/document_detail/2846201.html) and [GenerateAIAgentCall](https://help.aliyun.com/document_detail/2846209.html).
 	//
 	// This parameter is required.
 	//
@@ -36,19 +36,19 @@ type SendAIAgentSpeechRequest struct {
 	//
 	// 39f8e0bc005e4f309379701645f4****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The text content to be played back. The supported input format varies based on the Type parameter. The length cannot exceed 1024 characters.
+	// The text content to be broadcast. Different input types are supported based on the Type parameter. The length cannot exceed 1,024 characters.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Hello, welcome to our service.
+	// Hello, welcome to use our service
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// Input type. Valid values:
+	// The input type. Valid values:
 	//
-	// - Text: Input is plain text.
+	// - Text: text input.
 	//
-	// - AudioUrl: Input is an audio URL.
+	// - AudioUrl: audio URL input.
 	//
 	// Default value: Text.
 	//

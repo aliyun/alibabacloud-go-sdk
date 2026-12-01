@@ -32,27 +32,27 @@ type iCreateEditingProjectRequest interface {
 }
 
 type CreateEditingProjectRequest struct {
-	// The business configuration of the project. This parameter can be ignored for standard editing projects.
+	// The business configuration of the project. You can ignore this parameter for standard editing projects.
 	//
-	// - For live editing projects, OutputMediaConfig.StorageLocation is required.
+	// - If the project is a live streaming editing project, OutputMediaConfig.StorageLocation is required.
 	//
-	// - If OutputMediaConfig.Path is not specified, the produced live clips are stored in the root path by default.
+	// - If OutputMediaConfig.Path is not specified, the produced live streaming clips are stored in the root directory by default.
 	//
-	// - OutputMediaTarget can be set to vod-media or oss-object. Default value: oss-object.
+	// - OutputMediaTarget can be set to vod-media or oss-object. If not specified, the default value is oss-object.
 	//
-	// - When OutputMediaTarget is set to vod-media, Path does not take effect.
+	// - If OutputMediaTarget is set to vod-media, the Path parameter does not take effect.
 	//
 	// example:
 	//
 	// { "OutputMediaConfig" : { "StorageLocation": "test-bucket.oss-cn-shanghai.aliyuncs.com", "Path": "test-path" }, "OutputMediaTarget": "oss-object", "ReservationTime": "2021-06-21T08:05:00Z" }
 	BusinessConfig *string `json:"BusinessConfig,omitempty" xml:"BusinessConfig,omitempty"`
-	// The material parameters corresponding to the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information about the format, see [Create and use a standard template](https://help.aliyun.com/document_detail/445399.html) and [Create and use an advanced template](https://help.aliyun.com/document_detail/445389.html).
+	// The material parameters for the template in JSON format. If TemplateId is specified, ClipsParam must also be specified. For more information about the format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
 	//
 	// example:
 	//
-	// See the template user guide.
+	// See the template documentation
 	ClipsParam *string `json:"ClipsParam,omitempty" xml:"ClipsParam,omitempty"`
-	// The cover URL of the cloud editing project.
+	// The cover of the cloud editing project.
 	//
 	// example:
 	//
@@ -64,31 +64,31 @@ type CreateEditingProjectRequest struct {
 	//
 	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The materials associated with the project. Separate multiple materials with commas (,). A maximum of 10 material IDs are supported for each type.
+	// The materials associated with the project. Separate multiple material IDs with commas (,). You can associate up to 10 material IDs of each type.
 	//
 	// example:
 	//
-	// {"video":"*****2e057304fcd9b145c5cafc*****", "image":"****8021a8d493da643c8acd98*****,*****cb6307a4edea614d8b3f3c*****", "liveStream": "[{\\"appName\\":\\"testrecord\\",\\"domainName\\":\\"test.alivecdn.com\\",\\"liveUrl\\":\\"rtmp://test.alivecdn.com/testrecord/teststream\\",\\"streamName\\":\\"teststream\\"}]", "editingProject": "*****9b145c5cafc2e057304fcd*****"}
+	// {"video":"*****2e057304fcd9b145c5cafc*****", "image":"****8021a8d493da643c8acd98*****,*****cb6307a4edea614d8b3f3c*****", "liveStream": "[{\"appName\":\"testrecord\",\"domainName\":\"test.alivecdn.com\",\"liveUrl\":\"rtmp://test.alivecdn.com/testrecord/teststream\",\"streamName\":\"teststream\"}]", "editingProject": "*****9b145c5cafc2e057304fcd*****"}
 	MaterialMaps *string `json:"MaterialMaps,omitempty" xml:"MaterialMaps,omitempty"`
 	// The type of the editing project.
 	//
 	// - EditingProject: standard editing project.
 	//
-	// - LiveEditingProject: live editing project.
+	// - LiveEditingProject: live streaming editing project.
 	//
 	// example:
 	//
 	// LiveEditingProject
 	ProjectType *string `json:"ProjectType,omitempty" xml:"ProjectType,omitempty"`
-	// The template ID, which is used to quickly build a timeline with minimal effort.
+	// The template ID. You can use a template to quickly build a timeline.
 	//
-	// 	Notice: Either Timeline or TemplateId must be specified, but not both. If TemplateId is specified, ClipsParam must also be specified.
+	// 	Notice: You must specify either Timeline or TemplateId, but not both. If TemplateId is specified, ClipsParam must also be specified.
 	//
 	// example:
 	//
 	// ****96e8864746a0b6f3****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The templatetype. Specify this parameter when you create a template-based cloud editing project. Default value: Timeline.
+	// The templatetype. This parameter is required when you create a cloud editing project based on a template. Default value: Timeline.
 	//
 	// Valid values:
 	//

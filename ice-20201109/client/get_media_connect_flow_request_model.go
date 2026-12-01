@@ -14,7 +14,7 @@ type iGetMediaConnectFlowRequest interface {
 }
 
 type GetMediaConnectFlowRequest struct {
-	// The ID of the MediaConnect Flow instance.
+	// The flow instance ID.
 	//
 	// This parameter is required.
 	//

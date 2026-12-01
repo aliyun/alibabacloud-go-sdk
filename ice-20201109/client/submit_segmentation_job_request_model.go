@@ -22,7 +22,7 @@ type iSubmitSegmentationJobRequest interface {
 }
 
 type SubmitSegmentationJobRequest struct {
-	// A client token to ensure request idempotence.
+	// The client token that is used to ensure the idempotence of the request.
 	//
 	// example:
 	//
@@ -34,21 +34,13 @@ type SubmitSegmentationJobRequest struct {
 	//
 	// {
 	//
-	// "Type": "OSS",
+	// 	"Type": "OSS",
 	//
-	// "Media": "http://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4"
-	//
-	// }
-	//
-	// or {
-	//
-	// "Type": "Media",
-	//
-	// "Media": "ce49a020e****1ef81c1e6f6d5686302"
+	// 	"Media": "http://test-bucket.oss-cn-shanghai.aliyuncs.com/test.mp4"
 	//
 	// }
 	InputConfig *string `json:"InputConfig,omitempty" xml:"InputConfig,omitempty"`
-	// The job parameters. For more information, see [JobParams](~~2874121#a60357f2d5iix~~).
+	// The task parameters. For more information, see [JobParams](~~2874121#a60357f2d5iix~~).
 	//
 	// example:
 	//
@@ -92,7 +84,7 @@ type SubmitSegmentationJobRequest struct {
 	//
 	// }
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
-	// Custom user data in JSON format, with a maximum length of 512 bytes.
+	// The user data. Custom settings in JSON format. The maximum length is 512 bytes.
 	//
 	// example:
 	//

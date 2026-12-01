@@ -18,15 +18,15 @@ type iQueryIpcQuotaResponseBody interface {
 }
 
 type QueryIpcQuotaResponseBody struct {
-	// List of IPC usage information.
+	// The list of IPC usage information.
 	IpcQuotaInfos []*QueryIpcQuotaResponseBodyIpcQuotaInfos `json:"IpcQuotaInfos,omitempty" xml:"IpcQuotaInfos,omitempty" type:"Repeated"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -83,31 +83,31 @@ func (s *QueryIpcQuotaResponseBody) Validate() error {
 }
 
 type QueryIpcQuotaResponseBodyIpcQuotaInfos struct {
-	// Capability. Valid values:
+	// The capability. Valid values:
 	//
-	// - understand: understanding
+	// - understand: Understanding.
 	//
-	// - understand-reid: understanding with reid
+	// - understand-reid: Understanding with ReID.
 	//
-	// - search: search
+	// - search: Search.
 	//
 	// example:
 	//
 	// understand
 	Capability *string `json:"Capability,omitempty" xml:"Capability,omitempty"`
-	// Consumed quota.
+	// The consumed quota.
 	//
 	// example:
 	//
 	// 32
 	ConsumedQuota *int64 `json:"ConsumedQuota,omitempty" xml:"ConsumedQuota,omitempty"`
-	// Corresponding time. UTC time in the format: yyyy-MM-ddTHH:mm:ssZ.
+	// The corresponding time. The time must be in UTC and follow the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2025-12-21T16:00:00Z
 	DateTime *string `json:"DateTime,omitempty" xml:"DateTime,omitempty"`
-	// Maximum available quota.
+	// The maximum available quota.
 	//
 	// example:
 	//

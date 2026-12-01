@@ -16,13 +16,13 @@ type iSubmitHighlightExtractionJobResponseBody interface {
 }
 
 type SubmitHighlightExtractionJobResponseBody struct {
-	// The ID of the highlight extraction job.
+	// The job ID of the highlight extraction task.
 	//
 	// example:
 	//
 	// ****cdb3e74639973036bc84****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//

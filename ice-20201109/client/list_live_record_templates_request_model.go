@@ -24,7 +24,7 @@ type iListLiveRecordTemplatesRequest interface {
 }
 
 type ListLiveRecordTemplatesRequest struct {
-	// The keyword to search for templates by ID or name. Fuzzy matching is supported for template names.
+	// The search keyword. You can search by template ID or name. Fuzzy match is supported for names.
 	//
 	// example:
 	//
@@ -36,21 +36,21 @@ type ListLiveRecordTemplatesRequest struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries to return on each page. Value range: 1–100. Default value: 10.
+	// The page size. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sort order. The default sort is descending by creation time.
+	// The sorting parameter. By default, templates are sorted in descending order of creation time.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The template IDs to retrieve.
+	// The list of recording template IDs.
 	TemplateIds []*string `json:"TemplateIds,omitempty" xml:"TemplateIds,omitempty" type:"Repeated"`
-	// The template type.
+	// The templatetype.
 	//
 	// example:
 	//

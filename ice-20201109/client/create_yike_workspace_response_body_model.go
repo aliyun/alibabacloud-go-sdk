@@ -18,7 +18,7 @@ type iCreateYikeWorkspaceResponseBody interface {
 }
 
 type CreateYikeWorkspaceResponseBody struct {
-	// The ID of the project.
+	// The project ID.
 	//
 	// example:
 	//

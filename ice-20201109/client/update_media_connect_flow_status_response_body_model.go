@@ -26,7 +26,7 @@ type UpdateMediaConnectFlowStatusResponseBody struct {
 	//
 	// ""
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The call description.
+	// The description of the API call.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type UpdateMediaConnectFlowStatusResponseBody struct {
 	//
 	// 20B3A1B6-4BD2-5DE6-BCBC-098C9B4F4E91
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned error code. A value of 0 indicates that the call is successful.
+	// The returned error code. A value of 0 indicates success.
 	//
 	// example:
 	//

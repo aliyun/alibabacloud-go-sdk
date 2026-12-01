@@ -38,19 +38,19 @@ type GetYikeAIAppJobResponseBody struct {
 	//
 	// app-****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The input parameters for running the AI application. The value is a string obtained after JSON serialize.
+	// The input parameters for running the AI application, serialized as a JSON string.
 	//
 	// example:
 	//
-	// {\\"LoadImage.1.TargetImage\\":\\"MediaId1\\"}
+	// {\"LoadImage.1.TargetImage\":\"MediaId1\"}
 	AppParams *string `json:"AppParams,omitempty" xml:"AppParams,omitempty"`
-	// The time when the task ended. The time is in the yyyy-mm-ddTHH:mm:ssZ format (UTC).
+	// The end time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
 	//
 	// example:
 	//
 	// 2026-02-06T18:53:18.809+08:00
 	ExecutionFinishTime *string `json:"ExecutionFinishTime,omitempty" xml:"ExecutionFinishTime,omitempty"`
-	// The time when the task started. The time is in the yyyy-mm-ddTHH:mm:ssZ format (UTC).
+	// The start time of the task, in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type GetYikeAIAppJobResponseBody struct {
 	//
 	// folder-u3ilwhoc36ux9a****
 	FolderId *string `json:"FolderId,omitempty" xml:"FolderId,omitempty"`
-	// The task ID.
+	// The job ID.
 	//
 	// example:
 	//
@@ -84,15 +84,15 @@ type GetYikeAIAppJobResponseBody struct {
 	Result *GetYikeAIAppJobResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// The task status. Valid values:
 	//
-	// - Created: The task is created.
+	// - Created: The task is newly created.
 	//
-	// - Queuing: The task is queuing.
+	// - Queuing: The task is in the queue.
 	//
 	// - Executing: The task is being executed.
 	//
-	// - Finished: The task is completed.
+	// - Finished: The task execution is complete.
 	//
-	// - Failed: The task failed.
+	// - Failed: The task execution failed.
 	//
 	// example:
 	//

@@ -22,11 +22,11 @@ type UpdateLiveTranscodeTemplateRequest struct {
 	//
 	// example:
 	//
-	// Template1130-2
+	// The template 1130-2
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The configuration of the template.
+	// The template configuration.
 	TemplateConfig *UpdateLiveTranscodeTemplateRequestTemplateConfig `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty" type:"Struct"`
-	// The template ID. To obtain the template ID, log on to the [Intelligent Media Services (IMS) console](https://ims.console.aliyun.com/summary), choose Real-time Media Processing > Template Management, and then click the Transcoding tab. Alternatively, find the ID from the response parameters of the [CreateLiveTranscodeTemplate](https://help.aliyun.com/document_detail/449217.html) operation.
+	// The template ID. You can obtain the ID from the [Intelligent Media Services console](https://ims.console.aliyun.com/summary) by choosing Templates > Real-time Transcoding Templates, or from the response parameters of the [Create a real-time transcoding template](https://help.aliyun.com/document_detail/449217.html) API operation.
 	//
 	// This parameter is required.
 	//
@@ -128,25 +128,33 @@ func (s *UpdateLiveTranscodeTemplateRequestTemplateConfig) Validate() error {
 }
 
 type UpdateLiveTranscodeTemplateRequestTemplateConfigAudioParams struct {
-	// The bitrate of the output audio. Unit: Kbit/s. Valid values: 1 to 1000.
+	// The bitrate of the transcoded audio. Unit: kbps. Valid values: 1 to 1000.
 	//
 	// example:
 	//
 	// 100
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The number of sound channels. Valid values: 1: mono 2: binaural
+	// The number of audio channels. Valid values:
+	//
+	// - 1: mono.
+	//
+	// - 2: stereo.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The audio codec. Valid values: AAC MP3
+	// The audio encoding format. Valid values:
+	//
+	// - AAC
+	//
+	// - MP3
 	//
 	// example:
 	//
 	// AAC
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// The audio codec profile. Valid values when the Codec parameter is set to AAC:
+	// The audio encoding profile. Valid values when Codec is set to AAC:
 	//
 	// - aac_low
 	//
@@ -162,7 +170,7 @@ type UpdateLiveTranscodeTemplateRequestTemplateConfigAudioParams struct {
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
 	// The audio sampling rate. Valid values: 22050 to 96000.
 	//
-	// Note If you set AudioProfile to aac_ld, the audio sampling rate cannot exceed 44100.
+	// Note: If AudioProfile is set to aac_ld, the sampling rate must not exceed 44100.
 	//
 	// example:
 	//
@@ -228,7 +236,7 @@ func (s *UpdateLiveTranscodeTemplateRequestTemplateConfigAudioParams) Validate()
 }
 
 type UpdateLiveTranscodeTemplateRequestTemplateConfigVideoParams struct {
-	// The bitrate of the output video. Unit: Kbit/s. Valid values: 1 to 6000.
+	// The bitrate of the transcoded video. Unit: kbps. Valid values: 1 to 6000.
 	//
 	// example:
 	//
@@ -244,53 +252,53 @@ type UpdateLiveTranscodeTemplateRequestTemplateConfigVideoParams struct {
 	//
 	// H.264
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// The frame rate of the output video. Unit: frames per second (FPS). Valid values: 1 to 60.
+	// The frame rate of the transcoded video. Unit: FPS. Valid values: 1 to 60.
 	//
 	// example:
 	//
 	// 30
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// The group of pictures (GOP) of the output video. Unit: frame. Valid values: 1 to 3000.
+	// The group of pictures (GOP) of the video. Unit: frames. Valid values: 1 to 3000.
 	//
 	// example:
 	//
 	// 1000
 	Gop *string `json:"Gop,omitempty" xml:"Gop,omitempty"`
-	// The height of the output video. Valid values:
+	// The height of the transcoded video. Valid values:
 	//
 	// - Height ≥ 128
 	//
-	// - max (Height,Width) ≤ 2560
+	// - max(Height, Width) ≤ 2560
 	//
-	// - min(Height,Width)≤ 1440
+	// - min(Height, Width) ≤ 1440
 	//
-	// > The resolution of a video transcoded by using the H.265 Narrowband HD template cannot exceed 1,280 × 720 pixels.
+	// > The resolution of an H.265 Narrowband HD template must not exceed 1280×720.
 	//
 	// example:
 	//
 	// 720
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The video encoding profile. The profile determines how a video is encoded. In most cases, a greater value indicates better image quality and higher resource consumption. Valid values:
+	// The encoding profile. A specific set of encoding features supported by the video. Generally, a larger value indicates better video quality but higher resource consumption for encoding and decoding. Valid values:
 	//
-	// - 1: baseline. This value is suitable for mobile devices.
+	// - 1: baseline. Suitable for mobile devices.
 	//
-	// - 2: main. This value is suitable for standard-definition devices.
+	// - 2: main. Suitable for standard resolution devices.
 	//
-	// - 3: high. This value is suitable for high-definition devices.
+	// - 3: high. Suitable for high resolution devices.
 	//
 	// example:
 	//
 	// 2
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The width of the output video. Valid values:
+	// The width of the transcoded video. Valid values:
 	//
 	// - Width ≥ 128
 	//
-	// - max (Height,Width) ≤ 2560
+	// - max(Height, Width) ≤ 2560
 	//
-	// - min(Height,Width)≤ 1440
+	// - min(Height, Width) ≤ 1440
 	//
-	// > The resolution of a video transcoded by using the H.265 Narrowband HD template cannot exceed 1,280 × 720 pixels.
+	// > The resolution of an H.265 Narrowband HD template must not exceed 1280×720.
 	//
 	// example:
 	//

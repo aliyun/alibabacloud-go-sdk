@@ -16,7 +16,7 @@ type iSubmitSceneTimelineOrganizationJobResponseBody interface {
 }
 
 type SubmitSceneTimelineOrganizationJobResponseBody struct {
-	// The job ID.
+	// The task ID.
 	//
 	// example:
 	//

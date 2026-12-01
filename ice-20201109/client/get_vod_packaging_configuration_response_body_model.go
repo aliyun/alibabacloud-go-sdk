@@ -16,9 +16,9 @@ type iGetVodPackagingConfigurationResponseBody interface {
 }
 
 type GetVodPackagingConfigurationResponseBody struct {
-	// The information about the packaging configuration.
+	// The details of the VOD packaging configuration.
 	PackagingConfiguration *VodPackagingConfiguration `json:"PackagingConfiguration,omitempty" xml:"PackagingConfiguration,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

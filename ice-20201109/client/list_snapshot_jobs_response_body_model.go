@@ -20,7 +20,7 @@ type iListSnapshotJobsResponseBody interface {
 type ListSnapshotJobsResponseBody struct {
 	// The list of jobs.
 	Jobs []*ListSnapshotJobsResponseBodyJobs `json:"Jobs,omitempty" xml:"Jobs,omitempty" type:"Repeated"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The pagination token for querying the next page.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *ListSnapshotJobsResponseBody) Validate() error {
 }
 
 type ListSnapshotJobsResponseBodyJobs struct {
-	// Indicates whether the snapshots were captured in asynchronous mode.
+	// Specifies whether to capture snapshots asynchronously.
 	//
 	// example:
 	//
@@ -95,19 +95,19 @@ type ListSnapshotJobsResponseBodyJobs struct {
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The time when the job was created.
+	// The creation time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:17:54Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the job was complete.
+	// The time when the job was completed. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:30:54Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The input of the job.
+	// The job input.
 	Input *ListSnapshotJobsResponseBodyJobsInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 	// The job ID.
 	//
@@ -115,39 +115,39 @@ type ListSnapshotJobsResponseBodyJobs struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The time when the job was last modified.
+	// The last modification time. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:30:54Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The name of the job.
+	// The job name.
 	//
 	// example:
 	//
 	// SampleJob
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output of the job.
+	// The job output.
 	Output *ListSnapshotJobsResponseBodyJobsOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
-	// The ID of the MPS queue to which the job was submitted.
+	// The pipeline ID.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The state of the job.
+	// The job status.
 	//
-	// - **Success**: The job is successful.
+	// - **Success**: Success.
 	//
-	// - **Fail**: The job failed.
+	// - **Fail**: Failed.
 	//
-	// - **Init**: The job is submitted.
+	// - **Init**: Submitted.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the job was submitted.
+	// The time when the job was submitted. The time is in ISO 8601 format and uses UTC (ending with Z).
 	//
 	// example:
 	//
@@ -159,29 +159,13 @@ type ListSnapshotJobsResponseBodyJobs struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The request trigger source.
-	//
-	// Valid values:
-	//
-	// - Console
-	//
-	// - Workflow
-	//
-	// - API
+	// The trigger source of the request.
 	//
 	// example:
 	//
 	// API
 	TriggerSource *string `json:"TriggerSource,omitempty" xml:"TriggerSource,omitempty"`
-	// The type of the job.
-	//
-	// Valid values:
-	//
-	// - WebVtt
-	//
-	// - Sprite
-	//
-	// - Normal
+	// The job type.
 	//
 	// example:
 	//
@@ -347,17 +331,25 @@ func (s *ListSnapshotJobsResponseBodyJobs) Validate() error {
 }
 
 type ListSnapshotJobsResponseBodyJobsInput struct {
-	// The input file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats: 1. OSS://bucket/object 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS.
+	// The input media. If Type is set to OSS, enter the OSS URL. If Type is set to Media, enter the media asset ID.
+	//
+	// The OSS URL must follow these rules:
+	//
+	// - OSS://bucket/object
+	//
+	// - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+	//
+	// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
 	// example:
 	//
 	// oss://bucket/object.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the input file. Valid values:
+	// The input type. Valid values:
 	//
-	// 1. OSS: an Object Storage Service (OSS) object.
+	// 1. OSS: URL of an OSS object
 	//
-	// 2. Media: a media asset.
+	// 2. Media: media asset ID
 	//
 	// example:
 	//
@@ -396,23 +388,31 @@ func (s *ListSnapshotJobsResponseBodyJobsInput) Validate() error {
 }
 
 type ListSnapshotJobsResponseBodyJobsOutput struct {
-	// The output file. If Type is set to OSS, the URL of an OSS object is returned. If Type is set to Media, the ID of a media asset is returned. The URL of an OSS object can be in one of the following formats:
+	// The output media. If Type is set to OSS, enter the OSS URL. If Type is set to Media, enter the media asset ID.
 	//
-	// 1. OSS://bucket/object
+	// The OSS URL must follow these rules:
 	//
-	// 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+	// - OSS://bucket/object
 	//
-	// In the URL, bucket specifies an OSS bucket that resides in the same region as the job, and object specifies the object URL in OSS. If multiple static snapshots were captured, the object must contain the "{Count}" placeholder. In the case of a sprite, the object must contain the "{TileCount}" placeholder. The suffix of the WebVTT snapshot objects must be ".vtt".
+	// - http(s)://bucket.oss-[RegionId].aliyuncs.com/object
+	//
+	// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
+	//
+	// - When capturing multiple static snapshots, the object must contain the "{Count}" placeholder.
+	//
+	// - When capturing sprite snapshots, the object must contain the "{TileCount}" placeholder.
+	//
+	// - For WebVTT snapshots, the object extension must be ".vtt".
 	//
 	// example:
 	//
 	// http://test-bucket.oss-cn-shanghai.aliyuncs.com/output-{Count}.jpg
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the output file. Valid values:
+	// The output type. Valid values:
 	//
-	// 1. OSS: an OSS object.
+	// 1. OSS: URL of an OSS object
 	//
-	// 2. Media: a media asset.
+	// 2. Media: media asset ID
 	//
 	// example:
 	//

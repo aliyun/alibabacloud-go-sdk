@@ -26,7 +26,7 @@ type iListMediaConvertJobsRequest interface {
 }
 
 type ListMediaConvertJobsRequest struct {
-	// The end of the time range to filter jobs by creation time. The time must be in the `yyyy-MM-ddTHH:mm:ssZ` ISO 8601 format.
+	// The end time of the creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -38,39 +38,43 @@ type ListMediaConvertJobsRequest struct {
 	//
 	// 88c6ca184c0e47098a5b665e2****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The token for the next page of results. Leave this empty for the first request. To retrieve the next page, pass the `NextPageToken` value from the previous response.
+	// The paging token for the next page in a continuous paged query (not present for the first page).
 	//
 	// example:
 	//
 	// ab4802364a2e49208c99efab82dfa8e8
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
-	// The sort order for the results. Valid values: `CreateTimeDesc` (descending by creation time) and `CreateTimeAsc` (ascending by creation time).
+	// The sort order. Valid values:
+	//
+	// - CreateTimeDesc: Descending order by creation time.
+	//
+	// - CreateTimeAsc: Ascending order by creation time.
 	//
 	// example:
 	//
 	// CreateTimeDesc
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The page size. Valid values: 1 to 100. Default value: 20.
+	// The number of entries per page. Valid values: 0 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start of the time range to filter jobs by creation time. The time must be in the `yyyy-MM-ddTHH:mm:ssZ` ISO 8601 format.
+	// The start time of the creation time filter. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-01T00:00:00Z
 	StartOfCreateTime *string `json:"StartOfCreateTime,omitempty" xml:"StartOfCreateTime,omitempty"`
-	// The status of the job. Valid values:
+	// The job status. Valid values:
 	//
-	// - `Inited`: The job has been submitted.
+	// - Inited: Submitted.
 	//
-	// - `Running`: The job is running.
+	// - Running: Running.
 	//
-	// - `Complete`: The job is complete.
+	// - Complete: Completed.
 	//
-	// - `Error`: The job failed due to an error.
+	// - Error: Error.
 	//
 	// example:
 	//

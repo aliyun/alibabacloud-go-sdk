@@ -22,13 +22,13 @@ type iSearchMediaByHybridResponseBody interface {
 }
 
 type SearchMediaByHybridResponseBody struct {
-	// The status code returned.
+	// The return code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The media assets that match the search query.
+	// The collection of media assets that meet the requirements.
 	MediaList []*SearchMediaByHybridResponseBodyMediaList `json:"MediaList,omitempty" xml:"MediaList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -36,13 +36,17 @@ type SearchMediaByHybridResponseBody struct {
 	//
 	// ******3B-0E1A-586A-AC29-742247******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true and false.
+	// Indicates whether the operation is successful. Valid values:
+	//
+	// - true: The operation is successful.
+	//
+	// - false: The operation fails.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of media assets that match the search criteria.
+	// The total number of media assets that meet the search conditions.
 	//
 	// example:
 	//
@@ -117,9 +121,9 @@ func (s *SearchMediaByHybridResponseBody) Validate() error {
 }
 
 type SearchMediaByHybridResponseBodyMediaList struct {
-	// The information about the relevant clips.
+	// The clip information.
 	ClipInfo []*SearchMediaByHybridResponseBodyMediaListClipInfo `json:"ClipInfo,omitempty" xml:"ClipInfo,omitempty" type:"Repeated"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
@@ -167,19 +171,19 @@ func (s *SearchMediaByHybridResponseBodyMediaList) Validate() error {
 }
 
 type SearchMediaByHybridResponseBodyMediaListClipInfo struct {
-	// The start time of the relevant clip.
+	// The start time of the clip.
 	//
 	// example:
 	//
 	// 2
 	From *float64 `json:"From,omitempty" xml:"From,omitempty"`
-	// The relevance score of the clip for the query.
+	// The score.
 	//
 	// example:
 	//
 	// 0.99
 	Score *float64 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The end time of the relevant clip.
+	// The end time of the clip.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iSubmitLiveRecordJobResponseBody interface {
 }
 
 type SubmitLiveRecordJobResponseBody struct {
-	// The recording task ID.
+	// The ID of the recording task.
 	//
 	// example:
 	//

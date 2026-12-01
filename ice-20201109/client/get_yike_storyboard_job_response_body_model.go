@@ -180,9 +180,9 @@ type GetYikeStoryboardJobResponseBodyJobParams struct {
 	StyleId *string `json:"StyleId,omitempty" xml:"StyleId,omitempty"`
 	// The job title.
 	//
-	// \\- Maximum length: 128 bytes.
+	// \- Maximum length: 128 bytes.
 	//
-	// \\- UTF-8 encoded.
+	// \- UTF-8 encoded.
 	//
 	// example:
 	//
@@ -312,13 +312,13 @@ type GetYikeStoryboardJobResponseBodyJobResult struct {
 	//
 	// example:
 	//
-	// [\\"st_2053348871\\"]
+	// [\"st_2053348871\"]
 	ExceptionStoryboardIds *string `json:"ExceptionStoryboardIds,omitempty" xml:"ExceptionStoryboardIds,omitempty"`
 	// The list of failed shots.
 	//
 	// example:
 	//
-	// [{\\"errorCode\\":\\"NoMediaData\\",\\"storyboardId\\":\\"st_2118280473\\",\\"shotId\\":\\"54\\"}]
+	// [{\"errorCode\":\"NoMediaData\",\"storyboardId\":\"st_2118280473\",\"shotId\":\"54\"}]
 	FailureShotList *string `json:"FailureShotList,omitempty" xml:"FailureShotList,omitempty"`
 	// The downloadable OSS URL.
 	//
@@ -330,7 +330,7 @@ type GetYikeStoryboardJobResponseBodyJobResult struct {
 	//
 	// example:
 	//
-	// [{\\"storyboardId\\":\\"st_1541525214\\",\\"title\\":\\"test_1\\",\\"status\\":\\"Produced\\",\\"subStatus\\":\\"ProduceSucc\\"},{\\"storyboardId\\":\\"st_1633435355\\",\\"title\\":\\"test_2\\",\\"status\\":\\"Produced\\",\\"subStatus\\":\\"ProduceSucc\\"}]
+	// [{\"storyboardId\":\"st_1541525214\",\"title\":\"test_1\",\"status\":\"Produced\",\"subStatus\":\"ProduceSucc\"},{\"storyboardId\":\"st_1633435355\",\"title\":\"test_2\",\"status\":\"Produced\",\"subStatus\":\"ProduceSucc\"}]
 	StoryboardInfoList *string `json:"StoryboardInfoList,omitempty" xml:"StoryboardInfoList,omitempty"`
 	// The list of successful storyboard IDs, separated by commas.
 	//
@@ -342,7 +342,7 @@ type GetYikeStoryboardJobResponseBodyJobResult struct {
 	//
 	// example:
 	//
-	// [\\"st_2118280473\\"]
+	// [\"st_2118280473\"]
 	SuccessStoryboardList *string `json:"SuccessStoryboardList,omitempty" xml:"SuccessStoryboardList,omitempty"`
 }
 

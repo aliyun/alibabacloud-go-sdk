@@ -28,7 +28,7 @@ type SearchMediaClipByFaceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The collection of media asset clips that meet the requirements.
+	// The collection of matched media asset clips.
 	MediaClipList []*SearchMediaClipByFaceResponseBodyMediaClipList `json:"MediaClipList,omitempty" xml:"MediaClipList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -36,13 +36,17 @@ type SearchMediaClipByFaceResponseBody struct {
 	//
 	// E44FFACD-9E90-555A-A09A-6FD3B7335E39
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
+	// Indicates whether the operation is successful. Valid values:
+	//
+	// - true: Successful.
+	//
+	// - false: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of media asset clips that meet the conditions.
+	// The total number of matched media asset clips.
 	//
 	// example:
 	//
@@ -119,21 +123,21 @@ func (s *SearchMediaClipByFaceResponseBody) Validate() error {
 type SearchMediaClipByFaceResponseBodyMediaClipList struct {
 	// The person type. Valid values:
 	//
-	// - celebrity: celebrity.
+	// - celebrity: Celebrity.
 	//
-	// - sensitive: sensitive person.
+	// - sensitive: Sensitive person.
 	//
-	// - politician: political figure.
+	// - politician: Politician.
 	//
-	// - custom: custom person.
+	// - custom: Custom person.
 	//
-	// - unknown: unknown person.
+	// - unknown: Unknown person.
 	//
 	// example:
 	//
 	// celebrity
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The entity ID, which corresponds to the entity ID in the label analysis results.
+	// The entity ID, which corresponds to the entity ID in the tag analysis result.
 	//
 	// example:
 	//
@@ -143,11 +147,11 @@ type SearchMediaClipByFaceResponseBodyMediaClipList struct {
 	//
 	// example:
 	//
-	// John Doe
+	// ZhangSan
 	LabelName *string `json:"LabelName,omitempty" xml:"LabelName,omitempty"`
-	// The clustering information of person clips.
+	// The clustering information of the person clips.
 	OccurrencesInfos []*SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos `json:"OccurrencesInfos,omitempty" xml:"OccurrencesInfos,omitempty" type:"Repeated"`
-	// The score of the matched clip. The value is of the Float type and ranges from 0 to 1.
+	// The score of the matched clip. The value is a floating-point number in the range of [0, 1].
 	//
 	// example:
 	//
@@ -222,7 +226,7 @@ func (s *SearchMediaClipByFaceResponseBodyMediaClipList) Validate() error {
 }
 
 type SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos struct {
-	// The end time of the matched clip, in seconds. The value is of the Float type.
+	// The end time of the matched clip, in seconds. The value is a floating-point number.
 	//
 	// example:
 	//
@@ -232,15 +236,15 @@ type SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos struct {
 	//
 	// example:
 	//
-	// Calm
+	// peaceful
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
-	// The start time of the matched clip, in seconds. The value is of the Float type.
+	// The start time of the matched clip, in seconds. The value is a floating-point number.
 	//
 	// example:
 	//
 	// 61.066353
 	StartTime *float32 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The detailed information of the face in the clip.
+	// The specific information of the face in the clip.
 	TrackData []*SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData `json:"TrackData,omitempty" xml:"TrackData,omitempty" type:"Repeated"`
 }
 
@@ -302,9 +306,9 @@ func (s *SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfos) Validat
 }
 
 type SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackData struct {
-	// The face coordinate information.
+	// The coordinate information of the face.
 	BoxPosition *SearchMediaClipByFaceResponseBodyMediaClipListOccurrencesInfosTrackDataBoxPosition `json:"BoxPosition,omitempty" xml:"BoxPosition,omitempty" type:"Struct"`
-	// The timestamp when the face appears in the media asset, in seconds. The value is of the Float type.
+	// The timestamp when the face appears in the media asset, in seconds. The value is a floating-point number.
 	//
 	// example:
 	//

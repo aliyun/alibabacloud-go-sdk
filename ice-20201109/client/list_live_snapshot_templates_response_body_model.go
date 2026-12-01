@@ -30,7 +30,7 @@ type ListLiveSnapshotTemplatesResponseBody struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListLiveSnapshotTemplatesResponseBody) Validate() error {
 }
 
 type ListLiveSnapshotTemplatesResponseBodyTemplateList struct {
-	// The time when the template was created. The time format is UTC.
+	// The creation time. The time is displayed in ISO 8601 format in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -152,13 +152,13 @@ type ListLiveSnapshotTemplatesResponseBodyTemplateList struct {
 	//
 	// Template 1
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The snapshot interval in seconds.
+	// The snapshot interval, in seconds.
 	//
 	// example:
 	//
 	// 10
 	TimeInterval *int32 `json:"TimeInterval,omitempty" xml:"TimeInterval,omitempty"`
-	// The type of the template.
+	// The templatetype.
 	//
 	// example:
 	//

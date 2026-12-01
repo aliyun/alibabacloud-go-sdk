@@ -18,7 +18,7 @@ type iGetDemonstrationForCustomizedVoiceJobResponseBody interface {
 }
 
 type GetDemonstrationForCustomizedVoiceJobResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetDemonstrationForCustomizedVoiceJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type GetDemonstrationForCustomizedVoiceJobResponseBody struct {
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *GetDemonstrationForCustomizedVoiceJobResponseBody) Validate() error {
 }
 
 type GetDemonstrationForCustomizedVoiceJobResponseBodyData struct {
-	// A list of 20 text entries to be read and the corresponding sample audio.
+	// The demonstration list, which returns 20 text passages to be read aloud and their corresponding audio samples.
 	DemonstrationList []*GetDemonstrationForCustomizedVoiceJobResponseBodyDataDemonstrationList `json:"DemonstrationList,omitempty" xml:"DemonstrationList,omitempty" type:"Repeated"`
 }
 
@@ -118,7 +118,7 @@ func (s *GetDemonstrationForCustomizedVoiceJobResponseBodyData) Validate() error
 }
 
 type GetDemonstrationForCustomizedVoiceJobResponseBodyDataDemonstrationList struct {
-	// The sequence number of the text, which corresponds to the AduioRecordId parameter to be passed during audio check.
+	// The sequence number of the text, which corresponds to the AudioRecordId field that must be passed during audio detection.
 	//
 	// example:
 	//
@@ -126,21 +126,19 @@ type GetDemonstrationForCustomizedVoiceJobResponseBodyDataDemonstrationList stru
 	AudioId *int32 `json:"AudioId,omitempty" xml:"AudioId,omitempty"`
 	// The URL of the sample audio.
 	//
-	// - The value is an Object Storage Service (OSS) URL.
+	// - OSS URL.
 	//
-	//   \\*\\*
-	//
-	//   **Note**: The URL expires in 12 hours.
+	// 	Notice: The audio file expires in 12 hours.</notice>
 	//
 	// example:
 	//
 	// http://bucket.oss-cn-shanghai.aliyuncs.com/1.wav
 	DemoAudio *string `json:"DemoAudio,omitempty" xml:"DemoAudio,omitempty"`
-	// The text content to be read.
+	// The text content to be read aloud.
 	//
 	// example:
 	//
-	// No, he thought for a moment, I cannot say this to the king, that would be lying.
+	// No, he thought for a moment. I cannot say this to the king. That would be a lie
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 

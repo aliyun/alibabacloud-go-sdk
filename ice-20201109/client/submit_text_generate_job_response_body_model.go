@@ -16,13 +16,13 @@ type iSubmitTextGenerateJobResponseBody interface {
 }
 
 type SubmitTextGenerateJobResponseBody struct {
-	// The smart job ID.
+	// The ID of the intelligent task.
 	//
 	// example:
 	//
 	// ****d80e4e4044975745c14b****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

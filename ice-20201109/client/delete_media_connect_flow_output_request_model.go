@@ -16,7 +16,7 @@ type iDeleteMediaConnectFlowOutputRequest interface {
 }
 
 type DeleteMediaConnectFlowOutputRequest struct {
-	// The flow ID.
+	// The instance ID of the flow.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteMediaConnectFlowOutputRequest struct {
 	//
 	// 34900dc6-90ec-4968-af3c-fcd87f231a5f
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the output that you want to delete.
+	// The name of the output.
 	//
 	// This parameter is required.
 	//

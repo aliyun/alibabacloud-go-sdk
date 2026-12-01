@@ -22,81 +22,71 @@ type iMediaConvertVolume interface {
 }
 
 type MediaConvertVolume struct {
-	// The output volume.
+	// The target volume.
 	//
-	// 	- This parameter takes effect only if Method is set to dynamic.
+	// - This parameter takes effect only when Method is set to dynamic.
 	//
-	// 	- Unit: dB.
+	// - Unit: dB.
 	//
-	// 	- Valid values: [-70,-5].
+	// - Value range: -70 to -5.
 	//
-	// 	- Default value: -6.
+	// - Default value: -6.
 	//
 	// example:
 	//
 	// -6
 	IntegratedLoudnessTarget *int32 `json:"IntegratedLoudnessTarget,omitempty" xml:"IntegratedLoudnessTarget,omitempty"`
-	// The amount of gain to apply, relative to the input audio.
+	// The volume increase relative to the input audio.
 	//
-	// 	- This parameter takes effect only if Method is set to linear.
+	// - This parameter takes effect only when Method is set to linear.
 	//
-	// 	- Unit: dB.
+	// - Unit: dB.
 	//
-	// 	- Valid values: less than or equal to 20.
+	// - Value range: up to 20 dB.
 	//
-	// 	- Default value: -20.
+	// - Default value: -20 dB.
 	//
 	// example:
 	//
 	// -20
 	Level *int32 `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The target loudness range.
+	// The fluctuation range relative to the target volume.
 	//
-	// 	- This parameter takes effect only if Method is set to dynamic.
+	// - This parameter takes effect only when Method is set to dynamic.
 	//
-	// 	- Unit: dB.
+	// - Unit: dB.
 	//
-	// 	- Valid values: [1,20].
+	// - Value range: 1 to 20.
 	//
-	// 	- Default value: 8.
+	// - Default value: 8.
 	//
 	// example:
 	//
 	// 8
 	LoudnessRangeTarget *int32 `json:"LoudnessRangeTarget,omitempty" xml:"LoudnessRangeTarget,omitempty"`
-	// The volume adjustment method. Valid values:
+	// The volume adjustment method.
 	//
-	// 	- auto
+	// - auto: Automatic adjustment.
 	//
-	// 	- dynamic
+	// - dynamic: Dynamic adjustment.
 	//
-	// 	- linear
+	// - linear: Linear adjustment.
 	//
-	// 	- Default value: dynamic.
-	//
-	// <!---->
-	//
-	// *
-	//
-	// *
-	//
-	// *
-	//
-	// *
+	// - Default value: dynamic.
 	//
 	// example:
 	//
-	// linear
+	// dynamic
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
-	// The maximum volume.
+	// The peak volume.
 	//
-	// 	- This parameter takes effect only if Method is set to dynamic.
+	// - This parameter takes effect only when Method is set to dynamic.
 	//
-	// 	- Unit: dB.
+	// - Unit: dB.
 	//
-	// 	- Valid values: [-9,0].
+	// - Value range: -9 to 0.
 	//
-	// 	- Default value: -1.
+	// - Default value: -1.
 	//
 	// example:
 	//

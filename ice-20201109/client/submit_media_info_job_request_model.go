@@ -20,7 +20,7 @@ type iSubmitMediaInfoJobRequest interface {
 }
 
 type SubmitMediaInfoJobRequest struct {
-	// The input for the job.
+	// The task input.
 	//
 	// This parameter is required.
 	//
@@ -28,19 +28,19 @@ type SubmitMediaInfoJobRequest struct {
 	//
 	// job-name
 	Input *SubmitMediaInfoJobRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The job name.
+	// The task name.
 	//
 	// example:
 	//
 	// job-name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The scheduling settings.
+	// The scheduling parameters.
 	//
 	// example:
 	//
 	// user-data
 	ScheduleConfig *SubmitMediaInfoJobRequestScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
-	// The custom user data.
+	// The user data.
 	//
 	// example:
 	//
@@ -107,13 +107,13 @@ func (s *SubmitMediaInfoJobRequest) Validate() error {
 }
 
 type SubmitMediaInfoJobRequestInput struct {
-	// The source of the input media:
+	// The media value.
 	//
-	// - If `Type` is `OSS`, set this parameter to the URL of the input file. You can use OSS (`oss://`), HTTP, or HTTPS URLs.
+	// - If Type is set to OSS, this parameter specifies the URL, which supports the OSS and HTTP protocols.
 	//
-	// > You must first add the OSS bucket specified in the URL to Intelligent Media Management Service (IMS) by using [Storage Management](https://help.aliyun.com/document_detail/609918.html).
+	// > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
 	//
-	// - If `Type` is `Media`, set this parameter to the media asset ID.
+	// - If Type is set to Media, this parameter specifies the media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -121,11 +121,11 @@ type SubmitMediaInfoJobRequestInput struct {
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the input media.
+	// The media object type. Valid values:
 	//
-	// - `OSS`: The input is an OSS file.
+	// - OSS: OSS file.
 	//
-	// - `Media`: The input is a media asset ID.
+	// - Media: media asset ID.
 	//
 	// This parameter is required.
 	//
@@ -172,7 +172,7 @@ type SubmitMediaInfoJobRequestScheduleConfig struct {
 	//
 	// e37ebee5d98b4781897f6086e89f9c56
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The job priority. A higher value means a higher priority. Valid values range from 1 to 10.
+	// The task priority. A larger value indicates a higher priority. Valid values: 1 to 10.
 	//
 	// example:
 	//

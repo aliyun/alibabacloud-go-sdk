@@ -26,7 +26,7 @@ type iStartAIAgentInstanceRequest interface {
 }
 
 type StartAIAgentInstanceRequest struct {
-	// The agent ID configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
+	// The ID of the agent configured in the [IMS console](https://ims.console.aliyun.com/ai/robot/list).
 	//
 	// This parameter is required.
 	//
@@ -34,17 +34,17 @@ type StartAIAgentInstanceRequest struct {
 	//
 	// 39f8e0bc005e4f309379701645f4****
 	AIAgentId *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
-	// The agent template configuration. Values you provide merge with the template configuration set in the console. If you omit this parameter, the agent uses its default configuration from the console.
+	// The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
 	//
-	// > This field is compatible with TemplateConfig. Fields in AgentConfig take precedence. If TemplateConfig contains fields not defined in AgentConfig, those fields are used. Use AgentConfig instead of TemplateConfig.
+	// > Compatible with TemplateConfig rules: Fields in AgentConfig take precedence. If TemplateConfig contains fields that are not specified in AgentConfig, the fields in TemplateConfig are used. Use AgentConfig instead of TemplateConfig.
 	AgentConfig *AIAgentConfig `json:"AgentConfig,omitempty" xml:"AgentConfig,omitempty"`
-	// The chat history synchronization configuration.
+	// The configuration for synchronizing chat records.
 	ChatSyncConfig *StartAIAgentInstanceRequestChatSyncConfig `json:"ChatSyncConfig,omitempty" xml:"ChatSyncConfig,omitempty" type:"Struct"`
-	// The configuration required for the agent at runtime.
+	// The runtime configuration required for the agent.
 	//
 	// This parameter is required.
 	RuntimeConfig *AIAgentRuntimeConfig `json:"RuntimeConfig,omitempty" xml:"RuntimeConfig,omitempty"`
-	// A unique identifier for the chat session. This parameter is optional.
+	// The unique identifier of the conversation. No default value.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type StartAIAgentInstanceRequest struct {
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
 	// Deprecated
 	//
-	// The agent template configuration. Values you provide merge with the template configuration set in the console. If you omit this parameter, the agent uses its default configuration from the console.
+	// The agent template configuration. The specified configuration is merged with and updates the agent template configuration in the console. If this parameter is not specified, the default configurations of the agent in the console are used.
 	//
-	// > The agent template configuration. This field is deprecated. See the AgentConfig field.
+	// > **[Deprecated]*	- The agent template configuration. For more information, see the AgentConfig parameter.
 	TemplateConfig *AIAgentTemplateConfig `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty"`
-	// User-defined data.
+	// The user-defined information.
 	//
 	// example:
 	//
@@ -160,13 +160,13 @@ func (s *StartAIAgentInstanceRequest) Validate() error {
 }
 
 type StartAIAgentInstanceRequestChatSyncConfig struct {
-	// The IM agent ID.
+	// The ID of the IM agent.
 	//
 	// example:
 	//
 	// ******005e4f309379701645f4****
 	IMAIAgentId *string `json:"IMAIAgentId,omitempty" xml:"IMAIAgentId,omitempty"`
-	// The receiver user ID.
+	// The ID of the receiving user.
 	//
 	// example:
 	//

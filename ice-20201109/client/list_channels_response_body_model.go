@@ -22,7 +22,7 @@ type iListChannelsResponseBody interface {
 }
 
 type ListChannelsResponseBody struct {
-	// The channels.
+	// The channel list.
 	ChannelList []*ChannelAssemblyChannel `json:"ChannelList,omitempty" xml:"ChannelList,omitempty" type:"Repeated"`
 	// The page number. Default value: 1.
 	//
@@ -36,13 +36,13 @@ type ListChannelsResponseBody struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// **Request ID**
+	// **The request ID.**
 	//
 	// example:
 	//
 	// xxx-xxxx-xxxxx-xxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of channels returned.
+	// The total number of channels.
 	//
 	// example:
 	//

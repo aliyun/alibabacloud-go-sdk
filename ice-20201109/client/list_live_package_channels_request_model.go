@@ -22,7 +22,7 @@ type iListLivePackageChannelsRequest interface {
 }
 
 type ListLivePackageChannelsRequest struct {
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// This parameter is required.
 	//
@@ -48,13 +48,7 @@ type ListLivePackageChannelsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sort order by creation time. Default value: desc.
-	//
-	// Valid values:
-	//
-	// - asc
-	//
-	// - desc
+	// The sorting order by creation time. Default value: desc (descending order).
 	//
 	// example:
 	//

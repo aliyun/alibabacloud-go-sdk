@@ -24,43 +24,43 @@ type iGetIpcDeviceInfoRequest interface {
 }
 
 type GetIpcDeviceInfoRequest struct {
-	// Capability. Default value is understand. Valid values:
+	// The capability. Default value: understand. Valid values:
 	//
-	// - understand: understanding
+	// - understand: Understanding.
 	//
-	// - understand-reid: understanding with reid
+	// - understand-reid: Understanding with ReID.
 	//
-	// - search: search
+	// - search: Search.
 	//
 	// example:
 	//
 	// understand
 	Capability *string `json:"Capability,omitempty" xml:"Capability,omitempty"`
-	// Device ID.
+	// The device ID.
 	//
 	// example:
 	//
 	// d123
 	DeviceId *string `json:"DeviceId,omitempty" xml:"DeviceId,omitempty"`
-	// End Time. UTC time in the format yyyy-MM-ddTHH:mm:ssZ. The difference between EndTime and StartTime must not exceed 180 days.
+	// The end time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ. The difference between the end time and the start time cannot exceed 180 days.
 	//
 	// example:
 	//
 	// 2017-02-11T12:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Page number for paging. Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// Page size, which specifies the number of entries displayed per page. Default value is 10. Maximum value is 50.
+	// The number of entries per page. Default value: 10. Maximum value: 50.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Start Time. UTC time in the format yyyy-MM-ddTHH:mm:ssZ.
+	// The start time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//

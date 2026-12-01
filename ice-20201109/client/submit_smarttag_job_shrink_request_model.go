@@ -34,71 +34,81 @@ type iSubmitSmarttagJobShrinkRequest interface {
 }
 
 type SubmitSmarttagJobShrinkRequest struct {
-	// The description of the video content can contain Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and must not exceed 1 KB.
+	// The description of the video content. It supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and can be up to 1 KB in length.
 	//
 	// example:
 	//
 	// example content ****
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// Deprecated.
+	// **[Deprecated]*	- This parameter is deprecated.
+	//
+	// example:
+	//
+	// This parameter is deprecated
 	ContentAddr *string `json:"ContentAddr,omitempty" xml:"ContentAddr,omitempty"`
-	// Deprecated.
+	// **[Deprecated]*	- This parameter is deprecated.
+	//
+	// example:
+	//
+	// This parameter is deprecated
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The input file for the job.
+	// input
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The callback URL. Only HTTP and HTTPS URLs are supported.
+	// The callback URL. Only HTTP and HTTPS are supported.
 	//
 	// example:
 	//
 	// https://example.com/endpoint/aliyun/ai?id=76401125000***
 	NotifyUrl *string `json:"NotifyUrl,omitempty" xml:"NotifyUrl,omitempty"`
-	// Additional request parameters, specified as a JSON string. For example: `{"needAsrData":true, "needOcrData":false}`.
+	// The additional request parameters, represented as a JSON string. Example: {"needAsrData":true, "needOcrData":false}. Field descriptions:
 	//
-	// - `needAsrData`: Specifies whether to include the raw Automatic Speech Recognition (ASR) results in the analysis output. The default is `false`.
+	// - needAsrData: a Boolean value that specifies whether to include the original ASR results in the analysis results. Default value: false. Set the value to true to include the original ASR results.
 	//
-	// - `needOcrData`: Specifies whether to include the raw Optical Character Recognition (OCR) results in the analysis output. The default is `false`.
+	// - needOcrData: a Boolean value that specifies whether to include the original OCR results in the analysis results. Default value: false. Set the value to true to include the original OCR results.
 	//
-	// - `needMetaData`: Specifies whether to include metadata in the analysis output. The default is `false`.
+	// - needMetaData: a Boolean value that specifies whether to include metadata in the analysis results. Default value: false. Set the value to true to include metadata.
 	//
-	// - `nlpParams`: A JSON object that specifies the input parameters for the Natural Language Processing (NLP) operator. If left empty, the operator is not used. For details, see the `nlpParams` table below.
+	// - nlpParams: a JSON object that specifies the input parameters for the NLP operator. Default value: empty (the NLP operator is not used). For more information, see the supplementary description of request parameters below.
 	//
 	// example:
 	//
 	// {"needAsrData":true, "needOcrData":false, "nlpParams":{"sourceLanguage":"cn"}}
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
-	// The scheduling configurations.
+	// scheduleConfig
 	ScheduleConfigShrink *string `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty"`
-	// Dynamic parameters for the job, which temporarily override or supplement the base template specified by `TemplateId`. The service merges the dynamic and template parameters to generate the final configuration for the current job and validates it before execution.
+	// The template parameters that are dynamically passed when the job is started. These parameters are used to temporarily override or supplement the configured parameters in the template specified by TemplateId. The server merges these parameters with the original template parameters by field to generate the final template configuration for the current job, and validates the configuration before execution.
 	//
 	// - Merge rules:
 	//
-	// 1. Values in the request override corresponding values in the template.
+	// 1. If a field already exists in the template, the value provided by the caller overrides the template value (caller takes precedence).
 	//
-	// 2. Fields in the request that do not exist in the template are added to the configuration.
+	// 2. If a field does not exist in the template, it is appended as a new field.
 	//
-	// - Currently supported dynamic fields:
+	// - Supported dynamic fields:
 	//
-	// 1. `FaceCategoryIds`: A list of face library IDs for recognition, separated by commas (,). You can include both system and custom library IDs.
+	// 1. FaceCategoryIds: the list of face library IDs that participate in recognition (separated by commas, which can include system library IDs and custom library IDs).
 	//
-	// - Note: These dynamic parameters affect only the current job and do not modify the template itself.
+	// - Precautions:
+	//
+	// This configuration affects only the execution of the current job and does not modify the template itself.
 	//
 	// example:
 	//
 	// {"FaceCategoryIds":"custom_face_lib1"}
 	TemplateConfig *string `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty"`
-	// The ID of the template that specifies the analysis algorithms to use.
+	// The ID of the template that is used to specify the analysis algorithm.
 	//
 	// example:
 	//
 	// 39f8e0bc005e4f309379701645f4
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The video title can contain Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and must not exceed 256 bytes.
+	// The video title. It supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and can be up to 256 bytes in length.
 	//
 	// example:
 	//
 	// example-title-****
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// Custom data to include in the callback. If you use Message Service (MNS) for callbacks, this data is included in the message. The maximum length is 1 KB.
+	// The custom data that is returned in an MNS callback. It can be up to 1 KB in length. For more information about how to configure an MNS callback queue, see the relevant documentation.
 	//
 	// example:
 	//

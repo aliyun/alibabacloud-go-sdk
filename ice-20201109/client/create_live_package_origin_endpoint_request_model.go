@@ -36,7 +36,7 @@ type iCreateLivePackageOriginEndpointRequest interface {
 }
 
 type CreateLivePackageOriginEndpointRequest struct {
-	// The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. Maximum length: 200 characters. Format: [A-Za-z0-9-_.]+
+	// The authorization code. You must specify at least one of AuthorizationCode and IpWhitelist. The code can be up to 200 characters in length. Format: [A-Za-z0-9-_.]+.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreateLivePackageOriginEndpointRequest struct {
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The idempotency token.
+	// The idempotency parameter.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type CreateLivePackageOriginEndpointRequest struct {
 	//
 	// example:
 	//
-	// This is an origin endpoint.
+	// This is an origin endpoint
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the origin endpoint. The name must contain only letters, digits, hyphens (-), and underscores (_). The name must be 1 to 200 characters in length. Format: [A-Za-z0-9_-]+
+	// The name of the origin endpoint. The name must be 1 to 200 characters in length and can contain only uppercase and lowercase letters, digits, hyphens (-), and underscores (_). Format: [A-Za-z0-9_-]+.
 	//
 	// This parameter is required.
 	//
@@ -78,13 +78,13 @@ type CreateLivePackageOriginEndpointRequest struct {
 	//
 	// channel-group-1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The IP blacklist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). Maximum length: 1000 characters.
+	// The IP blacklist. Subnet masks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses with commas (,). The blacklist can be up to 1,000 characters in length.
 	//
 	// example:
 	//
 	// 103.21.222.1/32,192.168.100.0/24
 	IpBlacklist *string `json:"IpBlacklist,omitempty" xml:"IpBlacklist,omitempty"`
-	// The IP whitelist. Subnet masks are supported. The value 0.0.0.0/0 is not allowed. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. Maximum length: 1000 characters.
+	// The IP address whitelist. Subnet masks are supported. You cannot configure 0.0.0.0/0. Separate multiple IP addresses with commas (,). You must specify at least one of IpWhitelist and AuthorizationCode. The whitelist can be up to 1,000 characters in length.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateLivePackageOriginEndpointRequest struct {
 	IpWhitelist *string `json:"IpWhitelist,omitempty" xml:"IpWhitelist,omitempty"`
 	// The live packaging configuration.
 	LivePackagingConfig *LivePackagingConfig `json:"LivePackagingConfig,omitempty" xml:"LivePackagingConfig,omitempty"`
-	// The manifest name. Default value: manifest.
+	// The name of the manifest. Default value: manifest.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type CreateLivePackageOriginEndpointRequest struct {
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of days for time-shifting. Maximum value: 30. Default value: 0, which indicates that time-shifting is not supported.
+	// The time-shift duration in days. Maximum value: 30. Default value: 0, which indicates that time-shift is not supported.
 	//
 	// example:
 	//

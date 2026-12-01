@@ -34,13 +34,15 @@ type iSubmitDNAJobShrinkRequest interface {
 }
 
 type SubmitDNAJobShrinkRequest struct {
-	// The DNA configuration in JSON format. If specified, these settings override the corresponding template parameters.
+	// The DNA configuration, which is a JSON object.
+	//
+	// If you specify this parameter, it overwrites the template parameters.
 	//
 	// example:
 	//
 	// {"SaveType": "save","MediaType":"video"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The DNA library ID. To create a DNA library, see [CreateDNADB](https://help.aliyun.com/document_detail/479275.html).
+	// The ID of the DNA library. To create a DNA library, see [CreateDNADB - Create a DNA library](https://help.aliyun.com/document_detail/479275.html).
 	//
 	// This parameter is required.
 	//
@@ -54,13 +56,13 @@ type SubmitDNAJobShrinkRequest struct {
 	InputShrink  *string `json:"Input,omitempty" xml:"Input,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The pipeline ID.
+	// The ID of the pipeline.
 	//
 	// example:
 	//
 	// 5246b8d12a62433ab77845074039****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The unique primary key for the video. You are responsible for ensuring its uniqueness.
+	// The unique primary key of the video. You must ensure its uniqueness.
 	//
 	// This parameter is required.
 	//
@@ -70,13 +72,13 @@ type SubmitDNAJobShrinkRequest struct {
 	PrimaryKey           *string `json:"PrimaryKey,omitempty" xml:"PrimaryKey,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The template ID.
+	// The ID of the template.
 	//
 	// example:
 	//
 	// S00000101-100060
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The user-defined data. The maximum length is 128 bytes.
+	// The custom user data. The maximum length is 128 bytes.
 	//
 	// example:
 	//

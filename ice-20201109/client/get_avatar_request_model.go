@@ -14,7 +14,7 @@ type iGetAvatarRequest interface {
 }
 
 type GetAvatarRequest struct {
-	// - The ID of the digital human.
+	// The digital human ID.
 	//
 	// This parameter is required.
 	//

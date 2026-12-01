@@ -20,15 +20,15 @@ type iQueryTraceExtractJobResponseBody interface {
 }
 
 type QueryTraceExtractJobResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *QueryTraceExtractJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned.
+	// The response message.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -96,11 +96,11 @@ func (s *QueryTraceExtractJobResponseBody) Validate() error {
 }
 
 type QueryTraceExtractJobResponseBodyData struct {
-	// The trace watermark information.
+	// The tracing watermark information.
 	//
 	// example:
 	//
-	// 测试溯源水印
+	// Trace extract test
 	Trace *string `json:"Trace,omitempty" xml:"Trace,omitempty"`
 }
 

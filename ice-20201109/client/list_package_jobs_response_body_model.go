@@ -62,7 +62,7 @@ func (s *ListPackageJobsResponseBody) Validate() error {
 }
 
 type ListPackageJobsResponseBodyPackageJobList struct {
-	// The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The token of the next page is returned after you call this operation for the first time.
+	// The pagination token for the next page. Leave this parameter empty for the first request. The token is returned after the first query.
 	//
 	// example:
 	//
@@ -112,25 +112,25 @@ func (s *ListPackageJobsResponseBodyPackageJobList) Validate() error {
 }
 
 type ListPackageJobsResponseBodyPackageJobListPackageJobs struct {
-	// The error code returned if the job fails.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the job was created. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-07T14:00:32Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the job was complete. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the job was completed. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-07T15:00:32Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The input of the job.
+	// The job inputs.
 	Inputs []*ListPackageJobsResponseBodyPackageJobListPackageJobsInputs `json:"Inputs,omitempty" xml:"Inputs,omitempty" type:"Repeated"`
 	// The job ID.
 	//
@@ -138,63 +138,63 @@ type ListPackageJobsResponseBodyPackageJobListPackageJobs struct {
 	//
 	// 7b38a5d86f1e47838927b6e7ccb1****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The error message that is returned.
+	// The error message.
 	//
 	// example:
 	//
 	// Resource content bad.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The time when the job was last modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the job was last modified. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-07T15:00:32Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The name of the job.
+	// The job name.
 	//
 	// example:
 	//
 	// job-name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output of the job.
+	// The job output.
 	Output *ListPackageJobsResponseBodyPackageJobListPackageJobsOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
-	// The ID of the ApsaraVideo Media Processing (MPS) queue that is used to run the job.
+	// The pipeline ID.
 	//
 	// example:
 	//
 	// 5b40833e4c3e4d4e95a866abb9a4****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority of the job. Valid values: 1 to 10. The greater the value, the higher the priority. Default value: 6.
+	// The job priority. A larger value indicates a higher priority. Valid values: 1 to 10. Default value: 6.
 	//
 	// example:
 	//
 	// 6
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The state of the job.
+	// The job status.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the job was submitted. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the job was submitted. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-07-07T14:00:32Z
 	SubmitTime *string `json:"SubmitTime,omitempty" xml:"SubmitTime,omitempty"`
-	// The source of the job. Valid values:
+	// The job source. Valid values:
 	//
-	// - API
+	// - API: API.
 	//
-	// - WorkFlow
+	// - WorkFlow: Workflow.
 	//
-	// - Console
+	// - Console: Console.
 	//
 	// example:
 	//
 	// API
 	TriggerSource *string `json:"TriggerSource,omitempty" xml:"TriggerSource,omitempty"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//
@@ -364,7 +364,7 @@ func (s *ListPackageJobsResponseBodyPackageJobListPackageJobs) Validate() error 
 }
 
 type ListPackageJobsResponseBodyPackageJobListPackageJobsInputs struct {
-	// The information about the input stream file.
+	// The packaging stream file information.
 	Input *ListPackageJobsResponseBodyPackageJobListPackageJobsInputsInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 }
 
@@ -395,21 +395,21 @@ func (s *ListPackageJobsResponseBodyPackageJobListPackageJobsInputs) Validate() 
 }
 
 type ListPackageJobsResponseBodyPackageJobListPackageJobsInputsInput struct {
-	// The media object.
+	// The media value:
 	//
-	// - If Type is set to OSS, the URL of an OSS object is returned. Both the OSS and HTTP protocols are supported.
+	// - If type is set to OSS, this parameter specifies a URL that supports the OSS protocol and HTTP protocol.
 	//
-	// - If Type is set to Media, set this parameter to the ID of a media asset.
+	// - If type is set to Media, this parameter specifies a media asset ID.
 	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the media object. Valid values:
+	// The media object type. Valid values:
 	//
-	// - OSS: an Object Storage Service (OSS) object.
+	// - OSS: an OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: a media asset ID.
 	//
 	// example:
 	//
@@ -448,21 +448,21 @@ func (s *ListPackageJobsResponseBodyPackageJobListPackageJobsInputsInput) Valida
 }
 
 type ListPackageJobsResponseBodyPackageJobListPackageJobsOutput struct {
-	// The media object.
+	// The media value:
 	//
-	// - If Type is set to OSS, the URL of an OSS object is returned. Both the OSS and HTTP protocols are supported.
+	// - If type is set to OSS, this parameter specifies a URL that supports the OSS protocol and HTTP protocol.
 	//
-	// - If Type is set to Media, set this parameter to the ID of a media asset.
+	// - If type is set to Media, this parameter specifies a media asset ID.
 	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the media object. Valid values:
+	// The media object type. Valid values:
 	//
-	// - OSS: an OSS object.
+	// - OSS: an OSS file.
 	//
-	// - Media: a media asset.
+	// - Media: a media asset ID.
 	//
 	// example:
 	//

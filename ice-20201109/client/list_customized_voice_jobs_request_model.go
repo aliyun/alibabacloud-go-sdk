@@ -24,19 +24,19 @@ type ListCustomizedVoiceJobsRequest struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Valid values: 1 to 100.
+	// The number of entries per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the human voice cloning job. Valid values:
+	// The type (edition) of the voice cloning task. Valid values:
 	//
-	// - Basic
+	// - Basic: Basic Edition.
 	//
-	// - Standard
+	// - Standard: Standard Edition.
 	//
-	// > : If you do not specify this parameter, the default value Basic is used.
+	// 	Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.
 	//
 	// example:
 	//

@@ -28,41 +28,43 @@ type iListAlertsRequest interface {
 }
 
 type ListAlertsRequest struct {
-	// The alert type.
+	// The alert type. Valid values:
+	//
+	// - Scheduling Error: An error occurred while building the schedule.
+	//
+	// - PlayBack Warning: An exception occurred while pulling the address when adding a source.
+	//
+	// - info: Information.
 	//
 	// example:
 	//
-	// Scheduling Error: An error occurred when building the schedule.
-	//
-	// PlayBack Warning: Address pull exception when adding source.
-	//
-	// info: Information.
+	// Scheduling Error
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The end of the time range to query.
+	// The end time.
 	//
 	// example:
 	//
 	// 2024-11-22T16:10:45Z
 	GmtEnd *string `json:"GmtEnd,omitempty" xml:"GmtEnd,omitempty"`
-	// The beginning of the time range to query.
+	// The start time.
 	//
 	// example:
 	//
 	// 2024-11-21T16:10:45Z
 	GmtStart *string `json:"GmtStart,omitempty" xml:"GmtStart,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ARN of the source or program.
+	// The resource ARN of the source or program.
 	//
 	// This parameter is required.
 	//
@@ -70,13 +72,13 @@ type ListAlertsRequest struct {
 	//
 	// acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The sorting order. By default, the query results are sorted by creation time in descending order. Valid values: asc and desc.
+	// The sorting parameter. By default, items are sorted in descending order of creation time.
 	//
 	// example:
 	//
 	// asc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The sorting order by modification time. Valid values: asc and desc.
+	// Sorts items by modification time.
 	//
 	// example:
 	//

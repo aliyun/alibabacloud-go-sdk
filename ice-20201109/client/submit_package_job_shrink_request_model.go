@@ -22,7 +22,7 @@ type iSubmitPackageJobShrinkRequest interface {
 }
 
 type SubmitPackageJobShrinkRequest struct {
-	// The input of the job.
+	// The inputs for the job.
 	//
 	// This parameter is required.
 	InputsShrink *string `json:"Inputs,omitempty" xml:"Inputs,omitempty"`
@@ -36,9 +36,9 @@ type SubmitPackageJobShrinkRequest struct {
 	//
 	// This parameter is required.
 	OutputShrink *string `json:"Output,omitempty" xml:"Output,omitempty"`
-	// The scheduling settings.
+	// The scheduling configuration.
 	ScheduleConfigShrink *string `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//

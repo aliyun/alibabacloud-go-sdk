@@ -18,27 +18,33 @@ type iListAvatarTrainingJobsRequest interface {
 }
 
 type ListAvatarTrainingJobsRequest struct {
-	// - The page number.
-	//
-	// - Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// - The number of entries per page.
+	// The number of entries per page.
 	//
-	// - Default value: 10.
+	// - Default value: 10
 	//
-	// - Valid values: 1 to 100.
+	// - Maximum value: 100
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// - The job state.
+	// The task status. Valid values:
 	//
-	// - Valid values: Init, Queuing, Training, Success, and Fail.
+	// - Init: initialized or draft
+	//
+	// - Queuing: queuing
+	//
+	// - Training: training
+	//
+	// - Success: training succeeded
+	//
+	// - Fail: training failed
 	//
 	// example:
 	//

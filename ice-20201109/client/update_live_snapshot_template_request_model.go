@@ -22,31 +22,31 @@ type iUpdateLiveSnapshotTemplateRequest interface {
 }
 
 type UpdateLiveSnapshotTemplateRequest struct {
-	// The naming format of the snapshot captured in overwrite mode.
+	// The file format for overwrite snapshots.
 	//
-	// - The value cannot start with a forward slash (/). Only the suffix .jpg is supported.
+	// - It cannot start with a forward slash (/) and currently supports only the .jpg extension.
 	//
-	// - The value cannot exceed 255 characters in length.
+	// - The maximum length is 255 characters.
 	//
-	// - The {JobId} placeholder is supported. It specifies the ID of the snapshot job.
+	// - Supported placeholder: {JobId}, which indicates the snapshot job ID.
 	//
 	// - Placeholders such as {UnixTimestamp}, {Sequence}, and {Date} are not allowed.
 	//
-	// - You must specify at least one of the OverwriteFormat and SequenceFormat parameters.
+	// - You must specify at least one of the file formats for overwrite snapshots and sequence snapshots.
 	//
 	// example:
 	//
 	// snapshot/{JobId}.jpg
 	OverwriteFormat *string `json:"OverwriteFormat,omitempty" xml:"OverwriteFormat,omitempty"`
-	// The naming format of the snapshot captured in time series mode.
+	// The file format for sequence snapshots.
 	//
-	// - The value cannot start with a forward slash (/). Only the suffix .jpg is supported.
+	// - It cannot start with a forward slash (/) and currently supports only the .jpg extension.
 	//
-	// - The value cannot exceed 255 characters in length.
+	// - The maximum length is 255 characters.
 	//
-	// - The {JobId}, {Date}, {UnixTimestamp}, and {Sequence} placeholders are supported. {JobId} specifies the ID of the snapshot job. {Date} specifies the date on which the snapshot is captured. {UnixTimestamp} specifies the timestamp of the snapshot. {Sequence} specifies the sequence number of the snapshot. You must specify at least one of the {UnixTimestamp} and {Sequence} placeholders.
+	// - Supported placeholders: {JobId} (snapshot job ID), {Date} (snapshot date), {UnixTimestamp} (timestamp), and {Sequence} (sequence number). You must specify at least one of {UnixTimestamp} and {Sequence}.
 	//
-	// - You must specify at least one of the OverwriteFormat and SequenceFormat parameters.
+	// - You must specify at least one of the file formats for overwrite snapshots and sequence snapshots.
 	//
 	// example:
 	//
@@ -60,19 +60,15 @@ type UpdateLiveSnapshotTemplateRequest struct {
 	//
 	// ****a046-263c-3560-978a-fb287782****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The name of the template.
-	//
-	// - It cannot exceed 128 characters in length.
+	// The template name. The maximum length is 128 characters.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Template 1
+	// template1
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The interval between two adjacent snapshots. Unit: seconds.
-	//
-	// - Valid values: [5,3600].
+	// The time interval between snapshots, in seconds. Valid values: 5 to 3600.
 	//
 	// This parameter is required.
 	//

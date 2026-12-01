@@ -24,37 +24,37 @@ type iListVodPackagingConfigurationsResponseBody interface {
 }
 
 type ListVodPackagingConfigurationsResponseBody struct {
-	// The packaging configurations.
+	// The list of packaging configurations.
 	PackagingConfigurations []*VodPackagingConfiguration `json:"PackagingConfigurations,omitempty" xml:"PackagingConfigurations,omitempty" type:"Repeated"`
-	// The page number. Default value: 1.
+	// The page number for paging. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10.
+	// The number of entries to return on each page for paging. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// ******11-DB8D-4A9A-875B-275798******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sorting order of the packaging configurations based on the time when they were created. Valid values:
+	// The sort order. Default value: desc. Valid values:
 	//
-	// - desc: descending order.
+	// - desc: Sorts the list in descending order of creation time.
 	//
-	// - asc: ascending order.
+	// - asc: Sorts the list in ascending order of creation time.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

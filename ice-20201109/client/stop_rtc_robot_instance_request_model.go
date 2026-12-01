@@ -14,7 +14,7 @@ type iStopRtcRobotInstanceRequest interface {
 }
 
 type StopRtcRobotInstanceRequest struct {
-	// Instance ID
+	// The instance ID.
 	//
 	// This parameter is required.
 	//

@@ -16,9 +16,9 @@ type iUpdateRtcRobotInstanceRequest interface {
 }
 
 type UpdateRtcRobotInstanceRequest struct {
-	// The configuration for the AI Agent instance.
+	// The configuration.
 	Config *UpdateRtcRobotInstanceRequestConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The ID of the AI Agent instance to update.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -64,19 +64,19 @@ func (s *UpdateRtcRobotInstanceRequest) Validate() error {
 }
 
 type UpdateRtcRobotInstanceRequestConfig struct {
-	// Controls whether voice interrupt is enabled. This change takes effect immediately.
+	// Specifies whether voice interruption is allowed. This setting takes effect immediately.
 	//
 	// example:
 	//
 	// false
 	EnableVoiceInterrupt *bool `json:"EnableVoiceInterrupt,omitempty" xml:"EnableVoiceInterrupt,omitempty"`
-	// The greeting message. The greeting is not updated if it has already been played.
+	// The greeting. Modifications do not take effect if the greeting has already been played.
 	//
 	// example:
 	//
-	// Hello
+	// hello
 	Greeting *string `json:"Greeting,omitempty" xml:"Greeting,omitempty"`
-	// The ID of the voice. The new voice takes effect on the AI Agent\\"s next utterance.
+	// The voice ID. The change takes effect for the next sentence spoken by the agent.
 	//
 	// example:
 	//

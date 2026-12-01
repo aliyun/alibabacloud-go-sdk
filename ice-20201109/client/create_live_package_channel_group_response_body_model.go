@@ -16,7 +16,7 @@ type iCreateLivePackageChannelGroupResponseBody interface {
 }
 
 type CreateLivePackageChannelGroupResponseBody struct {
-	// The information about the channel group.
+	// The channel group.
 	LivePackageChannelGroup *CreateLivePackageChannelGroupResponseBodyLivePackageChannelGroup `json:"LivePackageChannelGroup,omitempty" xml:"LivePackageChannelGroup,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,31 +62,31 @@ func (s *CreateLivePackageChannelGroupResponseBody) Validate() error {
 }
 
 type CreateLivePackageChannelGroupResponseBodyLivePackageChannelGroup struct {
-	// The time when the channel group was created. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+	// The time when the channel group was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The channel group description.
+	// The description of the channel group.
 	//
 	// example:
 	//
-	// This is an example description.
+	// This is a sample description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// example:
 	//
 	// example-group
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The time when the channel group was last modified. It is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
+	// The time when the channel group was created. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The origin domain.
+	// The origin domain name.
 	//
 	// example:
 	//

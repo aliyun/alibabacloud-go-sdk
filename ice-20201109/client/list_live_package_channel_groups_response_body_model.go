@@ -24,7 +24,7 @@ type iListLivePackageChannelGroupsResponseBody interface {
 }
 
 type ListLivePackageChannelGroupsResponseBody struct {
-	// The channel groups returned.
+	// The channel groups.
 	LivePackageChannelGroups []*ListLivePackageChannelGroupsResponseBodyLivePackageChannelGroups `json:"LivePackageChannelGroups,omitempty" xml:"LivePackageChannelGroups,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -50,7 +50,7 @@ type ListLivePackageChannelGroupsResponseBody struct {
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -134,31 +134,31 @@ func (s *ListLivePackageChannelGroupsResponseBody) Validate() error {
 }
 
 type ListLivePackageChannelGroupsResponseBodyLivePackageChannelGroups struct {
-	// The time when the channel group was created. It is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
+	// The time when the channel group was created. The time follows the `yyyy-MM-ddTHH:mm:ssZ` format and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The channel group description.
+	// The description of the channel group.
 	//
 	// example:
 	//
-	// 这是频道组的描述信息。
+	// This is the description information of the channel group.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// example:
 	//
 	// testChannelGroup
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The time when the channel group was last modified. It is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
+	// The time when the channel group was last modified. The time follows the `yyyy-MM-ddTHH:mm:ssZ` format and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2023-04-02T12:00:00Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The origin domain.
+	// The origin domain name.
 	//
 	// example:
 	//

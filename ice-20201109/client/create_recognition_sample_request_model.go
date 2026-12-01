@@ -30,17 +30,17 @@ type iCreateRecognitionSampleRequest interface {
 }
 
 type CreateRecognitionSampleRequest struct {
-	// The type of recognition this sample is for.
+	// The recognition type. Valid values:
 	//
-	// - landmark
+	// - landmark: custom landmark
 	//
-	// - object
+	// - object: custom object
 	//
-	// - logo
+	// - logo: custom logo
 	//
-	// - face
+	// - face: custom face
 	//
-	// - label
+	// - label: custom label
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type CreateRecognitionSampleRequest struct {
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The ID of the specific entity within the library.
+	// The ID of the entity.
 	//
 	// This parameter is required.
 	//
@@ -62,11 +62,11 @@ type CreateRecognitionSampleRequest struct {
 	//
 	// https://example.com/sample.png
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// The custom text label.
+	// The text prompt for the custom label.
 	//
 	// example:
 	//
-	// Complete front view
+	// Full front view
 	LabelPrompt *string `json:"LabelPrompt,omitempty" xml:"LabelPrompt,omitempty"`
 	// The ID of the recognition library.
 	//

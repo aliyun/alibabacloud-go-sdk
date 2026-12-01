@@ -16,17 +16,17 @@ type iStopChannelResponseBody interface {
 }
 
 type StopChannelResponseBody struct {
-	// **Request ID**
+	// **The request ID.**
 	//
 	// example:
 	//
 	// xxx-xxxx-xxxxx-xxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Specifies whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//

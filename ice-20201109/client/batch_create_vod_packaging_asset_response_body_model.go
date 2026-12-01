@@ -18,19 +18,19 @@ type iBatchCreateVodPackagingAssetResponseBody interface {
 }
 
 type BatchCreateVodPackagingAssetResponseBody struct {
-	// The name of the packaging group.
+	// The name of the VOD packaging group.
 	//
 	// example:
 	//
 	// vod_hls
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// ******3B-0E1A-586A-AC29-742247******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The results of asset ingestion.
+	// The list of creation results.
 	ResultList []*BatchCreateVodPackagingAssetResponseBodyResultList `json:"ResultList,omitempty" xml:"ResultList,omitempty" type:"Repeated"`
 }
 
@@ -83,15 +83,15 @@ func (s *BatchCreateVodPackagingAssetResponseBody) Validate() error {
 }
 
 type BatchCreateVodPackagingAssetResponseBodyResultList struct {
-	// The information about the ingested asset.
+	// The information about the successfully created asset.
 	Asset *VodPackagingAsset `json:"Asset,omitempty" xml:"Asset,omitempty"`
-	// The error code for failed ingestion.
+	// The error code for the creation failure.
 	//
 	// example:
 	//
 	// InvalidParameter.PackagingAssetAlreadyExists
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error message for failed ingestion.
+	// The detailed information about the creation failure.
 	//
 	// example:
 	//

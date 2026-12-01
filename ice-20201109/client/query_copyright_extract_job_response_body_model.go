@@ -20,15 +20,15 @@ type iQueryCopyrightExtractJobResponseBody interface {
 }
 
 type QueryCopyrightExtractJobResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *QueryCopyrightExtractJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned.
+	// The response message.
 	//
 	// example:
 	//
-	// Copyright watermark test
+	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type QueryCopyrightExtractJobResponseBodyData struct {
 	//
 	// example:
 	//
-	// 版权水印测试
+	// Copyright extract test
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 }
 

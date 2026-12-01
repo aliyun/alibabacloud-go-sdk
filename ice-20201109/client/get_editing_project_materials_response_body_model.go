@@ -22,23 +22,23 @@ type iGetEditingProjectMaterialsResponseBody interface {
 }
 
 type GetEditingProjectMaterialsResponseBody struct {
-	// Media assets associated with live streams.
+	// The materials associated with the live stream.
 	LiveMaterials []*GetEditingProjectMaterialsResponseBodyLiveMaterials `json:"LiveMaterials,omitempty" xml:"LiveMaterials,omitempty" type:"Repeated"`
-	// Collection of matching media assets.
+	// The media assets that meet the requirements.
 	MediaInfos []*GetEditingProjectMaterialsResponseBodyMediaInfos `json:"MediaInfos,omitempty" xml:"MediaInfos,omitempty" type:"Repeated"`
-	// ID of the project.
+	// The project ID.
 	//
 	// example:
 	//
 	// *****67ae06542b9b93e0d1c387*****
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Media assets associated with the editing project. After a live stream ends, it is linked to a standard editing project.
+	// The materials associated with the editing project. A live editing project is associated with a regular editing project after the live stream ends.
 	//
 	// example:
 	//
 	// *****9b145c5cafc2e057304fcd*****
 	ProjectMaterials []*string `json:"ProjectMaterials,omitempty" xml:"ProjectMaterials,omitempty" type:"Repeated"`
-	// ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -122,25 +122,25 @@ func (s *GetEditingProjectMaterialsResponseBody) Validate() error {
 }
 
 type GetEditingProjectMaterialsResponseBodyLiveMaterials struct {
-	// Name of the live streaming application.
+	// The application name of the live stream.
 	//
 	// example:
 	//
 	// testrecord
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// Streaming domain name for live streaming.
+	// The domain name of the live stream.
 	//
 	// example:
 	//
 	// test.alivecdn.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Streaming URL for the live stream.
+	// The URL of the live stream.
 	//
 	// example:
 	//
 	// rtmp://test.alivecdn.com/testrecord/teststream
 	LiveUrl *string `json:"LiveUrl,omitempty" xml:"LiveUrl,omitempty"`
-	// Name of the live stream.
+	// The stream name of the live stream.
 	//
 	// example:
 	//
@@ -197,11 +197,11 @@ func (s *GetEditingProjectMaterialsResponseBodyLiveMaterials) Validate() error {
 }
 
 type GetEditingProjectMaterialsResponseBodyMediaInfos struct {
-	// File information.
+	// The file information.
 	FileInfoList []*GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoList `json:"FileInfoList,omitempty" xml:"FileInfoList,omitempty" type:"Repeated"`
-	// Basic information about the media asset.
+	// The basic information of the media asset.
 	MediaBasicInfo *GetEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo `json:"MediaBasicInfo,omitempty" xml:"MediaBasicInfo,omitempty" type:"Struct"`
-	// ID of the media asset.
+	// The media ID.
 	//
 	// example:
 	//
@@ -263,7 +263,7 @@ func (s *GetEditingProjectMaterialsResponseBodyMediaInfos) Validate() error {
 }
 
 type GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoList struct {
-	// Basic file information, such as duration and size.
+	// The basic information of the file, including the duration and size.
 	FileBasicInfo *GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 }
 
@@ -294,67 +294,67 @@ func (s *GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoList) Validate(
 }
 
 type GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicInfo struct {
-	// Bitrate of the file.
+	// The bitrate.
 	//
 	// example:
 	//
 	// 1132.68
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// Duration of the file.
+	// The duration.
 	//
 	// example:
 	//
 	// 216.206667
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// Name of the file.
+	// The file name.
 	//
 	// example:
 	//
 	// example.mp4
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// Size of the file, in bytes.
+	// The file size in bytes.
 	//
 	// example:
 	//
 	// 30611502
 	FileSize *string `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// Status of the file.
+	// The file status.
 	//
 	// example:
 	//
 	// Normal
 	FileStatus *string `json:"FileStatus,omitempty" xml:"FileStatus,omitempty"`
-	// Type of the file.
+	// The file type.
 	//
 	// example:
 	//
 	// source_file
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// OSS URL of the file.
+	// The OSS URL of the file.
 	//
 	// example:
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// Container format.
+	// The container format.
 	//
 	// example:
 	//
 	// mov,mp4,m4a,3gp,3g2,mj2
 	FormatName *string `json:"FormatName,omitempty" xml:"FormatName,omitempty"`
-	// Height of the video.
+	// The height.
 	//
 	// example:
 	//
 	// 540
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Region where the file is stored.
+	// The storage region of the file.
 	//
 	// example:
 	//
 	// cn-shanghai
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// Width of the video.
+	// The width.
 	//
 	// example:
 	//
@@ -474,109 +474,109 @@ func (s *GetEditingProjectMaterialsResponseBodyMediaInfosFileInfoListFileBasicIn
 }
 
 type GetEditingProjectMaterialsResponseBodyMediaInfosMediaBasicInfo struct {
-	// Business type of the media asset.
+	// The business type.
 	//
 	// example:
 	//
 	// general
 	BusinessType *string `json:"BusinessType,omitempty" xml:"BusinessType,omitempty"`
-	// Category of the media asset.
+	// The category.
 	//
 	// example:
 	//
 	// video
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// URL of the thumbnail image.
+	// The URL of the cover image.
 	//
 	// example:
 	//
 	// http://sample-bucket.oss-cn-shanghai.aliyuncs.com/sample-corver.jpg?Expires=1628670610&OSSAccessKeyId=AK&Signature=signature
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// Time when the media asset was created.
+	// The time when the media asset was created. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:08Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Time when the media asset was deleted.
+	// The time when the media asset was deleted. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:08Z
 	DeletedTime *string `json:"DeletedTime,omitempty" xml:"DeletedTime,omitempty"`
-	// Description of the media asset.
+	// The description.
 	//
 	// example:
 	//
 	// sample_description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// URL of the media asset in the source system.
+	// The URL of the media asset to be registered in the corresponding system.
 	//
 	// example:
 	//
 	// http://bucket.oss-cn-shanghai.aliyuncs.com/file.mp4
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// ID of the media asset.
+	// The media ID.
 	//
 	// example:
 	//
 	// *****64623a94eca8516569c8f*****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// Tags associated with the media asset.
+	// The tags.
 	//
 	// example:
 	//
-	// tag1
+	// Tag,tag1
 	MediaTags *string `json:"MediaTags,omitempty" xml:"MediaTags,omitempty"`
-	// Media type of the asset.
+	// The media type.
 	//
 	// example:
 	//
 	// video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// Time when the media asset was last modified.
+	// The time when the media asset was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:08Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// Thumbnail images.
+	// The snapshots.
 	//
 	// example:
 	//
 	// null
 	Snapshots *string `json:"Snapshots,omitempty" xml:"Snapshots,omitempty"`
-	// Source of the media asset.
+	// The source.
 	//
 	// example:
 	//
 	// oss
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// Sprite image.
+	// The image sprites.
 	//
 	// example:
 	//
 	// null
 	SpriteImages *string `json:"SpriteImages,omitempty" xml:"SpriteImages,omitempty"`
-	// Status of the resource.
+	// The resource status.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Title of the media asset.
+	// The title.
 	//
 	// example:
 	//
 	// file.mp4
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// Status of the transcoding task.
+	// The transcoding status.
 	//
 	// example:
 	//
 	// Init
 	TranscodeStatus *string `json:"TranscodeStatus,omitempty" xml:"TranscodeStatus,omitempty"`
-	// User-defined data.
+	// The user data.
 	//
 	// example:
 	//

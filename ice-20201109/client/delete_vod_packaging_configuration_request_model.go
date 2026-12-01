@@ -14,7 +14,7 @@ type iDeleteVodPackagingConfigurationRequest interface {
 }
 
 type DeleteVodPackagingConfigurationRequest struct {
-	// The name of the packaging configuration.
+	// The name of the VOD packaging configuration.
 	//
 	// example:
 	//

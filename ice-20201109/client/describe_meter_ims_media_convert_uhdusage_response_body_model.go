@@ -16,7 +16,7 @@ type iDescribeMeterImsMediaConvertUHDUsageResponseBody interface {
 }
 
 type DescribeMeterImsMediaConvertUHDUsageResponseBody struct {
-	// The usage statistics of IMS on UHD transcoding of MPS.
+	// The metering data for MPS UHD transcoding in IMS.
 	Data []*DescribeMeterImsMediaConvertUHDUsageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,19 +66,19 @@ func (s *DescribeMeterImsMediaConvertUHDUsageResponseBody) Validate() error {
 }
 
 type DescribeMeterImsMediaConvertUHDUsageResponseBodyData struct {
-	// The usage duration, in minutes.
+	// The duration. Unit: minutes.
 	//
 	// example:
 	//
 	// 308028
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The transcoding specifications.
+	// The transcoding specification.
 	//
 	// example:
 	//
 	// SuperResolution.Standard.1080P
 	Specification *string `json:"Specification,omitempty" xml:"Specification,omitempty"`
-	// The beginning time of usage. The value is a 10-digit timestamp.
+	// The start timestamp of the time period, which is a 10-digit UNIX timestamp.
 	//
 	// example:
 	//

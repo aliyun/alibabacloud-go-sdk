@@ -28,7 +28,7 @@ type UpdateMediaToSearchLibRequest struct {
 	//
 	// ****019b82e24b37a1c2958dec38****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The message body.
+	// The message body of the media asset information.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type UpdateMediaToSearchLibRequest struct {
 	//
 	// name-1
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The name of the search library. Default value: ims-default-search-lib.
+	// The name of the search library. You must call the CreateSearchLib operation to create the search library in advance.
 	//
 	// example:
 	//

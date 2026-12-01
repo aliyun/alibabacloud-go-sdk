@@ -18,7 +18,7 @@ type iGetCustomizedVoiceJobResponseBody interface {
 }
 
 type GetCustomizedVoiceJobResponseBody struct {
-	// The data returned if the request was successful.
+	// The data returned when the call is successful.
 	Data *GetCustomizedVoiceJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -26,11 +26,11 @@ type GetCustomizedVoiceJobResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - true
+	// - true: The call is successful.
 	//
-	// - false
+	// - false: The call failed.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *GetCustomizedVoiceJobResponseBody) Validate() error {
 }
 
 type GetCustomizedVoiceJobResponseBodyData struct {
-	// The information about the human voice cloning job.
+	// The voice cloning task.
 	CustomizedVoiceJob *GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob `json:"CustomizedVoiceJob,omitempty" xml:"CustomizedVoiceJob,omitempty" type:"Struct"`
 }
 
@@ -114,7 +114,7 @@ func (s *GetCustomizedVoiceJobResponseBodyData) Validate() error {
 }
 
 type GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob struct {
-	// The time when the job was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time in UTC format.
 	//
 	// example:
 	//
@@ -122,21 +122,21 @@ type GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob struct {
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The gender. Valid values:
 	//
-	// - female
+	// - female: Female.
 	//
-	// - male
+	// - male: Male.
 	//
 	// example:
 	//
 	// female
 	Gender *string `json:"Gender,omitempty" xml:"Gender,omitempty"`
-	// The ID of the human voice cloning job.
+	// The ID of the voice cloning task.
 	//
 	// example:
 	//
 	// ****571c704445f9a0ee011406c2****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The status description.
+	// The additional description of the status.
 	//
 	// example:
 	//
@@ -144,39 +144,39 @@ type GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob struct {
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The scenario. Valid values:
 	//
-	// - story
+	// - story: Story.
 	//
-	// - interaction
+	// - interaction: Interaction.
 	//
-	// - navigation
+	// - navigation: Navigation.
 	//
 	// example:
 	//
 	// story
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
-	// The job state. Valid values:
+	// The task status. Valid values:
 	//
-	// - Initialization
+	// - Initialization: Initialized.
 	//
-	// - AudioDetecting
+	// - AudioDetecting: Audio detection is in progress.
 	//
-	// - PreTraining
+	// - PreTraining: Submitted for training and pending.
 	//
-	// - Training
+	// - Training: Training is in progress.
 	//
-	// - Success
+	// - Success: Training succeeded.
 	//
-	// - Fail
+	// - Fail: Training failed.
 	//
 	// example:
 	//
 	// Fail
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the human voice cloning job. Valid values:
+	// The type of the voice cloning task. Valid values:
 	//
-	// - Basic
+	// - Basic: Basic edition.
 	//
-	// - Standard
+	// - Standard: Standard edition.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob struct {
 	//
 	// example:
 	//
-	// 这是一个专属人声
+	// This is an exclusive human voice
 	VoiceDesc *string `json:"VoiceDesc,omitempty" xml:"VoiceDesc,omitempty"`
 	// The voice ID.
 	//
@@ -198,7 +198,7 @@ type GetCustomizedVoiceJobResponseBodyDataCustomizedVoiceJob struct {
 	//
 	// example:
 	//
-	// Basic
+	// The voice name.
 	VoiceName *string `json:"VoiceName,omitempty" xml:"VoiceName,omitempty"`
 }
 

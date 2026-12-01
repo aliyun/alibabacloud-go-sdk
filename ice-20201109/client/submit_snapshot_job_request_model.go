@@ -24,17 +24,17 @@ type iSubmitSnapshotJobRequest interface {
 }
 
 type SubmitSnapshotJobRequest struct {
-	// The input for the snapshot job.
+	// The snapshot input.
 	//
 	// This parameter is required.
 	Input *SubmitSnapshotJobRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The name of the snapshot job.
+	// The name of the job.
 	//
 	// example:
 	//
 	// SampleJob
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output destination for the snapshot job.
+	// The snapshot output.
 	//
 	// This parameter is required.
 	Output *SubmitSnapshotJobRequestOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
@@ -44,7 +44,7 @@ type SubmitSnapshotJobRequest struct {
 	//
 	// This parameter is required.
 	TemplateConfig *SubmitSnapshotJobRequestTemplateConfig `json:"TemplateConfig,omitempty" xml:"TemplateConfig,omitempty" type:"Struct"`
-	// Custom user data, passed as a JSON-formatted string.
+	// The custom user data.
 	//
 	// example:
 	//
@@ -139,21 +139,21 @@ func (s *SubmitSnapshotJobRequest) Validate() error {
 }
 
 type SubmitSnapshotJobRequestInput struct {
-	// The input media asset.
+	// The input media.
 	//
-	// - If `Type` is `OSS`, specify the OSS URL of the input file.
+	// - If Type is set to OSS, enter the OSS URL.
 	//
-	// - If `Type` is `Media`, specify the ID of the media asset.
+	// - If Type is set to Media, enter the media asset ID.
 	//
-	// The OSS URL must be in one of the following formats:
+	// The OSS URL must follow these rules:
 	//
-	// 1. `oss://bucket/object`
+	// 1. oss://bucket/object
 	//
-	// 2. `http(s)://bucket.oss-[RegionId].aliyuncs.com/object`
+	// 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
 	//
-	//    <br>In these formats, `bucket` is the name of an OSS bucket located in the same region as the current project, and `object` is the file path.<br>
+	// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
-	// > The OSS bucket specified in the URL must be added to IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
+	// > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before it can be used.
 	//
 	// This parameter is required.
 	//
@@ -161,11 +161,11 @@ type SubmitSnapshotJobRequestInput struct {
 	//
 	// oss://bucket/object.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the input. Valid values:
+	// The input type. Valid values:
 	//
-	// - `OSS`: an OSS file URL.
+	// - OSS: the URL of an OSS object.
 	//
-	// - `Media`: a media asset ID.
+	// - Media: the ID of a media asset.
 	//
 	// This parameter is required.
 	//
@@ -206,27 +206,27 @@ func (s *SubmitSnapshotJobRequestInput) Validate() error {
 }
 
 type SubmitSnapshotJobRequestOutput struct {
-	// The output media asset.
+	// The output media.
 	//
-	// - If `Type` is `OSS`, specify the OSS URL for the output file.
+	// - If Type is set to OSS, enter the OSS URL.
 	//
-	// - If `Type` is `Media`, specify the ID of the output media asset.
+	// - If Type is set to Media, enter the media asset ID.
 	//
-	// The OSS URL must be in one of the following formats:
+	// The OSS URL must follow these rules:
 	//
-	// 1. `oss://bucket/object`
+	// 1. oss://bucket/object
 	//
-	// 2. `http(s)://bucket.oss-[RegionId].aliyuncs.com/object`
+	// 2. http(s)://bucket.oss-[RegionId].aliyuncs.com/object
 	//
-	// In these formats, `bucket` is the name of an OSS bucket located in the same region as the current project, and `object` is the file path.
+	// In the URLs, bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
 	//
-	// - When capturing multiple static snapshots, the `object` must contain the `{Count}` placeholder.
+	// - When capturing multiple static snapshots, the object must contain the "{Count}" placeholder.
 	//
-	// - When capturing a sprite, the `object` must contain the `{TileCount}` placeholder.
+	// - When capturing a sprite snapshot, the object must contain the "{TileCount}" placeholder.
 	//
-	// - For WebVTT snapshots, the filename in the `object` path must end with `.vtt`.
+	// - For WebVTT snapshots, the object suffix must be ".vtt".
 	//
-	// > The OSS bucket specified in the URL must be added to IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before use.
+	// > The OSS bucket in the URL must be added to the IMS [storage management](https://help.aliyun.com/document_detail/609918.html) before it can be used.
 	//
 	// This parameter is required.
 	//
@@ -234,11 +234,11 @@ type SubmitSnapshotJobRequestOutput struct {
 	//
 	// oss://test-bucket/output-{Count}.jpg
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The type of the output. Valid values:
+	// The input type. Valid values:
 	//
-	// - `OSS`: an OSS file URL.
+	// - OSS: the URL of an OSS object.
 	//
-	// - `Media`: a media asset ID.
+	// - Media: the ID of a media asset.
 	//
 	// This parameter is required.
 	//
@@ -279,7 +279,7 @@ func (s *SubmitSnapshotJobRequestOutput) Validate() error {
 }
 
 type SubmitSnapshotJobRequestScheduleConfig struct {
-	// The pipeline ID.
+	// The ID of the pipeline.
 	//
 	// example:
 	//
@@ -309,9 +309,9 @@ func (s *SubmitSnapshotJobRequestScheduleConfig) Validate() error {
 }
 
 type SubmitSnapshotJobRequestTemplateConfig struct {
-	// Parameters used to override settings in the specified template.
+	// The override parameters.
 	OverwriteParams *SubmitSnapshotJobRequestTemplateConfigOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
-	// The snapshot template ID.
+	// The ID of the template.
 	//
 	// This parameter is required.
 	//
@@ -357,13 +357,13 @@ func (s *SubmitSnapshotJobRequestTemplateConfig) Validate() error {
 }
 
 type SubmitSnapshotJobRequestTemplateConfigOverwriteParams struct {
-	// The threshold for detecting and filtering black content in the first frame. This applies only to multi-frame snapshots.
+	// The threshold for filtering black screen images in the first frame of multi-frame snapshots.
 	//
 	// example:
 	//
 	// 30
 	BlackLevel *int32 `json:"BlackLevel,omitempty" xml:"BlackLevel,omitempty"`
-	// The number of snapshots to capture.
+	// The number of snapshots.
 	//
 	// example:
 	//
@@ -375,33 +375,33 @@ type SubmitSnapshotJobRequestTemplateConfigOverwriteParams struct {
 	//
 	// intra
 	FrameType *string `json:"FrameType,omitempty" xml:"FrameType,omitempty"`
-	// The output image height.
+	// The height of the output image.
 	//
 	// example:
 	//
 	// 480
 	Height *int32 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The interval between snapshots.
+	// The snapshot interval. Unit: seconds.
 	//
 	// example:
 	//
 	// 10
 	Interval *int64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// Specifies whether to stitch snapshots into a single sprite. This applies only to WebVTT snapshots.
+	// The WebVTT snapshot configuration. Specifies whether to stitch the output.
 	//
 	// example:
 	//
 	// true
 	IsSptFrag *bool `json:"IsSptFrag,omitempty" xml:"IsSptFrag,omitempty"`
-	// The threshold for determining whether a pixel is black.
+	// The threshold for determining whether a pixel is a black pixel.
 	//
 	// example:
 	//
 	// 70
 	PixelBlackThreshold *int32 `json:"PixelBlackThreshold,omitempty" xml:"PixelBlackThreshold,omitempty"`
-	// The sprite configuration.
+	// The sprite snapshot configuration.
 	SpriteSnapshotConfig *SubmitSnapshotJobRequestTemplateConfigOverwriteParamsSpriteSnapshotConfig `json:"SpriteSnapshotConfig,omitempty" xml:"SpriteSnapshotConfig,omitempty" type:"Struct"`
-	// The start time for capturing snapshots.
+	// The start time of the snapshot. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -413,7 +413,7 @@ type SubmitSnapshotJobRequestTemplateConfigOverwriteParams struct {
 	//
 	// Sprite
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The output image width.
+	// The width of the output image.
 	//
 	// example:
 	//
@@ -538,13 +538,13 @@ func (s *SubmitSnapshotJobRequestTemplateConfigOverwriteParams) Validate() error
 }
 
 type SubmitSnapshotJobRequestTemplateConfigOverwriteParamsSpriteSnapshotConfig struct {
-	// The height of each tile. Default: the height of the output snapshot.
+	// The height of a single image. Default value: the height of the snapshot output resolution.
 	//
 	// example:
 	//
 	// 480
 	CellHeight *int32 `json:"CellHeight,omitempty" xml:"CellHeight,omitempty"`
-	// The width of each tile. Default: the width of the output snapshot.
+	// The width of a single image. Default value: the width of the snapshot output resolution.
 	//
 	// example:
 	//
@@ -556,25 +556,25 @@ type SubmitSnapshotJobRequestTemplateConfigOverwriteParamsSpriteSnapshotConfig s
 	//
 	// #000000
 	Color *string `json:"Color,omitempty" xml:"Color,omitempty"`
-	// The number of columns in the sprite grid.
+	// The number of columns for image stitching.
 	//
 	// example:
 	//
 	// 20
 	Columns *int32 `json:"Columns,omitempty" xml:"Columns,omitempty"`
-	// The number of rows in the sprite grid.
+	// The number of rows for image stitching.
 	//
 	// example:
 	//
 	// 20
 	Lines *int32 `json:"Lines,omitempty" xml:"Lines,omitempty"`
-	// The margin around the sprite, in pixels. Default value: 0.
+	// The margin width. Default value: 0. Unit: pixels.
 	//
 	// example:
 	//
 	// 20
 	Margin *int32 `json:"Margin,omitempty" xml:"Margin,omitempty"`
-	// The padding between tiles, in pixels. Default value: 0.
+	// The spacing between images. Default value: 0. Unit: pixels.
 	//
 	// example:
 	//

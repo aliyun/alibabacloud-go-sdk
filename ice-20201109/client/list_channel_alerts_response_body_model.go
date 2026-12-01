@@ -22,27 +22,27 @@ type iListChannelAlertsResponseBody interface {
 }
 
 type ListChannelAlertsResponseBody struct {
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The alerts.
+	// The list of program alerts.
 	ProgramAlerts []*ListChannelAlertsResponseBodyProgramAlerts `json:"ProgramAlerts,omitempty" xml:"ProgramAlerts,omitempty" type:"Repeated"`
-	// **Request ID**
+	// **The request ID.**
 	//
 	// example:
 	//
 	// xxx-xxxx-xxxxx-xxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of alerts returned.
+	// The number of alerts.
 	//
 	// example:
 	//
@@ -123,23 +123,25 @@ type ListChannelAlertsResponseBodyProgramAlerts struct {
 	//
 	// acs:ims:mediaweaver:<regionId>:<userId>:program/myChannel/MyProgram
 	Arn *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
-	// The alert type.
+	// The category. Valid values:
+	//
+	// - Scheduling Error: An error occurred while building the schedule.
+	//
+	// - PlayBack Warning: An exception occurred when pulling the address while adding a source.
+	//
+	// - info: Information.
 	//
 	// example:
 	//
-	// Scheduling Error: An error occurred when building the schedule.
-	//
-	// PlayBack Warning: Address pull exception when adding source.
-	//
-	// info: Information.
+	// Scheduling Error
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The number of alerts.
+	// The total number.
 	//
 	// example:
 	//
 	// 4
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The time when the alert was last modified in UTC.
+	// The modification time.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iListLivePackageOriginEndpointsResponseBody interface {
 }
 
 type ListLivePackageOriginEndpointsResponseBody struct {
-	// The origin endpoints returned.
+	// The live packaging origin endpoints.
 	LivePackageOriginEndpoints []*ListLivePackageOriginEndpointsResponseBodyLivePackageOriginEndpoints `json:"LivePackageOriginEndpoints,omitempty" xml:"LivePackageOriginEndpoints,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -38,19 +38,25 @@ type ListLivePackageOriginEndpointsResponseBody struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
 	// b9f90a7ac8904db28dc18e0c2a72c75d
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sort order. Valid values: `asc` and `desc` (default).
+	// The sorting order. Valid values:
+	//
+	// - `asc`: Ascending order.
+	//
+	// - `desc`: Descending order.
+	//
+	// Default value: `desc`.
 	//
 	// example:
 	//
 	// desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -140,49 +146,49 @@ type ListLivePackageOriginEndpointsResponseBodyLivePackageOriginEndpoints struct
 	//
 	// Abc123Def456
 	AuthorizationCode *string `json:"AuthorizationCode,omitempty" xml:"AuthorizationCode,omitempty"`
-	// The channel name.
+	// The name of the channel.
 	//
 	// example:
 	//
 	// channel-1
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The time when the endpoint was created.
+	// The creation time. The time is displayed in the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2023-04-01T12:00:00Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The endpoint description.
+	// The description of the endpoint.
 	//
 	// example:
 	//
-	// This is an origin endpoint.
+	// This is an origin endpoint
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The endpoint name.
+	// The name of the endpoint.
 	//
 	// example:
 	//
 	// endpoint-1
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The endpoint URL.
+	// The URL of the endpoint.
 	//
 	// example:
 	//
 	// https://xxx.packagepull-abcxxx.ap-southeast-1.aliyuncsiceintl.com/v1/group01/1/ch01/manifest.m3u8
 	EndpointUrl *string `json:"EndpointUrl,omitempty" xml:"EndpointUrl,omitempty"`
-	// The channel group name.
+	// The name of the channel group.
 	//
 	// example:
 	//
 	// channel-group-1
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The IP address blacklist.
+	// The IP blacklist.
 	//
 	// example:
 	//
 	// 10.21.222.1/32,192.168.100.0/24
 	IpBlacklist *string `json:"IpBlacklist,omitempty" xml:"IpBlacklist,omitempty"`
-	// The IP address whitelist.
+	// The IP whitelist.
 	//
 	// example:
 	//
@@ -194,7 +200,7 @@ type ListLivePackageOriginEndpointsResponseBodyLivePackageOriginEndpoints struct
 	//
 	// 2023-04-01T12:00:00Z
 	LastModified *string `json:"LastModified,omitempty" xml:"LastModified,omitempty"`
-	// The playlist name.
+	// The name of the manifest.
 	//
 	// example:
 	//
@@ -206,7 +212,7 @@ type ListLivePackageOriginEndpointsResponseBodyLivePackageOriginEndpoints struct
 	//
 	// HLS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The number of days that time-shifted content is available.
+	// The time-shift duration in days.
 	//
 	// example:
 	//

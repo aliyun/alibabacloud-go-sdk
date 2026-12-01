@@ -18,9 +18,9 @@ type iListCustomTemplatesResponseBody interface {
 }
 
 type ListCustomTemplatesResponseBody struct {
-	// An array of custom template objects.
+	// The list of templates.
 	CustomTemplateList []*ListCustomTemplatesResponseBodyCustomTemplateList `json:"CustomTemplateList,omitempty" xml:"CustomTemplateList,omitempty" type:"Repeated"`
-	// The unique identifier for the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -83,20 +83,21 @@ func (s *ListCustomTemplatesResponseBody) Validate() error {
 }
 
 type ListCustomTemplatesResponseBodyCustomTemplateList struct {
-	// The time when the template was created, in UTC and formatted as YYYY-MM-DDTHH:mm:ssZ.
+	// The time when the template was created. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-07-12T16:17:54Z
-	CreateTime   *string                                                        `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The reserved information for frontend display.
 	FrontendHint *ListCustomTemplatesResponseBodyCustomTemplateListFrontendHint `json:"FrontendHint,omitempty" xml:"FrontendHint,omitempty" type:"Struct"`
-	// Whether the template is a default template.
+	// Indicates whether the template is the default template.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The time when the template was last modified, in UTC and formatted as YYYY-MM-DDTHH:mm:ssZ.
+	// The time when the template was modified. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -120,7 +121,7 @@ type ListCustomTemplatesResponseBodyCustomTemplateList struct {
 	//
 	// AudioTranscode
 	SubtypeName *string `json:"SubtypeName,omitempty" xml:"SubtypeName,omitempty"`
-	// The template configuration, as a JSON string.
+	// The template parameters.
 	//
 	// example:
 	//
@@ -138,13 +139,13 @@ type ListCustomTemplatesResponseBodyCustomTemplateList struct {
 	//
 	// test-template
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The template type ID.
+	// The templatetype ID.
 	//
 	// example:
 	//
 	// 1
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The template type name.
+	// The templatetype name.
 	//
 	// example:
 	//
@@ -278,6 +279,7 @@ func (s *ListCustomTemplatesResponseBodyCustomTemplateList) Validate() error {
 }
 
 type ListCustomTemplatesResponseBodyCustomTemplateListFrontendHint struct {
+	// The hint information for the transcode template.
 	TranscodeTemplateHint *ListCustomTemplatesResponseBodyCustomTemplateListFrontendHintTranscodeTemplateHint `json:"TranscodeTemplateHint,omitempty" xml:"TranscodeTemplateHint,omitempty" type:"Struct"`
 }
 
@@ -308,6 +310,11 @@ func (s *ListCustomTemplatesResponseBodyCustomTemplateListFrontendHint) Validate
 }
 
 type ListCustomTemplatesResponseBodyCustomTemplateListFrontendHintTranscodeTemplateHint struct {
+	// The bitrate control type.
+	//
+	// example:
+	//
+	// CRF
 	BitrateControlType *string `json:"BitrateControlType,omitempty" xml:"BitrateControlType,omitempty"`
 }
 

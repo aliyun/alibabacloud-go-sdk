@@ -30,15 +30,15 @@ type iListHotwordLibrariesRequest interface {
 }
 
 type ListHotwordLibrariesRequest struct {
-	// The end of the time range to query.
+	// The end time for filtering. The time is in ISO 8601 format and uses UTC time (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:10Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The maximum number of entries to return.
+	// The maximum number of records returned for the current request.
 	//
-	// Default value: 10. Valid values: 1 to 100.
+	// Maximum value: 100. Default value: 10.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListHotwordLibrariesRequest struct {
 	//
 	// Hotword library name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The position from which to start reading.
 	//
 	// example:
 	//
@@ -62,31 +62,33 @@ type ListHotwordLibrariesRequest struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Valid values: 1 to 100.
+	// The number of entries per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sorting order. By default, the query results are sorted by creation time in descending order.
+	// The sorting parameter. By default, the results are sorted in descending order of creation time.
 	//
 	// example:
 	//
 	// CreationTime:Desc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The beginning of the time range to query.
+	// The start time for filtering. The time is in ISO 8601 format and uses UTC time (ending with Z).
 	//
 	// example:
 	//
 	// 2020-12-26T04:11:10Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The usage scenario of the hotword library. Valid values:
+	// The scenarios of the hotword library. Valid values:
 	//
-	// - ASR: Automatic Speech Recognition
+	// - ASR: ASR intelligent text recognition.
 	//
-	// - StructuredMediaAssets: structured media analysis
+	// - StructuredMediaAssets: Structured media assets.
 	//
-	// - VideoTranslation: Video translation. This field cannot be modified after the hotword library is created.
+	// - VideoTranslation: Video translation.
+	//
+	// Once a hotword library is created, this field cannot be modified.
 	//
 	// example:
 	//

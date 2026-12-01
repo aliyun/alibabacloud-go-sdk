@@ -26,23 +26,39 @@ type iSetNotifyConfigRequest interface {
 }
 
 type SetNotifyConfigRequest struct {
-	// The ID of the AI Agent.
+	// The agent ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 39f8e0bc005e4f309379701645f4****
-	AIAgentId    *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
+	AIAgentId *string `json:"AIAgentId,omitempty" xml:"AIAgentId,omitempty"`
+	// Required when custom OSS recording is enabled. The Object Storage Service (OSS) output directory prefix for sentence-level audio recording, in the format of `oss://<bucket>/<prefix>/`. The service automatically generates the recording directory and WAV file names under this prefix. This is not the path to a specific final WAV file, nor is it an HTTPS download URL.
+	//
+	// example:
+	//
+	// oss://example-bucket/ai-agent-recordings/
 	AudioOssPath *string `json:"AudioOssPath,omitempty" xml:"AudioOssPath,omitempty"`
-	// The callback URL for receiving event notifications. This is not set by default.
+	// The URL for receiving callback notifications. By default, this parameter is not specified.
 	//
 	// example:
 	//
 	// http://customer.com/callback
-	CallbackUrl          *string `json:"CallbackUrl,omitempty" xml:"CallbackUrl,omitempty"`
-	EnableAudioRecording *bool   `json:"EnableAudioRecording,omitempty" xml:"EnableAudioRecording,omitempty"`
-	// Specifies whether to enable or disable event notifications.
+	CallbackUrl *string `json:"CallbackUrl,omitempty" xml:"CallbackUrl,omitempty"`
+	// Specifies whether to enable user OSS output for sentence-level audio recording. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
+	//
+	// When this feature is enabled, you must also enable notifications, configure a callback URL, specify a valid OSS directory, and subscribe to the corresponding recording events.
+	//
+	// example:
+	//
+	// true
+	EnableAudioRecording *bool `json:"EnableAudioRecording,omitempty" xml:"EnableAudioRecording,omitempty"`
+	// Specifies whether to enable or disable event callbacks.
 	//
 	// This parameter is required.
 	//
@@ -50,19 +66,21 @@ type SetNotifyConfigRequest struct {
 	//
 	// true
 	EnableNotify *bool `json:"EnableNotify,omitempty" xml:"EnableNotify,omitempty"`
-	// The event types. If you do not specify this parameter, all event types are subscribed to by default. Valid values:
+	// The event types. If you do not specify this parameter, all event types are selected. Valid values:
 	//
-	// - agent_start
+	// - agent_start: The agent is ready.
 	//
-	// - agent_stop
+	// - agent_stop: The agent is stopped.
 	//
-	// - error
+	// - error: A task error occurs.
+	//
+	// - session_start: The session is ready.
 	//
 	// example:
 	//
 	// agent_start,agent_stop,error
 	EventTypes *string `json:"EventTypes,omitempty" xml:"EventTypes,omitempty"`
-	// An authentication token for event callbacks. The service includes this token in the `Authorization` header of each callback request.
+	// The authentication token for callbacks. This token is included in the Authorization header of the callback request. By default, this parameter is not specified.
 	//
 	// example:
 	//

@@ -62,27 +62,27 @@ func (s *SubmitTranscodeJobResponseBody) Validate() error {
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJob struct {
-	// The job creation time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The job creation time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The job completion time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The job completion time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The job input group. A single input creates a transcoding job. Multiple inputs create an audio and video stream merging job.
+	// The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate an audio and video stream merging job.
 	InputGroup []*SubmitTranscodeJobResponseBodyTranscodeParentJobInputGroup `json:"InputGroup,omitempty" xml:"InputGroup,omitempty" type:"Repeated"`
-	// The number of sub-jobs.
+	// The number of child jobs.
 	//
 	// example:
 	//
 	// 1
 	JobCount *int32 `json:"JobCount,omitempty" xml:"JobCount,omitempty"`
-	// The task name.
+	// The job name.
 	//
 	// example:
 	//
@@ -102,39 +102,29 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJob struct {
 	//
 	// 0
 	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The request ID returned when the job was submitted.
+	// The request ID for the job submission.
 	//
 	// example:
 	//
 	// 31E30781-9495-5E2D-A84D-759B0A01E262
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task scheduling configuration.
+	// The job scheduling configuration.
 	ScheduleConfig *SubmitTranscodeJobResponseBodyTranscodeParentJobScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
-	// The job status. Valid values:
-	//
-	// - Success: After all sub-jobs are completed, the job is successful if at least one sub-job succeeds.
-	//
-	// - Fail: All sub-jobs failed.
+	// The job status. Valid values: Success (at least one child job succeeds after all child jobs are completed) and Fail (all child jobs fail).
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The job submission time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	SubmitTime *string `json:"SubmitTime,omitempty" xml:"SubmitTime,omitempty"`
-	// The list of subtasks.
+	// The child job list.
 	TranscodeJobList []*SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList `json:"TranscodeJobList,omitempty" xml:"TranscodeJobList,omitempty" type:"Repeated"`
-	// The job source. Valid values:
-	//
-	// - API: API.
-	//
-	// - WorkFlow: workflow.
-	//
-	// - Console: console.
+	// The job source. Valid values: API, WorkFlow, and Console.
 	//
 	// example:
 	//
@@ -330,11 +320,19 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJob) Validate() error {
 type SubmitTranscodeJobResponseBodyTranscodeParentJobInputGroup struct {
 	// The media value.
 	//
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	// - If Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -422,11 +420,19 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroup) Validate()
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupOutput struct {
 	// The media value.
 	//
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	// - If Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -465,15 +471,15 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupOutput) Vali
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfig struct {
-	// The multi-input stream merging configuration.
+	// The multi-input stream mixing configuration.
 	CombineConfigs []*SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigCombineConfigs `json:"CombineConfigs,omitempty" xml:"CombineConfigs,omitempty" type:"Repeated"`
 	// The encryption configuration.
 	Encryption *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigEncryption `json:"Encryption,omitempty" xml:"Encryption,omitempty" type:"Struct"`
-	// The image watermark configuration.
+	// The image watermark settings.
 	ImageWatermarks []*SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarks `json:"ImageWatermarks,omitempty" xml:"ImageWatermarks,omitempty" type:"Repeated"`
 	// The subtitle burn-in configuration.
 	Subtitles []*SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitles `json:"Subtitles,omitempty" xml:"Subtitles,omitempty" type:"Repeated"`
-	// The text watermark configuration.
+	// The text watermark settings.
 	TextWatermarks []*SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarks `json:"TextWatermarks,omitempty" xml:"TextWatermarks,omitempty" type:"Repeated"`
 	// The transcoding configuration.
 	Transcode *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscode `json:"Transcode,omitempty" xml:"Transcode,omitempty" type:"Struct"`
@@ -671,7 +677,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigEncryption struct {
-	// The key ciphertext for standard encryption.
+	// The ciphertext of the standard encryption key.
 	//
 	// example:
 	//
@@ -689,7 +695,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigEnc
 	//
 	// PrivateEncryption
 	EncryptType *string `json:"EncryptType,omitempty" xml:"EncryptType,omitempty"`
-	// The key service type. Currently, only KMS and Base64 are supported.
+	// The key service type. Only KMS and Base64 are supported.
 	//
 	// example:
 	//
@@ -746,7 +752,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarks struct {
-	// The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+	// The override parameters. If specified, these parameters override the corresponding parameters in the template.
 	OverwriteParams *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -792,13 +798,37 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParams struct {
-	// The horizontal offset of the watermark image relative to the output video.
+	// The horizontal offset of the watermark image relative to the output video. Default value: 0. The value can be in one of the following formats:
+	//
+	// - Integer: The offset in pixels.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the horizontal offset to the width of the output resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
 	// 10
 	Dx *string `json:"Dx,omitempty" xml:"Dx,omitempty"`
-	// The vertical offset of the watermark image relative to the output video.
+	// The vertical offset of the watermark image relative to the output video. Default value: 0. The value can be in one of the following formats:
+	//
+	// - Integer: The offset in pixels.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the vertical offset to the height of the output resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
@@ -806,7 +836,19 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigIma
 	Dy *string `json:"Dy,omitempty" xml:"Dy,omitempty"`
 	// The watermark image file.
 	File *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsFile `json:"File,omitempty" xml:"File,omitempty" type:"Struct"`
-	// The height of the watermark image on the output video.
+	// The height of the watermark image on the output video. The value can be in one of the following formats:
+	//
+	// - Integer: The pixel value of the watermark image height.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the watermark image height to the height of the output video resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
@@ -814,13 +856,29 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigIma
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
 	// The position of the watermark.
 	//
+	// - Valid values: TopRight (top right), TopLeft (top left), BottomRight (bottom right), and BottomLeft (bottom left).
+	//
+	// - Default value: TopRight.
+	//
 	// example:
 	//
 	// TopLeft
 	ReferPos *string `json:"ReferPos,omitempty" xml:"ReferPos,omitempty"`
-	// The dynamic watermark display time settings.
+	// The display time settings for dynamic watermarks.
 	Timeline *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsTimeline `json:"Timeline,omitempty" xml:"Timeline,omitempty" type:"Struct"`
-	// The width of the watermark image on the output video.
+	// The width of the watermark image on the output video. The value can be in one of the following formats:
+	//
+	// - Integer: The pixel value of the watermark image width.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the watermark image width to the width of the output video resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
@@ -916,11 +974,19 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsFile struct {
 	// The media value.
 	//
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	// - If Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -959,13 +1025,23 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigImageWatermarksOverwriteParamsTimeline struct {
-	// The duration for which the watermark is displayed.
+	// The duration of the watermark.
+	//
+	// - Valid values: [numeric value, ToEND].
+	//
+	// - Default value: ToEND.
 	//
 	// example:
 	//
 	// ToEND
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
 	// The time when the watermark starts to appear.
+	//
+	// - Unit: seconds.
+	//
+	// - Valid values: numeric values.
+	//
+	// - Default value: 0.
 	//
 	// example:
 	//
@@ -1004,7 +1080,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitles struct {
-	// The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+	// The override parameters. If specified, these parameters override the corresponding parameters in the template.
 	OverwriteParams *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitlesOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -1113,11 +1189,19 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigSubtitlesOverwriteParamsFile struct {
 	// The media value.
 	//
+	//       When Type is set to OSS, the value is a URL. The OSS and HTTP protocols are supported.
+	//
+	//       When Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -1156,7 +1240,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarks struct {
-	// The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+	// The override parameters. If specified, these parameters override the corresponding parameters in the template.
 	OverwriteParams *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarksOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -1202,19 +1286,27 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTextWatermarksOverwriteParams struct {
-	// Adjusts the font size based on the output video size.
+	// Specifies whether to adjust the font size based on the size of the output video.
+	//
+	// - true: false
+	//
+	// - default: false
 	//
 	// example:
 	//
 	// false
 	Adaptive *string `json:"Adaptive,omitempty" xml:"Adaptive,omitempty"`
-	// The border color.
+	// The stroke color. Default value: Black. For more valid values, see BorderColor.
 	//
 	// example:
 	//
 	// #006400
 	BorderColor *string `json:"BorderColor,omitempty" xml:"BorderColor,omitempty"`
 	// The border width.
+	//
+	// - Default value: 0.
+	//
+	// - Valid values: 1 to 4096.
 	//
 	// example:
 	//
@@ -1228,11 +1320,15 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTex
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The font transparency.
 	//
+	// - Valid values: (0, 1].
+	//
+	// - Default value: 1.0.
+	//
 	// example:
 	//
 	// 1.0
 	FontAlpha *string `json:"FontAlpha,omitempty" xml:"FontAlpha,omitempty"`
-	// The font color.
+	// The color.
 	//
 	// example:
 	//
@@ -1246,17 +1342,29 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTex
 	FontName *string `json:"FontName,omitempty" xml:"FontName,omitempty"`
 	// The font size.
 	//
+	// - Default value: 16.
+	//
+	// - Valid values: 5 to 119.
+	//
 	// example:
 	//
 	// 16
 	FontSize *int32 `json:"FontSize,omitempty" xml:"FontSize,omitempty"`
 	// The left margin of the text.
 	//
+	// - Default value: 0.
+	//
+	// - Valid values: 0 to 4096.
+	//
 	// example:
 	//
 	// 10
 	Left *string `json:"Left,omitempty" xml:"Left,omitempty"`
 	// The top margin of the text.
+	//
+	// - Default value: 0.
+	//
+	// - Valid values: 0 to 4096.
 	//
 	// example:
 	//
@@ -1367,7 +1475,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscode struct {
-	// The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+	// The override parameters. If specified, these parameters override the corresponding parameters in the template.
 	OverwriteParams *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -1417,7 +1525,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	Audio *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsAudio `json:"Audio,omitempty" xml:"Audio,omitempty" type:"Struct"`
 	// The container format settings.
 	Container *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsContainer `json:"Container,omitempty" xml:"Container,omitempty" type:"Struct"`
-	// The muxing settings.
+	// The multiplexing settings.
 	MuxConfig *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsMuxConfig `json:"MuxConfig,omitempty" xml:"MuxConfig,omitempty" type:"Struct"`
 	// The conditional transcoding parameters.
 	TransConfig *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsTransConfig `json:"TransConfig,omitempty" xml:"TransConfig,omitempty" type:"Struct"`
@@ -1510,23 +1618,29 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsAudio struct {
 	// The audio bitrate of the output file.
 	//
+	// - Valid values: 8 to 1000.
+	//
+	// - Unit: Kbit/s.
+	//
+	// - Default value: 128.
+	//
 	// example:
 	//
 	// 128
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The number of audio channels.
+	// The number of audio channels. Default value: 2.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The audio codec format. Valid values: AAC, MP3, VORBIS, and FLAC.
+	// The audio codec format. Valid values: AAC, MP3, VORBIS, and FLAC. Default value: AAC.
 	//
 	// example:
 	//
 	// AAC
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// The audio encoding preset.
+	// The audio encoding profile. When Codec is set to AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, and aac_eld.
 	//
 	// example:
 	//
@@ -1538,7 +1652,11 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	//
 	// false
 	Remove *string `json:"Remove,omitempty" xml:"Remove,omitempty"`
-	// The sample rate.
+	// The audio sampling rate.
+	//
+	// - Default value: 44100. Valid values: 22050, 32000, 44100, 48000, and 96000.
+	//
+	// - Unit: Hz.
 	//
 	// example:
 	//
@@ -1629,7 +1747,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsAudioVolume struct {
-	// The target loudness.
+	// The target volume.
 	//
 	// example:
 	//
@@ -1647,7 +1765,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	//
 	// auto
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
-	// The Peak Volume.
+	// The peak volume.
 	//
 	// example:
 	//
@@ -1771,7 +1889,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	//
 	// 10
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The forced segment time point.
+	// The forced segmentation time points.
 	//
 	// example:
 	//
@@ -1810,49 +1928,99 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsTransConfig struct {
-	// The resolution rewriting method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode.
+	// The resolution adjustment method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode. Valid values: rescale, crop, pad, and none.
+	//
+	// Default value: none.
 	//
 	// example:
 	//
 	// none
 	AdjDarMethod *string `json:"AdjDarMethod,omitempty" xml:"AdjDarMethod,omitempty"`
-	// Specifies whether to check the audio bitrate. Only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail can be used. IsCheckAudioBitrateFail takes higher priority.
+	// Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. IsCheckAudioBitrateFail has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input audio bitrate is lower than the output setting, the input audio bitrate is used for transcoding.
+	//
+	// - false: Does not check the bitrate.
+	//
+	// Default value:
+	//
+	// - false if the parameter is empty and the codec is different from the input source.
+	//
+	// - true if the parameter is empty and the codec is the same as the input source.
 	//
 	// example:
 	//
 	// true
 	IsCheckAudioBitrate *string `json:"IsCheckAudioBitrate,omitempty" xml:"IsCheckAudioBitrate,omitempty"`
-	// Specifies whether to check the audio bitrate. Only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail can be used. This parameter takes higher priority.
+	// Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. This parameter has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input audio bitrate is lower than the output setting, a transcoding failure is returned.
+	//
+	// - false: Does not check the bitrate.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	IsCheckAudioBitrateFail *string `json:"IsCheckAudioBitrateFail,omitempty" xml:"IsCheckAudioBitrateFail,omitempty"`
-	// Specifies whether to check the video resolution. Only one of IsCheckReso and IsCheckResoFail can be used. IsCheckResoFail takes higher priority.
+	// Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. IsCheckResoFail has a higher priority. Valid values:
+	//
+	// - true: Checks the resolution. If the width or height of the input video resolution is smaller than the output setting, the input video resolution is used for transcoding.
+	//
+	// - false: Does not check the resolution.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	IsCheckReso *string `json:"IsCheckReso,omitempty" xml:"IsCheckReso,omitempty"`
-	// Specifies whether to check the video resolution. Only one of IsCheckReso and IsCheckResoFail can be used. This parameter takes higher priority.
+	// Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. This parameter has a higher priority. Valid values:
+	//
+	// - true: Checks the resolution. If the width or height of the input video resolution is smaller than the output setting, a transcoding failure is returned.
+	//
+	// - false: Does not check the resolution.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	IsCheckResoFail *string `json:"IsCheckResoFail,omitempty" xml:"IsCheckResoFail,omitempty"`
-	// Specifies whether to check the video bitrate. Only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail can be used. IsCheckVideoBitrateFail takes higher priority.
+	// Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. IsCheckVideoBitrateFail has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input video bitrate is lower than the output setting, the input video bitrate is used for transcoding.
+	//
+	// - false: Does not check the bitrate.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	IsCheckVideoBitrate *string `json:"IsCheckVideoBitrate,omitempty" xml:"IsCheckVideoBitrate,omitempty"`
-	// Specifies whether to check the video bitrate. Only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail can be used. This parameter takes higher priority.
+	// Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. This parameter has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input video bitrate is lower than the output setting, a transcoding failure is returned.
+	//
+	// - false: Does not check the bitrate.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	IsCheckVideoBitrateFail *string `json:"IsCheckVideoBitrateFail,omitempty" xml:"IsCheckVideoBitrateFail,omitempty"`
 	// The video transcoding mode. Valid values:
+	//
+	// - onepass: Typically used for ABR. The encoding speed is faster than twopass.
+	//
+	// - twopass: Typically used for VBR. The encoding speed is slower than onepass.
+	//
+	// - CBR: Constant bitrate mode.
+	//
+	// Default value: onepass.
 	//
 	// example:
 	//
@@ -1945,7 +2113,11 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfi
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTranscodeOverwriteParamsVideo struct {
-	// The maximum ABR bitrate. This parameter is valid only for Narrowband HD 1.0.
+	// The maximum adaptive bitrate (ABR). This parameter is valid only for Narrowband HD 1.0.
+	//
+	// - Valid values: 10 to 50000.
+	//
+	// - Unit: Kbit/s.
 	//
 	// example:
 	//
@@ -1953,29 +2125,49 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	AbrMax *string `json:"AbrMax,omitempty" xml:"AbrMax,omitempty"`
 	// The average video bitrate.
 	//
+	// - Valid values: 10 to 50000.
+	//
+	// - Unit: Kbit/s.
+	//
 	// example:
 	//
 	// 3000
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
 	// The buffer size.
 	//
+	// - Valid values: 1000 to 128000.
+	//
+	// - Default value: 6000.
+	//
+	// - Unit: Kb.
+	//
 	// example:
 	//
 	// 6000
 	Bufsize *string `json:"Bufsize,omitempty" xml:"Bufsize,omitempty"`
-	// The encoding format.
+	// The codec.
 	//
 	// example:
 	//
 	// H.264
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// The bitrate-quality control factor.
+	// The constant rate factor (CRF) for bitrate-quality control.
+	//
+	// - Valid values: 0 to 51.
+	//
+	// - Default value: 23 for H.264 and 26 for H.265.
+	//
+	// If Crf is specified, the Bitrate setting becomes invalid.
 	//
 	// example:
 	//
 	// 23
 	Crf *string `json:"Crf,omitempty" xml:"Crf,omitempty"`
-	// The video cropping settings.
+	// The video cropping settings. Two methods are supported:
+	//
+	// - Automatic detection and cropping of black borders. Set the value to "border".
+	//
+	// - Custom cropping. Parameter format: width:height:left:top. Example: 1280:800:0:140.
 	//
 	// example:
 	//
@@ -1983,11 +2175,21 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	Crop *string `json:"Crop,omitempty" xml:"Crop,omitempty"`
 	// The frame rate.
 	//
+	// - Valid values: (0, 60].
+	//
+	// - If the frame rate of the input file exceeds 60, the value is set to 60.
+	//
+	// - Default value: The frame rate of the input file.
+	//
 	// example:
 	//
 	// 25
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
 	// The maximum number of frames between keyframes.
+	//
+	// - Valid values: 1 to 1080000.
+	//
+	// - Default value: 250.
 	//
 	// example:
 	//
@@ -1995,11 +2197,17 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	Gop *string `json:"Gop,omitempty" xml:"Gop,omitempty"`
 	// The height.
 	//
+	// - Valid values: 128 to 4096.
+	//
+	// - Unit: pixels.
+	//
+	// - Default value: The original height of the video.
+	//
 	// example:
 	//
 	// 1080
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Specifies whether to enable landscape and portrait auto-adaptation (long-short side mode).
+	// Specifies whether to enable the adaptive landscape and portrait mode, which adjusts the output based on the long and short edges of the video.
 	//
 	// example:
 	//
@@ -2007,29 +2215,45 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	LongShortMode *string `json:"LongShortMode,omitempty" xml:"LongShortMode,omitempty"`
 	// The peak video bitrate.
 	//
+	// - Valid values: 10 to 50000.
+	//
+	// - Unit: Kbit/s.
+	//
 	// example:
 	//
 	// 9000
 	Maxrate *string `json:"Maxrate,omitempty" xml:"Maxrate,omitempty"`
-	// The video padding (black border) settings.
+	// The video padding settings for adding black borders.
+	//
+	// - Parameter format: width:height:left:top.
+	//
+	// - Example: 1280:800:0:140.
 	//
 	// example:
 	//
 	// 1280:800:0:140
 	Pad *string `json:"Pad,omitempty" xml:"Pad,omitempty"`
-	// The video pixel format.
+	// The video pixel format. Valid values: standard color formats such as yuv420p and yuvj420p.
 	//
 	// example:
 	//
 	// yuv420p
 	PixFmt *string `json:"PixFmt,omitempty" xml:"PixFmt,omitempty"`
-	// The video encoder preset. Only H.264 supports this parameter.
+	// The video algorithm preset. This parameter is supported only for H.264. Valid values: veryfast, fast, medium, slow, and slower. Default value: medium.
 	//
 	// example:
 	//
 	// medium
 	Preset *string `json:"Preset,omitempty" xml:"Preset,omitempty"`
-	// The encoding profile.
+	// The encoding profile. Valid values:
+	//
+	// - baseline: For shift devices.
+	//
+	// - main: For standard resolution devices.
+	//
+	// - high: For high resolution devices.
+	//
+	// Default value: high.
 	//
 	// example:
 	//
@@ -2041,13 +2265,19 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobOutputGroupProcessConfigTra
 	//
 	// false
 	Remove *string `json:"Remove,omitempty" xml:"Remove,omitempty"`
-	// The scan mode.
+	// The scan mode. Valid values: interlaced and progressive.
 	//
 	// example:
 	//
 	// progressive
 	ScanMode *string `json:"ScanMode,omitempty" xml:"ScanMode,omitempty"`
 	// The width.
+	//
+	// - Valid values: 128 to 4096.
+	//
+	// - Unit: pixels.
+	//
+	// - Default value: The original width of the video.
 	//
 	// example:
 	//
@@ -2275,39 +2505,39 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobScheduleConfig) Validat
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList struct {
-	// The time when the task was created.
+	// The job creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The job completion time.
+	// The job completion time. The time is in ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
 	// 2022-01-12T08:49:41Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The job input group. A single input creates a transcoding job. Multiple inputs create an audio and video stream merging job.
+	// The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate an audio and video stream merging job.
 	InputGroup []*SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListInputGroup `json:"InputGroup,omitempty" xml:"InputGroup,omitempty" type:"Repeated"`
-	// The subtask ID.
+	// The child job ID.
 	//
 	// example:
 	//
 	// 7d6a7e0d4db2457a8d45ff5d43e1bf0a
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The index number of the subtask within the entire job.
+	// The index of the child job in the parent job.
 	//
 	// example:
 	//
 	// 0
 	JobIndex *int32 `json:"JobIndex,omitempty" xml:"JobIndex,omitempty"`
-	// The task name.
+	// The job name.
 	//
 	// example:
 	//
 	// transcode-job
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The media information of the output video generated by the job.
+	// The media information of the generated video.
 	OutFileMeta *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta `json:"OutFileMeta,omitempty" xml:"OutFileMeta,omitempty" type:"Struct"`
 	// The output media configuration.
 	Output *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
@@ -2317,9 +2547,9 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList struct {
 	//
 	// 8b2198504dd340b7b3c9842a74fc9baa
 	ParentJobId *string `json:"ParentJobId,omitempty" xml:"ParentJobId,omitempty"`
-	// The transcoding processing configuration.
+	// The transcoding configuration.
 	ProcessConfig *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfig `json:"ProcessConfig,omitempty" xml:"ProcessConfig,omitempty" type:"Struct"`
-	// The request ID returned when the job was submitted.
+	// The request ID for the job submission.
 	//
 	// example:
 	//
@@ -2327,7 +2557,17 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The task scheduling information.
 	ScheduleConfig *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListScheduleConfig `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty" type:"Struct"`
-	// The transcoding job status.
+	// The transcoding job status. Valid values:
+	//
+	// - Init: Submitted.
+	//
+	// - Processing: Transcoding.
+	//
+	// - Success: Transcoding succeeded.
+	//
+	// - Fail: Transcoding failed.
+	//
+	// - Deleted: Deleted.
 	//
 	// example:
 	//
@@ -2339,7 +2579,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList struct {
 	//
 	// {}
 	SubmitResultJson map[string]interface{} `json:"SubmitResultJson,omitempty" xml:"SubmitResultJson,omitempty"`
-	// The job submission time.
+	// The job submission time. The time is in ISO 8601 format and in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -2539,7 +2779,11 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobList) Valid
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListInputGroup struct {
-	// The input stream path. This parameter takes effect only when Type is set to Media, which allows you to specify a specific file under the media asset as the input. The system checks whether the specified inputUrl exists under the media asset.
+	// The input stream path:
+	//
+	// - This parameter takes effect only when Type is set to Media, which allows you to select a specific file under the media asset as the input.
+	//
+	// - The system checks whether the inputUrl exists under the media asset.
 	//
 	// example:
 	//
@@ -2547,11 +2791,19 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListInputGroup 
 	InputUrl *string `json:"InputUrl,omitempty" xml:"InputUrl,omitempty"`
 	// The media value.
 	//
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	// - If Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -2682,19 +2934,19 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// The number of audio channels.
+	// The number of channels.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The codec format name.
+	// The long name of the codec.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The encoding format.
+	// The codec.
 	//
 	// example:
 	//
@@ -2748,7 +3000,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time.
+	// The start time. Unit: seconds.
 	//
 	// example:
 	//
@@ -2940,7 +3192,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// Normal
 	FileStatus *string `json:"FileStatus,omitempty" xml:"FileStatus,omitempty"`
-	// The file type. Valid values: source_file, transcode_file.
+	// The file type. Valid values: source_file and transcode_file.
 	//
 	// example:
 	//
@@ -2952,7 +3204,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// http://bucket.oss-cn-shanghai.aliyuncs.com/path/to/file.m3u8
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The video format name.
+	// The name of the video format.
 	//
 	// example:
 	//
@@ -2970,7 +3222,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// 73e07de0f77171eca3fc7035d0b26402
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The region where the file is stored.
+	// The region where the file is located.
 	//
 	// example:
 	//
@@ -3117,13 +3369,13 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// 888.563
 	BitRate *string `json:"Bit_rate,omitempty" xml:"Bit_rate,omitempty"`
-	// The codec format name.
+	// The long name of the codec.
 	//
 	// example:
 	//
 	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"Codec_long_name,omitempty" xml:"Codec_long_name,omitempty"`
-	// The encoding format.
+	// The codec.
 	//
 	// example:
 	//
@@ -3147,7 +3399,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// 1/50
 	CodecTimeBase *string `json:"Codec_time_base,omitempty" xml:"Codec_time_base,omitempty"`
-	// The display aspect ratio (DAR).
+	// The display aspect ratio.
 	//
 	// example:
 	//
@@ -3165,7 +3417,13 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// 25.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// Indicates whether the video contains B-frames.
+	// Indicates whether B-frames exist. Valid values:
+	//
+	// - 0: No B-frames.
+	//
+	// - 1: One B-frame.
+	//
+	// - 2: Multiple consecutive B-frames.
 	//
 	// example:
 	//
@@ -3189,7 +3447,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// cn
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The codec level.
+	// The encoding level.
 	//
 	// example:
 	//
@@ -3207,25 +3465,25 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFileMeta
 	//
 	// yuv420p
 	PixFmt *string `json:"PixFmt,omitempty" xml:"PixFmt,omitempty"`
-	// The codec profile.
+	// The encoder profile.
 	//
 	// example:
 	//
 	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The video rotation angle.
+	// The video rotation angle. Valid values: 0, 90, 180, and 270. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Rotate *string `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
-	// The sample aspect ratio (SAR).
+	// The sample aspect ratio.
 	//
 	// example:
 	//
 	// 478:477
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time.
+	// The start time, in seconds.
 	//
 	// example:
 	//
@@ -3467,17 +3725,43 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutFile
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutput struct {
 	// The media value.
 	//
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	// - If Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The output stream path.
+	// The output stream path. This parameter takes effect only when Type is set to Media. It allows you to select a specific file under the media asset as the output.
+	//
+	// Supported placeholders:
+	//
+	// - {MediaId}: the media asset ID.
+	//
+	// - {JobId}: the ID of the transcoding subtask.
+	//
+	// - {MediaBucket}: the bucket where the media asset ID is located.
+	//
+	// - {ExtName}: the file name extension, which is the output format of the transcoding template.
+	//
+	// - {DestMd5}: the MD5 hash value of the transcoded output file.
+	//
+	// Note:
+	//
+	// 1. This parameter must contain the {MediaId} and {JobId} placeholders.
+	//
+	// 2. The output bucket must be the same as the bucket where the MediaId is located.
 	//
 	// example:
 	//
 	// oss://bucket/path/to/{MediaId}/{JobId}.mp4
 	OutputUrl *string `json:"OutputUrl,omitempty" xml:"OutputUrl,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -3525,15 +3809,15 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListOutput)
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfig struct {
-	// The multi-input stream merging configuration.
+	// The multi-input stream mixing configuration.
 	CombineConfigs []*SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigCombineConfigs `json:"CombineConfigs,omitempty" xml:"CombineConfigs,omitempty" type:"Repeated"`
 	// The encryption configuration.
 	Encryption *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigEncryption `json:"Encryption,omitempty" xml:"Encryption,omitempty" type:"Struct"`
-	// The image watermark configuration.
+	// The image watermark settings.
 	ImageWatermarks []*SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarks `json:"ImageWatermarks,omitempty" xml:"ImageWatermarks,omitempty" type:"Repeated"`
 	// The subtitle burn-in configuration.
 	Subtitles []*SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitles `json:"Subtitles,omitempty" xml:"Subtitles,omitempty" type:"Repeated"`
-	// The text watermark configuration.
+	// The text watermark settings.
 	TextWatermarks []*SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTextWatermarks `json:"TextWatermarks,omitempty" xml:"TextWatermarks,omitempty" type:"Repeated"`
 	// The transcoding configuration.
 	Transcode *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscode `json:"Transcode,omitempty" xml:"Transcode,omitempty" type:"Struct"`
@@ -3731,7 +4015,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigEncryption struct {
-	// The key ciphertext for standard encryption.
+	// The ciphertext of the standard encryption key.
 	//
 	// example:
 	//
@@ -3749,7 +4033,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	//
 	// PrivateEncryption
 	EncryptType *string `json:"EncryptType,omitempty" xml:"EncryptType,omitempty"`
-	// The key service type. Currently, only KMS and Base64 are supported.
+	// The key service type. Only KMS and Base64 are supported.
 	//
 	// example:
 	//
@@ -3806,7 +4090,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarks struct {
-	// The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+	// The override parameters. If specified, these parameters override the corresponding parameters in the template.
 	OverwriteParams *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -3852,13 +4136,37 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParams struct {
-	// The horizontal offset of the watermark image relative to the output video.
+	// The horizontal offset of the watermark image relative to the output video. Default value: 0. The value can be in one of the following formats:
+	//
+	// - Integer: The offset in pixels.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the horizontal offset to the width of the output resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
 	// 10
 	Dx *string `json:"Dx,omitempty" xml:"Dx,omitempty"`
-	// The vertical offset of the watermark image relative to the output video.
+	// The vertical offset of the watermark image relative to the output video. Default value: 0. The value can be in one of the following formats:
+	//
+	// - Integer: The offset in pixels.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the vertical offset to the height of the output resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
@@ -3866,7 +4174,19 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	Dy *string `json:"Dy,omitempty" xml:"Dy,omitempty"`
 	// The watermark image file.
 	File *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsFile `json:"File,omitempty" xml:"File,omitempty" type:"Struct"`
-	// The height of the watermark image on the output video.
+	// The height of the watermark image on the output video. The value can be in one of the following formats:
+	//
+	// - Integer: The pixel value of the watermark image height.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the watermark image height to the height of the output video resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
@@ -3874,13 +4194,29 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
 	// The position of the watermark.
 	//
+	// - Valid values: TopRight (top right), TopLeft (top left), BottomRight (bottom right), and BottomLeft (bottom left).
+	//
+	// - Default value: TopRight.
+	//
 	// example:
 	//
 	// TopLeft
 	ReferPos *string `json:"ReferPos,omitempty" xml:"ReferPos,omitempty"`
-	// The dynamic watermark display time settings.
+	// The display time settings for dynamic watermarks.
 	Timeline *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsTimeline `json:"Timeline,omitempty" xml:"Timeline,omitempty" type:"Struct"`
-	// The width of the watermark image on the output video.
+	// The width of the watermark image on the output video. The value can be in one of the following formats:
+	//
+	// - Integer: The pixel value of the watermark image width.
+	//
+	//   - Valid values: [8, 4096].
+	//
+	//   - Unit: px.
+	//
+	// - Decimal: The ratio of the watermark image width to the width of the output video resolution.
+	//
+	//   - Valid values: (0, 1).
+	//
+	//   - Up to four decimal places are supported, such as 0.9999. Extra decimal places are automatically discarded by the system.
 	//
 	// example:
 	//
@@ -3976,11 +4312,19 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsFile struct {
 	// The media value.
 	//
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	// - If Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -4019,13 +4363,23 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigImageWatermarksOverwriteParamsTimeline struct {
-	// The duration for which the watermark is displayed.
+	// The duration of the watermark.
+	//
+	// - Valid values: [numeric value, ToEND].
+	//
+	// - Default value: ToEND.
 	//
 	// example:
 	//
 	// ToEND
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
 	// The time when the watermark starts to appear.
+	//
+	// - Unit: seconds.
+	//
+	// - Valid values: numeric values.
+	//
+	// - Default value: 0.
 	//
 	// example:
 	//
@@ -4064,7 +4418,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitles struct {
-	// The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+	// The override parameters. If specified, these parameters override the corresponding parameters in the template.
 	OverwriteParams *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitlesOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -4173,11 +4527,19 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigSubtitlesOverwriteParamsFile struct {
 	// The media value.
 	//
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
+	//
+	// - If Type is set to Media, the value is a media asset ID.
+	//
 	// example:
 	//
 	// oss://bucket/path/to/video.mp4
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The media object type.
+	// The media object type. Valid values:
+	//
+	// - OSS: OSS file
+	//
+	// - Media: media asset ID
 	//
 	// example:
 	//
@@ -4262,19 +4624,23 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTextWatermarksOverwriteParams struct {
-	// Specifies whether to adjust the font size based on the output video size. true / false, default: false.
+	// Specifies whether to adjust the font size based on the output video size. Valid values: true and false. Default value: false.
 	//
 	// example:
 	//
 	// false
 	Adaptive *string `json:"Adaptive,omitempty" xml:"Adaptive,omitempty"`
-	// The border color.
+	// The stroke color. Default value: Black. For more valid values, see BorderColor.
 	//
 	// example:
 	//
 	// #006400
 	BorderColor *string `json:"BorderColor,omitempty" xml:"BorderColor,omitempty"`
 	// The border width.
+	//
+	// - Default value: 0.
+	//
+	// - Valid values: 1 to 4096.
 	//
 	// example:
 	//
@@ -4288,11 +4654,15 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The font transparency.
 	//
+	// - Valid values: (0, 1].
+	//
+	// - Default value: 1.0.
+	//
 	// example:
 	//
 	// 1.0
 	FontAlpha *string `json:"FontAlpha,omitempty" xml:"FontAlpha,omitempty"`
-	// The font color.
+	// The color.
 	//
 	// example:
 	//
@@ -4306,17 +4676,29 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	FontName *string `json:"FontName,omitempty" xml:"FontName,omitempty"`
 	// The font size.
 	//
+	// - Default value: 16.
+	//
+	// - Valid values: 5 to 119.
+	//
 	// example:
 	//
 	// 16
 	FontSize *int32 `json:"FontSize,omitempty" xml:"FontSize,omitempty"`
 	// The left margin of the text.
 	//
+	// - Default value: 0.
+	//
+	// - Valid values: 0 to 4096.
+	//
 	// example:
 	//
 	// 10
 	Left *string `json:"Left,omitempty" xml:"Left,omitempty"`
 	// The top margin of the text.
+	//
+	// - Default value: 0.
+	//
+	// - Valid values: 0 to 4096.
 	//
 	// example:
 	//
@@ -4427,7 +4809,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscode struct {
-	// The override parameters. If specified, these parameters overwrite the corresponding template parameters.
+	// The override parameters. If specified, these parameters override the corresponding parameters in the template.
 	OverwriteParams *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParams `json:"OverwriteParams,omitempty" xml:"OverwriteParams,omitempty" type:"Struct"`
 	// The template ID.
 	//
@@ -4477,7 +4859,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	Audio *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsAudio `json:"Audio,omitempty" xml:"Audio,omitempty" type:"Struct"`
 	// The container format settings.
 	Container *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsContainer `json:"Container,omitempty" xml:"Container,omitempty" type:"Struct"`
-	// The muxing settings.
+	// The multiplexing settings.
 	MuxConfig *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsMuxConfig `json:"MuxConfig,omitempty" xml:"MuxConfig,omitempty" type:"Struct"`
 	// The conditional transcoding parameters.
 	TransConfig *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsTransConfig `json:"TransConfig,omitempty" xml:"TransConfig,omitempty" type:"Struct"`
@@ -4570,23 +4952,29 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsAudio struct {
 	// The audio bitrate of the output file.
 	//
+	// - Valid values: 8 to 1000.
+	//
+	// - Unit: Kbit/s.
+	//
+	// - Default value: 128.
+	//
 	// example:
 	//
 	// 128
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The number of audio channels.
+	// The number of audio channels. Default value: 2.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The audio codec format. Valid values: AAC, MP3, VORBIS, and FLAC.
+	// The audio codec format. Valid values: AAC, MP3, VORBIS, and FLAC. Default value: AAC.
 	//
 	// example:
 	//
 	// AAC
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// The audio encoding preset.
+	// The audio encoding profile. When Codec is set to AAC, valid values are aac_low, aac_he, aac_he_v2, aac_ld, and aac_eld.
 	//
 	// example:
 	//
@@ -4599,6 +4987,12 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	// false
 	Remove *string `json:"Remove,omitempty" xml:"Remove,omitempty"`
 	// The sample rate.
+	//
+	// - Default value: 44100.
+	//
+	// - Valid values: 22050, 32000, 44100, 48000, and 96000.
+	//
+	// - Unit: Hz.
 	//
 	// example:
 	//
@@ -4689,7 +5083,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsAudioVolume struct {
-	// The target loudness.
+	// The target volume.
 	//
 	// example:
 	//
@@ -4707,7 +5101,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	//
 	// auto
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
-	// The Peak Volume.
+	// The peak volume.
 	//
 	// example:
 	//
@@ -4831,7 +5225,7 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	//
 	// 10
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The forced segment time point.
+	// The forced segmentation time points.
 	//
 	// example:
 	//
@@ -4870,49 +5264,87 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsTransConfig struct {
-	// The resolution rewriting method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode.
+	// The resolution adjustment method. This parameter takes effect only when both Width and Height are specified. It can be used together with LongShortMode. Valid values: rescale, crop, pad, and none.
+	//
+	// Default value: none.
 	//
 	// example:
 	//
 	// none
 	AdjDarMethod *string `json:"AdjDarMethod,omitempty" xml:"AdjDarMethod,omitempty"`
-	// Specifies whether to check the audio bitrate. Only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail can be used. IsCheckAudioBitrateFail takes higher priority.
+	// Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. IsCheckAudioBitrateFail has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input audio bitrate is lower than the output settings, the audio is transcoded based on the input audio bitrate.
+	//
+	// - false: Does not check the bitrate.
+	//
+	// Default value rules:
+	//
+	// - If this parameter is empty and the codec is different from the input source: false.
+	//
+	// - If this parameter is empty and the codec is the same as the input source: true.
 	//
 	// example:
 	//
 	// true
 	IsCheckAudioBitrate *string `json:"IsCheckAudioBitrate,omitempty" xml:"IsCheckAudioBitrate,omitempty"`
-	// Specifies whether to check the audio bitrate. Only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail can be used. This parameter takes higher priority.
+	// Specifies whether to check the audio bitrate. You can specify only one of IsCheckAudioBitrate and IsCheckAudioBitrateFail. This parameter has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input audio bitrate is lower than the output settings, a transcoding failure is returned.
+	//
+	// - false: Does not check the bitrate. This is the default value.
 	//
 	// example:
 	//
 	// true
 	IsCheckAudioBitrateFail *string `json:"IsCheckAudioBitrateFail,omitempty" xml:"IsCheckAudioBitrateFail,omitempty"`
-	// Specifies whether to check the video resolution. Only one of IsCheckReso and IsCheckResoFail can be used. IsCheckResoFail takes higher priority.
+	// Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. IsCheckResoFail has a higher priority. Valid values:
+	//
+	// - true: Checks the resolution. If the width or height of the input video resolution is smaller than the output settings, the video is transcoded based on the input video resolution.
+	//
+	// - false: Does not check the resolution. This is the default value.
 	//
 	// example:
 	//
 	// true
 	IsCheckReso *string `json:"IsCheckReso,omitempty" xml:"IsCheckReso,omitempty"`
-	// Specifies whether to check the video resolution. Only one of IsCheckReso and IsCheckResoFail can be used. This parameter takes higher priority.
+	// Specifies whether to check the video resolution. You can specify only one of IsCheckReso and IsCheckResoFail. This parameter has a higher priority. Valid values:
+	//
+	// - true: Checks the resolution. If the width or height of the input video resolution is smaller than the output settings, a transcoding failure is returned.
+	//
+	// - false: Does not check the resolution. This is the default value.
 	//
 	// example:
 	//
 	// true
 	IsCheckResoFail *string `json:"IsCheckResoFail,omitempty" xml:"IsCheckResoFail,omitempty"`
-	// Specifies whether to check the video bitrate. Only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail can be used. IsCheckVideoBitrateFail takes higher priority.
+	// Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. IsCheckVideoBitrateFail has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input video bitrate is lower than the output settings, the video is transcoded based on the input video bitrate.
+	//
+	// - false: Does not check the bitrate. This is the default value.
 	//
 	// example:
 	//
 	// true
 	IsCheckVideoBitrate *string `json:"IsCheckVideoBitrate,omitempty" xml:"IsCheckVideoBitrate,omitempty"`
-	// Specifies whether to check the video bitrate. Only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail can be used. This parameter takes higher priority.
+	// Specifies whether to check the video bitrate. You can specify only one of IsCheckVideoBitrate and IsCheckVideoBitrateFail. This parameter has a higher priority. Valid values:
+	//
+	// - true: Checks the bitrate. If the input video bitrate is lower than the output settings, a transcoding failure is returned.
+	//
+	// - false: Does not check the bitrate. This is the default value.
 	//
 	// example:
 	//
 	// true
 	IsCheckVideoBitrateFail *string `json:"IsCheckVideoBitrateFail,omitempty" xml:"IsCheckVideoBitrateFail,omitempty"`
 	// The video transcoding mode. Valid values:
+	//
+	// - onepass: Typically used for ABR. The encoding speed is faster than that of twopass. This is the default value.
+	//
+	// - twopass: Typically used for VBR. The encoding speed is slower than that of onepass.
+	//
+	// - CBR: Constant bitrate mode.
 	//
 	// example:
 	//
@@ -5005,7 +5437,7 @@ func (s *SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcess
 }
 
 type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConfigTranscodeOverwriteParamsVideo struct {
-	// The maximum ABR bitrate. This parameter is valid only for Narrowband HD 1.0.
+	// The maximum adaptive bitrate (ABR). This parameter is valid only for Narrowband HD 1.0. Valid values: 10 to 50000. Unit: Kbit/s.
 	//
 	// example:
 	//
@@ -5013,29 +5445,49 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	AbrMax *string `json:"AbrMax,omitempty" xml:"AbrMax,omitempty"`
 	// The average video bitrate.
 	//
+	// - Valid values: 10 to 50000.
+	//
+	// - Unit: Kbit/s.
+	//
 	// example:
 	//
 	// 3000
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
 	// The buffer size.
 	//
+	// - Valid values: 1000 to 128000.
+	//
+	// - Default value: 6000.
+	//
+	// - Unit: Kb.
+	//
 	// example:
 	//
 	// 6000
 	Bufsize *string `json:"Bufsize,omitempty" xml:"Bufsize,omitempty"`
-	// The encoding format.
+	// The codec.
 	//
 	// example:
 	//
 	// H.264
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// The bitrate-quality control factor.
+	// The constant rate factor (CRF) for bitrate-quality control.
+	//
+	// - Valid values: 0 to 51.
+	//
+	// - Default value: 23 for H.264 and 26 for H.265.
+	//
+	// If Crf is specified, the Bitrate setting becomes invalid.
 	//
 	// example:
 	//
 	// 23
 	Crf *string `json:"Crf,omitempty" xml:"Crf,omitempty"`
-	// The video cropping setting. Two methods are supported.
+	// The video cropping settings. Two methods are supported:
+	//
+	// - Automatically detect and crop black borders: Set the value to border.
+	//
+	// - Custom cropping: Use the format width:height:left:top. Example: 1280:800:0:140.
 	//
 	// example:
 	//
@@ -5043,11 +5495,21 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	Crop *string `json:"Crop,omitempty" xml:"Crop,omitempty"`
 	// The frame rate.
 	//
+	// - Valid values: (0, 60].
+	//
+	// - If the frame rate of the input file exceeds 60, the value is set to 60.
+	//
+	// - Default value: The frame rate of the input file.
+	//
 	// example:
 	//
 	// 25
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
 	// The maximum number of frames between keyframes.
+	//
+	// - Valid values: 1 to 1080000.
+	//
+	// - Default value: 250.
 	//
 	// example:
 	//
@@ -5055,41 +5517,59 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	Gop *string `json:"Gop,omitempty" xml:"Gop,omitempty"`
 	// The height.
 	//
+	// - Valid values: 128 to 4096.
+	//
+	// - Unit: pixels.
+	//
+	// - Default value: The original height of the video.
+	//
 	// example:
 	//
 	// 1080
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// Specifies whether to enable landscape and portrait auto-adaptation (long-short side mode).
+	// Specifies whether to enable the adaptive landscape and portrait mode, which adjusts the output based on the long and short edges of the video.
 	//
 	// example:
 	//
 	// false
 	LongShortMode *string `json:"LongShortMode,omitempty" xml:"LongShortMode,omitempty"`
-	// The peak video bitrate.
+	// The peak video bitrate. Valid values: 10 to 50000. Unit: Kbit/s.
 	//
 	// example:
 	//
 	// 9000
 	Maxrate *string `json:"Maxrate,omitempty" xml:"Maxrate,omitempty"`
-	// The video padding setting.
+	// The video padding settings for adding black borders.
+	//
+	// - Format: width:height:left:top.
+	//
+	// - Example: 1280:800:0:140.
 	//
 	// example:
 	//
 	// 1280:800:0:140
 	Pad *string `json:"Pad,omitempty" xml:"Pad,omitempty"`
-	// The video pixel format.
+	// The video pixel format. Valid values: standard color formats such as yuv420p and yuvj420p.
 	//
 	// example:
 	//
 	// yuv420p
 	PixFmt *string `json:"PixFmt,omitempty" xml:"PixFmt,omitempty"`
-	// The video encoder preset. Only H.264 supports this parameter.
+	// The video algorithm preset. This parameter is supported only for H.264. Valid values: veryfast, fast, medium, slow, and slower. Default value: medium.
 	//
 	// example:
 	//
 	// medium
 	Preset *string `json:"Preset,omitempty" xml:"Preset,omitempty"`
-	// The encoding profile.
+	// The encoding profile. Valid values:
+	//
+	// - baseline: for mobile devices
+	//
+	// - main: for standard resolution devices
+	//
+	// - high: for high resolution devices
+	//
+	// Default value: high.
 	//
 	// example:
 	//
@@ -5101,13 +5581,19 @@ type SubmitTranscodeJobResponseBodyTranscodeParentJobTranscodeJobListProcessConf
 	//
 	// false
 	Remove *string `json:"Remove,omitempty" xml:"Remove,omitempty"`
-	// The scan mode.
+	// The scan mode. Valid values: interlaced and progressive.
 	//
 	// example:
 	//
 	// progressive
 	ScanMode *string `json:"ScanMode,omitempty" xml:"ScanMode,omitempty"`
 	// The width.
+	//
+	// - Valid values: 128 to 4096.
+	//
+	// - Unit: pixels.
+	//
+	// - Default value: The original width of the video.
 	//
 	// example:
 	//

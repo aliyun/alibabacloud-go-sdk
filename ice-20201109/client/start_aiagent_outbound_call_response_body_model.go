@@ -16,7 +16,7 @@ type iStartAIAgentOutboundCallResponseBody interface {
 }
 
 type StartAIAgentOutboundCallResponseBody struct {
-	// The call instance ID.
+	// The instance ID of the call.
 	//
 	// example:
 	//

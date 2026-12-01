@@ -26,23 +26,23 @@ type iListLiveTranscodeTemplatesRequest interface {
 }
 
 type ListLiveTranscodeTemplatesRequest struct {
-	// The category of the template. Valid values:
+	// The template category. Valid values:
 	//
-	// - system
+	// - system: System.
 	//
-	// - customized
+	// - customized: Custom.
 	//
 	// example:
 	//
 	// customized
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The search keyword. You can use the template ID or name as the keyword to search for templates. If you search for templates by name, fuzzy match is supported.
+	// The search keyword. You can search by template ID or name. Fuzzy match is supported for template names.
 	//
 	// example:
 	//
 	// my_template
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
-	// The page number of the page to return. Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
@@ -54,25 +54,25 @@ type ListLiveTranscodeTemplatesRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sorting order. By default, the query results are sorted by creation time in descending order. Valid values:
+	// The sort order. The results are sorted by creation time. Default value: desc. Valid values:
 	//
-	// - asc
+	// - asc: Ascending.
 	//
-	// - desc
+	// - desc: Descending.
 	//
 	// example:
 	//
 	// asc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The type of the template. Valid values:
+	// The template type. Valid values:
 	//
-	// - normal
+	// - normal: Standard.
 	//
-	// - narrow-band
+	// - narrow-band: Narrowband HD.
 	//
-	// - audio-only
+	// - audio-only: Audio-only.
 	//
-	// - origin
+	// - origin: Original quality.
 	//
 	// example:
 	//

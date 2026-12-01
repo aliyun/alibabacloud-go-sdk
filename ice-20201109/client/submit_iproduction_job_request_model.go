@@ -30,27 +30,27 @@ type iSubmitIProductionJobRequest interface {
 }
 
 type SubmitIProductionJobRequest struct {
-	// The name of the algorithm function to use. Valid values:
+	// The name of the algorithm feature to be used. Valid values:
 	//
 	// - **Cover**: intelligent cover
 	//
 	// - **VideoClip**: video synopsis
 	//
-	// - **VideoDelogo**: video logo removal
+	// - **VideoDelogo**: video icon removal
 	//
 	// - **VideoDetext**: video subtitle removal
 	//
-	// - **CaptionExtraction**: caption extraction
+	// - **CaptionExtraction**: subtitle fetch
 	//
 	// - **VideoGreenScreenMatting**: image matting
 	//
 	// - **FaceBeauty**: video face beautification
 	//
-	// - **VideoH2V**: intelligent landscape-to-portrait
+	// - **VideoH2V**: video horizontal-to-vertical conversion
 	//
 	// - **MusicSegmentDetect**: chorus detection
 	//
-	// - **AudioBeatDetection**: beat detection
+	// - **AudioBeatDetection**: audio beat detection
 	//
 	// - **AudioQualityAssessment**: audio quality assessment
 	//
@@ -66,35 +66,39 @@ type SubmitIProductionJobRequest struct {
 	//
 	// Cover
 	FunctionName *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
-	// The input media. Object Storage Service (OSS) paths and media asset IDs are supported.
+	// The input media. OSS paths and media asset IDs are supported.
 	//
-	// Different algorithm functions have different input file requirements. For more information, see the supplementary description below.
+	// The file requirements for the Input parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
 	//
 	// This parameter is required.
 	Input *SubmitIProductionJobRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The algorithm job parameters. This is a JSON object. The parameters vary depending on the algorithm. For more information, see the supplementary description.
+	// The algorithm job parameters. The value is a JSON object. The parameters vary based on the algorithm. For more information, see the supplementary instructions.
 	//
 	// example:
 	//
 	// {"Model":"gif"}
 	JobParams *string `json:"JobParams,omitempty" xml:"JobParams,omitempty"`
-	// The algorithm model ID. If this parameter is left empty, the default model for the corresponding function is used. In most cases, leave this parameter empty to use the default model.
+	// The algorithm model ID. If this parameter is left empty, the default model for the corresponding feature is selected. You can leave this parameter empty and use the default model.
 	//
-	// The following algorithm functions have non-default models available:
+	// Currently, the following algorithm features support non-default models:
 	//
 	// 	- VideoDetext
 	//
-	//   	- ModelId = algo-video-detext-new: a subtitle removal algorithm with better results but slower speed and higher cost than the default algorithm.
-	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// The job name. The name can be up to 100 characters in length.
+	//   	- ModelId = algo-video-detext-new: a subtitle removal algorithm with better effects. It is slower and more expensive than the default algorithm.
 	//
 	// example:
 	//
-	// Test task
+	// algo-video-detext-new
+	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
+	// The name of the job. The name can be up to 100 characters in length.
+	//
+	// example:
+	//
+	// Test job
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The output media. OSS paths and media asset IDs are supported.
 	//
-	// Different algorithm functions produce different output files. For more information, see the supplementary description below.
+	// The output files for the Output parameter vary based on the algorithm feature. For more information, see the supplementary instructions below.
 	//
 	// This parameter is required.
 	Output *SubmitIProductionJobRequestOutput `json:"Output,omitempty" xml:"Output,omitempty" type:"Struct"`
@@ -106,7 +110,7 @@ type SubmitIProductionJobRequest struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The custom user data, which is returned as-is when you retrieve the result. The value can be up to 256 characters in length.
+	// The custom user data. The data is returned as is when the result is obtained. The value can be up to 256 characters in length.
 	//
 	// example:
 	//
@@ -223,15 +227,17 @@ func (s *SubmitIProductionJobRequest) Validate() error {
 }
 
 type SubmitIProductionJobRequestInput struct {
-	// The input media. OSS paths and media asset IDs are supported.
+	// The input media. Both OSS URLs and media asset IDs are supported.
 	//
-	// OSS path rules (use either format):
+	// OSS URL rules (choose one of the following two formats):
 	//
 	// 1. oss://bucket/object
 	//
 	// 2. http(s)://bucket.oss-[regionId].aliyuncs.com/object
 	//
-	// where bucket is the name of an OSS bucket in the same region as the current project, and object is the file path.
+	// where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the file path.
+	//
+	// To use a media asset ID, you must first register the file as an Intelligent Media Services (IMS) media asset. You can upload media assets in the console or call the [RegisterMediaInfo](https://help.aliyun.com/document_detail/441152.html) operation to register a file in OSS as a media asset. The returned MediaId is the media asset ID. A media asset ID is only an identifier for the file. The file itself is still stored in OSS.
 	//
 	// This parameter is required.
 	//
@@ -241,9 +247,9 @@ type SubmitIProductionJobRequestInput struct {
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
 	// The media type. Valid values:
 	//
-	// - OSS: an OSS path
+	// - OSS: OSS path
 	//
-	// - Media: a media asset ID
+	// - Media: media asset ID
 	//
 	// This parameter is required.
 	//
@@ -284,7 +290,7 @@ func (s *SubmitIProductionJobRequestInput) Validate() error {
 }
 
 type SubmitIProductionJobRequestOutput struct {
-	// The business type to which the media asset belongs.
+	// The business to which the media asset belongs.
 	//
 	// example:
 	//
@@ -296,7 +302,7 @@ type SubmitIProductionJobRequestOutput struct {
 	//
 	// oss://bucket/object
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The OSS path of the output file when Type is set to Media. The bucket must be registered in IMS or VOD.
+	// The OSS URL of the output file. This parameter is required when Type is set to Media. The bucket must be registered in IMS or ApsaraVideo VOD.
 	//
 	// example:
 	//
@@ -304,9 +310,9 @@ type SubmitIProductionJobRequestOutput struct {
 	OutputUrl *string `json:"OutputUrl,omitempty" xml:"OutputUrl,omitempty"`
 	// The media type. Valid values:
 	//
-	// - OSS: an OSS path
+	// - OSS: OSS path
 	//
-	// - Media: a media asset ID
+	// - Media: media asset ID
 	//
 	// This parameter is required.
 	//
@@ -371,7 +377,7 @@ type SubmitIProductionJobRequestScheduleConfig struct {
 	//
 	// 5246b8d12a62433ab77845074039c3dc
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority. Valid values: 1 to 10. A smaller value indicates a higher priority.
+	// The priority of the job. Valid values: 1 to 10. A smaller value indicates a higher priority.
 	//
 	// example:
 	//

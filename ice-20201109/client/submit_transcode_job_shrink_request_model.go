@@ -24,13 +24,13 @@ type iSubmitTranscodeJobShrinkRequest interface {
 }
 
 type SubmitTranscodeJobShrinkRequest struct {
-	// The idempotency key that is used to ensure the idempotence of the request.
+	// The client token that is used to ensure request idempotency.
 	//
 	// example:
 	//
 	// ****12e8864746a0a398****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The job input group. A single input creates a transcoding job. Multiple inputs create an audio and video stream merging job.
+	// The input group of the job. A single input indicates a transcoding job. Multiple inputs indicate an audio and video stream merging job.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type SubmitTranscodeJobShrinkRequest struct {
 	//
 	// job-name
 	ScheduleConfigShrink *string `json:"ScheduleConfig,omitempty" xml:"ScheduleConfig,omitempty"`
-	// Custom settings in JSON format. The value can be up to 512 bytes in length. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
+	// The custom settings in JSON format. The maximum length is 512 bytes. [Custom callback URL configuration](https://help.aliyun.com/document_detail/451631.html) is supported.
 	//
 	// example:
 	//

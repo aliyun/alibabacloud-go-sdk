@@ -28,49 +28,49 @@ type iListChannelsRequest interface {
 }
 
 type ListChannelsRequest struct {
-	// The name of the channel.
+	// The channel name.
 	//
 	// example:
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The tier of the channel. Valid values: basic and standard.
+	// The channel tier.
 	//
 	// example:
 	//
 	// basic
 	ChannelTier *string `json:"ChannelTier,omitempty" xml:"ChannelTier,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100. Default value: 10.
+	// The number of entries per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The playback mode. Valid values: loop and linear.
+	// The playback mode.
 	//
 	// example:
 	//
 	// loop
 	PlaybackMode *string `json:"PlaybackMode,omitempty" xml:"PlaybackMode,omitempty"`
-	// The sorting order by creation time. Valid values: asc and desc.
+	// Sorts the results by creation time.
 	//
 	// example:
 	//
 	// asc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The sorting order by modification time. Valid values: asc and desc.
+	// Sorts the results by modification time.
 	//
 	// example:
 	//
 	// desc
 	SortByModifiedTime *string `json:"SortByModifiedTime,omitempty" xml:"SortByModifiedTime,omitempty"`
-	// The channel status. A value of 0 specifies stopped. A value of 1 specifies started.
+	// The channel state. Valid values: 0: Stopped. 1: Started.
 	//
 	// example:
 	//
