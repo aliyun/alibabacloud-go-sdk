@@ -26,27 +26,27 @@ type iChatResponseBody interface {
 }
 
 type ChatResponseBody struct {
-	// After HTTP audio output is enabled, the complete JSON can return audio frames in audioFrames. When type is audio, data is Base64 audio data, and last is a Boolean identifier for the last frame. When type is error, it may contain code, requestId, and message. It can be empty or omitted when no audio is available.
+	// After HTTP audio output is enabled, the complete JSON can return audio frames in `audioFrames`. When `type` is `audio`, `data` is Base64 audio data, and `last` is a Boolean identifier for the final frame. When `type` is `error`, it may contain `code`, `requestId`, and `message`. It can be empty or omitted when no audio is present.
 	AudioFrames []*ChatResponseBodyAudioFrames `json:"audioFrames,omitempty" xml:"audioFrames,omitempty" type:"Repeated"`
 	// The information used to associate the response frame with the original business request and session.
 	Communication *ChatResponseBodyCommunication `json:"communication,omitempty" xml:"communication,omitempty" type:"Struct"`
-	// The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the data field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.
+	// The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the `data` field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.
 	Data *ChatResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The optional error object. If present, treat the request as failed. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize using the HTTP X-Request-Id for correlation.
+	// The optional error object. If it appears, handle it as a failure. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize associating with the HTTP `X-Request-Id`.
 	Error *ChatResponseBodyError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The optional string or numeric value. A value of 0 indicates a successful business response, whereas non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must evaluate the error, HTTP status, and stream end frame to determine the overall result.
+	// The optional string or numeric value. A successful business response may return the number 0. Non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must comprehensively evaluate the error, HTTP status, and stream end frame.
 	//
 	// example:
 	//
 	// 0
 	ErrorCode interface{} `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The description that corresponds to the top-level business status code in the response.
+	// The description corresponding to the top-level business status code in the response.
 	//
 	// example:
 	//
 	// success
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The optional business request correlation ID at the top level of the response. The POP request ID is provided in the x-acs-request-id response header.
+	// The optional business request correlation ID at the top level of the response. The POP request ID is provided by the `x-acs-request-id` response header.
 	//
 	// example:
 	//
@@ -154,37 +154,37 @@ func (s *ChatResponseBody) Validate() error {
 }
 
 type ChatResponseBodyAudioFrames struct {
-	// The error code, which may be provided when audio processing fails.
+	// The error code that may be provided when audio processing fails.
 	//
 	// example:
 	//
 	// DOWNSTREAM_ERROR
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The Base64 data of the audio frame. The value for the last frame can be an empty string.
+	// The Base64 data of the audio frame. The value for the final frame can be an empty string.
 	//
 	// example:
 	//
 	// SUQz
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// Indicates whether this is the last frame of the current audio stream. A value of true indicates the last frame.
+	// Specifies whether this is the last frame of the current audio stream.
 	//
 	// example:
 	//
 	// true
 	Last *bool `json:"last,omitempty" xml:"last,omitempty"`
-	// The error message returned based on the actual error when audio processing fails.
+	// The error description returned based on the actual error when audio processing fails.
 	//
 	// example:
 	//
 	// Speech synthesis is temporarily unavailable
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID used to associate the audio error with the current business request.
+	// The ID used to associate the audio error with the current business request.
 	//
 	// example:
 	//
 	// req-example-001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The frame type. audio indicates an audio frame, and error indicates a processing failure.
+	// The frame type. `audio` indicates audio, and `error` indicates processing failure.
 	//
 	// example:
 	//
@@ -259,13 +259,13 @@ func (s *ChatResponseBodyAudioFrames) Validate() error {
 }
 
 type ChatResponseBodyCommunication struct {
-	// The business request ID to which the current response belongs. When returned, it is consistent with communication.requestId in the request.
+	// The business request ID to which the current response belongs. When returned, it is consistent with `communication.requestId` in the request.
 	//
 	// example:
 	//
 	// req-example-001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The optional integer that identifies the business response frame. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.
+	// The optional integer that serves as the business response frame identifier. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.
 	//
 	// example:
 	//
@@ -319,15 +319,15 @@ func (s *ChatResponseBodyCommunication) Validate() error {
 }
 
 type ChatResponseBodyData struct {
-	// The optional business debug information, which can be omitted or null. In supported joint debugging scenarios, it may contain intentLabel. Read the specific structure and return timing based on the actual response.
+	// The optional business debugging information, which can be omitted or null. It may contain `intentLabel` in supported joint debugging scenarios. Read the specific structure and return timing based on the actual response.
 	//
 	// example:
 	//
 	// {"intentLabel":"image_search"}
 	Debug interface{} `json:"debug,omitempty" xml:"debug,omitempty"`
-	// The optional extra information attached to the business response. inputResources is an array of processing results for the input resources in the current round. Elements may contain contentIndex, type, resourceId, url, and fileName. contentIndex is the zero-based index of the original message content array, and text blocks are also counted.
+	// The optional extended information attached to the business response. `inputResources` is an array of processing results for the input resources in the current round. Elements may contain `contentIndex`, `type`, `resourceId`, `url`, and `fileName`. `contentIndex` is the zero-based index of the original message `content` array, and text blocks are also counted.
 	ExtraInfo *ChatResponseBodyDataExtraInfo `json:"extraInfo,omitempty" xml:"extraInfo,omitempty" type:"Struct"`
-	// The optional array that may contain multiple body, process, or card messages. The multi_load/iframe text is a cumulative snapshot. Do not concatenate the full text of each frame repeatedly. Do not always retrieve only messages[0].
+	// The optional array that may contain multiple body, process, or card messages. The `multi_load/iframe` text is a cumulative snapshot. Do not repeatedly concatenate the full text of each frame. Do not always fetch only `messages[0]`.
 	Messages []*ChatResponseBodyDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
 }
 
@@ -420,19 +420,19 @@ func (s *ChatResponseBodyDataExtraInfo) Validate() error {
 }
 
 type ChatResponseBodyDataExtraInfoInputResources struct {
-	// The zero-based index in the original content array, including text blocks.
+	// The zero-based index, counted according to the original `content` array, including text blocks.
 	//
 	// example:
 	//
 	// 1
 	ContentIndex *int32 `json:"contentIndex,omitempty" xml:"contentIndex,omitempty"`
-	// The file name, returned when available.
+	// Returned when a file name is available.
 	//
 	// example:
 	//
 	// cat.png
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The ID of the input resource in the current round, used to associate the corresponding resource.
+	// The identifier of the input resource in the current round, used to associate the corresponding resource.
 	//
 	// example:
 	//
@@ -510,13 +510,13 @@ func (s *ChatResponseBodyDataExtraInfoInputResources) Validate() error {
 }
 
 type ChatResponseBodyDataMessages struct {
-	// The optional polymorphic content, parsed based on mimeType. The multi_load/iframe content is typically a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled based on their respective types. Do not force-cast arbitrary content to a string.
+	// The optional polymorphic content, parsed based on `mimeType`. The `multi_load/iframe` content is usually a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled according to their respective types. Do not force-cast any `content` to a string.
 	//
 	// example:
 	//
-	// The image is as follows [(image_waterfall_1)]
+	// Image as follows [(image_waterfall_1)]
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// The optional and extensible message metadata. Body messages can provide cards through multiLoad. Process messages can include sourceSeq, type, barTitle, and content based on the type to associate and display the corresponding content.
+	// The optional and extensible message metadata. Body messages can provide cards through `multiLoad`. Process messages can include `sourceSeq`, `type`, `barTitle`, and `content` based on the type, which are used to associate and display the corresponding content.
 	MetaData *ChatResponseBodyDataMessagesMetaData `json:"metaData,omitempty" xml:"metaData,omitempty" type:"Struct"`
 	// The message type. Parse the body, progress, and optional signals and follow-up questions based on this value. For common types, refer to the integration guide.
 	//
@@ -524,7 +524,7 @@ type ChatResponseBodyDataMessages struct {
 	//
 	// multi_load/iframe
 	MimeType *string `json:"mimeType,omitempty" xml:"mimeType,omitempty"`
-	// The optional message status, such as processing or complete. The complete status only ends the current message and does not replace the SSE event:complete. An HTTP 200 status code or a single message complete status is not sufficient to determine the success of the entire stream.
+	// The optional message status, such as `processing` or `complete`. The `complete` status only ends this message and does not replace the SSE `event:complete`. Neither HTTP 200 nor a single message `complete` status is sufficient to determine the success of the entire stream.
 	//
 	// example:
 	//
@@ -586,27 +586,27 @@ func (s *ChatResponseBodyDataMessages) Validate() error {
 }
 
 type ChatResponseBodyDataMessagesMetaData struct {
-	// The context title used to display the current process. For the processing status, refer to the status of the corresponding message.
+	// The context title used to display the current process. For the processing status, see the `status` of the corresponding message.
 	//
 	// example:
 	//
 	// Issue analysis
 	BarTitle *string `json:"barTitle,omitempty" xml:"barTitle,omitempty"`
-	// The data structure varies based on the module type. In bar/progress, the thinking process uses body, tools and completion prompts use title, and retrieved materials or images during the process use docs and images respectively. For complete keys and examples, refer to the integration guide.
+	// The data structure varies with the module type. In `bar/progress`, the thinking process uses `body`, tools and completion prompts use `title`, and materials or images retrieved during the process use `docs` and `images` respectively. For complete keys and examples, refer to the integration guide.
 	//
 	// example:
 	//
 	// {"body":"Analyzing the issue","status":"processing"}
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// The list of structured content associated with the body, such as image-text cards, returned based on the message type.
+	// The list of structured content associated with the body, such as image-text cards, returned by message type.
 	MultiLoad []*ChatResponseBodyDataMessagesMetaDataMultiLoad `json:"multiLoad,omitempty" xml:"multiLoad,omitempty" type:"Repeated"`
-	// Associates updates of the same module based on the current request and sourceSeq. A new complete snapshot replaces the old snapshot.
+	// Associates updates of the same module based on the current request and `sourceSeq`. A new complete snapshot replaces the old snapshot.
 	//
 	// example:
 	//
 	// thinking-1
 	SourceSeq *string `json:"sourceSeq,omitempty" xml:"sourceSeq,omitempty"`
-	// The process module type, such as bar_thinking, bar_tool, bar_think_finish, bar_ref_source_inline, or bar_image_inline. Select the display component based on the actual type.
+	// The process module type, such as `bar_thinking`, `bar_tool`, `bar_think_finish`, `bar_ref_source_inline`, or `bar_image_inline`. Select the display component based on the actual type.
 	//
 	// example:
 	//
@@ -681,13 +681,13 @@ func (s *ChatResponseBodyDataMessagesMetaData) Validate() error {
 }
 
 type ChatResponseBodyDataMessagesMetaDataMultiLoad struct {
-	// The optional content. The structure varies based on the card type. Image-text cards may contain resources.
+	// The optional content. The structure varies with the card type. Image-text cards may contain resources.
 	//
 	// example:
 	//
 	// {"list":[{"imageUrl":"https://images.example.com/cat.png"}]}
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// Associates with the card reference in the body. The same ID represents the same card.
+	// Associates with the card reference in the body. The same identifier represents the same card.
 	//
 	// example:
 	//
@@ -741,13 +741,13 @@ func (s *ChatResponseBodyDataMessagesMetaDataMultiLoad) Validate() error {
 }
 
 type ChatResponseBodyError struct {
-	// The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on code rather than relying on the full text of message. A numeric business code of 500 does not necessarily mean the HTTP status code is 500.
+	// The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on `code` rather than relying on the full text of `message`. A numeric business code of 500 does not necessarily mean the HTTP status is 500.
 	//
 	// example:
 	//
 	// INVALID_REQUEST
 	Code interface{} `json:"code,omitempty" xml:"code,omitempty"`
-	// The descriptive text of the business error.
+	// The description text of the business error.
 	//
 	// example:
 	//

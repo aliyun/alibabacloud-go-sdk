@@ -18,7 +18,7 @@ type iManageAgentEntitlementsRequest interface {
 }
 
 type ManageAgentEntitlementsRequest struct {
-	// The entitlement operation. Set to `QUERY` to query, `UPGRADE` to upgrade, or `DOWNGRADE` to downgrade.
+	// The entitlement operation. Valid values: `QUERY` for querying, `UPGRADE` for upgrading, and `DOWNGRADE` for downgrading.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type ManageAgentEntitlementsRequest struct {
 	//
 	// QUERY
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The target edition. Required for upgrades and downgrades.
+	// The target edition. This parameter is required for upgrades and downgrades.
 	//
 	// example:
 	//
 	// PROFESSIONAL
 	Edition *string `json:"edition,omitempty" xml:"edition,omitempty"`
-	// The idempotency key. Required for upgrades and downgrades. Use the same value for retries of the same operation. The value must be 1 to 64 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
+	// The idempotency token. This parameter is required for upgrades and downgrades. Use the same value for retries of the same operation. The value must be 1 to 64 characters in length and can contain letters, digits, and the following special characters: `.`, `_`, and `-`.
 	//
 	// example:
 	//

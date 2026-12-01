@@ -25,7 +25,7 @@ type iManageAgentEntitlementsHeaders interface {
 
 type ManageAgentEntitlementsHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// Required. The tenant AccessKey ID returned upon initial activation.
+	// The required tenant AccessKey ID returned upon initial activation.
 	//
 	// This parameter is required.
 	//
@@ -33,7 +33,7 @@ type ManageAgentEntitlementsHeaders struct {
 	//
 	// your-gateway-access-key
 	XGWAccess *string `json:"X-GW-Access,omitempty" xml:"X-GW-Access,omitempty"`
-	// Required. A random string for the current request, which is included in the tenant signature.
+	// The required random string for the current request, which is used for tenant signature calculation.
 	//
 	// This parameter is required.
 	//
@@ -41,7 +41,7 @@ type ManageAgentEntitlementsHeaders struct {
 	//
 	// cbe5a839-2a4e-4992-a621-10f1ba894cd8
 	XGWNonce *string `json:"X-GW-Nonce,omitempty" xml:"X-GW-Nonce,omitempty"`
-	// Required. The lowercase hexadecimal HMAC-SHA256 signature calculated by using the tenant AccessKey secret.
+	// The required HMAC-SHA256 signature in lowercase hexadecimal, calculated by using the tenant AccessKey secret.
 	//
 	// This parameter is required.
 	//
@@ -49,7 +49,7 @@ type ManageAgentEntitlementsHeaders struct {
 	//
 	// <64-character lowercase hexadecimal signature>
 	XGWSignature *string `json:"X-GW-Signature,omitempty" xml:"X-GW-Signature,omitempty"`
-	// Required. The current UNIX timestamp in milliseconds, which is included in the tenant signature.
+	// The required current UNIX timestamp in milliseconds, which is used for tenant signature calculation.
 	//
 	// This parameter is required.
 	//

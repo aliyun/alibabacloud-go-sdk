@@ -36,7 +36,7 @@ type ManageAgentEntitlementsResponseBody struct {
 	//
 	// true
 	Effective *bool `json:"effective,omitempty" xml:"effective,omitempty"`
-	// The error details returned upon failure, including the error code, message, and request correlation ID.
+	// The error details returned upon failure, including the error code, error message, and request correlation ID.
 	Error *ManageAgentEntitlementsResponseBodyError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
 	// The current entitlement status.
 	//
@@ -102,7 +102,7 @@ func (s *ManageAgentEntitlementsResponseBody) Validate() error {
 }
 
 type ManageAgentEntitlementsResponseBodyError struct {
-	// The error code for programmatic identification.
+	// The machine-readable error code.
 	//
 	// This parameter is required.
 	//
@@ -118,7 +118,7 @@ type ManageAgentEntitlementsResponseBodyError struct {
 	//
 	// invalid request
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request correlation ID for troubleshooting.
+	// The request correlation ID used for troubleshooting.
 	//
 	// This parameter is required.
 	//
