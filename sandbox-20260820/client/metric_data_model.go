@@ -30,7 +30,7 @@ type MetricData struct {
 	//
 	// 2026-11-05T00:02:00Z
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The grouping keys used for this query. An empty array is returned if no grouping is applied.
+	// The group keys used for this query. An empty array is returned if no grouping is applied.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type MetricData struct {
 	//
 	// 60
 	Period *int32 `json:"period,omitempty" xml:"period,omitempty"`
-	// The result for each requested metric.
+	// The result corresponding to each requested metric.
 	//
 	// This parameter is required.
 	//
@@ -144,7 +144,7 @@ func (s *MetricData) Validate() error {
 }
 
 type MetricDataResults struct {
-	// The name of the metric in the request.
+	// The name of the metric corresponding to the request.
 	//
 	// This parameter is required.
 	//
@@ -152,7 +152,7 @@ type MetricDataResults struct {
 	//
 	// cpuUsedCores
 	MetricName *string `json:"metricName,omitempty" xml:"metricName,omitempty"`
-	// The time series for the metric. An empty array is returned if no data points exist.
+	// The time series for the metric. An empty array is returned if there are no data points.
 	//
 	// This parameter is required.
 	//
@@ -219,7 +219,7 @@ func (s *MetricDataResults) Validate() error {
 }
 
 type MetricDataResultsSeries struct {
-	// The team, template, or other grouping values for this series.
+	// The team, template, or other grouping values corresponding to this series.
 	//
 	// This parameter is required.
 	//
@@ -227,7 +227,7 @@ type MetricDataResultsSeries struct {
 	//
 	// {"teamID":"70d1c834-0333-58d8-97ac-5336eb9179eb"}
 	Dimensions map[string]*string `json:"dimensions" xml:"dimensions"`
-	// The data points in chronological order. Only times with metric values are listed.
+	// The data points arranged in chronological order, listing only the times when metric values are available.
 	//
 	// This parameter is required.
 	//

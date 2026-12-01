@@ -20,7 +20,7 @@ type iGetResourceUsageResponseBody interface {
 }
 
 type GetResourceUsageResponseBody struct {
-	// The response code. The value is 200 if the request is successful. If the request fails, the value is the corresponding error code.
+	// The response code. The value is 200 for a successful request, or the corresponding error code for a failed request.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type GetResourceUsageResponseBody struct {
 	//
 	// 12345678-1234-5678-9abc-123456789abc
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The usage results for the query period and each group.
+	// The usage results for the query interval and each group.
 	//
 	// example:
 	//
-	// {"startTime":"2026-11-05T00:00:00Z","endTime":"2026-11-05T02:00:00Z","granularity":"Hour","groupBy":["teamID"],"groups":[{"dimensions":{"teamID":"70d1c834-0333-58d8-97ac-5336eb9179eb"},"items":[{"usageName":"cpuActive","unit":"CoreSecond","total":5400,"buckets":[{"startTime":"2026-11-05T00:00:00Z","endTime":"2026-11-05T01:00:00Z","quantity":3600},{"startTime":"2026-11-05T01:00:00Z","endTime":"2026-11-05T02:00:00Z","quantity":1800}]}]}]}
+	// {"startTime":"2026-11-05T00:00:00Z","endTime":"2026-11-05T02:00:00Z","granularity":"Hour","groupBy":["teamID"],"groups":[{"dimensions":{"teamID":"70d1c834-0333-58d8-97ac-5336eb9179eb"},"items":[{"usageName":"activeVCPU","unit":"CoreSecond","total":5400,"buckets":[{"startTime":"2026-11-05T00:00:00Z","endTime":"2026-11-05T01:00:00Z","quantity":3600},{"startTime":"2026-11-05T01:00:00Z","endTime":"2026-11-05T02:00:00Z","quantity":1800}]}]}]}
 	ResourceUsage *ResourceUsage `json:"resourceUsage,omitempty" xml:"resourceUsage,omitempty"`
 }
 

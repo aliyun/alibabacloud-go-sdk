@@ -20,7 +20,7 @@ type iGetMetricDataResponseBody interface {
 }
 
 type GetMetricDataResponseBody struct {
-	// The response code. A value of 200 indicates success. If the request fails, the corresponding error code is returned.
+	// The response code. 200 indicates success. If the request fails, the corresponding error code is returned.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type GetMetricDataResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The query results of each metric, along with the corresponding time and grouping information.
+	// The query results for each metric. Metrics ending with QuotaRatio return a percentage from 0 to 100. For example, 25 indicates 25%.
 	//
 	// example:
 	//

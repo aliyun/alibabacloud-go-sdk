@@ -188,6 +188,75 @@ func (client *Client) CreateCustomDomain(request *CreateCustomDomainRequest) (_r
 
 // Summary:
 //
+// Creates a snapshot from a running sandbox.
+//
+// Description:
+//
+// Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+//
+// @param request - CreateSnapshotRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSnapshotResponse
+func (client *Client) CreateSnapshotWithOptions(request *CreateSnapshotRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSnapshotResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSnapshot"),
+		Version:     dara.String("2026-08-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/pop/2026-08-20/snapshots"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSnapshotResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a snapshot from a running sandbox.
+//
+// Description:
+//
+// Creates a snapshot for a sandbox in a snapshot-ready state under a specified team. This operation is supported only by the micro-sandbox runtime. The name parameter is optional. If omitted, an unnamed snapshot is created. The combination of the short name and tag must be unique within the same team. A 409 error is returned if a conflict occurs. The request is not rejected in advance due to the OTS projection state. The backend determines whether a snapshot can be created. The snapshot details are returned upon success.
+//
+// @param request - CreateSnapshotRequest
+//
+// @return CreateSnapshotResponse
+func (client *Client) CreateSnapshot(request *CreateSnapshotRequest) (_result *CreateSnapshotResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSnapshotResponse{}
+	_body, _err := client.CreateSnapshotWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a team.
 //
 // @param request - CreateTeamRequest
@@ -678,6 +747,80 @@ func (client *Client) DeleteQuota(request *DeleteQuotaRequest) (_result *DeleteQ
 	headers := make(map[string]*string)
 	_result = &DeleteQuotaResponse{}
 	_body, _err := client.DeleteQuotaWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a snapshot in a specified team.
+//
+// Description:
+//
+// Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+//
+// @param request - DeleteSnapshotRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSnapshotResponse
+func (client *Client) DeleteSnapshotWithOptions(snapshotID *string, request *DeleteSnapshotRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteSnapshotResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TeamID) {
+		query["teamID"] = request.TeamID
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteSnapshot"),
+		Version:     dara.String("2026-08-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/pop/2026-08-20/snapshots/" + dara.PercentEncode(dara.StringValue(snapshotID))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteSnapshotResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a snapshot in a specified team.
+//
+// Description:
+//
+// Deletes a snapshot in a specified team. The teamID parameter is required. If the snapshot is still in use by a sandbox restored from it, a 409 error is returned. If the snapshot does not exist or has been deleted, a 404 error is returned. Expired snapshots that still exist can be deleted. The source sandbox or source template is not deleted.
+//
+// @param request - DeleteSnapshotRequest
+//
+// @return DeleteSnapshotResponse
+func (client *Client) DeleteSnapshot(snapshotID *string, request *DeleteSnapshotRequest) (_result *DeleteSnapshotResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteSnapshotResponse{}
+	_body, _err := client.DeleteSnapshotWithOptions(snapshotID, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1321,7 +1464,7 @@ func (client *Client) GetCustomDomain(domainName *string, request *GetCustomDoma
 //
 // Description:
 //
-// Retrieves monitoring metrics at a specific point in time or queries metric trends over a period of time. You can filter queries by account, team, template, or sandbox.
+// Queries monitoring metrics at a specific point in time or retrieves trends over a period of time. You can query metrics by account, team, template, or sandbox. Each metric returns up to 200 time series, and a single request queries up to 100,000 nominal data points.
 //
 // @param tmpReq - GetMetricDataRequest
 //
@@ -1418,7 +1561,7 @@ func (client *Client) GetMetricDataWithOptions(tmpReq *GetMetricDataRequest, hea
 //
 // Description:
 //
-// Retrieves monitoring metrics at a specific point in time or queries metric trends over a period of time. You can filter queries by account, team, template, or sandbox.
+// Queries monitoring metrics at a specific point in time or retrieves trends over a period of time. You can query metrics by account, team, template, or sandbox. Each metric returns up to 200 time series, and a single request queries up to 100,000 nominal data points.
 //
 // @param request - GetMetricDataRequest
 //
@@ -1441,7 +1584,7 @@ func (client *Client) GetMetricData(request *GetMetricDataRequest) (_result *Get
 //
 // Description:
 //
-// Queries the CPU, memory, and disk usage over a specified period. You can view the cumulative usage and usage trends by account, team, or template.
+// Queries the CPU, memory, and disk usage within a specified time range, including the disk usage of template caches and snapshots. You can view the cumulative usage for the interval, hourly usage, or daily usage. You can also group the results by team, template, snapshot, or sandbox plan.
 //
 // @param tmpReq - GetResourceUsageRequest
 //
@@ -1482,6 +1625,10 @@ func (client *Client) GetResourceUsageWithOptions(tmpReq *GetResourceUsageReques
 
 	if !dara.IsNil(request.SandboxPlan) {
 		query["sandboxPlan"] = request.SandboxPlan
+	}
+
+	if !dara.IsNil(request.SnapshotID) {
+		query["snapshotID"] = request.SnapshotID
 	}
 
 	if !dara.IsNil(request.StartTime) {
@@ -1530,7 +1677,7 @@ func (client *Client) GetResourceUsageWithOptions(tmpReq *GetResourceUsageReques
 //
 // Description:
 //
-// Queries the CPU, memory, and disk usage over a specified period. You can view the cumulative usage and usage trends by account, team, or template.
+// Queries the CPU, memory, and disk usage within a specified time range, including the disk usage of template caches and snapshots. You can view the cumulative usage for the interval, hourly usage, or daily usage. You can also group the results by team, template, snapshot, or sandbox plan.
 //
 // @param request - GetResourceUsageRequest
 //
@@ -1540,6 +1687,80 @@ func (client *Client) GetResourceUsage(request *GetResourceUsageRequest) (_resul
 	headers := make(map[string]*string)
 	_result = &GetResourceUsageResponse{}
 	_body, _err := client.GetResourceUsageWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a specified snapshot.
+//
+// Description:
+//
+// Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+//
+// @param request - GetSnapshotRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSnapshotResponse
+func (client *Client) GetSnapshotWithOptions(snapshotID *string, request *GetSnapshotRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSnapshotResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TeamID) {
+		query["teamID"] = request.TeamID
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSnapshot"),
+		Version:     dara.String("2026-08-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/pop/2026-08-20/snapshots/" + dara.PercentEncode(dara.StringValue(snapshotID))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSnapshotResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a specified snapshot.
+//
+// Description:
+//
+// Queries the details of a snapshot in a specified team by snapshot ID. The team ID is required. The snapshot must belong to the specified team, and must not be soft-deleted or expired. Otherwise, a 404 error is returned.
+//
+// @param request - GetSnapshotRequest
+//
+// @return GetSnapshotResponse
+func (client *Client) GetSnapshot(snapshotID *string, request *GetSnapshotRequest) (_result *GetSnapshotResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetSnapshotResponse{}
+	_body, _err := client.GetSnapshotWithOptions(snapshotID, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1962,6 +2183,110 @@ func (client *Client) ListQuota(request *ListQuotaRequest) (_result *ListQuotaRe
 	headers := make(map[string]*string)
 	_result = &ListQuotaResponse{}
 	_body, _err := client.ListQuotaWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for snapshots under an account or a specified team by using paging.
+//
+// Description:
+//
+// Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+//
+// @param tmpReq - ListSnapshotsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSnapshotsResponse
+func (client *Client) ListSnapshotsWithOptions(tmpReq *ListSnapshotsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSnapshotsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListSnapshotsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ResourceTags) {
+		request.ResourceTagsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ResourceTags, dara.String("resourceTags"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ResourceGroupID) {
+		query["resourceGroupID"] = request.ResourceGroupID
+	}
+
+	if !dara.IsNil(request.ResourceTagsShrink) {
+		query["resourceTags"] = request.ResourceTagsShrink
+	}
+
+	if !dara.IsNil(request.SandboxID) {
+		query["sandboxID"] = request.SandboxID
+	}
+
+	if !dara.IsNil(request.TeamID) {
+		query["teamID"] = request.TeamID
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSnapshots"),
+		Version:     dara.String("2026-08-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/pop/2026-08-20/snapshots"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSnapshotsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for snapshots under an account or a specified team by using paging.
+//
+// Description:
+//
+// Lists snapshots that are visible to the current account, not soft-deleted, and not expired. You can filter the snapshots by teamID, source sandbox sandboxID, name, resource group resourceGroupID, and resource tags. The default value of maxResults is 20, and the maximum value is 100. nextToken is a keyset cursor. resourceGroupID cannot be used without teamID. totalCount may be omitted when filtering by name.
+//
+// @param request - ListSnapshotsRequest
+//
+// @return ListSnapshotsResponse
+func (client *Client) ListSnapshots(request *ListSnapshotsRequest) (_result *ListSnapshotsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListSnapshotsResponse{}
+	_body, _err := client.ListSnapshotsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

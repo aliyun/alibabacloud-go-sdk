@@ -32,19 +32,19 @@ type iGetMetricDataShrinkRequest interface {
 }
 
 type GetMetricDataShrinkRequest struct {
-	// The end time of the time series query. This time is exclusive. Specify a UTC time accurate to seconds. The end time must be later than the start time. You can query metrics for a maximum of 7 days at a time. The time range must include at least one time point aligned with the period, and these time points cannot be later than the current time.
+	// The end time for a time-series query, exclusive. Specify a UTC time in whole seconds, which must be later than startTime. You can query data for up to 7 days at a time. The time range must include at least one time point aligned with period, and these time points cannot be later than the current time.
 	//
 	// example:
 	//
 	// 2026-11-05T00:02:00Z
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// Groups metrics by a specific key. For example, you can group metrics by teamID to view the metrics of each team separately. You can combine up to four different grouping keys. The available keys vary by metric. If you do not specify this parameter, the overall results within the query scope are returned.
+	// For example, grouping by teamID allows you to view the metrics of each team separately. You can combine up to four different grouping keys. The available keys vary by metric. If not specified, the overall results for the query scope are returned.
 	//
 	// example:
 	//
 	// ["teamID"]
 	GroupByShrink *string `json:"groupBy,omitempty" xml:"groupBy,omitempty"`
-	// The names of the metrics to query. You can query 1 to 16 different metrics at a time. For available metrics and query scopes, refer to the metric catalog.
+	// Specifies 1 to 16 different metric names in each request. For available metrics and their applicable scopes, see the monitoring metrics folder.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type GetMetricDataShrinkRequest struct {
 	//
 	// ["cpuUsedCores"]
 	MetricNamesShrink *string `json:"metricNames,omitempty" xml:"metricNames,omitempty"`
-	// The time interval for time series queries, in seconds. Valid values: 60, 300, 900, 1800, 3600, and 86400. A value of 60 corresponds to exact minutes, and 86400 corresponds to 00:00:00 UTC every day. The calculation duration of some statistical metrics varies with the interval.
+	// Required for both single-point and time-series queries. In a time-series query, this parameter specifies the interval between adjacent data points in seconds. Valid values: 60, 300, 900, 1800, 3600, and 86400.
 	//
 	// This parameter is required.
 	//
@@ -60,25 +60,25 @@ type GetMetricDataShrinkRequest struct {
 	//
 	// 60
 	Period *int32 `json:"period,omitempty" xml:"period,omitempty"`
-	// The ID of the sandbox to query. You must also specify the teamID and templateID to which the sandbox belongs, and select a metric that supports sandbox-level queries.
+	// The ID of the sandbox to query. You must also specify the teamID and templateID to which the sandbox belongs, and select a metric that supports querying by sandbox.
 	//
 	// example:
 	//
 	// sbx-62105527-699e-48df-ad3b-7425001ae4f2
 	SandboxID *string `json:"sandboxID,omitempty" xml:"sandboxID,omitempty"`
-	// Queries the number of sandboxes by sandbox plan. This parameter applies only to the sandboxCount metric. Valid values: eco, std, pro, and ent.
+	// Queries the number of sandboxes by sandbox edition. This parameter applies only to sandboxCount. Valid values: eco, std, pro, and ent.
 	//
 	// example:
 	//
 	// pro
 	SandboxPlan *string `json:"sandboxPlan,omitempty" xml:"sandboxPlan,omitempty"`
-	// The start time of the time series query. This time is inclusive. Specify a UTC time accurate to seconds, and also specify the endTime parameter.
+	// The start time for a time-series query, inclusive. Specify a UTC time accurate to seconds as shown in the example, and also specify endTime.
 	//
 	// example:
 	//
 	// 2026-11-05T00:00:00Z
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The ID of the team to query. If you leave this parameter empty, the metrics of the current account are queried.
+	// Required when you query by team. If omitted, the metrics of the current account are queried. Account quotas and team quotas must be queried separately.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type GetMetricDataShrinkRequest struct {
 	//
 	// 4hrtmghh2nzrsdh6yr65
 	TemplateID *string `json:"templateID,omitempty" xml:"templateID,omitempty"`
-	// The specific point in time to query. If you query metrics at a specific point in time, specify only this parameter. Specify a current or past UTC time accurate to seconds. If you omit all time parameters, the metrics at the current time are queried.
+	// The point in time for a single-point query. Specify the current or a past UTC time, accurate to seconds. If time, startTime, and endTime are omitted, the current time is queried.
 	//
 	// example:
 	//

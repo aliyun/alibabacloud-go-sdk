@@ -17,6 +17,8 @@ type iGetResourceUsageShrinkRequest interface {
 	GetGroupByShrink() *string
 	SetSandboxPlan(v string) *GetResourceUsageShrinkRequest
 	GetSandboxPlan() *string
+	SetSnapshotID(v string) *GetResourceUsageShrinkRequest
+	GetSnapshotID() *string
 	SetStartTime(v string) *GetResourceUsageShrinkRequest
 	GetStartTime() *string
 	SetTeamID(v string) *GetResourceUsageShrinkRequest
@@ -28,7 +30,7 @@ type iGetResourceUsageShrinkRequest interface {
 }
 
 type GetResourceUsageShrinkRequest struct {
-	// The end time of the query. This time is exclusive. Specify the time on the hour in UTC. The latest allowed time is the start of the current hour. You can query data for a maximum of 7 days at a time. The end time must be later than the start time.
+	// The end time of the query. This time is exclusive. Specify a full hour in UTC. The latest allowed time is the start of the current hour. You can query a maximum of 7 days at a time. The end time must be later than the start time.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +38,7 @@ type GetResourceUsageShrinkRequest struct {
 	//
 	// 2026-11-05T02:00:00Z
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The granularity at which usage data is aggregated. Valid values:
-	//
-	// - All: Aggregates the cumulative usage over the entire query period.
-	//
-	// - Hour: Aggregates the usage by hour.
-	//
-	// - Day: Aggregates the usage every 24 hours starting from the startTime. The last period may be less than 24 hours.
+	// The granularity for aggregating usage. Set to All to view the cumulative usage for the entire query interval. Set to Hour to view hourly usage. Set to Day to aggregate usage every 24 hours from the start time. The last interval can be less than 24 hours.
 	//
 	// This parameter is required.
 	//
@@ -50,19 +46,25 @@ type GetResourceUsageShrinkRequest struct {
 	//
 	// Hour
 	Granularity *string `json:"granularity,omitempty" xml:"granularity,omitempty"`
-	// The keys used to group the results. You can specify any combination of teamID, templateID, and sandboxPlan. Each key can be specified only once. If you do not specify this parameter, the results are aggregated over the entire query scope.
+	// Specifies the keys by which to group the results. You can use any combination of teamID, templateID, snapshotID, and sandboxPlan. Each key can be specified only once. If this parameter is not specified, the results are aggregated for the entire query range. If you group by snapshotID, only the usage associated with snapshots is returned.
 	//
 	// example:
 	//
 	// ["teamID"]
 	GroupByShrink *string `json:"groupBy,omitempty" xml:"groupBy,omitempty"`
-	// The sandbox edition to query. Valid values: eco, std, pro, and ent.
+	// The sandbox plan to query. Valid values: eco, std, pro, and ent.
 	//
 	// example:
 	//
 	// pro
 	SandboxPlan *string `json:"sandboxPlan,omitempty" xml:"sandboxPlan,omitempty"`
-	// The start time of the query. This time is inclusive. Specify the time on the hour in UTC, such as 00:00 UTC.
+	// The ID of the snapshot for which you want to query historical usage.
+	//
+	// example:
+	//
+	// 550e8400-e29b-41d4-a716-446655440000
+	SnapshotID *string `json:"snapshotID,omitempty" xml:"snapshotID,omitempty"`
+	// The start time of the query. This time is inclusive. Specify a full hour in UTC, such as 00:00 UTC.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +72,7 @@ type GetResourceUsageShrinkRequest struct {
 	//
 	// 2026-11-05T00:00:00Z
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The ID of the team to query. If you do not specify this parameter, the usage of the current account is queried.
+	// Specifies the team ID. Required when querying by team. If this parameter is omitted, the usage of the current account is queried.
 	//
 	// example:
 	//
@@ -82,13 +84,13 @@ type GetResourceUsageShrinkRequest struct {
 	//
 	// 4hrtmghh2nzrsdh6yr65
 	TemplateID *string `json:"templateID,omitempty" xml:"templateID,omitempty"`
-	// The usage items to query. You can specify 1 to 6 different usage items in a single request. CPU usage items include cpuActive and cpuIdle. Memory usage items include memoryActive and memoryIdle. Disk usage items include disk and diskDeepSleep. The disk item includes the usage of deep sleep disks.
+	// Specifies 1 to 8 different usage item names for each request. For available usage items, refer to the resource usage metrics catalog.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ["cpuActive"]
+	// ["activeVCPU"]
 	UsageNamesShrink *string `json:"usageNames,omitempty" xml:"usageNames,omitempty"`
 }
 
@@ -114,6 +116,10 @@ func (s *GetResourceUsageShrinkRequest) GetGroupByShrink() *string {
 
 func (s *GetResourceUsageShrinkRequest) GetSandboxPlan() *string {
 	return s.SandboxPlan
+}
+
+func (s *GetResourceUsageShrinkRequest) GetSnapshotID() *string {
+	return s.SnapshotID
 }
 
 func (s *GetResourceUsageShrinkRequest) GetStartTime() *string {
@@ -149,6 +155,11 @@ func (s *GetResourceUsageShrinkRequest) SetGroupByShrink(v string) *GetResourceU
 
 func (s *GetResourceUsageShrinkRequest) SetSandboxPlan(v string) *GetResourceUsageShrinkRequest {
 	s.SandboxPlan = &v
+	return s
+}
+
+func (s *GetResourceUsageShrinkRequest) SetSnapshotID(v string) *GetResourceUsageShrinkRequest {
+	s.SnapshotID = &v
 	return s
 }
 
