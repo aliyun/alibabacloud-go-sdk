@@ -67,7 +67,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+// Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.
 //
 // @param request - ChatRequest
 //
@@ -84,7 +84,7 @@ func (client *Client) ChatWithSSE(request *ChatRequest, headers *ChatHeaders, ru
 
 // Summary:
 //
-// 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+// Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.
 //
 // @param request - ChatRequest
 //
@@ -100,6 +100,19 @@ func (client *Client) ChatWithOptions(request *ChatRequest, headers *ChatHeaders
 			return _result, _err
 		}
 	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
+	}
+
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
+	}
+
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
+	}
+
 	realHeaders := make(map[string]*string)
 	if !dara.IsNil(headers.CommonHeaders) {
 		realHeaders = headers.CommonHeaders
@@ -139,6 +152,7 @@ func (client *Client) ChatWithOptions(request *ChatRequest, headers *ChatHeaders
 
 	req := &openapiutil.OpenApiRequest{
 		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("Chat"),
@@ -162,7 +176,7 @@ func (client *Client) ChatWithOptions(request *ChatRequest, headers *ChatHeaders
 
 // Summary:
 //
-// 发送文本或多模态消息进行联网对话，支持深度思考、会话历史管理以及完整 JSON 响应和 SSE 流式响应。具体 Agent 及媒体能力以已开通范围为准。
+// Sends text or multimodal messages for conversations with web search. Supports deep thinking, session history management, and both complete JSON and Server-Sent Events (SSE) streaming responses. The specific agents and media capabilities depend on the activated features.
 //
 // @param request - ChatRequest
 //
@@ -181,7 +195,7 @@ func (client *Client) Chat(request *ChatRequest) (_result *ChatResponse, _err er
 
 // Summary:
 //
-// 验证服务开通接口或为当前账户发起服务开通，返回当前开通状态及可用的订单或实例编号。
+// Verifies the service activation API or initiates service activation for the current account, and returns the current activation status along with the available order or instance ID.
 //
 // @param request - OpenServiceRequest
 //
@@ -257,7 +271,7 @@ func (client *Client) OpenServiceWithOptions(request *OpenServiceRequest, header
 
 // Summary:
 //
-// 验证服务开通接口或为当前账户发起服务开通，返回当前开通状态及可用的订单或实例编号。
+// Verifies the service activation API or initiates service activation for the current account, and returns the current activation status along with the available order or instance ID.
 //
 // @param request - OpenServiceRequest
 //
@@ -276,7 +290,7 @@ func (client *Client) OpenService(request *OpenServiceRequest) (_result *OpenSer
 
 // Summary:
 //
-// 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。
+// Streams voice audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports image and text auxiliary inputs, recognition context, and conversation history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.
 //
 // @param request - StreamVoiceRequest
 //
@@ -353,7 +367,7 @@ func (client *Client) StreamVoiceWithOptions(request *StreamVoiceRequest, header
 
 // Summary:
 //
-// 通过 WebSocket 上传语音并接收识别文字、Agent 回复及合成音频，支持图文辅助输入、识别上下文和会话历史。接口说明包含完整握手、控制帧、音频帧、返回事件与错误处理协议。
+// Streams voice audio over a WebSocket connection and receives recognized text, agent responses, and synthesized audio. Supports image and text auxiliary inputs, recognition context, and conversation history. The operation description covers the complete handshake, control frames, audio frames, response events, and error handling protocols.
 //
 // @param request - StreamVoiceRequest
 //
@@ -378,6 +392,19 @@ func (client *Client) chatWithSSE_opYieldFunc(_yield chan *ChatResponse, _yieldE
 			return
 		}
 	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
+	}
+
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
+	}
+
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
+	}
+
 	realHeaders := make(map[string]*string)
 	if !dara.IsNil(headers.CommonHeaders) {
 		realHeaders = headers.CommonHeaders
@@ -417,6 +444,7 @@ func (client *Client) chatWithSSE_opYieldFunc(_yield chan *ChatResponse, _yieldE
 
 	req := &openapiutil.OpenApiRequest{
 		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("Chat"),

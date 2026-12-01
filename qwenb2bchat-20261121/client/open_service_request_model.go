@@ -16,9 +16,9 @@ type iOpenServiceRequest interface {
 }
 
 type OpenServiceRequest struct {
-	// 按凭据的业务身份配置提供；固定用户身份或不要求正文用户身份时可省略。若提供，必须是只含 user_info 的对象，不能为 null 或空对象。测试与真实开通请求执行相同身份检查。
+	// The business user identity. Provided according to the identity configuration bound to the gateway credentials.
 	Communication *OpenServiceRequestCommunication `json:"communication,omitempty" xml:"communication,omitempty" type:"Struct"`
-	// 必填 JSON 布尔值，无默认值。false 仅验证接口、鉴权、身份和请求参数，成功返回 TEST_OK，不实际开通。true 发起服务开通；返回 OPENING 时仍在处理中。重复发送 true 仍是开通操作，不是只读状态查询。字符串 true/false 不合法。
+	// Specifies whether to actually activate benefits. true enters the activation process, and false only verifies the call and returns TEST_OK.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ func (s *OpenServiceRequest) Validate() error {
 }
 
 type OpenServiceRequestCommunication struct {
-	// communication 存在时必填的对象，只包含 user_id，不能为 null 或空对象。
+	// The object that carries the customer business user identifier.
 	//
 	// This parameter is required.
 	UserInfo *OpenServiceRequestCommunicationUserInfo `json:"user_info,omitempty" xml:"user_info,omitempty" type:"Struct"`
@@ -97,7 +97,7 @@ func (s *OpenServiceRequestCommunication) Validate() error {
 }
 
 type OpenServiceRequestCommunicationUserInfo struct {
-	// 客户应用内的业务用户标识，须符合凭据身份配置。非空，最多 256 个 UTF-16 代码单元，无首尾空白、控制字符或非法 Unicode。不是阿里云 UID、订单号或 SP 实例 ID。
+	// The customer business user ID.
 	//
 	// This parameter is required.
 	//
