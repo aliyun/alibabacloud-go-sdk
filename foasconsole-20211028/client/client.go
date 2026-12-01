@@ -492,6 +492,118 @@ func (client *Client) ConvertPrepayInstance(request *ConvertPrepayInstanceReques
 
 // Summary:
 //
+// Creates a Fluss instance.
+//
+// @param tmpReq - CreateFlussInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateFlussInstanceResponse
+func (client *Client) CreateFlussInstanceWithOptions(tmpReq *CreateFlussInstanceRequest, runtime *dara.RuntimeOptions) (_result *CreateFlussInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateFlussInstanceShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.FlussResourceSpec) {
+		request.FlussResourceSpecShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.FlussResourceSpec, dara.String("FlussResourceSpec"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.VSwitchIds) {
+		request.VSwitchIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.VSwitchIds, dara.String("VSwitchIds"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AutoRenew) {
+		body["AutoRenew"] = request.AutoRenew
+	}
+
+	if !dara.IsNil(request.Duration) {
+		body["Duration"] = request.Duration
+	}
+
+	if !dara.IsNil(request.FlussResourceSpecShrink) {
+		body["FlussResourceSpec"] = request.FlussResourceSpecShrink
+	}
+
+	if !dara.IsNil(request.Ha) {
+		body["Ha"] = request.Ha
+	}
+
+	if !dara.IsNil(request.InstanceName) {
+		body["InstanceName"] = request.InstanceName
+	}
+
+	if !dara.IsNil(request.PricingCycle) {
+		body["PricingCycle"] = request.PricingCycle
+	}
+
+	if !dara.IsNil(request.PromotionCode) {
+		body["PromotionCode"] = request.PromotionCode
+	}
+
+	if !dara.IsNil(request.Region) {
+		body["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.UsePromotionCode) {
+		body["UsePromotionCode"] = request.UsePromotionCode
+	}
+
+	if !dara.IsNil(request.VSwitchIdsShrink) {
+		body["VSwitchIds"] = request.VSwitchIdsShrink
+	}
+
+	if !dara.IsNil(request.VpcId) {
+		body["VpcId"] = request.VpcId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateFlussInstance"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateFlussInstanceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Fluss instance.
+//
+// @param request - CreateFlussInstanceRequest
+//
+// @return CreateFlussInstanceResponse
+func (client *Client) CreateFlussInstance(request *CreateFlussInstanceRequest) (_result *CreateFlussInstanceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateFlussInstanceResponse{}
+	_body, _err := client.CreateFlussInstanceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a subscription or pay-as-you-go fully managed Flink workspace.
 //
 // Description:
@@ -915,6 +1027,88 @@ func (client *Client) DeleteNamespace(request *DeleteNamespaceRequest) (_result 
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteNamespaceResponse{}
 	_body, _err := client.DeleteNamespaceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+//
+// @param request - DescribeFlussInstancesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeFlussInstancesResponse
+func (client *Client) DescribeFlussInstancesWithOptions(request *DescribeFlussInstancesRequest, runtime *dara.RuntimeOptions) (_result *DescribeFlussInstancesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageIndex) {
+		query["PageIndex"] = request.PageIndex
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeFlussInstances"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeFlussInstancesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+//
+// @param request - DescribeFlussInstancesRequest
+//
+// @return DescribeFlussInstancesResponse
+func (client *Client) DescribeFlussInstances(request *DescribeFlussInstancesRequest) (_result *DescribeFlussInstancesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeFlussInstancesResponse{}
+	_body, _err := client.DescribeFlussInstancesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1594,6 +1788,90 @@ func (client *Client) ModifyElasticResourceSpec(request *ModifyElasticResourceSp
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyElasticResourceSpecResponse{}
 	_body, _err := client.ModifyElasticResourceSpecWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+//
+// @param tmpReq - ModifyFlussInstanceSpecRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyFlussInstanceSpecResponse
+func (client *Client) ModifyFlussInstanceSpecWithOptions(tmpReq *ModifyFlussInstanceSpecRequest, runtime *dara.RuntimeOptions) (_result *ModifyFlussInstanceSpecResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ModifyFlussInstanceSpecShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.FlussResourceSpec) {
+		request.FlussResourceSpecShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.FlussResourceSpec, dara.String("FlussResourceSpec"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.FlussResourceSpecShrink) {
+		body["FlussResourceSpec"] = request.FlussResourceSpecShrink
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		body["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.PromotionCode) {
+		body["PromotionCode"] = request.PromotionCode
+	}
+
+	if !dara.IsNil(request.Region) {
+		body["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.UsePromotionCode) {
+		body["UsePromotionCode"] = request.UsePromotionCode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyFlussInstanceSpec"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyFlussInstanceSpecResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+//
+// @param request - ModifyFlussInstanceSpecRequest
+//
+// @return ModifyFlussInstanceSpecResponse
+func (client *Client) ModifyFlussInstanceSpec(request *ModifyFlussInstanceSpecRequest) (_result *ModifyFlussInstanceSpecResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyFlussInstanceSpecResponse{}
+	_body, _err := client.ModifyFlussInstanceSpecWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2825,6 +3103,72 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 	runtime := &dara.RuntimeOptions{}
 	_result = &TagResourcesResponse{}
 	_body, _err := client.TagResourcesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+//
+// @param request - TerminateHybridInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TerminateHybridInstanceResponse
+func (client *Client) TerminateHybridInstanceWithOptions(request *TerminateHybridInstanceRequest, runtime *dara.RuntimeOptions) (_result *TerminateHybridInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("TerminateHybridInstance"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TerminateHybridInstanceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+//
+// @param request - TerminateHybridInstanceRequest
+//
+// @return TerminateHybridInstanceResponse
+func (client *Client) TerminateHybridInstance(request *TerminateHybridInstanceRequest) (_result *TerminateHybridInstanceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &TerminateHybridInstanceResponse{}
+	_body, _err := client.TerminateHybridInstanceWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

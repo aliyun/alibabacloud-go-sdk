@@ -1,3 +1,6 @@
+2026-12-01 Version: v2.4.1
+- Generated golang 2021-10-28 for foasconsole.
+
 2026-11-27 Version: v2.4.0
 - Support API ChangeResourceGroup.
 - Update API QueryCreateInstancePrice: add response parameters Body.PriceInfo.ModulePrices.
