@@ -243,7 +243,7 @@ type DescribeDBNodesParametersResponseBodyDBNodeIdsRunningParameters struct {
 	//
 	// example:
 	//
-	// The server\\"s default character set.
+	// The server\"s default character set.
 	ParameterDescription *string `json:"ParameterDescription,omitempty" xml:"ParameterDescription,omitempty"`
 	// The name of the parameter.
 	//

@@ -13,6 +13,8 @@ type iUpdateKnowledgeBaseResponseBody interface {
 	GetKnowledgeBaseId() *string
 	SetRequestId(v string) *UpdateKnowledgeBaseResponseBody
 	GetRequestId() *string
+	SetTaskId(v int32) *UpdateKnowledgeBaseResponseBody
+	GetTaskId() *int32
 }
 
 type UpdateKnowledgeBaseResponseBody struct {
@@ -28,6 +30,12 @@ type UpdateKnowledgeBaseResponseBody struct {
 	//
 	// EB07CFF0-D8A4-5C76-AED7-D00E26FC2***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The ID of the asynchronous configuration task.
+	//
+	// example:
+	//
+	// 123456
+	TaskId *int32 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 }
 
 func (s UpdateKnowledgeBaseResponseBody) String() string {
@@ -46,6 +54,10 @@ func (s *UpdateKnowledgeBaseResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
 
+func (s *UpdateKnowledgeBaseResponseBody) GetTaskId() *int32 {
+	return s.TaskId
+}
+
 func (s *UpdateKnowledgeBaseResponseBody) SetKnowledgeBaseId(v string) *UpdateKnowledgeBaseResponseBody {
 	s.KnowledgeBaseId = &v
 	return s
@@ -53,6 +65,11 @@ func (s *UpdateKnowledgeBaseResponseBody) SetKnowledgeBaseId(v string) *UpdateKn
 
 func (s *UpdateKnowledgeBaseResponseBody) SetRequestId(v string) *UpdateKnowledgeBaseResponseBody {
 	s.RequestId = &v
+	return s
+}
+
+func (s *UpdateKnowledgeBaseResponseBody) SetTaskId(v int32) *UpdateKnowledgeBaseResponseBody {
+	s.TaskId = &v
 	return s
 }
 

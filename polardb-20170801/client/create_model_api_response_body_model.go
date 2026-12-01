@@ -100,7 +100,7 @@ type CreateModelApiResponseBody struct {
 	//
 	// example:
 	//
-	// [{"RuleName":"default","Providers":[{"ModelServiceName":"model-service-a","ModelList":"[\\\\"deepseek-v4-pro\\\\"]","Weight":100}]}]
+	// [{"RuleName":"default","Providers":[{"ModelServiceName":"model-service-a","ModelList":"[\\"deepseek-v4-pro\\"]","Weight":100}]}]
 	RouteRules *string `json:"RouteRules,omitempty" xml:"RouteRules,omitempty"`
 	// The status of the model API.
 	//

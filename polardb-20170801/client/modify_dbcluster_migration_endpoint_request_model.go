@@ -46,7 +46,7 @@ type ModifyDBClusterMigrationEndpointRequest struct {
 	//
 	// example:
 	//
-	// [{\\"dtsJobId\\":\\"di4w4d9r12m38mb\\",\\"endpoint\\":\\"src\\",\\"endpointInstanceId\\":\\"pc-k2j96w169uhu868l8\\"}]
+	// [{\"dtsJobId\":\"di4w4d9r12m38mb\",\"endpoint\":\"src\",\"endpointInstanceId\":\"pc-k2j96w169uhu868l8\"}]
 	MigrationConfig      *string `json:"MigrationConfig,omitempty" xml:"MigrationConfig,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

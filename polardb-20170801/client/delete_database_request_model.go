@@ -9,10 +9,14 @@ type iDeleteDatabaseRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetClientToken(v string) *DeleteDatabaseRequest
+	GetClientToken() *string
 	SetDBClusterId(v string) *DeleteDatabaseRequest
 	GetDBClusterId() *string
 	SetDBName(v string) *DeleteDatabaseRequest
 	GetDBName() *string
+	SetDryRun(v bool) *DeleteDatabaseRequest
+	GetDryRun() *bool
 	SetOwnerAccount(v string) *DeleteDatabaseRequest
 	GetOwnerAccount() *string
 	SetOwnerId(v int64) *DeleteDatabaseRequest
@@ -24,6 +28,12 @@ type iDeleteDatabaseRequest interface {
 }
 
 type DeleteDatabaseRequest struct {
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
+	//
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-426655440000
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The cluster ID.
 	//
 	// This parameter is required.
@@ -39,7 +49,15 @@ type DeleteDatabaseRequest struct {
 	// example:
 	//
 	// testdb
-	DBName               *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
+	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
+	// Specifies whether to perform a dry run. Valid values:
+	//
+	// - true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
+	//
+	// - false: performs the operation.
+	//
+	// Default value: false.
+	DryRun               *bool   `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
@@ -54,12 +72,20 @@ func (s DeleteDatabaseRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteDatabaseRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *DeleteDatabaseRequest) GetDBClusterId() *string {
 	return s.DBClusterId
 }
 
 func (s *DeleteDatabaseRequest) GetDBName() *string {
 	return s.DBName
+}
+
+func (s *DeleteDatabaseRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *DeleteDatabaseRequest) GetOwnerAccount() *string {
@@ -78,6 +104,11 @@ func (s *DeleteDatabaseRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
 
+func (s *DeleteDatabaseRequest) SetClientToken(v string) *DeleteDatabaseRequest {
+	s.ClientToken = &v
+	return s
+}
+
 func (s *DeleteDatabaseRequest) SetDBClusterId(v string) *DeleteDatabaseRequest {
 	s.DBClusterId = &v
 	return s
@@ -85,6 +116,11 @@ func (s *DeleteDatabaseRequest) SetDBClusterId(v string) *DeleteDatabaseRequest 
 
 func (s *DeleteDatabaseRequest) SetDBName(v string) *DeleteDatabaseRequest {
 	s.DBName = &v
+	return s
+}
+
+func (s *DeleteDatabaseRequest) SetDryRun(v bool) *DeleteDatabaseRequest {
+	s.DryRun = &v
 	return s
 }
 

@@ -23,12 +23,18 @@ type iCreateKBSyncLinkResponseBody interface {
 	GetLinkName() *string
 	SetRequestId(v string) *CreateKBSyncLinkResponseBody
 	GetRequestId() *string
+	SetSelectionMode(v string) *CreateKBSyncLinkResponseBody
+	GetSelectionMode() *string
+	SetSelectionRules(v string) *CreateKBSyncLinkResponseBody
+	GetSelectionRules() *string
 	SetSourceDir(v string) *CreateKBSyncLinkResponseBody
 	GetSourceDir() *string
 	SetSyncIntervalMinutes(v int32) *CreateKBSyncLinkResponseBody
 	GetSyncIntervalMinutes() *int32
 	SetSyncStatus(v string) *CreateKBSyncLinkResponseBody
 	GetSyncStatus() *string
+	SetTaskId(v int32) *CreateKBSyncLinkResponseBody
+	GetTaskId() *int32
 }
 
 type CreateKBSyncLinkResponseBody struct {
@@ -38,7 +44,9 @@ type CreateKBSyncLinkResponseBody struct {
 	//
 	// cli_xxxxxxbe8
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The creation time. The time is displayed in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+	// The creation time.
+	//
+	// The time is in ISO 8601 format and follows the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
 	//
 	// example:
 	//
@@ -74,6 +82,14 @@ type CreateKBSyncLinkResponseBody struct {
 	//
 	// 24A1990B-4F6E-482B-B8CB-75C612******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
+	//
+	// example:
+	//
+	// SELECTED
+	SelectionMode *string `json:"SelectionMode,omitempty" xml:"SelectionMode,omitempty"`
+	// Returns the current configuration, which does not indicate that synchronization is complete. May not be returned if not set.
+	SelectionRules *string `json:"SelectionRules,omitempty" xml:"SelectionRules,omitempty"`
 	// The address of the source directory for synchronization.
 	//
 	// example:
@@ -100,6 +116,12 @@ type CreateKBSyncLinkResponseBody struct {
 	//
 	// CREATING
 	SyncStatus *string `json:"SyncStatus,omitempty" xml:"SyncStatus,omitempty"`
+	// The ID of the asynchronous configuration task.
+	//
+	// example:
+	//
+	// 123456
+	TaskId *int32 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 }
 
 func (s CreateKBSyncLinkResponseBody) String() string {
@@ -138,6 +160,14 @@ func (s *CreateKBSyncLinkResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
 
+func (s *CreateKBSyncLinkResponseBody) GetSelectionMode() *string {
+	return s.SelectionMode
+}
+
+func (s *CreateKBSyncLinkResponseBody) GetSelectionRules() *string {
+	return s.SelectionRules
+}
+
 func (s *CreateKBSyncLinkResponseBody) GetSourceDir() *string {
 	return s.SourceDir
 }
@@ -148,6 +178,10 @@ func (s *CreateKBSyncLinkResponseBody) GetSyncIntervalMinutes() *int32 {
 
 func (s *CreateKBSyncLinkResponseBody) GetSyncStatus() *string {
 	return s.SyncStatus
+}
+
+func (s *CreateKBSyncLinkResponseBody) GetTaskId() *int32 {
+	return s.TaskId
 }
 
 func (s *CreateKBSyncLinkResponseBody) SetClientId(v string) *CreateKBSyncLinkResponseBody {
@@ -185,6 +219,16 @@ func (s *CreateKBSyncLinkResponseBody) SetRequestId(v string) *CreateKBSyncLinkR
 	return s
 }
 
+func (s *CreateKBSyncLinkResponseBody) SetSelectionMode(v string) *CreateKBSyncLinkResponseBody {
+	s.SelectionMode = &v
+	return s
+}
+
+func (s *CreateKBSyncLinkResponseBody) SetSelectionRules(v string) *CreateKBSyncLinkResponseBody {
+	s.SelectionRules = &v
+	return s
+}
+
 func (s *CreateKBSyncLinkResponseBody) SetSourceDir(v string) *CreateKBSyncLinkResponseBody {
 	s.SourceDir = &v
 	return s
@@ -197,6 +241,11 @@ func (s *CreateKBSyncLinkResponseBody) SetSyncIntervalMinutes(v int32) *CreateKB
 
 func (s *CreateKBSyncLinkResponseBody) SetSyncStatus(v string) *CreateKBSyncLinkResponseBody {
 	s.SyncStatus = &v
+	return s
+}
+
+func (s *CreateKBSyncLinkResponseBody) SetTaskId(v int32) *CreateKBSyncLinkResponseBody {
+	s.TaskId = &v
 	return s
 }
 

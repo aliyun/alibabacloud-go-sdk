@@ -11,10 +11,14 @@ type iModifyDBClusterAndNodesParametersRequest interface {
 	GoString() string
 	SetClearBinlog(v bool) *ModifyDBClusterAndNodesParametersRequest
 	GetClearBinlog() *bool
+	SetClientToken(v string) *ModifyDBClusterAndNodesParametersRequest
+	GetClientToken() *string
 	SetDBClusterId(v string) *ModifyDBClusterAndNodesParametersRequest
 	GetDBClusterId() *string
 	SetDBNodeIds(v string) *ModifyDBClusterAndNodesParametersRequest
 	GetDBNodeIds() *string
+	SetDryRun(v bool) *ModifyDBClusterAndNodesParametersRequest
+	GetDryRun() *bool
 	SetFromTimeService(v bool) *ModifyDBClusterAndNodesParametersRequest
 	GetFromTimeService() *bool
 	SetOwnerAccount(v string) *ModifyDBClusterAndNodesParametersRequest
@@ -38,13 +42,19 @@ type iModifyDBClusterAndNodesParametersRequest interface {
 }
 
 type ModifyDBClusterAndNodesParametersRequest struct {
-	// Specifies whether to clear binlogs. This parameter takes effect only when binlogs are disabled.
+	// Specifies whether to clear binary logs. This parameter takes effect only when binary logs are disabled.
 	//
 	// example:
 	//
 	// false
 	ClearBinlog *bool `json:"ClearBinlog,omitempty" xml:"ClearBinlog,omitempty"`
-	// The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to check the current status. Usage notes: The DBClusterStatus of the cluster must be Running. You can call the DescribeDBClusters operation to verify the status.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. The token can be up to 64 characters in length.
+	//
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-426655440000
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to verify the status.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +62,7 @@ type ModifyDBClusterAndNodesParametersRequest struct {
 	//
 	// pc-**********
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The node IDs. You can set this parameter to modify the parameters of the cluster and the specified nodes. Separate multiple node IDs with commas (,).
+	// The node IDs. You can set this parameter to modify the cluster parameters and the parameters of specified nodes. Separate multiple node IDs with commas (,).
 	//
 	// > If this parameter is left empty, only the cluster parameters are modified.
 	//
@@ -60,11 +70,17 @@ type ModifyDBClusterAndNodesParametersRequest struct {
 	//
 	// pi-**********,pi-**********
 	DBNodeIds *string `json:"DBNodeIds,omitempty" xml:"DBNodeIds,omitempty"`
+	// Specifies whether to perform a dry run. Valid values:
+	//
+	// - **true**: performs a dry run only. The system checks the request without making actual changes. If the dry run succeeds, the DryRunOperation error code is returned. If the dry run fails, an error code is returned.
+	//
+	// - **false**: performs actual operations. This is the default value.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to execute the parameter modification and cluster restart immediately or at a scheduled time. Valid values:
 	//
-	// - **false**: The task is executed at a scheduled time. This is the default value.
+	// - **false**: executes the task at a scheduled time. This is the default value.
 	//
-	// - **true**: The task is executed immediately.
+	// - **true**: executes the task immediately.
 	//
 	// example:
 	//
@@ -84,17 +100,17 @@ type ModifyDBClusterAndNodesParametersRequest struct {
 	//
 	// {"wait_timeout":"86","innodb_old_blocks_time":"10"}
 	Parameters *string `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
-	// The latest time to start the scheduled task. The time must be in the `YYYY-MM-DDThh:mm:ssZ` format and in UTC.
+	// The latest time to start the scheduled task. The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
 	//
-	// > 	- The latest time must be at least 30 minutes later than the start time.
+	// > 	- The latest time must be at least 30 minutes later than the earliest start time.
 	//
-	// > 	- If `PlannedStartTime` is specified but this parameter is not, the latest start time defaults to 30 minutes after the start time. For example, if `PlannedStartTime` is set to `2021-01-14T09:00:00Z` and this parameter is left empty, the task will start no later than `2021-01-14T09:30:00Z`.
+	// > 	- If PlannedStartTime is specified but this parameter is left empty, the latest start time defaults to 30 minutes after the earliest start time. For example, if PlannedStartTime is set to `2021-01-14T09:00:00Z` and this parameter is left empty, the task starts no later than `2021-01-14T09:30:00Z`.
 	//
 	// example:
 	//
 	// 2021-01-14T09:30:00Z
 	PlannedEndTime *string `json:"PlannedEndTime,omitempty" xml:"PlannedEndTime,omitempty"`
-	// The earliest time to start the scheduled task. The time must be in the `YYYY-MM-DDThh:mm:ssZ` format and in UTC.
+	// The earliest time to start the scheduled task. The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
 	//
 	// > 	- The start time must be within the next 24 hours. For example, if the current time is `2021-01-14T09:00:00Z`, the allowed start time ranges from `2021-01-14T09:00:00Z` to `2021-01-15T09:00:00Z`.
 	//
@@ -126,12 +142,20 @@ func (s *ModifyDBClusterAndNodesParametersRequest) GetClearBinlog() *bool {
 	return s.ClearBinlog
 }
 
+func (s *ModifyDBClusterAndNodesParametersRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *ModifyDBClusterAndNodesParametersRequest) GetDBClusterId() *string {
 	return s.DBClusterId
 }
 
 func (s *ModifyDBClusterAndNodesParametersRequest) GetDBNodeIds() *string {
 	return s.DBNodeIds
+}
+
+func (s *ModifyDBClusterAndNodesParametersRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *ModifyDBClusterAndNodesParametersRequest) GetFromTimeService() *bool {
@@ -179,6 +203,11 @@ func (s *ModifyDBClusterAndNodesParametersRequest) SetClearBinlog(v bool) *Modif
 	return s
 }
 
+func (s *ModifyDBClusterAndNodesParametersRequest) SetClientToken(v string) *ModifyDBClusterAndNodesParametersRequest {
+	s.ClientToken = &v
+	return s
+}
+
 func (s *ModifyDBClusterAndNodesParametersRequest) SetDBClusterId(v string) *ModifyDBClusterAndNodesParametersRequest {
 	s.DBClusterId = &v
 	return s
@@ -186,6 +215,11 @@ func (s *ModifyDBClusterAndNodesParametersRequest) SetDBClusterId(v string) *Mod
 
 func (s *ModifyDBClusterAndNodesParametersRequest) SetDBNodeIds(v string) *ModifyDBClusterAndNodesParametersRequest {
 	s.DBNodeIds = &v
+	return s
+}
+
+func (s *ModifyDBClusterAndNodesParametersRequest) SetDryRun(v bool) *ModifyDBClusterAndNodesParametersRequest {
+	s.DryRun = &v
 	return s
 }
 

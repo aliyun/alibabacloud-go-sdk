@@ -287,7 +287,7 @@ type DescribeDBClustersZonalResponseBodyItems struct {
 	//
 	// Prepaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The Serverless type. \\`**AgileServerless**\\` indicates that the cluster is a Serverless cluster. An empty value indicates that the cluster is a common cluster.
+	// The Serverless type. \`**AgileServerless**\` indicates that the cluster is a Serverless cluster. An empty value indicates that the cluster is a common cluster.
 	//
 	// example:
 	//

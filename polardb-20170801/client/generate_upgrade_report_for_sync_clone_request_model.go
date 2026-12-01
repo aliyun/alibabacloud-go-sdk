@@ -104,7 +104,7 @@ type GenerateUpgradeReportForSyncCloneRequest struct {
 	//
 	// example:
 	//
-	// {\\"targetTableMode\\":2}
+	// {\"targetTableMode\":2}
 	Reserve              *string `json:"Reserve,omitempty" xml:"Reserve,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`

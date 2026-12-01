@@ -20,7 +20,7 @@ type iCreateApplicationBackupRequest interface {
 }
 
 type CreateApplicationBackupRequest struct {
-	// The ID of the application to back up.
+	// The ID of the application to be backed up.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type CreateApplicationBackupRequest struct {
 	//
 	// Manual
 	JobMode *string `json:"JobMode,omitempty" xml:"JobMode,omitempty"`
-	// The ID of the region where the application resides. The server uses the actual region of the application.
+	// The region ID of the region where the application resides. The server uses the actual region of the application.
 	//
 	// example:
 	//

@@ -9,12 +9,16 @@ type iModifyDBClusterAccessWhitelistRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetClientToken(v string) *ModifyDBClusterAccessWhitelistRequest
+	GetClientToken() *string
 	SetDBClusterIPArrayAttribute(v string) *ModifyDBClusterAccessWhitelistRequest
 	GetDBClusterIPArrayAttribute() *string
 	SetDBClusterIPArrayName(v string) *ModifyDBClusterAccessWhitelistRequest
 	GetDBClusterIPArrayName() *string
 	SetDBClusterId(v string) *ModifyDBClusterAccessWhitelistRequest
 	GetDBClusterId() *string
+	SetDryRun(v bool) *ModifyDBClusterAccessWhitelistRequest
+	GetDryRun() *bool
 	SetModifyMode(v string) *ModifyDBClusterAccessWhitelistRequest
 	GetModifyMode() *string
 	SetOwnerAccount(v string) *ModifyDBClusterAccessWhitelistRequest
@@ -38,9 +42,15 @@ type iModifyDBClusterAccessWhitelistRequest interface {
 }
 
 type ModifyDBClusterAccessWhitelistRequest struct {
-	// The attribute of the IP address whitelist group. If this parameter is set to **hidden**, the group is invisible in the console.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
 	//
-	// > - IP address whitelist groups that are already displayed in the console cannot be hidden.
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-426655440000
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The attribute of the IP whitelist. If you set this parameter to **hidden**, the whitelist is not visible in the console.
+	//
+	// > - You cannot hide an IP whitelist that is already visible in the console.
 	//
 	// > - This parameter is supported only when **WhiteListType*	- is set to **IP**.
 	//
@@ -48,15 +58,15 @@ type ModifyDBClusterAccessWhitelistRequest struct {
 	//
 	// hidden
 	DBClusterIPArrayAttribute *string `json:"DBClusterIPArrayAttribute,omitempty" xml:"DBClusterIPArrayAttribute,omitempty"`
-	// The name of the IP address whitelist group. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.
+	// The name of the IP whitelist. The name must be 2 to 120 characters in length and can contain lowercase letters and digits. It must start with a letter and end with a letter or a digit.
 	//
-	// - If the specified whitelist group name does not exist, the whitelist group is created.
+	// - If the specified whitelist name does not exist, the whitelist is created.
 	//
-	// - If the specified whitelist group name already exists, the whitelist group is modified.
+	// - If the specified whitelist name already exists, the whitelist is modified.
 	//
-	// - If this parameter is not specified, the default group is modified.
+	// - If this parameter is not specified, the default whitelist is modified.
 	//
-	// > - A cluster supports a maximum of 50 IP address whitelist groups.
+	// > - A cluster supports a maximum of 50 IP whitelists.
 	//
 	// > - This parameter is supported only when **WhiteListType*	- is set to **IP**.
 	//
@@ -72,13 +82,15 @@ type ModifyDBClusterAccessWhitelistRequest struct {
 	//
 	// pc-*************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The modification mode of the IP address whitelist. Valid values:
+	// Specifies whether to perform only a dry run. true: performs only a dry run and does not make actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned. false: performs the actual operation. Default value: false.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The modification mode of the IP whitelist. Valid values:
 	//
-	// - **Cover**: Overwrites the original IP address whitelist. This is the default value.
+	// - **Cover**: overwrites the original IP whitelist. This is the default value.
 	//
-	// - **Append**: Appends IP addresses to the IP address whitelist.
+	// - **Append**: appends IP addresses to the IP whitelist.
 	//
-	// - **Delete**: Deletes IP addresses from the IP address whitelist.
+	// - **Delete**: deletes IP addresses from the IP whitelist.
 	//
 	// > This parameter is supported only when **WhiteListType*	- is set to **IP**.
 	//
@@ -102,7 +114,7 @@ type ModifyDBClusterAccessWhitelistRequest struct {
 	ProjectId            *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The security group IDs. Separate multiple security group IDs with commas (,).
+	// The IDs of the security groups. Separate multiple security group IDs with commas (,).
 	//
 	// > - A cluster supports a maximum of three security groups.
 	//
@@ -112,11 +124,11 @@ type ModifyDBClusterAccessWhitelistRequest struct {
 	//
 	// sg-*********
 	SecurityGroupIds *string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty"`
-	// The IP addresses or CIDR blocks in the IP address whitelist group. A maximum of 1,000 IP addresses or CIDR blocks can be added across all IP address whitelist groups. Separate multiple IP addresses or CIDR blocks with commas (,). The following two formats are supported:
+	// The IP addresses or CIDR blocks in the IP whitelist. A maximum of 1,000 IP addresses or CIDR blocks can be added to all IP whitelists in total. Separate multiple IP addresses or CIDR blocks with commas (,). The following formats are supported:
 	//
 	// - IP address format, such as 10.23.12.24.
 	//
-	// - CIDR format, such as 10.23.12.24/24. In Classless Inter-Domain Routing (CIDR), 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.
+	// - CIDR format, such as 10.23.12.24/24. 24 indicates the length of the prefix in the IP address. The prefix length ranges from 1 to 32.
 	//
 	// > This parameter is supported only when **WhiteListType*	- is set to **IP**.
 	//
@@ -124,13 +136,13 @@ type ModifyDBClusterAccessWhitelistRequest struct {
 	//
 	// 10.23.12.24
 	SecurityIps *string `json:"SecurityIps,omitempty" xml:"SecurityIps,omitempty"`
-	// The whitelist type. Valid values:
+	// The type of the whitelist. Valid values:
 	//
-	// - **IP**: IP address whitelist group.
+	// - **IP**: IP whitelist.
 	//
-	// - **SecurityGroup**: Security group.
+	// - **SecurityGroup**: security group.
 	//
-	// - **ProjectIP**: ProjectIP whitelist group.
+	// - **ProjectIP**: ProjectIP whitelist.
 	//
 	// Default value: **IP**.
 	//
@@ -148,6 +160,10 @@ func (s ModifyDBClusterAccessWhitelistRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ModifyDBClusterAccessWhitelistRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *ModifyDBClusterAccessWhitelistRequest) GetDBClusterIPArrayAttribute() *string {
 	return s.DBClusterIPArrayAttribute
 }
@@ -158,6 +174,10 @@ func (s *ModifyDBClusterAccessWhitelistRequest) GetDBClusterIPArrayName() *strin
 
 func (s *ModifyDBClusterAccessWhitelistRequest) GetDBClusterId() *string {
 	return s.DBClusterId
+}
+
+func (s *ModifyDBClusterAccessWhitelistRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *ModifyDBClusterAccessWhitelistRequest) GetModifyMode() *string {
@@ -200,6 +220,11 @@ func (s *ModifyDBClusterAccessWhitelistRequest) GetWhiteListType() *string {
 	return s.WhiteListType
 }
 
+func (s *ModifyDBClusterAccessWhitelistRequest) SetClientToken(v string) *ModifyDBClusterAccessWhitelistRequest {
+	s.ClientToken = &v
+	return s
+}
+
 func (s *ModifyDBClusterAccessWhitelistRequest) SetDBClusterIPArrayAttribute(v string) *ModifyDBClusterAccessWhitelistRequest {
 	s.DBClusterIPArrayAttribute = &v
 	return s
@@ -212,6 +237,11 @@ func (s *ModifyDBClusterAccessWhitelistRequest) SetDBClusterIPArrayName(v string
 
 func (s *ModifyDBClusterAccessWhitelistRequest) SetDBClusterId(v string) *ModifyDBClusterAccessWhitelistRequest {
 	s.DBClusterId = &v
+	return s
+}
+
+func (s *ModifyDBClusterAccessWhitelistRequest) SetDryRun(v bool) *ModifyDBClusterAccessWhitelistRequest {
+	s.DryRun = &v
 	return s
 }
 

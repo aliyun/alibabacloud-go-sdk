@@ -34,13 +34,13 @@ type RestoreApplicationByBackupSetRequest struct {
 	//
 	// polarclaw
 	ApplicationType *string `json:"ApplicationType,omitempty" xml:"ApplicationType,omitempty"`
-	// The ID of the backup set used to restore the application. This parameter is required. If it is not provided, the API returns InvalidBackupSetID.NotFound (404).
+	// The ID of the backup set used to restore the application. Usage notes: This parameter is required. If this parameter is not provided, the API returns the InvalidBackupSetID.NotFound (404) error.
 	//
 	// example:
 	//
 	// bs-123456
 	BackupSetId *string `json:"BackupSetId,omitempty" xml:"BackupSetId,omitempty"`
-	// The region ID of the application.
+	// The ID of the region where the application resides.
 	//
 	// example:
 	//

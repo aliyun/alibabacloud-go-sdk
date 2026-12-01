@@ -30,7 +30,7 @@ type CreateGwConsumerOrderResponseBody struct {
 	CreditToken *string `json:"CreditToken,omitempty" xml:"CreditToken,omitempty"`
 	// The expiration time.
 	//
-	// The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+	// The time follows the ISO 8601 standard and is in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreateGwConsumerOrderResponseBody struct {
 	//
 	// pg-2ze24rr575j5b18cg
 	GatewayId *string `json:"GatewayId,omitempty" xml:"GatewayId,omitempty"`
-	// The order ID returned after the order is placed.
+	// The ID of the order returned after the purchase.
 	//
 	// example:
 	//

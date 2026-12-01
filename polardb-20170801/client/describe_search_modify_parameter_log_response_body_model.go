@@ -20,21 +20,21 @@ type iDescribeSearchModifyParameterLogResponseBody interface {
 }
 
 type DescribeSearchModifyParameterLogResponseBody struct {
-	// The type of the search engine.
+	// The type of the Search engine.
 	//
 	// example:
 	//
 	// polardb_search
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The database engine version of the Search DPI engine, which is not the MySQL version of the primary cluster.
+	// The DPI engine version of Search. This is not the MySQL version of the primary cluster.
 	//
 	// example:
 	//
 	// 3.0
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The parameter modification history, returned in descending order of record ID.
+	// The parameter modification history. The records are returned in descending order of record ID.
 	Items []*DescribeSearchModifyParameterLogResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *DescribeSearchModifyParameterLogResponseBody) Validate() error {
 }
 
 type DescribeSearchModifyParameterLogResponseBodyItems struct {
-	// The time when the parameter was modified. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The time when the parameter was modified in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type DescribeSearchModifyParameterLogResponseBodyItems struct {
 	//
 	// http.compression_level
 	ParameterName *string `json:"ParameterName,omitempty" xml:"ParameterName,omitempty"`
-	// The modification status. A value of Syncing indicates that the modification is not in effect. A value of Applied indicates that the modification is in effect.
+	// The modification status. A value of Syncing indicates that the modification has not taken effect. A value of Applied indicates that the modification has taken effect.
 	//
 	// example:
 	//

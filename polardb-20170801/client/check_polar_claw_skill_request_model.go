@@ -80,7 +80,7 @@ type CheckPolarClawSkillRequest struct {
 	//
 	// example:
 	//
-	// [\\"PolarDB\\",\\"programming\\"]
+	// [\"PolarDB\",\"programming\"]
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The title. This parameter is actually required. If it is not provided, the service returns InvalidParam (404).
 	//

@@ -17,6 +17,8 @@ type iModifyBackupPolicyRequest interface {
 	GetBackupPolicyLevel() *string
 	SetBackupRetentionPolicyOnClusterDeletion(v string) *ModifyBackupPolicyRequest
 	GetBackupRetentionPolicyOnClusterDeletion() *string
+	SetClientToken(v string) *ModifyBackupPolicyRequest
+	GetClientToken() *string
 	SetDBClusterId(v string) *ModifyBackupPolicyRequest
 	GetDBClusterId() *string
 	SetDataLevel1BackupFrequency(v string) *ModifyBackupPolicyRequest
@@ -35,6 +37,8 @@ type iModifyBackupPolicyRequest interface {
 	GetDataLevel2BackupPeriod() *string
 	SetDataLevel2BackupRetentionPeriod(v string) *ModifyBackupPolicyRequest
 	GetDataLevel2BackupRetentionPeriod() *string
+	SetDryRun(v bool) *ModifyBackupPolicyRequest
+	GetDryRun() *bool
 	SetOwnerAccount(v string) *ModifyBackupPolicyRequest
 	GetOwnerAccount() *string
 	SetOwnerId(v int64) *ModifyBackupPolicyRequest
@@ -54,21 +58,21 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// > 	- This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
 	//
-	// > 	- This parameter is supported only for clusters whose BackupPolicyLevel is set to Advanced.
+	// > 	- This parameter is supported only by clusters whose BackupPolicyLevel is set to Advanced.
 	AdvancedDataPolicies []*ModifyBackupPolicyRequestAdvancedDataPolicies `json:"AdvancedDataPolicies,omitempty" xml:"AdvancedDataPolicies,omitempty" type:"Repeated"`
 	// The backup frequency. Valid values:
 	//
-	// - **Normal*	- (default): Standard backup. Backups are performed once a day at a specified time.
+	// - **Normal*	- (default): Performs standard backup once a day at a specified time.
 	//
-	// - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
+	// - **2/24H**: Performs high-frequency backup once every 2 hours.
 	//
-	// - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
+	// - **3/24H**: Performs high-frequency backup once every 3 hours.
 	//
-	// - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+	// - **4/24H**: Performs high-frequency backup once every 4 hours.
 	//
-	// > 	- After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups older than 24 hours, the system retains only the first backup completed after 00:00 each day and deletes the rest.
+	// > 	- After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups completed more than 24 hours ago, the system retains only the first backup completed after 00:00 each day and deletes the rest.
 	//
-	// > 	- After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod*	- parameter is automatically set to all days of the week (Monday to Sunday).
+	// > 	- After high-frequency backup is enabled, the backup epoch **PreferredBackupPeriod*	- parameter is set to all days of the week (Monday to Sunday) by default.
 	//
 	// > 	- This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
 	//
@@ -80,13 +84,13 @@ type ModifyBackupPolicyRequest struct {
 	BackupFrequency *string `json:"BackupFrequency,omitempty" xml:"BackupFrequency,omitempty"`
 	// The level of the backup policy. Valid values:
 	//
-	// 	- **Normal**: Standard backup.
+	// 	- **Normal**: Performs standard backup.
 	//
-	// 	- **Advanced**: Advanced backup.
+	// 	- **Advanced**: Performs advanced backup.
 	//
 	// > 	- This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
 	//
-	// > 	- You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the relevant documentation for advanced backup settings.
+	// > 	- You can check the AdvancedPolicyOption parameter in the response of the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the advanced backup settings documentation.
 	//
 	// > 	- After advanced backup is enabled, you **cannot*	- roll back to standard backup.
 	//
@@ -98,9 +102,9 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// - **ALL**: Long-term retention (LTR) of all backups.
 	//
-	// - **LATEST**: Long-term retention (LTR) of the last backup.
+	// - **LATEST**: Long-term retention (LTR) of the latest backup.
 	//
-	// - **NONE**: Does not retain any backups.
+	// - **NONE**: Does not retain backups.
 	//
 	// > Default value: NONE.
 	//
@@ -108,9 +112,15 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// NONE
 	BackupRetentionPolicyOnClusterDeletion *string `json:"BackupRetentionPolicyOnClusterDeletion,omitempty" xml:"BackupRetentionPolicyOnClusterDeletion,omitempty"`
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.
+	//
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-426655440000
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in the specified region, including the cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the information about all clusters in a specified region, including the cluster IDs.
 	//
 	// This parameter is required.
 	//
@@ -120,13 +130,13 @@ type ModifyBackupPolicyRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The backup frequency. Valid values:
 	//
-	// - **Normal*	- (default): Standard backup. Backups are performed once a day at a specified time.
+	// - **Normal*	- (default): Performs standard backup once a day at a specified time.
 	//
-	// - **2/24H**: High-frequency backup. Backups are performed once every 2 hours.
+	// - **2/24H**: Performs high-frequency backup once every 2 hours.
 	//
-	// - **3/24H**: High-frequency backup. Backups are performed once every 3 hours.
+	// - **3/24H**: Performs high-frequency backup once every 3 hours.
 	//
-	// - **4/24H**: High-frequency backup. Backups are performed once every 4 hours.
+	// - **4/24H**: Performs high-frequency backup once every 4 hours.
 	//
 	// > 	- This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
 	//
@@ -154,11 +164,11 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 	- **Sunday**: Sunday
 	//
-	// > 	- You must specify at least two days. Separate multiple values with commas (,).
+	// > 	- You must select at least two days. Separate multiple values with commas (,).
 	//
 	// > 	- This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
 	//
-	// > 	- This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+	// > 	- This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
 	//
 	// > 	- After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
 	//
@@ -184,7 +194,7 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 15:00Z-16:00Z
 	DataLevel1BackupTime *string `json:"DataLevel1BackupTime,omitempty" xml:"DataLevel1BackupTime,omitempty"`
-	// The destination region for cross-region level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+	// The destination region for cross-region backup of level-2 backups. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
 	//
 	// > 	- After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
 	//
@@ -192,13 +202,13 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// cn-hangzhou
 	DataLevel2BackupAnotherRegionRegion *string `json:"DataLevel2BackupAnotherRegionRegion,omitempty" xml:"DataLevel2BackupAnotherRegionRegion,omitempty"`
-	// The retention epoch of cross-region backup for level-2 backups. Valid values:
+	// The retention epoch for cross-region backup of level-2 backups. Valid values:
 	//
-	// - **0**: shutdown the level-2 backup feature.
+	// - **0**: shutdown the cross-region backup feature for level-2 backups.
 	//
-	// - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+	// - **30 to 7300**: Specifies the retention epoch for cross-region backup of level-2 backups, in days.
 	//
-	// - **-1**: Long-term retention (LTR) of level-2 backups.
+	// - **-1**: Long-term retention (LTR) of cross-region backups of level-2 backups.
 	//
 	//  > 	- When a cluster is created, the default value is **0**, which indicates that the cross-region backup feature for level-2 backups is shutdown.
 	//
@@ -224,11 +234,11 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 	- **Sunday**: Sunday
 	//
-	// > 	- You must specify at least two days. Separate multiple values with commas (,).
+	// > 	- You must select at least two days. Separate multiple values with commas (,).
 	//
 	// > 	- This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.
 	//
-	// > 	- This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
+	// > 	- This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
 	//
 	// > 	- After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.
 	//
@@ -240,7 +250,7 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// - **0**: shutdown the level-2 backup feature.
 	//
-	// - **30 to 7300**: The retention epoch of level-2 backups. Unit: days.
+	// - **30 to 7300**: Specifies the retention epoch of level-2 backups, in days.
 	//
 	// - **-1**: Long-term retention (LTR) of level-2 backups.
 	//
@@ -252,8 +262,14 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 0
 	DataLevel2BackupRetentionPeriod *string `json:"DataLevel2BackupRetentionPeriod,omitempty" xml:"DataLevel2BackupRetentionPeriod,omitempty"`
-	OwnerAccount                    *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
-	OwnerId                         *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// Specifies whether to perform only a dry run. Valid values:
+	//
+	// - true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
+	//
+	// - false (default): Performs the actual operation.
+	DryRun       *bool   `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
+	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The backup cycle. Valid values:
 	//
 	// 	- **Monday**: Monday
@@ -270,7 +286,7 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 	- **Sunday**: Sunday
 	//
-	// > 	- You must specify at least two days. Separate multiple values with commas (,).
+	// > 	- You must select at least two days. Separate multiple values with commas (,).
 	//
 	// > 	- This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports cross-region backup. For more information about the regions that support cross-region backup, see [Overview](https://help.aliyun.com/document_detail/72672.html).
 	//
@@ -314,6 +330,10 @@ func (s *ModifyBackupPolicyRequest) GetBackupRetentionPolicyOnClusterDeletion() 
 	return s.BackupRetentionPolicyOnClusterDeletion
 }
 
+func (s *ModifyBackupPolicyRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *ModifyBackupPolicyRequest) GetDBClusterId() *string {
 	return s.DBClusterId
 }
@@ -348,6 +368,10 @@ func (s *ModifyBackupPolicyRequest) GetDataLevel2BackupPeriod() *string {
 
 func (s *ModifyBackupPolicyRequest) GetDataLevel2BackupRetentionPeriod() *string {
 	return s.DataLevel2BackupRetentionPeriod
+}
+
+func (s *ModifyBackupPolicyRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *ModifyBackupPolicyRequest) GetOwnerAccount() *string {
@@ -394,6 +418,11 @@ func (s *ModifyBackupPolicyRequest) SetBackupRetentionPolicyOnClusterDeletion(v 
 	return s
 }
 
+func (s *ModifyBackupPolicyRequest) SetClientToken(v string) *ModifyBackupPolicyRequest {
+	s.ClientToken = &v
+	return s
+}
+
 func (s *ModifyBackupPolicyRequest) SetDBClusterId(v string) *ModifyBackupPolicyRequest {
 	s.DBClusterId = &v
 	return s
@@ -436,6 +465,11 @@ func (s *ModifyBackupPolicyRequest) SetDataLevel2BackupPeriod(v string) *ModifyB
 
 func (s *ModifyBackupPolicyRequest) SetDataLevel2BackupRetentionPeriod(v string) *ModifyBackupPolicyRequest {
 	s.DataLevel2BackupRetentionPeriod = &v
+	return s
+}
+
+func (s *ModifyBackupPolicyRequest) SetDryRun(v bool) *ModifyBackupPolicyRequest {
+	s.DryRun = &v
 	return s
 }
 
@@ -485,11 +519,11 @@ func (s *ModifyBackupPolicyRequest) Validate() error {
 type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	// The operation type. Valid values:
 	//
-	// - **CREATE**: Create.
+	// - **CREATE**: Creates a policy.
 	//
-	// - **UPDATE**: Update.
+	// - **UPDATE**: Updates a policy.
 	//
-	// - **DELETE**: Delete.
+	// - **DELETE**: Deletes a policy.
 	//
 	// example:
 	//
@@ -497,7 +531,7 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
 	// Specifies whether the backup policy is automatically generated by the system.
 	//
-	// > This parameter is automatically generated. You do not need to specify it.
+	// > The value of this parameter is automatically generated. You do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -505,7 +539,7 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	AutoCreated *bool `json:"AutoCreated,omitempty" xml:"AutoCreated,omitempty"`
 	// The backup type. Valid values:
 	//
-	// - **F**: Full backup.
+	// - **F**: Performs a full backup.
 	//
 	// > This parameter cannot be modified and is fixed to F.
 	//
@@ -521,11 +555,11 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	DestRegion *string `json:"DestRegion,omitempty" xml:"DestRegion,omitempty"`
 	// The destination type of the backup policy. Valid values:
 	//
-	// - **level1**: Level-1 backup.
+	// - **level1**: The level-1 backup.
 	//
-	// - **level2**: Level-2 backup.
+	// - **level2**: The level-2 backup.
 	//
-	// - **level2Cross**: Level-2 cross-region backup.
+	// - **level2Cross**: The cross-region backup of level-2 backups.
 	//
 	// example:
 	//
@@ -533,7 +567,7 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	DestType *string `json:"DestType,omitempty" xml:"DestType,omitempty"`
 	// The method to convert level-1 backups to level-2 backups. Valid values:
 	//
-	// - **copy**: Copy.
+	// - **copy**: Copies the backups.
 	//
 	// example:
 	//
@@ -541,13 +575,13 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	DumpAction *string `json:"DumpAction,omitempty" xml:"DumpAction,omitempty"`
 	// The scheduling type. Valid values:
 	//
-	// - **dayOfWeek**: Weekly scheduling.
+	// - **dayOfWeek**: Schedules backups by week.
 	//
-	// - **dayOfMonth**: Monthly scheduling.
+	// - **dayOfMonth**: Schedules backups by month.
 	//
-	// - **dayOfYear**: Yearly scheduling.
+	// - **dayOfYear**: Schedules backups by year.
 	//
-	// - **backupInterval**: Fixed-interval scheduling.
+	// - **backupInterval**: Schedules backups at fixed intervals.
 	//
 	// > This parameter is required only when FilterType is set to **crontab**.
 	//
@@ -557,9 +591,9 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	FilterKey *string `json:"FilterKey,omitempty" xml:"FilterKey,omitempty"`
 	// The filter type of the advanced policy. Valid values:
 	//
-	// - **crontab**: Periodic scheduling.
+	// - **crontab**: Schedules backups periodically.
 	//
-	// - **event**: Event-based scheduling.
+	// - **event**: Schedules backups based on events.
 	//
 	// example:
 	//
@@ -571,7 +605,7 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	//
 	// 1,2,3,4,5,6,7
 	FilterValue *string `json:"FilterValue,omitempty" xml:"FilterValue,omitempty"`
-	// The 24-hour data retention policy. Valid values:
+	// The 24-hour backup data retention policy. Valid values:
 	//
 	// - **true**: Retains only the first backup set of the day for backups older than 24 hours.
 	//
@@ -581,9 +615,9 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	//
 	// true
 	OnlyPreserveOneEachDay *bool `json:"OnlyPreserveOneEachDay,omitempty" xml:"OnlyPreserveOneEachDay,omitempty"`
-	// The hourly data retention policy. Valid values:
+	// The hourly backup data retention policy. Valid values:
 	//
-	// 	- **true**: Retains only the earliest backup set within each hour for backups older than 1 hour.
+	// 	- **true**: Retains only the earliest backup set of each hour for backups older than 1 hour.
 	//
 	// 	- **false**: Retains all backup sets.
 	//
@@ -593,7 +627,7 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	//
 	// true
 	OnlyPreserveOneEachHour *bool `json:"OnlyPreserveOneEachHour,omitempty" xml:"OnlyPreserveOneEachHour,omitempty"`
-	// The backup policy ID. You can call the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to query the ID.
+	// The ID of the backup policy. You can call the [DescribeBackupPolicy](https://help.aliyun.com/document_detail/2319231.html) operation to query the ID.
 	//
 	// example:
 	//
@@ -609,7 +643,7 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	//
 	// delay
 	RetentionType *string `json:"RetentionType,omitempty" xml:"RetentionType,omitempty"`
-	// The number of days to retain backups.
+	// The number of days for which backups are retained.
 	//
 	// example:
 	//
@@ -623,13 +657,13 @@ type ModifyBackupPolicyRequestAdvancedDataPolicies struct {
 	SrcRegion *string `json:"SrcRegion,omitempty" xml:"SrcRegion,omitempty"`
 	// The source type of the backup policy. Valid values:
 	//
-	// - **db**: Database cluster.
+	// - **db**: The database cluster.
 	//
-	// - **level1**: Level-1 backup.
+	// - **level1**: The level-1 backup.
 	//
-	// - **level2**: Level-2 backup.
+	// - **level2**: The level-2 backup.
 	//
-	// - **level2Cross**: Level-2 cross-region backup.
+	// - **level2Cross**: The cross-region backup of level-2 backups.
 	//
 	// example:
 	//

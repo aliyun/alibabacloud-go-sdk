@@ -48,7 +48,7 @@ type CreateAIDBClusterDatasetResponseBody struct {
 	//
 	// dataset01
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The path of the dataset.
+	// The path to which the dataset belongs.
 	//
 	// example:
 	//

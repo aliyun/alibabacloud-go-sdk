@@ -24,11 +24,7 @@ type iCreateLakebaseMountParameterGroupRequest interface {
 }
 
 type CreateLakebaseMountParameterGroupRequest struct {
-	// The instance edition. Valid values:
-	//
-	// - basic: Basic Edition.
-	//
-	// - high_performance: High-performance Edition.
+	// The instance edition. Valid values: basic (Basic Edition) and high_performance (High-performance Edition).
 	//
 	// This parameter is required.
 	//
@@ -36,13 +32,13 @@ type CreateLakebaseMountParameterGroupRequest struct {
 	//
 	// basic
 	ParamGroupCategory *string `json:"ParamGroupCategory,omitempty" xml:"ParamGroupCategory,omitempty"`
-	// The description of the parameter template.
+	// The parameter template description.
 	//
 	// example:
 	//
 	// Test template
 	ParameterGroupDesc *string `json:"ParameterGroupDesc,omitempty" xml:"ParameterGroupDesc,omitempty"`
-	// The name of the parameter template.
+	// The parameter template name.
 	//
 	// This parameter is required.
 	//

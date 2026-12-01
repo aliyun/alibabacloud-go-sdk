@@ -100,7 +100,7 @@ type DescribePolarClawSkillTemplateResponseBodySkillTemplates struct {
 	//
 	// example:
 	//
-	// {"skill1":"[{\\"skillName\\":\\"example-skill\\",\\"version\\":\\"1.0.0\\"}]"}
+	// {"skill1":"[{\"skillName\":\"example-skill\",\"version\":\"1.0.0\"}]"}
 	Skills map[string]*string `json:"Skills,omitempty" xml:"Skills,omitempty"`
 	// The source application ID.
 	//

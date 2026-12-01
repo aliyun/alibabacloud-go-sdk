@@ -18,7 +18,7 @@ type iCreatePolarClawSkillResponseBody interface {
 }
 
 type CreatePolarClawSkillResponseBody struct {
-	// Used for system scheduled task checks. Modifications are not supported for the current scheduled task.
+	// Used for system scheduled task checks. The current scheduled task does not support modifications.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type CreatePolarClawSkillResponseBody struct {
 	//
 	// 3E5CD764-FCCA-5C9C-838E-20E0DE84B2AF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The name of the skill.
+	// The skill name.
 	//
 	// example:
 	//

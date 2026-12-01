@@ -32,19 +32,19 @@ type iCreatePolarClawSkillRequest interface {
 }
 
 type CreatePolarClawSkillRequest struct {
-	// The ID of the region where the OSS bucket that stores the skill files resides.
+	// The region ID of the OSS bucket where the skill files are stored.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	BucketRegionId *string `json:"BucketRegionId,omitempty" xml:"BucketRegionId,omitempty"`
-	// The type of the bucket used for skill files. UserOwned indicates a user-owned bucket. Hosted indicates a hosted bucket. You must have the required permissions to use a hosted bucket.
+	// The type of the bucket used for skill files. Valid values: UserOwned: a user-owned bucket. Hosted: a managed bucket. You must have the required permissions to use a managed bucket.
 	//
 	// example:
 	//
 	// UserOwned
 	BucketType *string `json:"BucketType,omitempty" xml:"BucketType,omitempty"`
-	// The name of the OSS bucket that resides in the same region as the current project.
+	// The name of the OSS bucket that is in the same region as the current project.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type CreatePolarClawSkillRequest struct {
 	//
 	// oss-bucket-test
 	OSSBucket *string `json:"OSSBucket,omitempty" xml:"OSSBucket,omitempty"`
-	// The prefix of the OSS object. The prefix can contain digits and letters and must be 1 to 30 characters in length.
+	// The prefix of your OSS object. The prefix can contain digits and letters and must be 1 to 30 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type CreatePolarClawSkillRequest struct {
 	//
 	// steelStorage
 	OSSPrefix *string `json:"OSSPrefix,omitempty" xml:"OSSPrefix,omitempty"`
-	// The ID of the region where the parameter template resides.
+	// The region ID of the region where the parameter template resides.
 	//
 	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query region IDs.
 	//
@@ -68,7 +68,7 @@ type CreatePolarClawSkillRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the skill.
+	// The skill name.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type CreatePolarClawSkillRequest struct {
 	//
 	// polarclawhub
 	SkillName *string `json:"SkillName,omitempty" xml:"SkillName,omitempty"`
-	// The version of the skill.
+	// The skill version.
 	//
 	// This parameter is required.
 	//
@@ -88,13 +88,13 @@ type CreatePolarClawSkillRequest struct {
 	//
 	// example:
 	//
-	// An example for managing PolarDB skills
+	// Example for managing PolarDB skills
 	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
 	// The tag details.
 	//
 	// example:
 	//
-	// [\\"PolarDB\\"]
+	// [\"PolarDB\"]
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The title.
 	//

@@ -32,7 +32,7 @@ type iCreateAIDBClusterDatasetRequest interface {
 }
 
 type CreateAIDBClusterDatasetRequest struct {
-	// The ID of the AI database cluster. The cluster must have DBType set to polardb_ai. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed (404).
+	// The ID of the AI database cluster. The cluster must have DBType set to polardb_ai. This parameter is required. If this parameter is not provided, the service returns InvalidDBClusterId.Malformed (404).
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type CreateAIDBClusterDatasetRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The training mode for the dataset. Dataset formats vary by mode. Valid values:
+	// The training mode for the dataset. Dataset formats vary based on the mode. Valid values:
 	//
 	// 	- **sft**: supervised fine-tuning, dedicated to training datasets
 	//

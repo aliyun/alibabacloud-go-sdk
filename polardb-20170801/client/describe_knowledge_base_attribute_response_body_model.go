@@ -29,6 +29,8 @@ type iDescribeKnowledgeBaseAttributeResponseBody interface {
 	GetSearchMode() *string
 	SetShardCount(v int32) *DescribeKnowledgeBaseAttributeResponseBody
 	GetShardCount() *int32
+	SetSourceDeleteSyncEnabled(v bool) *DescribeKnowledgeBaseAttributeResponseBody
+	GetSourceDeleteSyncEnabled() *bool
 	SetStatus(v string) *DescribeKnowledgeBaseAttributeResponseBody
 	GetStatus() *string
 	SetTotalDocs(v int32) *DescribeKnowledgeBaseAttributeResponseBody
@@ -38,15 +40,13 @@ type iDescribeKnowledgeBaseAttributeResponseBody interface {
 }
 
 type DescribeKnowledgeBaseAttributeResponseBody struct {
-	// The number of AI applications associated with the knowledge base.
+	// The number of associated AI applications.
 	//
 	// example:
 	//
 	// 2
 	BindingAppCount *int32 `json:"BindingAppCount,omitempty" xml:"BindingAppCount,omitempty"`
-	// The time when the knowledge base was created.
-	//
-	// The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+	// The creation time. The time is displayed in ISO 8601 format in UTC (YYYY-MM-DDTHH:mm:ssZ).
 	//
 	// example:
 	//
@@ -64,11 +64,7 @@ type DescribeKnowledgeBaseAttributeResponseBody struct {
 	//
 	// pkb-xxxxx
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The type of the knowledge base. Valid values:
-	//
-	// - PUBLIC
-	//
-	// - PERSONAL
+	// The type of the knowledge base. Valid values: PUBLIC and PERSONAL.
 	//
 	// example:
 	//
@@ -114,7 +110,13 @@ type DescribeKnowledgeBaseAttributeResponseBody struct {
 	//
 	// 15
 	ShardCount *int32 `json:"ShardCount,omitempty" xml:"ShardCount,omitempty"`
-	// The status of the knowledge base.
+	// Specifies whether source deletion synchronization is enabled.
+	//
+	// example:
+	//
+	// false
+	SourceDeleteSyncEnabled *bool `json:"SourceDeleteSyncEnabled,omitempty" xml:"SourceDeleteSyncEnabled,omitempty"`
+	// The status.
 	//
 	// example:
 	//
@@ -182,6 +184,10 @@ func (s *DescribeKnowledgeBaseAttributeResponseBody) GetShardCount() *int32 {
 	return s.ShardCount
 }
 
+func (s *DescribeKnowledgeBaseAttributeResponseBody) GetSourceDeleteSyncEnabled() *bool {
+	return s.SourceDeleteSyncEnabled
+}
+
 func (s *DescribeKnowledgeBaseAttributeResponseBody) GetStatus() *string {
 	return s.Status
 }
@@ -241,6 +247,11 @@ func (s *DescribeKnowledgeBaseAttributeResponseBody) SetSearchMode(v string) *De
 
 func (s *DescribeKnowledgeBaseAttributeResponseBody) SetShardCount(v int32) *DescribeKnowledgeBaseAttributeResponseBody {
 	s.ShardCount = &v
+	return s
+}
+
+func (s *DescribeKnowledgeBaseAttributeResponseBody) SetSourceDeleteSyncEnabled(v bool) *DescribeKnowledgeBaseAttributeResponseBody {
+	s.SourceDeleteSyncEnabled = &v
 	return s
 }
 

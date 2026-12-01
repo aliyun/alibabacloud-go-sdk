@@ -22,7 +22,7 @@ type CreatePolarClawSkillTemplateResponseBody struct {
 	//
 	// EBEAA83D-1734-42E3-85E3-E25F6E******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The skill template ID.
+	// The ID of the skill template.
 	//
 	// example:
 	//

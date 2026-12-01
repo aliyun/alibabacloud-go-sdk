@@ -18,7 +18,7 @@ type iDeleteResourceControlRequest interface {
 }
 
 type DeleteResourceControlRequest struct {
-	// The cluster ID of the PolarDB cluster.
+	// The ID of the PolarDB cluster.
 	//
 	// This parameter is required.
 	//
@@ -26,15 +26,15 @@ type DeleteResourceControlRequest struct {
 	//
 	// pc-**************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The region ID of the PolarDB cluster.
+	// The ID of the region where the PolarDB cluster is deployed.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query available regions.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view available regions.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the resource control rule. The name must be 1 to 63 ASCII bytes in length, start with a letter, and can contain letters, digits, and underscores.
+	// The name of the resource control rule. The name must be 1 to 63 ASCII characters in length, start with a letter, and contain only letters, digits, and underscores.
 	//
 	// This parameter is required.
 	//

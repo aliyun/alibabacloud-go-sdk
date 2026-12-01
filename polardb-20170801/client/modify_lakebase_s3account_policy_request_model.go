@@ -20,7 +20,7 @@ type iModifyLakebaseS3AccountPolicyRequest interface {
 }
 
 type ModifyLakebaseS3AccountPolicyRequest struct {
-	// The PolarFS instance ID. You can call the DescribePolarFs operation to query available instances and their IDs.
+	// The PolarFS instance ID. You can call DescribePolarFs to query available instances and their IDs.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ModifyLakebaseS3AccountPolicyRequest struct {
 	PfsInstanceId *string `json:"PfsInstanceId,omitempty" xml:"PfsInstanceId,omitempty"`
 	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view the regions of all clusters under the target account.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view the regions of all clusters under the account.
 	//
 	// This parameter is required.
 	//
@@ -38,11 +38,11 @@ type ModifyLakebaseS3AccountPolicyRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The access key of the S3 account whose policy you want to modify.
+	// The access key of the S3 account for which you want to modify the policy.
 	//
 	// > You cannot modify the default account.
 	//
-	// > You can call the ListLakebaseS3Accounts operation to obtain the account access key. Select an account with AccountType set to user.
+	// > You can call ListLakebaseS3Accounts to obtain the account access key. Select an account with AccountType=user.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ModifyLakebaseS3AccountPolicyRequest struct {
 	//
 	// accname
 	UserAccAk *string `json:"UserAccAk,omitempty" xml:"UserAccAk,omitempty"`
-	// The user account policy in JSON object format. The Version and Statement fields are required. Statement.Action must specify explicit actions such as s3:GetObject and s3:PutObject. The s3:	- wildcard is not supported. Statement.Resource must specify explicit ARNs such as arn:aws:s3:::bucket-name/*. A standalone asterisk (*) is not supported.
+	// The user account policy in JSON object format. The Version and Statement fields are required. For Statement.Action, specify exact operations such as s3:GetObject and s3:PutObject. The s3:	- wildcard is not supported. For Statement.Resource, specify exact ARNs such as arn:aws:s3:::bucket-name/*. A standalone asterisk (*) is not supported.
 	//
 	// This parameter is required.
 	//

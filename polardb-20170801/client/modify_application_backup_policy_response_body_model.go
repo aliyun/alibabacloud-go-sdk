@@ -14,7 +14,7 @@ type iModifyApplicationBackupPolicyResponseBody interface {
 }
 
 type ModifyApplicationBackupPolicyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

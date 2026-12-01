@@ -28,7 +28,7 @@ type DescribeSearchParametersResponseBody struct {
 	//
 	// pc-2zex82f527he****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The Search engine version. This is not the MySQL version of the primary cluster.
+	// The Search engine version, which is not the MySQL version of the primary cluster.
 	//
 	// example:
 	//
@@ -148,11 +148,11 @@ func (s *DescribeSearchParametersResponseBodyRunningParameters) Validate() error
 }
 
 type DescribeSearchParametersResponseBodyRunningParametersParameter struct {
-	// The value validation rule of the template. The rule can be a numeric range, an enumeration, or a regular expression, and must be interpreted in combination with the data type.
+	// The value validation rule of the template, which can be a numeric range, an enumeration, or a regular expression. This rule must be interpreted in combination with the DataType field.
 	//
 	// example:
 	//
-	// [true\\|false]
+	// [true\|false]
 	CheckingCode *string `json:"CheckingCode,omitempty" xml:"CheckingCode,omitempty"`
 	// The data type of the parameter value. Valid values: INT, DOUBLE, B/BYTE, MEMORY, PERCENT, TIME, BOOLEAN, and STRING. The MEMORY type supports percentages or capacities with units.
 	//
@@ -160,7 +160,7 @@ type DescribeSearchParametersResponseBodyRunningParametersParameter struct {
 	//
 	// BOOLEAN
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The default value of the current active template. This value is independent of the value modified by the user.
+	// The default value of the current active template, which is independent of the value modified by the user.
 	//
 	// example:
 	//
@@ -172,13 +172,13 @@ type DescribeSearchParametersResponseBodyRunningParametersParameter struct {
 	//
 	// 0
 	Factor *string `json:"Factor,omitempty" xml:"Factor,omitempty"`
-	// Specifies whether a restart is required for the parameter to take effect. The value is true for static parameters and false for dynamic parameters.
+	// Specifies whether a restart is required for the modification to take effect. The value is true for static parameters and false for dynamic parameters.
 	//
 	// example:
 	//
 	// false
 	ForceRestart *bool `json:"ForceRestart,omitempty" xml:"ForceRestart,omitempty"`
-	// Specifies whether the parameter is modifiable.
+	// Specifies whether the user is allowed to modify the parameter.
 	//
 	// example:
 	//
@@ -196,7 +196,7 @@ type DescribeSearchParametersResponseBodyRunningParametersParameter struct {
 	//
 	// prometheus.indices
 	ParameterName *string `json:"ParameterName,omitempty" xml:"ParameterName,omitempty"`
-	// The modification status of the parameter. A value of Normal indicates that no modifications are pending. A value of Modifying indicates that the modification task is not completed.
+	// The modification status of the parameter. A value of Normal indicates that there are no pending modifications. A value of Modifying indicates that the modification task is not completed.
 	//
 	// example:
 	//

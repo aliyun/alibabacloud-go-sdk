@@ -36,7 +36,7 @@ type DescribeKBSyncLinksRequest struct {
 	//
 	// pkb-xxxxx
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The page number of the query results. Default value: 1.
+	// The page number of the query result. Default value: 1.
 	//
 	// example:
 	//

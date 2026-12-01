@@ -20,7 +20,7 @@ type DescribePolarClawSkillAssessmentResponseBody struct {
 	//
 	// example:
 	//
-	// {"zhReportContent":"# Skill Security Assessment Report\\n\\n> **Risk level:*	- ...}
+	// {"zhReportContent":"# Skill Security Assessment Report\n\n> **Risk level:*	- ...}
 	AssessmentResult *string `json:"AssessmentResult,omitempty" xml:"AssessmentResult,omitempty"`
 	// The request ID.
 	//

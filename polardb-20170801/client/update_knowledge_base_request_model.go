@@ -19,6 +19,8 @@ type iUpdateKnowledgeBaseRequest interface {
 	GetRegionId() *string
 	SetSearchMode(v string) *UpdateKnowledgeBaseRequest
 	GetSearchMode() *string
+	SetSourceDeleteSyncEnabled(v bool) *UpdateKnowledgeBaseRequest
+	GetSourceDeleteSyncEnabled() *bool
 }
 
 type UpdateKnowledgeBaseRequest struct {
@@ -66,6 +68,12 @@ type UpdateKnowledgeBaseRequest struct {
 	//
 	// balanced
 	SearchMode *string `json:"SearchMode,omitempty" xml:"SearchMode,omitempty"`
+	// Specifies whether to enable source deletion synchronization.
+	//
+	// example:
+	//
+	// false
+	SourceDeleteSyncEnabled *bool `json:"SourceDeleteSyncEnabled,omitempty" xml:"SourceDeleteSyncEnabled,omitempty"`
 }
 
 func (s UpdateKnowledgeBaseRequest) String() string {
@@ -96,6 +104,10 @@ func (s *UpdateKnowledgeBaseRequest) GetSearchMode() *string {
 	return s.SearchMode
 }
 
+func (s *UpdateKnowledgeBaseRequest) GetSourceDeleteSyncEnabled() *bool {
+	return s.SourceDeleteSyncEnabled
+}
+
 func (s *UpdateKnowledgeBaseRequest) SetDescription(v string) *UpdateKnowledgeBaseRequest {
 	s.Description = &v
 	return s
@@ -118,6 +130,11 @@ func (s *UpdateKnowledgeBaseRequest) SetRegionId(v string) *UpdateKnowledgeBaseR
 
 func (s *UpdateKnowledgeBaseRequest) SetSearchMode(v string) *UpdateKnowledgeBaseRequest {
 	s.SearchMode = &v
+	return s
+}
+
+func (s *UpdateKnowledgeBaseRequest) SetSourceDeleteSyncEnabled(v bool) *UpdateKnowledgeBaseRequest {
+	s.SourceDeleteSyncEnabled = &v
 	return s
 }
 

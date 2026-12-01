@@ -161,7 +161,7 @@ type ModifyDBClusterEndpointZonalRequest struct {
 	//
 	// example:
 	//
-	// {\\"DistributedTransaction\\":\\"off\\",\\"ConsistLevel\\":\\"0\\",\\"LoadBalanceStrategy\\":\\"load\\",\\"MasterAcceptReads\\":\\"on\\"}
+	// {\"DistributedTransaction\":\"off\",\"ConsistLevel\":\"0\",\"LoadBalanceStrategy\":\"load\",\"MasterAcceptReads\":\"on\"}
 	EndpointConfig *string `json:"EndpointConfig,omitempty" xml:"EndpointConfig,omitempty"`
 	// The read-only nodes to be added to the destination endpoint. Separate multiple nodes with commas (,). Default value: the original nodes.
 	//

@@ -139,7 +139,7 @@ type DescribeGlobalDatabaseNetworksResponseBodyItems struct {
 	DBVersion *string `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
 	// The GDN description. Requirements:
 	//
-	// - Cannot start with http\\:// or https\\://.
+	// - Cannot start with http\:// or https\://.
 	//
 	// - Must start with a letter or a Chinese character.
 	//

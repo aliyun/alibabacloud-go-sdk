@@ -30,7 +30,7 @@ type CreateApplicationBackupResponseBody struct {
 	//
 	// 2921D843-433A-5FB3-A03B-4EC093B219F8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the workflow task corresponding to the backup creation.
+	// The ID of the workflow task corresponding to the created backup.
 	//
 	// example:
 	//

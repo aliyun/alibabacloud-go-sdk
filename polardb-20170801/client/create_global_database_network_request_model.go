@@ -48,7 +48,7 @@ type CreateGlobalDatabaseNetworkRequest struct {
 	EnableGlobalDomainName *bool `json:"EnableGlobalDomainName,omitempty" xml:"EnableGlobalDomainName,omitempty"`
 	// The description of the GDN. The description must meet the following requirements:
 	//
-	// - It cannot start with http\\:// or https\\://.
+	// - It cannot start with http\:// or https\://.
 	//
 	// - It must start with a letter or a Chinese character.
 	//

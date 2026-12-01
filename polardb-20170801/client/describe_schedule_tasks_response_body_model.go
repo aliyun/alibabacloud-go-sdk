@@ -184,7 +184,7 @@ type DescribeScheduleTasksResponseBodyDataTimerInfos struct {
 	//
 	// CreateDBNodes
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The ID of the scheduled O\\&M task.
+	// The ID of the scheduled O\&M task.
 	//
 	// example:
 	//

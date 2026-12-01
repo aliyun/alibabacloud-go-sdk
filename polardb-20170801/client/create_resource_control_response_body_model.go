@@ -14,7 +14,7 @@ type iCreateResourceControlResponseBody interface {
 }
 
 type CreateResourceControlResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

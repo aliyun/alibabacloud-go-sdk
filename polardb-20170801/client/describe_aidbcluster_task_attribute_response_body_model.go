@@ -60,7 +60,7 @@ type DescribeAIDBClusterTaskAttributeResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"networkInterfaceId\\":\\"eni-2zea***\\",\\"port\\":\\"8000\\",\\"host\\":\\"192.**.**.**\\"}
+	// {\"networkInterfaceId\":\"eni-2zea***\",\"port\":\"8000\",\"host\":\"192.**.**.**\"}
 	AccessInfo *string `json:"AccessInfo,omitempty" xml:"AccessInfo,omitempty"`
 	// The network type of the cluster.
 	//

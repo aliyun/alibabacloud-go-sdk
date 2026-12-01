@@ -20,7 +20,7 @@ type DescribeAvailableCrossRegionsResponseBody struct {
 	//
 	// example:
 	//
-	// [\\"cn-beijing\\", \\"cn-shanghai\\", \\"cn-qingdao\\", \\"cn-shenzhen\\", \\"cn-hongkong\\"]
+	// [\"cn-beijing\", \"cn-shanghai\", \"cn-qingdao\", \"cn-shenzhen\", \"cn-hongkong\"]
 	Regions []*string `json:"Regions,omitempty" xml:"Regions,omitempty" type:"Repeated"`
 	// The request ID.
 	//

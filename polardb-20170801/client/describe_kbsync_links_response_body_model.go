@@ -28,13 +28,13 @@ type DescribeKBSyncLinksResponseBody struct {
 	//
 	// []
 	Items []*DescribeKBSyncLinksResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number of the returned page.
+	// The current page number of the returned results.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records per page in the returned results.
+	// The number of entries per page in the current returned results.
 	//
 	// example:
 	//
@@ -121,13 +121,15 @@ func (s *DescribeKBSyncLinksResponseBody) Validate() error {
 }
 
 type DescribeKBSyncLinksResponseBodyItems struct {
-	// The client ID.
+	// The client identifier.
 	//
 	// example:
 	//
 	// cli_xxxxxxbe8
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The creation time. The time is in ISO 8601 format in the UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+	// The creation time.
+	//
+	// The time follows the ISO 8601 standard in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
 	//
 	// example:
 	//
@@ -151,18 +153,24 @@ type DescribeKBSyncLinksResponseBodyItems struct {
 	//
 	// pkbl-xxxxx
 	LinkId *string `json:"LinkId,omitempty" xml:"LinkId,omitempty"`
-	// The name of the link.
+	// The name of the synchronization link.
 	//
 	// example:
 	//
 	// testName
 	LinkName *string `json:"LinkName,omitempty" xml:"LinkName,omitempty"`
-	// The address of the source directory for synchronization.
+	// The address of the synchronization source directory.
 	//
 	// example:
 	//
 	// https://example.feishu.cn/wiki/space/xxxxxx
 	SourceDir *string `json:"SourceDir,omitempty" xml:"SourceDir,omitempty"`
+	// The data source type. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI Minutes.
+	//
+	// example:
+	//
+	// DINGTALK_MINUTES
+	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
 	// The synchronization interval. Unit: minutes.
 	//
 	// example:
@@ -221,6 +229,10 @@ func (s *DescribeKBSyncLinksResponseBodyItems) GetSourceDir() *string {
 	return s.SourceDir
 }
 
+func (s *DescribeKBSyncLinksResponseBodyItems) GetSourceType() *string {
+	return s.SourceType
+}
+
 func (s *DescribeKBSyncLinksResponseBodyItems) GetSyncIntervalMinutes() *int32 {
 	return s.SyncIntervalMinutes
 }
@@ -261,6 +273,11 @@ func (s *DescribeKBSyncLinksResponseBodyItems) SetLinkName(v string) *DescribeKB
 
 func (s *DescribeKBSyncLinksResponseBodyItems) SetSourceDir(v string) *DescribeKBSyncLinksResponseBodyItems {
 	s.SourceDir = &v
+	return s
+}
+
+func (s *DescribeKBSyncLinksResponseBodyItems) SetSourceType(v string) *DescribeKBSyncLinksResponseBodyItems {
+	s.SourceType = &v
 	return s
 }
 

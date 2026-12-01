@@ -114,7 +114,7 @@ type DescribeDBClustersZonalRequest struct {
 	//
 	// 5.6
 	DBVersion *string `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
-	// The query mode. Set the value to \\`Simple\\`. In this mode, only the basic metadata of the clusters is returned.
+	// The query mode. Set the value to \`Simple\`. In this mode, only the basic metadata of the clusters is returned.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type DescribeDBClustersZonalRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A token used to retrieve the next page of results. Set this parameter to the \\`NextToken\\` value returned from the previous API call. You do not need to specify this parameter for the first call.
+	// A token used to retrieve the next page of results. Set this parameter to the \`NextToken\` value returned from the previous API call. You do not need to specify this parameter for the first call.
 	//
 	// example:
 	//
@@ -438,7 +438,7 @@ func (s *DescribeDBClustersZonalRequest) Validate() error {
 }
 
 type DescribeDBClustersZonalRequestTag struct {
-	// The key of tag \\`n\\`. You can filter clusters by specifying up to 20 tags. The \\`n\\` must be a unique and consecutive integer that starts from 1. \\`Tag.n.Key\\` corresponds to \\`Tag.n.Value\\`.
+	// The key of tag \`n\`. You can filter clusters by specifying up to 20 tags. The \`n\` must be a unique and consecutive integer that starts from 1. \`Tag.n.Key\` corresponds to \`Tag.n.Value\`.
 	//
 	// example:
 	//

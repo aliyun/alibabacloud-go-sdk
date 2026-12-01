@@ -25,8 +25,18 @@ type iDescribeKBSyncLinkAttributeResponseBody interface {
 	GetLinkName() *string
 	SetRequestId(v string) *DescribeKBSyncLinkAttributeResponseBody
 	GetRequestId() *string
+	SetSelectionMode(v string) *DescribeKBSyncLinkAttributeResponseBody
+	GetSelectionMode() *string
+	SetSelectionRules(v string) *DescribeKBSyncLinkAttributeResponseBody
+	GetSelectionRules() *string
+	SetSourceConfig(v string) *DescribeKBSyncLinkAttributeResponseBody
+	GetSourceConfig() *string
+	SetSourceDeleteSyncEnabled(v bool) *DescribeKBSyncLinkAttributeResponseBody
+	GetSourceDeleteSyncEnabled() *bool
 	SetSourceDir(v string) *DescribeKBSyncLinkAttributeResponseBody
 	GetSourceDir() *string
+	SetSourceType(v string) *DescribeKBSyncLinkAttributeResponseBody
+	GetSourceType() *string
 	SetSyncIntervalMinutes(v int32) *DescribeKBSyncLinkAttributeResponseBody
 	GetSyncIntervalMinutes() *int32
 	SetSyncStatus(v string) *DescribeKBSyncLinkAttributeResponseBody
@@ -40,9 +50,9 @@ type DescribeKBSyncLinkAttributeResponseBody struct {
 	//
 	// cli_a123456
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The synchronization configuration whitelist returned based on the source type. For DingTalk, UserId is returned. For Lark, FeishuChatMemberStaleTtlSeconds is returned.
+	// The synchronization configuration whitelist returned by source type. DINGTALK can return UserId, and FEISHU can return FeishuChatMemberStaleTtlSeconds.
 	Config *DescribeKBSyncLinkAttributeResponseBodyConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The time when the synchronization link was created. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).
+	// The creation time of the synchronization link. The time is displayed in the YYYY-MM-DDTHH:mm:ssZ format (UTC time).
 	//
 	// example:
 	//
@@ -78,12 +88,38 @@ type DescribeKBSyncLinkAttributeResponseBody struct {
 	//
 	// 12345678-1234-1234-1234-1234567890ab
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The source directory. For OSS sources, the bucket and object prefix in the oss://<bucket>/<prefix> format are returned. For other sources, the directory identifier or path of the corresponding channel is returned.
+	// Returns the current configuration, which does not indicate that synchronization is complete. This field may not be returned if it is not set.
+	//
+	// example:
+	//
+	// SELECTED
+	SelectionMode *string `json:"SelectionMode,omitempty" xml:"SelectionMode,omitempty"`
+	// Returns the current configuration, which does not indicate that synchronization is complete. This field may not be returned if it is not set.
+	SelectionRules *string `json:"SelectionRules,omitempty" xml:"SelectionRules,omitempty"`
+	// Returns a non-sensitive scope JSON only for the AI minutes source, excluding MCP addresses, keys, or other authentication information. The scope can be SPECIFIC, TAG, or ACCESSIBLE, which corresponds to taskUuids, tagIds, or historyStartTime with a time zone. The contentMode can be SUMMARY (default), TRANSCRIPT, or SUMMARY_AND_TRANSCRIPT. The SUMMARY_AND_TRANSCRIPT mode merges the summary and transcript into a single Markdown file.
+	//
+	// example:
+	//
+	// {"scope":"TAG","tagIds":["80f11c70-1d15-4f2f-86d4-b294af913262"],"contentMode":"SUMMARY"}
+	SourceConfig *string `json:"SourceConfig,omitempty" xml:"SourceConfig,omitempty"`
+	// The switch for source deletion synchronization.
+	//
+	// example:
+	//
+	// false
+	SourceDeleteSyncEnabled *bool `json:"SourceDeleteSyncEnabled,omitempty" xml:"SourceDeleteSyncEnabled,omitempty"`
+	// The source directory.
 	//
 	// example:
 	//
 	// /documents
 	SourceDir *string `json:"SourceDir,omitempty" xml:"SourceDir,omitempty"`
+	// The type of the data source. Valid values: OSS, DINGTALK, FEISHU, SHAREPOINT, and DINGTALK_MINUTES. DINGTALK_MINUTES indicates an independent source for DingTalk AI minutes.
+	//
+	// example:
+	//
+	// DINGTALK_MINUTES
+	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
 	// The automatic synchronization interval, in minutes.
 	//
 	// example:
@@ -138,8 +174,28 @@ func (s *DescribeKBSyncLinkAttributeResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
 
+func (s *DescribeKBSyncLinkAttributeResponseBody) GetSelectionMode() *string {
+	return s.SelectionMode
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) GetSelectionRules() *string {
+	return s.SelectionRules
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) GetSourceConfig() *string {
+	return s.SourceConfig
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) GetSourceDeleteSyncEnabled() *bool {
+	return s.SourceDeleteSyncEnabled
+}
+
 func (s *DescribeKBSyncLinkAttributeResponseBody) GetSourceDir() *string {
 	return s.SourceDir
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) GetSourceType() *string {
+	return s.SourceType
 }
 
 func (s *DescribeKBSyncLinkAttributeResponseBody) GetSyncIntervalMinutes() *int32 {
@@ -190,8 +246,33 @@ func (s *DescribeKBSyncLinkAttributeResponseBody) SetRequestId(v string) *Descri
 	return s
 }
 
+func (s *DescribeKBSyncLinkAttributeResponseBody) SetSelectionMode(v string) *DescribeKBSyncLinkAttributeResponseBody {
+	s.SelectionMode = &v
+	return s
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) SetSelectionRules(v string) *DescribeKBSyncLinkAttributeResponseBody {
+	s.SelectionRules = &v
+	return s
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) SetSourceConfig(v string) *DescribeKBSyncLinkAttributeResponseBody {
+	s.SourceConfig = &v
+	return s
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) SetSourceDeleteSyncEnabled(v bool) *DescribeKBSyncLinkAttributeResponseBody {
+	s.SourceDeleteSyncEnabled = &v
+	return s
+}
+
 func (s *DescribeKBSyncLinkAttributeResponseBody) SetSourceDir(v string) *DescribeKBSyncLinkAttributeResponseBody {
 	s.SourceDir = &v
+	return s
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBody) SetSourceType(v string) *DescribeKBSyncLinkAttributeResponseBody {
+	s.SourceType = &v
 	return s
 }
 
@@ -215,13 +296,19 @@ func (s *DescribeKBSyncLinkAttributeResponseBody) Validate() error {
 }
 
 type DescribeKBSyncLinkAttributeResponseBodyConfig struct {
-	// The validity period of the successful snapshot of Lark group members for fallback reuse, in seconds. This parameter is returned only for Lark synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If no value is configured, the default value -1 is returned.
+	// The validity period of the successful group member snapshot used for fallback reuse, in seconds. This field can be returned for DINGTALK and FEISHU synchronization links. Explicit general configurations take precedence. If not configured, Lark uses the legacy dedicated field. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. If not configured for DingTalk, -1 is returned. If the general field is not explicitly configured for Lark, this field may not be returned, and the legacy dedicated field returns the valid value.
+	//
+	// example:
+	//
+	// -1
+	ChatMemberStaleTtlSeconds *int32 `json:"ChatMemberStaleTtlSeconds,omitempty" xml:"ChatMemberStaleTtlSeconds,omitempty"`
+	// The validity period of the successful Lark group member snapshot used for fallback reuse, in seconds. This field is returned only for FEISHU synchronization links. A value of -1 indicates that the snapshot never expires. A value of 0 indicates that snapshot fallback reuse is disabled. A positive integer indicates the maximum age of the snapshot allowed for reuse. The valid value configured for the link is returned. If it is not configured, the default value -1 is returned.
 	//
 	// example:
 	//
 	// -1
 	FeishuChatMemberStaleTtlSeconds *int32 `json:"FeishuChatMemberStaleTtlSeconds,omitempty" xml:"FeishuChatMemberStaleTtlSeconds,omitempty"`
-	// The ID of the DingTalk user who performs the operation. This parameter is returned only for DingTalk synchronization links.
+	// The ID of the DingTalk operation user. This field is returned only for DINGTALK synchronization links.
 	//
 	// example:
 	//
@@ -237,12 +324,21 @@ func (s DescribeKBSyncLinkAttributeResponseBodyConfig) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeKBSyncLinkAttributeResponseBodyConfig) GetChatMemberStaleTtlSeconds() *int32 {
+	return s.ChatMemberStaleTtlSeconds
+}
+
 func (s *DescribeKBSyncLinkAttributeResponseBodyConfig) GetFeishuChatMemberStaleTtlSeconds() *int32 {
 	return s.FeishuChatMemberStaleTtlSeconds
 }
 
 func (s *DescribeKBSyncLinkAttributeResponseBodyConfig) GetUserId() *string {
 	return s.UserId
+}
+
+func (s *DescribeKBSyncLinkAttributeResponseBodyConfig) SetChatMemberStaleTtlSeconds(v int32) *DescribeKBSyncLinkAttributeResponseBodyConfig {
+	s.ChatMemberStaleTtlSeconds = &v
+	return s
 }
 
 func (s *DescribeKBSyncLinkAttributeResponseBodyConfig) SetFeishuChatMemberStaleTtlSeconds(v int32) *DescribeKBSyncLinkAttributeResponseBodyConfig {

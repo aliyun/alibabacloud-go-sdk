@@ -28,21 +28,11 @@ type iDescribeAgenticDBPerformanceRequest interface {
 }
 
 type DescribeAgenticDBPerformanceRequest struct {
-	// The alert aggregation method. Valid values vary by metric:
-	//
-	// - Value: The value of the HTTP status code.
-	//
-	// - Average: The average HTTP wait time.
-	//
-	// - Value: The value of the Telnet status code.
-	//
-	// - TelnetLatency: The average Telnet wait time.
-	//
-	// - Average: The average ping packet loss rate.
+	// Specifies whether to aggregate data by instance scope. This parameter takes effect only when neither BranchId nor EndpointId is specified.
 	//
 	// example:
 	//
-	// Average
+	// false
 	Aggregate *bool `json:"Aggregate,omitempty" xml:"Aggregate,omitempty"`
 	// The anchor branch ID. If you do not specify this parameter, the main branch of the project is used by default.
 	//

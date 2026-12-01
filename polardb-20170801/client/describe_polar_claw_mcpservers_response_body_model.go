@@ -52,7 +52,7 @@ type DescribePolarClawMCPServersResponseBody struct {
 	//
 	// {
 	//
-	//     "dev-mcp-server": "{\\"args\\":[\\"-y\\",\\"@polarclaw/mcp-dev\\"],\\"command\\":\\"node\\"}"
+	//     "dev-mcp-server": "{\"args\":[\"-y\",\"@polarclaw/mcp-dev\"],\"command\":\"node\"}"
 	//
 	// }
 	Servers map[string]interface{} `json:"Servers,omitempty" xml:"Servers,omitempty"`

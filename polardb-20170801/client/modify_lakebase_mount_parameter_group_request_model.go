@@ -38,7 +38,7 @@ type ModifyLakebaseMountParameterGroupRequest struct {
 	//
 	// pg-xxx
 	ParameterGroupId *string `json:"ParameterGroupId,omitempty" xml:"ParameterGroupId,omitempty"`
-	// The new parameter template name.
+	// The new name of the parameter template.
 	//
 	// example:
 	//
