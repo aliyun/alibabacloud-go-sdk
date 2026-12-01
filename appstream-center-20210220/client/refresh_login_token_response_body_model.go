@@ -16,10 +16,14 @@ type iRefreshLoginTokenResponseBody interface {
 }
 
 type RefreshLoginTokenResponseBody struct {
+	// The logon credential.
+	//
 	// example:
 	//
 	// v12369636c721ba6b3ddb1683341016775c3f63e4d0e78f120f9a0544ed826b7af7daf747c402f0d0730b52f451b70****
 	LoginToken *string `json:"LoginToken,omitempty" xml:"LoginToken,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 419F31B9-1FDF-5644-ABA3-D00026FA****

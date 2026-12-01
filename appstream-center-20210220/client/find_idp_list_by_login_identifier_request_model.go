@@ -30,34 +30,54 @@ type iFindIdpListByLoginIdentifierRequest interface {
 }
 
 type FindIdpListByLoginIdentifierRequest struct {
+	// The features supported by the client.
+	//
+	// example:
+	//
+	// {"Business":"1"}
 	AvailableFeatures map[string]*string `json:"AvailableFeatures,omitempty" xml:"AvailableFeatures,omitempty"`
+	// The custom client identifier used to distinguish different applications.
+	//
 	// example:
 	//
 	// pc
 	ClientChannel *string `json:"ClientChannel,omitempty" xml:"ClientChannel,omitempty"`
+	// The custom unique ID of the client.
+	//
 	// example:
 	//
 	// 370b56f8-2812-4b6c-bfa6-2560791c****
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
+	// The IP address of the client.
+	//
 	// example:
 	//
 	// 22.21.XX.XX
 	ClientIp *string `json:"ClientIp,omitempty" xml:"ClientIp,omitempty"`
+	// The operating system of the client.
+	//
 	// example:
 	//
-	// windows_\\"Windows 10 Enterprise\\" 10.0 (Build 14393)
+	// windows_\"Windows 10 Enterprise\" 10.0 (Build 14393)
 	ClientOS *string `json:"ClientOS,omitempty" xml:"ClientOS,omitempty"`
+	// The client version of the application.
+	//
 	// example:
 	//
 	// 2.0.1-D-20211008.101607
 	ClientVersion *string `json:"ClientVersion,omitempty" xml:"ClientVersion,omitempty"`
+	// The enterprise identifier.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// Aliyun123***
-	LoginIdentifier *string   `json:"LoginIdentifier,omitempty" xml:"LoginIdentifier,omitempty"`
-	SupportTypes    []*string `json:"SupportTypes,omitempty" xml:"SupportTypes,omitempty" type:"Repeated"`
+	LoginIdentifier *string `json:"LoginIdentifier,omitempty" xml:"LoginIdentifier,omitempty"`
+	// The supported logon types.
+	SupportTypes []*string `json:"SupportTypes,omitempty" xml:"SupportTypes,omitempty" type:"Repeated"`
+	// The unique identifier of the client. If you use the Wuying client, you can view this parameter in the About dialog box on the client logon page.
+	//
 	// example:
 	//
 	// 2943802884B27030B6759F9132B2****

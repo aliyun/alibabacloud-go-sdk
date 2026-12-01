@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,7 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("")
+	client.ProductId = dara.String("appstream-center")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -58,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// 终端用户登出
+// Logs out the client and destroys the logon credential.
 //
 // @param request - ClientUserLogoutRequest
 //
@@ -118,7 +126,7 @@ func (client *Client) ClientUserLogoutWithOptions(request *ClientUserLogoutReque
 
 // Summary:
 //
-// 终端用户登出
+// Logs out the client and destroys the logon credential.
 //
 // @param request - ClientUserLogoutRequest
 //
@@ -136,7 +144,7 @@ func (client *Client) ClientUserLogout(request *ClientUserLogoutRequest) (_resul
 
 // Summary:
 //
-// Queries the information about identity providers by logon identifier.
+// Queries the logon configuration information of an office network or enterprise identifier for a client.
 //
 // @param tmpReq - FindIdpListByLoginIdentifierRequest
 //
@@ -220,7 +228,7 @@ func (client *Client) FindIdpListByLoginIdentifierWithOptions(tmpReq *FindIdpLis
 
 // Summary:
 //
-// Queries the information about identity providers by logon identifier.
+// Queries the logon configuration information of an office network or enterprise identifier for a client.
 //
 // @param request - FindIdpListByLoginIdentifierRequest
 //
@@ -238,7 +246,7 @@ func (client *Client) FindIdpListByLoginIdentifier(request *FindIdpListByLoginId
 
 // Summary:
 //
-// Queries a logon token using an enterprise identifier.
+// Retrieves logon credentials by using an enterprise identifier.
 //
 // @param tmpReq - GetLoginTokenRequest
 //
@@ -305,6 +313,10 @@ func (client *Client) GetLoginTokenWithOptions(tmpReq *GetLoginTokenRequest, run
 
 	if !dara.IsNil(request.CurrentStage) {
 		query["CurrentStage"] = request.CurrentStage
+	}
+
+	if !dara.IsNil(request.DeviceInvitationCode) {
+		query["DeviceInvitationCode"] = request.DeviceInvitationCode
 	}
 
 	if !dara.IsNil(request.DirectoryId) {
@@ -444,7 +456,7 @@ func (client *Client) GetLoginTokenWithOptions(tmpReq *GetLoginTokenRequest, run
 
 // Summary:
 //
-// Queries a logon token using an enterprise identifier.
+// Retrieves logon credentials by using an enterprise identifier.
 //
 // @param request - GetLoginTokenRequest
 //
@@ -462,7 +474,7 @@ func (client *Client) GetLoginToken(request *GetLoginTokenRequest) (_result *Get
 
 // Summary:
 //
-// Obtains an STS token.
+// Retrieves the Wuying STS token (temporary identity credential).
 //
 // @param request - GetStsTokenRequest
 //
@@ -526,7 +538,7 @@ func (client *Client) GetStsTokenWithOptions(request *GetStsTokenRequest, runtim
 
 // Summary:
 //
-// Obtains an STS token.
+// Retrieves the Wuying STS token (temporary identity credential).
 //
 // @param request - GetStsTokenRequest
 //
@@ -544,7 +556,11 @@ func (client *Client) GetStsToken(request *GetStsTokenRequest) (_result *GetStsT
 
 // Summary:
 //
-// Refreshes a logon token.
+// Refreshes a logon credential.
+//
+// Description:
+//
+// A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
 //
 // @param request - RefreshLoginTokenRequest
 //
@@ -620,7 +636,11 @@ func (client *Client) RefreshLoginTokenWithOptions(request *RefreshLoginTokenReq
 
 // Summary:
 //
-// Refreshes a logon token.
+// Refreshes a logon credential.
+//
+// Description:
+//
+// A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
 //
 // @param request - RefreshLoginTokenRequest
 //

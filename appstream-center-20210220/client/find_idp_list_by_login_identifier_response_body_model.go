@@ -24,17 +24,25 @@ type iFindIdpListByLoginIdentifierResponseBody interface {
 }
 
 type FindIdpListByLoginIdentifierResponseBody struct {
-	IdpInfos        []*FindIdpListByLoginIdentifierResponseBodyIdpInfos     `json:"IdpInfos,omitempty" xml:"IdpInfos,omitempty" type:"Repeated"`
-	OfficeSiteInfo  *FindIdpListByLoginIdentifierResponseBodyOfficeSiteInfo `json:"OfficeSiteInfo,omitempty" xml:"OfficeSiteInfo,omitempty" type:"Struct"`
-	PopRegionConfig map[string]*string                                      `json:"PopRegionConfig,omitempty" xml:"PopRegionConfig,omitempty"`
+	// The identity provider information.
+	IdpInfos []*FindIdpListByLoginIdentifierResponseBodyIdpInfos `json:"IdpInfos,omitempty" xml:"IdpInfos,omitempty" type:"Repeated"`
+	// The queried office network information.
+	OfficeSiteInfo *FindIdpListByLoginIdentifierResponseBodyOfficeSiteInfo `json:"OfficeSiteInfo,omitempty" xml:"OfficeSiteInfo,omitempty" type:"Struct"`
+	// The central service request URL, used for service high availability scenarios.
+	PopRegionConfig map[string]*string `json:"PopRegionConfig,omitempty" xml:"PopRegionConfig,omitempty"`
+	// The site to which the account belongs.
+	//
 	// example:
 	//
 	// cn_hangzhou
 	ProfileRegion *string `json:"ProfileRegion,omitempty" xml:"ProfileRegion,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// AD2D0761-1FE5-549D-B169-D3F8D19C****
-	RequestId       *string                                                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The enterprise identifier information.
 	TenantAliasInfo *FindIdpListByLoginIdentifierResponseBodyTenantAliasInfo `json:"TenantAliasInfo,omitempty" xml:"TenantAliasInfo,omitempty" type:"Struct"`
 }
 
@@ -124,29 +132,55 @@ func (s *FindIdpListByLoginIdentifierResponseBody) Validate() error {
 }
 
 type FindIdpListByLoginIdentifierResponseBodyIdpInfos struct {
+	// The account type.
+	//
 	// example:
 	//
 	// simple
 	AccountType *string `json:"AccountType,omitempty" xml:"AccountType,omitempty"`
+	// The cookies that the client needs to write to the application to implement in-app single sign-on by using cookies.
+	//
 	// example:
 	//
 	// null
 	Cookies *string `json:"Cookies,omitempty" xml:"Cookies,omitempty"`
+	// The configuration ID of the identity provider to which the user belongs.
+	//
 	// example:
 	//
 	// idp-hlyexfvwert9m8****
-	IdpId       *string `json:"IdpId,omitempty" xml:"IdpId,omitempty"`
-	IdpName     *string `json:"IdpName,omitempty" xml:"IdpName,omitempty"`
-	IdpNameEN   *string `json:"IdpNameEN,omitempty" xml:"IdpNameEN,omitempty"`
+	IdpId *string `json:"IdpId,omitempty" xml:"IdpId,omitempty"`
+	// The name of the user identity provider.
+	//
+	// example:
+	//
+	// DingTalk
+	IdpName *string `json:"IdpName,omitempty" xml:"IdpName,omitempty"`
+	// The English name.
+	//
+	// example:
+	//
+	// wy-simple
+	IdpNameEN *string `json:"IdpNameEN,omitempty" xml:"IdpNameEN,omitempty"`
+	// The resource provider to which the application belongs.
+	//
+	// example:
+	//
+	// DingTalk
 	IdpProvider *string `json:"IdpProvider,omitempty" xml:"IdpProvider,omitempty"`
+	// Specifies whether to redirect to the browser for logon.
+	//
 	// example:
 	//
 	// true
 	JumpSwitch *string `json:"JumpSwitch,omitempty" xml:"JumpSwitch,omitempty"`
+	// The SSO protocol type.
+	//
 	// example:
 	//
 	// SAML
-	SsoProtocol   *string `json:"SsoProtocol,omitempty" xml:"SsoProtocol,omitempty"`
+	SsoProtocol *string `json:"SsoProtocol,omitempty" xml:"SsoProtocol,omitempty"`
+	// The SSO service URL.
 	SsoServiceUrl *string `json:"SsoServiceUrl,omitempty" xml:"SsoServiceUrl,omitempty"`
 }
 
@@ -244,24 +278,43 @@ func (s *FindIdpListByLoginIdentifierResponseBodyIdpInfos) Validate() error {
 }
 
 type FindIdpListByLoginIdentifierResponseBodyOfficeSiteInfo struct {
+	// The allowed network connectivity for the client.
+	//
 	// example:
 	//
 	// INTERNET
 	AccessType *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
+	// The office network ID.
+	//
 	// example:
 	//
 	// cn-shanghai+dir-448204****
-	OfficeSiteId    *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
-	PreferVpcAccess *bool   `json:"PreferVpcAccess,omitempty" xml:"PreferVpcAccess,omitempty"`
+	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
+	// Specifies whether to prefer VPC access.
+	//
+	// example:
+	//
+	// true
+	PreferVpcAccess *bool `json:"PreferVpcAccess,omitempty" xml:"PreferVpcAccess,omitempty"`
+	// The BID of the account to which the office network belongs.
+	//
 	// example:
 	//
 	// 26842
 	ProviderId *string `json:"ProviderId,omitempty" xml:"ProviderId,omitempty"`
+	// The region ID.
+	//
 	// example:
 	//
 	// cn-hangzhou
-	RegionId         *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	SsoServiceUrl    *string `json:"SsoServiceUrl,omitempty" xml:"SsoServiceUrl,omitempty"`
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The SSO service URL.
+	SsoServiceUrl *string `json:"SsoServiceUrl,omitempty" xml:"SsoServiceUrl,omitempty"`
+	// The VPC access address.
+	//
+	// example:
+	//
+	// db.example.com
 	VpcAccessAddress *string `json:"VpcAccessAddress,omitempty" xml:"VpcAccessAddress,omitempty"`
 }
 
@@ -341,16 +394,35 @@ func (s *FindIdpListByLoginIdentifierResponseBodyOfficeSiteInfo) Validate() erro
 }
 
 type FindIdpListByLoginIdentifierResponseBodyTenantAliasInfo struct {
+	// The allowed network connectivity for the client.
+	//
 	// example:
 	//
 	// INTERNET
-	AccessType           *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
+	AccessType *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
+	// Specifies whether to use ciphertext parameters for logon.
+	//
+	// example:
+	//
+	// false
 	IsLoginByCipherParam *string `json:"IsLoginByCipherParam,omitempty" xml:"IsLoginByCipherParam,omitempty"`
-	PreferVpcAccess      *bool   `json:"PreferVpcAccess,omitempty" xml:"PreferVpcAccess,omitempty"`
+	// Specifies whether to prefer VPC access.
+	//
+	// example:
+	//
+	// true
+	PreferVpcAccess *bool `json:"PreferVpcAccess,omitempty" xml:"PreferVpcAccess,omitempty"`
+	// The enterprise identifier.
+	//
 	// example:
 	//
 	// Or09****
-	TenantAlias      *string `json:"TenantAlias,omitempty" xml:"TenantAlias,omitempty"`
+	TenantAlias *string `json:"TenantAlias,omitempty" xml:"TenantAlias,omitempty"`
+	// The VPC access address.
+	//
+	// example:
+	//
+	// client.example.com
 	VpcAccessAddress *string `json:"VpcAccessAddress,omitempty" xml:"VpcAccessAddress,omitempty"`
 }
 

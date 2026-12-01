@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// 终端用户登出
+// Logs out the client and destroys the logon credential.
 //
 // @param request - ClientUserLogoutRequest
 //
@@ -69,7 +69,7 @@ func (client *Client) ClientUserLogoutWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the information about identity providers by logon identifier.
+// Queries the logon configuration information of an office network or enterprise identifier for a client.
 //
 // @param tmpReq - FindIdpListByLoginIdentifierRequest
 //
@@ -153,7 +153,7 @@ func (client *Client) FindIdpListByLoginIdentifierWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries a logon token using an enterprise identifier.
+// Retrieves logon credentials by using an enterprise identifier.
 //
 // @param tmpReq - GetLoginTokenRequest
 //
@@ -220,6 +220,10 @@ func (client *Client) GetLoginTokenWithContext(ctx context.Context, tmpReq *GetL
 
 	if !dara.IsNil(request.CurrentStage) {
 		query["CurrentStage"] = request.CurrentStage
+	}
+
+	if !dara.IsNil(request.DeviceInvitationCode) {
+		query["DeviceInvitationCode"] = request.DeviceInvitationCode
 	}
 
 	if !dara.IsNil(request.DirectoryId) {
@@ -359,7 +363,7 @@ func (client *Client) GetLoginTokenWithContext(ctx context.Context, tmpReq *GetL
 
 // Summary:
 //
-// Obtains an STS token.
+// Retrieves the Wuying STS token (temporary identity credential).
 //
 // @param request - GetStsTokenRequest
 //
@@ -423,7 +427,11 @@ func (client *Client) GetStsTokenWithContext(ctx context.Context, request *GetSt
 
 // Summary:
 //
-// Refreshes a logon token.
+// Refreshes a logon credential.
+//
+// Description:
+//
+// A logon credential (LoginToken) is valid for 8 hours. If the end user does not log off from the client within 8 hours, the client must refresh the logon credential.
 //
 // @param request - RefreshLoginTokenRequest
 //

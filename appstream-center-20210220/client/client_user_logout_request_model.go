@@ -22,22 +22,32 @@ type iClientUserLogoutRequest interface {
 }
 
 type ClientUserLogoutRequest struct {
+	// The client ID.
+	//
 	// example:
 	//
 	// eac19bef-1e45-4190-a03a-4ea74b****
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
+	// The logon token. This parameter is required. If this parameter is not specified or is left empty, the API returns InvalidParameter.loginToken (HTTP 400). You can call the GetLoginToken or GetStsToken operation to obtain a valid credential.
+	//
 	// example:
 	//
 	// v22369636c721ba6b3ddb1683341016775c3f63e4d0e78f120f9a0544ed826b7af7daf747c402f0d0730b52f451b70****
 	LoginToken *string `json:"LoginToken,omitempty" xml:"LoginToken,omitempty"`
+	// The office network ID.
+	//
 	// example:
 	//
 	// cn-hongkong+dir-643067****
 	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
+	// The site to which the account belongs.
+	//
 	// example:
 	//
 	// cn_hangzhou
 	ProfileRegion *string `json:"ProfileRegion,omitempty" xml:"ProfileRegion,omitempty"`
+	// The ID of the logon session.
+	//
 	// example:
 	//
 	// 597e869d-ea14-4b83-9490-714f68****

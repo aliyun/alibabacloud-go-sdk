@@ -16,10 +16,13 @@ type iGetStsTokenResponseBody interface {
 }
 
 type GetStsTokenResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// CCF92035-6231-5ABB-930E-1E003C32****
-	RequestId     *string                               `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The details of the temporary identity credential.
 	StsTokenModel *GetStsTokenResponseBodyStsTokenModel `json:"StsTokenModel,omitempty" xml:"StsTokenModel,omitempty" type:"Struct"`
 }
 
@@ -59,17 +62,38 @@ func (s *GetStsTokenResponseBody) Validate() error {
 }
 
 type GetStsTokenResponseBodyStsTokenModel struct {
-	EndUserId     *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
-	LoginToken    *string `json:"LoginToken,omitempty" xml:"LoginToken,omitempty"`
+	// The end user ID.
+	//
+	// example:
+	//
+	// alice
+	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
+	// The logon token.
+	//
+	// example:
+	//
+	// v185fdd7f6d39fa7861981639366085772e150a390a5bb7b43c4e62440d94fc392b945770e1596cebe90085ce0af4d****
+	LoginToken *string `json:"LoginToken,omitempty" xml:"LoginToken,omitempty"`
+	// The region where the user profile is stored.
+	//
+	// example:
+	//
+	// cn_hangzhou
 	ProfileRegion *string `json:"ProfileRegion,omitempty" xml:"ProfileRegion,omitempty"`
+	// The logon session ID.
+	//
 	// example:
 	//
 	// be4be09e-cd00-4b4c-add7-11b4d8****
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
+	// The temporary identity credential.
+	//
 	// example:
 	//
 	// sts****
 	StsToken *string `json:"StsToken,omitempty" xml:"StsToken,omitempty"`
+	// The tenant ID (Alibaba Cloud account UID).
+	//
 	// example:
 	//
 	// 105552640689****

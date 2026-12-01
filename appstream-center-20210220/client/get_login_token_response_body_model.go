@@ -70,97 +70,164 @@ type iGetLoginTokenResponseBody interface {
 }
 
 type GetLoginTokenResponseBody struct {
+	// The network connectivity type of the client.
+	//
 	// example:
 	//
 	// INTERNET
 	AccessType *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
+	// The account type, which can be a convenience account or an AD domain account.
+	//
 	// example:
 	//
 	// ad
 	AccountType *string `json:"AccountType,omitempty" xml:"AccountType,omitempty"`
+	// The AD office network address.
+	//
 	// example:
 	//
 	// easthp***.com
 	AdDomain *string `json:"AdDomain,omitempty" xml:"AdDomain,omitempty"`
+	// The email address of the user. It is returned along with the LoginToken after logon.
+	//
+	// - If the account is a convenience account, the email address specified when the convenience account was created is returned.
+	//
+	// - If the account is an AD domain account, the email address is returned in the following format: username@AD domain name.
+	//
 	// example:
 	//
-	// alice***@aliyun.com
+	// alice***@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
+	// The username of the convenience account or the AD username.
+	//
 	// example:
 	//
 	// alice
 	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
+	// The configuration ID of the identity source to which the user belongs.
+	//
 	// example:
 	//
 	// idp-7ttvs4ove8bo5***
 	IdpId *string `json:"IdpId,omitempty" xml:"IdpId,omitempty"`
+	// > This parameter is not publicly available.
+	//
 	// example:
 	//
 	// edu
 	Industry *string `json:"Industry,omitempty" xml:"Industry,omitempty"`
+	// The token used to keep the user logged on. If the logon is successful and the user enables the keep logged on option, the operation returns the `KeepAliveToken`. If the keep logged on option is not enabled, an empty value is returned.
+	//
 	// example:
 	//
 	// 006YwvYMsesWWsDBZnVB+Wq9AvJDVIqOY3YCktvtb7+KxMb3ClnNlV8+l/knhZYrXUmeP06IzkjF+IgcZ3vZKOyMprDyFHjCy1r27FRE/U7+geWCl8iQ+yF8GaCRHfJEkC2+ROs93HkT4tfHxyY1J8W7O7ZQGUC/cdCvm+cCP6FIy73IUuPuVR6PcKYXIp***
 	KeepAliveToken *string `json:"KeepAliveToken,omitempty" xml:"KeepAliveToken,omitempty"`
+	// The properties of the convenience account. If the account is an AD domain account, an empty value is returned.
+	//
 	// example:
 	//
 	// test:wuying
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
+	// The logon token.
+	//
 	// example:
 	//
 	// v185fdd7f6d39fa7861981639366085772e150a390a5bb7b43c4e62440d94fc392b945770e1596cebe90085ce0af4d****
-	LoginToken  *string                                 `json:"LoginToken,omitempty" xml:"LoginToken,omitempty"`
+	LoginToken *string `json:"LoginToken,omitempty" xml:"LoginToken,omitempty"`
+	// The available MFA verification types when MFA verification is triggered.
 	MfaTypeList []*GetLoginTokenResponseBodyMfaTypeList `json:"MfaTypeList,omitempty" xml:"MfaTypeList,omitempty" type:"Repeated"`
+	// The expected next stage. For example, if the administrator enables MFA authentication in the Wuying Workspace Enterprise Edition console, after the username and password authentication is passed (that is, after the `ADPassword` stage), this parameter returns `MFAVerify`, indicating that MFA authentication is required.
+	//
+	// > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
+	//
 	// example:
 	//
 	// MFABind
-	NextStage        *string                                    `json:"NextStage,omitempty" xml:"NextStage,omitempty"`
-	NickName         *string                                    `json:"NickName,omitempty" xml:"NickName,omitempty"`
-	OfficeSites      []*string                                  `json:"OfficeSites,omitempty" xml:"OfficeSites,omitempty" type:"Repeated"`
+	NextStage *string `json:"NextStage,omitempty" xml:"NextStage,omitempty"`
+	// The nickname of the user.
+	//
+	// example:
+	//
+	// user-001
+	NickName *string `json:"NickName,omitempty" xml:"NickName,omitempty"`
+	// The office network information corresponding to the AD after AD logon.
+	OfficeSites []*string `json:"OfficeSites,omitempty" xml:"OfficeSites,omitempty" type:"Repeated"`
+	// The password policy.
 	PasswordStrategy *GetLoginTokenResponseBodyPasswordStrategy `json:"PasswordStrategy,omitempty" xml:"PasswordStrategy,omitempty" type:"Struct"`
+	// The mobile phone number of the convenience account. If the account is an AD domain account, an empty value is returned.
+	//
 	// example:
 	//
 	// 1826717****
-	Phone *string            `json:"Phone,omitempty" xml:"Phone,omitempty"`
+	Phone *string `json:"Phone,omitempty" xml:"Phone,omitempty"`
+	// > This parameter is not publicly available.
 	Props map[string]*string `json:"Props,omitempty" xml:"Props,omitempty"`
+	// The QR code of the secret key used to attach a virtual MFA device. Base64 encoding is used. This parameter can be empty and is used in the `MFABind` stage.
+	//
+	// > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
+	//
 	// example:
 	//
 	// 5OCLLKKOJU5HPBX66H3QCTWY******
 	QrCodePng *string `json:"QrCodePng,omitempty" xml:"QrCodePng,omitempty"`
+	// The reason for logon failure.
+	//
 	// example:
 	//
 	// PasswordExpired
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// EEA72491-B731-53D6-83ED-209769D6****
-	RequestId      *string                                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The information related to logon risk identification. If a risk is detected, identity verification is required through the returned email address or mobile phone number.
+	//
+	// Call the `SendVerifyCode` operation to send a verification code to the returned mobile phone number or email address, and then call the `GetLoginToken` operation with the `CurrentStage` parameter set to `VerifyForRisk` to verify the identity.
 	RiskVerifyInfo *GetLoginTokenResponseBodyRiskVerifyInfo `json:"RiskVerifyInfo,omitempty" xml:"RiskVerifyInfo,omitempty" type:"Struct"`
+	// The secret key used to attach a virtual MFA device. This parameter is used in the `MFABind` stage.
+	//
+	// > For more information about each authentication stage, see the metric description of the `CurrentStage` request parameter in this operation.
+	//
 	// example:
 	//
 	// 4JZNSDHDM3T6AZ4G2O5OWXBLLE4P****
 	Secret *string `json:"Secret,omitempty" xml:"Secret,omitempty"`
+	// The session ID. This parameter is returned only when the GetLoginToken operation is called for the first time in the same session. If multiple authentications are required, this parameter must be passed in subsequent stages.
+	//
 	// example:
 	//
 	// cc15c91c-821b-4edd-9af2-6df66cc****
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
+	// The name of the enterprise identifier for logon.
+	//
 	// example:
 	//
 	// Rq201***
 	TenantAlias *string `json:"TenantAlias,omitempty" xml:"TenantAlias,omitempty"`
+	// The Alibaba Cloud account ID. This parameter is used for hardware terminal identification.
+	//
 	// example:
 	//
 	// 13747924304****
-	TenantId    *int64                                  `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
+	TenantId *int64 `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
+	// The enterprise ID information. In the mobile phone number logon scenario, a single mobile phone number may be authorized to log on to multiple enterprise IDs. In this case, you must pass `CurrentState:PhoneVerifyTenantSelect` to select one of the enterprise IDs for logon.
 	TenantInfos []*GetLoginTokenResponseBodyTenantInfos `json:"TenantInfos,omitempty" xml:"TenantInfos,omitempty" type:"Repeated"`
+	// The VPC region ID. This parameter is used for private network logon.
+	//
 	// example:
 	//
 	// cn-beijing
 	VpcRegionId *string `json:"VpcRegionId,omitempty" xml:"VpcRegionId,omitempty"`
+	// > This parameter is not publicly available.
+	//
 	// example:
 	//
 	// Windowed
 	WindowDisplayMode *string `json:"WindowDisplayMode,omitempty" xml:"WindowDisplayMode,omitempty"`
+	// The globally unique ID of the user.
+	//
 	// example:
 	//
 	// 0aba1403b337a***
@@ -469,7 +536,17 @@ func (s *GetLoginTokenResponseBody) Validate() error {
 }
 
 type GetLoginTokenResponseBodyMfaTypeList struct {
-	Name  *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The MFA verification type.
+	//
+	// example:
+	//
+	// PHONE
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The value of the CurrentStage parameter after the MFA type is selected.
+	//
+	// example:
+	//
+	// MFABindV1
 	Stage *string `json:"Stage,omitempty" xml:"Stage,omitempty"`
 }
 
@@ -504,7 +581,10 @@ func (s *GetLoginTokenResponseBodyMfaTypeList) Validate() error {
 }
 
 type GetLoginTokenResponseBodyPasswordStrategy struct {
+	// The required password content.
 	TenantAlternativeChars []*string `json:"TenantAlternativeChars,omitempty" xml:"TenantAlternativeChars,omitempty" type:"Repeated"`
+	// The required password length.
+	//
 	// example:
 	//
 	// 12
@@ -542,21 +622,29 @@ func (s *GetLoginTokenResponseBodyPasswordStrategy) Validate() error {
 }
 
 type GetLoginTokenResponseBodyRiskVerifyInfo struct {
+	// The email address used for identity verification.
+	//
 	// example:
 	//
 	// ppas***@aliyun.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
+	// The lock duration. Unit: seconds.
+	//
 	// example:
 	//
 	// 12000
 	LastLockDuration *int64 `json:"LastLockDuration,omitempty" xml:"LastLockDuration,omitempty"`
+	// Indicates whether the user is locked.
+	//
 	// example:
 	//
 	// true
 	Locked *bool `json:"Locked,omitempty" xml:"Locked,omitempty"`
+	// The mobile phone number used for identity verification.
+	//
 	// example:
 	//
-	// 1826717****
+	// 138****1111
 	Phone *string `json:"Phone,omitempty" xml:"Phone,omitempty"`
 }
 
@@ -609,10 +697,14 @@ func (s *GetLoginTokenResponseBodyRiskVerifyInfo) Validate() error {
 }
 
 type GetLoginTokenResponseBodyTenantInfos struct {
+	// The network connectivity type of the client.
+	//
 	// example:
 	//
 	// INTERNET
 	AccessType *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
+	// The enterprise ID.
+	//
 	// example:
 	//
 	// Up830***
