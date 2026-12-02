@@ -12,7 +12,7 @@ import (
 //
 // Summary:
 //
-// Attaches existing Elastic Compute Service (ECS) instances to an Alibaba Cloud Container Service for Kubernetes (ACK) cluster. You can call this operation to add purchased ECS instances to an ACK cluster as worker nodes, or re-add removed worker nodes to a node pool.
+// Adds existing ECS instances to an ACK cluster as worker nodes, or re-adds removed worker node instances to a node pool.
 //
 // Description:
 //
@@ -1269,7 +1269,7 @@ func (client *Client) CreateClusterInspectConfigWithContext(ctx context.Context,
 
 // Summary:
 //
-// Creates a node pool for a cluster. A node pool is a logical collection of nodes that share the same property. It allows unified management and O&M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&M capabilities of node pools to reduce O&M costs. These features include automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can invoke CreateClusterNodePool to create a node pool for a cluster.
+// Creates a node pool, which is a logical collection of nodes with the same property that allows unified management and O&M of nodes, such as node upgrades and elastic scaling. You can further use the automated O&M capabilities of node pools to reduce O&M costs by using features such as automatic repair of OS CVE vulnerabilities, automatic recovery of faulty nodes, and automatic upgrades of kubelet and containerd versions. You can call CreateClusterNodePool to create a node pool for a cluster.
 //
 // @param request - CreateClusterNodePoolRequest
 //
@@ -2618,7 +2618,7 @@ func (client *Client) DescribeClusterAddonsUpgradeStatusWithContext(ctx context.
 //
 // Summary:
 //
-// Queries the details of all installed components in a cluster by cluster ID.
+// Queries the details of all installed components in a cluster based on the cluster ID.
 //
 // @param headers - map
 //
@@ -2859,7 +2859,7 @@ func (client *Client) DescribeClusterLogsWithContext(ctx context.Context, Cluste
 
 // Summary:
 //
-// Queries the configuration of a specified node pool in a cluster.
+// クラスター内の指定されたノードプールの構成を照会します。
 //
 // @param headers - map
 //
@@ -2896,17 +2896,17 @@ func (client *Client) DescribeClusterNodePoolDetailWithContext(ctx context.Conte
 //
 // Description:
 //
-// - When you remove a node, perform standard operations by using this API operation or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
+// - When removing nodes, perform standard operations through this API or the [Container Service console](https://cs.console.aliyun.com). Do not manually remove nodes by running the `kubectl delete node` command.
 //
-// - Do not proactively release nodes or remove instances in the ECS or Auto Scaling (ESS) console or by calling related API operations, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
+// - Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.
 //
-// - If the expected number of nodes is configured for a node pool, the node pool automatically scales out other instances based on the configurations to maintain the expected number of nodes.
+// - If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.
 //
-// - Removing a node involves pod migration and may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
+// - Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.
 //
-// - When a node is removed, ACK performs a drain operation. Make sure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
+// - When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.
 //
-// - Check the node affinity rules and scheduling policies of the pods on the node to be removed. Make sure that the pods can be scheduled to other nodes after the node is removed.
+// - Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.
 //
 // @param request - DescribeClusterNodePoolsRequest
 //
@@ -3612,7 +3612,7 @@ func (client *Client) DescribeEventsForRegionWithContext(ctx context.Context, re
 //
 // Summary:
 //
-// Queries the agent configuration of a registered cluster based on the cluster ID.
+// Retrieves the agent configuration of a registered cluster. You can deploy the configuration to your cluster to access the API server.
 //
 // Description:
 //
@@ -5643,7 +5643,7 @@ func (client *Client) ListNodePoolComponentInstancesWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the node components that can be installed in a node pool.
+// Queries the installable node components for a node pool.
 //
 // @param tmpReq - ListNodePoolComponentsRequest
 //
@@ -6256,11 +6256,11 @@ func (client *Client) ModifyClusterAddonWithContext(ctx context.Context, cluster
 
 // Summary:
 //
-// Modifies the configurations of a specified node pool.
+// Updates the configurations of a specified node pool based on the node pool ID.
 //
 // Description:
 //
-// <notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management API operations and API operation deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
+// <notice>Starting July 4, 2026, the request parameters instance_deletion_protection, ingress_loadbalancer_id, and access_control_list will no longer take effect. For more information about the changes, see [Announcement on changes to request and response parameters of ACK cluster management-related OpenAPI operations and OpenAPI deprecation](https://help.aliyun.com/document_detail/2932733.html).</notice>
 //
 // @param request - ModifyClusterNodePoolRequest
 //

@@ -220,13 +220,13 @@ type DescribeClusterDetailResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"intranet_api_server_endpoint\\":\\"https://192.168.xx.xx:6443\\"***}
+	// {\"intranet_api_server_endpoint\":\"https://192.168.xx.xx:6443\"***}
 	MasterUrl *string `json:"master_url,omitempty" xml:"master_url,omitempty"`
 	// The metadata of the cluster.
 	//
 	// example:
 	//
-	// \\"Addons\\":***
+	// \"Addons\":***
 	MetaData *string `json:"meta_data,omitempty" xml:"meta_data,omitempty"`
 	// The name of the cluster.
 	//

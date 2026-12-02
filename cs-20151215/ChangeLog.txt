@@ -1,3 +1,18 @@
+2026-12-02 Version: v8.3.3
+- Update API CreateClusterNodePool: add request parameters body.auto_scaling.priority_policy.
+- Update API CreateClusterNodePool: add request parameters body.auto_scaling.scaling_config.
+- Update API CreateClusterNodePool: add request parameters body.auto_scaling.scaling_config_enabled.
+- Update API DescribeClusterNodePoolDetail: add response parameters Body.auto_scaling.priority_policy.
+- Update API DescribeClusterNodePoolDetail: add response parameters Body.auto_scaling.scaling_config.
+- Update API DescribeClusterNodePoolDetail: add response parameters Body.auto_scaling.scaling_config_enabled.
+- Update API DescribeClusterNodePools: add response parameters Body.nodepools.$.auto_scaling.priority_policy.
+- Update API DescribeClusterNodePools: add response parameters Body.nodepools.$.auto_scaling.scaling_config.
+- Update API DescribeClusterNodePools: add response parameters Body.nodepools.$.auto_scaling.scaling_config_enabled.
+- Update API ModifyClusterNodePool: add request parameters body.auto_scaling.priority_policy.
+- Update API ModifyClusterNodePool: add request parameters body.auto_scaling.scaling_config.
+- Update API ModifyClusterNodePool: add request parameters body.auto_scaling.scaling_config_enabled.
+
+
 2026-11-25 Version: v8.3.2
 - Generated golang 2015-12-15 for CS.
 

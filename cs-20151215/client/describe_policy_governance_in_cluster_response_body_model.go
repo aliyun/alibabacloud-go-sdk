@@ -631,7 +631,7 @@ type DescribePolicyGovernanceInClusterResponseBodyAdmitLogLogs struct {
 	//
 	// example:
 	//
-	// Admission webhook \\"validation.gatekeeper.sh\\" denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.
+	// Admission webhook \"validation.gatekeeper.sh\" denied request, Resource Namespace: , Constraint: namespace-delete-protection-jpjwv, Message: not allow to delete protection namespace test.
 	EventMsg *string `json:"event_msg,omitempty" xml:"event_msg,omitempty"`
 	// The type of the event triggered by the policy, such as violation.
 	//

@@ -24,7 +24,7 @@ type Addon struct {
 	//
 	// example:
 	//
-	// {\\"IngressSlbNetworkType\\":\\"internet\\"}
+	// {\"IngressSlbNetworkType\":\"internet\"}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
 	// Specifies whether to disable default installation. When a cluster is created, in addition to required components, additional components such as log components are installed by default. You can disable this default behavior and install these components later by calling the component installation API or through the console. Valid values:
 	//

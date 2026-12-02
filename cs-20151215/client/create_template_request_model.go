@@ -48,7 +48,7 @@ type CreateTemplateRequest struct {
 	//
 	// example:
 	//
-	// apiVersion: v1\\nkind: ServiceAccount\\nmetadata:\\n  name: test-sa
+	// apiVersion: v1\nkind: ServiceAccount\nmetadata:\n  name: test-sa
 	Template *string `json:"template,omitempty" xml:"template,omitempty"`
 	// The template type.
 	//

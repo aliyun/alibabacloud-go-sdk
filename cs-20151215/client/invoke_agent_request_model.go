@@ -715,7 +715,7 @@ type InvokeAgentRequestTools struct {
 	//
 	// example:
 	//
-	// {\\"region\\": \\"cn-shanghai\\", \\"vpcId\\": \\"vpc-uf6bnhlxne8enjurxxjv4\\", \\"functionName\\": \\"filemgr-cn-shanghai-334a349cd2\\", \\"mountPointsServerAddr\\": \\"334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com\\"}
+	// {\"region\": \"cn-shanghai\", \"vpcId\": \"vpc-uf6bnhlxne8enjurxxjv4\", \"functionName\": \"filemgr-cn-shanghai-334a349cd2\", \"mountPointsServerAddr\": \"334a349cd2-umc45.cn-shanghai.nas.aliyuncs.com\"}
 	Parameters interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
 }
 

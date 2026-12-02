@@ -157,13 +157,13 @@ type DescribeClustersV1ResponseBodyClusters struct {
 	//
 	// example:
 	//
-	// {\\"api_server_endpoint\\":\\"\\",\\"intranet_api_server_endpoint\\":\\"https://192.168.xx.xx:6443\\"}
+	// {\"api_server_endpoint\":\"\",\"intranet_api_server_endpoint\":\"https://192.168.xx.xx:6443\"}
 	MasterUrl *string `json:"master_url,omitempty" xml:"master_url,omitempty"`
 	// The metadata information of the cluster.
 	//
 	// example:
 	//
-	// {\\"Addons\\":[{\\"config\\":***}}
+	// {\"Addons\":[{\"config\":***}}
 	MetaData *string `json:"meta_data,omitempty" xml:"meta_data,omitempty"`
 	// The cluster name. Fuzzy match is supported.
 	//

@@ -100,7 +100,7 @@ type DescribeTemplateAttributeResponseBody struct {
 	//
 	// example:
 	//
-	// apiVersion: V1\\n***
+	// apiVersion: V1\n***
 	Template *string `json:"template,omitempty" xml:"template,omitempty"`
 	// The templatetype.
 	//

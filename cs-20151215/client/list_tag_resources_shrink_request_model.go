@@ -60,7 +60,7 @@ type ListTagResourcesShrinkRequest struct {
 	//
 	// example:
 	//
-	// [{\\"key\\":\\"env\\",\\"value\\",\\"dev\\"},{\\"key\\":\\"dev\\", \\"value\\":\\"IT\\"}]
+	// [{\"key\":\"env\",\"value\",\"dev\"},{\"key\":\"dev\", \"value\":\"IT\"}]
 	TagsShrink *string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 

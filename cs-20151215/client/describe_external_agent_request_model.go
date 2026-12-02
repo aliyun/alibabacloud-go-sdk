@@ -18,9 +18,9 @@ type iDescribeExternalAgentRequest interface {
 type DescribeExternalAgentRequest struct {
 	// The agent permission mode. Valid values:
 	//
-	// - admin: the administrator mode, which grants all permissions.
+	// - admin: Administrator mode. The agent has all permissions.
 	//
-	// - restricted: the restricted mode, which grants only specific permissions.
+	// - restricted: Restricted mode. The agent has only partial permissions.
 	//
 	// Default value: admin.
 	//
@@ -28,11 +28,11 @@ type DescribeExternalAgentRequest struct {
 	//
 	// admin
 	AgentMode *string `json:"AgentMode,omitempty" xml:"AgentMode,omitempty"`
-	// Specifies whether to obtain internal network access credentials. Valid values:
+	// Specifies whether to obtain internal network access credentials.
 	//
-	// - `true`: obtains only internal network connection credentials.
+	// - `true`: Retrieves only internal network connection credentials.
 	//
-	// - `false`: obtains only public network connection credentials.
+	// - `false`: Retrieves only public network connection credentials.
 	//
 	// Default value: `false`.
 	//

@@ -57,7 +57,7 @@ type InstallClusterAddonsRequestBody struct {
 	//
 	// example:
 	//
-	// {\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your_sls_project_name\\"}
+	// {\"IngressDashboardEnabled\":\"true\",\"sls_project_name\":\"your_sls_project_name\"}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
 	// The name of the component. You can call the [ListAddons](https://help.aliyun.com/document_detail/2667939.html) operation to query the information about available components, including component names and versions.
 	//

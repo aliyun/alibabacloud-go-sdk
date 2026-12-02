@@ -50,7 +50,7 @@ type CreateClusterNodePoolRequest struct {
 	AutoScaling *CreateClusterNodePoolRequestAutoScaling `json:"auto_scaling,omitempty" xml:"auto_scaling,omitempty" type:"Struct"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use desired_size instead. The number of nodes in the node pool.
+	// **[Deprecated]*	- The number of nodes in the node pool. Use desired_size instead.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type CreateClusterNodePoolRequest struct {
 	Count *int64 `json:"count,omitempty" xml:"count,omitempty"`
 	// The Lingjun node pool configuration.
 	EfloNodeGroup *CreateClusterNodePoolRequestEfloNodeGroup `json:"eflo_node_group,omitempty" xml:"eflo_node_group,omitempty" type:"Struct"`
-	// Specifies whether the pod network mode uses the host network mode.
+	// Specifies whether the pod network mode uses the host network mode. Valid values:
 	//
-	// - `true`: Host network. Pods directly use the network stack of the host and share the IP address and ports with the host.
+	// - `true`: Host network. Pods directly use the host\"s network stack and share the IP address and ports with the host.
 	//
-	// - `false`: Container network. Pods have independent network stacks and do not occupy host network ports.
+	// - `false`: Container network. Pods have an independent network stack and do not occupy host network ports.
 	//
 	// example:
 	//
@@ -82,11 +82,11 @@ type CreateClusterNodePoolRequest struct {
 	//
 	// basic
 	InterconnectMode *string `json:"interconnect_mode,omitempty" xml:"interconnect_mode,omitempty"`
-	// Specifies whether Layer 3 network connectivity is enabled among nodes in the edge node pool.
+	// Specifies whether nodes in the edge node pool can communicate with each other over a Layer 3 network. Valid values:
 	//
-	// - `true`: Connected. Layer 3 network connectivity is enabled among all nodes in the node pool.
+	// - `true`: Connected. All nodes in the node pool can communicate with each other over a Layer 3 network.
 	//
-	// - `false`: Disconnected. Layer 3 network connectivity is disabled among all hosts in the node pool.
+	// - `false`: Disconnected. All hosts in the node pool cannot communicate with each other over a Layer 3 network.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type CreateClusterNodePoolRequest struct {
 	//
 	// null
 	MaxNodes *int64 `json:"max_nodes,omitempty" xml:"max_nodes,omitempty"`
-	// The list of node components.
+	// The node component list.
 	NodeComponents []*CreateClusterNodePoolRequestNodeComponents `json:"node_components,omitempty" xml:"node_components,omitempty" type:"Repeated"`
 	// The node configuration.
 	NodeConfig *CreateClusterNodePoolRequestNodeConfig `json:"node_config,omitempty" xml:"node_config,omitempty" type:"Struct"`
@@ -334,7 +334,7 @@ func (s *CreateClusterNodePoolRequest) Validate() error {
 type CreateClusterNodePoolRequestAutoMode struct {
 	// Specifies whether to enable the intelligent hosting mode. Valid values:
 	//
-	// - true: Enables the intelligent hosting mode. This can be enabled only when the intelligent hosting mode is enabled for the cluster.
+	// - true: Enables the intelligent hosting mode. This can be enabled only when the cluster has the intelligent hosting mode enabled.
 	//
 	// - false: Does not enable the intelligent hosting mode.
 	//
@@ -368,7 +368,7 @@ func (s *CreateClusterNodePoolRequestAutoMode) Validate() error {
 type CreateClusterNodePoolRequestAutoScaling struct {
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated. Use `internet_charge_type` and `internet_max_bandwidth_out` instead.
+	// **[Deprecated]*	- This field is deprecated. Use internet_charge_type and internet_max_bandwidth_out instead.
 	//
 	// The peak bandwidth of the EIP. Unit: Mbit/s.
 	//
@@ -378,7 +378,7 @@ type CreateClusterNodePoolRequestAutoScaling struct {
 	EipBandwidth *int64 `json:"eip_bandwidth,omitempty" xml:"eip_bandwidth,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated. Use `internet_charge_type` and `internet_max_bandwidth_out` instead.
+	// **[Deprecated]*	- This field is deprecated. Use internet_charge_type and internet_max_bandwidth_out instead.
 	//
 	// The billing method of the EIP. Valid values:
 	//
@@ -394,11 +394,11 @@ type CreateClusterNodePoolRequestAutoScaling struct {
 	EipInternetChargeType *string `json:"eip_internet_charge_type,omitempty" xml:"eip_internet_charge_type,omitempty"`
 	// Specifies whether to enable auto scaling. Valid values:
 	//
-	// - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales node resources based on the configured minimum and maximum numbers of instances. For clusters of version 1.24 and later, just-in-time elasticity is enabled by default. For clusters earlier than version 1.24, auto scaling is enabled by default. For more information, see [Node scaling](https://help.aliyun.com/document_detail/2746785.html).
+	// - `true`: enables auto scaling for the node pool. When the capacity planning of the cluster cannot meet the scheduling requirements of application pods, ACK automatically scales node resources based on the configured minimum and maximum number of instances. For clusters of version 1.24 and later, just-in-time elasticity is enabled by default. For clusters earlier than version 1.24, auto scaling is enabled by default. For more information, see [Auto scaling of nodes](https://help.aliyun.com/document_detail/2746785.html).
 	//
 	// - `false`: disables auto scaling. ACK adjusts the number of nodes in the node pool based on the configured expected number of nodes to keep the number of nodes at the expected value.
 	//
-	// If this parameter is set to false, other configuration parameters in `auto_scaling` do not take effect.
+	// If this parameter is set to false, other configuration parameters in auto_scaling do not take effect.
 	//
 	// Default value: `false`.
 	//
@@ -408,7 +408,7 @@ type CreateClusterNodePoolRequestAutoScaling struct {
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated. Use `internet_charge_type` and `internet_max_bandwidth_out` instead.
+	// **[Deprecated]*	- This field is deprecated. Use internet_charge_type and internet_max_bandwidth_out instead.
 	//
 	// Specifies whether to bind an elastic IP address (EIP). Valid values:
 	//
@@ -422,7 +422,7 @@ type CreateClusterNodePoolRequestAutoScaling struct {
 	//
 	// null
 	IsBondEip *bool `json:"is_bond_eip,omitempty" xml:"is_bond_eip,omitempty"`
-	// The maximum number of scalable instances in the node pool, excluding existing instances. This parameter takes effect only when `enable` is set to `true`.
+	// The maximum number of scalable instances in the node pool, excluding existing instances. This parameter takes effect only when enable is set to `true`.
 	//
 	// Valid values: [min_instances, 2000]. Default value: 0.
 	//
@@ -430,31 +430,45 @@ type CreateClusterNodePoolRequestAutoScaling struct {
 	//
 	// 10
 	MaxInstances *int64 `json:"max_instances,omitempty" xml:"max_instances,omitempty"`
-	// The minimum number of scalable instances in the node pool, excluding existing instances. This parameter takes effect only when `enable` is set to `true`.
+	// The minimum number of scalable instances in the node pool, excluding your existing instances. This parameter takes effect only when `enable` is set to `true`.
 	//
 	// Valid values: [0, max_instances]. Default value: 0.
 	//
-	// > - If the minimum number of instances is not 0, the scaling group triggers automatic creation of the corresponding number of ECS instances after it takes effect.
+	// > - If the minimum number of instances is not 0, the automatic creation of the corresponding number of ECS instances is performed after the scaling group takes effect.
 	//
-	// > - Recommended Settings: the maximum number of instances should not be less than the current number of nodes in the node pool. Otherwise, the elastic scaling feature scales in the nodes in the node pool immediately after it takes effect.
+	// > - Set the maximum number of instances to a value greater than or equal to the current number of nodes in the node pool. Otherwise, the node pool scales in immediately after the elastic scaling feature takes effect.
 	//
 	// example:
 	//
 	// 1
 	MinInstances *int64 `json:"min_instances,omitempty" xml:"min_instances,omitempty"`
+	// The priority policy for scale-out within the pool. Valid values: byInstanceType (scales out based on the order of instance types passed to the node pool, where a higher rank indicates a higher priority), byInstanceTypeFamily (scales out based on the order of instance families passed to the node pool, where a higher rank indicates a higher priority), and none (does not sort by priority, and the auto scaling component selects instances on demand). An empty value or none indicates that no priority sorting is performed, and the auto scaling component selects instances on demand.
+	//
+	// example:
+	//
+	// byInstanceType
+	PriorityPolicy *string `json:"priority_policy,omitempty" xml:"priority_policy,omitempty"`
+	// The node pool-level scale-in configuration. This parameter takes effect only when scaling_config_enabled is set to true. Unspecified sub-fields inherit the global configuration of the auto scaling component.
+	ScalingConfig *CreateClusterNodePoolRequestAutoScalingScalingConfig `json:"scaling_config,omitempty" xml:"scaling_config,omitempty" type:"Struct"`
+	// Specifies whether to enable node pool-level scaling configuration. This parameter applies only to scaling_config. Default value: false.
+	//
+	// example:
+	//
+	// true
+	ScalingConfigEnabled *bool `json:"scaling_config_enabled,omitempty" xml:"scaling_config_enabled,omitempty"`
 	// The instance type for automatic elastic scaling. This parameter takes effect only when `enable` is set to `true`. Valid values:
 	//
 	// - `cpu`: standard instance.
 	//
 	// - `gpu`: GPU-accelerated instance.
 	//
-	// - `gpushare`: GPU-shared instance.
+	// - `gpushare`: shared GPU instance.
 	//
 	// - `spot`: spot instance.
 	//
 	// Default value: `cpu`.
 	//
-	// 	Notice: You cannot modify this parameter after the node pool is created.
+	// 	Notice: This field cannot be modified after the node pool is created.
 	//
 	// example:
 	//
@@ -494,6 +508,18 @@ func (s *CreateClusterNodePoolRequestAutoScaling) GetMinInstances() *int64 {
 	return s.MinInstances
 }
 
+func (s *CreateClusterNodePoolRequestAutoScaling) GetPriorityPolicy() *string {
+	return s.PriorityPolicy
+}
+
+func (s *CreateClusterNodePoolRequestAutoScaling) GetScalingConfig() *CreateClusterNodePoolRequestAutoScalingScalingConfig {
+	return s.ScalingConfig
+}
+
+func (s *CreateClusterNodePoolRequestAutoScaling) GetScalingConfigEnabled() *bool {
+	return s.ScalingConfigEnabled
+}
+
 func (s *CreateClusterNodePoolRequestAutoScaling) GetType() *string {
 	return s.Type
 }
@@ -528,25 +554,120 @@ func (s *CreateClusterNodePoolRequestAutoScaling) SetMinInstances(v int64) *Crea
 	return s
 }
 
+func (s *CreateClusterNodePoolRequestAutoScaling) SetPriorityPolicy(v string) *CreateClusterNodePoolRequestAutoScaling {
+	s.PriorityPolicy = &v
+	return s
+}
+
+func (s *CreateClusterNodePoolRequestAutoScaling) SetScalingConfig(v *CreateClusterNodePoolRequestAutoScalingScalingConfig) *CreateClusterNodePoolRequestAutoScaling {
+	s.ScalingConfig = v
+	return s
+}
+
+func (s *CreateClusterNodePoolRequestAutoScaling) SetScalingConfigEnabled(v bool) *CreateClusterNodePoolRequestAutoScaling {
+	s.ScalingConfigEnabled = &v
+	return s
+}
+
 func (s *CreateClusterNodePoolRequestAutoScaling) SetType(v string) *CreateClusterNodePoolRequestAutoScaling {
 	s.Type = &v
 	return s
 }
 
 func (s *CreateClusterNodePoolRequestAutoScaling) Validate() error {
+	if s.ScalingConfig != nil {
+		if err := s.ScalingConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateClusterNodePoolRequestAutoScalingScalingConfig struct {
+	// The low utilization threshold for GPU nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-gpu-utilization-threshold setting.
+	//
+	// example:
+	//
+	// 0.3
+	GpuUtilizationThreshold *string `json:"gpu_utilization_threshold,omitempty" xml:"gpu_utilization_threshold,omitempty"`
+	// Specifies whether to allow scale-in for the node pool. If not specified, it inherits the global --scale-down-enabled setting.
+	//
+	// example:
+	//
+	// true
+	ScaleDownEnabled *bool `json:"scale_down_enabled,omitempty" xml:"scale_down_enabled,omitempty"`
+	// The duration of low utilization after which a node can be scaled in. Use the Go duration syntax, such as 10m or 1h. The value must be greater than 0. If not specified, it inherits the global --scale-down-unneeded-time setting.
+	//
+	// example:
+	//
+	// 10m
+	UnneededDuration *string `json:"unneeded_duration,omitempty" xml:"unneeded_duration,omitempty"`
+	// The low utilization threshold for regular nodes. Valid values: [0,1]. If not specified, it inherits the global --scale-down-utilization-threshold setting.
+	//
+	// example:
+	//
+	// 0.5
+	UtilizationThreshold *string `json:"utilization_threshold,omitempty" xml:"utilization_threshold,omitempty"`
+}
+
+func (s CreateClusterNodePoolRequestAutoScalingScalingConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateClusterNodePoolRequestAutoScalingScalingConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) GetGpuUtilizationThreshold() *string {
+	return s.GpuUtilizationThreshold
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) GetScaleDownEnabled() *bool {
+	return s.ScaleDownEnabled
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) GetUnneededDuration() *string {
+	return s.UnneededDuration
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) GetUtilizationThreshold() *string {
+	return s.UtilizationThreshold
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) SetGpuUtilizationThreshold(v string) *CreateClusterNodePoolRequestAutoScalingScalingConfig {
+	s.GpuUtilizationThreshold = &v
+	return s
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) SetScaleDownEnabled(v bool) *CreateClusterNodePoolRequestAutoScalingScalingConfig {
+	s.ScaleDownEnabled = &v
+	return s
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) SetUnneededDuration(v string) *CreateClusterNodePoolRequestAutoScalingScalingConfig {
+	s.UnneededDuration = &v
+	return s
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) SetUtilizationThreshold(v string) *CreateClusterNodePoolRequestAutoScalingScalingConfig {
+	s.UtilizationThreshold = &v
+	return s
+}
+
+func (s *CreateClusterNodePoolRequestAutoScalingScalingConfig) Validate() error {
 	return dara.Validate(s)
 }
 
 type CreateClusterNodePoolRequestEfloNodeGroup struct {
 	// Specifies whether to enable automatic addition for the Lingjun node pool.
 	AutoAttachEnabled *bool `json:"auto_attach_enabled,omitempty" xml:"auto_attach_enabled,omitempty"`
-	// The ID of the Lingjun cluster to be associated when creating the Lingjun node pool.
+	// The ID of the Lingjun cluster to be associated when creating a Lingjun node pool.
 	//
 	// example:
 	//
 	// i1169130516633730****
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The ID of the Lingjun group in the Lingjun cluster to be associated when creating the Lingjun node pool.
+	// The ID of the Lingjun group in the Lingjun cluster to be associated when creating a Lingjun node pool.
 	//
 	// example:
 	//
@@ -609,31 +730,31 @@ func (s *CreateClusterNodePoolRequestEfloNodeGroup) Validate() error {
 }
 
 type CreateClusterNodePoolRequestInterconnectConfig struct {
-	// **[Deprecated]*	- The network bandwidth of the edge-optimized node pool. Unit: Mbit/s.
+	// **[Deprecated]*	- The network bandwidth of the edge-enhanced node pool. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// null
 	Bandwidth *int64 `json:"bandwidth,omitempty" xml:"bandwidth,omitempty"`
-	// **[Deprecated]*	- The Cloud Connect Network (CCN) instance ID attached to the edge-optimized node pool.
+	// **[Deprecated]*	- The Cloud Connect Network (CCN) instance ID attached to the edge-enhanced node pool.
 	//
 	// example:
 	//
 	// null
 	CcnId *string `json:"ccn_id,omitempty" xml:"ccn_id,omitempty"`
-	// **[Deprecated]*	- The region of the CCN instance bound to the edge-optimized node pool.
+	// **[Deprecated]*	- The region of the CCN instance bound to the edge-enhanced node pool.
 	//
 	// example:
 	//
 	// null
 	CcnRegionId *string `json:"ccn_region_id,omitempty" xml:"ccn_region_id,omitempty"`
-	// **[Deprecated]*	- The Cloud Enterprise Network (CEN) instance ID attached to the edge-optimized node pool.
+	// **[Deprecated]*	- The Cloud Enterprise Network (CEN) instance ID attached to the edge-enhanced node pool.
 	//
 	// example:
 	//
 	// null
 	CenId *string `json:"cen_id,omitempty" xml:"cen_id,omitempty"`
-	// **[Deprecated]*	- The subscription duration of the edge-optimized node pool. Unit: months.
+	// **[Deprecated]*	- The subscription duration of the edge-enhanced node pool. Unit: months.
 	//
 	// example:
 	//
@@ -699,11 +820,11 @@ func (s *CreateClusterNodePoolRequestInterconnectConfig) Validate() error {
 }
 
 type CreateClusterNodePoolRequestKubernetesConfig struct {
-	// Specifies whether to install CloudMonitor on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the CloudMonitor console. Recommended. Valid values:
+	// Specifies whether to install CloudMonitor on ECS nodes. After installation, you can view the monitoring information of the created ECS instances in the CloudMonitor console. Enabling this feature is recommended. Valid values:
 	//
-	// - `true`: Installs CloudMonitor on the ECS node.
+	// - `true`: Installs CloudMonitor on ECS nodes.
 	//
-	// - `false`: Does not install CloudMonitor on the ECS node.
+	// - `false`: Does not install CloudMonitor on ECS nodes.
 	//
 	// Default value: `false`.
 	//
@@ -711,7 +832,7 @@ type CreateClusterNodePoolRequestKubernetesConfig struct {
 	//
 	// false
 	CmsEnabled *bool `json:"cms_enabled,omitempty" xml:"cms_enabled,omitempty"`
-	// The CPU management policy for the node. The following two policies are supported when the cluster version is 1.12.6 or later:
+	// The CPU management policy for nodes. The following two policies are supported when the cluster version is 1.12.6 or later:
 	//
 	// - `static`: Allows pods with specific resource characteristics on the node to have enhanced CPU affinity and exclusivity.
 	//
@@ -723,13 +844,13 @@ type CreateClusterNodePoolRequestKubernetesConfig struct {
 	//
 	// none
 	CpuPolicy *string `json:"cpu_policy,omitempty" xml:"cpu_policy,omitempty"`
-	// The node labels. Adds labels to the nodes in the Kubernetes cluster.
+	// The node labels. Adds labels to nodes in the Kubernetes cluster.
 	Labels []*Tag `json:"labels,omitempty" xml:"labels,omitempty" type:"Repeated"`
 	// The custom node name. After you customize the node name, the node name, ECS instance name, and ECS instance hostname are changed simultaneously.
 	//
-	// > For a Windows instance with a custom node name enabled, the hostname is fixed to the IP address, with hyphens (-) replacing dots (.) in the IP address, and without prefixes or suffixes.
+	// > For Windows instances with custom node names enabled, the hostname is fixed to the IP address, with hyphens (-) replacing dots (.) in the IP address, and does not include prefixes or suffixes.
 	//
-	// The node name consists of a prefix, the node IP address, and a suffix:
+	// The node name consists of three parts: prefix, node IP address, and suffix:
 	//
 	// - The total length is 2 to 64 characters. The node name must start and end with a lowercase letter or a digit.
 	//
@@ -739,7 +860,7 @@ type CreateClusterNodePoolRequestKubernetesConfig struct {
 	//
 	// - The node IP is the complete private IP address of the node.
 	//
-	// For example, if the node IP address is 192.XX.YY.55, the specified prefix is aliyun.com, and the suffix is test.
+	// For example, if the node IP address is 192.XX.YY.55, the specified prefix is aliyun.com, and the suffix is test:
 	//
 	// - If the node is a Linux node, the node name, ECS instance name, and ECS instance hostname are all aliyun.com192.XX.YY.55test.
 	//
@@ -749,7 +870,7 @@ type CreateClusterNodePoolRequestKubernetesConfig struct {
 	//
 	// aliyun.com192.XX.YY.55test
 	NodeNameMode *string `json:"node_name_mode,omitempty" xml:"node_name_mode,omitempty"`
-	// The pre-custom data of the instance. Before the node is added to the cluster, the specified pre-custom data script is run. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
+	// The instance pre-user data. Before a node is added to the cluster, the specified instance pre-user data script is executed. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
 	//
 	// example:
 	//
@@ -759,7 +880,7 @@ type CreateClusterNodePoolRequestKubernetesConfig struct {
 	//
 	// - containerd: Recommended. Supported by all cluster versions.
 	//
-	// - Sandboxed-Container.runv: Sandboxed container. Provides higher isolation. Supported by clusters of version 1.31 and earlier.
+	// - Sandboxed-Container.runv: Secure sandboxed containers that provide higher isolation. Supported by clusters of version 1.31 and earlier.
 	//
 	// - docker: Deprecated. Supported by clusters of version 1.22 and earlier.
 	//
@@ -777,7 +898,7 @@ type CreateClusterNodePoolRequestKubernetesConfig struct {
 	RuntimeVersion *string `json:"runtime_version,omitempty" xml:"runtime_version,omitempty"`
 	// The taint configuration.
 	Taints []*Taint `json:"taints,omitempty" xml:"taints,omitempty" type:"Repeated"`
-	// Specifies whether the node is unschedulable after scale-out.
+	// Specifies whether scaled-out nodes are unschedulable. Valid values:
 	//
 	// - true: Unschedulable.
 	//
@@ -787,7 +908,7 @@ type CreateClusterNodePoolRequestKubernetesConfig struct {
 	//
 	// true
 	Unschedulable *bool `json:"unschedulable,omitempty" xml:"unschedulable,omitempty"`
-	// The instance user data. After the node is added to the cluster, the specified instance user data script is run. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
+	// The instance user data. After a node is added to the cluster, the specified instance user data script is executed. For more information, see [User data scripts](https://help.aliyun.com/document_detail/49121.html).
 	//
 	// example:
 	//
@@ -916,9 +1037,9 @@ func (s *CreateClusterNodePoolRequestKubernetesConfig) Validate() error {
 }
 
 type CreateClusterNodePoolRequestManagement struct {
-	// Specifies whether to enable Elastic Compute Service (ECS) fault detection for node self-healing.
+	// Specifies whether to enable ECS fault detection for node self-healing.
 	AutoFaultDiagnosis *bool `json:"auto_fault_diagnosis,omitempty" xml:"auto_fault_diagnosis,omitempty"`
-	// Specifies whether to automatically repair nodes. This parameter takes effect only when enable is set to true. Valid values:
+	// Specifies whether to automatically repair nodes. This parameter takes effect only when `enable` is set to `true`. Valid values:
 	//
 	// - true: Automatically repairs nodes.
 	//
@@ -932,11 +1053,11 @@ type CreateClusterNodePoolRequestManagement struct {
 	AutoRepair *bool `json:"auto_repair,omitempty" xml:"auto_repair,omitempty"`
 	// The node auto-repair policy.
 	AutoRepairPolicy *CreateClusterNodePoolRequestManagementAutoRepairPolicy `json:"auto_repair_policy,omitempty" xml:"auto_repair_policy,omitempty" type:"Struct"`
-	// Specifies whether to automatically upgrade nodes. This parameter takes effect only when enable is set to true. Valid values:
+	// Specifies whether to automatically upgrade nodes. This parameter takes effect only when `enable` is set to `true`. Valid values:
 	//
-	// - true: Enables automatic upgrade.
+	// - true: Enables automatic upgrades.
 	//
-	// - false: Disables automatic upgrade.
+	// - false: Disables automatic upgrades.
 	//
 	// Default value: true.
 	//
@@ -946,7 +1067,7 @@ type CreateClusterNodePoolRequestManagement struct {
 	AutoUpgrade *bool `json:"auto_upgrade,omitempty" xml:"auto_upgrade,omitempty"`
 	// The automatic node upgrade policy.
 	AutoUpgradePolicy *CreateClusterNodePoolRequestManagementAutoUpgradePolicy `json:"auto_upgrade_policy,omitempty" xml:"auto_upgrade_policy,omitempty" type:"Struct"`
-	// Specifies whether to automatically repair Common Vulnerabilities and Exposures (CVE) vulnerabilities. This parameter takes effect only when enable is set to true. Valid values:
+	// Specifies whether to automatically repair Common Vulnerabilities and Exposures (CVE) vulnerabilities. This parameter takes effect only when `enable` is set to `true`. Valid values:
 	//
 	// - true: Allows automatic CVE repair.
 	//
@@ -966,7 +1087,7 @@ type CreateClusterNodePoolRequestManagement struct {
 	//
 	// - true: Enables the managed node pool feature.
 	//
-	// - false: Disables the managed node pool feature. Other related configurations take effect only when this parameter is set to true.
+	// - false: Does not enable the managed node pool feature. Other related configurations take effect only when this parameter is set to true.
 	//
 	// Default value: false.
 	//
@@ -976,9 +1097,9 @@ type CreateClusterNodePoolRequestManagement struct {
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use the auto_upgrade parameter at the upper level instead.
+	// **[Deprecated]*	- Use the `auto_upgrade` parameter at the upper level instead.
 	//
-	// The automatic upgrade configuration. This parameter takes effect only when enable is set to true.
+	// The automatic upgrade configuration. This parameter takes effect only when `enable` is set to `true`.
 	UpgradeConfig *CreateClusterNodePoolRequestManagementUpgradeConfig `json:"upgrade_config,omitempty" xml:"upgrade_config,omitempty" type:"Struct"`
 }
 
@@ -1105,7 +1226,7 @@ func (s *CreateClusterNodePoolRequestManagement) Validate() error {
 }
 
 type CreateClusterNodePoolRequestManagementAutoRepairPolicy struct {
-	// Specifies whether manual approval is required for node repair.
+	// Specifies whether manual approval is required for node repairs.
 	ApprovalRequired *bool `json:"approval_required,omitempty" xml:"approval_required,omitempty"`
 	// The ID of the auto-repair policy. If you do not specify this parameter or specify an empty string, no self-healing rule is bound.
 	//
@@ -1113,19 +1234,19 @@ type CreateClusterNodePoolRequestManagementAutoRepairPolicy struct {
 	//
 	// r-xxxxxxxxxx
 	AutoRepairPolicyId *string `json:"auto_repair_policy_id,omitempty" xml:"auto_repair_policy_id,omitempty"`
-	// The maximum number of parallel repairs. When a large number of abnormal nodes exist in the node pool, this parameter specifies the maximum number or percentage of nodes that can be repaired at the same time. You can specify a number (such as 5, valid values: 1 to 100000) or a percentage (such as 10%, valid values: 1% to 100%). Default value: 1.
+	// The maximum number of nodes that can be repaired in parallel. When a large number of abnormal nodes exist in the node pool, this parameter specifies the maximum number or percentage of nodes that can be repaired at the same time. You can specify a number (such as 5, valid values: 1 to 100000) or a percentage (such as 10%, valid values: 1% to 100%). Default value: 1.
 	//
 	// example:
 	//
 	// 5
 	MaxParallelRepairingNodes *string `json:"max_parallel_repairing_nodes,omitempty" xml:"max_parallel_repairing_nodes,omitempty"`
-	// The self-healing circuit breaker threshold. When the number or percentage of faulty nodes exceeds this threshold, self-healing enters the circuit breaker state and stops initiating new self-healing repair actions. You can specify a number (such as 10, valid values: 1 to 100000) or a percentage (such as 20%, valid values: 1% to 100%). Default value: 100%.
+	// The circuit breaker condition for self-healing. When the number or percentage of faulty nodes exceeds this threshold, self-healing enters the circuit breaker state and stops initiating new self-healing repair actions. You can specify a number (such as 10, valid values: 1 to 100000) or a percentage (such as 20%, valid values: 1% to 100%). Default value: 100%.
 	//
 	// example:
 	//
 	// 20%
 	MaxUnhealthyNodesThreshold *string `json:"max_unhealthy_nodes_threshold,omitempty" xml:"max_unhealthy_nodes_threshold,omitempty"`
-	// Specifies whether to allow node restarts. This parameter takes effect only when auto_repair is set to true. Valid values:
+	// Specifies whether to allow node restarts. This parameter takes effect only when `auto_repair` is set to `true`. Valid values:
 	//
 	// - true: Allows node restarts.
 	//
@@ -1197,7 +1318,7 @@ func (s *CreateClusterNodePoolRequestManagementAutoRepairPolicy) Validate() erro
 }
 
 type CreateClusterNodePoolRequestManagementAutoUpgradePolicy struct {
-	// Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
+	// Specifies whether to allow automatic kubelet upgrades. This parameter takes effect only when `auto_upgrade` is set to `true`. Valid values:
 	//
 	// - true: Allows automatic kubelet upgrades.
 	//
@@ -1209,7 +1330,7 @@ type CreateClusterNodePoolRequestManagementAutoUpgradePolicy struct {
 	//
 	// true
 	AutoUpgradeKubelet *bool `json:"auto_upgrade_kubelet,omitempty" xml:"auto_upgrade_kubelet,omitempty"`
-	// Specifies whether to allow automatic operating system upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
+	// Specifies whether to allow automatic operating system upgrades. This parameter takes effect only when `auto_upgrade` is set to `true`. Valid values:
 	//
 	// - true: Allows automatic operating system upgrades.
 	//
@@ -1221,7 +1342,7 @@ type CreateClusterNodePoolRequestManagementAutoUpgradePolicy struct {
 	//
 	// false
 	AutoUpgradeOs *bool `json:"auto_upgrade_os,omitempty" xml:"auto_upgrade_os,omitempty"`
-	// Specifies whether to allow automatic runtime upgrades. This parameter takes effect only when auto_upgrade is set to true. Valid values:
+	// Specifies whether to allow automatic runtime upgrades. This parameter takes effect only when `auto_upgrade` is set to `true`. Valid values:
 	//
 	// - true: Allows automatic runtime upgrades.
 	//
@@ -1275,15 +1396,15 @@ func (s *CreateClusterNodePoolRequestManagementAutoUpgradePolicy) Validate() err
 }
 
 type CreateClusterNodePoolRequestManagementAutoVulFixPolicy struct {
-	// The packages to be excluded during vulnerability repair.
+	// The packages to exclude during vulnerability repair.
 	//
-	// Default value: kernel.
+	// Default value: `kernel`.
 	//
 	// example:
 	//
 	// kernel
 	ExcludePackages *string `json:"exclude_packages,omitempty" xml:"exclude_packages,omitempty"`
-	// Specifies whether to allow node restarts. This parameter takes effect only when auto_vul_fix is set to true. Valid values:
+	// Specifies whether to allow node restarts. This parameter takes effect only when `auto_vul_fix` is set to `true`. Valid values:
 	//
 	// - true: Allows node restarts.
 	//
@@ -1295,7 +1416,7 @@ type CreateClusterNodePoolRequestManagementAutoVulFixPolicy struct {
 	//
 	// false
 	RestartNode *bool `json:"restart_node,omitempty" xml:"restart_node,omitempty"`
-	// The vulnerability levels that are allowed for automatic repair. Separate multiple levels with commas (,). Example: asap,later. Valid values:
+	// The vulnerability levels that are allowed for automatic repair, separated by commas. Example: `asap,later`. Valid values:
 	//
 	// - asap: High.
 	//
@@ -1353,13 +1474,13 @@ func (s *CreateClusterNodePoolRequestManagementAutoVulFixPolicy) Validate() erro
 type CreateClusterNodePoolRequestManagementUpgradeConfig struct {
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use the auto_upgrade parameter at the upper level instead.
+	// **[Deprecated]*	- Use the `auto_upgrade` parameter at the upper level instead.
 	//
-	// Specifies whether to enable automatic upgrade. Valid values:
+	// Specifies whether to enable automatic upgrades. Valid values:
 	//
-	// - true: Enables automatic upgrade.
+	// - true: Enables automatic upgrades.
 	//
-	// - false: Disables automatic upgrade.
+	// - false: Disables automatic upgrades.
 	//
 	// example:
 	//
@@ -1375,19 +1496,19 @@ type CreateClusterNodePoolRequestManagementUpgradeConfig struct {
 	//
 	// 1
 	MaxUnavailable *int64 `json:"max_unavailable,omitempty" xml:"max_unavailable,omitempty"`
-	// The number of extra nodes. This parameter and surge_percentage are mutually exclusive.
+	// The number of extra nodes. This parameter and `surge_percentage` are mutually exclusive.
 	//
-	// Nodes become unavailable during an upgrade. You can create extra nodes to compensate for the cluster load.
+	// Nodes become unavailable during upgrades. You can create extra nodes to compensate for the cluster load.
 	//
-	// > Ensure that the number of extra nodes does not exceed the current number of nodes.
+	// > The number of extra nodes should not exceed the current number of nodes.
 	//
 	// example:
 	//
 	// 0
 	Surge *int64 `json:"surge,omitempty" xml:"surge,omitempty"`
-	// The percentage of extra nodes. This parameter and surge are mutually exclusive.
+	// The percentage of extra nodes. This parameter and `surge` are mutually exclusive.
 	//
-	// Number of extra nodes = Percentage of extra nodes × Total number of nodes. For example, if the percentage of extra nodes is set to 50% and the total number of nodes is 6, the number of extra nodes generated is 50% × 6 = 3.
+	// Number of extra nodes = Percentage of extra nodes × Number of nodes. For example, if the percentage of extra nodes is set to 50% and the number of existing nodes is 6, the number of extra nodes generated is 50% × 6 = 3.
 	//
 	// example:
 	//
@@ -1649,7 +1770,7 @@ func (s *CreateClusterNodePoolRequestNodeConfig) Validate() error {
 type CreateClusterNodePoolRequestNodeConfigNodeOsConfig struct {
 	// The transparent huge page configuration.
 	Hugepage *Hugepage `json:"hugepage,omitempty" xml:"hugepage,omitempty"`
-	// The sysctl kernel parameter settings. Only specific kernel parameters are supported, and the cluster version must be 1.28 or later.
+	// The sysctl kernel parameter settings. Only some kernel parameters are supported, and the cluster version must be 1.28 or later.
 	//
 	// example:
 	//
@@ -1703,15 +1824,15 @@ type CreateClusterNodePoolRequestNodepoolInfo struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The ID of the resource group to which the node pool belongs. Instances created by the node pool belong to this resource group.
 	//
-	// A resource can belong to only one resource group. You can map resource groups to concepts such as projects, applications, or organizations based on different business scenarios.
+	// A resource can belong to only one resource group. You can map resource groups to concepts such as projects, applications, or organizations based on your business scenarios.
 	//
 	// example:
 	//
 	// rg-acfmyvw3wjmb****
 	ResourceGroupId *string `json:"resource_group_id,omitempty" xml:"resource_group_id,omitempty"`
-	// The type of the node pool. Valid values:
+	// The node pool type. Valid values:
 	//
-	// - `ess`: standard node pool (includes managed features and elastic scaling).
+	// - `ess`: standard node pool (includes managed and elastic scaling features).
 	//
 	// - `edge`: edge node pool.
 	//
@@ -1765,7 +1886,7 @@ func (s *CreateClusterNodePoolRequestNodepoolInfo) Validate() error {
 }
 
 type CreateClusterNodePoolRequestScalingGroup struct {
-	// Specifies whether to enable auto-renewal for nodes in the node pool. This parameter takes effect only when instance_charge_type is set to `PrePaid`. Valid values:
+	// Specifies whether to enable auto-renewal for nodes in the node pool. This parameter takes effect only when `instance_charge_type` is set to `PrePaid`. Valid values:
 	//
 	// - `true`: enables auto-renewal.
 	//
@@ -1777,7 +1898,7 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// true
 	AutoRenew *bool `json:"auto_renew,omitempty" xml:"auto_renew,omitempty"`
-	// The auto-renewal period. Valid values:
+	// The auto-renewal duration for a single auto-renewal. Valid values:
 	//
 	// - If PeriodUnit is set to Week: 1, 2, and 3.
 	//
@@ -1791,17 +1912,17 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	AutoRenewPeriod *int64 `json:"auto_renew_period,omitempty" xml:"auto_renew_period,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use the security_hardening_os parameter instead.
+	// **[Deprecated]*	- Use the `security_hardening_os` parameter instead.
 	//
 	// example:
 	//
 	// null
 	CisEnabled *bool `json:"cis_enabled,omitempty" xml:"cis_enabled,omitempty"`
-	// Specifies whether to allow the system to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the `multi_az_policy` parameter is set to `COST_OPTIMIZED` and sufficient spot instances cannot be created due to price, inventory, or other reasons. Valid values:
+	// Specifies whether to allow the system to automatically attempt to create pay-as-you-spot instances to meet the required number of ECS instances when the `multi_az_policy` parameter is set to `COST_OPTIMIZED` and sufficient preemptible instances cannot be created due to price, inventory, or other reasons. Valid values:
 	//
-	// - `true`: allows the system to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances.
+	// - `true`: allows the system to automatically attempt to create pay-as-you-spot instances to meet the required number of ECS instances.
 	//
-	// - `false`: does not allow the system to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances.
+	// - `false`: does not allow the system to automatically attempt to create pay-as-you-spot instances to meet the required number of ECS instances.
 	//
 	// example:
 	//
@@ -1809,9 +1930,9 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	CompensateWithOnDemand *bool `json:"compensate_with_on_demand,omitempty" xml:"compensate_with_on_demand,omitempty"`
 	// The CPU-related configuration options.
 	CpuOptions *CreateClusterNodePoolRequestScalingGroupCpuOptions `json:"cpu_options,omitempty" xml:"cpu_options,omitempty" type:"Struct"`
-	// The data cloud disk configuration for nodes in the node pool.
+	// The data cloud disk configuration of nodes in the node pool.
 	DataDisks []*DataDisk `json:"data_disks,omitempty" xml:"data_disks,omitempty" type:"Repeated"`
-	// The deployment set ID. You can use a deployment set to distribute the ECS instances created by the node pool across different physical servers to ensure high availability and underlying disaster recovery capabilities for your business. When you create ECS instances in a deployment set, the system starts the ECS instances in the specified region in a distributed manner based on the predefined deployment policy.
+	// The ID of the deployment set. You can use a deployment set to distribute the ECS instances created by the node pool across different physical servers to ensure high availability and underlying disaster recovery capabilities for your business. When you create ECS instances in a deployment set, the system starts the ECS instances in the specified region in a distributed manner based on the preset deployment policy.
 	//
 	//
 	// 	Notice: After you select a deployment set, the maximum number of nodes in the node pool is limited. By default, a deployment set supports a maximum of 20 × the number of zones. The number of zones is determined by the vSwitches. Proceed with caution and ensure that the quota in the deployment set is sufficient to prevent node creation failures.
@@ -1820,27 +1941,31 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// ds-bp1d19mmbsv3jf6xxxxx
 	DeploymentsetId *string `json:"deploymentset_id,omitempty" xml:"deploymentset_id,omitempty"`
-	// The expected number of nodes in the node pool. This is the total number of nodes that the node pool should maintain. Configure at least two nodes to ensure the normal operation of cluster components. You can scale out or scale in the node pool by adjusting the expected number of nodes. If you do not need to create nodes, set this parameter to 0 and manually increase the number of nodes later.
+	// The expected number of nodes in the node pool.
+	//
+	// The total number of nodes that the node pool should maintain. Configure at least two nodes to ensure the normal operation of cluster components. You can scale out or scale in the node pool by adjusting the expected number of nodes.
+	//
+	// If you do not need to create nodes, set this parameter to 0 and manually increase the number of nodes later.
 	//
 	// example:
 	//
 	// 0
 	DesiredSize *int64 `json:"desired_size,omitempty" xml:"desired_size,omitempty"`
-	// The block device initialization configurations.
+	// The block device initialization configuration.
 	DiskInit []*DiskInit `json:"disk_init,omitempty" xml:"disk_init,omitempty" type:"Repeated"`
-	// Specifies whether to enable the high-density cloud disk mode. This mode is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the maximum number of high-density cloud disks supported by the instance type.
+	// Specifies whether to enable the high-density cloud disk mode. This parameter is supported only when the node pool uses instance types. After this mode is enabled, the total number of system cloud disks and data cloud disks does not exceed the number of high-density cloud disks supported by the instance type.
 	//
 	// example:
 	//
 	// false
 	EnableHighDensityMode *bool `json:"enable_high_density_mode,omitempty" xml:"enable_high_density_mode,omitempty"`
-	// The ID of the custom image. By default, the system-provided image is used.
+	// The custom image ID. By default, the system-provided image is used.
 	//
 	// example:
 	//
 	// aliyun_2_1903_x64_20G_alibase_20200529.vhd
 	ImageId *string `json:"image_id,omitempty" xml:"image_id,omitempty"`
-	// The type of the operating system image. We recommend that you use this field to specify the operating system for nodes. Valid values:
+	// The operating system image type. Valid values:
 	//
 	// - `AliyunLinux`: Alinux2 image.
 	//
@@ -1856,7 +1981,7 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// - `Windows`: Windows image.
 	//
-	// - `WindowsCore`: Windows Core image.
+	// - `WindowsCore`: WindowsCore image.
 	//
 	// - `ContainerOS`: container-optimized image.
 	//
@@ -1884,11 +2009,11 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// PostPaid
 	InstanceChargeType *string `json:"instance_charge_type,omitempty" xml:"instance_charge_type,omitempty"`
-	// The access configurations for ECS instance metadata.
+	// The ECS instance metadata access configuration.
 	InstanceMetadataOptions *InstanceMetadataOptions `json:"instance_metadata_options,omitempty" xml:"instance_metadata_options,omitempty"`
 	// The instance property configurations.
 	InstancePatterns []*InstancePatterns `json:"instance_patterns,omitempty" xml:"instance_patterns,omitempty" type:"Repeated"`
-	// The list of instance types for nodes in the node pool. When the node pool scales out nodes, it selects an instance type that meets the requirements from the specified list to create instances.
+	// The list of instance types for nodes in the node pool. When the node pool scales out, it selects an instance type that meets the requirements from the specified list to create instances.
 	//
 	// Valid values: 1 to 10.
 	//
@@ -1906,21 +2031,21 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// PayByTraffic
 	InternetChargeType *string `json:"internet_charge_type,omitempty" xml:"internet_charge_type,omitempty"`
-	// The maximum outbound bandwidth for the public IP address. Unit: Mbit/s. Valid values: 1 to 100.
+	// The maximum outbound bandwidth of the public IP address. Unit: Mbit/s. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 5
 	InternetMaxBandwidthOut *int64 `json:"internet_max_bandwidth_out,omitempty" xml:"internet_max_bandwidth_out,omitempty"`
-	// The name of the key pair for passwordless logon. This parameter and login_password are mutually exclusive.
+	// The name of the key pair used for password-free logon. You must specify either this parameter or `login_password`.
 	//
-	// > If the node pool uses the ContainerOS operating system, only key_pair is supported.
+	// > If the node pool uses the ContainerOS operating system, only `key_pair` is supported.
 	//
 	// example:
 	//
 	// np-key-name
 	KeyPair *string `json:"key_pair,omitempty" xml:"key_pair,omitempty"`
-	// Specifies whether to log on to the created ECS instances as a non-root user. Valid values:
+	// Specifies whether to log on to the scaled-out ECS instances as a non-root user.
 	//
 	//
 	//
@@ -1932,7 +2057,7 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// true
 	LoginAsNonRoot *bool `json:"login_as_non_root,omitempty" xml:"login_as_non_root,omitempty"`
-	// The SSH logon password. This parameter and key_pair are mutually exclusive. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
+	// The SSH logon password. You must specify either this parameter or `key_pair`. The password must be 8 to 30 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
 	//
 	// example:
 	//
@@ -1940,13 +2065,13 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	LoginPassword *string `json:"login_password,omitempty" xml:"login_password,omitempty"`
 	// The scaling policy for ECS instances in a multi-zone scaling group. Valid values:
 	//
-	// - `PRIORITY`: scales ECS instances based on the vSwitches that you specify in the VSwitchIds.N parameter. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
+	// - `PRIORITY`: Scales ECS instances based on the vSwitches (VSwitchIds.N) that you specify. If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
 	//
-	// - `COST_OPTIMIZED`: attempts to create ECS instances in ascending order of vCPU unit price. If the scaling configuration specifies multiple instance types that use the spot billing method, the system preferentially creates spot instances. You can use the `CompensateWithOnDemand` parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory or other reasons.
+	// - `COST_OPTIMIZED`: Attempts to create instances in ascending order of vCPU unit price. If the scaling configuration specifies multiple instance types that use the spot billing method, the system preferentially creates spot instances. You can use the `CompensateWithOnDemand` parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to insufficient inventory or other reasons.
 	//
-	//   > The `COST_OPTIMIZED` value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+	//   > `COST_OPTIMIZED` takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
 	//
-	// - `BALANCE`: evenly allocates ECS instances across the zones specified in the scaling group. If the distribution becomes unbalanced due to insufficient inventory or other reasons, you can call the [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html) API operation to rebalance the resources.
+	// - `BALANCE`: Evenly allocates ECS instances across the multiple zones specified for the scaling group. If the distribution of instances across zones becomes unbalanced due to insufficient inventory or other reasons, you can call the [RebalanceInstances](https://help.aliyun.com/document_detail/71516.html) API operation to rebalance the resources.
 	//
 	// Default value: `PRIORITY`.
 	//
@@ -1954,33 +2079,35 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// COST_OPTIMIZED
 	MultiAzPolicy *string `json:"multi_az_policy,omitempty" xml:"multi_az_policy,omitempty"`
-	// The minimum number of pay-as-you-go instances required by the scaling group. Valid values: [0,1000\\]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
+	// The minimum number of pay-as-you-go instances required by the scaling group. Valid values: [0,1000\]. If the number of pay-as-you-go instances is less than this value, the system preferentially creates pay-as-you-go instances.
 	//
 	// example:
 	//
 	// 0
 	OnDemandBaseCapacity *int64 `json:"on_demand_base_capacity,omitempty" xml:"on_demand_base_capacity,omitempty"`
-	// The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by the `on_demand_base_capacity` parameter. Valid values: [0,100\\].
+	// The percentage of pay-as-you-go instances among the extra instances after the scaling group meets the minimum number of pay-as-you-go instances specified by the `on_demand_base_capacity` parameter. Valid values: [0,100\].
 	//
 	// example:
 	//
 	// 20
 	OnDemandPercentageAboveBaseCapacity *int64 `json:"on_demand_percentage_above_base_capacity,omitempty" xml:"on_demand_percentage_above_base_capacity,omitempty"`
-	// The subscription period of nodes in the node pool. This parameter takes effect and is required only when instance_charge_type is set to `PrePaid`.
+	// The subscription duration of nodes in the node pool. This parameter takes effect and is required only when `instance_charge_type` is set to `PrePaid`.
 	//
-	// - If period_unit is set to `Week`, valid values of period are 1, 2, 3, and 4.
+	// - If `period_unit` is set to `Week`, valid values of `period` are 1, 2, 3, and 4.
 	//
-	// - If period_unit is set to `Month`, valid values of period are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+	// - If `period_unit` is set to `Month`, valid values of `period` are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
 	//
 	// example:
 	//
 	// 1
 	Period *int64 `json:"period,omitempty" xml:"period,omitempty"`
-	// The billing cycle unit of nodes in the node pool. This parameter takes effect and is required only when `instance_charge_type` is set to `PrePaid`.
+	// The billing cycle of nodes in the node pool. This parameter takes effect and is required only when `instance_charge_type` is set to `PrePaid`.
 	//
-	// - `Month`: month.
+	// Valid values:
 	//
-	// - `Week`: week.
+	// - `Month`: uses the month as the time unit.
+	//
+	// - `Week`: uses the week as the time unit.
 	//
 	// Default value: `Month`.
 	//
@@ -2008,13 +2135,13 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// null
 	Platform *string `json:"platform,omitempty" xml:"platform,omitempty"`
-	// The private pool configurations.
+	// The private node pool configurations.
 	PrivatePoolOptions *CreateClusterNodePoolRequestScalingGroupPrivatePoolOptions `json:"private_pool_options,omitempty" xml:"private_pool_options,omitempty" type:"Struct"`
 	// The name of the worker RAM role.
 	//
-	// 	- If this parameter is left empty, the system uses the default worker RAM role created for the cluster.
+	// 	- If this parameter is left empty, the system uses the worker RAM role that is created by default for the cluster.
 	//
-	// 	- If this parameter is specified, the RAM role must be a **normal service role**, and its **trusted service*	- must be set to **ECS**. For more information, see [Create a normal service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default worker RAM role created for the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
+	// 	- If this parameter is not empty, the specified RAM role must be a **regular service role**, and its **trusted service*	- must be configured as **Elastic Compute Service**. For more information, see [Create a regular service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the worker RAM role that is created by default for the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
 	//
 	// 	Notice: This parameter is supported only by ACK managed clusters of version 1.22 and later.
 	//
@@ -2022,19 +2149,19 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// example-role
 	RamRoleName *string `json:"ram_role_name,omitempty" xml:"ram_role_name,omitempty"`
-	// The list of RDS instances.
+	// The list of ApsaraDB RDS instances.
 	RdsInstances []*string `json:"rds_instances,omitempty" xml:"rds_instances,omitempty" type:"Repeated"`
-	// The resource pool and resource pool policy used when creating instances. Take note of the following items when you configure this parameter:
+	// The resource pool and resource pool policy used when you create instances. Take note of the following items when you configure this parameter:
 	//
 	// This parameter takes effect only when you create pay-as-you-go instances.
 	//
-	// This parameter cannot be configured at the same time as private_pool_options.match_criteria and private_pool_options.id.
+	// This parameter cannot be configured at the same time as the private_pool_options.match_criteria and private_pool_options.id parameters.
 	ResourcePoolOptions *CreateClusterNodePoolRequestScalingGroupResourcePoolOptions `json:"resource_pool_options,omitempty" xml:"resource_pool_options,omitempty" type:"Struct"`
-	// The scaling group mode. Valid values:
+	// The scaling mode of the scaling group. Valid values:
 	//
-	// - `release`: the standard mode. The system scales the group by creating and releasing ECS instances based on the requested resource usage.
+	// - `release`: the standard mode. The system scales instances by creating and releasing ECS instances based on the requested resources.
 	//
-	// - `recycle`: the fast mode. The system scales the group by creating, stopping, and starting instances to improve the speed of subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources, except for instances with local disks.
+	// - `recycle`: the swift mode. The system scales instances by creating, stopping, and starting ECS instances to improve the speed of subsequent scaling operations. When an instance is stopped, you are not charged for compute resources, but you are still charged for storage resources. This does not apply to instances with local disks.
 	//
 	// Default value: `release`.
 	//
@@ -2044,13 +2171,13 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	ScalingPolicy *string `json:"scaling_policy,omitempty" xml:"scaling_policy,omitempty"`
 	// Deprecated
 	//
-	// The security group ID of the node pool. Specify either this parameter or `security_group_ids`. We recommend that you use `security_group_ids`.
+	// The ID of the security group for the node pool. You can specify this parameter or the `security_group_ids` parameter. We recommend that you use the `security_group_ids` parameter.
 	//
 	// example:
 	//
 	// sg-wz9a8g2mt6x5llu0****
 	SecurityGroupId *string `json:"security_group_id,omitempty" xml:"security_group_id,omitempty"`
-	// The list of security group IDs. This parameter and security_group_id are mutually exclusive. We recommend that you use security_group_ids. If both security_group_id and security_group_ids are specified, security_group_ids takes precedence.
+	// The list of security group IDs. Specify either `security_group_id` or `security_group_ids`. Use `security_group_ids`. If both are specified, `security_group_ids` takes precedence.
 	SecurityGroupIds []*string `json:"security_group_ids,omitempty" xml:"security_group_ids,omitempty" type:"Repeated"`
 	// Specifies whether to enable Alibaba Cloud OS security hardening. Valid values:
 	//
@@ -2064,19 +2191,19 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// false
 	SecurityHardeningOs *bool `json:"security_hardening_os,omitempty" xml:"security_hardening_os,omitempty"`
-	// Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides classified protection compliance baseline check standards and scanning programs for Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.
+	// Specifies whether to enable MLPS 2.0 security hardening. You can enable this feature for nodes only when the system image is Alibaba Cloud Linux 2 or Alibaba Cloud Linux 3. Alibaba Cloud provides baseline check standards and scanning programs for classified protection compliance for Alibaba Cloud Linux 2 and Alibaba Cloud Linux 3 MLPS 2.0 Level 3 images.
 	//
 	// example:
 	//
 	// false
 	SocEnabled *bool `json:"soc_enabled,omitempty" xml:"soc_enabled,omitempty"`
-	// The number of available instance types specified. The scaling group evenly creates spot instances across the specified instance types with the lowest costs. Valid values: [1,10\\].
+	// The number of available instance types. The scaling group creates spot instances evenly across the instance types with the lowest costs. Valid values: [1,10\].
 	//
 	// example:
 	//
 	// 5
 	SpotInstancePools *int64 `json:"spot_instance_pools,omitempty" xml:"spot_instance_pools,omitempty"`
-	// Specifies whether to enable spot instance replenishment. After this feature is enabled, when the system sends a message that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
+	// Specifies whether to enable spot instance replenishment. After this feature is enabled, when the system sends a message that a spot instance is to be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed. Valid values:
 	//
 	// - `true`: enables spot instance replenishment.
 	//
@@ -2086,15 +2213,15 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// false
 	SpotInstanceRemedy *bool `json:"spot_instance_remedy,omitempty" xml:"spot_instance_remedy,omitempty"`
-	// The market price range configuration for a single spot instance of the current instance type.
+	// The market price range configuration for a single spot instance type.
 	SpotPriceLimit []*CreateClusterNodePoolRequestScalingGroupSpotPriceLimit `json:"spot_price_limit,omitempty" xml:"spot_price_limit,omitempty" type:"Repeated"`
-	// The type of spot instance. Valid values:
+	// The bidding policy for spot instances. Valid values:
 	//
 	// - `NoSpot`: non-spot instance.
 	//
 	// - `SpotWithPriceLimit`: sets a maximum price for the spot instance.
 	//
-	// - `SpotAsPriceGo`: uses the system automatic bidding and follows the actual market price.
+	// - `SpotAsPriceGo`: uses the system automatic bidding, which follows the actual market price.
 	//
 	// For more information, see [Spot instances](https://help.aliyun.com/document_detail/165053.html).
 	//
@@ -2102,21 +2229,21 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// NoSpot
 	SpotStrategy *string `json:"spot_strategy,omitempty" xml:"spot_strategy,omitempty"`
-	// Specifies whether to enable burst (performance burst) for the system cloud disk. Valid values:
+	// Specifies whether to enable performance burst for the system cloud disk. Valid values:
 	//
-	// - true: yes.
+	// - true: enables performance burst.
 	//
-	// - false: no.
+	// - false: disables performance burst.
 	//
-	// This parameter is supported only when system_disk_category is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+	// This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// true
 	SystemDiskBurstingEnabled *bool `json:"system_disk_bursting_enabled,omitempty" xml:"system_disk_bursting_enabled,omitempty"`
-	// The multiple types of the system cloud disk. If a high-priority disk type is unavailable, the system automatically tries the next priority disk type to create the system cloud disk.
+	// The multiple system cloud disk types. If a high-priority disk type is unavailable, the system automatically tries the next priority disk type to create the system cloud disk.
 	SystemDiskCategories []*string `json:"system_disk_categories,omitempty" xml:"system_disk_categories,omitempty" type:"Repeated"`
-	// The type of the system cloud disk. Valid values:
+	// The system cloud disk type of nodes. Valid values:
 	//
 	// - `cloud_efficiency`: ultra disk.
 	//
@@ -2156,7 +2283,9 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	SystemDiskKmsKeyId *string `json:"system_disk_kms_key_id,omitempty" xml:"system_disk_kms_key_id,omitempty"`
-	// The performance level of the system cloud disk. This parameter takes effect only for ESSDs. The performance level is related to the disk size. For more information, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+	// The performance level of the system cloud disk for nodes. This parameter takes effect only for ESSDs. The performance level varies with the disk size. For more information, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
+	//
+	// Valid values:
 	//
 	// - PL0: medium concurrent I/O performance and relatively stable read/write latency.
 	//
@@ -2164,23 +2293,23 @@ type CreateClusterNodePoolRequestScalingGroup struct {
 	//
 	// - PL2: high concurrent I/O performance and stable read/write latency.
 	//
-	// - PL3: extremely high concurrent I/O performance and highly stable read/write latency.
+	// - PL3: ultra-high concurrent I/O performance and extremely stable read/write latency.
 	//
 	// example:
 	//
 	// PL1
 	SystemDiskPerformanceLevel *string `json:"system_disk_performance_level,omitempty" xml:"system_disk_performance_level,omitempty"`
-	// The provisioned read/write IOPS for the system cloud disk.
+	// The provisioned read/write IOPS of the system cloud disk.
 	//
-	// Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50000}.
+	// Valid values: 0 to min{50,000, 1000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50,000}.
 	//
-	// This parameter is supported only when system_disk_category is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+	// This parameter is supported only when `system_disk_category` is set to `cloud_auto`. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// 1000
 	SystemDiskProvisionedIops *int64 `json:"system_disk_provisioned_iops,omitempty" xml:"system_disk_provisioned_iops,omitempty"`
-	// The size of the system cloud disk. Unit: GiB.
+	// The system cloud disk size of nodes. Unit: GiB.
 	//
 	// Valid values: 20 to 2048.
 	//
@@ -2752,11 +2881,7 @@ func (s *CreateClusterNodePoolRequestScalingGroup) Validate() error {
 }
 
 type CreateClusterNodePoolRequestScalingGroupCpuOptions struct {
-	// Specifies whether to enable nested virtualization. Valid values:
-	//
-	// - `disabled`: disables nested virtualization.
-	//
-	// - `enabled`: enables nested virtualization.
+	// Specifies whether to enable nested virtualization. Valid values: disabled: disables nested virtualization. enabled: enables nested virtualization.
 	//
 	// example:
 	//
@@ -2786,19 +2911,19 @@ func (s *CreateClusterNodePoolRequestScalingGroupCpuOptions) Validate() error {
 }
 
 type CreateClusterNodePoolRequestScalingGroupPrivatePoolOptions struct {
-	// The private pool ID, which is the ID of the elasticity assurance or capacity reservation. When `match_criteria` is set to `Target`, you must specify the private pool ID.
+	// The ID of the private node pool. When the `match_criteria` parameter is set to `Target`, you must specify the ID of the private pool.
 	//
 	// example:
 	//
 	// eap-bp67acfmxazb4****
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The private pool capacity option for instance startup. After an elasticity assurance or capacity reservation takes effect, a private pool is generated for you to select when you start instances. Valid values:
+	// The type of the private node pool and the private pool capacity option for instance startup. After an elasticity assurance or a capacity reservation takes effect, private pool capacity is generated for you to select when you start instances. Valid values:
 	//
-	// - `Open`: the open mode. The system automatically matches an open private pool. If no eligible private pool is available, the system uses the public pool to start the instances.
+	// - `Open`: the open mode. The system automatically matches the capacity of an open private pool. If no eligible private pool capacity is available, the system uses public pool resources to start the instances.
 	//
-	// - `Target`: the targeted mode. The system uses the specified private pool to start the instances. If the specified private pool is unavailable, the instances fail to start.
+	// - `Target`: the specified mode. The system uses the capacity of the specified private pool to start the instances. If the capacity of the specified private pool is unavailable, the instances fail to be started.
 	//
-	// - `None`: the no-private-pool mode. The system does not use a private pool to start the instances.
+	// - `None`: the no-use mode. The system does not use private pool capacity to start the instances.
 	//
 	// example:
 	//
@@ -2837,15 +2962,15 @@ func (s *CreateClusterNodePoolRequestScalingGroupPrivatePoolOptions) Validate() 
 }
 
 type CreateClusterNodePoolRequestScalingGroupResourcePoolOptions struct {
-	// The list of private pool IDs, which are the IDs of elasticity assurances or capacity reservations. You can only specify private pool IDs in Target mode. Valid values of N: 1 to 20.
+	// The list of private pool IDs, which are the IDs of elasticity assurances or capacity reservations. You can specify only the IDs of private pools in Target mode for this parameter. Valid values of N: 1 to 20.
 	PrivatePoolIds []*string `json:"private_pool_ids,omitempty" xml:"private_pool_ids,omitempty" type:"Repeated"`
-	// The resource pool policy used when creating instances. Resource pools include private pools generated after elasticity assurances or capacity reservations take effect, as well as the public pool. Valid values:
+	// The resource pool policy used when you create instances. Resource pools include private pools generated after an elasticity assurance or a capacity reservation takes effect, as well as public pools. You can select a resource pool when you start instances. Valid values:
 	//
-	// - `PrivatePoolFirst`: prioritizes private pools. If you select this policy and specify resouce_pool_options.private_pool_ids, the system preferentially uses the specified private pools. If no private pool is specified or the specified private pools have insufficient capacity, the system automatically matches an open private pool. If no eligible private pool is available, the system uses the public pool to create instances.
+	// PrivatePoolFirst: prioritizes private pools. If you select this policy and specify the resouce_pool_options.private_pool_ids parameter, the system preferentially uses the specified private pools. If no private pool is specified or the specified private pools have insufficient capacity, the system automatically matches the capacity of an open private pool. If no eligible private pool is available, the system uses the public pool to create instances.
 	//
-	// - `PrivatePoolOnly`: uses only private pools. If you select this policy, you must specify resouce_pool_options.private_pool_ids. If the specified private pools have insufficient capacity, the instances fail to start.
+	// PrivatePoolOnly: uses only private pools. If you select this policy, you must specify the resouce_pool_options.private_pool_ids parameter. If the specified private pools have insufficient capacity, the instances fail to be started.
 	//
-	// - `None`: does not use a resource pool policy.
+	// None: does not use a resource pool policy.
 	//
 	// Default value: None.
 	//
@@ -2886,7 +3011,7 @@ func (s *CreateClusterNodePoolRequestScalingGroupResourcePoolOptions) Validate()
 }
 
 type CreateClusterNodePoolRequestScalingGroupSpotPriceLimit struct {
-	// The instance type of the spot instance.
+	// The spot instance type.
 	//
 	// example:
 	//
@@ -2982,7 +3107,7 @@ func (s *CreateClusterNodePoolRequestScalingGroupTags) Validate() error {
 }
 
 type CreateClusterNodePoolRequestTeeConfig struct {
-	// Specifies whether to enable confidential computing for the cluster.
+	// Specifies whether to enable confidential computing for the cluster. Valid values:
 	//
 	// - true: Enables confidential computing.
 	//
