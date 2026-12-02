@@ -20,13 +20,13 @@ type iAuthorizeFileUploadRequest interface {
 }
 
 type AuthorizeFileUploadRequest struct {
-	// The source of the agent or client that initiates the call, such as codex, cursor, or openapi. The maximum length is 32 characters. This parameter is used only for statistics and does not participate in authentication, throttling, quota management, or billing.
+	// The source of the agent or client that initiates the call, such as codex, cursor, or openapi. The maximum length is 32 characters. This parameter is used only for statistics and does not participate in authentication, throttling, quotas, or billing.
 	//
 	// example:
 	//
 	// codex
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
-	// The number of OSS PostObject direct upload authorizations returned in this request.
+	// The number of OSS PostObject direct upload authorizations returned in the current request.
 	//
 	// example:
 	//

@@ -18,13 +18,13 @@ type iDescribeDocParserJobStatusRequest interface {
 }
 
 type DescribeDocParserJobStatusRequest struct {
-	// The agent name.
+	// The name of the agent.
 	//
 	// example:
 	//
 	// codex
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
-	// The ID of the document parsing task. You can obtain the ID by calling CreateDocParserJob.
+	// The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.
 	//
 	// This parameter is required.
 	//

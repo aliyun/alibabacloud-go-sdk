@@ -54,7 +54,7 @@ type AuthorizeFileUploadResponseBody struct {
 	//
 	// dts-ai-upload-cn-beijing7500163e0eae09
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The Base64-encoded PostObject policy, which includes the object key and file size limits.
+	// The Base64-encoded PostObject policy, which includes the object key and file size limit.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type AuthorizeFileUploadResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The object key that must be used exactly as provided for the upload.
+	// The object key that must be used as-is for the upload.
 	//
 	// example:
 	//
@@ -270,13 +270,13 @@ func (s *AuthorizeFileUploadResponseBody) Validate() error {
 }
 
 type AuthorizeFileUploadResponseBodyAuthorizations struct {
-	// The Base64-encoded PostObject policy, which includes the object key and file size limits.
+	// The Base64-encoded PostObject policy, which includes the object key and file size limit.
 	//
 	// example:
 	//
 	// eyJleHBpcmF0aW9uIjo...
 	EncodedPolicy *string `json:"EncodedPolicy,omitempty" xml:"EncodedPolicy,omitempty"`
-	// The object key that must be used exactly as provided for the upload.
+	// The object key that must be used as-is for the upload.
 	//
 	// example:
 	//

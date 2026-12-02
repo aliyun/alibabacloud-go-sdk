@@ -54,6 +54,8 @@ type iCreateDocParserJobAdvanceRequest interface {
 	GetParseScene() *string
 	SetRegionId(v string) *CreateDocParserJobAdvanceRequest
 	GetRegionId() *string
+	SetReserved(v map[string]interface{}) *CreateDocParserJobAdvanceRequest
+	GetReserved() map[string]interface{}
 	SetResponseMode(v string) *CreateDocParserJobAdvanceRequest
 	GetResponseMode() *string
 	SetResultType(v string) *CreateDocParserJobAdvanceRequest
@@ -63,13 +65,13 @@ type iCreateDocParserJobAdvanceRequest interface {
 }
 
 type CreateDocParserJobAdvanceRequest struct {
-	// The name of the agent.
+	// The agent name.
 	//
 	// example:
 	//
 	// codex
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
-	// The Automatic Speech Recognition (ASR) language hint. Valid values: auto, zh, and en. Default value: auto. If set to auto, the language field in the result is empty.
+	// The language hint for Automatic Speech Recognition (ASR). Valid values: auto, zh, and en. Default value: auto. When auto is used, the language field in the result is empty.
 	//
 	// example:
 	//
@@ -81,7 +83,7 @@ type CreateDocParserJobAdvanceRequest struct {
 	//
 	// true
 	AudioClipOutput *bool `json:"AudioClipOutput,omitempty" xml:"AudioClipOutput,omitempty"`
-	// The audio chunk window duration in seconds. This parameter takes effect only for pure audio files. Valid values: 10 to 600. If this parameter is passed in a video request, an InvalidParameter error is returned.
+	// The audio chunk window duration in seconds. This parameter takes effect only for pure audio. Valid values: 10 to 600. If this parameter is passed in a video request, an InvalidParameter error is returned.
 	//
 	// example:
 	//
@@ -93,19 +95,23 @@ type CreateDocParserJobAdvanceRequest struct {
 	//
 	// true
 	ChunkSummary *bool `json:"ChunkSummary,omitempty" xml:"ChunkSummary,omitempty"`
-	// Specifies whether to extract the directory and section structure of the document.
+	// Specifies whether to extract the table of contents and section structure of the document. Default value: false.
+	//
+	// example:
+	//
+	// false
 	DocumentStructure *bool `json:"DocumentStructure,omitempty" xml:"DocumentStructure,omitempty"`
 	// The format of the input file. Valid values:
 	//
 	// - **pdf**: PDF file.
 	//
-	// - **docx**: Word file in DOCX format.
+	// - **docx**: Word document (DOCX format).
 	//
-	// - **doc**: Word file in DOC format.
+	// - **doc**: Word document (DOC format).
 	//
-	// - **pptx**: PowerPoint file in PPTX format.
+	// - **pptx**: PowerPoint presentation (PPTX format).
 	//
-	// - **ppt**: PowerPoint file in PPT format.
+	// - **ppt**: PowerPoint presentation (PPT format).
 	//
 	// - **txt**: Plain text file.
 	//
@@ -123,7 +129,7 @@ type CreateDocParserJobAdvanceRequest struct {
 	//
 	// pdf
 	FileFormat *string `json:"FileFormat,omitempty" xml:"FileFormat,omitempty"`
-	// The name of the file, which must include the file name extension.
+	// The name of the file. The name must include the file name extension.
 	//
 	// This parameter is required.
 	//
@@ -133,7 +139,7 @@ type CreateDocParserJobAdvanceRequest struct {
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The HTTP or HTTPS URL of the file to be parsed.
 	//
-	// > SDKs for various programming languages also provide the `CreateDocParserJobAdvance` method, which allows you to pass a local file stream (such as InputStream in Java) directly without uploading the file to OSS and constructing a FileUrl in advance. When you use the Advance method, replace the `FileUrl` parameter (URL string) with the `FileUrlObject` parameter (file stream) and keep other request parameters unchanged. The SDK automatically performs the following operations:
+	// > SDKs in various languages also provide the `CreateDocParserJobAdvance` method, which allows you to directly pass a local file stream (such as InputStream in Java) without uploading the file to OSS and constructing a FileUrl in advance. When you use the Advance method, use the `FileUrlObject` parameter (file stream) instead of the `FileUrl` parameter (URL string), and keep other request parameters unchanged. The SDK automatically performs the following operations:
 	//
 	// > 1. Obtains temporary OSS upload credentials.
 	//
@@ -157,7 +163,7 @@ type CreateDocParserJobAdvanceRequest struct {
 	//
 	// true
 	GlobalSummary *bool `json:"GlobalSummary,omitempty" xml:"GlobalSummary,omitempty"`
-	// The image handling mode. Valid values: ignore, base64, placeholder, and oss. Default value: oss. If set to oss, image links are returned in the body text.
+	// The image hosting mode. Valid values: ignore, base64, placeholder, and oss. Default value: oss. In oss mode, image links are returned in the body text.
 	//
 	// example:
 	//
@@ -169,31 +175,31 @@ type CreateDocParserJobAdvanceRequest struct {
 	//
 	// full
 	ImageUnderstanding *string `json:"ImageUnderstanding,omitempty" xml:"ImageUnderstanding,omitempty"`
-	// The media chunking interval in seconds. This parameter takes effect only for videos and when the chunking strategy is set to interval. Valid values: 5 to 600.
+	// The media chunk interval in seconds. This parameter takes effect only for videos. It specifies the duration of each segment in seconds when the interval strategy is used. Valid values: 5 to 600.
 	//
 	// example:
 	//
 	// 200
 	MediaChunkIntervalSeconds *int32 `json:"MediaChunkIntervalSeconds,omitempty" xml:"MediaChunkIntervalSeconds,omitempty"`
-	// The chunking strategy. This parameter takes effect only for videos. Valid values: scene and interval. Default value: scene, which chunks the video by scene. If set to interval, the video is chunked by fixed intervals.
+	// The chunking strategy. This parameter takes effect only for videos. Valid values: scene and interval. Default value: scene. In scene mode, the video is chunked by scene. In interval mode, the video is chunked at fixed intervals.
 	//
 	// example:
 	//
 	// scene
 	MediaChunkStrategy *string `json:"MediaChunkStrategy,omitempty" xml:"MediaChunkStrategy,omitempty"`
-	// The number of media frames extracted per minute. This parameter takes effect only for videos. Valid values: 0 to 30. A value of 0 indicates that the dynamic frame budget is disabled.
+	// The number of frames extracted per minute. This parameter takes effect only for videos. Valid values: 0 to 30. A value of 0 indicates that the dynamic frame budget is disabled.
 	//
 	// example:
 	//
 	// 200
 	MediaFramesPerMinute *float64 `json:"MediaFramesPerMinute,omitempty" xml:"MediaFramesPerMinute,omitempty"`
-	// The maximum media frame budget. This parameter takes effect only for videos. It specifies the upper limit of the frame budget. Valid values: 1 to 600. If the lower limit is also set, the lower limit must not be greater than the upper limit.
+	// The maximum media frame budget. This parameter takes effect only for videos. It specifies the upper limit of the frame budget. Valid values: 1 to 600. If the lower limit is also set, the lower limit cannot be greater than the upper limit.
 	//
 	// example:
 	//
 	// 200
 	MediaMaxFrameBudget *int32 `json:"MediaMaxFrameBudget,omitempty" xml:"MediaMaxFrameBudget,omitempty"`
-	// The minimum media frame budget. This parameter takes effect only for videos. It specifies the lower limit of the frame budget. Valid values: 1 to 600. If the upper limit is also set, the lower limit must not be greater than the upper limit.
+	// The minimum media frame budget. This parameter takes effect only for videos. It specifies the lower limit of the frame budget. Valid values: 1 to 600. If the upper limit is also set, the lower limit cannot be greater than the upper limit.
 	//
 	// example:
 	//
@@ -215,7 +221,7 @@ type CreateDocParserJobAdvanceRequest struct {
 	//
 	// markdown
 	OutputFormat *string `json:"OutputFormat,omitempty" xml:"OutputFormat,omitempty"`
-	// The parsing scene. This parameter takes effect only for document and image parsing. Valid values: general and formula_ocr. Default value: general. If set to formula_ocr, full-page OCR is performed and formulas are output in LaTeX format.
+	// The parsing scene. This parameter takes effect only for document and image parsing. Valid values: general and formula_ocr. Default value: general. In formula_ocr mode, full-page OCR is performed, and formulas are output in LaTeX format.
 	//
 	// example:
 	//
@@ -229,13 +235,19 @@ type CreateDocParserJobAdvanceRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The response mode. Valid values: async and sync. Default value: async, which returns only the JobId and requires the caller to poll for the result. If set to sync, the parsing result is returned synchronously within the same request. For more information, see the response description below.
+	// Reserved for system use. You do not need to specify this parameter.
+	//
+	// example:
+	//
+	// {}
+	Reserved map[string]interface{} `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
+	// The response mode. Valid values: async and sync. Default value: async. In async mode, only the JobId is returned, and the caller must poll for the result. In sync mode, the parsing result is returned synchronously within the same request. For more information, see the response description below.
 	//
 	// example:
 	//
 	// sync
 	ResponseMode *string `json:"ResponseMode,omitempty" xml:"ResponseMode,omitempty"`
-	// The result return method. Valid values: content and url. Default value: content, which returns the Markdown body text. If set to url, a temporary OSS download URL is returned.
+	// The result return method. Valid values: content and url. Default value: content. In content mode, the Markdown body text is returned. In url mode, a temporary OSS download URL is returned.
 	//
 	// example:
 	//
@@ -343,6 +355,10 @@ func (s *CreateDocParserJobAdvanceRequest) GetParseScene() *string {
 
 func (s *CreateDocParserJobAdvanceRequest) GetRegionId() *string {
 	return s.RegionId
+}
+
+func (s *CreateDocParserJobAdvanceRequest) GetReserved() map[string]interface{} {
+	return s.Reserved
 }
 
 func (s *CreateDocParserJobAdvanceRequest) GetResponseMode() *string {
@@ -464,6 +480,11 @@ func (s *CreateDocParserJobAdvanceRequest) SetParseScene(v string) *CreateDocPar
 
 func (s *CreateDocParserJobAdvanceRequest) SetRegionId(v string) *CreateDocParserJobAdvanceRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *CreateDocParserJobAdvanceRequest) SetReserved(v map[string]interface{}) *CreateDocParserJobAdvanceRequest {
+	s.Reserved = v
 	return s
 }
 

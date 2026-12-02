@@ -17,6 +17,8 @@ type iWebSearchRequest interface {
 	GetQuery() *string
 	SetRegionId(v string) *WebSearchRequest
 	GetRegionId() *string
+	SetReserved(v map[string]interface{}) *WebSearchRequest
+	GetReserved() map[string]interface{}
 	SetUrlScopeDomains(v string) *WebSearchRequest
 	GetUrlScopeDomains() *string
 	SetUrlScopeMode(v string) *WebSearchRequest
@@ -24,7 +26,7 @@ type iWebSearchRequest interface {
 }
 
 type WebSearchRequest struct {
-	// The agent name.
+	// The name of the agent.
 	//
 	// example:
 	//
@@ -36,7 +38,7 @@ type WebSearchRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The search query string.
+	// The search query statement.
 	//
 	// This parameter is required.
 	//
@@ -52,13 +54,19 @@ type WebSearchRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// A comma-separated list of domain names. The total length cannot exceed 20,480 characters, and the list can contain up to 100 entries. Subdomains are included by default.
+	// This parameter is reserved and does not need to be specified.
+	//
+	// example:
+	//
+	// {}
+	Reserved map[string]interface{} `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
+	// A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
 	//
 	// example:
 	//
 	// spring.io,docs.spring.io
 	UrlScopeDomains *string `json:"UrlScopeDomains,omitempty" xml:"UrlScopeDomains,omitempty"`
-	// The domain scope mode. Valid values: allowOnly and deny. This parameter must be specified together with UrlScopeDomains, or both must be omitted.
+	// The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
 	//
 	// example:
 	//
@@ -90,6 +98,10 @@ func (s *WebSearchRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *WebSearchRequest) GetReserved() map[string]interface{} {
+	return s.Reserved
+}
+
 func (s *WebSearchRequest) GetUrlScopeDomains() *string {
 	return s.UrlScopeDomains
 }
@@ -115,6 +127,11 @@ func (s *WebSearchRequest) SetQuery(v string) *WebSearchRequest {
 
 func (s *WebSearchRequest) SetRegionId(v string) *WebSearchRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *WebSearchRequest) SetReserved(v map[string]interface{}) *WebSearchRequest {
+	s.Reserved = v
 	return s
 }
 

@@ -26,7 +26,7 @@ type DescribeDocParserJobResultRequest struct {
 	//
 	// codex
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
-	// The document parsing task ID. You can obtain this ID by calling CreateDocParserJob.
+	// The ID of the document parsing task. You can obtain the ID by calling the CreateDocParserJob operation.
 	//
 	// This parameter is required.
 	//

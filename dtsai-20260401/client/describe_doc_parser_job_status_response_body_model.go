@@ -38,7 +38,7 @@ type DescribeDocParserJobStatusResponseBody struct {
 	//
 	// The specified job does not exist.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The failure reason. This parameter has a value only when Status is failed.
+	// The cause of the failure. This parameter is returned only when Status is set to failed.
 	//
 	// example:
 	//
@@ -58,23 +58,23 @@ type DescribeDocParserJobStatusResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The task status. Valid values:
 	//
-	// - **init**: Created and being prepared.
+	// - **init**: The task is created and being prepared.
 	//
-	// - **pending**: Queued and waiting to be scheduled.
+	// - **pending**: The task is queued and waiting to be scheduled.
 	//
-	// - **running**: Being processed and parsed.
+	// - **running**: The task is being processed and parsed.
 	//
-	// - **success**: Completed. You can call DescribeDocParserJobResult to obtain the result.
+	// - **success**: The task is completed. You can call the DescribeDocParserJobResult operation to obtain the result.
 	//
-	// - **failed**: Failed. The reason is provided in FailureMessage.
+	// - **failed**: The task failed. The cause is provided in the FailureMessage parameter.
 	//
-	// - **cancelled**: Canceled.
+	// - **cancelled**: The task is canceled.
 	//
 	// example:
 	//
 	// running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

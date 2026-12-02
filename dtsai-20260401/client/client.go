@@ -147,7 +147,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Grants OSS PostObject direct upload authorization for callers to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
+// Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
 //
 // @param request - AuthorizeFileUploadRequest
 //
@@ -203,7 +203,7 @@ func (client *Client) AuthorizeFileUploadWithOptions(request *AuthorizeFileUploa
 
 // Summary:
 //
-// Grants OSS PostObject direct upload authorization for callers to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
+// Grants authorization for clients to upload files directly to the specified bucket and object key, and then use the object URL as OssFileUrl to create a parsing task.
 //
 // @param request - AuthorizeFileUploadRequest
 //
@@ -225,22 +225,28 @@ func (client *Client) AuthorizeFileUpload(request *AuthorizeFileUploadRequest) (
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only the China (Beijing) region is supported.
 //
 // - Billing: Free to use during the public preview. No fees are charged.
 //
-// @param request - CreateDocParserJobRequest
+// @param tmpReq - CreateDocParserJobRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateDocParserJobResponse
-func (client *Client) CreateDocParserJobWithOptions(request *CreateDocParserJobRequest, runtime *dara.RuntimeOptions) (_result *CreateDocParserJobResponse, _err error) {
+func (client *Client) CreateDocParserJobWithOptions(tmpReq *CreateDocParserJobRequest, runtime *dara.RuntimeOptions) (_result *CreateDocParserJobResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateDocParserJobShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Reserved) {
+		request.ReservedShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, dara.String("Reserved"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AgentName) {
 		query["AgentName"] = request.AgentName
@@ -330,6 +336,10 @@ func (client *Client) CreateDocParserJobWithOptions(request *CreateDocParserJobR
 		query["RegionId"] = request.RegionId
 	}
 
+	if !dara.IsNil(request.ReservedShrink) {
+		query["Reserved"] = request.ReservedShrink
+	}
+
 	if !dara.IsNil(request.ResponseMode) {
 		query["ResponseMode"] = request.ResponseMode
 	}
@@ -371,7 +381,7 @@ func (client *Client) CreateDocParserJobWithOptions(request *CreateDocParserJobR
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only the China (Beijing) region is supported.
 //
 // - Billing: Free to use during the public preview. No fees are charged.
 //
@@ -472,7 +482,7 @@ func (client *Client) CreateDocParserJobAdvance(request *CreateDocParserJobAdvan
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -480,7 +490,7 @@ func (client *Client) CreateDocParserJobAdvance(request *CreateDocParserJobAdvan
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -502,11 +512,11 @@ func (client *Client) CreateDocParserJobAdvance(request *CreateDocParserJobAdvan
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only the China (Beijing) region is supported.
 //
-// - Fees: Free of charge during the public preview period.
+// - Billing: Free to use during the public preview. No fees are charged.
 //
-// - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+// - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
 //
 // @param request - DescribeDocParserJobResultRequest
 //
@@ -566,11 +576,11 @@ func (client *Client) DescribeDocParserJobResultWithOptions(request *DescribeDoc
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only the China (Beijing) region is supported.
 //
-// - Fees: Free of charge during the public preview period.
+// - Billing: Free to use during the public preview. No fees are charged.
 //
-// - Call DescribeDocParserJobResult to retrieve the parsing result of a document parsing task. Call this operation only after DescribeDocParserJobStatus returns a Status of success. Task results are retained for 72 hours and cannot be retrieved after expiration.
+// - Call the DescribeDocParserJobResult operation to retrieve the parsing result of a document parsing task. Call this operation only after the DescribeDocParserJobStatus operation returns success for the Status parameter. The task result is retained for 72 hours and cannot be retrieved after it expires.
 //
 // @param request - DescribeDocParserJobResultRequest
 //
@@ -594,7 +604,7 @@ func (client *Client) DescribeDocParserJobResult(request *DescribeDocParserJobRe
 //
 // - Region: Only China (Beijing) is supported.
 //
-// - Fees: The service is free of charge during the public preview period.
+// - Billing: Free of charge during the public preview.
 //
 // @param request - DescribeDocParserJobStatusRequest
 //
@@ -652,7 +662,7 @@ func (client *Client) DescribeDocParserJobStatusWithOptions(request *DescribeDoc
 //
 // - Region: Only China (Beijing) is supported.
 //
-// - Fees: The service is free of charge during the public preview period.
+// - Billing: Free of charge during the public preview.
 //
 // @param request - DescribeDocParserJobStatusRequest
 //
@@ -674,34 +684,40 @@ func (client *Client) DescribeDocParserJobStatus(request *DescribeDocParserJobSt
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only China North 2 (Beijing) is supported.
 //
-// - Fees: The service is free of charge during the public preview period.
+// - Billing: Free during the public preview. No fees are charged.
 //
 // General notes:
 //
-// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instruction intent. Understanding deviations, omissions, or errors may occur.
+// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur.
 //
-// - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse such content. The content does not represent the views or positions of DTS. The original source is responsible for its authenticity, accuracy, completeness, timeliness, and legality.
+// - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality.
 //
-// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
+// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
 //
-// - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content independently and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
+// - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
 //
-// - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+// - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
 //
-// @param request - WebFetchRequest
+// @param tmpReq - WebFetchRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return WebFetchResponse
-func (client *Client) WebFetchWithOptions(request *WebFetchRequest, runtime *dara.RuntimeOptions) (_result *WebFetchResponse, _err error) {
+func (client *Client) WebFetchWithOptions(tmpReq *WebFetchRequest, runtime *dara.RuntimeOptions) (_result *WebFetchResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &WebFetchShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Reserved) {
+		request.ReservedShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, dara.String("Reserved"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AgentName) {
 		query["AgentName"] = request.AgentName
@@ -713,6 +729,10 @@ func (client *Client) WebFetchWithOptions(request *WebFetchRequest, runtime *dar
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ReservedShrink) {
+		query["Reserved"] = request.ReservedShrink
 	}
 
 	if !dara.IsNil(request.Url) {
@@ -748,21 +768,21 @@ func (client *Client) WebFetchWithOptions(request *WebFetchRequest, runtime *dar
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only China North 2 (Beijing) is supported.
 //
-// - Fees: The service is free of charge during the public preview period.
+// - Billing: Free during the public preview. No fees are charged.
 //
 // General notes:
 //
-// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instruction intent. Understanding deviations, omissions, or errors may occur.
+// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Understanding deviations, omissions, or errors may occur.
 //
-// - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse such content. The content does not represent the views or positions of DTS. The original source is responsible for its authenticity, accuracy, completeness, timeliness, and legality.
+// - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for its authenticity, accuracy, completeness, timeliness, and legality.
 //
-// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
+// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
 //
-// - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content independently and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
+// - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
 //
-// - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+// - The results do not constitute professional advice or recommendations in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
 //
 // @param request - WebFetchRequest
 //
@@ -780,40 +800,46 @@ func (client *Client) WebFetch(request *WebFetchRequest) (_result *WebFetchRespo
 
 // Summary:
 //
-// Performs a web search.
+// Searches the web.
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only China North 2 (Beijing) is supported.
 //
-// - Fees: This feature is free of charge during the public preview period.
+// - Billing: Free to use during the public preview. No fees are charged.
 //
-// - SLA: This feature is not covered by the DTS Service Level Agreement (SLA).
+// - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
 //
 // General notes:
 //
-// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on the intent of your instructions. Understanding deviations, omissions, or errors may occur.
+// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur.
 //
-// - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse the information. The content does not represent the views or positions of DTS. The original source is responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
+// - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
 //
-// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
+// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
 //
-// - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
+// - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
 //
-// - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+// - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
 //
-// @param request - WebSearchRequest
+// @param tmpReq - WebSearchRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return WebSearchResponse
-func (client *Client) WebSearchWithOptions(request *WebSearchRequest, runtime *dara.RuntimeOptions) (_result *WebSearchResponse, _err error) {
+func (client *Client) WebSearchWithOptions(tmpReq *WebSearchRequest, runtime *dara.RuntimeOptions) (_result *WebSearchResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &WebSearchShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Reserved) {
+		request.ReservedShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Reserved, dara.String("Reserved"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AgentName) {
 		query["AgentName"] = request.AgentName
@@ -829,6 +855,10 @@ func (client *Client) WebSearchWithOptions(request *WebSearchRequest, runtime *d
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ReservedShrink) {
+		query["Reserved"] = request.ReservedShrink
 	}
 
 	if !dara.IsNil(request.UrlScopeDomains) {
@@ -864,27 +894,27 @@ func (client *Client) WebSearchWithOptions(request *WebSearchRequest, runtime *d
 
 // Summary:
 //
-// Performs a web search.
+// Searches the web.
 //
 // Description:
 //
-// - Region: Only China (Beijing) is supported.
+// - Region: Only China North 2 (Beijing) is supported.
 //
-// - Fees: This feature is free of charge during the public preview period.
+// - Billing: Free to use during the public preview. No fees are charged.
 //
-// - SLA: This feature is not covered by the DTS Service Level Agreement (SLA).
+// - SLA: This feature is not covered by the DTS Service-Level Agreement (SLA).
 //
 // General notes:
 //
-// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on the intent of your instructions. Understanding deviations, omissions, or errors may occur.
+// - WebFetch and WebSearch are AI-based automated information retrieval tools. Search keywords, target web pages, and content extraction results are automatically generated and processed by DTS based on your instructions. Misunderstandings, omissions, or errors may occur.
 //
-// - The information returned by both features is sourced from third-party public networks. DTS does not verify, review, or endorse the information. The content does not represent the views or positions of DTS. The original source is responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
+// - The information returned by these two features is sourced from third-party public networks. DTS does not verify, review, or endorse this information. The content does not represent the views or positions of DTS. The original sources are responsible for the authenticity, accuracy, completeness, timeliness, and legality of the content.
 //
-// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and retrieval results. DTS does not guarantee that the service is always available, uninterrupted, or error-free.
+// - DTS makes no express or implied warranties regarding the accuracy, completeness, timeliness, legality, security, or fitness for a particular purpose of the search and collection results. DTS also does not guarantee that the service will always be available, uninterrupted, or error-free.
 //
-// - You are responsible for evaluating and assuming the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with applicable laws, regulations, and the terms and intellectual property requirements of third-party websites. You assume all liability for any losses or disputes arising from the use of the results.
+// - You must evaluate and bear the risks of using the results. Before using the results for decision-making, citation, public release, commercial use, or other scenarios, verify the content and comply with relevant laws, regulations, and the terms and intellectual property requirements of third-party websites. You are solely responsible for any losses or disputes arising from the use of the results.
 //
-// - The results do not constitute opinions or advice in professional fields such as law, medicine, finance, or investment. For significant matters, consult qualified professionals.
+// - The results do not constitute professional advice in fields such as law, medicine, finance, or investment. For important matters, consult qualified professionals.
 //
 // @param request - WebSearchRequest
 //
@@ -893,6 +923,28 @@ func (client *Client) WebSearch(request *WebSearchRequest) (_result *WebSearchRe
 	runtime := &dara.RuntimeOptions{}
 	_result = &WebSearchResponse{}
 	_body, _err := client.WebSearchWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) _uploadOSSObject(bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := client._postOSSObject(bucketName, form, runtime)
 	if _err != nil {
 		return _result, _err
 	}

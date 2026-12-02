@@ -32,7 +32,7 @@ type iWebFetchResponseBody interface {
 }
 
 type WebFetchResponseBody struct {
-	// The web page content.
+	// The content of the web page.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type WebFetchResponseBody struct {
 	//
 	// - **html**: HTML format.
 	//
-	// - **text**: plain text format.
+	// - **text**: Plain text format.
 	//
 	// example:
 	//
@@ -74,13 +74,13 @@ type WebFetchResponseBody struct {
 	//
 	// A30D0930-xxxx-xxxx-xxxx-C2C661CC8B58
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The web page title.
+	// The title of the web page.
 	//
 	// example:
 	//
@@ -94,17 +94,17 @@ type WebFetchResponseBody struct {
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 	// The URL classification result. Valid values:
 	//
-	// - **static_html**: Static HTML page.
+	// - **static_html**: Static HTML pages.
 	//
-	// - **dynamic_js**: Single-page application (SPA) page that requires JavaScript rendering.
+	// - **dynamic_js**: Single-page application (SPA) pages that require JavaScript rendering.
 	//
-	// - **audio**: Audio file.
+	// - **audio**: Audio files.
 	//
-	// - **video**: Video file.
+	// - **video**: Video files.
 	//
-	// - **document**: Document file (PDF, Word, PPT, or Excel).
+	// - **document**: Document files, such as PDF, Word, PPT, and Excel.
 	//
-	// - **unknown**: Unrecognizable.
+	// - **unknown**: Unrecognized.
 	//
 	// example:
 	//

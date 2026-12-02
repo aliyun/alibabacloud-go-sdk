@@ -46,7 +46,7 @@ type WebSearchResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The search query string.
+	// The search query statement.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type WebSearchResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of search results.
 	SearchResult []*WebSearchResponseBodySearchResult `json:"SearchResult,omitempty" xml:"SearchResult,omitempty" type:"Repeated"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of results returned.
+	// The actual total number of returned results.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ func (s *WebSearchResponseBody) Validate() error {
 }
 
 type WebSearchResponseBodySearchResult struct {
-	// The snippet of the web page content.
+	// The summary of the web page content.
 	//
 	// example:
 	//

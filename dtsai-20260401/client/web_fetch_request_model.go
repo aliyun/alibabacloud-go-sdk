@@ -15,12 +15,14 @@ type iWebFetchRequest interface {
 	GetOutputFormat() *string
 	SetRegionId(v string) *WebFetchRequest
 	GetRegionId() *string
+	SetReserved(v map[string]interface{}) *WebFetchRequest
+	GetReserved() map[string]interface{}
 	SetUrl(v string) *WebFetchRequest
 	GetUrl() *string
 }
 
 type WebFetchRequest struct {
-	// The agent name.
+	// The name of the agent.
 	//
 	// example:
 	//
@@ -32,7 +34,7 @@ type WebFetchRequest struct {
 	//
 	// - **html**: HTML format.
 	//
-	// - **text**: plain text format.
+	// - **text**: Plain text format.
 	//
 	// example:
 	//
@@ -46,6 +48,12 @@ type WebFetchRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// Reserved for system use. You do not need to specify this parameter.
+	//
+	// example:
+	//
+	// {}
+	Reserved map[string]interface{} `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
 	// The URL of the target web page to fetch.
 	//
 	// This parameter is required.
@@ -76,6 +84,10 @@ func (s *WebFetchRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *WebFetchRequest) GetReserved() map[string]interface{} {
+	return s.Reserved
+}
+
 func (s *WebFetchRequest) GetUrl() *string {
 	return s.Url
 }
@@ -92,6 +104,11 @@ func (s *WebFetchRequest) SetOutputFormat(v string) *WebFetchRequest {
 
 func (s *WebFetchRequest) SetRegionId(v string) *WebFetchRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *WebFetchRequest) SetReserved(v map[string]interface{}) *WebFetchRequest {
+	s.Reserved = v
 	return s
 }
 
