@@ -16,7 +16,7 @@ type iListMmsDataSourceConfigItemsRequest interface {
 }
 
 type ListMmsDataSourceConfigItemsRequest struct {
-	// The language for the descriptions of the configuration items. Defaults to Chinese (`zh_CN`).
+	// Specifies the language for the configuration item descriptions. Default value: Chinese.
 	//
 	// example:
 	//

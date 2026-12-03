@@ -62,7 +62,7 @@ func (s *CreateMmsDataSourceResponseBody) Validate() error {
 }
 
 type CreateMmsDataSourceResponseBodyData struct {
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//

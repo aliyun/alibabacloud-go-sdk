@@ -26,13 +26,44 @@ type iSumDailyBillsByItemRequest interface {
 }
 
 type SumDailyBillsByItemRequest struct {
-	EndDate      *int64    `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	PageNumber   *int64    `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	PageSize     *int64    `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	// The end time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.
+	//
+	// example:
+	//
+	// 1718590596556
+	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
+	// The page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
+	// The number of entries to return on each page. Default value: 10.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	// The list of instance names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	StartDate    *int64    `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	StatsType    *string   `json:"statsType,omitempty" xml:"statsType,omitempty"`
-	Types        []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
+	// The start time of the time period for cost analysis. The value is a millisecond-level timestamp. This parameter is required.
+	//
+	// example:
+	//
+	// 1715393576201
+	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
+	// The statistics type. Valid values:
+	//
+	// - PROJECT: instance
+	//
+	// - FEE_ITEM: billable item
+	//
+	// example:
+	//
+	// PROJECT
+	StatsType *string `json:"statsType,omitempty" xml:"statsType,omitempty"`
+	// The list of billable item types.
+	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 
 func (s SumDailyBillsByItemRequest) String() string {

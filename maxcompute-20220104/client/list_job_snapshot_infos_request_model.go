@@ -60,13 +60,13 @@ type ListJobSnapshotInfosRequest struct {
 	ExtNodeIdList []*string `json:"extNodeIdList,omitempty" xml:"extNodeIdList,omitempty" type:"Repeated"`
 	// The start timestamp.
 	//
-	// > This parameter is invalid. The end timestamp specifies the snapshot time to query.
+	// > This parameter is invalid. The end timestamp is the snapshot time that you want to view.
 	//
 	// example:
 	//
 	// 1706840714
 	From *int64 `json:"from,omitempty" xml:"from,omitempty"`
-	// The job instance Id.
+	// The job instance IDs.
 	InstanceIdList []*string `json:"instanceIdList,omitempty" xml:"instanceIdList,omitempty" type:"Repeated"`
 	// The list of job owners.
 	JobOwnerList []*string `json:"jobOwnerList,omitempty" xml:"jobOwnerList,omitempty" type:"Repeated"`

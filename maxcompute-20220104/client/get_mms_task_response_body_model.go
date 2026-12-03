@@ -62,7 +62,7 @@ func (s *GetMmsTaskResponseBody) Validate() error {
 }
 
 type GetMmsTaskResponseBodyData struct {
-	// The creation time of the task.
+	// The creation time of the node. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type GetMmsTaskResponseBodyData struct {
 	//
 	// table_1
 	DstTableName *string `json:"dstTableName,omitempty" xml:"dstTableName,omitempty"`
-	// The end time of the task.
+	// The end time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
 	//
 	// example:
 	//
@@ -116,13 +116,13 @@ type GetMmsTaskResponseBodyData struct {
 	//
 	// test_odps_spark
 	JobName *string `json:"jobName,omitempty" xml:"jobName,omitempty"`
-	// The number of times the task has been retried.
+	// The number of retries.
 	//
 	// example:
 	//
 	// 1
 	RetriedTimes *int32 `json:"retriedTimes,omitempty" xml:"retriedTimes,omitempty"`
-	// Indicates if the task is running.
+	// Indicates whether the task is running.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type GetMmsTaskResponseBodyData struct {
 	//
 	// mms_test
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// The name of the source schema. This refers to the schema in a Layer 3 namespace.
+	// The source schema name in the three-level namespace.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type GetMmsTaskResponseBodyData struct {
 	//
 	// table_1
 	SrcTableName *string `json:"srcTableName,omitempty" xml:"srcTableName,omitempty"`
-	// The start time of the task.
+	// The start time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type GetMmsTaskResponseBodyData struct {
 	//
 	// DATA_DOING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Indicates if the task is stopped.
+	// Indicates whether the task is stopped.
 	//
 	// example:
 	//

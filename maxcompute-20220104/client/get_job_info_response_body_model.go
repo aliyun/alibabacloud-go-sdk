@@ -22,7 +22,7 @@ type iGetJobInfoResponseBody interface {
 }
 
 type GetJobInfoResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *GetJobInfoResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -38,15 +38,15 @@ type GetJobInfoResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: informational. The request is received and being processed.
+	// - 1xx: Informational response. The request was received and is being processed.
 	//
-	// - 2xx: success. The request was received, understood, and accepted.
+	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: redirection. Further action is required to complete the request.
+	// - 3xx: Redirection. The request was redirected and further action is required to complete it.
 	//
-	// - 4xx: client error. The request contains invalid parameters or syntax, or a precondition cannot be met.
+	// - 4xx: Client error. The request contains invalid parameters or bad syntax, or the specific request conditions cannot be met.
 	//
-	// - 5xx: server error. The server failed to fulfill the request.
+	// - 5xx: Server error. The server failed to fulfill the request for other reasons.
 	//
 	// example:
 	//
@@ -123,25 +123,25 @@ func (s *GetJobInfoResponseBody) Validate() error {
 }
 
 type GetJobInfoResponseBodyData struct {
-	// The resources consumed by the job. Returned only for completed jobs. Unit: 100\\*Core\\*s.
+	// The compute unit (CU) hours consumed by the job. This value is available only for completed jobs.
 	//
 	// example:
 	//
 	// 10
 	CuUsage *int64 `json:"cuUsage,omitempty" xml:"cuUsage,omitempty"`
-	// The end time of the job.
+	// The time when the job finished running. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1672112913
 	EndAtTime *int64 `json:"endAtTime,omitempty" xml:"endAtTime,omitempty"`
-	// The ID of the ancestor node.
+	// The upstream node ID.
 	//
 	// example:
 	//
 	// node_4
 	ExtNodeId *string `json:"extNodeId,omitempty" xml:"extNodeId,omitempty"`
-	// The Alibaba Cloud account ID of the task owner.
+	// The account ID of the task owner.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type GetJobInfoResponseBodyData struct {
 	//
 	// ALIYUN$7632***@aliyun.com
 	JobOwner *string `json:"jobOwner,omitempty" xml:"jobOwner,omitempty"`
-	// The job lifecycle substatuses.
+	// The list of sub-statuses in the job lifecycle.
 	JobSubStatusList []*GetJobInfoResponseBodyDataJobSubStatusList `json:"jobSubStatusList,omitempty" xml:"jobSubStatusList,omitempty" type:"Repeated"`
 	// The job type.
 	//
@@ -179,7 +179,7 @@ type GetJobInfoResponseBodyData struct {
 	//
 	// SQL
 	JobType *string `json:"jobType,omitempty" xml:"jobType,omitempty"`
-	// The memory consumed by the job. Returned only for completed jobs. Unit: MB\\*s.
+	// The memory hours consumed by the job. This value is available only for completed jobs.
 	//
 	// example:
 	//
@@ -197,7 +197,7 @@ type GetJobInfoResponseBodyData struct {
 	//
 	// dp_cdm_prod
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The nickname of the computing quota used by the job.
+	// The nickname of the compute quota used by the job.
 	//
 	// example:
 	//
@@ -215,13 +215,13 @@ type GetJobInfoResponseBodyData struct {
 	//
 	// cn-shanghai
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The time when the job received its first computing resources. For short-lived or resource-free jobs (such as DDL jobs), the submission time is used instead.
+	// The time when the job started running, specifically when it obtained the first compute resource. For jobs with a very short running time or those that do not consume compute resources, such as DDL statements, the job submission time is used instead.
 	//
 	// example:
 	//
 	// 1672112113
 	RunningAtTime *int64 `json:"runningAtTime,omitempty" xml:"runningAtTime,omitempty"`
-	// The duration from job start to job end.
+	// The running duration from job execution start to completion. Unit: seconds.
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type GetJobInfoResponseBodyData struct {
 	RunningTime *int64 `json:"runningTime,omitempty" xml:"runningTime,omitempty"`
 	// The intelligent diagnostics results.
 	SceneResults []*GetJobInfoResponseBodyDataSceneResults `json:"sceneResults,omitempty" xml:"sceneResults,omitempty" type:"Repeated"`
-	// The SQL job signature. Use this value to locate all instances where an SQL statement was executed.
+	// The SQL job signature. You can use this signature to query the instances of each SQL execution.
 	//
 	// example:
 	//
@@ -241,7 +241,7 @@ type GetJobInfoResponseBodyData struct {
 	//
 	// running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the job was submitted.
+	// The time when the job was submitted. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -253,13 +253,13 @@ type GetJobInfoResponseBodyData struct {
 	//
 	// 4784****5249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The total duration from job submission to termination.
+	// The total running duration from job submission to completion. Unit: seconds.
 	//
 	// example:
 	//
 	// 900
 	TotalTime *int64 `json:"totalTime,omitempty" xml:"totalTime,omitempty"`
-	// The duration from job submission to execution start.
+	// The waiting duration from job submission to execution start. Unit: seconds.
 	//
 	// example:
 	//
@@ -523,19 +523,19 @@ func (s *GetJobInfoResponseBodyData) Validate() error {
 }
 
 type GetJobInfoResponseBodyDataJobSubStatusList struct {
-	// The substatus code.
+	// The code of the sub-status.
 	//
 	// example:
 	//
 	// 1010
 	Code *int32 `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the substatus.
+	// The description of the sub-status.
 	//
 	// example:
 	//
 	// Waiting for scheduling
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The start time of the substatus.
+	// The start time of the sub-status. The time is displayed in years, months, days, hours, minutes, and seconds, including six decimal places for seconds and a numeric time zone offset relative to UTC, such as +0800.
 	//
 	// example:
 	//
@@ -583,33 +583,37 @@ func (s *GetJobInfoResponseBodyDataJobSubStatusList) Validate() error {
 }
 
 type GetJobInfoResponseBodyDataSceneResults struct {
-	// The intelligent diagnostics result description.
+	// The details of the intelligent diagnostics result.
 	//
 	// example:
 	//
 	// This job uses annual and monthly computing resources. It may be that the job is waiting for resources due to the large amount of overall job running data, many resources requested, and low job priority. Please go to Resource Consumption to view the specific situation. You can also go to Cost Optimization to see if you need to adjust resource configuration.
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Node information for data skew or data expansion diagnostics. Returned only when the scenario is data skew or data expansion.
+	// The node information for data skew and data bloat. This parameter is returned only when the diagnostics scenario is data skew or data bloat.
+	//
+	// example:
+	//
+	// {"jobinsight_data_skew_node":"M8_6_7"}
 	Params map[string]*string `json:"params,omitempty" xml:"params,omitempty"`
-	// The intelligent diagnostics scenario.
+	// The scenario of the intelligent diagnostics result.
 	//
 	// example:
 	//
 	// LackResource
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The intelligent diagnostics result tag.
+	// The tag of the intelligent diagnostics result.
 	//
 	// example:
 	//
 	// SubscriptionLackResource
 	SceneTag *string `json:"sceneTag,omitempty" xml:"sceneTag,omitempty"`
-	// The intelligent diagnostics result summary.
+	// The brief description of the intelligent diagnostics result.
 	//
 	// example:
 	//
 	// Insufficient computing resources available for the job. Click to view details.
 	Summary *string `json:"summary,omitempty" xml:"summary,omitempty"`
-	// The intelligent diagnostics result type.
+	// The type of the intelligent diagnostics result.
 	//
 	// example:
 	//

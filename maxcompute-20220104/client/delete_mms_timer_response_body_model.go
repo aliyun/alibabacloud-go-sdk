@@ -16,11 +16,11 @@ type iDeleteMmsTimerResponseBody interface {
 }
 
 type DeleteMmsTimerResponseBody struct {
-	// The ID of the deleted timer.
+	// The ID of the deleted data source.
 	//
 	// example:
 	//
-	// success
+	// 123456
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
 	// The request ID.
 	//

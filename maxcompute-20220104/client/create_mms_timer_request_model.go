@@ -44,7 +44,11 @@ type iCreateMmsTimerRequest interface {
 }
 
 type CreateMmsTimerRequest struct {
-	// The mapping between source and destination column names in the {source column name: destination column name} format.
+	// The mapping from the source column name to the destination column name.
+	//
+	// example:
+	//
+	// {"c-1":"c_1"}
 	ColumnMapping map[string]*string `json:"columnMapping,omitempty" xml:"columnMapping,omitempty"`
 	// Specifies whether to migrate the table data.
 	//
@@ -58,7 +62,7 @@ type CreateMmsTimerRequest struct {
 	//
 	// true
 	EnableSchemaMigration *bool `json:"enableSchemaMigration,omitempty" xml:"enableSchemaMigration,omitempty"`
-	// Specifies whether to enable verification. Currently, the verification method executes SELECT COUNT on the source and destination to compare the number of rows.
+	// Specifies whether to enable verification. Currently, the verification method is to execute SELECT COUNT on the source and destination ends and compare the number of rows.
 	//
 	// example:
 	//
@@ -71,38 +75,50 @@ type CreateMmsTimerRequest struct {
 	// planA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// Other configuration information.
+	//
+	// example:
+	//
+	// {}
 	Others map[string]interface{} `json:"others,omitempty" xml:"others,omitempty"`
-	// The partition filter expression. Configure the partition filter expression for the specified table.
+	// The partition filter expression. Configure the partition filter expression corresponding to the specified table.
+	//
+	// example:
+	//
+	// {"student":"p1 >= \"2022-03-04\" and (p2 = 10 or p3 > 20) and p4 in (\"abc\", \"cde\")"}
 	PartitionFilters map[string]*string `json:"partitionFilters,omitempty" xml:"partitionFilters,omitempty"`
-	// The list of partition IDs for the tables to be migrated. Specify this parameter when type is set to Partitions.
+	// When type is set to Partitions, this parameter specifies the list of partition IDs of the tables to be migrated.
 	Partitions []*int64 `json:"partitions,omitempty" xml:"partitions,omitempty" type:"Repeated"`
-	// The schedule type of the scheduled task. Valid values: Daily (runs daily) and Hourly (runs hourly).
+	// The schedule type of the scheduled task. Valid values: Daily (scheduled daily) and Hourly (scheduled hourly).
 	//
 	// example:
 	//
 	// Daily
 	ScheduleType *string `json:"scheduleType,omitempty" xml:"scheduleType,omitempty"`
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
 	// 2000014
 	SourceId *int64 `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The name of the source database.
+	// The name of the source database. Note: This parameter is actually required. If it is not provided, the service returns ILLEGAL_ARGUMENT.
 	//
 	// example:
 	//
 	// src_db
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// The list of tables to exclude from migration. Specify this parameter when type is set to Database.
+	// When type is set to Database, this parameter specifies the tables to be excluded from migration by using tableBlackList.
 	TableBlackList []*string `json:"tableBlackList,omitempty" xml:"tableBlackList,omitempty" type:"Repeated"`
-	// The mapping between the source table name and the destination table name.
+	// The mapping from the source table name to the destination table name.
+	//
+	// example:
+	//
+	// {"a":"a1"}
 	TableMapping map[string]*string `json:"tableMapping,omitempty" xml:"tableMapping,omitempty"`
-	// The list of tables to migrate. Specify this parameter when type is set to Database. If this parameter is not specified, all tables in the corresponding database are migrated.
+	// When type is set to Database, this parameter specifies the list of tables to be migrated. If tableWhiteList is not specified, all tables under the corresponding database are migrated.
 	TableWhiteList []*string `json:"tableWhiteList,omitempty" xml:"tableWhiteList,omitempty" type:"Repeated"`
-	// The list of names of the tables to be migrated. Specify this parameter when type is set to Tables.
+	// When type is set to Tables, this parameter specifies the list of names of the tables to be migrated.
 	Tables []*string `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
-	// The schedule time of the scheduled task. When scheduleType is set to Daily, the value is in the HH:MM format. When scheduleType is set to Hourly, the value is in the MM format.
+	// The scheduled execution time. When scheduleType is set to Daily, the value is in the HH:MM format. When scheduleType is set to Hourly, the value is in the MM format.
 	//
 	// example:
 	//

@@ -56,45 +56,49 @@ type iCreateMmsJobRequest interface {
 }
 
 type CreateMmsJobRequest struct {
-	// {Source column name: Destination column name}
+	// The mapping between source column names and destination column names.
+	//
+	// example:
+	//
+	// {"source_column":"target_column"}
 	ColumnMapping map[string]*string `json:"columnMapping,omitempty" xml:"columnMapping,omitempty"`
-	// The destination MaxCompute project.
+	// The name of the destination MaxCompute project.
 	//
 	// example:
 	//
 	// mms_test
 	DstDbName *string `json:"dstDbName,omitempty" xml:"dstDbName,omitempty"`
-	// The destination MaxCompute schema.
+	// The name of the destination MaxCompute schema.
 	//
 	// example:
 	//
 	// default
 	DstSchemaName *string `json:"dstSchemaName,omitempty" xml:"dstSchemaName,omitempty"`
-	// Specifies whether to migrate table data.
+	// Specifies whether to migrate the table data.
 	//
 	// example:
 	//
 	// true
 	EnableDataMigration *bool `json:"enableDataMigration,omitempty" xml:"enableDataMigration,omitempty"`
-	// Specifies whether to migrate table schemas.
+	// Specifies whether to migrate the table schema.
 	//
 	// example:
 	//
 	// true
 	EnableSchemaMigration *bool `json:"enableSchemaMigration,omitempty" xml:"enableSchemaMigration,omitempty"`
-	// Specifies whether to enable data verification. The current verification method is to execute SELECT COUNT(\\*) on the source and destination to compare the number of rows.
+	// Specifies whether to enable verification. Currently, verification is performed by executing SELECT COUNT on both the source and destination to compare the number of rows.
 	//
 	// example:
 	//
 	// false
 	EnableVerification *bool `json:"enableVerification,omitempty" xml:"enableVerification,omitempty"`
-	// The expected completion time of the migration. Note: A smaller eta value gives the migration task higher priority.
+	// The expected completion time of the migration. Note: A smaller ETA value indicates a higher priority for the migration task.
 	//
 	// example:
 	//
 	// 2025-02-04
 	Eta *string `json:"eta,omitempty" xml:"eta,omitempty"`
-	// Specifies whether to perform an incremental migration. In an incremental migration, only new or changed partitions are migrated. Note that changed partitions are re-migrated.
+	// Incremental migration: migrates only new or changed partitions. Note that changed partitions are re-migrated.
 	//
 	// example:
 	//
@@ -107,8 +111,16 @@ type CreateMmsJobRequest struct {
 	// migrate_db_1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// Other configuration information.
+	//
+	// example:
+	//
+	// {}
 	Others map[string]interface{} `json:"others,omitempty" xml:"others,omitempty"`
-	// {Table name: Partition filter expression}
+	// The partition filter expressions mapped by table name.
+	//
+	// example:
+	//
+	// {"student":"p1 >= \"2022-03-04\" and (p2 = 10 or p3 > 20) and p4 in (\"abc\", \"cde\")"}
 	PartitionFilters map[string]*string `json:"partitionFilters,omitempty" xml:"partitionFilters,omitempty"`
 	// The list of partition IDs.
 	Partitions []*int64 `json:"partitions,omitempty" xml:"partitions,omitempty" type:"Repeated"`
@@ -118,7 +130,7 @@ type CreateMmsJobRequest struct {
 	//
 	// false
 	SchemaOnly *bool `json:"schemaOnly,omitempty" xml:"schemaOnly,omitempty"`
-	// The ID of the data source.
+	// The data source ID.
 	//
 	// example:
 	//
@@ -136,17 +148,21 @@ type CreateMmsJobRequest struct {
 	//
 	// src_db
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// The name of the source schema. This is the schema in a Layer 3 namespace.
+	// The name of the source schema in the three-level namespace.
 	//
 	// example:
 	//
 	// default
 	SrcSchemaName *string `json:"srcSchemaName,omitempty" xml:"srcSchemaName,omitempty"`
-	// The blacklist of tables.
+	// The table blacklist.
 	TableBlackList []*string `json:"tableBlackList,omitempty" xml:"tableBlackList,omitempty" type:"Repeated"`
-	// {Source table: Destination table}
+	// The mapping between source tables and destination tables.
+	//
+	// example:
+	//
+	// {"t1":"t1_1"}
 	TableMapping map[string]*string `json:"tableMapping,omitempty" xml:"tableMapping,omitempty"`
-	// The whitelist of tables. Note: If you configure both a whitelist and a blacklist, only the blacklist takes effect.
+	// The table whitelist. Note: If both a whitelist and a blacklist are specified, only the blacklist takes effect.
 	TableWhiteList []*string `json:"tableWhiteList,omitempty" xml:"tableWhiteList,omitempty" type:"Repeated"`
 	// The list of table names.
 	Tables []*string `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`

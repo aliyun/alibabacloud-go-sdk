@@ -16,7 +16,7 @@ type iCreateQuotaResponseBody interface {
 }
 
 type CreateQuotaResponseBody struct {
-	// The response parameters.
+	// The response data.
 	Data *CreateQuotaResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request ID.
 	//

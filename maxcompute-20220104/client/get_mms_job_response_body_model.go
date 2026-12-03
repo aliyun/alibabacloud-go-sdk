@@ -64,7 +64,7 @@ func (s *GetMmsJobResponseBody) Validate() error {
 type GetMmsJobResponseBodyData struct {
 	// The configuration of the migration job.
 	Config *GetMmsJobResponseBodyDataConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The creation time in the format of YYYY-MM-DD HH:mm:ss.
+	// The creation time in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type GetMmsJobResponseBodyData struct {
 	//
 	// default
 	DstSchemaName *string `json:"dstSchemaName,omitempty" xml:"dstSchemaName,omitempty"`
-	// The expected migration completion time. A smaller eta value indicates a higher priority for the migration task.
+	// The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type GetMmsJobResponseBodyData struct {
 	//
 	// mms_test
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// The source schema name in a three-level namespace.
+	// The source schema name, which is the schema in the three-level namespace.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type GetMmsJobResponseBodyData struct {
 	//
 	// DOING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Indicates whether the job is stopped.
+	// Indicates whether the migration job is stopped.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type GetMmsJobResponseBodyData struct {
 	//
 	// 100
 	TaskNum *int32 `json:"taskNum,omitempty" xml:"taskNum,omitempty"`
-	// The migration scope. Valid values: Database, Tables, Partitions.
+	// The migration scope.
 	//
 	// example:
 	//
@@ -333,29 +333,41 @@ func (s *GetMmsJobResponseBodyData) Validate() error {
 }
 
 type GetMmsJobResponseBodyDataConfig struct {
-	// The column name mapping in the format of {source column name: destination column name}.
+	// The mapping between source column names and destination column names.
+	//
+	// example:
+	//
+	// {"c-1":"c_1"}
 	ColumnMapping map[string]*string `json:"columnMapping,omitempty" xml:"columnMapping,omitempty"`
-	// Specifies whether to enable verification. The current verification method executes SELECT COUNT on both the source and destination to compare row counts.
+	// Specifies whether to enable verification. Currently, the verification method executes a SELECT COUNT statement on both the source and destination to compare the number of rows.
 	//
 	// example:
 	//
 	// true
 	EnableVerification *bool `json:"enableVerification,omitempty" xml:"enableVerification,omitempty"`
-	// Specifies whether to enable incremental migration. Only new partitions or modified partitions are migrated. Modified partitions are re-migrated.
+	// The incremental migration configuration. When enabled, only new or changed partitions are migrated. Note that changed partitions are migrated again.
 	//
 	// example:
 	//
 	// true
 	Increment *bool `json:"increment,omitempty" xml:"increment,omitempty"`
-	// The additional configuration information.
+	// Other configuration information.
 	//
 	// example:
 	//
 	// {"spark.executor.mem": "2g"}
 	Others map[string]interface{} `json:"others,omitempty" xml:"others,omitempty"`
-	// The partition filter expressions. Specifies the partition filter expression for a given table.
+	// The partition filter expressions. This parameter configures the partition filter expression for a specified table.
+	//
+	// example:
+	//
+	// {"student":"p1 >= \"2022-03-04\" and (p2 = 10 or p3 > 20) and p4 in (\"abc\", \"cde\")"}
 	PartitionFilters map[string]*string `json:"partitionFilters,omitempty" xml:"partitionFilters,omitempty"`
-	// The list of partition IDs of the tables to migrate. This parameter takes effect when type is set to Partitions.
+	// The list of partition IDs of the tables to be migrated. This parameter is used when type is set to Partitions.
+	//
+	// example:
+	//
+	// [123,132]
 	Partitions []*int64 `json:"partitions,omitempty" xml:"partitions,omitempty" type:"Repeated"`
 	// Depcreated
 	//
@@ -363,15 +375,19 @@ type GetMmsJobResponseBodyDataConfig struct {
 	//
 	// false
 	SchemaOnly *bool `json:"schemaOnly,omitempty" xml:"schemaOnly,omitempty"`
-	// The list of tables to exclude from migration. This parameter takes effect when type is set to Database.
+	// The list of tables to be excluded from migration. This parameter is used when type is set to Database.
 	TableBlackList []*string `json:"tableBlackList,omitempty" xml:"tableBlackList,omitempty" type:"Repeated"`
-	// The mapping from source table names to destination table names.
+	// The mapping between source table names and destination table names.
+	//
+	// example:
+	//
+	// {"a":"a1"}
 	TableMapping map[string]*string `json:"tableMapping,omitempty" xml:"tableMapping,omitempty"`
-	// The list of tables to migrate. This parameter takes effect when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
+	// The list of tables to be migrated. This parameter is used when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
 	TableWhiteList []*string `json:"tableWhiteList,omitempty" xml:"tableWhiteList,omitempty" type:"Repeated"`
-	// The list of table names to migrate. This parameter takes effect when type is set to Tables.
+	// The list of table names to be migrated. This parameter is used when type is set to Tables.
 	Tables []*string `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
-	// **[Deprecated]*	- Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, BIGQUERY.
+	// **[Deprecated]*	- The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
 	//
 	// example:
 	//

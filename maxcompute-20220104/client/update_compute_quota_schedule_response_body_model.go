@@ -38,19 +38,19 @@ type UpdateComputeQuotaScheduleResponseBody struct {
 	//
 	// example:
 	//
-	// plan \\"***\\" does not exist
+	// plan \"***\" does not exist
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: an informational response. The request was received and is being processed.
+	// - 1xx: Informational response. The request was received and is being processed.
 	//
-	// - 2xx: a success response. The request was successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: a redirection response. The request was redirected. You must take further action to complete the request.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
 	//
-	// - 4xx: a client error. The request contains invalid request parameters or syntax, or cannot be fulfilled for a specific reason.
+	// - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
 	//
-	// - 5xx: a server error. The server cannot fulfill the request for other reasons.
+	// - 5xx: Server error. The server failed to fulfill the request for other reasons.
 	//
 	// example:
 	//

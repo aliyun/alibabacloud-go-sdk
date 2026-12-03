@@ -20,21 +20,25 @@ type iUpdateMmsDataSourceRequest interface {
 }
 
 type UpdateMmsDataSourceRequest struct {
-	// The type of the update operation:
+	// The type of update operation. Valid values:
 	//
-	// 1. UPDATE_CONFIG: updates the data source configuration.
+	// - UPDATE_CONFIG: Updates the data source configuration.
 	//
-	// 2. START: starts the data source instance.
+	// - START: Starts the data source instance.
 	//
-	// 3. STOP: shuts down the data source instance.
+	// - STOP: Stops the data source instance.
 	//
-	// 4. RENAME: renames the data source.
+	// - RENAME: Renames the data source.
 	//
 	// example:
 	//
 	// UPDATE_CONFIG
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The data source configuration. The configuration items vary based on the data source.
+	// The data source configuration. Configuration items vary depending on the data source.
+	//
+	// example:
+	//
+	// {"mc.sql.hints":{"odps.sql.decimal.odps2":true}}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
 	// The new name of the data source.
 	//
@@ -42,7 +46,7 @@ type UpdateMmsDataSourceRequest struct {
 	//
 	// dept1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Tests the data source configuration.
+	// Specifies whether to test the data source configuration.
 	//
 	// example:
 	//

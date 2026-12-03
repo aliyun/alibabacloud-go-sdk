@@ -22,7 +22,7 @@ type iUpdateProjectModelTierResponseBody interface {
 }
 
 type UpdateProjectModelTierResponseBody struct {
-	// The data returned.
+	// The returned data.
 	//
 	// example:
 	//
@@ -34,9 +34,11 @@ type UpdateProjectModelTierResponseBody struct {
 	//
 	// 	}
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// - If the request fails, an error code is returned.
+	// - The business error code returned when success is false.
 	//
-	// - If the request is successful, this parameter is empty.
+	//
+	//
+	// - An empty value returned when success is true.
 	//
 	// example:
 	//
@@ -48,13 +50,13 @@ type UpdateProjectModelTierResponseBody struct {
 	//
 	// this project is not exist.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// Indicates whether the operation was successful. A value other than 200 indicates that the operation failed.
+	// Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

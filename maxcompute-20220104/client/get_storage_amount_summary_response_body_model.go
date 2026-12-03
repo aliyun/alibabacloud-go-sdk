@@ -24,13 +24,13 @@ type iGetStorageAmountSummaryResponseBody interface {
 type GetStorageAmountSummaryResponseBody struct {
 	// The returned data.
 	Data *GetStorageAmountSummaryResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The business error code, or an empty value.
+	// The business error code or a null value.
 	//
 	// - If success is false, a business error code is returned.
 	//
 	//
 	//
-	// - If success is true, an empty value is returned.
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetStorageAmountSummaryResponseBody struct {
 	//
 	// this quota is not exist.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code that indicates whether the business request was successful. A non-empty value other than 200 indicates a business processing failure.
+	// Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
 	//
 	// example:
 	//
@@ -119,21 +119,25 @@ func (s *GetStorageAmountSummaryResponseBody) Validate() error {
 }
 
 type GetStorageAmountSummaryResponseBodyData struct {
-	// The date for statistics collection, in the YYYYMMdd format.
+	// The statistical date in the YYYYMMdd format.
 	//
 	// example:
 	//
 	// 20241205
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The timestamp. This API operation does not return this field.
+	// The timestamp. This API does not return this data.
 	//
 	// example:
 	//
-	// -
+	// 1749090705919
 	Timestamp *int64 `json:"timestamp,omitempty" xml:"timestamp,omitempty"`
-	// The unit of the storage metric. This API operation does not return this field.
+	// The unit of the storage metric. This API does not return this data.
+	//
+	// example:
+	//
+	// {}
 	Unit map[string]*string `json:"unit,omitempty" xml:"unit,omitempty"`
-	// The storage metrics. Valid values:
+	// The storage metrics, including:
 	//
 	// - projectAmount
 	//
@@ -142,6 +146,10 @@ type GetStorageAmountSummaryResponseBodyData struct {
 	// - tableAmount
 	//
 	// - partitionAmount
+	//
+	// example:
+	//
+	// {"projectAmount":16}
 	Value map[string]*int64 `json:"value,omitempty" xml:"value,omitempty"`
 }
 

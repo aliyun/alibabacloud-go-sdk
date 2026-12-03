@@ -16,7 +16,7 @@ type iListMmsDataSourceConfigItemsResponseBody interface {
 }
 
 type ListMmsDataSourceConfigItemsResponseBody struct {
-	// A list of configuration items.
+	// The returned data.
 	Data []*ListMmsDataSourceConfigItemsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -72,9 +72,9 @@ type ListMmsDataSourceConfigItemsResponseBodyData struct {
 	//
 	// MaxCompute Default Project
 	Desc *string `json:"desc,omitempty" xml:"desc,omitempty"`
-	// The enumerated values for the configuration item.
+	// The enumerated values for the configuration value.
 	Enums []*string `json:"enums,omitempty" xml:"enums,omitempty" type:"Repeated"`
-	// The group to which the configuration item belongs.
+	// The configuration group.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ListMmsDataSourceConfigItemsResponseBodyData struct {
 	//
 	// MaxCompute Default Project
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The placeholder for the configuration value.
+	// The sample value of the configuration item.
 	//
 	// example:
 	//
@@ -104,9 +104,13 @@ type ListMmsDataSourceConfigItemsResponseBodyData struct {
 	//
 	// true
 	Required *bool `json:"required,omitempty" xml:"required,omitempty"`
-	// The sub-items of the configuration item.
+	// The child configuration items.
+	//
+	// example:
+	//
+	// {"false":[{"key":"azure.auth.method","type":"string","required":true,"enums":["SAS","Service Principal"]}]}
 	SubItems map[string]interface{} `json:"subItems,omitempty" xml:"subItems,omitempty"`
-	// The file type. This parameter is valid only when `type` is `file`. For example, .keytab.
+	// The specific file type when the type is file, such as .keytab.
 	//
 	// example:
 	//
@@ -118,7 +122,7 @@ type ListMmsDataSourceConfigItemsResponseBodyData struct {
 	//
 	// STRING
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the configuration item.
+	// The configuration value.
 	//
 	// example:
 	//

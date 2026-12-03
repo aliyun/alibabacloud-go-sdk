@@ -20,7 +20,7 @@ type iListJobInfosResponseBody interface {
 type ListJobInfosResponseBody struct {
 	// The response data.
 	Data *ListJobInfosResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// Indicates whether the request is successful. If the value is not null and is not 200, the request failed.
+	// Indicates whether the request is successful. If the value is not empty and is not 200, the request failed.
 	//
 	// example:
 	//
@@ -93,7 +93,7 @@ type ListJobInfosResponseBodyData struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of returned entries.
+	// The total number of returned results.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type ListJobInfosResponseBodyDataJobInfoList struct {
 	//
 	// 10
 	CuUsage *int64 `json:"cuUsage,omitempty" xml:"cuUsage,omitempty"`
-	// The end time of the execution. The value is a UNIX timestamp in seconds.
+	// The end time of the job. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -195,7 +195,7 @@ type ListJobInfosResponseBodyDataJobInfoList struct {
 	//
 	// ods_wfq_company_industry_di
 	ExtNodeName *string `json:"extNodeName,omitempty" xml:"extNodeName,omitempty"`
-	// The person in charge of the execution.
+	// The execution owner.
 	//
 	// example:
 	//
@@ -285,13 +285,13 @@ type ListJobInfosResponseBodyDataJobInfoList struct {
 	//
 	// aliyunservicerole
 	RoleSessionName *string `json:"roleSessionName,omitempty" xml:"roleSessionName,omitempty"`
-	// The start time of the job execution. The value is a UNIX timestamp in seconds.
+	// The start time of the job. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1672112113
 	RunningAtTime *int64 `json:"runningAtTime,omitempty" xml:"runningAtTime,omitempty"`
-	// The execution duration. Unit: seconds.
+	// The running time. Unit: seconds.
 	//
 	// example:
 	//
@@ -341,7 +341,7 @@ type ListJobInfosResponseBodyDataJobInfoList struct {
 	//
 	// 213065738244354
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The total execution duration.
+	// The total running time.
 	//
 	// example:
 	//
@@ -681,6 +681,10 @@ type ListJobInfosResponseBodyDataJobInfoListSceneResults struct {
 	// This job uses annual and monthly computing resources. It may be that the job is waiting for resources due to the large amount of overall job running data, many resources requested, and low job priority. Please go to Resource Consumption to view the specific situation. You can also go to Cost Optimization to see if you need to adjust resource configuration.
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The node information for data skew and data bloat. This parameter is returned only when the diagnosis scenario is data skew or data bloat.
+	//
+	// example:
+	//
+	// {"jobinsight_data_skew_node":"Worker M1#10000_0"}
 	Params map[string]*string `json:"params,omitempty" xml:"params,omitempty"`
 	// The scenario of the intelligent diagnosis result.
 	//

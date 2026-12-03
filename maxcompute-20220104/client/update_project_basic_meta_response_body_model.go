@@ -22,7 +22,7 @@ type iUpdateProjectBasicMetaResponseBody interface {
 }
 
 type UpdateProjectBasicMetaResponseBody struct {
-	// The response result.
+	// The returned result.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type UpdateProjectBasicMetaResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: Informational responses - The request has been received and is being processed.
+	// - 1xx: Informational - The request was received and is being processed.
 	//
-	// - 2xx: Success - The request has been successfully received, understood, and accepted by the server.
+	// - 2xx: Success - The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection - The request has been redirected. Further action is required to complete the request.
+	// - 3xx: Redirection - The request was redirected, and further action is required to complete the request.
 	//
-	// - 4xx: Client error - The request contains invalid parameters, syntax errors, or specific request conditions that cannot be met.
+	// - 4xx: Client error - The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.
 	//
-	// - 5xx: Server error - The server is unable to fulfill the request due to other reasons.
+	// - 5xx: Server error - The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//

@@ -62,7 +62,7 @@ func (s *CreateMmsJobResponseBody) Validate() error {
 }
 
 type CreateMmsJobResponseBodyData struct {
-	// The ID of the asynchronous task that is created for the migration job.
+	// The ID of the asynchronous task for creating the migration job.
 	//
 	// example:
 	//

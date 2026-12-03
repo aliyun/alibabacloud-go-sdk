@@ -231,6 +231,10 @@ type ListMmsDataSourcesResponseBodyDataObjectList struct {
 	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
 	// The cause of the metadata update task failure.
+	//
+	// example:
+	//
+	// unexpected exception
 	ScanErrMsg *string `json:"scanErrMsg,omitempty" xml:"scanErrMsg,omitempty"`
 	// The ID of the metadata synchronization task.
 	//
@@ -240,11 +244,15 @@ type ListMmsDataSourcesResponseBodyDataObjectList struct {
 	ScanId *int64 `json:"scanId,omitempty" xml:"scanId,omitempty"`
 	// The status of the metadata update task. Valid values:
 	//
-	// - DOING: The task is running.
+	// - DOING: Running.
 	//
-	// - DONE: The task succeeded.
+	// - DONE: Successful.
 	//
-	// - FAILED: The task failed.
+	// - FAILED: Failed.
+	//
+	// example:
+	//
+	// DONE
 	ScanStatus *string `json:"scanStatus,omitempty" xml:"scanStatus,omitempty"`
 	// The status of the data source.
 	//
@@ -584,7 +592,7 @@ type ListMmsDataSourcesResponseBodyDataObjectListConfig struct {
 	//
 	// true
 	Required *bool `json:"required,omitempty" xml:"required,omitempty"`
-	// The specific file type when the type is file, such as .keytab.
+	// The subtype of the configuration. When the type is file, the subType specifies the specific file type, such as .keytab.
 	//
 	// example:
 	//

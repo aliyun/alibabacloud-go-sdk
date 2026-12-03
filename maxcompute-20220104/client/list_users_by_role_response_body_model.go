@@ -18,7 +18,7 @@ type iListUsersByRoleResponseBody interface {
 type ListUsersByRoleResponseBody struct {
 	// The returned data.
 	Data *ListUsersByRoleResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ListUsersByRoleResponseBody) Validate() error {
 }
 
 type ListUsersByRoleResponseBodyData struct {
-	// The users.
+	// The list of users.
 	Users []*ListUsersByRoleResponseBodyDataUsers `json:"users,omitempty" xml:"users,omitempty" type:"Repeated"`
 }
 

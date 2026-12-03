@@ -36,15 +36,15 @@ type iListProjectsRequest interface {
 }
 
 type ListProjectsRequest struct {
-	// Specifies whether to list the built-in **SYSTEM_CATALOG*	- project. This project provides information such as project metadata and usage history. For more information, see the <props="china">[Information Schema](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tenant-level-information-schema)
+	// Specifies whether to list the built-in **SYSTEM_CATALOG*	- project. This project provides information such as project metadata and usage history. For more information, see the <props="china">[Information Schema](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tenant-level-information-schema)
 	//
-	// <props="intl">[Information Schema](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tenant-level-information-schema) feature.
+	// <props="intl">[Information Schema](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tenant-level-information-schema) feature.
 	//
 	// example:
 	//
 	// true
 	ListSystemCatalog *bool `json:"listSystemCatalog,omitempty" xml:"listSystemCatalog,omitempty"`
-	// The marker used to specify the starting point of the returned results. The results are sorted in alphabetical order and returned starting from the first item after the marker.
+	// The marker. The results are sorted in alphabetical order and returned starting from the first item after this marker.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListProjectsRequest struct {
 	//
 	// 10
 	MaxItem *int32 `json:"maxItem,omitempty" xml:"maxItem,omitempty"`
-	// The prefix used to filter the returned resource names. The returned resource names must start with the specified prefix. For example, if the prefix is a, all returned resource names start with a.
+	// The prefix used to filter the returned resource names. The returned resource names must start with the specified prefix. For example, if the prefix is set to a, all returned resource names start with a.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ListProjectsRequest struct {
 	//
 	//     }
 	SaleTags *string `json:"saleTags,omitempty" xml:"saleTags,omitempty"`
-	// The field used to sort the results. Currently, only createdTime is supported.
+	// The field by which to sort the results. Currently, only createdTime is supported.
 	//
 	// example:
 	//

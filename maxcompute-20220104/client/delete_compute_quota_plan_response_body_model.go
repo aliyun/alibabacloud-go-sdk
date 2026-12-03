@@ -22,7 +22,7 @@ type iDeleteComputeQuotaPlanResponseBody interface {
 }
 
 type DeleteComputeQuotaPlanResponseBody struct {
-	// The returned data.
+	// The response data.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type DeleteComputeQuotaPlanResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: informational response. The request is received and is being processed.
+	// - 1xx: Informational - The request was received and is being processed.
 	//
-	// - 2xx: success. The request is successfully received, understood, and accepted by the server.
+	// - 2xx: Success - The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
+	// - 3xx: Redirection - The request was redirected, and further action is required to complete it.
 	//
-	// - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
+	// - 4xx: Client error - The request contains bad syntax, invalid parameters, or cannot be fulfilled.
 	//
-	// - 5xx: server error. The server cannot meet requirements due to other reasons.
+	// - 5xx: Server error - The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//

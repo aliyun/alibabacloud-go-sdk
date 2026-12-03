@@ -20,7 +20,7 @@ type UpdateComputeQuotaScheduleRequest struct {
 	Body []*UpdateComputeQuotaScheduleRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Repeated"`
 	// The time zone.
 	//
-	// > The default value is UTC+8.
+	// > Default value: UTC+8.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ func (s *UpdateComputeQuotaScheduleRequest) Validate() error {
 }
 
 type UpdateComputeQuotaScheduleRequestBody struct {
-	// The condition for the plan to take effect.
+	// The effective condition value.
 	Condition *UpdateComputeQuotaScheduleRequestBodyCondition `json:"condition,omitempty" xml:"condition,omitempty" type:"Struct"`
 	// The name of the quota plan.
 	//
@@ -80,9 +80,7 @@ type UpdateComputeQuotaScheduleRequestBody struct {
 	Plan *string `json:"plan,omitempty" xml:"plan,omitempty"`
 	// The type.
 	//
-	// 	Notice:
-	//
-	// Only daily is supported.
+	// 	Notice: Currently, only daily is supported.</notice>
 	//
 	// This parameter is required.
 	//
@@ -137,7 +135,7 @@ func (s *UpdateComputeQuotaScheduleRequestBody) Validate() error {
 }
 
 type UpdateComputeQuotaScheduleRequestBodyCondition struct {
-	// The time when the plan takes effect.
+	// The effective period.
 	//
 	// This parameter is required.
 	//

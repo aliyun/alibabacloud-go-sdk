@@ -34,7 +34,7 @@ type QueryQuotaMetricResponseBody struct {
 	//
 	// example:
 	//
-	// plan \\"***\\" does not exist
+	// plan \"***\" does not exist
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
@@ -44,9 +44,9 @@ type QueryQuotaMetricResponseBody struct {
 	//
 	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
 	//
-	// - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+	// - 4xx: Client error. The request contains invalid parameters or bad syntax, or specific request conditions cannot be met.
 	//
-	// - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+	// - 5xx: Server error. The server cannot fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type QueryQuotaMetricResponseBodyData struct {
 	Category *string `json:"category,omitempty" xml:"category,omitempty"`
 	// The metric values.
 	Metrics []*QueryQuotaMetricResponseBodyDataMetrics `json:"metrics,omitempty" xml:"metrics,omitempty" type:"Repeated"`
-	// The name of the observed metric.
+	// The name of the monitoring metric.
 	//
 	// example:
 	//
@@ -204,6 +204,10 @@ func (s *QueryQuotaMetricResponseBodyData) Validate() error {
 
 type QueryQuotaMetricResponseBodyDataMetrics struct {
 	// The metric metadata information.
+	//
+	// example:
+	//
+	// {"unit":"Core","type":"totalUsedCpu"}
 	Metric map[string]*string `json:"metric,omitempty" xml:"metric,omitempty"`
 	// The time series data.
 	Values [][]*float64 `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`

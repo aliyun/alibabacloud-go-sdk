@@ -20,21 +20,25 @@ type iSumComputeMetricsByUsageRequest interface {
 }
 
 type SumComputeMetricsByUsageRequest struct {
-	// The end timestamp for the query, in milliseconds.
+	// The end time for statistics collection. This parameter is required and must be a millisecond-level timestamp.
 	//
 	// example:
 	//
 	// 1718590596556
 	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// The project names.
+	// The list of instance names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	// The start timestamp for the query, in milliseconds.
+	// The start time for statistics collection. This parameter is required and must be a millisecond-level timestamp.
 	//
 	// example:
 	//
 	// 1715393576201
 	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	// The usage type. Valid values: `CU` (CU usage) and `SCAN` (scanned data volume).
+	// The usage type. Valid values:
+	//
+	// - CU: CU-hour usage.
+	//
+	// - SCAN: Scan-based usage.
 	//
 	// example:
 	//

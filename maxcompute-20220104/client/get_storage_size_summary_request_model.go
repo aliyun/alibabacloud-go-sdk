@@ -18,7 +18,7 @@ type iGetStorageSizeSummaryRequest interface {
 }
 
 type GetStorageSizeSummaryRequest struct {
-	// The date of statistics. The value is at the day level. The format is YYYYMMdd.
+	// The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
 	//
 	// example:
 	//

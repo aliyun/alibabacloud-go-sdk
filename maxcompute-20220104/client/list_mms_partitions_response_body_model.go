@@ -16,7 +16,7 @@ type iListMmsPartitionsResponseBody interface {
 }
 
 type ListMmsPartitionsResponseBody struct {
-	// The returned data.
+	// The data.
 	Data *ListMmsPartitionsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *ListMmsPartitionsResponseBody) Validate() error {
 }
 
 type ListMmsPartitionsResponseBodyData struct {
-	// The list of partitions.
+	// The list of returned partitions.
 	ObjectList []*ListMmsPartitionsResponseBodyDataObjectList `json:"objectList,omitempty" xml:"objectList,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -70,7 +70,7 @@ type ListMmsPartitionsResponseBodyData struct {
 	//
 	// 1
 	PageNum *int32 `json:"pageNum,omitempty" xml:"pageNum,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -142,37 +142,37 @@ func (s *ListMmsPartitionsResponseBodyData) Validate() error {
 }
 
 type ListMmsPartitionsResponseBodyDataObjectList struct {
-	// The ID of the database that contains the partition. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+	// The ID of the database to which the partition belongs. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
 	//
 	// example:
 	//
 	// 196
 	DbId *int64 `json:"dbId,omitempty" xml:"dbId,omitempty"`
-	// The database name. The term "database" refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
+	// The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
 	//
 	// example:
 	//
 	// d1
 	DbName *string `json:"dbName,omitempty" xml:"dbName,omitempty"`
-	// The destination MaxCompute project name.
+	// The name of the destination MaxCompute project.
 	//
 	// example:
 	//
 	// mms_test
 	DstProjectName *string `json:"dstProjectName,omitempty" xml:"dstProjectName,omitempty"`
-	// The destination MaxCompute schema name. This field is empty for MaxCompute projects that do not use schemas.
+	// The name of the destination MaxCompute schema. This value is empty for MaxCompute projects where the schema feature is not enabled.
 	//
 	// example:
 	//
 	// default
 	DstSchemaName *string `json:"dstSchemaName,omitempty" xml:"dstSchemaName,omitempty"`
-	// The destination MaxCompute table name.
+	// The name of the destination MaxCompute table.
 	//
 	// example:
 	//
 	// default
 	DstTableName *string `json:"dstTableName,omitempty" xml:"dstTableName,omitempty"`
-	// The destination MaxCompute partition value. By default, this matches the source partition value.
+	// The destination MaxCompute partition value. By default, this value is the same as the source partition value.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type ListMmsPartitionsResponseBodyDataObjectList struct {
 	//
 	// 2323
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The time when the DDL was last changed.
+	// lastDdlTime
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iGetTableInfoResponseBody interface {
 }
 
 type GetTableInfoResponseBody struct {
-	// The response result.
+	// The response data.
 	Data *GetTableInfoResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,13 +62,13 @@ func (s *GetTableInfoResponseBody) Validate() error {
 }
 
 type GetTableInfoResponseBodyData struct {
-	// Indicates whether automatic refresh of the materialized view is enabled. This parameter is returned only when the type is materialized view.
+	// Specifies whether automatic refresh is enabled for the materialized view. This parameter is returned only for materialized views.
 	//
 	// example:
 	//
 	// false
 	AutoRefreshEnabled *bool `json:"autoRefreshEnabled,omitempty" xml:"autoRefreshEnabled,omitempty"`
-	// The clustering properties. This parameter is returned only when the table type is clustered table.
+	// The clustering properties. This parameter is returned only for clustered tables.
 	ClusterInfo *GetTableInfoResponseBodyDataClusterInfo `json:"clusterInfo,omitempty" xml:"clusterInfo,omitempty" type:"Struct"`
 	// The table comment.
 	//
@@ -82,11 +82,11 @@ type GetTableInfoResponseBodyData struct {
 	//
 	// create table if not exists sale_detail( shop_name STRING, customer_id STRING, total_price DOUBLE) partitioned by (sale_date STRING, region STRING);
 	CreateTableDDL *string `json:"createTableDDL,omitempty" xml:"createTableDDL,omitempty"`
-	// The creation time. The time is in ISO 8601 format and in the UTC time zone.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-01-17T07:07:47Z
+	// 1782409156000
 	CreationTime *int64 `json:"creationTime,omitempty" xml:"creationTime,omitempty"`
 	// The display name.
 	//
@@ -100,51 +100,51 @@ type GetTableInfoResponseBodyData struct {
 	//
 	// 200
 	FileNum *int64 `json:"fileNum,omitempty" xml:"fileNum,omitempty"`
-	// Indicates whether the table is an external table. This parameter is returned only when the type is table.
+	// Indicates whether the object is an external table. This parameter is returned only for tables.
 	//
 	// example:
 	//
 	// false
 	IsExternalTable *bool `json:"isExternalTable,omitempty" xml:"isExternalTable,omitempty"`
-	// Indicates whether the data in the materialized view is invalid due to changes in the source table data. This parameter is returned only when the type is materialized view.
+	// Indicates whether the data of the materialized view is invalid due to changes in the source table data. This parameter is returned only for materialized views.
 	//
 	// example:
 	//
 	// false
 	IsOutdated *bool `json:"isOutdated,omitempty" xml:"isOutdated,omitempty"`
-	// The time when the data of the table or view was last accessed. This parameter is returned only when the table is a non-partitioned table.
+	// The last data access time of the table or view. This parameter is returned only for non-partitioned tables.
 	//
-	// > This data has been gradually collected since July 2023. If the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.
+	// > This data has been collected gradually since July 2023. The last_access_time cannot be collected if the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct reads.
 	//
 	// example:
 	//
-	// 2023-11-21T02:05:56Z
+	// 1782409157000
 	LastAccessTime *int64 `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
-	// The time when the DDL statement of the table or view was last modified.
+	// The last DDL modification time of the table or view.
 	//
 	// example:
 	//
-	// 2023-11-21T02:05:56Z
+	// 1782409157000
 	LastDDLTime *int64 `json:"lastDDLTime,omitempty" xml:"lastDDLTime,omitempty"`
-	// The time when the data of the table or view was last modified. The time is in ISO 8601 format and in the UTC time zone.
+	// The last data modification time of the table or view. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2023-11-21T02:05:56Z
+	// 1782409156000
 	LastModifiedTime *int64 `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
-	// The lifecycle in days.
+	// The lifecycle, in days.
 	//
 	// example:
 	//
 	// -1
 	Lifecycle *string `json:"lifecycle,omitempty" xml:"lifecycle,omitempty"`
-	// The external table location. This parameter is returned only when the type is external table.
+	// The external table location. This parameter is returned only for external tables.
 	//
 	// example:
 	//
 	// oss://oss-cn-hangzhou-internal.aliyuncs.com/oss-mc-test/Demo1/
 	Location *string `json:"location,omitempty" xml:"location,omitempty"`
-	// Indicates whether the table is a <props="china">[materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
+	// Indicates whether the object is a <props="china">[materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
 	//
 	// <props="intl">[materialized view](https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations).
 	//
@@ -160,25 +160,25 @@ type GetTableInfoResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The column information.
 	NativeColumns []*GetTableInfoResponseBodyDataNativeColumns `json:"nativeColumns,omitempty" xml:"nativeColumns,omitempty" type:"Repeated"`
-	// The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only when the type is external table.
+	// The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only for external tables.
 	//
 	// example:
 	//
 	// acs:ram::xxxxx:role/aliyunodpsdefaultrole
 	OdpsPropertiesRolearn *string `json:"odpsPropertiesRolearn,omitempty" xml:"odpsPropertiesRolearn,omitempty"`
-	// Indicates whether to ignore the header. This parameter is returned only when the type is external table.
+	// Specifies whether to ignore the header. This parameter is returned only for external tables.
 	//
 	// example:
 	//
 	// true
 	OdpsSqlTextOptionFlushHeader *bool `json:"odpsSqlTextOptionFlushHeader,omitempty" xml:"odpsSqlTextOptionFlushHeader,omitempty"`
-	// The number of header lines to ignore. This parameter is returned only when the type is external table.
+	// The number of header lines to ignore. This parameter is returned only for external tables.
 	//
 	// example:
 	//
 	// 1
 	OdpsTextOptionHeaderLinesCount *int64 `json:"odpsTextOptionHeaderLinesCount,omitempty" xml:"odpsTextOptionHeaderLinesCount,omitempty"`
-	// The account information of the owner of the table or view.
+	// The owner account of the table or view.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ type GetTableInfoResponseBodyData struct {
 	//
 	// odps_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// Indicates whether query rewrite through the materialized view is allowed. This parameter is returned only when the type is materialized view.
+	// Specifies whether query rewrite through the materialized view is allowed. This parameter is returned only for materialized views.
 	//
 	// example:
 	//
@@ -210,13 +210,13 @@ type GetTableInfoResponseBodyData struct {
 	//
 	// default
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The data size of the table. If the table is a non-partitioned table, the value is the data size of the table. If the table is a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in the partitioned table. Unit: bytes.
+	// The data size of the table. For a non-partitioned table, the value is the data size of the table. For a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in a partitioned table. Unit: bytes.
 	//
 	// example:
 	//
 	// 5372
 	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
-	// The external table parser. This parameter is returned only when the type is external table.
+	// The external table parser. This parameter is returned only for external tables.
 	//
 	// example:
 	//
@@ -230,13 +230,13 @@ type GetTableInfoResponseBodyData struct {
 	//
 	// 0
 	TableLabel *string `json:"tableLabel,omitempty" xml:"tableLabel,omitempty"`
-	// The name of the Tablestore table to be accessed. This parameter is returned only when the type is external table.
+	// The name of the Tablestore table to be accessed. This parameter is returned only for external tables.
 	//
 	// example:
 	//
 	// ots_tpch_orders
 	TablesotreTableName *string `json:"tablesotreTableName,omitempty" xml:"tablesotreTableName,omitempty"`
-	// The columns of the Tablestore table to be accessed by MaxCompute, including the primary key columns and attribute columns. This parameter is returned only when the type is external table.
+	// The columns of the Tablestore table to be accessed by MaxCompute, including primary key columns and attribute columns. This parameter is returned only for external tables.
 	//
 	// example:
 	//
@@ -248,7 +248,7 @@ type GetTableInfoResponseBodyData struct {
 	//
 	// - **external**: External table.
 	//
-	// - **view**: View.
+	// - **virtualView**: View.
 	//
 	// - **materializedView**: <props="china">[Materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
 	//
@@ -258,7 +258,7 @@ type GetTableInfoResponseBodyData struct {
 	//
 	// internal
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The statement used to create the view. This parameter is returned only when the type is view.
+	// The statement used to create the view. This parameter is returned only for views.
 	//
 	// example:
 	//
@@ -821,7 +821,7 @@ type GetTableInfoResponseBodyDataPartitionColumns struct {
 	//
 	// example:
 	//
-	// ds=\\"20190130\\"
+	// ds=\"20190130\"
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The data type.
 	//

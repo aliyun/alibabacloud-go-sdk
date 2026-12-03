@@ -62,37 +62,37 @@ func (s *GetMmsPartitionResponseBody) Validate() error {
 }
 
 type GetMmsPartitionResponseBodyData struct {
-	// The ID of the database that contains the partition. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+	// The ID of the database where the partition resides. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
 	//
 	// example:
 	//
 	// 12
 	DbId *int64 `json:"dbId,omitempty" xml:"dbId,omitempty"`
-	// The name of the database. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.
+	// The database name. The metadata hierarchy name for "database" varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.
 	//
 	// example:
 	//
 	// d1
 	DbName *string `json:"dbName,omitempty" xml:"dbName,omitempty"`
-	// The name of the destination MaxCompute project.
+	// The destination MaxCompute project name.
 	//
 	// example:
 	//
 	// mms_test
 	DstProjectName *string `json:"dstProjectName,omitempty" xml:"dstProjectName,omitempty"`
-	// The name of the destination MaxCompute schema. This parameter is null if the destination MaxCompute project does not use a schema layer.
+	// The destination MaxCompute schema name. This value is null if the schema layer is not enabled for the destination MaxCompute project.
 	//
 	// example:
 	//
 	// default
 	DstSchemaName *string `json:"dstSchemaName,omitempty" xml:"dstSchemaName,omitempty"`
-	// The name of the destination MaxCompute table.
+	// The destination MaxCompute table.
 	//
 	// example:
 	//
 	// test
 	DstTableName *string `json:"dstTableName,omitempty" xml:"dstTableName,omitempty"`
-	// The value of the destination MaxCompute partition. By default, this value is the same as the source partition value.
+	// The destination MaxCompute partition value. By default, this value is the same as the source partition value.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type GetMmsPartitionResponseBodyData struct {
 	//
 	// 2323
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The time of the last DDL operation.
+	// lastDdlTime
 	//
 	// example:
 	//

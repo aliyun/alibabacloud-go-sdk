@@ -22,7 +22,7 @@ type iListJobMetricResponseBody interface {
 }
 
 type ListJobMetricResponseBody struct {
-	// The response data.
+	// The returned result.
 	Data *ListJobMetricResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -38,15 +38,15 @@ type ListJobMetricResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: Informational response. The request was received and is being processed.
+	// - 1xx: Informational. The request was received and is being processed.
 	//
-	// - 2xx: Success. The request action was successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The request was successfully received, understood, and accepted.
 	//
-	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+	// - 3xx: Redirection. Further action is required to complete the request.
 	//
-	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific request conditions.
+	// - 4xx: Client error. The request contains bad syntax or cannot be fulfilled.
 	//
-	// - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+	// - 5xx: Server error. The server failed to fulfill the request.
 	//
 	// example:
 	//
@@ -203,9 +203,13 @@ func (s *ListJobMetricResponseBodyData) Validate() error {
 }
 
 type ListJobMetricResponseBodyDataMetrics struct {
-	// The metric-related information.
+	// The metric information.
+	//
+	// example:
+	//
+	// {"type":"total"}
 	Metric map[string]*string `json:"metric,omitempty" xml:"metric,omitempty"`
-	// The metric value information.
+	// The metric values.
 	Values [][]*float64 `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
 }
 

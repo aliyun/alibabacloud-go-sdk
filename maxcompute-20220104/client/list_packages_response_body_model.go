@@ -117,11 +117,11 @@ func (s *ListPackagesResponseBodyData) Validate() error {
 }
 
 type ListPackagesResponseBodyDataCreatedPackages struct {
-	// The creation time. The format is ISO 8601 and the time zone is UTC.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-08-02T02:30:34Z
+	// 1789616106000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The name of the package.
 	//
@@ -162,11 +162,11 @@ func (s *ListPackagesResponseBodyDataCreatedPackages) Validate() error {
 }
 
 type ListPackagesResponseBodyDataInstalledPackages struct {
-	// The installation time. The format is ISO 8601 and the time zone is UTC.
+	// The installation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-09-02T02:30:34Z
+	// 1655262766000
 	InstallTime *int64 `json:"installTime,omitempty" xml:"installTime,omitempty"`
 	// The name of the package.
 	//
@@ -174,7 +174,7 @@ type ListPackagesResponseBodyDataInstalledPackages struct {
 	//
 	// packageB
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The project to which the package belongs. This parameter is required if the package is installed.
+	// The project to which the package belongs. If the package is installed, this parameter is required.
 	//
 	// example:
 	//

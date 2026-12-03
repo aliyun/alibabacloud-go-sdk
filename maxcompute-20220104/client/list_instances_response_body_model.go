@@ -18,9 +18,9 @@ type iListInstancesResponseBody interface {
 }
 
 type ListInstancesResponseBody struct {
-	// The returned data.
+	// The returned result.
 	Data []*ListInstancesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// Indicates whether the request was successful. If the value of this parameter is not 200, the request failed.
+	// Indicates whether the operation is successful. If the value is not null and is not 200, the operation failed.
 	//
 	// example:
 	//

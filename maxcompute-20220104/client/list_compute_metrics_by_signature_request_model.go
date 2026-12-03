@@ -30,7 +30,7 @@ type iListComputeMetricsBySignatureRequest interface {
 }
 
 type ListComputeMetricsBySignatureRequest struct {
-	// The end time for the query. This value is a UNIX timestamp representing milliseconds.
+	// The end date. The value is a UNIX timestamp in milliseconds. This parameter is required.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListComputeMetricsBySignatureRequest struct {
 	//
 	// ALIYUN$7632***@aliyun.com
 	JobOwner *string `json:"jobOwner,omitempty" xml:"jobOwner,omitempty"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListComputeMetricsBySignatureRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The project names.
+	// The list of instance names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
 	// The SQL job signature.
 	//
@@ -68,15 +68,15 @@ type ListComputeMetricsBySignatureRequest struct {
 	//
 	// m4S/2HipBVngCX94MNIAqmM7Ov4=
 	Signature *string `json:"signature,omitempty" xml:"signature,omitempty"`
-	// The start time for the query. This value is a UNIX timestamp representing milliseconds.
+	// The start date. The value is a UNIX timestamp in milliseconds. This parameter is required.
 	//
 	// example:
 	//
 	// 1715393576201
 	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	// The metering type.
+	// The metering type. Valid values:
 	//
-	// - `ComputationSql`: the metering data of SQL jobs that are performed on internal tables.
+	// - ComputationSql: the metering data of SQL jobs that operate on internal tables.
 	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 

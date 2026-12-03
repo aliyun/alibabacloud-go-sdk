@@ -24,23 +24,25 @@ type iGetStorageSizeSummaryResponseBody interface {
 type GetStorageSizeSummaryResponseBody struct {
 	// The returned data.
 	Data *GetStorageSizeSummaryResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The business error code or an empty value.
+	// The business error code or a null value.
 	//
 	// - If success is false, a business error code is returned.
 	//
-	// - If success is true, an empty value is returned.
+	//
+	//
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
 	// success
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The description of the error.
+	// The error message.
 	//
 	// example:
 	//
 	// this quota is not exist.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// Indicates whether the business is successful. If this parameter is not empty and the value is not 200, the business fails.
+	// Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
 	//
 	// example:
 	//
@@ -117,19 +119,21 @@ func (s *GetStorageSizeSummaryResponseBody) Validate() error {
 }
 
 type GetStorageSizeSummaryResponseBodyData struct {
-	// The date of statistics.
+	// The statistical date.
+	//
+	// The format is YYYYMMDD.
 	//
 	// example:
 	//
 	// 20241205
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The timestamp of the last data update.
+	// The timestamp when the data was last updated.
 	//
 	// example:
 	//
 	// 1749090705919
 	Timestamp *int64 `json:"timestamp,omitempty" xml:"timestamp,omitempty"`
-	// The unit of the storage metric usage. It includes:
+	// The unit of the storage metric usage, including:
 	//
 	// - lowFreqStorage
 	//
@@ -139,7 +143,7 @@ type GetStorageSizeSummaryResponseBodyData struct {
 	//
 	// - totalStorage
 	Unit map[string]*string `json:"unit,omitempty" xml:"unit,omitempty"`
-	// The storage metrics. It includes:
+	// The storage metrics, including:
 	//
 	// - lowFreqStorage
 	//

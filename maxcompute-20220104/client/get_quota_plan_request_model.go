@@ -16,13 +16,13 @@ type iGetQuotaPlanRequest interface {
 }
 
 type GetQuotaPlanRequest struct {
-	// The ID of the region.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//

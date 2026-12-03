@@ -52,7 +52,7 @@ type iGetQuotaResponseBody interface {
 }
 
 type GetQuotaResponseBody struct {
-	// The order information.
+	// The billing policy information.
 	BillingPolicy *GetQuotaResponseBodyBillingPolicy `json:"billingPolicy,omitempty" xml:"billingPolicy,omitempty" type:"Struct"`
 	// The cluster ID.
 	//
@@ -60,13 +60,13 @@ type GetQuotaResponseBody struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the resource was created.
+	// The creation time of the resource. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1662430484000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+	// The creator of the resource. The value is the UID of the Alibaba Cloud account.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type GetQuotaResponseBody struct {
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
 	// The returned data.
 	Data *GetQuotaResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The quota ID.
+	// quota ID
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetQuotaResponseBody struct {
 	//
 	// quota_a
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The alias of the quota.
+	// The quota alias.
 	//
 	// example:
 	//
@@ -96,15 +96,7 @@ type GetQuotaResponseBody struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU": 10, "adhocCU": 0, "maxCU": 10, "schedulerType": "Fair"}
 	Parameter map[string]interface{} `json:"parameter,omitempty" xml:"parameter,omitempty"`
 	// The ID of the parent resource.
 	//
@@ -124,9 +116,9 @@ type GetQuotaResponseBody struct {
 	//
 	// 0b87b7a316654730544735643e9200
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+	// The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
 	SaleTag *GetQuotaResponseBodySaleTag `json:"saleTag,omitempty" xml:"saleTag,omitempty" type:"Struct"`
-	// The time-sharing information.
+	// The schedule information.
 	ScheduleInfo *GetQuotaResponseBodyScheduleInfo `json:"scheduleInfo,omitempty" xml:"scheduleInfo,omitempty" type:"Struct"`
 	// The resource status.
 	//
@@ -134,7 +126,7 @@ type GetQuotaResponseBody struct {
 	//
 	// ON
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The information about the level-2 quotas.
+	// The secondary quota information.
 	SubQuotaInfoList []*GetQuotaResponseBodySubQuotaInfoList `json:"subQuotaInfoList,omitempty" xml:"subQuotaInfoList,omitempty" type:"Repeated"`
 	// The resource tag of the quota.
 	//
@@ -148,7 +140,7 @@ type GetQuotaResponseBody struct {
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// This parameter corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -384,17 +376,17 @@ func (s *GetQuotaResponseBody) Validate() error {
 }
 
 type GetQuotaResponseBodyBillingPolicy struct {
-	// The billing method.
+	// The billing method. Valid values:
 	//
-	// - subscription: indicates a subscription quota.
+	// - subscription: Subscription quota.
 	//
-	// - payasyougo: indicates a pay-as-you-go quota.
+	// - payasyougo: Pay-as-you-go quota.
 	//
 	// example:
 	//
 	// subscription
 	BillingMethod *string `json:"billingMethod,omitempty" xml:"billingMethod,omitempty"`
-	// The specifications of the order.
+	// The order specification.
 	//
 	// example:
 	//
@@ -448,7 +440,7 @@ func (s *GetQuotaResponseBodyBillingPolicy) Validate() error {
 }
 
 type GetQuotaResponseBodyData struct {
-	// The order information.
+	// The billing policy information.
 	BillingPolicy *GetQuotaResponseBodyDataBillingPolicy `json:"billingPolicy,omitempty" xml:"billingPolicy,omitempty" type:"Struct"`
 	// The cluster ID.
 	//
@@ -456,19 +448,19 @@ type GetQuotaResponseBodyData struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the resource was created.
+	// The creation time of the resource. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1662430484000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+	// The creator of the resource. The value is the UID of the Alibaba Cloud account.
 	//
 	// example:
 	//
 	// 672863518
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// The quota ID.
+	// quota ID
 	//
 	// example:
 	//
@@ -480,7 +472,7 @@ type GetQuotaResponseBodyData struct {
 	//
 	// quota_a
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The alias of the quota.
+	// The quota alias.
 	//
 	// example:
 	//
@@ -490,15 +482,7 @@ type GetQuotaResponseBodyData struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU": 10, "adhocCU": 0, "maxCU": 10, "schedulerType": "Fair"}
 	Parameter map[string]interface{} `json:"parameter,omitempty" xml:"parameter,omitempty"`
 	// The ID of the parent resource.
 	//
@@ -512,9 +496,9 @@ type GetQuotaResponseBodyData struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+	// The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
 	SaleTag *GetQuotaResponseBodyDataSaleTag `json:"saleTag,omitempty" xml:"saleTag,omitempty" type:"Struct"`
-	// The time-sharing information.
+	// The schedule information.
 	ScheduleInfo *GetQuotaResponseBodyDataScheduleInfo `json:"scheduleInfo,omitempty" xml:"scheduleInfo,omitempty" type:"Struct"`
 	// The resource status.
 	//
@@ -522,7 +506,7 @@ type GetQuotaResponseBodyData struct {
 	//
 	// ON
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The information about the level-2 quotas.
+	// The secondary quota information.
 	SubQuotaInfoList []*GetQuotaResponseBodyDataSubQuotaInfoList `json:"subQuotaInfoList,omitempty" xml:"subQuotaInfoList,omitempty" type:"Repeated"`
 	// The resource tag of the quota.
 	//
@@ -536,7 +520,7 @@ type GetQuotaResponseBodyData struct {
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// This parameter corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -749,17 +733,17 @@ func (s *GetQuotaResponseBodyData) Validate() error {
 }
 
 type GetQuotaResponseBodyDataBillingPolicy struct {
-	// The billing method.
+	// The billing method. Valid values:
 	//
-	// - subscription: indicates a subscription quota.
+	// - subscription: Subscription quota.
 	//
-	// - payasyougo: indicates a pay-as-you-go quota.
+	// - payasyougo: Pay-as-you-go quota.
 	//
 	// example:
 	//
 	// subscription
 	BillingMethod *string `json:"billingMethod,omitempty" xml:"billingMethod,omitempty"`
-	// The specifications of the order.
+	// The order specification.
 	//
 	// example:
 	//
@@ -813,9 +797,9 @@ func (s *GetQuotaResponseBodyDataBillingPolicy) Validate() error {
 }
 
 type GetQuotaResponseBodyDataSaleTag struct {
-	// The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+	// The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
 	ResourceIds []*string `json:"resourceIds,omitempty" xml:"resourceIds,omitempty" type:"Repeated"`
-	// The type of the object. Currently, only quota and project are supported.
+	// The type of the object. Only quota and project are supported.
 	//
 	// example:
 	//
@@ -854,43 +838,41 @@ func (s *GetQuotaResponseBodyDataSaleTag) Validate() error {
 }
 
 type GetQuotaResponseBodyDataScheduleInfo struct {
-	// The quota plan that is in effect based on the scheduling plan.
+	// The quota plan that takes effect according to the schedule.
 	//
 	// example:
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when the currPlan was scheduled.
+	// The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 0800
+	// 08:00:00
 	CurrTime *string `json:"currTime,omitempty" xml:"currTime,omitempty"`
-	// The quota plan that is about to take effect based on the scheduling plan.
+	// The quota plan that will take effect according to the schedule.
 	//
 	// example:
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when the next_plan is scheduled.
+	// The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1700
+	// 17:00:00
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately.
-	//
-	// This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate-effect plan was triggered.
+	// The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1500
+	// 15:00:00
 	OnceTime *string `json:"onceTime,omitempty" xml:"onceTime,omitempty"`
 	// The name of the operator.
 	//
@@ -991,7 +973,7 @@ func (s *GetQuotaResponseBodyDataScheduleInfo) Validate() error {
 }
 
 type GetQuotaResponseBodyDataSubQuotaInfoList struct {
-	// The order information.
+	// The billing policy information.
 	BillingPolicy *GetQuotaResponseBodyDataSubQuotaInfoListBillingPolicy `json:"billingPolicy,omitempty" xml:"billingPolicy,omitempty" type:"Struct"`
 	// The cluster ID.
 	//
@@ -999,31 +981,31 @@ type GetQuotaResponseBodyDataSubQuotaInfoList struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the resource was created.
+	// The creation time of the resource. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1662430484000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+	// The creator of the resource. The value is the UID of the Alibaba Cloud account.
 	//
 	// example:
 	//
 	// 672863518
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// The level-2 quota ID.
+	// The ID of the secondary quota.
 	//
 	// example:
 	//
 	// 1000048
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the level-2 quota.
+	// The name of the secondary quota.
 	//
 	// example:
 	//
 	// subquotaA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The nickname of the level-2 quota.
+	// The nickname of the secondary quota.
 	//
 	// example:
 	//
@@ -1043,7 +1025,7 @@ type GetQuotaResponseBodyDataSubQuotaInfoList struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+	// The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
 	SaleTag *GetQuotaResponseBodyDataSubQuotaInfoListSaleTag `json:"saleTag,omitempty" xml:"saleTag,omitempty" type:"Struct"`
 	// The time-sharing information.
 	ScheduleInfo *GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo `json:"scheduleInfo,omitempty" xml:"scheduleInfo,omitempty" type:"Struct"`
@@ -1065,7 +1047,7 @@ type GetQuotaResponseBodyDataSubQuotaInfoList struct {
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// This parameter corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -1265,17 +1247,17 @@ func (s *GetQuotaResponseBodyDataSubQuotaInfoList) Validate() error {
 }
 
 type GetQuotaResponseBodyDataSubQuotaInfoListBillingPolicy struct {
-	// The billing method.
+	// The billing method. Valid values:
 	//
-	// - subscription: indicates a subscription quota.
+	// - subscription: Subscription quota.
 	//
-	// - payasyougo: indicates a pay-as-you-go quota.
+	// - payasyougo: Pay-as-you-go quota.
 	//
 	// example:
 	//
 	// subscription
 	BillingMethod *string `json:"billingMethod,omitempty" xml:"billingMethod,omitempty"`
-	// The specifications of the order.
+	// The order specification.
 	//
 	// example:
 	//
@@ -1329,25 +1311,25 @@ func (s *GetQuotaResponseBodyDataSubQuotaInfoListBillingPolicy) Validate() error
 }
 
 type GetQuotaResponseBodyDataSubQuotaInfoListParameter struct {
-	// The value of elastic reserved CUs.
+	// The number of elastic reserved CUs.
 	//
 	// example:
 	//
 	// 50
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	// Enables the priority feature.
+	// Specifies whether priority is enabled.
 	//
 	// example:
 	//
 	// true
 	EnablePriority *bool `json:"enablePriority,omitempty" xml:"enablePriority,omitempty"`
-	// Specifies whether to enable exclusive use.
+	// Specifies whether the quota is exclusive.
 	//
 	// example:
 	//
 	// true
 	ForceReservedMin *bool `json:"forceReservedMin,omitempty" xml:"forceReservedMin,omitempty"`
-	// The upper limit of reserved computing units (CUs).
+	// The upper limit of reserved CUs.
 	//
 	// This parameter is required.
 	//
@@ -1355,7 +1337,7 @@ type GetQuotaResponseBodyDataSubQuotaInfoListParameter struct {
 	//
 	// 50
 	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
-	// The guaranteed reserved CUs.
+	// The guaranteed number of reserved CUs.
 	//
 	// This parameter is required.
 	//
@@ -1369,7 +1351,7 @@ type GetQuotaResponseBodyDataSubQuotaInfoListParameter struct {
 	//
 	// Fifo/Fair
 	SchedulerType *string `json:"schedulerType,omitempty" xml:"schedulerType,omitempty"`
-	// The upper limit of CUs for a single job.
+	// The CU limit for a single job.
 	//
 	// example:
 	//
@@ -1453,9 +1435,9 @@ func (s *GetQuotaResponseBodyDataSubQuotaInfoListParameter) Validate() error {
 }
 
 type GetQuotaResponseBodyDataSubQuotaInfoListSaleTag struct {
-	// The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+	// The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
 	ResourceIds []*string `json:"resourceIds,omitempty" xml:"resourceIds,omitempty" type:"Repeated"`
-	// The type of the object. Currently, only quota and project are supported.
+	// The type of the object. Only quota and project are supported.
 	//
 	// example:
 	//
@@ -1494,43 +1476,41 @@ func (s *GetQuotaResponseBodyDataSubQuotaInfoListSaleTag) Validate() error {
 }
 
 type GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo struct {
-	// The quota plan that is in effect based on the scheduling plan.
+	// The quota plan that takes effect according to the schedule.
 	//
 	// example:
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when the currPlan was scheduled.
+	// The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 0800
+	// 08:00:00
 	CurrTime *string `json:"currTime,omitempty" xml:"currTime,omitempty"`
-	// The quota plan that is about to take effect based on the scheduling plan.
+	// The quota plan that will take effect according to the schedule.
 	//
 	// example:
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when the next_plan is scheduled.
+	// The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1700
+	// 17:00:00
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately.
-	//
-	// This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate-effect plan was triggered.
+	// The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1500
+	// 15:00:00
 	OnceTime *string `json:"onceTime,omitempty" xml:"onceTime,omitempty"`
 	// The name of the operator.
 	//
@@ -1631,9 +1611,9 @@ func (s *GetQuotaResponseBodyDataSubQuotaInfoListScheduleInfo) Validate() error 
 }
 
 type GetQuotaResponseBodySaleTag struct {
-	// The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+	// The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
 	ResourceIds []*string `json:"resourceIds,omitempty" xml:"resourceIds,omitempty" type:"Repeated"`
-	// The type of the object. Currently, only quota and project are supported.
+	// The type of the object. Only quota and project are supported.
 	//
 	// example:
 	//
@@ -1672,43 +1652,41 @@ func (s *GetQuotaResponseBodySaleTag) Validate() error {
 }
 
 type GetQuotaResponseBodyScheduleInfo struct {
-	// The quota plan that is in effect based on the scheduling plan.
+	// The quota plan that takes effect according to the schedule.
 	//
 	// example:
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when the currPlan was scheduled.
+	// The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 0800
+	// 08:00:00
 	CurrTime *string `json:"currTime,omitempty" xml:"currTime,omitempty"`
-	// The quota plan that is about to take effect based on the scheduling plan.
+	// The quota plan that will take effect according to the schedule.
 	//
 	// example:
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when the next_plan is scheduled.
+	// The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1700
+	// 17:00:00
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately.
-	//
-	// This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate-effect plan was triggered.
+	// The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1500
+	// 15:00:00
 	OnceTime *string `json:"onceTime,omitempty" xml:"onceTime,omitempty"`
 	// The name of the operator.
 	//
@@ -1809,7 +1787,7 @@ func (s *GetQuotaResponseBodyScheduleInfo) Validate() error {
 }
 
 type GetQuotaResponseBodySubQuotaInfoList struct {
-	// The order information.
+	// The billing policy information.
 	BillingPolicy *GetQuotaResponseBodySubQuotaInfoListBillingPolicy `json:"billingPolicy,omitempty" xml:"billingPolicy,omitempty" type:"Struct"`
 	// The cluster ID.
 	//
@@ -1817,31 +1795,31 @@ type GetQuotaResponseBodySubQuotaInfoList struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the resource was created.
+	// The creation time of the resource. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1662430484000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The creator of the resource. This parameter is the UID of an Alibaba Cloud account.
+	// The creator of the resource. The value is the UID of the Alibaba Cloud account.
 	//
 	// example:
 	//
 	// 672863518
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// The level-2 quota ID.
+	// The ID of the secondary quota.
 	//
 	// example:
 	//
 	// 1000048
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the level-2 quota.
+	// The name of the secondary quota.
 	//
 	// example:
 	//
 	// subquotaA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The alias of the level-2 quota.
+	// The alias of the secondary quota.
 	//
 	// example:
 	//
@@ -1851,15 +1829,7 @@ type GetQuotaResponseBodySubQuotaInfoList struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU": 10, "adhocCU": 0, "maxCU": 10, "schedulerType": "Fair"}
 	Parameter *GetQuotaResponseBodySubQuotaInfoListParameter `json:"parameter,omitempty" xml:"parameter,omitempty" type:"Struct"`
 	// The ID of the parent resource.
 	//
@@ -1873,9 +1843,9 @@ type GetQuotaResponseBodySubQuotaInfoList struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The identifier of the MaxCompute quota object. This identifier is the same as the identifier in the bill of Alibaba Cloud. This parameter is used in tagging scenarios.
+	// The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
 	SaleTag *GetQuotaResponseBodySubQuotaInfoListSaleTag `json:"saleTag,omitempty" xml:"saleTag,omitempty" type:"Struct"`
-	// The time-sharing information.
+	// The schedule information.
 	ScheduleInfo *GetQuotaResponseBodySubQuotaInfoListScheduleInfo `json:"scheduleInfo,omitempty" xml:"scheduleInfo,omitempty" type:"Struct"`
 	// The resource status.
 	//
@@ -1895,7 +1865,7 @@ type GetQuotaResponseBodySubQuotaInfoList struct {
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// This parameter corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -2095,17 +2065,17 @@ func (s *GetQuotaResponseBodySubQuotaInfoList) Validate() error {
 }
 
 type GetQuotaResponseBodySubQuotaInfoListBillingPolicy struct {
-	// The billing method.
+	// The billing method. Valid values:
 	//
-	// - subscription: indicates a subscription quota.
+	// - subscription: Subscription quota.
 	//
-	// - payasyougo: indicates a pay-as-you-go quota.
+	// - payasyougo: Pay-as-you-go quota.
 	//
 	// example:
 	//
 	// subscription
 	BillingMethod *string `json:"billingMethod,omitempty" xml:"billingMethod,omitempty"`
-	// The specifications of the order.
+	// The order specification.
 	//
 	// example:
 	//
@@ -2159,25 +2129,25 @@ func (s *GetQuotaResponseBodySubQuotaInfoListBillingPolicy) Validate() error {
 }
 
 type GetQuotaResponseBodySubQuotaInfoListParameter struct {
-	// The value of elastic reserved CUs.
+	// The number of elastic reserved CUs.
 	//
 	// example:
 	//
 	// 50
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	// Enables the priority feature.
+	// Specifies whether priority is enabled.
 	//
 	// example:
 	//
 	// true
 	EnablePriority *bool `json:"enablePriority,omitempty" xml:"enablePriority,omitempty"`
-	// Specifies whether to enable exclusive use.
+	// Specifies whether the quota is exclusive.
 	//
 	// example:
 	//
 	// true
 	ForceReservedMin *bool `json:"forceReservedMin,omitempty" xml:"forceReservedMin,omitempty"`
-	// The upper limit of reserved computing units (CUs).
+	// The upper limit of reserved CUs.
 	//
 	// This parameter is required.
 	//
@@ -2185,7 +2155,7 @@ type GetQuotaResponseBodySubQuotaInfoListParameter struct {
 	//
 	// 50
 	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
-	// The guaranteed reserved CUs.
+	// The guaranteed number of reserved CUs.
 	//
 	// This parameter is required.
 	//
@@ -2199,7 +2169,7 @@ type GetQuotaResponseBodySubQuotaInfoListParameter struct {
 	//
 	// Fifo/Fair
 	SchedulerType *string `json:"schedulerType,omitempty" xml:"schedulerType,omitempty"`
-	// The upper limit of CUs for a single job.
+	// The CU limit for a single job.
 	//
 	// example:
 	//
@@ -2283,9 +2253,9 @@ func (s *GetQuotaResponseBodySubQuotaInfoListParameter) Validate() error {
 }
 
 type GetQuotaResponseBodySubQuotaInfoListSaleTag struct {
-	// The identifier of the MaxCompute quota object. This identifier also exists in the billing subsystem of Alibaba Cloud. You can use this identifier to associate the costs of a quota object with a tag.
+	// The identifier of the MaxCompute quota object. This identifier also exists in the Alibaba Cloud billing subsystem. You can use this identifier to associate all fees of the quota object with a specific tag.
 	ResourceIds []*string `json:"resourceIds,omitempty" xml:"resourceIds,omitempty" type:"Repeated"`
-	// The type of the object. Currently, only quota and project are supported.
+	// The type of the object. Only quota and project are supported.
 	//
 	// example:
 	//
@@ -2324,43 +2294,41 @@ func (s *GetQuotaResponseBodySubQuotaInfoListSaleTag) Validate() error {
 }
 
 type GetQuotaResponseBodySubQuotaInfoListScheduleInfo struct {
-	// The quota plan that is in effect based on the scheduling plan.
+	// The quota plan that takes effect according to the schedule.
 	//
 	// example:
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when the currPlan was scheduled.
+	// The time when the current plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 0800
+	// 08:00:00
 	CurrTime *string `json:"currTime,omitempty" xml:"currTime,omitempty"`
-	// The quota plan that is about to take effect based on the scheduling plan.
+	// The quota plan that will take effect according to the schedule.
 	//
 	// example:
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when the next_plan is scheduled.
+	// The time when the next plan is scheduled. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1700
+	// 17:00:00
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately.
-	//
-	// This parameter is not empty if a user triggers a plan that is different from the curr_plan to take effect immediately.
+	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from the current plan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate-effect plan was triggered.
+	// The time when the immediate effect is triggered. The format is HH:mm:ss (24-hour clock).
 	//
 	// example:
 	//
-	// 1500
+	// 15:00:00
 	OnceTime *string `json:"onceTime,omitempty" xml:"onceTime,omitempty"`
 	// The name of the operator.
 	//

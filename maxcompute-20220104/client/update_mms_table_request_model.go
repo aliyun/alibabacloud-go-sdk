@@ -20,7 +20,7 @@ type iUpdateMmsTableRequest interface {
 }
 
 type UpdateMmsTableRequest struct {
-	// The name of the destination MaxCompute table. If you do not specify this parameter, the source table name is used.
+	// The name of the destination MaxCompute table. By default, the name is the same as the original table name.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type UpdateMmsTableRequest struct {
 	//
 	// dst_project_name
 	DstProjectName *string `json:"dstProjectName,omitempty" xml:"dstProjectName,omitempty"`
-	// The schema of the destination MaxCompute project.
+	// The destination MaxCompute schema.
 	//
 	// example:
 	//

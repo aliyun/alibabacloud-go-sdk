@@ -62,19 +62,19 @@ func (s *ListTablesResponseBody) Validate() error {
 }
 
 type ListTablesResponseBodyData struct {
-	// Indicates the marker after which the returned list begins.
+	// Specifies the marker from which results are returned in alphabetical order.
 	//
 	// example:
 	//
 	// cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==
 	Marker *string `json:"marker,omitempty" xml:"marker,omitempty"`
-	// The maximum number of entries returned per page.
+	// The maximum number of results to return per page.
 	//
 	// example:
 	//
 	// 10
 	MaxItem *int32 `json:"maxItem,omitempty" xml:"maxItem,omitempty"`
-	// The information about tables.
+	// The table information.
 	Tables []*ListTablesResponseBodyDataTables `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
 }
 
@@ -127,25 +127,25 @@ func (s *ListTablesResponseBodyData) Validate() error {
 }
 
 type ListTablesResponseBodyDataTables struct {
-	// The time when the table was created.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-01-17T07:07:47Z
+	// 1719974304000
 	CreationTime *int64 `json:"creationTime,omitempty" xml:"creationTime,omitempty"`
-	// The display name of the table.
+	// The display name.
 	//
 	// example:
 	//
 	// sale_detail
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//
 	// sale_detail
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The owner of the table.
+	// The table owner.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type ListTablesResponseBodyDataTables struct {
 	//
 	// default
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The type of the table.
+	// The table type.
 	//
 	// example:
 	//

@@ -22,15 +22,23 @@ type iGetQuotaRequest interface {
 type GetQuotaRequest struct {
 	// Deprecated
 	AkProven *string `json:"AkProven,omitempty" xml:"AkProven,omitempty"`
-	// Specifies whether to include submodules. Valid values: -true: includes submodules. -false (default): does not include submodules.
+	// Specifies whether to include submodules. Valid values:
+	//
+	// - true: Includes submodules.
+	//
+	// - false: Does not include submodules. This is the default value.
 	//
 	// example:
 	//
 	// false
 	Mock *bool `json:"mock,omitempty" xml:"mock,omitempty"`
 	// Deprecated
+	//
+	// The region.
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
 	// Deprecated
+	//
+	// The tenant ID.
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
 }
 

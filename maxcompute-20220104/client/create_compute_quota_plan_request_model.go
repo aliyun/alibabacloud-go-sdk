@@ -16,7 +16,7 @@ type iCreateComputeQuotaPlanRequest interface {
 }
 
 type CreateComputeQuotaPlanRequest struct {
-	// The name of quota plan.
+	// The name of the new plan. The name must be unique among all plans under the same level-1 quota.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type CreateComputeQuotaPlanRequest struct {
 	//
 	// planA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The parameters of quota plan.
+	// The level-1 quota configuration corresponding to the plan. The parameter field is used to specify the elastic reserved CUs for the level-1 quota.
 	Quota *CreateComputeQuotaPlanRequestQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 }
 
@@ -64,9 +64,9 @@ func (s *CreateComputeQuotaPlanRequest) Validate() error {
 }
 
 type CreateComputeQuotaPlanRequestQuota struct {
-	// The parameters of level-1 quota.
+	// The elastic reserved CU value for the level-1 quota.
 	Parameter *CreateComputeQuotaPlanRequestQuotaParameter `json:"parameter,omitempty" xml:"parameter,omitempty" type:"Struct"`
-	// The list of level-2 quotas.
+	// The complete list of CU configurations for existing level-2 quotas in this plan. The nicknames and the number of level-2 quotas must match the current list under the level-1 quota.
 	SubQuotaInfoList []*CreateComputeQuotaPlanRequestQuotaSubQuotaInfoList `json:"subQuotaInfoList,omitempty" xml:"subQuotaInfoList,omitempty" type:"Repeated"`
 }
 
@@ -115,9 +115,7 @@ func (s *CreateComputeQuotaPlanRequestQuota) Validate() error {
 }
 
 type CreateComputeQuotaPlanRequestQuotaParameter struct {
-	// The value of elastic Reserved CUs in the level-1 quota.
-	//
-	// > The default value is 0. The maximum value of this parameter must be equal to the number of subscription-based reserved CUs and cannot exceed 10,000 CUs.
+	// The elastic reserved CU value.
 	//
 	// This parameter is required.
 	//
@@ -149,7 +147,7 @@ func (s *CreateComputeQuotaPlanRequestQuotaParameter) Validate() error {
 }
 
 type CreateComputeQuotaPlanRequestQuotaSubQuotaInfoList struct {
-	// The nickname of the level-2 quota.
+	// The nickname of the existing level-2 quota. This nickname is used to match the configuration. No new level-2 quotas are created when the plan is created.
 	//
 	// This parameter is required.
 	//
@@ -157,7 +155,7 @@ type CreateComputeQuotaPlanRequestQuotaSubQuotaInfoList struct {
 	//
 	// os_ComputeQuota
 	NickName *string `json:"nickName,omitempty" xml:"nickName,omitempty"`
-	// The parameters of the level-2 quota.
+	// The CU configuration for the level-2 quota.
 	Parameter *CreateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter `json:"parameter,omitempty" xml:"parameter,omitempty" type:"Struct"`
 }
 
@@ -197,9 +195,11 @@ func (s *CreateComputeQuotaPlanRequestQuotaSubQuotaInfoList) Validate() error {
 }
 
 type CreateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter struct {
-	// The value of elastic Reserved CUs.
+	// The elastic reserved CU value.
 	//
-	// > The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota.
+	// >
+	//
+	// > - The sum of elasticReservedCU for all level-2 quotas cannot exceed the elasticReservedCU of the level-1 quota.
 	//
 	// This parameter is required.
 	//
@@ -207,9 +207,11 @@ type CreateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter struct {
 	//
 	// 50
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	// The value of maxCU in Reserved CUs.
+	// The upper limit of reserved CUs.
 	//
-	// > The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.
+	// >
+	//
+	// > - The maxCU of a level-2 quota cannot exceed the maxCU of the level-1 quota.
 	//
 	// This parameter is required.
 	//
@@ -217,13 +219,13 @@ type CreateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter struct {
 	//
 	// 50
 	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
-	// The value of minCU in Reserved CUs.
-	//
-	// > - The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.
+	// The guaranteed reserved CUs.
 	//
 	// >
 	//
-	// > - The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.
+	// > - The minCU of a level-2 quota cannot exceed its own maxCU.
+	//
+	// > - The sum of minCU for all level-2 quotas cannot exceed the minCU of the level-1 quota.
 	//
 	// This parameter is required.
 	//

@@ -16,13 +16,13 @@ type iStartMmsJobResponseBody interface {
 }
 
 type StartMmsJobResponseBody struct {
-	// The ID of the migration job.
+	// The migration job ID.
 	//
 	// example:
 	//
 	// 88
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

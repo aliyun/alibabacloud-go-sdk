@@ -22,31 +22,31 @@ type iListTablesRequest interface {
 }
 
 type ListTablesRequest struct {
-	// Specifies the marker after which the returned list begins.
+	// Specifies the marker from which results are returned in alphabetical order.
 	//
 	// example:
 	//
 	// Y29tbWlzc2lvbl9leHRlcm5hbF91cmdlXzFfd3Ih
 	Marker *string `json:"marker,omitempty" xml:"marker,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of results to return per page.
 	//
 	// example:
 	//
 	// 10
 	MaxItem *int32 `json:"maxItem,omitempty" xml:"maxItem,omitempty"`
-	// The names of the returned resources. The names must start with the value specified by the prefix parameter. If the prefix parameter is set to a, the names of the returned resources must start with a.
+	// Specifies the prefix for the returned resource names. Only resources whose names start with the specified prefix are returned. For example, if the prefix is a, all returned resource names start with a.
 	//
 	// example:
 	//
 	// a
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The name of the schema.
+	// The schema name.
 	//
 	// example:
 	//
 	// default
 	SchemaName *string `json:"schemaName,omitempty" xml:"schemaName,omitempty"`
-	// The type of the table.
+	// The table type.
 	//
 	// example:
 	//

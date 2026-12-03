@@ -32,11 +32,11 @@ type iQueryTunnelMetricRequest interface {
 }
 
 type QueryTunnelMetricRequest struct {
-	// A list of HTTP status codes for requests.
+	// The list of HTTP status codes of the requests.
 	CodeList []*int32 `json:"codeList,omitempty" xml:"codeList,omitempty" type:"Repeated"`
-	// A list of grouping criteria.
+	// The list of grouping criteria.
 	GroupList []*string `json:"groupList,omitempty" xml:"groupList,omitempty" type:"Repeated"`
-	// A list of operation types.
+	// The list of operation types.
 	OperationList []*string `json:"operationList,omitempty" xml:"operationList,omitempty" type:"Repeated"`
 	// The name of the project.
 	//
@@ -44,31 +44,31 @@ type QueryTunnelMetricRequest struct {
 	//
 	// project_a
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The nickname of the level-2 Tunnel quota.
+	// The nickname of the Tunnel level-2 quota.
 	//
-	// The nickname of a shared quota is `default`.
+	// The nickname of a shared quota is default.
 	//
-	// The format of a dedicated quota nickname is `quotaNickname#subQuotaNickname`.
+	// The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.
 	//
 	// example:
 	//
 	// default
 	QuotaNickname *string `json:"quotaNickname,omitempty" xml:"quotaNickname,omitempty"`
-	// A list of table names.
+	// The list of table names.
 	//
-	// The tables belong to a project. Therefore, if `tableList` is not empty, `project` cannot be empty.
+	// Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.
 	TableList []*string `json:"tableList,omitempty" xml:"tableList,omitempty" type:"Repeated"`
-	// The maximum number of data entries to return.
+	// The limit on the number of data records.
 	//
-	// This parameter takes effect when the grouping criterion includes `table` or `ip`.
+	// This parameter takes effect when the grouping criterion includes table or ip.
 	//
-	// The default value is 10. The maximum value is 100.
+	// Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
 	TopN *int32 `json:"topN,omitempty" xml:"topN,omitempty"`
-	// The end of the time range for the query.
+	// The end time of the query time range. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type QueryTunnelMetricRequest struct {
 	//
 	// 1735536322
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The start of the time range for the query.
+	// The start time of the query time range. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -84,9 +84,9 @@ type QueryTunnelMetricRequest struct {
 	//
 	// 1735534322
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The data aggregation policy. The default value is `max`.
+	// The data aggregation strategy. Default value: max.
 	//
-	// Data is collected at a frequency of 1 minute. If you query data over a long time range, the automatic step size for data display may exceed 1 minute. In this case, metrics are aggregated. This parameter specifies the aggregation logic.
+	// The data collection frequency is 1 minute. When the query time range is large, the adaptive step size for data display exceeds 1 minute, and the metrics are aggregated. This parameter specifies the data aggregation logic.
 	//
 	// example:
 	//

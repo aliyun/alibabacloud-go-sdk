@@ -62,7 +62,7 @@ func (s *ListProjectUsersResponseBody) Validate() error {
 }
 
 type ListProjectUsersResponseBodyData struct {
-	// An array that contains users.
+	// The list of users.
 	Users []*ListProjectUsersResponseBodyDataUsers `json:"users,omitempty" xml:"users,omitempty" type:"Repeated"`
 }
 
@@ -97,7 +97,7 @@ func (s *ListProjectUsersResponseBodyData) Validate() error {
 }
 
 type ListProjectUsersResponseBodyDataUsers struct {
-	// The name of the user.
+	// The username.
 	//
 	// example:
 	//

@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("MaxCompute")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"ap-northeast-1":              dara.String("maxcompute.aliyuncs.com"),
@@ -114,13 +122,13 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Activate a Quota Plan Immediately.
+// Immediately activates a quota plan.
 //
 // Description:
 //
-// Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
 //
-// <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
 //
 // @param headers - map
 //
@@ -153,13 +161,13 @@ func (client *Client) ApplyComputeQuotaPlanWithOptions(nickname *string, planNam
 
 // Summary:
 //
-// Activate a Quota Plan Immediately.
+// Immediately activates a quota plan.
 //
 // Description:
 //
-// Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
 //
-// <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
 //
 // @return ApplyComputeQuotaPlanResponse
 func (client *Client) ApplyComputeQuotaPlan(nickname *string, planName *string) (_result *ApplyComputeQuotaPlanResponse, _err error) {
@@ -176,13 +184,257 @@ func (client *Client) ApplyComputeQuotaPlan(nickname *string, planName *string) 
 
 // Summary:
 //
-// Creates a quota plan.
+// Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.
+//
+// @param request - CancelAgentChatRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CancelAgentChatResponse
+func (client *Client) CancelAgentChatWithOptions(request *CancelAgentChatRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CancelAgentChatResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentType) {
+		body["agentType"] = request.AgentType
+	}
+
+	if !dara.IsNil(request.ConversationId) {
+		body["conversationId"] = request.ConversationId
+	}
+
+	if !dara.IsNil(request.ExpectedTurnId) {
+		body["expectedTurnId"] = request.ExpectedTurnId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CancelAgentChat"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/chat/cancel"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CancelAgentChatResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.
+//
+// @param request - CancelAgentChatRequest
+//
+// @return CancelAgentChatResponse
+func (client *Client) CancelAgentChat(request *CancelAgentChatRequest) (_result *CancelAgentChatResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CancelAgentChatResponse{}
+	_body, _err := client.CancelAgentChatWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Provides the public endpoint for the MaxAgent service.
 //
 // Description:
 //
-// Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
+// Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
 //
-// <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+// @param request - ChatSseRequest
+//
+// @param headers - ChatSseHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ChatSseResponse
+func (client *Client) ChatSseWithSSE(request *ChatSseRequest, headers *ChatSseHeaders, runtime *dara.RuntimeOptions, _yield chan *ChatSseResponse, _yieldErr chan error) {
+	defer close(_yield)
+	client.chatSseWithSSE_opYieldFunc(_yield, _yieldErr, request, headers, runtime)
+	return
+}
+
+// Summary:
+//
+// Provides the public endpoint for the MaxAgent service.
+//
+// Description:
+//
+// Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+//
+// @param request - ChatSseRequest
+//
+// @param headers - ChatSseHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ChatSseResponse
+func (client *Client) ChatSseWithOptions(request *ChatSseRequest, headers *ChatSseHeaders, runtime *dara.RuntimeOptions) (_result *ChatSseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AgentType) {
+		query["agentType"] = request.AgentType
+	}
+
+	if !dara.IsNil(request.AnalysisMode) {
+		query["analysisMode"] = request.AnalysisMode
+	}
+
+	if !dara.IsNil(request.AnalysisRunId) {
+		query["analysisRunId"] = request.AnalysisRunId
+	}
+
+	if !dara.IsNil(request.ChatId) {
+		query["chatId"] = request.ChatId
+	}
+
+	if !dara.IsNil(request.CommandId) {
+		query["commandId"] = request.CommandId
+	}
+
+	if !dara.IsNil(request.DashboardContext) {
+		query["dashboardContext"] = request.DashboardContext
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.ProjectSchemaModel) {
+		query["projectSchemaModel"] = request.ProjectSchemaModel
+	}
+
+	if !dara.IsNil(request.Prompt) {
+		query["prompt"] = request.Prompt
+	}
+
+	if !dara.IsNil(request.ReportOnCompletion) {
+		query["reportOnCompletion"] = request.ReportOnCompletion
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	if !dara.IsNil(request.SemanticPackId) {
+		query["semanticPackId"] = request.SemanticPackId
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["source"] = request.Source
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.AkProven) {
+		realHeaders["AkProven"] = dara.String(dara.ToString(dara.StringValue(headers.AkProven)))
+	}
+
+	if !dara.IsNil(headers.XAcsAcceptLanguage) {
+		realHeaders["x-acs-accept-language"] = dara.String(dara.ToString(dara.StringValue(headers.XAcsAcceptLanguage)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ChatSse"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/chat/sse"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("string"),
+	}
+	_result = &ChatSseResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Provides the public endpoint for the MaxAgent service.
+//
+// Description:
+//
+// Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+//
+// @param request - ChatSseRequest
+//
+// @return ChatSseResponse
+func (client *Client) ChatSse(request *ChatSseRequest) (_result *ChatSseResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := &ChatSseHeaders{}
+	_result = &ChatSseResponse{}
+	_body, _err := client.ChatSseWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of elastic reserved CUs in MaxCompute.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The level-2 quota CU configuration in the request failed validation.
+//
+// **Solution*	- The sum of `minCU` for all level-2 quotas must equal the `minCU` of the level-1 quota, and the `maxCU` of each level-2 quota must be greater than or equal to its `minCU`. Modify the request based on the specific values in the `Message` and try again.
+//
+// ### `QUOTA_PLAN_DUPLICATE` (HTTP 400)
+//
+// **Cause*	- The sub-quota configuration of the plan to be created duplicates an existing plan.
+//
+// **Solution*	- The `Message` provides the names of the existing plan and the plan to be created. Call `ListComputeQuotaPlan` to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using `UpdateComputeSubQuota`, re-query the Default plan and compare again.
 //
 // @param request - CreateComputeQuotaPlanRequest
 //
@@ -233,13 +485,27 @@ func (client *Client) CreateComputeQuotaPlanWithOptions(nickname *string, reques
 
 // Summary:
 //
-// Creates a quota plan.
+// Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.
 //
 // Description:
 //
-// Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)
 //
-// <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of elastic reserved CUs in MaxCompute.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The level-2 quota CU configuration in the request failed validation.
+//
+// **Solution*	- The sum of `minCU` for all level-2 quotas must equal the `minCU` of the level-1 quota, and the `maxCU` of each level-2 quota must be greater than or equal to its `minCU`. Modify the request based on the specific values in the `Message` and try again.
+//
+// ### `QUOTA_PLAN_DUPLICATE` (HTTP 400)
+//
+// **Cause*	- The sub-quota configuration of the plan to be created duplicates an existing plan.
+//
+// **Solution*	- The `Message` provides the names of the existing plan and the plan to be created. Call `ListComputeQuotaPlan` to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using `UpdateComputeSubQuota`, re-query the Default plan and compare again.
 //
 // @param request - CreateComputeQuotaPlanRequest
 //
@@ -258,7 +524,7 @@ func (client *Client) CreateComputeQuotaPlan(nickname *string, request *CreateCo
 
 // Summary:
 //
-// Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).
+// Creates a data source for data migration from the data source to MaxCompute by using MMA.
 //
 // @param request - CreateMmsDataSourceRequest
 //
@@ -317,7 +583,7 @@ func (client *Client) CreateMmsDataSourceWithOptions(request *CreateMmsDataSourc
 
 // Summary:
 //
-// Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).
+// Creates a data source for data migration from the data source to MaxCompute by using MMA.
 //
 // @param request - CreateMmsDataSourceRequest
 //
@@ -336,7 +602,17 @@ func (client *Client) CreateMmsDataSource(request *CreateMmsDataSourceRequest) (
 
 // Summary:
 //
-// Creates a job to pull metadata from a data source.
+// Pulls the metadata of a data source.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The JSON request body is missing or fails validation.
+//
+// **Solution*	- Send a JSON object. If you do not need to limit the scan scope, use an empty object `{}`. If you specify `dbName` or `tableNames`, make sure that the former is a string and the latter is an array of strings.
 //
 // @param request - CreateMmsFetchMetadataJobRequest
 //
@@ -387,7 +663,17 @@ func (client *Client) CreateMmsFetchMetadataJobWithOptions(sourceId *string, req
 
 // Summary:
 //
-// Creates a job to pull metadata from a data source.
+// Pulls the metadata of a data source.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The JSON request body is missing or fails validation.
+//
+// **Solution*	- Send a JSON object. If you do not need to limit the scan scope, use an empty object `{}`. If you specify `dbName` or `tableNames`, make sure that the former is a string and the latter is an array of strings.
 //
 // @param request - CreateMmsFetchMetadataJobRequest
 //
@@ -407,6 +693,16 @@ func (client *Client) CreateMmsFetchMetadataJob(sourceId *string, request *Creat
 // Summary:
 //
 // Creates a data migration task.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The migration job parameters failed validation. For example, the source objects referenced in `srcDbName` or `tables` are not within the visible scope of the current data source.
+//
+// **Solution*	- If `Message` is a JSON string, parse the `errors` field to view the specific fields and causes. Verify the databases and tables based on `sourceId`. If necessary, use `ListMmsDbs` and `ListMmsTables` to query the currently visible objects, correct the parameters, and retry.
 //
 // @param request - CreateMmsJobRequest
 //
@@ -539,6 +835,16 @@ func (client *Client) CreateMmsJobWithOptions(sourceId *string, request *CreateM
 //
 // Creates a data migration task.
 //
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The migration job parameters failed validation. For example, the source objects referenced in `srcDbName` or `tables` are not within the visible scope of the current data source.
+//
+// **Solution*	- If `Message` is a JSON string, parse the `errors` field to view the specific fields and causes. Verify the databases and tables based on `sourceId`. If necessary, use `ListMmsDbs` and `ListMmsTables` to query the currently visible objects, correct the parameters, and retry.
+//
 // @param request - CreateMmsJobRequest
 //
 // @return CreateMmsJobResponse
@@ -556,11 +862,25 @@ func (client *Client) CreateMmsJob(sourceId *string, request *CreateMmsJobReques
 
 // Summary:
 //
-// Creates a scheduled data migration task.
+// Creates a scheduled task for data migration.
 //
 // Description:
 //
-// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transfer service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+//
+// ## Prerequisites
+//
+// `srcDbName` must be the name of a database that has been imported under the data source `sourceId`. First, call UpdateMmsDataSource (`action=START`) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available `srcDbName`.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The parameters of the scheduled migration task failed validation. For example, `srcDbName` is missing, or the referenced database or table cannot be found in the specified data source.
+//
+// **Solution*	- If `Message` is a JSON string, parse the `errors` field to locate the specific field. Check whether the database and table referenced by `srcDbName` have completed metadata import based on the preceding prerequisites, and then retry.
 //
 // @param request - CreateMmsTimerRequest
 //
@@ -667,11 +987,25 @@ func (client *Client) CreateMmsTimerWithOptions(sourceId *string, request *Creat
 
 // Summary:
 //
-// Creates a scheduled data migration task.
+// Creates a scheduled task for data migration.
 //
 // Description:
 //
-// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transfer service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+//
+// ## Prerequisites
+//
+// `srcDbName` must be the name of a database that has been imported under the data source `sourceId`. First, call UpdateMmsDataSource (`action=START`) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available `srcDbName`.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The parameters of the scheduled migration task failed validation. For example, `srcDbName` is missing, or the referenced database or table cannot be found in the specified data source.
+//
+// **Solution*	- If `Message` is a JSON string, parse the `errors` field to locate the specific field. Check whether the database and table referenced by `srcDbName` have completed metadata import based on the preceding prerequisites, and then retry.
 //
 // @param request - CreateMmsTimerRequest
 //
@@ -818,11 +1152,11 @@ func (client *Client) CreateProject(request *CreateProjectRequest) (_result *Cre
 
 // Summary:
 //
-// Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.
+// Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.
 //
 // Description:
 //
-// *Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
 //
 // @param request - CreateQuotaRequest
 //
@@ -881,11 +1215,11 @@ func (client *Client) CreateQuotaWithOptions(request *CreateQuotaRequest, header
 
 // Summary:
 //
-// Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.
+// Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.
 //
 // Description:
 //
-// *Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute.**
 //
 // @param request - CreateQuotaRequest
 //
@@ -975,7 +1309,7 @@ func (client *Client) CreateQuotaPlan(nickname *string, request *CreateQuotaPlan
 
 // Summary:
 //
-// Creates a role at the MaxCompute project level.
+// Creates a project-level role in MaxCompute.
 //
 // @param request - CreateRoleRequest
 //
@@ -1017,7 +1351,7 @@ func (client *Client) CreateRoleWithOptions(projectName *string, request *Create
 
 // Summary:
 //
-// Creates a role at the MaxCompute project level.
+// Creates a project-level role in MaxCompute.
 //
 // @param request - CreateRoleRequest
 //
@@ -1036,7 +1370,7 @@ func (client *Client) CreateRole(projectName *string, request *CreateRoleRequest
 
 // Summary:
 //
-// Deletes a MaxCompute quota plan.
+// Deletes a MaxCompute compute quota plan.
 //
 // @param headers - map
 //
@@ -1069,7 +1403,7 @@ func (client *Client) DeleteComputeQuotaPlanWithOptions(nickname *string, planNa
 
 // Summary:
 //
-// Deletes a MaxCompute quota plan.
+// Deletes a MaxCompute compute quota plan.
 //
 // @return DeleteComputeQuotaPlanResponse
 func (client *Client) DeleteComputeQuotaPlan(nickname *string, planName *string) (_result *DeleteComputeQuotaPlanResponse, _err error) {
@@ -1086,7 +1420,7 @@ func (client *Client) DeleteComputeQuotaPlan(nickname *string, planName *string)
 
 // Summary:
 //
-// Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.
+// Deletes an MMA data source, including its migration plans and metadata.
 //
 // @param headers - map
 //
@@ -1119,7 +1453,7 @@ func (client *Client) DeleteMmsDataSourceWithOptions(sourceId *string, headers m
 
 // Summary:
 //
-// Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.
+// Deletes an MMA data source, including its migration plans and metadata.
 //
 // @return DeleteMmsDataSourceResponse
 func (client *Client) DeleteMmsDataSource(sourceId *string) (_result *DeleteMmsDataSourceResponse, _err error) {
@@ -1136,7 +1470,7 @@ func (client *Client) DeleteMmsDataSource(sourceId *string) (_result *DeleteMmsD
 
 // Summary:
 //
-// Deletes a MaxCompute Migration Assist (MMA) data migration plan.
+// Deletes an MMA data migration plan.
 //
 // @param headers - map
 //
@@ -1169,7 +1503,7 @@ func (client *Client) DeleteMmsJobWithOptions(sourceId *string, jobId *string, h
 
 // Summary:
 //
-// Deletes a MaxCompute Migration Assist (MMA) data migration plan.
+// Deletes an MMA data migration plan.
 //
 // @return DeleteMmsJobResponse
 func (client *Client) DeleteMmsJob(sourceId *string, jobId *string) (_result *DeleteMmsJobResponse, _err error) {
@@ -1186,13 +1520,11 @@ func (client *Client) DeleteMmsJob(sourceId *string, jobId *string) (_result *De
 
 // Summary:
 //
-// Deletes a timer from a specified data source.
+// Deletes a scheduled task.
 //
 // Description:
 //
-// Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-//
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission.
 //
 // @param headers - map
 //
@@ -1225,13 +1557,11 @@ func (client *Client) DeleteMmsTimerWithOptions(sourceId *string, timerId *strin
 
 // Summary:
 //
-// Deletes a timer from a specified data source.
+// Deletes a scheduled task.
 //
 // Description:
 //
-// Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-//
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission.
 //
 // @return DeleteMmsTimerResponse
 func (client *Client) DeleteMmsTimer(sourceId *string, timerId *string) (_result *DeleteMmsTimerResponse, _err error) {
@@ -1248,7 +1578,7 @@ func (client *Client) DeleteMmsTimer(sourceId *string, timerId *string) (_result
 
 // Summary:
 //
-// Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.
+// Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.
 //
 // @param request - DeleteProjectRequest
 //
@@ -1295,7 +1625,7 @@ func (client *Client) DeleteProjectWithOptions(projectName *string, request *Del
 
 // Summary:
 //
-// Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.
+// Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.
 //
 // @param request - DeleteProjectRequest
 //
@@ -1444,7 +1774,7 @@ func (client *Client) DeleteRole(projectName *string, roleName *string, request 
 
 // Summary:
 //
-// GetComputeEffectivePlan.
+// Retrieves the active compute quota plan.
 //
 // @param headers - map
 //
@@ -1477,7 +1807,7 @@ func (client *Client) GetComputeEffectivePlanWithOptions(nickname *string, heade
 
 // Summary:
 //
-// GetComputeEffectivePlan.
+// Retrieves the active compute quota plan.
 //
 // @return GetComputeEffectivePlanResponse
 func (client *Client) GetComputeEffectivePlan(nickname *string) (_result *GetComputeEffectivePlanResponse, _err error) {
@@ -1494,7 +1824,7 @@ func (client *Client) GetComputeEffectivePlan(nickname *string) (_result *GetCom
 
 // Summary:
 //
-// Get detailed information of a single compute quota plan.
+// Queries the details of a single compute quota plan.
 //
 // @param headers - map
 //
@@ -1527,7 +1857,7 @@ func (client *Client) GetComputeQuotaPlanWithOptions(nickname *string, planName 
 
 // Summary:
 //
-// Get detailed information of a single compute quota plan.
+// Queries the details of a single compute quota plan.
 //
 // @return GetComputeQuotaPlanResponse
 func (client *Client) GetComputeQuotaPlan(nickname *string, planName *string) (_result *GetComputeQuotaPlanResponse, _err error) {
@@ -1610,7 +1940,81 @@ func (client *Client) GetComputeQuotaSchedule(nickname *string, request *GetComp
 
 // Summary:
 //
-// Queries basic information about a job.
+// Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+//
+// @param request - GetConversationMessagesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetConversationMessagesResponse
+func (client *Client) GetConversationMessagesWithOptions(conversationId *string, request *GetConversationMessagesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetConversationMessagesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.RefreshRuns) {
+		query["refreshRuns"] = request.RefreshRuns
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetConversationMessages"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/messages"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetConversationMessagesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+//
+// @param request - GetConversationMessagesRequest
+//
+// @return GetConversationMessagesResponse
+func (client *Client) GetConversationMessages(conversationId *string, request *GetConversationMessagesRequest) (_result *GetConversationMessagesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetConversationMessagesResponse{}
+	_body, _err := client.GetConversationMessagesWithOptions(conversationId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the basic information of a single job.
 //
 // @param headers - map
 //
@@ -1643,7 +2047,7 @@ func (client *Client) GetJobInfoWithOptions(instanceId *string, headers map[stri
 
 // Summary:
 //
-// Queries basic information about a job.
+// Retrieves the basic information of a single job.
 //
 // @return GetJobInfoResponse
 func (client *Client) GetJobInfo(instanceId *string) (_result *GetJobInfoResponse, _err error) {
@@ -1752,31 +2156,31 @@ func (client *Client) GetJobResourceUsage(request *GetJobResourceUsageRequest) (
 
 // Summary:
 //
-// Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.
+// Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.
 //
 // Description:
 //
-// Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
+// Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
 //
 // ## Procedure
 //
-// 1. Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.
+// 1. Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.
 //
-// 2. Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
+// 2. Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
 //
-// 3. Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.
+// 3. Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.
 //
 // ## File and usage instructions
 //
-// - The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
+// - The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
 //
 // - Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.
 //
-// - This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
+// - This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
 //
-// - If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.
+// - If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.
 //
-// - The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.
+// - The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.
 //
 // @param request - GetLogviewDownloadUrlRequest
 //
@@ -1823,31 +2227,31 @@ func (client *Client) GetLogviewDownloadUrlWithOptions(project *string, instance
 
 // Summary:
 //
-// Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.
+// Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.
 //
 // Description:
 //
-// Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
+// Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.
 //
 // ## Procedure
 //
-// 1. Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.
+// 1. Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.
 //
-// 2. Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
+// 2. Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.
 //
-// 3. Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.
+// 3. Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.
 //
 // ## File and usage instructions
 //
-// - The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
+// - The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.
 //
 // - Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.
 //
-// - This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
+// - This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.
 //
-// - If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.
+// - If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.
 //
-// - The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.
+// - The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.
 //
 // @param request - GetLogviewDownloadUrlRequest
 //
@@ -1866,7 +2270,7 @@ func (client *Client) GetLogviewDownloadUrl(project *string, instance *string, r
 
 // Summary:
 //
-// Retrieves a single asynchronous task in MMA.
+// Retrieves a single MMA asynchronous task.
 //
 // @param headers - map
 //
@@ -1899,7 +2303,7 @@ func (client *Client) GetMmsAsyncTaskWithOptions(sourceId *string, asyncTaskId *
 
 // Summary:
 //
-// Retrieves a single asynchronous task in MMA.
+// Retrieves a single MMA asynchronous task.
 //
 // @return GetMmsAsyncTaskResponse
 func (client *Client) GetMmsAsyncTask(sourceId *string, asyncTaskId *string) (_result *GetMmsAsyncTaskResponse, _err error) {
@@ -1916,7 +2320,7 @@ func (client *Client) GetMmsAsyncTask(sourceId *string, asyncTaskId *string) (_r
 
 // Summary:
 //
-// Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.
+// Retrieves the details of a single MMA data source.
 //
 // @param request - GetMmsDataSourceRequest
 //
@@ -1967,7 +2371,7 @@ func (client *Client) GetMmsDataSourceWithOptions(sourceId *string, request *Get
 
 // Summary:
 //
-// Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.
+// Retrieves the details of a single MMA data source.
 //
 // @param request - GetMmsDataSourceRequest
 //
@@ -1986,7 +2390,7 @@ func (client *Client) GetMmsDataSource(sourceId *string, request *GetMmsDataSour
 
 // Summary:
 //
-// Retrieves a database from a MaxCompute Migration Assist (MMA) data source.
+// Retrieves a database in an MMA data source.
 //
 // @param headers - map
 //
@@ -2019,7 +2423,7 @@ func (client *Client) GetMmsDbWithOptions(sourceId *string, dbId *string, header
 
 // Summary:
 //
-// Retrieves a database from a MaxCompute Migration Assist (MMA) data source.
+// Retrieves a database in an MMA data source.
 //
 // @return GetMmsDbResponse
 func (client *Client) GetMmsDb(sourceId *string, dbId *string) (_result *GetMmsDbResponse, _err error) {
@@ -2036,7 +2440,7 @@ func (client *Client) GetMmsDb(sourceId *string, dbId *string) (_result *GetMmsD
 
 // Summary:
 //
-// Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.
+// Retrieves the details of a single MMA metadata retrieval task.
 //
 // @param headers - map
 //
@@ -2069,7 +2473,7 @@ func (client *Client) GetMmsFetchMetadataJobWithOptions(sourceId *string, scanId
 
 // Summary:
 //
-// Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.
+// Retrieves the details of a single MMA metadata retrieval task.
 //
 // @return GetMmsFetchMetadataJobResponse
 func (client *Client) GetMmsFetchMetadataJob(sourceId *string, scanId *string) (_result *GetMmsFetchMetadataJobResponse, _err error) {
@@ -2087,6 +2491,16 @@ func (client *Client) GetMmsFetchMetadataJob(sourceId *string, scanId *string) (
 // Summary:
 //
 // Retrieves the details of a single MMA migration plan.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+//
+// **Solution*	- Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.
 //
 // @param headers - map
 //
@@ -2121,6 +2535,16 @@ func (client *Client) GetMmsJobWithOptions(sourceId *string, jobId *string, head
 //
 // Retrieves the details of a single MMA migration plan.
 //
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+//
+// **Solution*	- Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.
+//
 // @return GetMmsJobResponse
 func (client *Client) GetMmsJob(sourceId *string, jobId *string) (_result *GetMmsJobResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
@@ -2136,7 +2560,91 @@ func (client *Client) GetMmsJob(sourceId *string, jobId *string) (_result *GetMm
 
 // Summary:
 //
-// Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.
+// Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.
+//
+// @param request - GetMmsNetworkBandwidthRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMmsNetworkBandwidthResponse
+func (client *Client) GetMmsNetworkBandwidthWithOptions(request *GetMmsNetworkBandwidthRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMmsNetworkBandwidthResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.Networklink) {
+		query["networklink"] = request.Networklink
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["startTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMmsNetworkBandwidth"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/mms/observation/networkBandwidth"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMmsNetworkBandwidthResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.
+//
+// @param request - GetMmsNetworkBandwidthRequest
+//
+// @return GetMmsNetworkBandwidthResponse
+func (client *Client) GetMmsNetworkBandwidth(request *GetMmsNetworkBandwidthRequest) (_result *GetMmsNetworkBandwidthResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMmsNetworkBandwidthResponse{}
+	_body, _err := client.GetMmsNetworkBandwidthWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a partition in an MMA data source.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+//
+// **Solution*	- Verify the `sourceId` and `partitionId` values. Call `ListMmsPartitions` under the corresponding table to query visible partitions, and confirm the partition ID before querying.
 //
 // @param headers - map
 //
@@ -2169,7 +2677,17 @@ func (client *Client) GetMmsPartitionWithOptions(sourceId *string, partitionId *
 
 // Summary:
 //
-// Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.
+// Retrieves a partition in an MMA data source.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+//
+// **Solution*	- Verify the `sourceId` and `partitionId` values. Call `ListMmsPartitions` under the corresponding table to query visible partitions, and confirm the partition ID before querying.
 //
 // @return GetMmsPartitionResponse
 func (client *Client) GetMmsPartition(sourceId *string, partitionId *string) (_result *GetMmsPartitionResponse, _err error) {
@@ -2186,7 +2704,7 @@ func (client *Client) GetMmsPartition(sourceId *string, partitionId *string) (_r
 
 // Summary:
 //
-// Retrieves a table from a MaxCompute Migration Assist (MMA) data source.
+// Retrieves a specific table in an MMA data source.
 //
 // @param headers - map
 //
@@ -2219,7 +2737,7 @@ func (client *Client) GetMmsTableWithOptions(sourceId *string, tableId *string, 
 
 // Summary:
 //
-// Retrieves a table from a MaxCompute Migration Assist (MMA) data source.
+// Retrieves a specific table in an MMA data source.
 //
 // @return GetMmsTableResponse
 func (client *Client) GetMmsTable(sourceId *string, tableId *string) (_result *GetMmsTableResponse, _err error) {
@@ -2236,7 +2754,7 @@ func (client *Client) GetMmsTable(sourceId *string, tableId *string) (_result *G
 
 // Summary:
 //
-// Retrieves the details of a specific migration task.
+// Retrieves the details of a single migration task.
 //
 // @param headers - map
 //
@@ -2269,7 +2787,7 @@ func (client *Client) GetMmsTaskWithOptions(sourceId *string, taskId *string, he
 
 // Summary:
 //
-// Retrieves the details of a specific migration task.
+// Retrieves the details of a single migration task.
 //
 // @return GetMmsTaskResponse
 func (client *Client) GetMmsTask(sourceId *string, taskId *string) (_result *GetMmsTaskResponse, _err error) {
@@ -2286,11 +2804,21 @@ func (client *Client) GetMmsTask(sourceId *string, taskId *string) (_result *Get
 
 // Summary:
 //
-// # GetMmsTimer
+// Queries the configuration and status of a specified data migration scheduled task.
 //
 // Description:
 //
-// Before using this API, review the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for dedicated resource groups and elastic reserved computing resources used for data transfer.
+// Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The specified data source or scheduled task cannot be found in the current call scope.
+//
+// **Solution*	- First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.
 //
 // @param headers - map
 //
@@ -2323,11 +2851,21 @@ func (client *Client) GetMmsTimerWithOptions(sourceId *string, timerId *string, 
 
 // Summary:
 //
-// # GetMmsTimer
+// Queries the configuration and status of a specified data migration scheduled task.
 //
 // Description:
 //
-// Before using this API, review the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for dedicated resource groups and elastic reserved computing resources used for data transfer.
+// Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The specified data source or scheduled task cannot be found in the current call scope.
+//
+// **Solution*	- First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.
 //
 // @return GetMmsTimerResponse
 func (client *Client) GetMmsTimer(sourceId *string, timerId *string) (_result *GetMmsTimerResponse, _err error) {
@@ -2410,7 +2948,77 @@ func (client *Client) GetPackage(projectName *string, packageName *string, reque
 
 // Summary:
 //
-// Queries the basic information about a MaxCompute project.
+// Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.
+//
+// @param request - GetProgressRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetProgressResponse
+func (client *Client) GetProgressWithOptions(request *GetProgressRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetProgressResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNum) {
+		query["pageNum"] = request.PageNum
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetProgress"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/mms/observation/progress"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetProgressResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.
+//
+// @param request - GetProgressRequest
+//
+// @return GetProgressResponse
+func (client *Client) GetProgress(request *GetProgressRequest) (_result *GetProgressResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetProgressResponse{}
+	_body, _err := client.GetProgressWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the basic information of a MaxCompute project.
 //
 // @param request - GetProjectRequest
 //
@@ -2465,7 +3073,7 @@ func (client *Client) GetProjectWithOptions(projectName *string, request *GetPro
 
 // Summary:
 //
-// Queries the basic information about a MaxCompute project.
+// Queries the basic information of a MaxCompute project.
 //
 // @param request - GetProjectRequest
 //
@@ -2484,7 +3092,7 @@ func (client *Client) GetProject(projectName *string, request *GetProjectRequest
 
 // Summary:
 //
-// Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the `QueryQuota` operation. The request parameters, response parameters, and features of the two operations are the same.
+// Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.
 //
 // @param request - GetQuotaRequest
 //
@@ -2543,7 +3151,7 @@ func (client *Client) GetQuotaWithOptions(nickname *string, request *GetQuotaReq
 
 // Summary:
 //
-// Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the `QueryQuota` operation. The request parameters, response parameters, and features of the two operations are the same.
+// Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.
 //
 // @param request - GetQuotaRequest
 //
@@ -2562,7 +3170,7 @@ func (client *Client) GetQuota(nickname *string, request *GetQuotaRequest) (_res
 
 // Summary:
 //
-// Obtains the information of a quota plan.
+// Retrieves quota plan information.
 //
 // @param request - GetQuotaPlanRequest
 //
@@ -2613,7 +3221,7 @@ func (client *Client) GetQuotaPlanWithOptions(nickname *string, planName *string
 
 // Summary:
 //
-// Obtains the information of a quota plan.
+// Retrieves quota plan information.
 //
 // @param request - GetQuotaPlanRequest
 //
@@ -2934,7 +3542,7 @@ func (client *Client) GetRoleAclOnObject(projectName *string, roleName *string, 
 
 // Summary:
 //
-// Obtains the policy that is attached to a project-level role.
+// Retrieves the policy authorization content of a project-level role.
 //
 // @param headers - map
 //
@@ -2967,7 +3575,7 @@ func (client *Client) GetRolePolicyWithOptions(projectName *string, roleName *st
 
 // Summary:
 //
-// Obtains the policy that is attached to a project-level role.
+// Retrieves the policy authorization content of a project-level role.
 //
 // @return GetRolePolicyResponse
 func (client *Client) GetRolePolicy(projectName *string, roleName *string) (_result *GetRolePolicyResponse, _err error) {
@@ -3080,6 +3688,80 @@ func (client *Client) GetRunningJobs(request *GetRunningJobsRequest) (_result *G
 
 // Summary:
 //
+// Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.
+//
+// @param request - GetSpeedRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSpeedResponse
+func (client *Client) GetSpeedWithOptions(request *GetSpeedRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSpeedResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.End) {
+		query["end"] = request.End
+	}
+
+	if !dara.IsNil(request.Interval) {
+		query["interval"] = request.Interval
+	}
+
+	if !dara.IsNil(request.Start) {
+		query["start"] = request.Start
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSpeed"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/mms/observation/speed"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSpeedResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.
+//
+// @param request - GetSpeedRequest
+//
+// @return GetSpeedResponse
+func (client *Client) GetSpeed(request *GetSpeedRequest) (_result *GetSpeedResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetSpeedResponse{}
+	_body, _err := client.GetSpeedWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the total storage information.
 //
 // @param request - GetStorageAmountSummaryRequest
@@ -3154,7 +3836,7 @@ func (client *Client) GetStorageAmountSummary(request *GetStorageAmountSummaryRe
 
 // Summary:
 //
-// Retrieves a summary of storage usage.
+// Retrieves storage usage information.
 //
 // @param request - GetStorageSizeSummaryRequest
 //
@@ -3209,7 +3891,7 @@ func (client *Client) GetStorageSizeSummaryWithOptions(request *GetStorageSizeSu
 
 // Summary:
 //
-// Retrieves a summary of storage usage.
+// Retrieves storage usage information.
 //
 // @param request - GetStorageSizeSummaryRequest
 //
@@ -3228,7 +3910,7 @@ func (client *Client) GetStorageSizeSummary(request *GetStorageSizeSummaryReques
 
 // Summary:
 //
-// Retrieves the year-on-year (YoY) change in storage usage.
+// Retrieves the year-over-year changes in storage trends.
 //
 // @param tmpReq - GetStorageSummaryComparedRequest
 //
@@ -3297,7 +3979,7 @@ func (client *Client) GetStorageSummaryComparedWithOptions(_type *string, tmpReq
 
 // Summary:
 //
-// Retrieves the year-on-year (YoY) change in storage usage.
+// Retrieves the year-over-year changes in storage trends.
 //
 // @param request - GetStorageSummaryComparedRequest
 //
@@ -3316,7 +3998,7 @@ func (client *Client) GetStorageSummaryCompared(_type *string, request *GetStora
 
 // Summary:
 //
-// Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
+// Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
 //
 // @param request - GetTableInfoRequest
 //
@@ -3367,7 +4049,7 @@ func (client *Client) GetTableInfoWithOptions(projectName *string, tableName *st
 
 // Summary:
 //
-// Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
+// Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
 //
 // @param request - GetTableInfoRequest
 //
@@ -3436,7 +4118,17 @@ func (client *Client) GetTrustedProjects(projectName *string) (_result *GetTrust
 
 // Summary:
 //
-// Terminates a running job.
+// Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause**: The `instanceId` in the request did not pass the MaxQA job validation.
+//
+// **Solution**: If you receive `invalid MaxQA job`, use `ListJobInfos` to verify the `instanceId` and job status. Confirm that the job to be stopped is the target job and is still running before you retry.
 //
 // @param request - KillJobsRequest
 //
@@ -3488,7 +4180,17 @@ func (client *Client) KillJobsWithOptions(request *KillJobsRequest, headers map[
 
 // Summary:
 //
-// Terminates a running job.
+// Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause**: The `instanceId` in the request did not pass the MaxQA job validation.
+//
+// **Solution**: If you receive `invalid MaxQA job`, use `ListJobInfos` to verify the `instanceId` and job status. Confirm that the job to be stopped is the target job and is still running before you retry.
 //
 // @param request - KillJobsRequest
 //
@@ -3498,6 +4200,96 @@ func (client *Client) KillJobs(request *KillJobsRequest) (_result *KillJobsRespo
 	headers := make(map[string]*string)
 	_result = &KillJobsResponse{}
 	_body, _err := client.KillJobsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+//
+// @param request - ListArtifactsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListArtifactsResponse
+func (client *Client) ListArtifactsWithOptions(request *ListArtifactsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListArtifactsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Archived) {
+		query["archived"] = request.Archived
+	}
+
+	if !dara.IsNil(request.ConversationId) {
+		query["conversationId"] = request.ConversationId
+	}
+
+	if !dara.IsNil(request.ManagedOnly) {
+		query["managedOnly"] = request.ManagedOnly
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Search) {
+		query["search"] = request.Search
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListArtifacts"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/artifacts"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListArtifactsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+//
+// @param request - ListArtifactsRequest
+//
+// @return ListArtifactsResponse
+func (client *Client) ListArtifacts(request *ListArtifactsRequest) (_result *ListArtifactsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListArtifactsResponse{}
+	_body, _err := client.ListArtifactsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3609,11 +4401,11 @@ func (client *Client) ListComputeMetricsByInstance(request *ListComputeMetricsBy
 
 // Summary:
 //
-// View detailed compute usage for jobs by Signature.
+// Queries the details of job compute usage by signature.
 //
 // Description:
 //
-// Gets job details by signature.
+// Queries the details of jobs by signature.
 //
 // @param request - ListComputeMetricsBySignatureRequest
 //
@@ -3692,11 +4484,11 @@ func (client *Client) ListComputeMetricsBySignatureWithOptions(request *ListComp
 
 // Summary:
 //
-// View detailed compute usage for jobs by Signature.
+// Queries the details of job compute usage by signature.
 //
 // Description:
 //
-// Gets job details by signature.
+// Queries the details of jobs by signature.
 //
 // @param request - ListComputeMetricsBySignatureRequest
 //
@@ -3756,6 +4548,92 @@ func (client *Client) ListComputeQuotaPlan(nickname *string) (_result *ListCompu
 	headers := make(map[string]*string)
 	_result = &ListComputeQuotaPlanResponse{}
 	_body, _err := client.ListComputeQuotaPlanWithOptions(nickname, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.
+//
+// @param request - ListConversationsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListConversationsResponse
+func (client *Client) ListConversationsWithOptions(request *ListConversationsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListConversationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AgentType) {
+		query["agentType"] = request.AgentType
+	}
+
+	if !dara.IsNil(request.ConversationId) {
+		query["conversationId"] = request.ConversationId
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListConversations"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/conversations"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListConversationsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.
+//
+// @param request - ListConversationsRequest
+//
+// @return ListConversationsResponse
+func (client *Client) ListConversations(request *ListConversationsRequest) (_result *ListConversationsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListConversationsResponse{}
+	_body, _err := client.ListConversationsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3843,11 +4721,11 @@ func (client *Client) ListFunctions(projectName *string, request *ListFunctionsR
 
 // Summary:
 //
-// Retrieves a list of projects for cost analysis over a specified time period.
+// Retrieves the list of instances that require cost analysis for a specific time period.
 //
 // Description:
 //
-// Retrieves the projects for which cost analysis is required.
+// Retrieves the projects that require cost analysis.
 //
 // @param request - ListInstancesRequest
 //
@@ -3898,11 +4776,11 @@ func (client *Client) ListInstancesWithOptions(request *ListInstancesRequest, he
 
 // Summary:
 //
-// Retrieves a list of projects for cost analysis over a specified time period.
+// Retrieves the list of instances that require cost analysis for a specific time period.
 //
 // Description:
 //
-// Retrieves the projects for which cost analysis is required.
+// Retrieves the projects that require cost analysis.
 //
 // @param request - ListInstancesRequest
 //
@@ -3921,7 +4799,7 @@ func (client *Client) ListInstances(request *ListInstancesRequest) (_result *Lis
 
 // Summary:
 //
-// Lists jobs.
+// Queries a list of jobs.
 //
 // @param request - ListJobInfosRequest
 //
@@ -4054,7 +4932,7 @@ func (client *Client) ListJobInfosWithOptions(request *ListJobInfosRequest, head
 
 // Summary:
 //
-// Lists jobs.
+// Queries a list of jobs.
 //
 // @param request - ListJobInfosRequest
 //
@@ -4313,9 +5191,7 @@ func (client *Client) ListJobSnapshotInfos(request *ListJobSnapshotInfosRequest)
 //
 // Description:
 //
-// Before calling this operation, ensure you understand the <props="china">[billing methods and price](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-//
-// <props="intl">[billing methods and price](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) for MaxCompute Reserved CUs.
+// Before calling this API operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
 //
 // @param request - ListMmsDataSourceConfigItemsRequest
 //
@@ -4370,9 +5246,7 @@ func (client *Client) ListMmsDataSourceConfigItemsWithOptions(request *ListMmsDa
 //
 // Description:
 //
-// Before calling this operation, ensure you understand the <props="china">[billing methods and price](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-//
-// <props="intl">[billing methods and price](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) for MaxCompute Reserved CUs.
+// Before calling this API operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
 //
 // @param request - ListMmsDataSourceConfigItemsRequest
 //
@@ -4561,7 +5435,7 @@ func (client *Client) ListMmsDbs(sourceId *string, request *ListMmsDbsRequest) (
 
 // Summary:
 //
-// Lists migration jobs.
+// Queries the list of migration jobs.
 //
 // @param request - ListMmsJobsRequest
 //
@@ -4648,7 +5522,7 @@ func (client *Client) ListMmsJobsWithOptions(sourceId *string, request *ListMmsJ
 
 // Summary:
 //
-// Lists migration jobs.
+// Queries the list of migration jobs.
 //
 // @param request - ListMmsJobsRequest
 //
@@ -4667,7 +5541,7 @@ func (client *Client) ListMmsJobs(sourceId *string, request *ListMmsJobsRequest)
 
 // Summary:
 //
-// Lists the partitions in a MaxCompute Migration Assist (MMA) data source.
+// Lists the partitions in an MMA data source.
 //
 // @param tmpReq - ListMmsPartitionsRequest
 //
@@ -4764,7 +5638,7 @@ func (client *Client) ListMmsPartitionsWithOptions(sourceId *string, tmpReq *Lis
 
 // Summary:
 //
-// Lists the partitions in a MaxCompute Migration Assist (MMA) data source.
+// Lists the partitions in an MMA data source.
 //
 // @param request - ListMmsPartitionsRequest
 //
@@ -4911,7 +5785,7 @@ func (client *Client) ListMmsTables(sourceId *string, request *ListMmsTablesRequ
 
 // Summary:
 //
-// Lists the execution logs of a single migration task.
+// Lists the execution logs for a single migration task.
 //
 // @param headers - map
 //
@@ -4944,7 +5818,7 @@ func (client *Client) ListMmsTaskLogsWithOptions(sourceId *string, taskId *strin
 
 // Summary:
 //
-// Lists the execution logs of a single migration task.
+// Lists the execution logs for a single migration task.
 //
 // @return ListMmsTaskLogsResponse
 func (client *Client) ListMmsTaskLogs(sourceId *string, taskId *string) (_result *ListMmsTaskLogsResponse, _err error) {
@@ -4961,7 +5835,7 @@ func (client *Client) ListMmsTaskLogs(sourceId *string, taskId *string) (_result
 
 // Summary:
 //
-// Queries the list of migration tasks.
+// Retrieves a list of migration tasks.
 //
 // @param request - ListMmsTasksRequest
 //
@@ -5048,7 +5922,7 @@ func (client *Client) ListMmsTasksWithOptions(sourceId *string, request *ListMms
 
 // Summary:
 //
-// Queries the list of migration tasks.
+// Retrieves a list of migration tasks.
 //
 // @param request - ListMmsTasksRequest
 //
@@ -5067,11 +5941,11 @@ func (client *Client) ListMmsTasks(sourceId *string, request *ListMmsTasksReques
 
 // Summary:
 //
-// Lists the logs of scheduled tasks.
+// # ListMmsTimerLogs
 //
 // Description:
 //
-// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
 //
 // @param request - ListMmsTimerLogsRequest
 //
@@ -5122,11 +5996,11 @@ func (client *Client) ListMmsTimerLogsWithOptions(sourceId *string, timerId *str
 
 // Summary:
 //
-// Lists the logs of scheduled tasks.
+// # ListMmsTimerLogs
 //
 // Description:
 //
-// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for data transfer.
 //
 // @param request - ListMmsTimerLogsRequest
 //
@@ -5145,11 +6019,11 @@ func (client *Client) ListMmsTimerLogs(sourceId *string, timerId *string, reques
 
 // Summary:
 //
-// Lists scheduled tasks for data migration.
+// # ListMmsTimers
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
 //
 // @param request - ListMmsTimersRequest
 //
@@ -5216,11 +6090,11 @@ func (client *Client) ListMmsTimersWithOptions(sourceId *string, request *ListMm
 
 // Summary:
 //
-// Lists scheduled tasks for data migration.
+// # ListMmsTimers
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
 //
 // @param request - ListMmsTimersRequest
 //
@@ -5289,7 +6163,7 @@ func (client *Client) ListPackages(projectName *string) (_result *ListPackagesRe
 
 // Summary:
 //
-// Queries a list of users in a project.
+// Retrieves the list of users in a project.
 //
 // @param headers - map
 //
@@ -5322,7 +6196,7 @@ func (client *Client) ListProjectUsersWithOptions(projectName *string, headers m
 
 // Summary:
 //
-// Queries a list of users in a project.
+// Retrieves the list of users in a project.
 //
 // @return ListProjectUsersResponse
 func (client *Client) ListProjectUsers(projectName *string) (_result *ListProjectUsersResponse, _err error) {
@@ -5339,7 +6213,7 @@ func (client *Client) ListProjectUsers(projectName *string) (_result *ListProjec
 
 // Summary:
 //
-// # Lists MaxCompute projects
+// Retrieves a list of MaxCompute projects.
 //
 // @param request - ListProjectsRequest
 //
@@ -5430,7 +6304,7 @@ func (client *Client) ListProjectsWithOptions(request *ListProjectsRequest, head
 
 // Summary:
 //
-// # Lists MaxCompute projects
+// Retrieves a list of MaxCompute projects.
 //
 // @param request - ListProjectsRequest
 //
@@ -5539,7 +6413,7 @@ func (client *Client) ListQuotas(request *ListQuotasRequest) (_result *ListQuota
 
 // Summary:
 //
-// Obtains quota plans.
+// Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.
 //
 // @param request - ListQuotasPlansRequest
 //
@@ -5590,7 +6464,7 @@ func (client *Client) ListQuotasPlansWithOptions(nickname *string, request *List
 
 // Summary:
 //
-// Obtains quota plans.
+// Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.
 //
 // @param request - ListQuotasPlansRequest
 //
@@ -5687,7 +6561,7 @@ func (client *Client) ListResources(projectName *string, request *ListResourcesR
 
 // Summary:
 //
-// Obtains MaxCompute project-level roles.
+// Retrieves the list of project-level roles in a MaxCompute project.
 //
 // @param headers - map
 //
@@ -5720,7 +6594,7 @@ func (client *Client) ListRolesWithOptions(projectName *string, headers map[stri
 
 // Summary:
 //
-// Obtains MaxCompute project-level roles.
+// Retrieves the list of project-level roles in a MaxCompute project.
 //
 // @return ListRolesResponse
 func (client *Client) ListRoles(projectName *string) (_result *ListRolesResponse, _err error) {
@@ -5845,7 +6719,7 @@ func (client *Client) ListStoragePartitionsInfo(project *string, table *string, 
 
 // Summary:
 //
-// Retrieves the storage details of MaxCompute projects.
+// Retrieves the storage details of a project.
 //
 // @param request - ListStorageProjectsInfoRequest
 //
@@ -5924,7 +6798,7 @@ func (client *Client) ListStorageProjectsInfoWithOptions(request *ListStoragePro
 
 // Summary:
 //
-// Retrieves the storage details of MaxCompute projects.
+// Retrieves the storage details of a project.
 //
 // @param request - ListStorageProjectsInfoRequest
 //
@@ -5943,7 +6817,7 @@ func (client *Client) ListStorageProjectsInfo(request *ListStorageProjectsInfoRe
 
 // Summary:
 //
-// Queries the table storage details of a MaxCompute project.
+// Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.
 //
 // @param tmpReq - ListStorageTablesInfoRequest
 //
@@ -6036,7 +6910,7 @@ func (client *Client) ListStorageTablesInfoWithOptions(project *string, tmpReq *
 
 // Summary:
 //
-// Queries the table storage details of a MaxCompute project.
+// Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.
 //
 // @param request - ListStorageTablesInfoRequest
 //
@@ -6055,7 +6929,7 @@ func (client *Client) ListStorageTablesInfo(project *string, request *ListStorag
 
 // Summary:
 //
-// Obtains tables in a MaxCompute project.
+// Retrieves a list of tables in a MaxCompute project.
 //
 // @param request - ListTablesRequest
 //
@@ -6118,7 +6992,7 @@ func (client *Client) ListTablesWithOptions(projectName *string, request *ListTa
 
 // Summary:
 //
-// Obtains tables in a MaxCompute project.
+// Retrieves a list of tables in a MaxCompute project.
 //
 // @param request - ListTablesRequest
 //
@@ -6137,57 +7011,7 @@ func (client *Client) ListTables(projectName *string, request *ListTablesRequest
 
 // Summary:
 //
-// Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ListTunnelQuotaTimerResponse
-func (client *Client) ListTunnelQuotaTimerWithOptions(nickname *string, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTunnelQuotaTimerResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ListTunnelQuotaTimer"),
-		Version:     dara.String("2022-01-04"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/tunnel/" + dara.PercentEncode(dara.StringValue(nickname)) + "/timers"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ListTunnelQuotaTimerResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).
-//
-// @return ListTunnelQuotaTimerResponse
-func (client *Client) ListTunnelQuotaTimer(nickname *string) (_result *ListTunnelQuotaTimerResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &ListTunnelQuotaTimerResponse{}
-	_body, _err := client.ListTunnelQuotaTimerWithOptions(nickname, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// Obtains users in a MaxCompute project.
+// Retrieves all users under a tenant.
 //
 // @param request - ListUsersRequest
 //
@@ -6238,7 +7062,7 @@ func (client *Client) ListUsersWithOptions(request *ListUsersRequest, headers ma
 
 // Summary:
 //
-// Obtains users in a MaxCompute project.
+// Retrieves all users under a tenant.
 //
 // @param request - ListUsersRequest
 //
@@ -6257,7 +7081,7 @@ func (client *Client) ListUsers(request *ListUsersRequest) (_result *ListUsersRe
 
 // Summary:
 //
-// Obtains information about the users who are assigned a project-level role.
+// Retrieves the list of users bound to a project-level role.
 //
 // @param headers - map
 //
@@ -6290,7 +7114,7 @@ func (client *Client) ListUsersByRoleWithOptions(projectName *string, roleName *
 
 // Summary:
 //
-// Obtains information about the users who are assigned a project-level role.
+// Retrieves the list of users bound to a project-level role.
 //
 // @return ListUsersByRoleResponse
 func (client *Client) ListUsersByRole(projectName *string, roleName *string) (_result *ListUsersByRoleResponse, _err error) {
@@ -6298,6 +7122,180 @@ func (client *Client) ListUsersByRole(projectName *string, roleName *string) (_r
 	headers := make(map[string]*string)
 	_result = &ListUsersByRoleResponse{}
 	_body, _err := client.ListUsersByRoleWithOptions(projectName, roleName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.
+//
+// @param request - QueryDataAnalysisGraphRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryDataAnalysisGraphResponse
+func (client *Client) QueryDataAnalysisGraphWithOptions(request *QueryDataAnalysisGraphRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *QueryDataAnalysisGraphResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DatasourceId) {
+		body["datasourceId"] = request.DatasourceId
+	}
+
+	if !dara.IsNil(request.DatasourceName) {
+		body["datasourceName"] = request.DatasourceName
+	}
+
+	if !dara.IsNil(request.DatasourceType) {
+		body["datasourceType"] = request.DatasourceType
+	}
+
+	if !dara.IsNil(request.Direction) {
+		body["direction"] = request.Direction
+	}
+
+	if !dara.IsNil(request.Domain) {
+		body["domain"] = request.Domain
+	}
+
+	if !dara.IsNil(request.DomainRootsOnly) {
+		body["domainRootsOnly"] = request.DomainRootsOnly
+	}
+
+	if !dara.IsNil(request.Hops) {
+		body["hops"] = request.Hops
+	}
+
+	if !dara.IsNil(request.Key) {
+		body["key"] = request.Key
+	}
+
+	if !dara.IsNil(request.Label) {
+		body["label"] = request.Label
+	}
+
+	if !dara.IsNil(request.Limit) {
+		body["limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.MatchMode) {
+		body["matchMode"] = request.MatchMode
+	}
+
+	if !dara.IsNil(request.MaxEdges) {
+		body["maxEdges"] = request.MaxEdges
+	}
+
+	if !dara.IsNil(request.MaxNodes) {
+		body["maxNodes"] = request.MaxNodes
+	}
+
+	if !dara.IsNil(request.MaxTaskRoots) {
+		body["maxTaskRoots"] = request.MaxTaskRoots
+	}
+
+	if !dara.IsNil(request.Operation) {
+		body["operation"] = request.Operation
+	}
+
+	if !dara.IsNil(request.Page) {
+		body["page"] = request.Page
+	}
+
+	if !dara.IsNil(request.Query) {
+		body["query"] = request.Query
+	}
+
+	if !dara.IsNil(request.RelationType) {
+		body["relationType"] = request.RelationType
+	}
+
+	if !dara.IsNil(request.Scope) {
+		body["scope"] = request.Scope
+	}
+
+	if !dara.IsNil(request.Size) {
+		body["size"] = request.Size
+	}
+
+	if !dara.IsNil(request.Skeleton) {
+		body["skeleton"] = request.Skeleton
+	}
+
+	if !dara.IsNil(request.SourceKey) {
+		body["sourceKey"] = request.SourceKey
+	}
+
+	if !dara.IsNil(request.TargetKey) {
+		body["targetKey"] = request.TargetKey
+	}
+
+	if !dara.IsNil(request.TaskRoots) {
+		body["taskRoots"] = request.TaskRoots
+	}
+
+	if !dara.IsNil(request.UsageFilter) {
+		body["usageFilter"] = request.UsageFilter
+	}
+
+	if !dara.IsNil(request.View) {
+		body["view"] = request.View
+	}
+
+	if !dara.IsNil(request.Zone) {
+		body["zone"] = request.Zone
+	}
+
+	if !dara.IsNil(request.ZoneMode) {
+		body["zoneMode"] = request.ZoneMode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryDataAnalysisGraph"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/data-graphs/global-graph"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryDataAnalysisGraphResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.
+//
+// @param request - QueryDataAnalysisGraphRequest
+//
+// @return QueryDataAnalysisGraphResponse
+func (client *Client) QueryDataAnalysisGraph(request *QueryDataAnalysisGraphRequest) (_result *QueryDataAnalysisGraphResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryDataAnalysisGraphResponse{}
+	_body, _err := client.QueryDataAnalysisGraphWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6477,7 +7475,7 @@ func (client *Client) QueryQuotaMetric(metric *string, request *QueryQuotaMetric
 
 // Summary:
 //
-// Queries time-series metrics of data storage.
+// Retrieves the time series metrics for storage data.
 //
 // @param request - QueryStorageMetricRequest
 //
@@ -6538,7 +7536,7 @@ func (client *Client) QueryStorageMetricWithOptions(metric *string, request *Que
 
 // Summary:
 //
-// Queries time-series metrics of data storage.
+// Retrieves the time series metrics for storage data.
 //
 // @param request - QueryStorageMetricRequest
 //
@@ -6557,23 +7555,25 @@ func (client *Client) QueryStorageMetric(metric *string, request *QueryStorageMe
 
 // Summary:
 //
-// Queries metric data for the Tunnel Data Transmission Service within a specified time range.
+// Queries the metric data of the Tunnel data transfer service within a specified time range.
 //
 // Description:
 //
-// - You can use this API to query various Tunnel metrics, such as slot usage (`slot_usage`), slot usage limit (`slot_max`), throughput (`throughput`), throughput rate (`throughput_speed`), and number of requests (`request`).
+// ## Request description
 //
-// - The `startTime` and `endTime` parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.
+// - This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).
 //
-// - The `metric` parameter is also required. It specifies the type of metric to query.
+// - startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.
 //
-// - Depending on the value of `metric`, you may need to specify additional parameters for filtering to refine your query. These parameters include `quotaNickname`, `project`, `tableList`, `operationList`, `codeList`, `groupList`, and `topN`.
+// - The metric parameter is also required and is used to specify the exact metric type to query.
 //
-// - For some `metric` values, you must specify other parameters. For example, if `groupList` contains `table` or `ip`, you must specify the `project` parameter and other required parameters. In this case, the system returns only the top N results.
+// - Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.
 //
-// - The `strategy` parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is `max`.
+// - Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.
 //
-// - Ensure all parameters meet the requirements in this document to prevent request failures.
+// - The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.
+//
+// - Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.
 //
 // @param request - QueryTunnelMetricRequest
 //
@@ -6658,23 +7658,25 @@ func (client *Client) QueryTunnelMetricWithOptions(metric *string, request *Quer
 
 // Summary:
 //
-// Queries metric data for the Tunnel Data Transmission Service within a specified time range.
+// Queries the metric data of the Tunnel data transfer service within a specified time range.
 //
 // Description:
 //
-// - You can use this API to query various Tunnel metrics, such as slot usage (`slot_usage`), slot usage limit (`slot_max`), throughput (`throughput`), throughput rate (`throughput_speed`), and number of requests (`request`).
+// ## Request description
 //
-// - The `startTime` and `endTime` parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.
+// - This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).
 //
-// - The `metric` parameter is also required. It specifies the type of metric to query.
+// - startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.
 //
-// - Depending on the value of `metric`, you may need to specify additional parameters for filtering to refine your query. These parameters include `quotaNickname`, `project`, `tableList`, `operationList`, `codeList`, `groupList`, and `topN`.
+// - The metric parameter is also required and is used to specify the exact metric type to query.
 //
-// - For some `metric` values, you must specify other parameters. For example, if `groupList` contains `table` or `ip`, you must specify the `project` parameter and other required parameters. In this case, the system returns only the top N results.
+// - Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.
 //
-// - The `strategy` parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is `max`.
+// - Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.
 //
-// - Ensure all parameters meet the requirements in this document to prevent request failures.
+// - The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.
+//
+// - Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.
 //
 // @param request - QueryTunnelMetricRequest
 //
@@ -6693,23 +7695,23 @@ func (client *Client) QueryTunnelMetric(metric *string, request *QueryTunnelMetr
 
 // Summary:
 //
-// Queries details about the Tunnel Data Transmission Service for a specified time range.
+// Queries the detailed data of the Tunnel data transfer service within a specified time range.
 //
 // Description:
 //
-// ## Usage notes
+// ## Request description
 //
-// - You can use this API to query Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and a throughput summary (`throughput_summary`).
+// - This API supports querying various Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and throughput summary (`throughput_summary`).
 //
-// - The `quotaNickname` and `project` parameters cannot both be empty.
+// - The `quotaNickname` and `project` parameters cannot be empty at the same time.
 //
-// - If the `groupList` parameter includes `table` or `ip`, the `project` parameter is required. If groupList includes `ip`, the `tableList` parameter is also required.
+// - When `groupList` contains `table` or `ip`, the `project` parameter must be specified. If it contains `ip`, the `tableList` parameter must also be specified.
 //
-// - The `orderColumn` parameter supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only for `throughput_summary`). If this parameter is omitted, the results are not sorted.
+// - `orderColumn` supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only applicable to `throughput_summary`). The default value is empty, which means no sorting is applied.
 //
-// - The `ascOrder` parameter defaults to `false` (descending order).
+// - The default value of `ascOrder` is `false`, which indicates descending order.
 //
-// - The `limit` parameter specifies the number of results to return, with a default of 10 and a maximum of 100.
+// - The `limit` parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.
 //
 // @param request - QueryTunnelMetricDetailRequest
 //
@@ -6798,23 +7800,23 @@ func (client *Client) QueryTunnelMetricDetailWithOptions(metric *string, request
 
 // Summary:
 //
-// Queries details about the Tunnel Data Transmission Service for a specified time range.
+// Queries the detailed data of the Tunnel data transfer service within a specified time range.
 //
 // Description:
 //
-// ## Usage notes
+// ## Request description
 //
-// - You can use this API to query Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and a throughput summary (`throughput_summary`).
+// - This API supports querying various Tunnel metrics, including slot usage details (`slot_usage_detail`), throughput details (`throughput_detail`), and throughput summary (`throughput_summary`).
 //
-// - The `quotaNickname` and `project` parameters cannot both be empty.
+// - The `quotaNickname` and `project` parameters cannot be empty at the same time.
 //
-// - If the `groupList` parameter includes `table` or `ip`, the `project` parameter is required. If groupList includes `ip`, the `tableList` parameter is also required.
+// - When `groupList` contains `table` or `ip`, the `project` parameter must be specified. If it contains `ip`, the `tableList` parameter must also be specified.
 //
-// - The `orderColumn` parameter supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only for `throughput_summary`). If this parameter is omitted, the results are not sorted.
+// - `orderColumn` supports `maxValue`, `minValue`, `avgValue`, and `sumValue` (only applicable to `throughput_summary`). The default value is empty, which means no sorting is applied.
 //
-// - The `ascOrder` parameter defaults to `false` (descending order).
+// - The default value of `ascOrder` is `false`, which indicates descending order.
 //
-// - The `limit` parameter specifies the number of results to return, with a default of 10 and a maximum of 100.
+// - The `limit` parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.
 //
 // @param request - QueryTunnelMetricDetailRequest
 //
@@ -6833,7 +7835,111 @@ func (client *Client) QueryTunnelMetricDetail(metric *string, request *QueryTunn
 
 // Summary:
 //
+// Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.
+//
+// @param request - RespondAgentActionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RespondAgentActionResponse
+func (client *Client) RespondAgentActionWithOptions(request *RespondAgentActionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RespondAgentActionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ActionId) {
+		body["actionId"] = request.ActionId
+	}
+
+	if !dara.IsNil(request.ActionKind) {
+		body["actionKind"] = request.ActionKind
+	}
+
+	if !dara.IsNil(request.AgentType) {
+		body["agentType"] = request.AgentType
+	}
+
+	if !dara.IsNil(request.ConversationId) {
+		body["conversationId"] = request.ConversationId
+	}
+
+	if !dara.IsNil(request.Decision) {
+		body["decision"] = request.Decision
+	}
+
+	if !dara.IsNil(request.FreeText) {
+		body["freeText"] = request.FreeText
+	}
+
+	if !dara.IsNil(request.OptionIds) {
+		body["optionIds"] = request.OptionIds
+	}
+
+	if !dara.IsNil(request.ResponseText) {
+		body["responseText"] = request.ResponseText
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RespondAgentAction"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/chat/respond"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RespondAgentActionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.
+//
+// @param request - RespondAgentActionRequest
+//
+// @return RespondAgentActionResponse
+func (client *Client) RespondAgentAction(request *RespondAgentActionRequest) (_result *RespondAgentActionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RespondAgentActionResponse{}
+	_body, _err := client.RespondAgentActionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retries a data migration job.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+//
+// **Solution*	- Use `ListMmsJobs` to verify that the `jobId` belongs to the current `sourceId`. Check the job status and destination before calling the retry operation.
 //
 // @param headers - map
 //
@@ -6868,6 +7974,16 @@ func (client *Client) RetryMmsJobWithOptions(sourceId *string, jobId *string, he
 //
 // Retries a data migration job.
 //
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+//
+// **Solution*	- Use `ListMmsJobs` to verify that the `jobId` belongs to the current `sourceId`. Check the job status and destination before calling the retry operation.
+//
 // @return RetryMmsJobResponse
 func (client *Client) RetryMmsJob(sourceId *string, jobId *string) (_result *RetryMmsJobResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
@@ -6883,13 +7999,11 @@ func (client *Client) RetryMmsJob(sourceId *string, jobId *string) (_result *Ret
 
 // Summary:
 //
-// Retries a migration task.
+// Retries a data migration task.
 //
 // Description:
 //
-// Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-//
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for the data transfer service, dedicated resource groups, and elastic reserved compute resources.
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
 //
 // @param request - RetryMmsTaskRequest
 //
@@ -6930,13 +8044,11 @@ func (client *Client) RetryMmsTaskWithOptions(sourceId *string, taskId *string, 
 
 // Summary:
 //
-// Retries a migration task.
+// Retries a data migration task.
 //
 // Description:
 //
-// Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
-//
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for the data transfer service, dedicated resource groups, and elastic reserved compute resources.
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for the data transmission service.
 //
 // @param request - RetryMmsTaskRequest
 //
@@ -6956,6 +8068,16 @@ func (client *Client) RetryMmsTask(sourceId *string, taskId *string, request *Re
 // Summary:
 //
 // Starts a data migration job.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The specified data source or the migration job to be started cannot be found in the current call scope.
+//
+// **Solution*	- Identify the object to check based on the `Message`. First, verify the `sourceId`, and then use `ListMmsJobs` to confirm that the `jobId` belongs to the data source.
 //
 // @param headers - map
 //
@@ -6989,6 +8111,16 @@ func (client *Client) StartMmsJobWithOptions(sourceId *string, jobId *string, he
 // Summary:
 //
 // Starts a data migration job.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The specified data source or the migration job to be started cannot be found in the current call scope.
+//
+// **Solution*	- Identify the object to check based on the `Message`. First, verify the `sourceId`, and then use `ListMmsJobs` to confirm that the `jobId` belongs to the data source.
 //
 // @return StartMmsJobResponse
 func (client *Client) StartMmsJob(sourceId *string, jobId *string) (_result *StartMmsJobResponse, _err error) {
@@ -7055,11 +8187,11 @@ func (client *Client) StopMmsJob(sourceId *string, jobId *string) (_result *Stop
 
 // Summary:
 //
-// Summarizes cost information by instance or billable item.
+// Queries cost information by instance or billable item.
 //
 // Description:
 //
-// Summarizes cost information by instance or billable item.
+// Queries cost information by instance or billable item.
 //
 // @param request - SumBillsRequest
 //
@@ -7122,11 +8254,11 @@ func (client *Client) SumBillsWithOptions(request *SumBillsRequest, headers map[
 
 // Summary:
 //
-// Summarizes cost information by instance or billable item.
+// Queries cost information by instance or billable item.
 //
 // Description:
 //
-// Summarizes cost information by instance or billable item.
+// Queries cost information by instance or billable item.
 //
 // @param request - SumBillsRequest
 //
@@ -7145,11 +8277,11 @@ func (client *Client) SumBills(request *SumBillsRequest) (_result *SumBillsRespo
 
 // Summary:
 //
-// Retrieves a daily summary of costs, grouped by instance or billable item.
+// Aggregates daily costs by instance or billing item.
 //
 // Description:
 //
-// Retrieves a daily summary of costs, grouped by instance or billable item.
+// Aggregates daily costs by instance or billing item.
 //
 // @param request - SumBillsByDateRequest
 //
@@ -7212,11 +8344,11 @@ func (client *Client) SumBillsByDateWithOptions(request *SumBillsByDateRequest, 
 
 // Summary:
 //
-// Retrieves a daily summary of costs, grouped by instance or billable item.
+// Aggregates daily costs by instance or billing item.
 //
 // Description:
 //
-// Retrieves a daily summary of costs, grouped by instance or billable item.
+// Aggregates daily costs by instance or billing item.
 //
 // @param request - SumBillsByDateRequest
 //
@@ -7235,11 +8367,11 @@ func (client *Client) SumBillsByDate(request *SumBillsByDateRequest) (_result *S
 
 // Summary:
 //
-// Calculates the total number of usage records.
+// Counts the number of usage records.
 //
 // Description:
 //
-// Calculates the total number of usage records over a specified time range.
+// Counts the number of usage records.
 //
 // @param request - SumComputeMetricsByRecordRequest
 //
@@ -7294,11 +8426,11 @@ func (client *Client) SumComputeMetricsByRecordWithOptions(request *SumComputeMe
 
 // Summary:
 //
-// Calculates the total number of usage records.
+// Counts the number of usage records.
 //
 // Description:
 //
-// Calculates the total number of usage records over a specified time range.
+// Counts the number of usage records.
 //
 // @param request - SumComputeMetricsByRecordRequest
 //
@@ -7317,11 +8449,11 @@ func (client *Client) SumComputeMetricsByRecord(request *SumComputeMetricsByReco
 
 // Summary:
 //
-// Aggregates compute usage by scanned data volume or CU usage.
+// Queries the usage statistics of scan-based computing or CU-hour computing.
 //
 // Description:
 //
-// Aggregates compute usage by scanned data volume or CU usage.
+// Queries the usage statistics of scan-based computing or CU-hour computing.
 //
 // @param request - SumComputeMetricsByUsageRequest
 //
@@ -7380,11 +8512,11 @@ func (client *Client) SumComputeMetricsByUsageWithOptions(request *SumComputeMet
 
 // Summary:
 //
-// Aggregates compute usage by scanned data volume or CU usage.
+// Queries the usage statistics of scan-based computing or CU-hour computing.
 //
 // Description:
 //
-// Aggregates compute usage by scanned data volume or CU usage.
+// Queries the usage statistics of scan-based computing or CU-hour computing.
 //
 // @param request - SumComputeMetricsByUsageRequest
 //
@@ -7403,7 +8535,11 @@ func (client *Client) SumComputeMetricsByUsage(request *SumComputeMetricsByUsage
 
 // Summary:
 //
-// View a daily breakdown of costs by instance or billable item.
+// Queries the daily billing details by instance or billable item.
+//
+// Description:
+//
+// Queries the daily billing details by instance or billable item.
 //
 // @param request - SumDailyBillsByItemRequest
 //
@@ -7474,7 +8610,11 @@ func (client *Client) SumDailyBillsByItemWithOptions(request *SumDailyBillsByIte
 
 // Summary:
 //
-// View a daily breakdown of costs by instance or billable item.
+// Queries the daily billing details by instance or billable item.
+//
+// Description:
+//
+// Queries the daily billing details by instance or billable item.
 //
 // @param request - SumDailyBillsByItemRequest
 //
@@ -7493,7 +8633,7 @@ func (client *Client) SumDailyBillsByItem(request *SumDailyBillsByItemRequest) (
 
 // Summary:
 //
-// Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.
+// Queries the storage information for each category or project on a specified date.
 //
 // @param request - SumStorageMetricsByDateRequest
 //
@@ -7552,7 +8692,7 @@ func (client *Client) SumStorageMetricsByDateWithOptions(request *SumStorageMetr
 
 // Summary:
 //
-// Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.
+// Queries the storage information for each category or project on a specified date.
 //
 // @param request - SumStorageMetricsByDateRequest
 //
@@ -7571,11 +8711,11 @@ func (client *Client) SumStorageMetricsByDate(request *SumStorageMetricsByDateRe
 
 // Summary:
 //
-// Queries storage usage statistics by storage type.
+// Queries the storage usage by storage type.
 //
 // Description:
 //
-// Queries storage usage statistics by storage type.
+// Queries the storage usage by storage type.
 //
 // @param request - SumStorageMetricsByTypeRequest
 //
@@ -7634,11 +8774,11 @@ func (client *Client) SumStorageMetricsByTypeWithOptions(request *SumStorageMetr
 
 // Summary:
 //
-// Queries storage usage statistics by storage type.
+// Queries the storage usage by storage type.
 //
 // Description:
 //
-// Queries storage usage statistics by storage type.
+// Queries the storage usage by storage type.
 //
 // @param request - SumStorageMetricsByTypeRequest
 //
@@ -7657,7 +8797,17 @@ func (client *Client) SumStorageMetricsByType(request *SumStorageMetricsByTypeRe
 
 // Summary:
 //
-// Triggers a timer for a specific datasource.
+// Triggers a scheduled data migration task immediately.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+//
+// **Solution*	- Verify the `sourceId` based on the `Message`, and then call `ListMmsTimers` to query the visible `timerId` under the data source. Confirm the target task before triggering it.
 //
 // @param request - TriggerMmsTimerRequest
 //
@@ -7698,7 +8848,17 @@ func (client *Client) TriggerMmsTimerWithOptions(sourceId *string, timerId *stri
 
 // Summary:
 //
-// Triggers a timer for a specific datasource.
+// Triggers a scheduled data migration task immediately.
+//
+// Description:
+//
+// ## Error codes and troubleshooting
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+//
+// **Solution*	- Verify the `sourceId` based on the `Message`, and then call `ListMmsTimers` to query the visible `timerId` under the data source. Confirm the target task before triggering it.
 //
 // @param request - TriggerMmsTimerRequest
 //
@@ -7717,13 +8877,11 @@ func (client *Client) TriggerMmsTimer(sourceId *string, timerId *string, request
 
 // Summary:
 //
-// Update the ComputeQuotaPlan.
+// Updates a quota plan.
 //
 // Description:
 //
-// Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-//
-// <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
 //
 // @param request - UpdateComputeQuotaPlanRequest
 //
@@ -7774,13 +8932,11 @@ func (client *Client) UpdateComputeQuotaPlanWithOptions(nickname *string, reques
 
 // Summary:
 //
-// Update the ComputeQuotaPlan.
+// Updates a quota plan.
 //
 // Description:
 //
-// Please ensure that before using this interface, you have fully understood the <props="china">[Pricing and Charges](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)
-//
-// <props="intl">[Pricing and Charges](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute Elastic Reserved CU.
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
 //
 // @param request - UpdateComputeQuotaPlanRequest
 //
@@ -7799,11 +8955,11 @@ func (client *Client) UpdateComputeQuotaPlan(nickname *string, request *UpdateCo
 
 // Summary:
 //
-// Updates the time-based schedule for a computing quota.
+// Updates the time-based plan for a compute quota.
 //
 // Description:
 //
-// Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of reserved compute units (CUs) in MaxCompute.
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
 //
 // @param request - UpdateComputeQuotaScheduleRequest
 //
@@ -7851,11 +9007,11 @@ func (client *Client) UpdateComputeQuotaScheduleWithOptions(nickname *string, re
 
 // Summary:
 //
-// Updates the time-based schedule for a computing quota.
+// Updates the time-based plan for a compute quota.
 //
 // Description:
 //
-// Before you call this operation, ensure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of reserved compute units (CUs) in MaxCompute.
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs before you call this operation.
 //
 // @param request - UpdateComputeQuotaScheduleRequest
 //
@@ -7874,7 +9030,11 @@ func (client *Client) UpdateComputeQuotaSchedule(nickname *string, request *Upda
 
 // Summary:
 //
-// Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.
+// Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
 //
 // @param request - UpdateComputeSubQuotaRequest
 //
@@ -7921,7 +9081,11 @@ func (client *Client) UpdateComputeSubQuotaWithOptions(nickname *string, request
 
 // Summary:
 //
-// Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.
+// Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1) of MaxCompute elastic reserved CUs.
 //
 // @param request - UpdateComputeSubQuotaRequest
 //
@@ -7940,7 +9104,7 @@ func (client *Client) UpdateComputeSubQuota(nickname *string, request *UpdateCom
 
 // Summary:
 //
-// Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.
+// Refetches the metadata of an MMA data source.
 //
 // @param request - UpdateMmsDataSourceRequest
 //
@@ -7999,7 +9163,7 @@ func (client *Client) UpdateMmsDataSourceWithOptions(sourceId *string, request *
 
 // Summary:
 //
-// Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.
+// Refetches the metadata of an MMA data source.
 //
 // @param request - UpdateMmsDataSourceRequest
 //
@@ -8018,11 +9182,33 @@ func (client *Client) UpdateMmsDataSource(sourceId *string, request *UpdateMmsDa
 
 // Summary:
 //
-// Updates the metadata of a specified database.
+// Updates the destination and status of an MMS database.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of Data Transmission Service dedicated resource groups and elastic reserved computing resources.
+// Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transfer.
+//
+// ## Before you begin
+//
+// 1. Call CreateMmsDataSource to create a data source and obtain the `sourceId`.
+//
+// 2. Make sure that the data source is in the `STARTED` state. You can call UpdateMmsDataSource and set `action=START` to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.
+//
+// 3. Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.
+//
+// 4. Call ListMmsDbs to query the database records generated by the scan and obtain the `dbId`, and then call this operation.
+//
+// MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+//
+// **Solution*	- Verify the `sourceId`. Use `ListMmsDbs` to obtain the IDs of databases visible under this data source, and confirm the `dbId` before updating.
 //
 // @param request - UpdateMmsDbRequest
 //
@@ -8077,11 +9263,33 @@ func (client *Client) UpdateMmsDbWithOptions(sourceId *string, dbId *string, req
 
 // Summary:
 //
-// Updates the metadata of a specified database.
+// Updates the destination and status of an MMS database.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of Data Transmission Service dedicated resource groups and elastic reserved computing resources.
+// Before calling this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transfer.
+//
+// ## Before you begin
+//
+// 1. Call CreateMmsDataSource to create a data source and obtain the `sourceId`.
+//
+// 2. Make sure that the data source is in the `STARTED` state. You can call UpdateMmsDataSource and set `action=START` to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.
+//
+// 3. Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.
+//
+// 4. Call ListMmsDbs to query the database records generated by the scan and obtain the `dbId`, and then call this operation.
+//
+// MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+//
+// **Solution*	- Verify the `sourceId`. Use `ListMmsDbs` to obtain the IDs of databases visible under this data source, and confirm the `dbId` before updating.
 //
 // @param request - UpdateMmsDbRequest
 //
@@ -8104,9 +9312,17 @@ func (client *Client) UpdateMmsDb(sourceId *string, dbId *string, request *Updat
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
 //
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved computing resources.
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved compute resources.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+//
+// **Solution*	- Check the `sourceId` and use `ListMmsTables` to obtain the visible `tableId`. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.
 //
 // @param request - UpdateMmsTableRequest
 //
@@ -8169,9 +9385,17 @@ func (client *Client) UpdateMmsTableWithOptions(sourceId *string, tableId *strin
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
 //
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved computing resources.
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for data transmission and elastic reserved compute resources.
+//
+// ## Error codes and troubleshooting.
+//
+// ### `OBJECT_NOT_EXIST` (HTTP 404)
+//
+// **Cause*	- The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+//
+// **Solution*	- Check the `sourceId` and use `ListMmsTables` to obtain the visible `tableId`. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.
 //
 // @param request - UpdateMmsTableRequest
 //
@@ -8194,9 +9418,15 @@ func (client *Client) UpdateMmsTable(sourceId *string, tableId *string, request 
 //
 // Description:
 //
-// Before you call this API, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.
 //
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for Data Transmission Service exclusive resource groups and elastic reserved computing resources.
+// ## Error codes and troubleshooting.
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The structure or fields in the request body for updating tables failed validation.
+//
+// **Solution*	- Include `dbName`, `tableNames`, and the `status` to be updated in the JSON request body. Check whether `dbName` and `tableNames` are complete, correct the request, and try again.
 //
 // @param request - UpdateMmsTablesRequest
 //
@@ -8267,9 +9497,15 @@ func (client *Client) UpdateMmsTablesWithOptions(sourceId *string, request *Upda
 //
 // Description:
 //
-// Before you call this API, make sure that you understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.
 //
-// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for Data Transmission Service exclusive resource groups and elastic reserved computing resources.
+// ## Error codes and troubleshooting.
+//
+// ### `ILLEGAL_ARGUMENT` (HTTP 400)
+//
+// **Cause*	- The structure or fields in the request body for updating tables failed validation.
+//
+// **Solution*	- Include `dbName`, `tableNames`, and the `status` to be updated in the JSON request body. Check whether `dbName` and `tableNames` are complete, correct the request, and try again.
 //
 // @param request - UpdateMmsTablesRequest
 //
@@ -8288,11 +9524,11 @@ func (client *Client) UpdateMmsTables(sourceId *string, request *UpdateMmsTables
 
 // Summary:
 //
-// Updates a scheduled task.
+// # UpdateMmsTimer
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
 //
 // @param request - UpdateMmsTimerRequest
 //
@@ -8355,11 +9591,11 @@ func (client *Client) UpdateMmsTimerWithOptions(sourceId *string, timerId *strin
 
 // Summary:
 //
-// Updates a scheduled task.
+// # UpdateMmsTimer
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing) of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.
 //
 // @param request - UpdateMmsTimerRequest
 //
@@ -8575,7 +9811,7 @@ func (client *Client) UpdateProjectDefaultQuota(projectName *string, request *Up
 
 // Summary:
 //
-// Modifies the IP address whitelist of a MaxCompute project.
+// Updates the IP address whitelist for a MaxCompute project.
 //
 // @param request - UpdateProjectIpWhiteListRequest
 //
@@ -8617,7 +9853,7 @@ func (client *Client) UpdateProjectIpWhiteListWithOptions(projectName *string, r
 
 // Summary:
 //
-// Modifies the IP address whitelist of a MaxCompute project.
+// Updates the IP address whitelist for a MaxCompute project.
 //
 // @param request - UpdateProjectIpWhiteListRequest
 //
@@ -8636,7 +9872,7 @@ func (client *Client) UpdateProjectIpWhiteList(projectName *string, request *Upd
 
 // Summary:
 //
-// Upgrades a project\\"s Layer 2 model to a Layer 3 model.
+// Upgrades the two-level model of a project to a three-level model.
 //
 // @param headers - map
 //
@@ -8669,7 +9905,7 @@ func (client *Client) UpdateProjectModelTierWithOptions(projectName *string, hea
 
 // Summary:
 //
-// Upgrades a project\\"s Layer 2 model to a Layer 3 model.
+// Upgrades the two-level model of a project to a three-level model.
 //
 // @return UpdateProjectModelTierResponse
 func (client *Client) UpdateProjectModelTier(projectName *string) (_result *UpdateProjectModelTierResponse, _err error) {
@@ -8686,7 +9922,7 @@ func (client *Client) UpdateProjectModelTier(projectName *string) (_result *Upda
 
 // Summary:
 //
-// Updates a quota plan.
+// Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.
 //
 // @param request - UpdateQuotaPlanRequest
 //
@@ -8738,7 +9974,7 @@ func (client *Client) UpdateQuotaPlanWithOptions(nickname *string, planName *str
 
 // Summary:
 //
-// Updates a quota plan.
+// Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.
 //
 // @param request - UpdateQuotaPlanRequest
 //
@@ -8757,7 +9993,7 @@ func (client *Client) UpdateQuotaPlan(nickname *string, planName *string, reques
 
 // Summary:
 //
-// Updates the scheduling plan for a quota plan.
+// Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.
 //
 // @param request - UpdateQuotaScheduleRequest
 //
@@ -8809,7 +10045,7 @@ func (client *Client) UpdateQuotaScheduleWithOptions(nickname *string, request *
 
 // Summary:
 //
-// Updates the scheduling plan for a quota plan.
+// Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.
 //
 // @param request - UpdateQuotaScheduleRequest
 //
@@ -8819,81 +10055,6 @@ func (client *Client) UpdateQuotaSchedule(nickname *string, request *UpdateQuota
 	headers := make(map[string]*string)
 	_result = &UpdateQuotaScheduleResponse{}
 	_body, _err := client.UpdateQuotaScheduleWithOptions(nickname, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).
-//
-// Description:
-//
-// Before you call this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive Data Transmission Service resource groups and elastic reserved computing resources.
-//
-// @param request - UpdateTunnelQuotaTimerRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return UpdateTunnelQuotaTimerResponse
-func (client *Client) UpdateTunnelQuotaTimerWithOptions(nickname *string, request *UpdateTunnelQuotaTimerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateTunnelQuotaTimerResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.Timezone) {
-		query["timezone"] = request.Timezone
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-		Body:    openapiutil.ToArray(request.Body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("UpdateTunnelQuotaTimer"),
-		Version:     dara.String("2022-01-04"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/tunnel/" + dara.PercentEncode(dara.StringValue(nickname)) + "/timers"),
-		Method:      dara.String("PUT"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &UpdateTunnelQuotaTimerResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).
-//
-// Description:
-//
-// Before you call this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) for exclusive Data Transmission Service resource groups and elastic reserved computing resources.
-//
-// @param request - UpdateTunnelQuotaTimerRequest
-//
-// @return UpdateTunnelQuotaTimerResponse
-func (client *Client) UpdateTunnelQuotaTimer(nickname *string, request *UpdateTunnelQuotaTimerRequest) (_result *UpdateTunnelQuotaTimerResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &UpdateTunnelQuotaTimerResponse{}
-	_body, _err := client.UpdateTunnelQuotaTimerWithOptions(nickname, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8969,4 +10130,114 @@ func (client *Client) UpdateUsersToRole(projectName *string, roleName *string, r
 	}
 	_result = _body
 	return _result, _err
+}
+
+func (client *Client) chatSseWithSSE_opYieldFunc(_yield chan *ChatSseResponse, _yieldErr chan error, request *ChatSseRequest, headers *ChatSseHeaders, runtime *dara.RuntimeOptions) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err := request.Validate()
+		if _err != nil {
+			_yieldErr <- _err
+			return
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AgentType) {
+		query["agentType"] = request.AgentType
+	}
+
+	if !dara.IsNil(request.AnalysisMode) {
+		query["analysisMode"] = request.AnalysisMode
+	}
+
+	if !dara.IsNil(request.AnalysisRunId) {
+		query["analysisRunId"] = request.AnalysisRunId
+	}
+
+	if !dara.IsNil(request.ChatId) {
+		query["chatId"] = request.ChatId
+	}
+
+	if !dara.IsNil(request.CommandId) {
+		query["commandId"] = request.CommandId
+	}
+
+	if !dara.IsNil(request.DashboardContext) {
+		query["dashboardContext"] = request.DashboardContext
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.ProjectSchemaModel) {
+		query["projectSchemaModel"] = request.ProjectSchemaModel
+	}
+
+	if !dara.IsNil(request.Prompt) {
+		query["prompt"] = request.Prompt
+	}
+
+	if !dara.IsNil(request.ReportOnCompletion) {
+		query["reportOnCompletion"] = request.ReportOnCompletion
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	if !dara.IsNil(request.SemanticPackId) {
+		query["semanticPackId"] = request.SemanticPackId
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["source"] = request.Source
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.AkProven) {
+		realHeaders["AkProven"] = dara.String(dara.ToString(dara.StringValue(headers.AkProven)))
+	}
+
+	if !dara.IsNil(headers.XAcsAcceptLanguage) {
+		realHeaders["x-acs-accept-language"] = dara.String(dara.ToString(dara.StringValue(headers.XAcsAcceptLanguage)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ChatSse"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ai/chat/sse"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("string"),
+	}
+	sseResp := make(chan *openapi.SSEResponse, 1)
+	go client.CallSSEApi(params, req, runtime, sseResp, _yieldErr)
+	for resp := range sseResp {
+		if !dara.IsNil(resp.Event) && !dara.IsNil(resp.Event.Data) {
+			data := dara.StringValue(resp.Event.Data)
+			_err := dara.ConvertChan(map[string]interface{}{
+				"statusCode": dara.IntValue(resp.StatusCode),
+				"headers":    resp.Headers,
+				"id":         dara.StringValue(resp.Event.Id),
+				"event":      dara.StringValue(resp.Event.Event),
+				"body":       data,
+			}, _yield)
+			if _err != nil {
+				_yieldErr <- _err
+				return
+			}
+		}
+
+	}
 }

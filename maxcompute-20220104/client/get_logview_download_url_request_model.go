@@ -16,11 +16,11 @@ type iGetLogviewDownloadUrlRequest interface {
 type GetLogviewDownloadUrlRequest struct {
 	// Specifies whether to use the OSS VPC endpoint to generate the download link. Valid values:
 	//
-	// - false: Uses the default OSS endpoint.
+	// - false: The default OSS endpoint is used.
 	//
-	// - true: Uses the OSS VPC endpoint configured on the server. The download client must have network access to this endpoint.
+	// - true: The OSS VPC endpoint configured on the server is used. The download client must have network access to this endpoint.
 	//
-	// Default value: false. If this parameter is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back.
+	// Default value: false. If this parameter is set to true and the server does not have an OSS VPC endpoint configured, link generation fails and does not automatically fall back.
 	UseVpcEndpoint *bool `json:"useVpcEndpoint,omitempty" xml:"useVpcEndpoint,omitempty"`
 }
 

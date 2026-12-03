@@ -28,17 +28,15 @@ type iListJobMetricRequest interface {
 }
 
 type ListJobMetricRequest struct {
-	// The grouping basis.
+	// The grouping criterion. Valid values:
 	//
-	// > Valid values:
+	// - project: grouping and aggregation by project
 	//
-	// > - project: grouping and aggregation by project
+	// - quota: grouping and aggregation by quota
 	//
-	// > - quota: grouping and aggregation by quota
+	// - type: grouping and aggregation by job type
 	//
-	// > - type: grouping and aggregation by job type
-	//
-	// > - status: grouping and aggregation by job status
+	// - status: grouping and aggregation by job status
 	//
 	// example:
 	//
@@ -58,7 +56,7 @@ type ListJobMetricRequest struct {
 	Period *int64 `json:"period,omitempty" xml:"period,omitempty"`
 	// The list of MaxCompute project names used for filtering.
 	Project []*string `json:"project,omitempty" xml:"project,omitempty" type:"Repeated"`
-	// The list of compute quota nicknames used for filtering.
+	// The list of compute quota nicknames used for filtering jobs.
 	Quota []*string `json:"quota,omitempty" xml:"quota,omitempty" type:"Repeated"`
 	// The metric type.
 	//

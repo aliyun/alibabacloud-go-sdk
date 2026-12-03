@@ -18,7 +18,7 @@ type iSumBillsByDateResponseBody interface {
 }
 
 type SumBillsByDateResponseBody struct {
-	// The list of results.
+	// The list of returned results.
 	Data []*SumBillsByDateResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//
@@ -83,7 +83,7 @@ func (s *SumBillsByDateResponseBody) Validate() error {
 }
 
 type SumBillsByDateResponseBodyData struct {
-	// The total cost for the specified `dateTime`.
+	// The total cost of the billing items under the current dateTime dimension.
 	//
 	// example:
 	//
@@ -95,13 +95,13 @@ type SumBillsByDateResponseBodyData struct {
 	//
 	// RMB
 	Currency *string `json:"currency,omitempty" xml:"currency,omitempty"`
-	// The date of the statistics, in `yyyyMMdd` format.
+	// The statistical date. The format is yyyyMMdd.
 	//
 	// example:
 	//
 	// 20250719
 	DateTime *string `json:"dateTime,omitempty" xml:"dateTime,omitempty"`
-	// A list of billable items.
+	// The list of billing items.
 	ItemBills []*SumBillsByDateResponseBodyDataItemBills `json:"itemBills,omitempty" xml:"itemBills,omitempty" type:"Repeated"`
 }
 
@@ -175,13 +175,13 @@ type SumBillsByDateResponseBodyDataItemBills struct {
 	//
 	// RMB
 	Currency *string `json:"currency,omitempty" xml:"currency,omitempty"`
-	// The name of the item. The value of this parameter depends on the `statsType` parameter in the request. If `statsType` is `PROJECT`, this parameter indicates the instance name. If `statsType` is `FEE_ITEM`, this parameter can be a value such as `DRStorage`, `ComputationSql`, or `Storage`.
+	// The name of the billing item. If the billing item type is PROJECT, this parameter indicates the instance name. If the billing item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or similar.
 	//
 	// example:
 	//
 	// projectName
 	ItemName *string `json:"itemName,omitempty" xml:"itemName,omitempty"`
-	// The item\\"s cost as a percentage of the total daily cost. This value does not include a percent sign (%).
+	// The percentage of the cost in the current total cost. The value does not include the percent sign.
 	//
 	// example:
 	//

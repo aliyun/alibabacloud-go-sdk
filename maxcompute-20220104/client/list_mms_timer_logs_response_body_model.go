@@ -16,7 +16,7 @@ type iListMmsTimerLogsResponseBody interface {
 }
 
 type ListMmsTimerLogsResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *ListMmsTimerLogsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -154,7 +154,7 @@ type ListMmsTimerLogsResponseBodyDataObjectList struct {
 	//
 	// 2024-12-17 15:44:17
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The ID of the asynchronous task created by the scheduled task to create a migration job.
+	// The asynchronous task ID of the migration job created by the scheduled task
 	//
 	// example:
 	//

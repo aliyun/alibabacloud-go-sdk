@@ -16,9 +16,9 @@ type iGetMmsTimerResponseBody interface {
 }
 
 type GetMmsTimerResponseBody struct {
-	// The data returned.
+	// The returned data.
 	Data *GetMmsTimerResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -64,7 +64,9 @@ func (s *GetMmsTimerResponseBody) Validate() error {
 type GetMmsTimerResponseBodyData struct {
 	// The configuration of the migration job.
 	Config *GetMmsTimerResponseBodyDataConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The creation time of the scheduled task. This is a Unix timestamp in milliseconds.
+	// The time when the task was created.
+	//
+	// The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -88,7 +90,7 @@ type GetMmsTimerResponseBodyData struct {
 	//
 	// sale_detail
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The scheduling type of the scheduled task. Valid values: `Daily` and `Hourly`.
+	// The scheduling type of the scheduled task.
 	//
 	// example:
 	//
@@ -106,29 +108,31 @@ type GetMmsTimerResponseBodyData struct {
 	//
 	// mms_test
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// Indicates whether the scheduled task is stopped.
+	// Specifies whether the task is stopped.
 	//
 	// example:
 	//
 	// false
 	Stopped *bool `json:"stopped,omitempty" xml:"stopped,omitempty"`
-	// The type of the scheduled task.
+	// The type of the migration job, which determines the scope of objects to be migrated when the scheduled task is executed.
 	//
 	// example:
 	//
-	// Daily, Hourly
+	// Tables
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The last update time of the scheduled task, in ISO 8601 format.
+	// The latest update time of the scheduled task.
+	//
+	// The time is displayed in ISO 8601 format in UTC, such as YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 2026-04-01T02:18:01Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The scheduling time. If `scheduleType` is `Daily`, the value is in the `HH:MM` format. If `scheduleType` is `Hourly`, the value is in the `MM` format.
+	// The value of the scheduling parameter for the scheduled task. When scheduleType is set to Daily, specify the hour and minute for daily execution in the 24-hour format, such as 09:30. When scheduleType is set to Hourly, specify the minute for hourly execution, with a value ranging from 0 to 59. The matching is performed based on the default time zone of the server JVM.
 	//
 	// example:
 	//
-	// p1=1/p2=abc
+	// 09:30
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 
@@ -258,31 +262,47 @@ func (s *GetMmsTimerResponseBodyData) Validate() error {
 }
 
 type GetMmsTimerResponseBodyDataConfig struct {
-	// A map of source column names to destination column names.
+	// The mapping of source column names to destination column names.
+	//
+	// example:
+	//
+	// {"c-1":"c_2"}
 	ColumnMapping map[string]*string `json:"columnMapping,omitempty" xml:"columnMapping,omitempty"`
-	// Whether to migrate table data.
+	// Specifies whether to migrate table data.
 	EnableDataMigration *bool `json:"enableDataMigration,omitempty" xml:"enableDataMigration,omitempty"`
-	// Whether to migrate the table schema.
+	// Specifies whether to migrate the table schema.
 	EnableSchemaMigration *bool `json:"enableSchemaMigration,omitempty" xml:"enableSchemaMigration,omitempty"`
-	// Whether to enable verification. The system performs verification by running a `SELECT COUNT(*)` query on both the source and destination to compare the row count.
+	// Specifies whether to enable verification. Currently, the verification method is to execute SELECT COUNT on the source and destination to compare the number of rows.
 	//
 	// example:
 	//
 	// true
 	EnableVerification *bool `json:"enableVerification,omitempty" xml:"enableVerification,omitempty"`
-	// Other configurations.
+	// Other configuration information.
+	//
+	// example:
+	//
+	// {}
 	Others map[string]interface{} `json:"others,omitempty" xml:"others,omitempty"`
-	// A map of table names to their corresponding partition filter expressions.
+	// The partition filter expression. This parameter configures the partition filter expression for a specified table.
+	//
+	// example:
+	//
+	// {"student":"p1 >= \"2022-03-04\""}
 	PartitionFilters map[string]*string `json:"partitionFilters,omitempty" xml:"partitionFilters,omitempty"`
-	// If `type` is set to `Partitions`, this parameter specifies a list of partition IDs to migrate.
+	// When type is set to Partitions, this parameter specifies the list of partition IDs for the tables to be migrated.
 	Partitions []*int64 `json:"partitions,omitempty" xml:"partitions,omitempty" type:"Repeated"`
-	// If `type` is set to `Database`, this parameter specifies a table deny list. Tables on this list are excluded from the migration.
+	// When type is set to Database, this parameter specifies the tables to be excluded from migration.
 	TableBlackList []*string `json:"tableBlackList,omitempty" xml:"tableBlackList,omitempty" type:"Repeated"`
-	// A map of source table names to destination table names.
+	// The mapping from the source table name to the destination table name.
+	//
+	// example:
+	//
+	// {"a":"a1"}
 	TableMapping map[string]*string `json:"tableMapping,omitempty" xml:"tableMapping,omitempty"`
-	// If `type` is set to `Database`, this parameter specifies a table allowlist. If this parameter is not specified, all tables in the database are migrated.
+	// When type is set to Database, this parameter specifies the list of tables to be migrated. If tableWhiteList is not specified, all tables in the corresponding database are migrated.
 	TableWhiteList []*string `json:"tableWhiteList,omitempty" xml:"tableWhiteList,omitempty" type:"Repeated"`
-	// If `type` is set to `Tables`, this parameter specifies a list of table names to migrate.
+	// When type is set to Tables, this parameter specifies the list of names of the tables to be migrated.
 	Tables []*string `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
 }
 

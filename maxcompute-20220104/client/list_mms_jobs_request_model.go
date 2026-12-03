@@ -47,49 +47,49 @@ type ListMmsJobsRequest struct {
 	//
 	// test_table_1
 	DstTableName *string `json:"dstTableName,omitempty" xml:"dstTableName,omitempty"`
-	// The name of the data source.
+	// The data source name.
 	//
 	// example:
 	//
 	// demo
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The number of the page to return.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNum *int32 `json:"pageNum,omitempty" xml:"pageNum,omitempty"`
-	// The number of items to return per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The name of the source database.
+	// The source database name.
 	//
 	// example:
 	//
 	// test_db_1
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// The name of the source table.
+	// The source table name.
 	//
 	// example:
 	//
 	// test_table_1
 	SrcTableName *string `json:"srcTableName,omitempty" xml:"srcTableName,omitempty"`
-	// The status of the migration job.
+	// The migration plan status.
 	//
 	// example:
 	//
 	// DOING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Indicates whether the job is stopped.
+	// Specifies whether the job is stopped.
 	//
 	// example:
 	//
-	// false
+	// 1
 	Stopped *int64 `json:"stopped,omitempty" xml:"stopped,omitempty"`
-	// The timer ID.
+	// timer id
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ func (s *ListMmsJobsRequest) Validate() error {
 }
 
 type ListMmsJobsRequestSorter struct {
-	// Sorting by status
+	// Specifies the sort order by status.
 	//
 	// example:
 	//

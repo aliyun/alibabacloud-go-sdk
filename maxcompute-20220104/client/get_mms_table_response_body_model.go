@@ -74,19 +74,19 @@ type GetMmsTableResponseBodyData struct {
 	//
 	// mms_test
 	DbName *string `json:"dbName,omitempty" xml:"dbName,omitempty"`
-	// The destination MaxCompute table name. By default, this name matches the original table name.
+	// The name of the destination MaxCompute table. By default, this name is the same as the source table name.
 	//
 	// example:
 	//
 	// test
 	DstName *string `json:"dstName,omitempty" xml:"dstName,omitempty"`
-	// The destination MaxCompute project name.
+	// The name of the destination MaxCompute project.
 	//
 	// example:
 	//
 	// mms_test
 	DstProjectName *string `json:"dstProjectName,omitempty" xml:"dstProjectName,omitempty"`
-	// The destination MaxCompute schema name. This value is null if the destination MaxCompute project does not enable the schema layer.
+	// The name of the destination MaxCompute schema. If the schema layer is not enabled for the destination MaxCompute project, this value is null.
 	//
 	// example:
 	//
@@ -98,25 +98,25 @@ type GetMmsTableResponseBodyData struct {
 	//
 	// {"mapkey.delim":":","collection.delim":",","serialization.format":"|","field.delim":"|"}
 	Extra *string `json:"extra,omitempty" xml:"extra,omitempty"`
-	// Indicates whether the table is a partitioned table.
+	// Specifies whether the table is a partitioned table.
 	//
 	// example:
 	//
 	// true
 	HasPartitions *bool `json:"hasPartitions,omitempty" xml:"hasPartitions,omitempty"`
-	// The table ID.
+	// table ID
 	//
 	// example:
 	//
 	// 22
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The input format.
+	// inputFormat
 	//
 	// example:
 	//
 	// org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
 	InputFormat *string `json:"inputFormat,omitempty" xml:"inputFormat,omitempty"`
-	// The last DDL time.
+	// lastDdlTime
 	//
 	// example:
 	//
@@ -140,13 +140,13 @@ type GetMmsTableResponseBodyData struct {
 	//
 	// 233232
 	NumRows *int64 `json:"numRows,omitempty" xml:"numRows,omitempty"`
-	// The output format.
+	// outputFormat
 	//
 	// example:
 	//
 	// org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
 	OutputFormat *string `json:"outputFormat,omitempty" xml:"outputFormat,omitempty"`
-	// The owner of the table.
+	// The table owner.
 	//
 	// example:
 	//
@@ -158,13 +158,13 @@ type GetMmsTableResponseBodyData struct {
 	//
 	// 100
 	Partitions *int32 `json:"partitions,omitempty" xml:"partitions,omitempty"`
-	// The number of partitions that are being migrated.
+	// The number of partitions being migrated.
 	//
 	// example:
 	//
 	// 20
 	PartitionsDoing *int32 `json:"partitionsDoing,omitempty" xml:"partitionsDoing,omitempty"`
-	// The number of partitions that are migrated.
+	// The number of partitions that have been migrated.
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type GetMmsTableResponseBodyData struct {
 	PartitionsFailed *int32 `json:"partitionsFailed,omitempty" xml:"partitionsFailed,omitempty"`
 	// The table schema.
 	Schema *GetMmsTableResponseBodyDataSchema `json:"schema,omitempty" xml:"schema,omitempty" type:"Struct"`
-	// The serializer/deserializer (SerDe).
+	// serde
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type GetMmsTableResponseBodyData struct {
 	//
 	// MANAGED_TABLED
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// Indicates whether the metadata is updated.
+	// Specifies whether the metadata is updated.
 	//
 	// example:
 	//
@@ -483,9 +483,9 @@ func (s *GetMmsTableResponseBodyData) Validate() error {
 }
 
 type GetMmsTableResponseBodyDataSchema struct {
-	// All common columns.
+	// All regular columns.
 	Columns []*GetMmsTableResponseBodyDataSchemaColumns `json:"columns,omitempty" xml:"columns,omitempty" type:"Repeated"`
-	// The comment of the table.
+	// The table comment.
 	//
 	// example:
 	//
@@ -497,7 +497,7 @@ type GetMmsTableResponseBodyDataSchema struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// All partition key columns.
+	// All partition columns.
 	Partitions []*GetMmsTableResponseBodyDataSchemaPartitions `json:"partitions,omitempty" xml:"partitions,omitempty" type:"Repeated"`
 }
 
@@ -568,7 +568,7 @@ func (s *GetMmsTableResponseBodyDataSchema) Validate() error {
 }
 
 type GetMmsTableResponseBodyDataSchemaColumns struct {
-	// The comment of the column.
+	// The column comment.
 	//
 	// example:
 	//
@@ -586,13 +586,13 @@ type GetMmsTableResponseBodyDataSchemaColumns struct {
 	//
 	// user_id
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Indicates whether the column can be null.
+	// Specifies whether the column is nullable.
 	//
 	// example:
 	//
 	// false
 	Nullable *bool `json:"nullable,omitempty" xml:"nullable,omitempty"`
-	// The data type of the column.
+	// The column type.
 	//
 	// example:
 	//
@@ -658,7 +658,7 @@ func (s *GetMmsTableResponseBodyDataSchemaColumns) Validate() error {
 }
 
 type GetMmsTableResponseBodyDataSchemaPartitions struct {
-	// The comment of the column.
+	// The column comment.
 	//
 	// example:
 	//
@@ -676,13 +676,13 @@ type GetMmsTableResponseBodyDataSchemaPartitions struct {
 	//
 	// p1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Indicates whether the column can be null.
+	// Specifies whether the column is nullable.
 	//
 	// example:
 	//
 	// false
 	Nullable *bool `json:"nullable,omitempty" xml:"nullable,omitempty"`
-	// The data type of the column.
+	// The column type.
 	//
 	// example:
 	//

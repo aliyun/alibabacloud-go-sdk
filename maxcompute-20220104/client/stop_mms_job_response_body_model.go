@@ -16,13 +16,13 @@ type iStopMmsJobResponseBody interface {
 }
 
 type StopMmsJobResponseBody struct {
-	// The data migration ID.
+	// The ID of the data migration.
 	//
 	// example:
 	//
 	// 88
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

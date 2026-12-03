@@ -22,7 +22,7 @@ type iQueryTunnelMetricDetailResponseBody interface {
 }
 
 type QueryTunnelMetricDetailResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *QueryTunnelMetricDetailResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -34,9 +34,9 @@ type QueryTunnelMetricDetailResponseBody struct {
 	//
 	// example:
 	//
-	// plan \\"***\\" does not exist
+	// plan \"***\" does not exist
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code.
+	// The HTTP status code returned.
 	//
 	// example:
 	//
@@ -115,7 +115,7 @@ func (s *QueryTunnelMetricDetailResponseBody) Validate() error {
 type QueryTunnelMetricDetailResponseBodyData struct {
 	// The metric values.
 	Metrics []*QueryTunnelMetricDetailResponseBodyDataMetrics `json:"metrics,omitempty" xml:"metrics,omitempty" type:"Repeated"`
-	// The metric name.
+	// The name of the observation metric.
 	//
 	// example:
 	//
@@ -163,13 +163,17 @@ func (s *QueryTunnelMetricDetailResponseBodyData) Validate() error {
 }
 
 type QueryTunnelMetricDetailResponseBodyDataMetrics struct {
-	// The metric metadata.
-	Metric map[string]*string `json:"metric,omitempty" xml:"metric,omitempty"`
-	// The metric\\"s numerical values.
+	// The metric metadata information.
 	//
 	// example:
 	//
-	// "avgValue":"11.5"
+	// {"project":"prjName"}
+	Metric map[string]*string `json:"metric,omitempty" xml:"metric,omitempty"`
+	// The metric value information.
+	//
+	// example:
+	//
+	// {"avgValue":"11.5"}
 	Value map[string]interface{} `json:"value,omitempty" xml:"value,omitempty"`
 }
 

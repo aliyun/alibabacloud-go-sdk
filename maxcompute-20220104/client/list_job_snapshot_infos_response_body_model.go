@@ -42,11 +42,11 @@ type ListJobSnapshotInfosResponseBody struct {
 	//
 	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
 	//
-	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
+	// - 4xx: Client Error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
 	//
-	// - 5xx: Server error. The server failed to fulfill the request due to other reasons.
+	// - 5xx: Server Error. The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ func (s *ListJobSnapshotInfosResponseBodyData) Validate() error {
 }
 
 type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
-	// The requested CPU resources of the job at the snapshot time. Unit: Core.
+	// The CPU request of the job at the snapshot time. Unit: Core.
 	//
 	// example:
 	//
@@ -215,7 +215,7 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// 100
 	CpuUsage *int64 `json:"cpuUsage,omitempty" xml:"cpuUsage,omitempty"`
-	// The CPU fulfillment rate of the job at the snapshot time, which is calculated as CPU usage divided by requested CPU resources.
+	// The CPU fulfillment rate of the job at the snapshot time, which is calculated by dividing the CPU usage by the CPU request.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// 76358164
 	ExtNodeId *string `json:"extNodeId,omitempty" xml:"extNodeId,omitempty"`
-	// The account ID of the task owner.
+	// The task owner account ID.
 	//
 	// example:
 	//
@@ -238,7 +238,12 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	// example:
 	//
 	// Dataworks
-	ExtPlantFrom  *string `json:"extPlantFrom,omitempty" xml:"extPlantFrom,omitempty"`
+	ExtPlantFrom *string `json:"extPlantFrom,omitempty" xml:"extPlantFrom,omitempty"`
+	// The identifier of the external platform from which the job was submitted, such as DataWorks.
+	//
+	// example:
+	//
+	// dataworks
 	ExtPlatformId *string `json:"extPlatformId,omitempty" xml:"extPlatformId,omitempty"`
 	// The job ID.
 	//
@@ -270,7 +275,7 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// -1
 	MaxMemoryPct *float64 `json:"maxMemoryPct,omitempty" xml:"maxMemoryPct,omitempty"`
-	// The requested memory resources of the job at the snapshot time. Unit: MB.
+	// The memory request of the job at the snapshot time. Unit: MB.
 	//
 	// example:
 	//
@@ -282,19 +287,19 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// 409600
 	MemoryUsage *int64 `json:"memoryUsage,omitempty" xml:"memoryUsage,omitempty"`
-	// The memory fulfillment rate of the job at the snapshot time, which is calculated as memory usage divided by requested memory resources.
+	// The memory fulfillment rate of the job at the snapshot time, which is calculated by dividing the memory usage by the memory request.
 	//
 	// example:
 	//
 	// 1
 	MemoryUsageToRequestRatio *float64 `json:"memoryUsageToRequestRatio,omitempty" xml:"memoryUsageToRequestRatio,omitempty"`
-	// The CPU usage ratio of a subscription job at the snapshot time, which is calculated as CPU usage divided by the sum of reserved CPU and elastic reserved CPU. This parameter is not returned for pay-as-you-go jobs.
+	// The CPU usage ratio of a subscription job at the snapshot time, which is calculated by dividing the CPU usage by the sum of reserved CPU and elastic reserved CPU. This parameter is not available for pay-as-you-go jobs.
 	//
 	// example:
 	//
 	// 0.6
 	MinCpuPct *float64 `json:"minCpuPct,omitempty" xml:"minCpuPct,omitempty"`
-	// The memory usage ratio of a subscription job at the observation time, which is calculated as memory usage divided by the sum of reserved memory and elastic reserved memory. This parameter is not returned for pay-as-you-go jobs.
+	// The memory usage ratio of a subscription job at the observation time, which is calculated by dividing the memory usage by the sum of reserved memory and elastic reserved memory. This parameter is not available for pay-as-you-go jobs.
 	//
 	// example:
 	//
@@ -330,7 +335,7 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// cn-chengdu
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The time when the job started running.
+	// The time when the job started to run.
 	//
 	// > The time when the job obtained the first compute resource. The value is a UNIX timestamp in seconds.
 	//
@@ -338,7 +343,7 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// 1736821805
 	RunningAtTime *int64 `json:"runningAtTime,omitempty" xml:"runningAtTime,omitempty"`
-	// The running duration, which is the time from when the job started running to the snapshot time. If the job has not started running, this parameter is empty. Unit: s.
+	// The running duration, which is the time from the start time to the snapshot time. If the job has not started, this parameter is empty. Unit: s.
 	//
 	// example:
 	//
@@ -350,7 +355,7 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// signatureabc
 	Signature *string `json:"signature,omitempty" xml:"signature,omitempty"`
-	// The snapshot time. The value is a UNIX timestamp, Unit: s.
+	// The snapshot time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -358,13 +363,13 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	SnapshotTime *int64 `json:"snapshotTime,omitempty" xml:"snapshotTime,omitempty"`
 	// The job status.
 	//
-	// > The status of a job in a snapshot is always running.
+	// > The status of a snapshot job is always running.
 	//
 	// example:
 	//
 	// running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the job was submitted. The value is a UNIX timestamp, Unit: s.
+	// The time when the job was submitted. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -376,13 +381,13 @@ type ListJobSnapshotInfosResponseBodyDataJobInfoList struct {
 	//
 	// 213065738244354
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The total duration, which is the time from when the job was submitted to the snapshot time. Unit: s.
+	// The total duration, which is the time from the submission time to the snapshot time. Unit: s.
 	//
 	// example:
 	//
 	// 63
 	TotalTime *int64 `json:"totalTime,omitempty" xml:"totalTime,omitempty"`
-	// The waiting duration, which is the time from when the job was submitted to when it started running. If the job has not started running, the value is the time from when the job was submitted to the snapshot time. Unit: s.
+	// The waiting duration, which is the time from the submission time to the start time of the job. If the job has not started, this is the time from the submission time to the snapshot time. Unit: s.
 	//
 	// example:
 	//

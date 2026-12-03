@@ -22,27 +22,27 @@ type iSumBillsRequest interface {
 }
 
 type SumBillsRequest struct {
-	// The end time of the billing cycle.
+	// The end time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.
 	//
 	// example:
 	//
 	// 1776232895313
 	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// A list of instance names. This parameter is not required if `statsType` is set to `FEE_ITEM`.
+	// The list of instance names. If statsType is set to FEE_ITEM, you do not need to specify this parameter.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	// The start time of the billing cycle.
+	// The start time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.
 	//
 	// example:
 	//
 	// 1715393576201
 	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	// The dimension by which to summarize costs. Valid values: `PROJECT` (by instance) and `FEE_ITEM` (by billable item).
+	// The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billable item).
 	//
 	// example:
 	//
 	// PROJECT
 	StatsType *string `json:"statsType,omitempty" xml:"statsType,omitempty"`
-	// The number of top results to return after sorting by cost.
+	// The number of top items to return after the costs are sorted.
 	//
 	// example:
 	//

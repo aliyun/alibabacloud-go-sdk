@@ -18,7 +18,7 @@ type iUpdateMmsDbRequest interface {
 }
 
 type UpdateMmsDbRequest struct {
-	// The name of the destination schema in MaxCompute.
+	// The MaxCompute schema that corresponds to the source database.
 	//
 	// example:
 	//

@@ -16,19 +16,19 @@ type iGetTableInfoRequest interface {
 }
 
 type GetTableInfoRequest struct {
-	// The name of the schema to which the table or view to be queried belongs.
+	// The name of the schema to which the table or view belongs.
 	//
 	// example:
 	//
 	// default
 	SchemaName *string `json:"schemaName,omitempty" xml:"schemaName,omitempty"`
-	// The type of the table or view to be queried. Valid values:
+	// The type of the table or view. Valid values:
 	//
 	// - **internal**: Internal table.
 	//
 	// - **external**: External table.
 	//
-	// - **view**: View.
+	// - **virtualView**: View.
 	//
 	// - **materializedView**: <props="china">[Materialized view](https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations)
 	//

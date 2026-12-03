@@ -38,7 +38,7 @@ type ListStoragePartitionsInfoShrinkRequest struct {
 	//
 	// false
 	AscOrder *bool `json:"ascOrder,omitempty" xml:"ascOrder,omitempty"`
-	// The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.
+	// The statistical date at the day level. Specify the date in the YYYYMMdd format.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type ListStoragePartitionsInfoShrinkRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The partition name for fuzzy matching.
+	// The partition name prefix for fuzzy matching.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListStoragePartitionsInfoShrinkRequest struct {
 	//
 	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The name of the schema.
+	// The schema to which the table belongs.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type ListStoragePartitionsInfoShrinkRequest struct {
 	//
 	// 40713753659****
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The storage types.
+	// The storage type.
 	TypesShrink *string `json:"types,omitempty" xml:"types,omitempty"`
 }
 

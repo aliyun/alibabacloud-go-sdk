@@ -24,13 +24,13 @@ type iUpdateMmsTablesRequest interface {
 }
 
 type UpdateMmsTablesRequest struct {
-	// The name of the database that contains the source tables to be updated.
+	// The name of the database to which the tables to be modified belong.
 	//
 	// example:
 	//
 	// default
 	DbName *string `json:"dbName,omitempty" xml:"dbName,omitempty"`
-	// The destination MaxCompute project.
+	// The name of the destination MaxCompute project.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type UpdateMmsTablesRequest struct {
 	//
 	// INIT
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The list of source tables to be updated.
+	// The list of names of the tables to be modified.
 	TableNames []*string `json:"tableNames,omitempty" xml:"tableNames,omitempty" type:"Repeated"`
-	// This parameter is deprecated.
+	// Deprecated
 	Tables []*int64 `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
 }
 

@@ -148,7 +148,7 @@ func (s *ListComputeQuotaPlanResponseBodyData) Validate() error {
 }
 
 type ListComputeQuotaPlanResponseBodyDataPlanList struct {
-	// The time when the plan was created.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -215,13 +215,13 @@ type ListComputeQuotaPlanResponseBodyDataPlanListQuota struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the quota was created.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1730247361356
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The creator of the resource. This is the UID of an Alibaba Cloud account.
+	// The UID of the Alibaba Cloud account that created the resource.
 	//
 	// example:
 	//
@@ -287,7 +287,7 @@ type ListComputeQuotaPlanResponseBodyDataPlanListQuota struct {
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// This corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the corresponding control cluster.
 	//
 	// example:
 	//
@@ -445,9 +445,30 @@ func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuota) Validate() error {
 }
 
 type ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter struct {
+	// The auto-scaling upper limit in compute units (CUs) for general-purpose CPU computing of the level-1 quota. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit for general-purpose CPU computing of a level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.
+	//
+	// example:
+	//
+	// 10
+	AutoScaleCPULimit *int64 `json:"autoScaleCPULimit,omitempty" xml:"autoScaleCPULimit,omitempty"`
+	// The number of elastic reserved CUs.
+	//
+	// example:
+	//
+	// 0
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	MaxCU             *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
-	MinCU             *int64 `json:"minCU,omitempty" xml:"minCU,omitempty"`
+	// The maximum number of CUs.
+	//
+	// example:
+	//
+	// 0
+	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
+	// The minimum number of CUs.
+	//
+	// example:
+	//
+	// 0
+	MinCU *int64 `json:"minCU,omitempty" xml:"minCU,omitempty"`
 }
 
 func (s ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) String() string {
@@ -456,6 +477,10 @@ func (s ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) String() str
 
 func (s ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) GoString() string {
 	return s.String()
+}
+
+func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) GetAutoScaleCPULimit() *int64 {
+	return s.AutoScaleCPULimit
 }
 
 func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) GetElasticReservedCU() *int64 {
@@ -468,6 +493,11 @@ func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) GetMaxCU() 
 
 func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) GetMinCU() *int64 {
 	return s.MinCU
+}
+
+func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) SetAutoScaleCPULimit(v int64) *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter {
+	s.AutoScaleCPULimit = &v
+	return s
 }
 
 func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter) SetElasticReservedCU(v int64) *ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter {
@@ -496,13 +526,13 @@ type ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoList struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the quota was created.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1730946421757
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The creator of the resource. This is the UID of an Alibaba Cloud account.
+	// The UID of the Alibaba Cloud account that created the resource.
 	//
 	// example:
 	//
@@ -706,9 +736,30 @@ func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoList) Vali
 }
 
 type ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter struct {
+	// The auto-scaling upper limit in CUs for general-purpose CPU computing of the level-2 quota. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit for the level-2 quota for general-purpose CPU computing cannot be a positive number.
+	//
+	// example:
+	//
+	// 5
+	AutoScaleCPULimit *int64 `json:"autoScaleCPULimit,omitempty" xml:"autoScaleCPULimit,omitempty"`
+	// The number of elastic reserved CUs.
+	//
+	// example:
+	//
+	// 0
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	MaxCU             *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
-	MinCU             *int64 `json:"minCU,omitempty" xml:"minCU,omitempty"`
+	// The maximum number of CUs.
+	//
+	// example:
+	//
+	// 0
+	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
+	// The minimum number of CUs.
+	//
+	// example:
+	//
+	// 0
+	MinCU *int64 `json:"minCU,omitempty" xml:"minCU,omitempty"`
 }
 
 func (s ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter) String() string {
@@ -717,6 +768,10 @@ func (s ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParamet
 
 func (s ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter) GoString() string {
 	return s.String()
+}
+
+func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter) GetAutoScaleCPULimit() *int64 {
+	return s.AutoScaleCPULimit
 }
 
 func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter) GetElasticReservedCU() *int64 {
@@ -729,6 +784,11 @@ func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParame
 
 func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter) GetMinCU() *int64 {
 	return s.MinCU
+}
+
+func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter) SetAutoScaleCPULimit(v int64) *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter {
+	s.AutoScaleCPULimit = &v
+	return s
 }
 
 func (s *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter) SetElasticReservedCU(v int64) *ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter {

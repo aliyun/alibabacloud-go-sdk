@@ -22,7 +22,7 @@ type iGetLogviewDownloadUrlResponseBody interface {
 }
 
 type GetLogviewDownloadUrlResponseBody struct {
-	// The presigned OSS download URL for the offline Logview file. The URL is valid for 10 minutes from the time it is generated. The file name extension is .txt and the content is JSON data in UTF-8 encoding. The download URL is determined by useVpcEndpoint. If the link expires, invoke this operation again. The sample URL is desensitized and cannot be used for actual downloads.
+	// The presigned OSS download URL for the offline Logview file. The URL is valid for 10 minutes from the time of generation. The file name extension is .txt, and the content is JSON data in UTF-8 encoding. The download URL is determined by useVpcEndpoint. If the link expires, invoke this operation again. The sample URL is desensitized and cannot be used for actual downloads.
 	//
 	// example:
 	//

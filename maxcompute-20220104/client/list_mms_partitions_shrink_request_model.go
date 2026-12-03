@@ -49,25 +49,25 @@ type ListMmsPartitionsShrinkRequest struct {
 	//
 	// d1
 	DbName *string `json:"dbName,omitempty" xml:"dbName,omitempty"`
-	// The maximum lastDdlTime value.
+	// The maximum value of lastDdlTime.
 	//
 	// example:
 	//
 	// 2024-12-17 19:44:42
 	LastDdlTimeEnd *string `json:"lastDdlTimeEnd,omitempty" xml:"lastDdlTimeEnd,omitempty"`
-	// The minimum lastDdlTime value.
+	// The minimum value of lastDdlTime.
 	//
 	// example:
 	//
 	// 2024-12-17 15:44:42
 	LastDdlTimeStart *string `json:"lastDdlTimeStart,omitempty" xml:"lastDdlTimeStart,omitempty"`
-	// The page number to return.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNum *int32 `json:"pageNum,omitempty" xml:"pageNum,omitempty"`
-	// The number of entries to return per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -75,7 +75,7 @@ type ListMmsPartitionsShrinkRequest struct {
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
 	// The migration status.
 	StatusShrink *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the table that contains the partition.
+	// The ID of the table to which the partition belongs.
 	//
 	// example:
 	//
@@ -87,7 +87,7 @@ type ListMmsPartitionsShrinkRequest struct {
 	//
 	// t1
 	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
-	// Filters partitions whose metadata has been updated.
+	// Filters partitions with updated metadata.
 	//
 	// example:
 	//
@@ -233,7 +233,7 @@ type ListMmsPartitionsShrinkRequestSorter struct {
 	//
 	// desc
 	LastDdlTime *string `json:"lastDdlTime,omitempty" xml:"lastDdlTime,omitempty"`
-	// Sorts by number of rows.
+	// Sorts by the number of rows.
 	//
 	// example:
 	//

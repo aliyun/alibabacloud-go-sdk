@@ -18,19 +18,19 @@ type iListComputeMetricsBySignatureResponseBody interface {
 }
 
 type ListComputeMetricsBySignatureResponseBody struct {
-	// The data payload of the response.
+	// The response data.
 	Data *ListComputeMetricsBySignatureResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code.
+	// The HTTP status code. Valid values:
 	//
-	// - `1xx`: Informational - The server has received the request and is processing it.
+	// - 1xx: Informational response. The request was received and is being processed.
 	//
-	// - `2xx`: Success - The server successfully received, understood, and accepted the request.
+	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
 	//
-	// - `3xx`: Redirection - Further action is required to complete the request.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
 	//
-	// - `4xx`: Client Error - The request contains invalid syntax or cannot be fulfilled.
+	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.
 	//
-	// - `5xx`: Server Error - The server failed to fulfill a valid request.
+	// - 5xx: Server error. The server failed to fulfill the request.
 	//
 	// example:
 	//
@@ -95,15 +95,15 @@ type ListComputeMetricsBySignatureResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries on the current page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// An array containing the compute metrics for each signature.
+	// The list of signature-level statistics.
 	SignatureComputeMetrics []*ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics `json:"signatureComputeMetrics,omitempty" xml:"signatureComputeMetrics,omitempty" type:"Repeated"`
-	// The total number of entries that match the query.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -169,11 +169,11 @@ func (s *ListComputeMetricsBySignatureResponseBodyData) Validate() error {
 }
 
 type ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics struct {
-	// A list of instances.
+	// The list of instances.
 	Instances []*ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances `json:"instances,omitempty" xml:"instances,omitempty" type:"Repeated"`
-	// A list of project names.
+	// The list of instance names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	// The signature of the SQL job.
+	// The SQL job signature.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics struct
 	//
 	// GBCplx
 	Unit *string `json:"unit,omitempty" xml:"unit,omitempty"`
-	// The compute usage.
+	// The usage.
 	//
 	// example:
 	//
@@ -260,7 +260,7 @@ func (s *ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics) V
 }
 
 type ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances struct {
-	// The end time of the instance.
+	// The end time of the job execution. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -272,7 +272,7 @@ type ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstanc
 	//
 	// 20260124052241299gdxd3wveqsj
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The start time of the instance.
+	// The start time of the job execution. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

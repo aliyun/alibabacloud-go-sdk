@@ -22,7 +22,7 @@ type iGetComputeEffectivePlanResponseBody interface {
 }
 
 type GetComputeEffectivePlanResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetComputeEffectivePlanResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -34,25 +34,25 @@ type GetComputeEffectivePlanResponseBody struct {
 	//
 	// example:
 	//
-	// plan \\"***\\" does not exist
+	// plan \"***\" does not exist
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: informational response. The request is received and is being processed.
+	// - 1xx: Informational - The request has been received and is being processed.
 	//
-	// - 2xx: success. The request is successfully received, understood, and accepted by the server.
+	// - 2xx: Success - The request action has been successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
+	// - 3xx: Redirection - The request has been redirected, and further action is required to complete the request.
 	//
-	// - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
+	// - 4xx: Client error - The request contains incorrect parameters or syntax, or specific request conditions cannot be met.
 	//
-	// - 5xx: server error. The server cannot meet requirements due to other reasons.
+	// - 5xx: Server error - The server is unable to fulfill the request due to other reasons.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -123,19 +123,17 @@ func (s *GetComputeEffectivePlanResponseBody) Validate() error {
 }
 
 type GetComputeEffectivePlanResponseBodyData struct {
-	// The time when the quota plan was created.
+	// The creation time of the plan. The example is a Unix timestamp in milliseconds represented as a string.
 	//
 	// example:
 	//
 	// 1714356241163
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Whether it is currently effective.
-	//
-	// > A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true
+	// Indicates whether the plan is effective.
 	//
 	// example:
 	//
-	// true/false
+	// true
 	IsEffective *bool `json:"isEffective,omitempty" xml:"isEffective,omitempty"`
 	// The name of the quota plan.
 	//
@@ -143,7 +141,7 @@ type GetComputeEffectivePlanResponseBodyData struct {
 	//
 	// planA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The details of the quota.
+	// The quota attributes.
 	Quota *GetComputeEffectivePlanResponseBodyDataQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 }
 
@@ -201,19 +199,19 @@ func (s *GetComputeEffectivePlanResponseBodyData) Validate() error {
 }
 
 type GetComputeEffectivePlanResponseBodyDataQuota struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the level-1 quota was created.
+	// The creation time. A Unix timestamp in milliseconds is used.
 	//
 	// example:
 	//
 	// 1719886322347
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The ID of the Alibaba Cloud account that is used to create the resource.
+	// The UID of the Alibaba Cloud account of the creator.
 	//
 	// example:
 	//
@@ -237,7 +235,7 @@ type GetComputeEffectivePlanResponseBodyDataQuota struct {
 	//
 	// os_MyQuota_p
 	NickName *string `json:"nickName,omitempty" xml:"nickName,omitempty"`
-	// The description of the level-2 quota.
+	// The compute unit (CU) parameter of the level-1 quota.
 	//
 	// example:
 	//
@@ -265,21 +263,21 @@ type GetComputeEffectivePlanResponseBodyDataQuota struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The status of the resource.
+	// The resource status.
 	//
 	// example:
 	//
 	// ON
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The list of subquotas.
+	// The list of level-2 quotas.
 	SubQuotaInfoList []*GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList `json:"subQuotaInfoList,omitempty" xml:"subQuotaInfoList,omitempty" type:"Repeated"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The type of quota.
+	// The quota type.
 	//
 	// example:
 	//
@@ -432,19 +430,19 @@ func (s *GetComputeEffectivePlanResponseBodyDataQuota) Validate() error {
 }
 
 type GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the resource was created.
+	// The creation time. A Unix timestamp in milliseconds is used.
 	//
 	// example:
 	//
 	// 1718155201628
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The ID of the Alibaba Cloud account that is used to create the resource.
+	// The ID of the creator.
 	//
 	// example:
 	//
@@ -468,7 +466,7 @@ type GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList struct {
 	//
 	// os_MyQuota
 	NickName *string `json:"nickName,omitempty" xml:"nickName,omitempty"`
-	// The description of the level-2 quota.
+	// The quota configuration parameters.
 	//
 	// example:
 	//
@@ -496,19 +494,19 @@ type GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// Resource status.
+	// The resource status.
 	//
 	// example:
 	//
 	// ON
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The type of quota.
+	// The quota type.
 	//
 	// example:
 	//

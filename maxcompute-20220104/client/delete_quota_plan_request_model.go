@@ -16,13 +16,13 @@ type iDeleteQuotaPlanRequest interface {
 }
 
 type DeleteQuotaPlanRequest struct {
-	// The ID of the region.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//

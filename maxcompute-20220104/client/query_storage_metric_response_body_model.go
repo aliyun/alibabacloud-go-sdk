@@ -22,7 +22,7 @@ type iQueryStorageMetricResponseBody interface {
 }
 
 type QueryStorageMetricResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *QueryStorageMetricResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -38,15 +38,15 @@ type QueryStorageMetricResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: Informational - The request was received and is being processed.
+	// - 1xx: Informational response. The request was received and is being processed.
 	//
-	// - 2xx: Success - The request was successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection - The request was redirected. Further action is needed to complete the request.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
 	//
-	// - 4xx: Client error - The request contains incorrect parameters or syntax, or cannot be fulfilled.
+	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.
 	//
-	// - 5xx: Server error - The server failed to fulfill the request for other reasons.
+	// - 5xx: Server error. The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ func (s *QueryStorageMetricResponseBody) Validate() error {
 }
 
 type QueryStorageMetricResponseBodyData struct {
-	// The category of the metric.
+	// The category of the observability metric.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type QueryStorageMetricResponseBodyData struct {
 	Category *string `json:"category,omitempty" xml:"category,omitempty"`
 	// The metric values.
 	Metrics []*QueryStorageMetricResponseBodyDataMetrics `json:"metrics,omitempty" xml:"metrics,omitempty" type:"Repeated"`
-	// The name of the metric.
+	// The name of the observability metric.
 	//
 	// example:
 	//
@@ -203,9 +203,13 @@ func (s *QueryStorageMetricResponseBodyData) Validate() error {
 }
 
 type QueryStorageMetricResponseBodyDataMetrics struct {
-	// The metadata of the metric.
+	// The metric metadata.
+	//
+	// example:
+	//
+	// {"type":"standardStorage","project":"example_project","unit":"GB"}
 	Metric map[string]*string `json:"metric,omitempty" xml:"metric,omitempty"`
-	// The time series data.
+	// The observability time series data.
 	Values [][]*float64 `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
 }
 

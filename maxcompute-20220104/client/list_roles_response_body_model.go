@@ -18,7 +18,7 @@ type iListRolesResponseBody interface {
 type ListRolesResponseBody struct {
 	// The returned data.
 	Data *ListRolesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ListRolesResponseBody) Validate() error {
 }
 
 type ListRolesResponseBodyData struct {
-	// The MaxCompute project-level roles.
+	// The list of roles.
 	Roles []*ListRolesResponseBodyDataRoles `json:"roles,omitempty" xml:"roles,omitempty" type:"Repeated"`
 }
 
@@ -97,7 +97,7 @@ func (s *ListRolesResponseBodyData) Validate() error {
 }
 
 type ListRolesResponseBodyDataRoles struct {
-	// The ACL-based permissions that are granted to the role.
+	// The ACL authorization information of the role.
 	Acl *ListRolesResponseBodyDataRolesAcl `json:"acl,omitempty" xml:"acl,omitempty" type:"Struct"`
 	// The name of the role.
 	//
@@ -105,7 +105,7 @@ type ListRolesResponseBodyDataRoles struct {
 	//
 	// roleA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The policy that is attached to the role.
+	// The policy authorization information of the role.
 	//
 	// example:
 	//
@@ -199,17 +199,17 @@ func (s *ListRolesResponseBodyDataRoles) Validate() error {
 }
 
 type ListRolesResponseBodyDataRolesAcl struct {
-	// The function.
+	// The functions.
 	Function []*ListRolesResponseBodyDataRolesAclFunction `json:"function,omitempty" xml:"function,omitempty" type:"Repeated"`
-	// The instance.
+	// The instances.
 	Instance []*ListRolesResponseBodyDataRolesAclInstance `json:"instance,omitempty" xml:"instance,omitempty" type:"Repeated"`
-	// The package.
+	// Package
 	Package []*ListRolesResponseBodyDataRolesAclPackage `json:"package,omitempty" xml:"package,omitempty" type:"Repeated"`
-	// The project.
+	// The projects.
 	Project []*ListRolesResponseBodyDataRolesAclProject `json:"project,omitempty" xml:"project,omitempty" type:"Repeated"`
-	// The resource.
+	// The resources.
 	Resource []*ListRolesResponseBodyDataRolesAclResource `json:"resource,omitempty" xml:"resource,omitempty" type:"Repeated"`
-	// The table.
+	// The tables.
 	Table []*ListRolesResponseBodyDataRolesAclTable `json:"table,omitempty" xml:"table,omitempty" type:"Repeated"`
 }
 
@@ -334,7 +334,7 @@ func (s *ListRolesResponseBodyDataRolesAcl) Validate() error {
 }
 
 type ListRolesResponseBodyDataRolesAclFunction struct {
-	// The operations that were performed on the function.
+	// The operations on the function.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
 	// The name of the function.
 	//
@@ -375,7 +375,7 @@ func (s *ListRolesResponseBodyDataRolesAclFunction) Validate() error {
 }
 
 type ListRolesResponseBodyDataRolesAclInstance struct {
-	// The operations that were performed on the instance.
+	// The operations on the instance.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
 	// The name of the instance.
 	//
@@ -416,7 +416,7 @@ func (s *ListRolesResponseBodyDataRolesAclInstance) Validate() error {
 }
 
 type ListRolesResponseBodyDataRolesAclPackage struct {
-	// The operations that were performed on the package.
+	// The operations on the package.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
 	// The name of the package.
 	//
@@ -457,7 +457,7 @@ func (s *ListRolesResponseBodyDataRolesAclPackage) Validate() error {
 }
 
 type ListRolesResponseBodyDataRolesAclProject struct {
-	// The operations that were performed on the project.
+	// The operations on the project.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
 	// The name of the MaxCompute project.
 	//
@@ -498,7 +498,7 @@ func (s *ListRolesResponseBodyDataRolesAclProject) Validate() error {
 }
 
 type ListRolesResponseBodyDataRolesAclResource struct {
-	// The operations that were performed on the resource.
+	// The operations on the resource.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
 	// The name of the resource.
 	//
@@ -539,7 +539,7 @@ func (s *ListRolesResponseBodyDataRolesAclResource) Validate() error {
 }
 
 type ListRolesResponseBodyDataRolesAclTable struct {
-	// The operations that were performed on the table.
+	// The operations on the table.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
 	// The name of the table.
 	//

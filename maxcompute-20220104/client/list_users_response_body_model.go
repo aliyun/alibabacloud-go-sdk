@@ -18,7 +18,7 @@ type iListUsersResponseBody interface {
 type ListUsersResponseBody struct {
 	// The returned data.
 	Data *ListUsersResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,25 +62,25 @@ func (s *ListUsersResponseBody) Validate() error {
 }
 
 type ListUsersResponseBodyData struct {
-	// The page number of the returned page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 2
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries returned per page.
+	// The number of entries displayed on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of returned entries.
+	// The total number of returned results.
 	//
 	// example:
 	//
 	// 64
 	TotalCount *int32 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
-	// The users.
+	// The list of users.
 	Users []*ListUsersResponseBodyDataUsers `json:"users,omitempty" xml:"users,omitempty" type:"Repeated"`
 }
 
@@ -142,19 +142,19 @@ func (s *ListUsersResponseBodyData) Validate() error {
 }
 
 type ListUsersResponseBodyDataUsers struct {
-	// The ID of the Alibaba Cloud account.
+	// The account ID.
 	//
 	// example:
 	//
 	// 16783562****
 	AccountId *string `json:"accountId,omitempty" xml:"accountId,omitempty"`
-	// The username of the account.
+	// The account name.
 	//
 	// example:
 	//
 	// Bob@
 	AccountName *string `json:"accountName,omitempty" xml:"accountName,omitempty"`
-	// The type of the account.
+	// The account type.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type ListUsersResponseBodyDataUsers struct {
 	//
 	// Bob
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//

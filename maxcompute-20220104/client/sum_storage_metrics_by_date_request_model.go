@@ -20,25 +20,25 @@ type iSumStorageMetricsByDateRequest interface {
 }
 
 type SumStorageMetricsByDateRequest struct {
-	// The end of the time range to query. The value must be a timestamp in milliseconds. This parameter is required.
+	// The end date. The value is a millisecond-level timestamp. This parameter is required.
 	//
 	// example:
 	//
 	// 1718590596556
 	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// The project names. If this parameter is not specified, the data of all projects is returned.
+	// The project names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	// The beginning of the time range to query. The value must be a timestamp in milliseconds. This parameter is required.
+	// The start date. The value is a millisecond-level timestamp. This parameter is required.
 	//
 	// example:
 	//
 	// 1715393576201
 	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	// The dimension for aggregating storage metrics. This parameter is required. Valid values:
+	// The storage usage statistics type. This parameter is required. Valid values:
 	//
-	// - `PROJECT`
+	// - PROJECT
 	//
-	// - `STORAGE_TYPE`
+	// - STORAGE_TYPE
 	//
 	// example:
 	//

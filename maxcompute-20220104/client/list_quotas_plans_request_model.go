@@ -16,13 +16,13 @@ type iListQuotasPlansRequest interface {
 }
 
 type ListQuotasPlansRequest struct {
-	// The ID of the region.
+	// The destination region ID. If Settings are not specified, the contextual region of the current invoke is used.
 	//
 	// example:
 	//
 	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID. If Settings are not specified, the contextual tenant of the current invoke is used.
 	//
 	// example:
 	//

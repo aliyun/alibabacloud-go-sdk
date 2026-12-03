@@ -16,7 +16,7 @@ type iDeleteRoleResponseBody interface {
 }
 
 type DeleteRoleResponseBody struct {
-	// The returned data. A value of `success` indicates that the operation succeeded.
+	// The returned data.
 	//
 	// example:
 	//

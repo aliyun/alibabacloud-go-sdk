@@ -22,15 +22,15 @@ type SumComputeMetricsByRecordResponseBody struct {
 	Data []*SumComputeMetricsByRecordResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//
-	// - 1xx: Informational. The server has received the request and is processing it.
+	// - 1xx: Informational - The request was received and is being processed.
 	//
-	// - 2xx: Success. The server successfully received, understood, and accepted the request.
+	// - 2xx: Success - The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection. The client must take further action to complete the request.
+	// - 3xx: Redirection - The request was redirected, and further action is required to complete it.
 	//
-	// - 4xx: Client-side error. The request contains invalid syntax or parameters and cannot be fulfilled.
+	// - 4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
 	//
-	// - 5xx: Server-side error. The server failed to fulfill a valid request.
+	// - 5xx: Server error - The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -93,9 +93,9 @@ func (s *SumComputeMetricsByRecordResponseBody) Validate() error {
 }
 
 type SumComputeMetricsByRecordResponseBodyData struct {
-	// A list of daily usage records.
+	// The list of daily usage records.
 	DailyComputeRecords []*SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords `json:"dailyComputeRecords,omitempty" xml:"dailyComputeRecords,omitempty" type:"Repeated"`
-	// The usage type. For example: ComputationSql
+	// The usage type. Example: ComputationSql.
 	//
 	// example:
 	//
@@ -143,19 +143,19 @@ func (s *SumComputeMetricsByRecordResponseBodyData) Validate() error {
 }
 
 type SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords struct {
-	// The statistics date. The format is yyyyMMdd.
+	// The statistical date. The format is yyyyMMdd.
 	//
 	// example:
 	//
 	// 20260411
 	DateTime *string `json:"dateTime,omitempty" xml:"dateTime,omitempty"`
-	// This day\\"s usage as a percentage of the total usage for the specified period. The value does not include a percent sign (%).
+	// The percentage of the usage out of the total current usage. The value does not include the percent sign.
 	//
 	// example:
 	//
 	// 50
 	Percentage *float64 `json:"percentage,omitempty" xml:"percentage,omitempty"`
-	// The record count.
+	// The number of records.
 	//
 	// example:
 	//

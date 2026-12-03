@@ -34,23 +34,23 @@ type iQueryTunnelMetricDetailRequest interface {
 }
 
 type QueryTunnelMetricDetailRequest struct {
-	// Specifies whether to sort the results in ascending order. If you set this parameter to `true`, the results are sorted in ascending order. If you set this to `false` or leave it unspecified, the results are sorted in descending order.
+	// Specifies whether to sort in ascending order.
 	//
 	// example:
 	//
 	// false
 	AscOrder *bool `json:"ascOrder,omitempty" xml:"ascOrder,omitempty"`
-	// A list of error codes to filter the results.
+	// The list of error codes.
 	CodeList []*int64 `json:"codeList,omitempty" xml:"codeList,omitempty" type:"Repeated"`
-	// The list of grouping dimensions.
+	// The list of grouping criteria.
 	GroupList []*string `json:"groupList,omitempty" xml:"groupList,omitempty" type:"Repeated"`
-	// The maximum number of entries to return. Default: 10. Maximum: 100.
+	// The maximum number of query results to return. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
 	Limit *int64 `json:"limit,omitempty" xml:"limit,omitempty"`
-	// A list of operation types.
+	// The list of operation types.
 	OperationList []*string `json:"operationList,omitempty" xml:"operationList,omitempty" type:"Repeated"`
 	// The sort column.
 	//
@@ -64,21 +64,21 @@ type QueryTunnelMetricDetailRequest struct {
 	//
 	// project_a
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The nickname of the level-2 tunnel quota.
+	// The nickname of the Tunnel level-2 quota.
 	//
-	// The nickname for a shared quota is `default`.
+	// The nickname of a shared quota is default.
 	//
-	// For an exclusive quota, the nickname is in the `quotaNickname#subQuotaNickname` format.
+	// The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.
 	//
 	// example:
 	//
 	// quota_A
 	QuotaNickname *string `json:"quotaNickname,omitempty" xml:"quotaNickname,omitempty"`
-	// A list of table names.
+	// The list of table names.
 	//
-	// The `project` parameter is required if you specify a list of tables. All tables must belong to the specified project.
+	// Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.
 	TableList []*string `json:"tableList,omitempty" xml:"tableList,omitempty" type:"Repeated"`
-	// The end of the query time range. This is a Unix timestamp in seconds.
+	// The end time of the query time range. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -86,7 +86,7 @@ type QueryTunnelMetricDetailRequest struct {
 	//
 	// 1735536322
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The start of the query time range. This is a Unix timestamp in seconds.
+	// The start time of the query time range. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//

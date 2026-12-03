@@ -62,7 +62,7 @@ func (s *GetMmsFetchMetadataJobResponseBody) Validate() error {
 }
 
 type GetMmsFetchMetadataJobResponseBodyData struct {
-	// The time when metadata synchronization ended.
+	// The time when the metadata synchronization ended. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type GetMmsFetchMetadataJobResponseBodyData struct {
 	//
 	// 1000002
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The progress of metadata synchronization. Valid values: 1 to 10000.
+	// The metadata synchronization progress. Valid values: 1 to 10000.
 	//
 	// example:
 	//
 	// 5000
 	Progress *float32 `json:"progress,omitempty" xml:"progress,omitempty"`
-	// The result of metadata synchronization.
+	// The metadata synchronization result.
 	//
 	// example:
 	//
@@ -98,13 +98,13 @@ type GetMmsFetchMetadataJobResponseBodyData struct {
 	//
 	// 2000015
 	SourceId *int64 `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The time when metadata synchronization started.
+	// The time when the metadata synchronization started. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.
 	//
 	// example:
 	//
 	// 2024-12-16 19:09:37
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The status of the asynchronous task for metadata synchronization.
+	// The status of the asynchronous node for metadata synchronization.
 	//
 	// example:
 	//

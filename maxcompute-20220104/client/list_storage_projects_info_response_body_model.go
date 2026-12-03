@@ -38,15 +38,15 @@ type ListStorageProjectsInfoResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: Informational. The request was received and is being processed.
+	// - 1xx: Informational responses - The request was received and is being processed.
 	//
-	// - 2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.
+	// - 2xx: Success - The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+	// - 3xx: Redirection - The request was redirected, and further action is required to complete the request.
 	//
-	// - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+	// - 4xx: Client error - The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.
 	//
-	// - 5xx: Server error. The server failed to fulfill the request.
+	// - 5xx: Server error - The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ func (s *ListStorageProjectsInfoResponseBodyData) Validate() error {
 }
 
 type ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList struct {
-	// The statistical date. Data is collected on a daily basis. Specify the date in the YYYYMMDD format.
+	// The statistical date. The granularity is day. Specify the time parameter in the `YYYYMMdd` format.
 	//
 	// example:
 	//
@@ -230,7 +230,7 @@ type ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList struct {
 	//
 	// 300
 	LongTermStorage *float64 `json:"longTermStorage,omitempty" xml:"longTermStorage,omitempty"`
-	// The unit of the long-term storage usage.
+	// The unit of long-term storage usage.
 	//
 	// example:
 	//
@@ -242,7 +242,7 @@ type ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList struct {
 	//
 	// 200
 	LowFreqStorage *float64 `json:"lowFreqStorage,omitempty" xml:"lowFreqStorage,omitempty"`
-	// The unit of the low-frequency storage usage.
+	// The unit of low-frequency storage usage.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList struct {
 	//
 	// max_testproject
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The rate of change in the total storage usage compared with {$recentDays} days ago.
+	// The year-over-year comparison of the total storage usage over the recent {$recentDays} days.
 	//
 	// example:
 	//
@@ -266,7 +266,7 @@ type ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList struct {
 	//
 	// 0
 	RecycleBinStorage *float64 `json:"recycleBinStorage,omitempty" xml:"recycleBinStorage,omitempty"`
-	// The unit of the recycle bin storage usage.
+	// The unit of recycle bin storage usage.
 	//
 	// example:
 	//
@@ -278,13 +278,13 @@ type ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList struct {
 	//
 	// 500
 	StandardStorage *float64 `json:"standardStorage,omitempty" xml:"standardStorage,omitempty"`
-	// The unit of the standard storage usage.
+	// The unit of standard storage usage.
 	//
 	// example:
 	//
 	// GB
 	StandardStorageUnit *string `json:"standardStorageUnit,omitempty" xml:"standardStorageUnit,omitempty"`
-	// The timestamp of the last data update.
+	// The timestamp when the data was last updated.
 	//
 	// example:
 	//
@@ -296,7 +296,7 @@ type ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList struct {
 	//
 	// 1
 	TotalStorage *float64 `json:"totalStorage,omitempty" xml:"totalStorage,omitempty"`
-	// The unit of the total storage usage.
+	// The unit of total storage usage.
 	//
 	// example:
 	//

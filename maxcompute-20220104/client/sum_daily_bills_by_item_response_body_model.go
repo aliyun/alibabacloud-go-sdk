@@ -18,11 +18,29 @@ type iSumDailyBillsByItemResponseBody interface {
 }
 
 type SumDailyBillsByItemResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *SumDailyBillsByItemResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code.
+	// The HTTP status code. Valid values:
+	//
+	// - 1xx: informational response. The request was received and is being processed.
+	//
+	// - 2xx: success. The request was successfully received, understood, and accepted by the server.
+	//
+	// - 3xx: redirection. The request was redirected and further action is required to complete it.
+	//
+	// - 4xx: client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+	//
+	// - 5xx: server error. The server failed to fulfill the request due to other reasons.
+	//
+	// example:
+	//
+	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier for the request.
+	// The request ID.
+	//
+	// example:
+	//
+	// 0bc3b4ab17217876841756121e1349
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
 
@@ -71,13 +89,25 @@ func (s *SumDailyBillsByItemResponseBody) Validate() error {
 }
 
 type SumDailyBillsByItemResponseBodyData struct {
-	// An array of item-level cost summaries.
+	// The summary information of billable items.
 	ItemSummaryBills []*SumDailyBillsByItemResponseBodyDataItemSummaryBills `json:"itemSummaryBills,omitempty" xml:"itemSummaryBills,omitempty" type:"Repeated"`
 	// The current page number.
+	//
+	// example:
+	//
+	// 2
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of records per page.
+	//
+	// example:
+	//
+	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
+	//
+	// example:
+	//
+	// 60
 	TotalCount *int64 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
 }
 
@@ -139,17 +169,41 @@ func (s *SumDailyBillsByItemResponseBodyData) Validate() error {
 }
 
 type SumDailyBillsByItemResponseBodyDataItemSummaryBills struct {
-	// The currency of the cost.
+	// The currency.
+	//
+	// example:
+	//
+	// RMB
 	Currency *string `json:"currency,omitempty" xml:"currency,omitempty"`
-	// An array of daily cost summaries for the item.
+	// The summary information of daily bills.
 	DailySumBills []*SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBills `json:"dailySumBills,omitempty" xml:"dailySumBills,omitempty" type:"Repeated"`
-	// The name of the billable item.
+	// The item name. If the billable item type is PROJECT, this parameter indicates the instance name. If the billable item type is FEE_ITEM, the value may be DRStorage, ComputationSql, Storage, or others. If the value represents the total sum, the default value $sum is used.
+	//
+	// example:
+	//
+	// DRStorage
 	ItemName *string `json:"itemName,omitempty" xml:"itemName,omitempty"`
-	// The item\\"s percentage of the total cost.
+	// The percentage of the cost in the current total cost. The value does not include the percent sign.
+	//
+	// example:
+	//
+	// 50
 	Percentage *float64 `json:"percentage,omitempty" xml:"percentage,omitempty"`
-	// The specification code of the item.
+	// The specification type. Valid values:
+	//
+	// - OdpsStandard: pay-as-you-go Standard Edition
+	//
+	// - OdpsPlusStandard: subscription
+	//
+	// example:
+	//
+	// OdpsStandard
 	SpecCode *string `json:"specCode,omitempty" xml:"specCode,omitempty"`
-	// The total cost of the item.
+	// The total cost of the following billable items.
+	//
+	// example:
+	//
+	// 10000
 	TotalCost *string `json:"totalCost,omitempty" xml:"totalCost,omitempty"`
 }
 
@@ -229,13 +283,25 @@ func (s *SumDailyBillsByItemResponseBodyDataItemSummaryBills) Validate() error {
 }
 
 type SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBills struct {
-	// The cost for the day.
+	// The cost information.
+	//
+	// example:
+	//
+	// 31
 	Cost *string `json:"cost,omitempty" xml:"cost,omitempty"`
-	// The currency of the cost.
+	// The currency.
+	//
+	// example:
+	//
+	// RMB
 	Currency *string `json:"currency,omitempty" xml:"currency,omitempty"`
-	// The date. Format: YYYYMMDD.
+	// The statistics date. The format is yyyyMMdd.
+	//
+	// example:
+	//
+	// 20260409
 	DateTime *string `json:"dateTime,omitempty" xml:"dateTime,omitempty"`
-	// An array of detailed bills for the item on the specified day.
+	// The list of billable items.
 	ItemBills []*SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBillsItemBills `json:"itemBills,omitempty" xml:"itemBills,omitempty" type:"Repeated"`
 }
 
@@ -297,13 +363,29 @@ func (s *SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBills) Valid
 }
 
 type SumDailyBillsByItemResponseBodyDataItemSummaryBillsDailySumBillsItemBills struct {
-	// The cost of the item.
+	// The cost.
+	//
+	// example:
+	//
+	// 433
 	Cost *string `json:"cost,omitempty" xml:"cost,omitempty"`
-	// The currency of the cost.
+	// The currency.
+	//
+	// example:
+	//
+	// RMB
 	Currency *string `json:"currency,omitempty" xml:"currency,omitempty"`
-	// The name of the billable item.
+	// The value is empty.
+	//
+	// example:
+	//
+	// empty
 	ItemName *string `json:"itemName,omitempty" xml:"itemName,omitempty"`
-	// The item\\"s percentage of the daily total cost.
+	// The percentage of the cost in the current total cost. The value does not include the percent sign.
+	//
+	// example:
+	//
+	// 60
 	Percentage *float64 `json:"percentage,omitempty" xml:"percentage,omitempty"`
 }
 

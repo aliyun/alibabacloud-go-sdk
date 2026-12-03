@@ -16,7 +16,7 @@ type iListInstancesRequest interface {
 }
 
 type ListInstancesRequest struct {
-	// The end time of the time range for cost analysis.
+	// The end time of the time period for cost analysis.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ListInstancesRequest struct {
 	//
 	// 1759975856382
 	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// The start time of the time range for cost analysis.
+	// The start time of the time period for cost analysis.
 	//
 	// This parameter is required.
 	//

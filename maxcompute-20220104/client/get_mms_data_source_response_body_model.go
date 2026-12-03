@@ -16,7 +16,7 @@ type iGetMmsDataSourceResponseBody interface {
 }
 
 type GetMmsDataSourceResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetMmsDataSourceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,15 +62,15 @@ func (s *GetMmsDataSourceResponseBody) Validate() error {
 }
 
 type GetMmsDataSourceResponseBodyData struct {
-	// Indicates whether the data source instance or its associated agent is started.
+	// Specifies whether the data source instance or the associated agent is online.
 	//
 	// example:
 	//
 	// true
 	AgentIsOnline *bool `json:"agentIsOnline,omitempty" xml:"agentIsOnline,omitempty"`
-	// The configurations of the data source.
+	// The configurations related to the data source.
 	Config []*GetMmsDataSourceResponseBodyDataConfig `json:"config,omitempty" xml:"config,omitempty" type:"Repeated"`
-	// The time when the data source was created.
+	// The creation time of the data source. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type GetMmsDataSourceResponseBodyData struct {
 	//
 	// 3
 	DbNum *int32 `json:"dbNum,omitempty" xml:"dbNum,omitempty"`
-	// The default MaxCompute destination project name.
+	// The name of the default MaxCompute destination project.
 	//
 	// example:
 	//
@@ -90,19 +90,19 @@ type GetMmsDataSourceResponseBodyData struct {
 	DstProject *string `json:"dstProject,omitempty" xml:"dstProject,omitempty"`
 	// The list of destination MaxCompute projects.
 	DstProjects []*string `json:"dstProjects,omitempty" xml:"dstProjects,omitempty" type:"Repeated"`
-	// The reason why the data source instance failed to be started or shut down. This parameter is returned only when the status is START_FAILED or STOP_FAILED.
+	// The reason why the data source instance failed to start or stop when the status is START_FAILED or STOP_FAILED.
 	//
 	// example:
 	//
 	// unexpected exception
 	ErrMsg *string `json:"errMsg,omitempty" xml:"errMsg,omitempty"`
-	// The ID of the data source.
+	// The data source ID.
 	//
 	// example:
 	//
 	// 2000015
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The last time when the metadata was synchronized.
+	// The latest metadata synchronization time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type GetMmsDataSourceResponseBodyData struct {
 	//
 	// demo
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the MaxCompute network connectivity, which is the region ID.
+	// The mapping of the MaxCompute network connectivity ID to the region ID.
 	//
 	// example:
 	//
@@ -132,13 +132,13 @@ type GetMmsDataSourceResponseBodyData struct {
 	//
 	// 23322
 	PartitionsDoingNum *int32 `json:"partitionsDoingNum,omitempty" xml:"partitionsDoingNum,omitempty"`
-	// The number of partitions that are migrated.
+	// The number of partitions that have been migrated.
 	//
 	// example:
 	//
 	// 11113
 	PartitionsDoneNum *int32 `json:"partitionsDoneNum,omitempty" xml:"partitionsDoneNum,omitempty"`
-	// The number of partitions that failed to be migrated.
+	// The number of partitions that failed to migrate.
 	//
 	// example:
 	//
@@ -174,13 +174,13 @@ type GetMmsDataSourceResponseBodyData struct {
 	//
 	// 19
 	TablesDoingNum *int32 `json:"tablesDoingNum,omitempty" xml:"tablesDoingNum,omitempty"`
-	// The number of tables that are migrated.
+	// The number of tables that have been migrated.
 	//
 	// example:
 	//
 	// 16
 	TablesDoneNum *int32 `json:"tablesDoneNum,omitempty" xml:"tablesDoneNum,omitempty"`
-	// The number of tables that failed to be migrated.
+	// The number of tables that failed to migrate.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type GetMmsDataSourceResponseBodyData struct {
 	//
 	// 123
 	TablesPartDoneNum *int32 `json:"tablesPartDoneNum,omitempty" xml:"tablesPartDoneNum,omitempty"`
-	// The type of the data source.
+	// The data source type.
 	//
 	// example:
 	//
@@ -438,13 +438,13 @@ func (s *GetMmsDataSourceResponseBodyData) Validate() error {
 }
 
 type GetMmsDataSourceResponseBodyDataConfig struct {
-	// The description of the configuration.
+	// The configuration description.
 	//
 	// example:
 	//
-	// Range partition table migration method
+	// Migration method for range-partitioned tables
 	Desc *string `json:"desc,omitempty" xml:"desc,omitempty"`
-	// The enumeration values of the configuration.
+	// The enumerated values of the configuration.
 	Enums []*string `json:"enums,omitempty" xml:"enums,omitempty" type:"Repeated"`
 	// The configuration group.
 	//
@@ -458,13 +458,13 @@ type GetMmsDataSourceResponseBodyDataConfig struct {
 	//
 	// bigquery.range.partition.migrate.type
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The name of the configuration.
+	// The configuration name.
 	//
 	// example:
 	//
-	// Range partition table migration method
+	// Migration method for range-partitioned tables
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The example value of the configuration.
+	// The placeholder text for the configuration input.
 	//
 	// example:
 	//
@@ -476,21 +476,21 @@ type GetMmsDataSourceResponseBodyDataConfig struct {
 	//
 	// true
 	Required *bool `json:"required,omitempty" xml:"required,omitempty"`
-	// Child configuration items. Some configuration items depend on the values of other configuration items. These dependent configurations are considered child items of the configurations they depend on.
+	// The sub-items of the configuration. Some configuration items depend on the values of other configuration items. These dependent configurations are represented as sub-items of the items they depend on.
 	SubItems map[string]interface{} `json:"subItems,omitempty" xml:"subItems,omitempty"`
-	// If the type is file, this parameter specifies the file type, such as .keytab.
+	// The specific file type when the type is file, such as .keytab.
 	//
 	// example:
 	//
 	// .keytab
 	SubType *string `json:"subType,omitempty" xml:"subType,omitempty"`
-	// The type of the configuration. Valid values: boolean, int, map, string, password, and file.
+	// The configuration type. Valid values: boolean, int, map, string, password, and file.
 	//
 	// example:
 	//
 	// string
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the configuration.
+	// The configuration value.
 	//
 	// example:
 	//

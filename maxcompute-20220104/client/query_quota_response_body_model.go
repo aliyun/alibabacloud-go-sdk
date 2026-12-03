@@ -161,15 +161,7 @@ type QueryQuotaResponseBodyData struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
 	Parameter map[string]interface{} `json:"parameter,omitempty" xml:"parameter,omitempty"`
 	// The parent resource ID.
 	//
@@ -732,7 +724,7 @@ type QueryQuotaResponseBodyDataSubQuotaInfoList struct {
 	//
 	// example:
 	//
-	// {\\"maxCU\\": 10, \\"minCU\\": 10, \\"adhocCU\\": 0, \\"schedulerType\\": \\"Fifo\\"}
+	// {"maxCU":10,"minCU":10,"adhocCU":0,"schedulerType":"Fifo"}
 	Parameter map[string]interface{} `json:"parameter,omitempty" xml:"parameter,omitempty"`
 	// The parent resource ID.
 	//

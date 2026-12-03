@@ -16,9 +16,9 @@ type iGetMmsDbResponseBody interface {
 }
 
 type GetMmsDbResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetMmsDbResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ func (s *GetMmsDbResponseBody) Validate() error {
 }
 
 type GetMmsDbResponseBodyData struct {
-	// The database description.
+	// The description of the database.
 	//
 	// example:
 	//
 	// for mms_test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The MaxCompute schema corresponding to the source database. If the destination MaxCompute project does not enable the schema layer, this value is null. By default, this value matches the source database name.
+	// The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.
 	//
 	// example:
 	//
@@ -80,19 +80,19 @@ type GetMmsDbResponseBodyData struct {
 	//
 	// mma_test
 	DstProjectName *string `json:"dstProjectName,omitempty" xml:"dstProjectName,omitempty"`
-	// Other information stored in JSON format.
+	// The additional information stored in JSON format.
 	//
 	// example:
 	//
 	// {}
 	Extra *string `json:"extra,omitempty" xml:"extra,omitempty"`
-	// The database ID.
+	// The ID of the database.
 	//
 	// example:
 	//
 	// 63
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The last DDL time.
+	// last ddl time
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type GetMmsDbResponseBodyData struct {
 	//
 	// hdfs://master-1-1.c-6fc187819ed6bae0.cn-shanghai.emr.aliyuncs.com:9000/user/hive/warehouse
 	Location *string `json:"location,omitempty" xml:"location,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type GetMmsDbResponseBodyData struct {
 	//
 	// 2323
 	NumRows *int64 `json:"numRows,omitempty" xml:"numRows,omitempty"`
-	// The database owner.
+	// The owner of the database.
 	//
 	// example:
 	//
@@ -128,25 +128,25 @@ type GetMmsDbResponseBodyData struct {
 	//
 	// 2000
 	Partitions *int32 `json:"partitions,omitempty" xml:"partitions,omitempty"`
-	// The partitions that are being migrated.
+	// The partitions being migrated.
 	//
 	// example:
 	//
 	// 200
 	PartitionsDoing *int32 `json:"partitionsDoing,omitempty" xml:"partitionsDoing,omitempty"`
-	// The number of partitions whose migration is complete.
+	// The partitions that have been migrated.
 	//
 	// example:
 	//
 	// 1400
 	PartitionsDone *int32 `json:"partitionsDone,omitempty" xml:"partitionsDone,omitempty"`
-	// The partitions that failed during migration.
+	// The partitions that failed to migrate.
 	//
 	// example:
 	//
 	// 400
 	PartitionsFailed *int32 `json:"partitionsFailed,omitempty" xml:"partitionsFailed,omitempty"`
-	// The size of the database in bytes.
+	// The size of the database data, in bytes.
 	//
 	// example:
 	//
@@ -176,13 +176,13 @@ type GetMmsDbResponseBodyData struct {
 	//
 	// 200
 	Tables *int32 `json:"tables,omitempty" xml:"tables,omitempty"`
-	// The tables that are being migrated.
+	// The tables being migrated.
 	//
 	// example:
 	//
 	// 20
 	TablesDoing *int32 `json:"tablesDoing,omitempty" xml:"tablesDoing,omitempty"`
-	// Tables for which migration has completed
+	// The tables that have been migrated.
 	//
 	// example:
 	//
@@ -194,13 +194,13 @@ type GetMmsDbResponseBodyData struct {
 	//
 	// 20
 	TablesFailed *int32 `json:"tablesFailed,omitempty" xml:"tablesFailed,omitempty"`
-	// The tables whose migration is partially complete.
+	// The tables that are partially migrated.
 	//
 	// example:
 	//
 	// 20
 	TablesPartDone *int32 `json:"tablesPartDone,omitempty" xml:"tablesPartDone,omitempty"`
-	// Indicates whether the metadata is updated.
+	// Indicates whether the metadata has been updated.
 	//
 	// example:
 	//

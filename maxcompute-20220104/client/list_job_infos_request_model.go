@@ -56,7 +56,7 @@ type iListJobInfosRequest interface {
 }
 
 type ListJobInfosRequest struct {
-	// Specifies whether to sort the results in ascending order.
+	// The sort order.
 	//
 	// example:
 	//
@@ -74,9 +74,9 @@ type ListJobInfosRequest struct {
 	//
 	// 1672112000
 	From *int64 `json:"from,omitempty" xml:"from,omitempty"`
-	// The job instance Id.
+	// The job instance IDs.
 	InstanceIdList []*string `json:"instanceIdList,omitempty" xml:"instanceIdList,omitempty" type:"Repeated"`
-	// The list of job owners.
+	// The job owners.
 	JobOwnerList []*string `json:"jobOwnerList,omitempty" xml:"jobOwnerList,omitempty" type:"Repeated"`
 	// The job priorities.
 	PriorityList []*int64 `json:"priorityList,omitempty" xml:"priorityList,omitempty" type:"Repeated"`
@@ -88,7 +88,7 @@ type ListJobInfosRequest struct {
 	//
 	// quota_nickname
 	QuotaNickname *string `json:"quotaNickname,omitempty" xml:"quotaNickname,omitempty"`
-	// The intelligent diagnostics tags.
+	// The intelligent diagnosis tags.
 	SceneTagList []*string `json:"sceneTagList,omitempty" xml:"sceneTagList,omitempty" type:"Repeated"`
 	// The job signatures.
 	SignatureList []*string `json:"signatureList,omitempty" xml:"signatureList,omitempty" type:"Repeated"`
@@ -122,7 +122,7 @@ type ListJobInfosRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//

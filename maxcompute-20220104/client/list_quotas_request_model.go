@@ -32,29 +32,51 @@ type ListQuotasRequest struct {
 	//
 	// subscription
 	BillingType *string `json:"billingType,omitempty" xml:"billingType,omitempty"`
-	// The marker after which the results are returned in alphabetical order.
+	// Specifies the marker after which results are returned in alphabetical order.
 	//
 	// example:
 	//
 	// cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==
 	Marker *string `json:"marker,omitempty" xml:"marker,omitempty"`
-	// The maximum number of items to return.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
 	// 100
 	MaxItem *int64 `json:"maxItem,omitempty" xml:"maxItem,omitempty"`
 	// Deprecated
+	//
+	// The quota type. Default value: odps. Valid values:
+	//
+	// - ODPS: compute quota.
+	//
+	// - TUNNEL: Data Transfer Service quota.
+	//
+	// example:
+	//
+	// ODPS
 	ProductId *string `json:"productId,omitempty" xml:"productId,omitempty"`
 	// Deprecated
+	//
+	// The region ID.
+	//
+	// example:
+	//
+	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The billing tags used to filter quota objects. Billing tags are created by users for cloud products.
+	// Filters quotas by billing tags. Billing tags are created by users for cloud resources.
 	//
 	// example:
 	//
 	// {"tag":"this_is_tag_demo"}
 	SaleTags *string `json:"saleTags,omitempty" xml:"saleTags,omitempty"`
 	// Deprecated
+	//
+	// The tenant ID.
+	//
+	// example:
+	//
+	// 123456789012345
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
 }
 

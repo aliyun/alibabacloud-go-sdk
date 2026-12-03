@@ -16,13 +16,13 @@ type iUpdateMmsTableResponseBody interface {
 }
 
 type UpdateMmsTableResponseBody struct {
-	// The ID of the table.
+	// The returned table ID.
 	//
 	// example:
 	//
 	// 1
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

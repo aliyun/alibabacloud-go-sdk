@@ -22,7 +22,7 @@ type DeleteQuotaPlanResponseBody struct {
 	//
 	// success
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

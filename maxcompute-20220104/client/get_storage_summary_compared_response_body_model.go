@@ -22,7 +22,7 @@ type iGetStorageSummaryComparedResponseBody interface {
 }
 
 type GetStorageSummaryComparedResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetStorageSummaryComparedResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -34,19 +34,19 @@ type GetStorageSummaryComparedResponseBody struct {
 	//
 	// example:
 	//
-	// plan \\"***\\" does not exist
+	// plan \"***\" does not exist
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code.
+	// The HTTP status code. Valid values:
 	//
-	// - 1xx: informational response. The request is received and is being processed.
+	// - 1xx: Informational response. The request was received and is being processed.
 	//
-	// - 2xx: success. The request is successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: redirection. The request is redirected. You must take further action to complete the request.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
 	//
-	// - 4xx: client error. The request contains invalid parameters or syntax, or fails to meet specific conditions.
+	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.
 	//
-	// - 5xx: server error. The server cannot fulfill the request for other reasons.
+	// - 5xx: Server error. The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -125,17 +125,21 @@ func (s *GetStorageSummaryComparedResponseBody) Validate() error {
 type GetStorageSummaryComparedResponseBodyData struct {
 	// The start date.
 	//
+	// The format is YYYYMMDD.
+	//
 	// example:
 	//
 	// 20250601
 	BeginDate *string `json:"beginDate,omitempty" xml:"beginDate,omitempty"`
 	// The end date.
 	//
+	// The format is YYYYMMDD.
+	//
 	// example:
 	//
 	// 20250604
 	EndDate *string `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// The year-on-year (YoY) change rate of the storage usage from the start date to the end date. Valid values:
+	// The year-over-year changes in storage volumes from the start date to the end date. Includes the following metrics:
 	//
 	// - lowFreqStorageRate
 	//
@@ -145,7 +149,7 @@ type GetStorageSummaryComparedResponseBodyData struct {
 	//
 	// - longTermStorageRate
 	Rate map[string]*float64 `json:"rate,omitempty" xml:"rate,omitempty"`
-	// The unit of the change in the storage usage from the start date to the end date. Valid values:
+	// The units of the changes in storage volumes from the start date to the end date. Includes the following metrics:
 	//
 	// - lowFreqStorageUnit
 	//
@@ -155,7 +159,7 @@ type GetStorageSummaryComparedResponseBodyData struct {
 	//
 	// - longTermStorageUnit
 	Unit map[string]*string `json:"unit,omitempty" xml:"unit,omitempty"`
-	// The change in the storage usage from the start date to the end date. Valid values:
+	// The changes in storage volumes from the start date to the end date. Includes the following metrics:
 	//
 	// - lowFreqStorage
 	//

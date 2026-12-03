@@ -16,7 +16,7 @@ type iListUsersRequest interface {
 }
 
 type ListUsersRequest struct {
-	// The number of the page to return.
+	// The page number.
 	//
 	// example:
 	//

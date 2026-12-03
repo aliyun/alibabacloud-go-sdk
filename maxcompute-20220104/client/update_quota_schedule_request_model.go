@@ -18,71 +18,39 @@ type iUpdateQuotaScheduleRequest interface {
 }
 
 type UpdateQuotaScheduleRequest struct {
-	// The request body parameters.
+	// A JSON array. For daily schedule items, specify type=daily, plan, condition.at, and timezone. Both condition.at and the optional condition.after use the 24-hour HH:mm format. The timezone defaults to UTC+8. To manually trigger an execution, send a separate item with type=once and plan. A maximum of one once item is allowed per request.
 	//
 	// example:
 	//
-	// # The quota plan immediately takes effect.
-	//
 	// [
 	//
-	//   {
+	//   {
 	//
-	//     "type": "once",
+	//     "id": "business_hours",
 	//
-	//     "plan": "planA",
+	//     "type": "daily",
 	//
-	//     "operator": "userA"
+	//     "condition": {
 	//
-	//   }
+	//       "at": "08:30"
 	//
-	// ]
+	//     },
 	//
-	// # The quota plan is scheduled on a regular basis.
+	//     "plan": "business_hours",
 	//
-	// [
+	//     "timezone": "UTC+8"
 	//
-	//   {
-	//
-	//     "id": "etl_time",
-	//
-	//     "type": "daily",
-	//
-	//     "condition": {
-	//
-	//       "at": "0800"
-	//
-	//     },
-	//
-	//     "plan": "planA"
-	//
-	//   },
-	//
-	//   {
-	//
-	//     "id": "bi",
-	//
-	//     "type": "daily",
-	//
-	//     "condition": {
-	//
-	//       "at": "0900"
-	//
-	//     },
-	//
-	//     "plan": "planB"
-	//
-	//   }
+	//   }
 	//
 	// ]
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The ID of the region.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-chengdu
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//

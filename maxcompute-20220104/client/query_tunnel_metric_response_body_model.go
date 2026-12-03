@@ -36,7 +36,7 @@ type QueryTunnelMetricResponseBody struct {
 	//
 	// 0A3B1E82006A23A918C70905BF08AEC7
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// Indicates whether the operation was successful. If this parameter is not empty and the value is not 200, the operation failed.
+	// Indicates whether the request is successful. If the value is not empty and is not 200, the request fails.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *QueryTunnelMetricResponseBody) Validate() error {
 }
 
 type QueryTunnelMetricResponseBodyData struct {
-	// The category of the metric.
+	// The category to which the observation metric belongs.
 	//
 	// example:
 	//
@@ -121,7 +121,7 @@ type QueryTunnelMetricResponseBodyData struct {
 	Category *string `json:"category,omitempty" xml:"category,omitempty"`
 	// The metric values.
 	Metrics []*QueryTunnelMetricResponseBodyDataMetrics `json:"metrics,omitempty" xml:"metrics,omitempty" type:"Repeated"`
-	// The name of the metric.
+	// The name of the observation metric.
 	//
 	// example:
 	//
@@ -193,9 +193,13 @@ func (s *QueryTunnelMetricResponseBodyData) Validate() error {
 }
 
 type QueryTunnelMetricResponseBodyDataMetrics struct {
-	// The metadata of the metric.
+	// The metadata information of the metric.
+	//
+	// example:
+	//
+	// {"project":"prjName"}
 	Metric map[string]*string `json:"metric,omitempty" xml:"metric,omitempty"`
-	// A list of metric values.
+	// The list of metric values.
 	Values [][]*float64 `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
 }
 

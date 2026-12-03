@@ -20,7 +20,7 @@ type iCreateQuotaRequest interface {
 }
 
 type CreateQuotaRequest struct {
-	// The billing method. Valid values: payasyougo (pay-as-you-go) and subscription.
+	// The billing method. Valid values: payasyougo (pay-as-you-go) and subscription (subscription).
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type CreateQuotaRequest struct {
 	//
 	// payasyougo
 	ChargeType *string `json:"chargeType,omitempty" xml:"chargeType,omitempty"`
-	// The commodity code. Example: On Alibaba Cloud China Website (www.aliyun.com), the commodity code for pay-as-you-go is odps and the commodity code for subscription is odpsplus. On Alibaba Cloud International Website (www.alibabacloud.com), the commodity code for pay-as-you-go is odps_intl and the commodity code for subscription is odpsplus_intl.
+	// The commodity code. For example, on the Alibaba Cloud China site, the commodity code is odps for pay-as-you-go and odpsplus for subscription. On the Alibaba Cloud International site, the commodity code is odps_intl for pay-as-you-go and odpsplus_intl for subscription.
 	//
 	// This parameter is required.
 	//
@@ -40,19 +40,19 @@ type CreateQuotaRequest struct {
 	//
 	// 	Notice:
 	//
-	// - This parameter is required only for subscription quotas.
+	// - Required only when the billing method is subscription.
 	//
-	// The minimum unit for cu is 50.
+	// The minimum value for cu is 50.
 	//
-	// ord_time supports monthly (month) and yearly (year) billing.
+	// ord_time supports month and year.
 	//
-	// - After creation, commodityData cannot be modified. To modify it, go to the MaxCompute console.
+	// - commodityData cannot be modified after the quota is created. To modify the specifications, use the MaxCompute console.
 	//
 	// example:
 	//
 	// {"CU":50,"ord_time":"1:Month","autoRenew":false}
 	CommodityData *string `json:"commodityData,omitempty" xml:"commodityData,omitempty"`
-	// 	Notice: This parameter is required only for subscription quotas.
+	// 	Notice: Required only when the billing method is subscription.</notice>
 	//
 	// example:
 	//

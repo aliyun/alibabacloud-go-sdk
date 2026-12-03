@@ -22,27 +22,27 @@ type iSumBillsByDateRequest interface {
 }
 
 type SumBillsByDateRequest struct {
-	// The end time of the cost statistics period.
+	// The end time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1718590596556
 	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// A list of instance names. In this context, an instance is a MaxCompute project.
+	// The list of instance names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	// The start time of the cost statistics period.
+	// The start time of the billing statistical period. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1715393576201
 	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	// The statistics type. Valid values: `PROJECT` (by instance) and `FEE_ITEM` (by billable item).
+	// The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billing item).
 	//
 	// example:
 	//
 	// PROJECT
 	StatsType *string `json:"statsType,omitempty" xml:"statsType,omitempty"`
-	// The number of top results to return, sorted by cost.
+	// The number of top items to return after sorting by cost.
 	//
 	// example:
 	//

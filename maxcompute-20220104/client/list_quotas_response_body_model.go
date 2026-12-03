@@ -24,7 +24,7 @@ type iListQuotasResponseBody interface {
 }
 
 type ListQuotasResponseBody struct {
-	// The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+	// The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListQuotasResponseBody struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The returned data.
 	Data *ListQuotasResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The marker after which the results are returned in alphabetical order.
+	// Specifies the marker after which results are returned in alphabetical order.
 	//
 	// example:
 	//
@@ -135,13 +135,13 @@ func (s *ListQuotasResponseBody) Validate() error {
 }
 
 type ListQuotasResponseBodyData struct {
-	// The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
+	// The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.
 	//
 	// example:
 	//
 	// "abcde"
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The marker after which the results are returned in alphabetical order.
+	// Specifies the marker after which results are returned in alphabetical order.
 	//
 	// example:
 	//
@@ -225,11 +225,11 @@ type ListQuotasResponseBodyDataQuotaInfoList struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+	// The time when the resource was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1768900730582
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The UID of the Alibaba Cloud account that created the resource.
 	//
@@ -259,15 +259,7 @@ type ListQuotasResponseBodyDataQuotaInfoList struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
 	Parameter map[string]interface{} `json:"parameter,omitempty" xml:"parameter,omitempty"`
 	// The ID of the parent resource.
 	//
@@ -283,7 +275,7 @@ type ListQuotasResponseBodyDataQuotaInfoList struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
 	SaleTag *ListQuotasResponseBodyDataQuotaInfoListSaleTag `json:"saleTag,omitempty" xml:"saleTag,omitempty" type:"Struct"`
-	// The time-sharing information.
+	// The schedule information.
 	ScheduleInfo *ListQuotasResponseBodyDataQuotaInfoListScheduleInfo `json:"scheduleInfo,omitempty" xml:"scheduleInfo,omitempty" type:"Struct"`
 	// The resource status.
 	//
@@ -305,7 +297,7 @@ type ListQuotasResponseBodyDataQuotaInfoList struct {
 	//
 	// 280747109771520
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// Corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -583,9 +575,9 @@ func (s *ListQuotasResponseBodyDataQuotaInfoListTags) Validate() error {
 type ListQuotasResponseBodyDataQuotaInfoListBillingPolicy struct {
 	// The billing method. Valid values:
 	//
-	// - subscription: subscription quota.
+	// - subscription: Subscription quota.
 	//
-	// - payasyougo: pay-as-you-go quota.
+	// - payasyougo: Pay-as-you-go quota.
 	//
 	// example:
 	//
@@ -692,7 +684,7 @@ type ListQuotasResponseBodyDataQuotaInfoListScheduleInfo struct {
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
@@ -704,19 +696,19 @@ type ListQuotasResponseBodyDataQuotaInfoListScheduleInfo struct {
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
 	// 1700
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+	// The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
@@ -829,11 +821,11 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList struct {
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The time when the resource was created. The time follows the ISO 8601 standard in UTC.
+	// The time when the resource was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1768900730582
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The UID of the Alibaba Cloud account that created the resource.
 	//
@@ -841,19 +833,19 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList struct {
 	//
 	// 672863518
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// The ID of the secondary quota.
+	// The secondary quota ID.
 	//
 	// example:
 	//
 	// 1000048
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the secondary quota.
+	// The secondary quota name.
 	//
 	// example:
 	//
 	// subquotaA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The nickname of the secondary quota.
+	// The nickname of the sub-quota.
 	//
 	// example:
 	//
@@ -863,17 +855,9 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
 	Parameter *ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter `json:"parameter,omitempty" xml:"parameter,omitempty" type:"Struct"`
-	// The ID of the parent resource.
+	// The parent resource ID.
 	//
 	// example:
 	//
@@ -887,7 +871,7 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The identifier of the MaxCompute quota object. This identifier is consistent with the identifier in Alibaba Cloud billing and is used in tagging scenarios.
 	SaleTag *ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListSaleTag `json:"saleTag,omitempty" xml:"saleTag,omitempty" type:"Struct"`
-	// The time-sharing information.
+	// The schedule information.
 	ScheduleInfo *ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo `json:"scheduleInfo,omitempty" xml:"scheduleInfo,omitempty" type:"Struct"`
 	// The resource status.
 	//
@@ -907,7 +891,7 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList struct {
 	//
 	// 280747109771520
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// Corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -1109,9 +1093,9 @@ func (s *ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoList) Validate() err
 type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListBillingPolicy struct {
 	// The billing method. Valid values:
 	//
-	// - subscription: indicates a subscription quota.
+	// - subscription: subscription quota
 	//
-	// - payasyougo: indicates a pay-as-you-go quota.
+	// - payasyougo: pay-as-you-go quota
 	//
 	// example:
 	//
@@ -1171,7 +1155,17 @@ func (s *ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListBillingPolicy) V
 }
 
 type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter struct {
-	AdhocSlot         *int64 `json:"adhocSlot,omitempty" xml:"adhocSlot,omitempty"`
+	// The number of pay-as-you-go concurrent slots for the secondary Data Transmission Service EPS resource group.
+	//
+	// example:
+	//
+	// 0
+	AdhocSlot *int64 `json:"adhocSlot,omitempty" xml:"adhocSlot,omitempty"`
+	// The CPU upper limit for automatic scaling.
+	//
+	// example:
+	//
+	// 0
 	AutoScaleCPULimit *int64 `json:"autoScaleCPULimit,omitempty" xml:"autoScaleCPULimit,omitempty"`
 	// The number of elastic reserved CUs.
 	//
@@ -1179,13 +1173,13 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// 50
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	// Specifies whether priority is enabled.
+	// Specifies whether to enable priority.
 	//
 	// example:
 	//
 	// true
 	EnablePriority *bool `json:"enablePriority,omitempty" xml:"enablePriority,omitempty"`
-	// Specifies whether the quota is exclusive.
+	// Specifies whether the resources are exclusive.
 	//
 	// example:
 	//
@@ -1199,8 +1193,13 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// 50
 	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
+	// The upper limit of GPU resources for the secondary compute resource group, in GU.
+	//
+	// example:
+	//
+	// 0
 	MaxGu *int64 `json:"maxGu,omitempty" xml:"maxGu,omitempty"`
-	// The minimum number of reserved CUs.
+	// The guaranteed amount of reserved CUs.
 	//
 	// This parameter is required.
 	//
@@ -1208,6 +1207,11 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// 50
 	MinCU *int64 `json:"minCU,omitempty" xml:"minCU,omitempty"`
+	// The guaranteed amount of GPU resources for the secondary compute resource group, in GU.
+	//
+	// example:
+	//
+	// 0
 	MinGu *int64 `json:"minGu,omitempty" xml:"minGu,omitempty"`
 	// The scheduling policy.
 	//
@@ -1215,13 +1219,18 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// Fifo/Fair
 	SchedulerType *string `json:"schedulerType,omitempty" xml:"schedulerType,omitempty"`
-	// The CU limit for a single job.
+	// The CU upper limit for a single job.
 	//
 	// example:
 	//
 	// 10
 	SingleJobCULimit *int64 `json:"singleJobCULimit,omitempty" xml:"singleJobCULimit,omitempty"`
-	SlotNum          *int64 `json:"slotNum,omitempty" xml:"slotNum,omitempty"`
+	// The total number of concurrent slots for the secondary Data Transmission Service EPS resource group.
+	//
+	// example:
+	//
+	// 0
+	SlotNum *int64 `json:"slotNum,omitempty" xml:"slotNum,omitempty"`
 }
 
 func (s ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter) String() string {
@@ -1392,7 +1401,7 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo struct 
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
@@ -1404,19 +1413,19 @@ type ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListScheduleInfo struct 
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
 	// 1700
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+	// The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
@@ -1535,7 +1544,7 @@ type ListQuotasResponseBodyQuotaInfoList struct {
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1662430484000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The UID of the Alibaba Cloud account that created the resource.
 	//
@@ -1565,17 +1574,9 @@ type ListQuotasResponseBodyQuotaInfoList struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
 	Parameter map[string]interface{} `json:"parameter,omitempty" xml:"parameter,omitempty"`
-	// The ID of the parent resource.
+	// The parent resource ID.
 	//
 	// example:
 	//
@@ -1611,7 +1612,7 @@ type ListQuotasResponseBodyQuotaInfoList struct {
 	//
 	// 280747109771520
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// Corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -1889,9 +1890,9 @@ func (s *ListQuotasResponseBodyQuotaInfoListTags) Validate() error {
 type ListQuotasResponseBodyQuotaInfoListBillingPolicy struct {
 	// The billing method. Valid values:
 	//
-	// - subscription: subscription quota.
+	// - subscription: Subscription quota.
 	//
-	// - payasyougo: pay-as-you-go quota.
+	// - payasyougo: Pay-as-you-go quota.
 	//
 	// example:
 	//
@@ -1998,7 +1999,7 @@ type ListQuotasResponseBodyQuotaInfoListScheduleInfo struct {
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
@@ -2010,19 +2011,19 @@ type ListQuotasResponseBodyQuotaInfoListScheduleInfo struct {
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
 	// 1700
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+	// The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
@@ -2139,7 +2140,7 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList struct {
 	//
 	// example:
 	//
-	// 2022-09-06T02:14:44Z
+	// 1662430484000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The UID of the Alibaba Cloud account that created the resource.
 	//
@@ -2147,19 +2148,19 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList struct {
 	//
 	// 672863518
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// The ID of the secondary quota.
+	// The secondary quota ID.
 	//
 	// example:
 	//
 	// 1000048
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the secondary quota.
+	// The secondary quota name.
 	//
 	// example:
 	//
 	// subquotaA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The alias of the secondary quota.
+	// The secondary quota alias.
 	//
 	// example:
 	//
@@ -2169,17 +2170,9 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList struct {
 	//
 	// example:
 	//
-	// {"minCU":10,
-	//
-	// "adhocCU":0,
-	//
-	// "maxCU":10,
-	//
-	// "schedulerType":"Fair",
-	//
-	// }
+	// {"minCU":10,"adhocCU":0,"maxCU":10,"schedulerType":"Fair"}
 	Parameter *ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter `json:"parameter,omitempty" xml:"parameter,omitempty" type:"Struct"`
-	// The ID of the parent resource.
+	// The parent resource ID.
 	//
 	// example:
 	//
@@ -2213,7 +2206,7 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList struct {
 	//
 	// 280747109771520
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// Corresponds to the resourceSystemType field of the control cluster.
+	// The resourceSystemType field of the control cluster.
 	//
 	// example:
 	//
@@ -2415,9 +2408,9 @@ func (s *ListQuotasResponseBodyQuotaInfoListSubQuotaInfoList) Validate() error {
 type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListBillingPolicy struct {
 	// The billing method. Valid values:
 	//
-	// - subscription: subscription quota.
+	// - subscription: Subscription quota.
 	//
-	// - payasyougo: pay-as-you-go quota.
+	// - payasyougo: Pay-as-you-go quota.
 	//
 	// example:
 	//
@@ -2477,7 +2470,17 @@ func (s *ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListBillingPolicy) Valid
 }
 
 type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter struct {
-	AdhocSlot         *int64 `json:"adhocSlot,omitempty" xml:"adhocSlot,omitempty"`
+	// The number of pay-as-you-go concurrent slots in the secondary data transfer EPS resource group.
+	//
+	// example:
+	//
+	// 0
+	AdhocSlot *int64 `json:"adhocSlot,omitempty" xml:"adhocSlot,omitempty"`
+	// The CPU upper limit for automatic scaling.
+	//
+	// example:
+	//
+	// 0
 	AutoScaleCPULimit *int64 `json:"autoScaleCPULimit,omitempty" xml:"autoScaleCPULimit,omitempty"`
 	// The number of elastic reserved CUs.
 	//
@@ -2485,13 +2488,13 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// 50
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	// Specifies whether priority is enabled.
+	// Specifies whether to enable priority.
 	//
 	// example:
 	//
 	// true
 	EnablePriority *bool `json:"enablePriority,omitempty" xml:"enablePriority,omitempty"`
-	// Specifies whether the quota is exclusive.
+	// Specifies whether the resources are exclusive.
 	//
 	// example:
 	//
@@ -2505,8 +2508,13 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// 50
 	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
+	// The upper limit of GPU resources in the secondary compute resource group. Unit: GU.
+	//
+	// example:
+	//
+	// 0
 	MaxGu *int64 `json:"maxGu,omitempty" xml:"maxGu,omitempty"`
-	// The minimum number of reserved CUs.
+	// The guaranteed amount of reserved CUs.
 	//
 	// This parameter is required.
 	//
@@ -2514,6 +2522,11 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// 50
 	MinCU *int64 `json:"minCU,omitempty" xml:"minCU,omitempty"`
+	// The guaranteed amount of GPU resources in the secondary compute resource group. Unit: GU.
+	//
+	// example:
+	//
+	// 0
 	MinGu *int64 `json:"minGu,omitempty" xml:"minGu,omitempty"`
 	// The scheduling policy.
 	//
@@ -2521,13 +2534,18 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter struct {
 	//
 	// Fifo/Fair
 	SchedulerType *string `json:"schedulerType,omitempty" xml:"schedulerType,omitempty"`
-	// The CU limit for a single job.
+	// The CU upper limit for a single job.
 	//
 	// example:
 	//
 	// 10
 	SingleJobCULimit *int64 `json:"singleJobCULimit,omitempty" xml:"singleJobCULimit,omitempty"`
-	SlotNum          *int64 `json:"slotNum,omitempty" xml:"slotNum,omitempty"`
+	// The total number of concurrent slots in the secondary data transfer EPS resource group.
+	//
+	// example:
+	//
+	// 0
+	SlotNum *int64 `json:"slotNum,omitempty" xml:"slotNum,omitempty"`
 }
 
 func (s ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter) String() string {
@@ -2698,7 +2716,7 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListScheduleInfo struct {
 	//
 	// planA
 	CurrPlan *string `json:"currPlan,omitempty" xml:"currPlan,omitempty"`
-	// The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
@@ -2710,19 +2728,19 @@ type ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListScheduleInfo struct {
 	//
 	// planB
 	NextPlan *string `json:"nextPlan,omitempty" xml:"nextPlan,omitempty"`
-	// The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//
 	// 1700
 	NextTime *string `json:"nextTime,omitempty" xml:"nextTime,omitempty"`
-	// The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.
+	// The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.
 	//
 	// example:
 	//
 	// planC
 	OncePlan *string `json:"oncePlan,omitempty" xml:"oncePlan,omitempty"`
-	// The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.
+	// The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.
 	//
 	// example:
 	//

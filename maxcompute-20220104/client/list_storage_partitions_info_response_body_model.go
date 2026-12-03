@@ -38,13 +38,13 @@ type ListStoragePartitionsInfoResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code. Valid values:
 	//
-	// - 1xx: Informational response. The request was received and is being processed.
+	// - 1xx: Informational response. The request has been received and is being processed.
 	//
-	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete the request.
 	//
-	// - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
+	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
 	//
 	// - 5xx: Server error. The server failed to fulfill the request due to other reasons.
 	//
@@ -236,39 +236,39 @@ type ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList struct {
 	//
 	// GB
 	FileSizeUnit *string `json:"fileSizeUnit,omitempty" xml:"fileSizeUnit,omitempty"`
-	// Indicates whether the table is partitioned. This API operation returns only partition information. You can ignore this field.
+	// Specifies whether the table is partitioned. This operation returns only partition information. You can ignore this field.
 	//
 	// example:
 	//
 	// false
 	IsPartitioned *bool `json:"isPartitioned,omitempty" xml:"isPartitioned,omitempty"`
-	// The last access time of the data in the partition.
+	// The last access time of the partition data.
 	//
-	// > The collection of this data has been gradually upgraded since July 2023. The last_access_time cannot be collected if the partition has not been accessed after the upgrade or if it is accessed through ALGO jobs or Hologres direct read.
+	// > The collection of this data has been gradually upgraded since July 2023. The last_access_time cannot be collected for partitions that have not been accessed since the upgrade, or for accesses made through ALGO jobs or Hologres direct read.
 	//
 	// example:
 	//
 	// 1694589365
 	LastAccessTime *int64 `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
-	// The partition name.
+	// The name of the partition.
 	//
 	// example:
 	//
 	// ds=20241201
 	Partition *string `json:"partition,omitempty" xml:"partition,omitempty"`
-	// The project name.
+	// The name of the project.
 	//
 	// example:
 	//
 	// odps_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The year-over-year comparison of the total storage capacity over the recent {$recentDays} days. This API operation does not return this value.
+	// The period-over-period comparison of the total storage volume over the recent {$recentDays} days. This operation does not return this value.
 	//
 	// example:
 	//
-	// 1%
+	// 0.01
 	Rate *float64 `json:"rate,omitempty" xml:"rate,omitempty"`
-	// The schema name.
+	// The name of the schema.
 	//
 	// example:
 	//
@@ -276,17 +276,17 @@ type ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList struct {
 	SchemaName *string `json:"schemaName,omitempty" xml:"schemaName,omitempty"`
 	// The storage type. Valid values:
 	//
-	// - standard: Standard storage.
+	// - standard: standard storage
 	//
-	// - lowfrequency: Low-frequency storage.
+	// - lowfrequency: low-frequency storage
 	//
-	// - longterm: Long-term storage.
+	// - longterm: long-term storage
 	//
 	// example:
 	//
 	// standard
 	StorageType *string `json:"storageType,omitempty" xml:"storageType,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// example:
 	//
@@ -302,7 +302,7 @@ type ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList struct {
 	//
 	// >> - The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is currently unavailable). The access frequency increases by 1 for each additional access.
 	//
-	// > - The statistics for this data have been gradually upgraded since July 2023. Accesses that did not occur after the upgrade or accesses made through ALGO jobs or Hologres direct read cannot be counted in the access frequency.
+	// > - The statistics for this data have been gradually upgraded since July 2023. Accesses that occurred before the upgrade, or accesses made through ALGO jobs or Hologres direct read, are not included in the access frequency.
 	//
 	// example:
 	//
@@ -310,7 +310,7 @@ type ListStoragePartitionsInfoResponseBodyDataStoragePartitionInfoList struct {
 	TotalFrequency *int64 `json:"totalFrequency,omitempty" xml:"totalFrequency,omitempty"`
 	// The total amount of accessed data.
 	//
-	// > The amount of data read by all access behaviors.
+	// > The total volume of data read by all access behaviors.
 	//
 	// example:
 	//

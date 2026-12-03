@@ -18,13 +18,13 @@ type iKillJobsResponseBody interface {
 }
 
 type KillJobsResponseBody struct {
-	// The returned data.
+	// Returns success if the operation is successful.
 	//
 	// example:
 	//
 	// success
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// Indicates whether the operation was successful. If the value is not empty and is not 200, the operation failed.
+	// Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.
 	//
 	// example:
 	//

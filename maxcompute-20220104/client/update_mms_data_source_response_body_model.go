@@ -62,13 +62,13 @@ func (s *UpdateMmsDataSourceResponseBody) Validate() error {
 }
 
 type UpdateMmsDataSourceResponseBodyData struct {
-	// The ID of the asynchronous task. When you test the data source configuration, this ID is used to obtain the test result.
+	// The ID of the asynchronous task. This ID is used to obtain the test result when testing the data source configuration.
 	//
 	// example:
 	//
 	// 100
 	AsyncTaskId *int64 `json:"asyncTaskId,omitempty" xml:"asyncTaskId,omitempty"`
-	// The ID of the data source.
+	// The data source ID.
 	//
 	// example:
 	//

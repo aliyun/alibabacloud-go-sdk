@@ -18,19 +18,19 @@ type iSumStorageMetricsByTypeResponseBody interface {
 }
 
 type SumStorageMetricsByTypeResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data []*SumStorageMetricsByTypeResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//
 	// - 1xx: Informational response. The request has been received and is being processed.
 	//
-	// - 2xx: Success. The request has been successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The request action has been successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection. The request is redirected. Further action is required to complete the request.
+	// - 3xx: Redirection. The request has been redirected, and further action is required to complete the request.
 	//
-	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be fulfilled.
+	// - 4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
 	//
-	// - 5xx: Server error. The server cannot fulfill the request due to other reasons.
+	// - 5xx: Server error. The server is unable to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -185,13 +185,13 @@ func (s *SumStorageMetricsByTypeResponseBodyData) Validate() error {
 }
 
 type SumStorageMetricsByTypeResponseBodyDataDailyStorageMetrics struct {
-	// The statistics date. Format: yyyyMMdd.
+	// The statistical date. The format is yyyyMMdd.
 	//
 	// example:
 	//
 	// 20260410
 	DateTime *string `json:"dateTime,omitempty" xml:"dateTime,omitempty"`
-	// The storage usage percentage.
+	// The percentage of storage usage.
 	//
 	// example:
 	//

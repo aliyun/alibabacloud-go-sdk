@@ -16,7 +16,7 @@ type iListResourcesResponseBody interface {
 }
 
 type ListResourcesResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *ListResourcesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -131,7 +131,7 @@ type ListResourcesResponseBodyDataResources struct {
 	//
 	// example:
 	//
-	// file type resource
+	// File type resource
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
 	// The Base64-encoded 128-bit MD5 hash of the HTTP request body.
 	//
@@ -139,11 +139,11 @@ type ListResourcesResponseBodyDataResources struct {
 	//
 	// MACiECZtnLiNkNS1v5****=1
 	ContentMD5 *string `json:"contentMD5,omitempty" xml:"contentMD5,omitempty"`
-	// The creation time in ISO 8601 format in the UTC time zone.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2022-01-29T03:34:09Z
+	// 1792552276000
 	CreationTime *int64 `json:"creationTime,omitempty" xml:"creationTime,omitempty"`
 	// The display name.
 	//
@@ -151,11 +151,11 @@ type ListResourcesResponseBodyDataResources struct {
 	//
 	// res_1
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The last modification time in ISO 8601 format in the UTC time zone.
+	// The time when the resource was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2023-04-18T06:15:05Z
+	// 1681798505000
 	LastModifiedTime *int64 `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
 	// The user who last updated the resource.
 	//
@@ -181,13 +181,13 @@ type ListResourcesResponseBodyDataResources struct {
 	//
 	// schemaA
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The size of the resource.
+	// The size.
 	//
 	// example:
 	//
 	// 10
 	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
-	// The resource type.
+	// The type of the resource.
 	//
 	// example:
 	//

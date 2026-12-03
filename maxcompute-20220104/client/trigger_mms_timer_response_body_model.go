@@ -16,7 +16,7 @@ type iTriggerMmsTimerResponseBody interface {
 }
 
 type TriggerMmsTimerResponseBody struct {
-	// The ID of the timer.
+	// timer id
 	//
 	// example:
 	//

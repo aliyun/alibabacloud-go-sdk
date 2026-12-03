@@ -22,7 +22,7 @@ type iGetComputeQuotaPlanResponseBody interface {
 }
 
 type GetComputeQuotaPlanResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetComputeQuotaPlanResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -34,19 +34,19 @@ type GetComputeQuotaPlanResponseBody struct {
 	//
 	// example:
 	//
-	// plan \\"***\\" does not exist
+	// plan \"***\" does not exist
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: informational response. The request is received and is being processed.
+	// - 1xx: Informational - The request has been received and is being processed.
 	//
-	// - 2xx: success. The request is successfully received, understood, and accepted by the server.
+	// - 2xx: Success - The request action has been successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
+	// - 3xx: Redirection - The request has been redirected, and further action is required to complete the request.
 	//
-	// - 4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.
+	// - 4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.
 	//
-	// - 5xx: server error. The server cannot meet requirements due to other reasons.
+	// - 5xx: Server error - The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -123,15 +123,17 @@ func (s *GetComputeQuotaPlanResponseBody) Validate() error {
 }
 
 type GetComputeQuotaPlanResponseBodyData struct {
-	// The time when the quota plan was created.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1730946421757
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Whether it is currently effective.
+	// Specifies whether the quota plan is currently in effect.
 	//
-	// > - A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true
+	// >
+	//
+	// > - An effective quota plan cannot be deleted, meaning isEffective is true.
 	//
 	// example:
 	//
@@ -143,7 +145,7 @@ type GetComputeQuotaPlanResponseBodyData struct {
 	//
 	// planA
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The details of the quota.
+	// The quota attributes.
 	Quota *GetComputeQuotaPlanResponseBodyDataQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 }
 
@@ -201,19 +203,19 @@ func (s *GetComputeQuotaPlanResponseBodyData) Validate() error {
 }
 
 type GetComputeQuotaPlanResponseBodyDataQuota struct {
-	// Cluster ID.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// Creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1719886322347
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Creator\\"s cloud account UID.
+	// The UID of the Alibaba Cloud account that created the quota.
 	//
 	// example:
 	//
@@ -237,15 +239,15 @@ type GetComputeQuotaPlanResponseBodyDataQuota struct {
 	//
 	// quota_nickname
 	NickName *string `json:"nickName,omitempty" xml:"nickName,omitempty"`
-	// CU value parameters for the level-1 quota.
+	// The compute unit (CU) parameters of the level-1 quota.
 	Parameter *GetComputeQuotaPlanResponseBodyDataQuotaParameter `json:"parameter,omitempty" xml:"parameter,omitempty" type:"Struct"`
-	// Region ID.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// Resource status.
+	// The resource status.
 	//
 	// example:
 	//
@@ -253,19 +255,19 @@ type GetComputeQuotaPlanResponseBodyDataQuota struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The list of level-2 quotas.
 	SubQuotaInfoList []*GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList `json:"subQuotaInfoList,omitempty" xml:"subQuotaInfoList,omitempty" type:"Repeated"`
-	// Tenant ID.
+	// The tenant ID.
 	//
 	// example:
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// Corresponds to the `resourceSystemType` field of the control cluster.
+	// The resourceSystemType field of the corresponding control cluster.
 	//
 	// example:
 	//
 	// FUXI_ONLINE
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// Version number.
+	// The version number.
 	//
 	// example:
 	//
@@ -417,19 +419,25 @@ func (s *GetComputeQuotaPlanResponseBodyDataQuota) Validate() error {
 }
 
 type GetComputeQuotaPlanResponseBodyDataQuotaParameter struct {
-	// The value of elastic Reserved CUs.
+	// The auto-scaling upper limit for general-purpose CPU compute level-1 quotas, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit of a general-purpose CPU compute level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all general-purpose CPU compute level-2 quotas that originally had a positive upper limit.
+	//
+	// example:
+	//
+	// 10
+	AutoScaleCPULimit *int64 `json:"autoScaleCPULimit,omitempty" xml:"autoScaleCPULimit,omitempty"`
+	// The number of elastic reserved CUs.
 	//
 	// example:
 	//
 	// 50
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	// The value of maxCU in Reserved CUs.
+	// The upper limit of reserved CUs.
 	//
 	// example:
 	//
 	// 50
 	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
-	// The value of minCU in Reserved CUs.
+	// The minimum number of reserved CUs.
 	//
 	// example:
 	//
@@ -445,6 +453,10 @@ func (s GetComputeQuotaPlanResponseBodyDataQuotaParameter) GoString() string {
 	return s.String()
 }
 
+func (s *GetComputeQuotaPlanResponseBodyDataQuotaParameter) GetAutoScaleCPULimit() *int64 {
+	return s.AutoScaleCPULimit
+}
+
 func (s *GetComputeQuotaPlanResponseBodyDataQuotaParameter) GetElasticReservedCU() *int64 {
 	return s.ElasticReservedCU
 }
@@ -455,6 +467,11 @@ func (s *GetComputeQuotaPlanResponseBodyDataQuotaParameter) GetMaxCU() *int64 {
 
 func (s *GetComputeQuotaPlanResponseBodyDataQuotaParameter) GetMinCU() *int64 {
 	return s.MinCU
+}
+
+func (s *GetComputeQuotaPlanResponseBodyDataQuotaParameter) SetAutoScaleCPULimit(v int64) *GetComputeQuotaPlanResponseBodyDataQuotaParameter {
+	s.AutoScaleCPULimit = &v
+	return s
 }
 
 func (s *GetComputeQuotaPlanResponseBodyDataQuotaParameter) SetElasticReservedCU(v int64) *GetComputeQuotaPlanResponseBodyDataQuotaParameter {
@@ -477,19 +494,19 @@ func (s *GetComputeQuotaPlanResponseBodyDataQuotaParameter) Validate() error {
 }
 
 type GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList struct {
-	// Cluster ID.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// AT-120N
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// Creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1718155201628
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Creator cloud account UID.
+	// The UID of the Alibaba Cloud account that created the quota.
 	//
 	// example:
 	//
@@ -513,33 +530,33 @@ type GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList struct {
 	//
 	// subquotaA
 	NickName *string `json:"nickName,omitempty" xml:"nickName,omitempty"`
-	// The parameters of the level-2 quota.
+	// The CU parameters.
 	Parameter *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter `json:"parameter,omitempty" xml:"parameter,omitempty" type:"Struct"`
-	// Region ID.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// Resource status.
+	// The resource status.
 	//
 	// example:
 	//
 	// ON
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Tenant ID.
+	// The tenant ID.
 	//
 	// example:
 	//
 	// 478403690625249
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The type of quota.
+	// The resourceSystemType field of the corresponding control cluster.
 	//
 	// example:
 	//
 	// FUXI_ONLINE
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// Version number.
+	// The version number.
 	//
 	// example:
 	//
@@ -673,43 +690,49 @@ func (s *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList) Validate() er
 }
 
 type GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter struct {
-	// The value of elastic Reserved CUs.
+	// The auto-scaling upper limit for general-purpose CPU compute level-2 quotas, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit of a general-purpose CPU compute level-2 quota cannot be a positive number.
+	//
+	// example:
+	//
+	// 5
+	AutoScaleCPULimit *int64 `json:"autoScaleCPULimit,omitempty" xml:"autoScaleCPULimit,omitempty"`
+	// The number of elastic reserved CUs.
 	//
 	// example:
 	//
 	// 50
 	ElasticReservedCU *int64 `json:"elasticReservedCU,omitempty" xml:"elasticReservedCU,omitempty"`
-	// whether to enable the priority feature.
+	// Specifies whether priority is enabled.
 	//
 	// example:
 	//
 	// true/false
 	EnablePriority *bool `json:"enablePriority,omitempty" xml:"enablePriority,omitempty"`
-	// Whether it is exclusive.
+	// Specifies whether the quota is exclusive.
 	//
 	// example:
 	//
 	// true/false
 	ForceReservedMin *bool `json:"forceReservedMin,omitempty" xml:"forceReservedMin,omitempty"`
-	// The value of maxCU in Reserved CUs.
+	// The upper limit of reserved CUs.
 	//
 	// example:
 	//
 	// 50
 	MaxCU *int64 `json:"maxCU,omitempty" xml:"maxCU,omitempty"`
-	// The value of minCU in Reserved CUs.
+	// The minimum number of reserved CUs.
 	//
 	// example:
 	//
 	// 50
 	MinCU *int64 `json:"minCU,omitempty" xml:"minCU,omitempty"`
-	// Scheduling policy.
+	// The scheduling policy.
 	//
 	// example:
 	//
 	// Fifo/Fair
 	SchedulerType *string `json:"schedulerType,omitempty" xml:"schedulerType,omitempty"`
-	// The upper limit for CUs that can be concurrently used by a job scheduled to the quota.
+	// The CU upper limit for a single job.
 	//
 	// example:
 	//
@@ -723,6 +746,10 @@ func (s GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) Strin
 
 func (s GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) GoString() string {
 	return s.String()
+}
+
+func (s *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) GetAutoScaleCPULimit() *int64 {
+	return s.AutoScaleCPULimit
 }
 
 func (s *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) GetElasticReservedCU() *int64 {
@@ -751,6 +778,11 @@ func (s *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) GetS
 
 func (s *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) GetSingleJobCULimit() *int64 {
 	return s.SingleJobCULimit
+}
+
+func (s *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) SetAutoScaleCPULimit(v int64) *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter {
+	s.AutoScaleCPULimit = &v
+	return s
 }
 
 func (s *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter) SetElasticReservedCU(v int64) *GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter {

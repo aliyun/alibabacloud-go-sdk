@@ -22,7 +22,7 @@ type RetryMmsJobResponseBody struct {
 	//
 	// 78
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

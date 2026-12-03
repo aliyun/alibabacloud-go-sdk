@@ -16,7 +16,7 @@ type iListMmsJobsResponseBody interface {
 }
 
 type ListMmsJobsResponseBody struct {
-	// The details of the returned data.
+	// The detailed response data.
 	Data *ListMmsJobsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -70,7 +70,7 @@ type ListMmsJobsResponseBodyData struct {
 	//
 	// 1
 	PageNum *int32 `json:"pageNum,omitempty" xml:"pageNum,omitempty"`
-	// The number of entries returned on each page.
+	// The page size.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ func (s *ListMmsJobsResponseBodyData) Validate() error {
 type ListMmsJobsResponseBodyDataObjectList struct {
 	// The configuration of the migration job.
 	Config *ListMmsJobsResponseBodyDataObjectListConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Indicates whether the migration job is stopped.
+	// Specifies whether the migration job is stopped.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type ListMmsJobsResponseBodyDataObjectList struct {
 	//
 	// test_table_1
 	DstSchemaName *string `json:"dstSchemaName,omitempty" xml:"dstSchemaName,omitempty"`
-	// The estimated completion time of the migration. A smaller eta value increases the priority of the migration job.
+	// The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type ListMmsJobsResponseBodyDataObjectList struct {
 	//
 	// 18
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the migration job.
+	// The migration job name.
 	//
 	// example:
 	//
@@ -192,31 +192,31 @@ type ListMmsJobsResponseBodyDataObjectList struct {
 	//
 	// 2000015
 	SourceId *int64 `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The name of the data source.
+	// The data source name.
 	//
 	// example:
 	//
 	// demo
 	SourceName *string `json:"sourceName,omitempty" xml:"sourceName,omitempty"`
-	// The name of the source database.
+	// The source database name.
 	//
 	// example:
 	//
 	// test_db_1
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// The source schema name. This is the schema in a Layer 3 namespace.
+	// The source schema name, which is the schema in the three-level namespace.
 	//
 	// example:
 	//
 	// test_table_1
 	SrcSchemaName *string `json:"srcSchemaName,omitempty" xml:"srcSchemaName,omitempty"`
-	// The status of the migration job.
+	// The migration job status.
 	//
 	// example:
 	//
 	// DONE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Indicates whether the migration job is stopped.
+	// Specifies whether the migration job is stopped.
 	//
 	// example:
 	//
@@ -228,7 +228,7 @@ type ListMmsJobsResponseBodyDataObjectList struct {
 	//
 	// 10
 	TaskDone *int32 `json:"taskDone,omitempty" xml:"taskDone,omitempty"`
-	// The number of migration tasks in the job.
+	// The number of migration tasks included.
 	//
 	// example:
 	//
@@ -413,51 +413,67 @@ func (s *ListMmsJobsResponseBodyDataObjectList) Validate() error {
 }
 
 type ListMmsJobsResponseBodyDataObjectListConfig struct {
-	// The mapping from source column names to destination column names.
+	// The mapping between the source column name and the destination column name in the format of {source column name: destination column name}.
+	//
+	// example:
+	//
+	// {"c-1":"c_1"}
 	ColumnMapping map[string]*string `json:"columnMapping,omitempty" xml:"columnMapping,omitempty"`
-	// Enable verification. The current method runs SELECT COUNT on both the source and destination and compares the row counts.
+	// Specifies whether to enable verification. Currently, the verification method is to execute the SELECT COUNT statement on the source and destination to compare the number of rows.
 	//
 	// example:
 	//
 	// true
 	EnableVerification *bool `json:"enableVerification,omitempty" xml:"enableVerification,omitempty"`
-	// Enable incremental migration. Only new or modified partitions are migrated. Modified partitions are re-migrated.
+	// Incremental migration: Only new or changed partitions are migrated. Note that changed partitions are migrated again.
 	//
 	// example:
 	//
 	// true
 	Increment *bool `json:"increment,omitempty" xml:"increment,omitempty"`
-	// Other configuration settings.
+	// Other configuration information.
 	//
 	// example:
 	//
 	// {"spark.executor.mem": "2g"}
 	Others map[string]interface{} `json:"others,omitempty" xml:"others,omitempty"`
-	// The partition filter expression. Specify the partition filter expression for each table.
+	// The partition filter expression. This parameter specifies the partition filter expression for a table.
+	//
+	// example:
+	//
+	// {"student":"p1 >= \"2022-03-04\" and (p2 = 10 or p3 > 20) and p4 in (\"abc\", \"cde\")"}
 	PartitionFilters map[string]*string `json:"partitionFilters,omitempty" xml:"partitionFilters,omitempty"`
-	// When type is set to Partitions, specify the partition IDs of the tables to migrate.
+	// The list of partition IDs of the tables to be migrated. This parameter is valid when type is set to Partitions.
+	//
+	// example:
+	//
+	// [123,132]
 	Partitions []*int64 `json:"partitions,omitempty" xml:"partitions,omitempty" type:"Repeated"`
-	// Deprecated.
+	// Depcreated
 	//
 	// example:
 	//
 	// false
 	SchemaOnly *bool `json:"schemaOnly,omitempty" xml:"schemaOnly,omitempty"`
-	// When type is set to Database, specify the tables to exclude from migration.
+	// The list of tables to be excluded from migration. This parameter is valid when type is set to Database.
 	TableBlackList []*string `json:"tableBlackList,omitempty" xml:"tableBlackList,omitempty" type:"Repeated"`
-	// The mapping from source table names to destination table names.
+	// The mapping between the source table name and the destination table name.
+	//
+	// example:
+	//
+	// {"a":"a1"}
 	TableMapping map[string]*string `json:"tableMapping,omitempty" xml:"tableMapping,omitempty"`
-	// When type is set to Database, specify the tables to migrate. If you do not specify tableWhiteList, all tables in the specified database are migrated.
+	// The list of tables to be migrated. This parameter is valid when type is set to Database. If this parameter is not specified, all tables in the corresponding database are migrated.
 	TableWhiteList []*string `json:"tableWhiteList,omitempty" xml:"tableWhiteList,omitempty" type:"Repeated"`
-	// When type is set to Tables, specify the names of the tables to migrate.
+	// The list of names of the tables to be migrated. This parameter is valid when type is set to Tables.
 	Tables []*string `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
-	// Deprecated. Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
+	// **[Deprecated]*	- The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.
 	//
 	// example:
 	//
 	// BIGQUERY
 	TaskType *string `json:"taskType,omitempty" xml:"taskType,omitempty"`
-	// Deprecated.
+	// Depcreated
 	//
 	// example:
 	//

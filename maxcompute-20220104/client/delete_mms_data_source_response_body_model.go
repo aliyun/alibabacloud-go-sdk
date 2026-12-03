@@ -22,7 +22,7 @@ type DeleteMmsDataSourceResponseBody struct {
 	//
 	// 2000015
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

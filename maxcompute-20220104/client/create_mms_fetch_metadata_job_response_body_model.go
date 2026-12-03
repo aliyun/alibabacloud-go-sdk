@@ -16,9 +16,9 @@ type iCreateMmsFetchMetadataJobResponseBody interface {
 }
 
 type CreateMmsFetchMetadataJobResponseBody struct {
-	// The returned result.
+	// The returned data.
 	Data *CreateMmsFetchMetadataJobResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *CreateMmsFetchMetadataJobResponseBody) Validate() error {
 }
 
 type CreateMmsFetchMetadataJobResponseBodyData struct {
-	// The ID of the asynchronous task that syncs metadata.
+	// The ID of the asynchronous task for synchronizing metadata.
 	//
 	// example:
 	//

@@ -24,6 +24,8 @@ type iGetStorageSummaryComparedShrinkRequest interface {
 type GetStorageSummaryComparedShrinkRequest struct {
 	// The start date.
 	//
+	// The format is YYYYMMDD.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -31,6 +33,8 @@ type GetStorageSummaryComparedShrinkRequest struct {
 	// 20250601
 	BeginDate *string `json:"beginDate,omitempty" xml:"beginDate,omitempty"`
 	// The end date.
+	//
+	// The format is YYYYMMDD.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +50,7 @@ type GetStorageSummaryComparedShrinkRequest struct {
 	//
 	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The tenant ID. You can log on to the MaxCompute console and choose **Tenant Property*	- in the navigation pane on the left to view the tenant ID.
+	// The tenant ID. To view the tenant ID, log on to the MaxCompute console and choose **Tenant Management*	- > **Tenant Properties*	- in the left-side navigation pane.
 	//
 	// example:
 	//

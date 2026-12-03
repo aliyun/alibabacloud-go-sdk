@@ -20,7 +20,7 @@ type UpdateMmsDbResponseBody struct {
 	//
 	// example:
 	//
-	// success
+	// 123456
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
 	// The ID of the request.
 	//

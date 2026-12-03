@@ -18,7 +18,7 @@ type iSumBillsResponseBody interface {
 }
 
 type SumBillsResponseBody struct {
-	// The returned result.
+	// The response data.
 	Data *SumBillsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -79,15 +79,15 @@ func (s *SumBillsResponseBody) Validate() error {
 }
 
 type SumBillsResponseBodyData struct {
-	// The currency used for all cost values.
+	// The currency. This is a fixed value.
 	//
 	// example:
 	//
-	// CNY
+	// RMB
 	Currency *string `json:"currency,omitempty" xml:"currency,omitempty"`
-	// A list of billable items.
+	// The list of billable items.
 	ItemBills []*SumBillsResponseBodyDataItemBills `json:"itemBills,omitempty" xml:"itemBills,omitempty" type:"Repeated"`
-	// The total cost of all returned billable items.
+	// The total cost of the billable items.
 	//
 	// example:
 	//
@@ -154,15 +154,15 @@ type SumBillsResponseBodyDataItemBills struct {
 	//
 	// example:
 	//
-	// CNY
+	// RMB
 	Currency *string `json:"currency,omitempty" xml:"currency,omitempty"`
-	// The item name. When the request\\"s `statsType` is `PROJECT`, this is the instance name. When `statsType` is `FEE_ITEM`, this is the billable item type (for example, `DRStorage`, `ComputationSql`, or `Storage`).
+	// The item name. If the billable item type is PROJECT, this field indicates the instance name. If the billable item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or other values.
 	//
 	// example:
 	//
 	// projectName
 	ItemName *string `json:"itemName,omitempty" xml:"itemName,omitempty"`
-	// The percentage of the total cost that this item represents. The value does not include a percent sign (%).
+	// The percentage of the cost relative to the total cost. The value does not include the percent sign.
 	//
 	// example:
 	//

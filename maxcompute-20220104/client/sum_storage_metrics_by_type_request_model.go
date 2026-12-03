@@ -20,21 +20,21 @@ type iSumStorageMetricsByTypeRequest interface {
 }
 
 type SumStorageMetricsByTypeRequest struct {
-	// The end time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+	// The end time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
 	//
 	// example:
 	//
 	// 1718590596556
 	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// The instance name.
+	// The instance names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	// The start time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).
+	// The start time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.
 	//
 	// example:
 	//
 	// 1715393576201
 	StartDate *int64 `json:"startDate,omitempty" xml:"startDate,omitempty"`
-	// The statistics type. Valid values:
+	// The statistical type. Valid values:
 	//
 	// - PROJECT: instance.
 	//

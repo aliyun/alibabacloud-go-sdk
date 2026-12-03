@@ -18,15 +18,15 @@ type iSumComputeMetricsByRecordRequest interface {
 }
 
 type SumComputeMetricsByRecordRequest struct {
-	// The end of the time range to query, specified as a required Unix timestamp in milliseconds.
+	// The end time of the statistical period. This parameter is required and must be a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1718590596556
 	EndDate *int64 `json:"endDate,omitempty" xml:"endDate,omitempty"`
-	// The list of project names.
+	// The list of instance names.
 	ProjectNames []*string `json:"projectNames,omitempty" xml:"projectNames,omitempty" type:"Repeated"`
-	// The start of the time range to query, specified as a required Unix timestamp in milliseconds.
+	// The start time of the statistical period. This parameter is required and must be a timestamp in milliseconds.
 	//
 	// example:
 	//

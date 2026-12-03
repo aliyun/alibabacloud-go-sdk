@@ -142,7 +142,7 @@ func (s *ListMmsTasksResponseBodyData) Validate() error {
 }
 
 type ListMmsTasksResponseBodyDataObjectList struct {
-	// The task creation time. The format is YYYY-MM-DD HH:mm:ss.
+	// The task creation time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ type ListMmsTasksResponseBodyDataObjectList struct {
 	//
 	// table_1
 	DstTableName *string `json:"dstTableName,omitempty" xml:"dstTableName,omitempty"`
-	// The end time. The format is YYYY-MM-DD HH:mm:ss.
+	// The end time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type ListMmsTasksResponseBodyDataObjectList struct {
 	//
 	// db_1
 	SrcDbName *string `json:"srcDbName,omitempty" xml:"srcDbName,omitempty"`
-	// The source schema name. This is the schema in the three-level namespace.
+	// The source schema name in the three-level namespace.
 	//
 	// example:
 	//
@@ -238,7 +238,7 @@ type ListMmsTasksResponseBodyDataObjectList struct {
 	//
 	// table_1
 	SrcTableName *string `json:"srcTableName,omitempty" xml:"srcTableName,omitempty"`
-	// The start time. The format is YYYY-MM-DD HH:mm:ss.
+	// The start time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

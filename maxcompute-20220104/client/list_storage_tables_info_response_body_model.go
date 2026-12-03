@@ -22,7 +22,7 @@ type iListStorageTablesInfoResponseBody interface {
 }
 
 type ListStorageTablesInfoResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *ListStorageTablesInfoResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -38,15 +38,15 @@ type ListStorageTablesInfoResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: informational response. The request is received and is being processed.
+	// - 1xx: Informational. The request was received and is being processed.
 	//
-	// - 2xx: success. The request is successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The request was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: redirection. The request is redirected, and further actions are required to complete the request.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
 	//
-	// - 4xx: client error. The request contains invalid request parameters and syntaxes, or specific request conditions cannot be met.
+	// - 4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.
 	//
-	// - 5xx: server error. The server cannot meet requirements due to other reasons.
+	// - 5xx: Server error. The server failed to fulfill the request due to an internal error.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ func (s *ListStorageTablesInfoResponseBody) Validate() error {
 }
 
 type ListStorageTablesInfoResponseBodyData struct {
-	// The date on which the statistics are collected.
+	// The statistical snapshot date corresponding to the results on the current page. The format is yyyyMMdd.
 	//
 	// example:
 	//
@@ -141,9 +141,9 @@ type ListStorageTablesInfoResponseBodyData struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The table storage information.
+	// The table storage details on the current page. An empty list is returned if no matching results are found.
 	StorageTableInfoList []*ListStorageTablesInfoResponseBodyDataStorageTableInfoList `json:"storageTableInfoList,omitempty" xml:"storageTableInfoList,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of returned results.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ func (s *ListStorageTablesInfoResponseBodyData) Validate() error {
 }
 
 type ListStorageTablesInfoResponseBodyDataStorageTableInfoList struct {
-	// The date on which the statistics are collected. This value is not returned.
+	// The statistical date. This field is not returned. The format is YYYYMMDD.
 	//
 	// example:
 	//
@@ -230,101 +230,101 @@ type ListStorageTablesInfoResponseBodyDataStorageTableInfoList struct {
 	//
 	// false
 	IsPartitioned *bool `json:"isPartitioned,omitempty" xml:"isPartitioned,omitempty"`
-	// The time when the table was last accessed. This value is returned when the table is a non-partitioned table.
+	// The last time the table data was accessed. This field is returned only for non-partitioned tables.
 	//
-	// > The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the last access time cannot be collected.
+	// > The collection of this data has been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.
 	//
 	// example:
 	//
 	// 1694589365
 	LastAccessTime *int64 `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
-	// The storage usage at the long-term storage tier.
+	// The long-term storage usage.
 	//
 	// example:
 	//
 	// 0
 	LongTermStorage *float64 `json:"longTermStorage,omitempty" xml:"longTermStorage,omitempty"`
-	// The number of long-term storage files.
+	// The number of files in long-term storage.
 	//
 	// example:
 	//
 	// 0
 	LongTermStorageFileCount *int64 `json:"longTermStorageFileCount,omitempty" xml:"longTermStorageFileCount,omitempty"`
-	// The unit of the storage usage at the long-term storage tier.
+	// The unit of long-term storage usage.
 	//
 	// example:
 	//
 	// B
 	LongTermStorageUnit *string `json:"longTermStorageUnit,omitempty" xml:"longTermStorageUnit,omitempty"`
-	// The storage usage at the low-frequency tier.
+	// The infrequent access storage usage.
 	//
 	// example:
 	//
 	// 0
 	LowFreqStorage *float64 `json:"lowFreqStorage,omitempty" xml:"lowFreqStorage,omitempty"`
-	// The number of low-frequency storage files.
+	// The number of files in infrequent access storage.
 	//
 	// example:
 	//
 	// 0
 	LowFreqStorageFileCount *int64 `json:"lowFreqStorageFileCount,omitempty" xml:"lowFreqStorageFileCount,omitempty"`
-	// The unit of the storage usage at the low-frequency storage tier.
+	// The unit of infrequent access storage usage.
 	//
 	// example:
 	//
 	// B
 	LowFreqStorageUnit *string `json:"lowFreqStorageUnit,omitempty" xml:"lowFreqStorageUnit,omitempty"`
-	// The project name.
+	// The name of the project.
 	//
 	// example:
 	//
 	// odps_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The change rate of the total storage usage compared with that of the recent {$recentDays} days.
+	// The total storage change rate. It is calculated by using the following formula: (Storage usage on the statistical date - Storage usage in the historical snapshot) / Storage usage in the historical snapshot. A decimal value is returned. For example, 0.25 indicates a 25% increase. A null value is returned if the historical snapshot does not exist or the storage usage is 0.
 	//
 	// example:
 	//
-	// 0
+	// 0.25
 	Rate *float64 `json:"rate,omitempty" xml:"rate,omitempty"`
-	// The schema name.
+	// The name of the schema.
 	//
 	// example:
 	//
 	// schema
 	SchemaName *string `json:"schemaName,omitempty" xml:"schemaName,omitempty"`
-	// The storage usage at the standard storage tier.
+	// The standard storage usage.
 	//
 	// example:
 	//
 	// 600
 	StandardStorage *float64 `json:"standardStorage,omitempty" xml:"standardStorage,omitempty"`
-	// The number of standard storage files.
+	// The number of files in standard storage.
 	//
 	// example:
 	//
 	// 2
 	StandardStorageFileCount *int64 `json:"standardStorageFileCount,omitempty" xml:"standardStorageFileCount,omitempty"`
-	// The unit of the storage usage at the standard storage tier.
+	// The unit of standard storage usage.
 	//
 	// example:
 	//
 	// KB
 	StandardStorageUnit *string `json:"standardStorageUnit,omitempty" xml:"standardStorageUnit,omitempty"`
-	// The table storage type.
+	// The storage type of the table. Valid values:
 	//
-	// - standard
+	// - standard: standard storage
 	//
-	// - lowfrequency
+	// - lowfrequency: infrequent access storage
 	//
-	// - longterm
+	// - longterm: long-term storage
 	//
-	// - unknown: This value is returned when the table is a partitioned table. You can call the ListStoragePartitionsInfo operation to query the storage type of each partition.
+	// - unknown: returned when the table is a partitioned table. You must call ListStoragePartitionsInfo to query the storage type of each partition.
 	//
 	// example:
 	//
 	// standard
 	StorageType *string `json:"storageType,omitempty" xml:"storageType,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// example:
 	//
@@ -332,17 +332,15 @@ type ListStorageTablesInfoResponseBodyDataStorageTableInfoList struct {
 	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
 	// The access frequency.
 	//
-	// >
+	// > - Access behaviors include:
 	//
-	// - Access behaviors include:
+	// >> - The table is used as an input table in SQL computing tasks.
 	//
-	// - The table is used as the input table of an SQL task.
+	// >> - The table is downloaded through Tunnel.
 	//
-	// - The table is downloaded by Tunnel.
+	// >> - The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is not currently available). The access frequency increases by 1 for each additional access.
 	//
-	// - The table is read by calling the Storage API. The partition granularity of the partitioned table is not available. Each time an access operation is performed, the access frequency is incremented by 1.
-	//
-	// - The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the access frequency cannot be collected.
+	// > - The statistics for this data have been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the access frequency cannot be calculated.
 	//
 	// example:
 	//
@@ -350,7 +348,7 @@ type ListStorageTablesInfoResponseBodyDataStorageTableInfoList struct {
 	TotalFrequency *int64 `json:"totalFrequency,omitempty" xml:"totalFrequency,omitempty"`
 	// The total amount of accessed data.
 	//
-	// > The amount of data that is read by all access behaviors.
+	// > The total volume of data read by all access behaviors.
 	//
 	// example:
 	//
@@ -362,7 +360,7 @@ type ListStorageTablesInfoResponseBodyDataStorageTableInfoList struct {
 	//
 	// GB
 	TotalInputAmountUnit *string `json:"totalInputAmountUnit,omitempty" xml:"totalInputAmountUnit,omitempty"`
-	// The total storage usage. For a partitioned table, this parameter indicates the sum of the storage usage of all partitions. If the storage types of partitions are different, the value is the sum of the storage usage of each storage type.
+	// The total storage usage. For a partitioned table, this is the sum of the storage usage of all partitions. If the partitions have different storage types, this is the sum of the storage usage of all types.
 	//
 	// example:
 	//

@@ -62,13 +62,13 @@ func (s *GetMmsAsyncTaskResponseBody) Validate() error {
 }
 
 type GetMmsAsyncTaskResponseBodyData struct {
-	// The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-12-17 15:44:00
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The end time of the execution. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type GetMmsAsyncTaskResponseBodyData struct {
 	//
 	// 2000017
 	SourceId *int64 `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The start time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The start time of the execution. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

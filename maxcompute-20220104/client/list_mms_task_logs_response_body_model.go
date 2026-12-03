@@ -90,19 +90,19 @@ type ListMmsTaskLogsResponseBodyData struct {
 	//
 	// ok
 	Msg *string `json:"msg,omitempty" xml:"msg,omitempty"`
-	// The ID of the data source.
+	// The data source ID.
 	//
 	// example:
 	//
 	// 2000015
 	SourceId *int64 `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The status of the migration task.
+	// The migration task status.
 	//
 	// example:
 	//
 	// DATA_DOING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the migration task.
+	// The migration task ID.
 	//
 	// example:
 	//

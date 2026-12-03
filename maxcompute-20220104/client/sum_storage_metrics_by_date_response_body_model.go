@@ -18,19 +18,19 @@ type iSumStorageMetricsByDateResponseBody interface {
 }
 
 type SumStorageMetricsByDateResponseBody struct {
-	// The returned data.
+	// The returned result.
 	Data []*SumStorageMetricsByDateResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//
-	// - 1xx: Informational. The request is received and the process is continuing.
+	// - 1xx: Informational response. The request is received and is being processed.
 	//
-	// - 2xx: Success. The request is successfully received, understood, and accepted.
+	// - 2xx: Success. The request action is successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection. Further action needs to be taken to complete the request.
+	// - 3xx: Redirection. The request is redirected, and further action is required to complete the request.
 	//
-	// - 4xx: Client Error. The request contains bad syntax or cannot be fulfilled.
+	// - 4xx: Client error. The request contains incorrect parameters, bad syntax, or specific request conditions cannot be met.
 	//
-	// - 5xx: Server Error. The server fails to fulfill an apparently valid request.
+	// - 5xx: Server error. The server cannot fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -93,33 +93,33 @@ func (s *SumStorageMetricsByDateResponseBody) Validate() error {
 }
 
 type SumStorageMetricsByDateResponseBodyData struct {
-	// The date of the statistics. The format is yyyyMMdd.
+	// The statistics date. The format is yyyyMMdd.
 	//
 	// example:
 	//
 	// 20250719
 	DateTime *string `json:"dateTime,omitempty" xml:"dateTime,omitempty"`
-	// The list of storage usage of a specified type.
+	// The list of storage usage for the specified type.
 	ItemStorageMetrics []*SumStorageMetricsByDateResponseBodyDataItemStorageMetrics `json:"itemStorageMetrics,omitempty" xml:"itemStorageMetrics,omitempty" type:"Repeated"`
 	// The storage type. Valid values:
 	//
-	// - Storage: Standard.
+	// - Storage: Standard storage.
 	//
-	// - LowFreqStorage: Infrequent Access (IA).
+	// - LowFreqStorage: Low-frequency storage.
 	//
-	// - ColdStorage: Archive.
+	// - ColdStorage: Long-term storage.
 	//
 	// example:
 	//
 	// Storage
 	StorageType *string `json:"storageType,omitempty" xml:"storageType,omitempty"`
-	// The unit of the total storage.
+	// The unit of the total storage usage.
 	//
 	// example:
 	//
 	// GB
 	Unit *string `json:"unit,omitempty" xml:"unit,omitempty"`
-	// The total storage.
+	// The total storage usage.
 	//
 	// example:
 	//
@@ -194,7 +194,7 @@ func (s *SumStorageMetricsByDateResponseBodyData) Validate() error {
 }
 
 type SumStorageMetricsByDateResponseBodyDataItemStorageMetrics struct {
-	// If the type is PROJECT, this parameter indicates the project name. If the type is STORAGE_TYPE, this parameter indicates the storage type.
+	// The item name. If the specified type is PROJECT, this parameter indicates the project name. If the specified type is STORAGE_TYPE, this parameter indicates the storage type.
 	//
 	// example:
 	//

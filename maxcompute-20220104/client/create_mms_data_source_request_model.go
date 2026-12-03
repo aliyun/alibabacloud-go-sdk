@@ -20,7 +20,11 @@ type iCreateMmsDataSourceRequest interface {
 }
 
 type CreateMmsDataSourceRequest struct {
-	// The data source configurations. Call ListMmsDataSourceConfigItems first to retrieve the valid and required configuration items for the target data source type, and then construct this object accordingly.
+	// The data source configurations. Call ListMmsDataSourceConfigItems to obtain valid and required configuration items based on the target data source type before constructing this object.
+	//
+	// example:
+	//
+	// {"bigquery.project.id":"example-project"}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
 	// The name of the data source.
 	//
