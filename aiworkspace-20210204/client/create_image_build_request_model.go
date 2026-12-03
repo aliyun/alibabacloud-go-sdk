@@ -19,6 +19,8 @@ type iCreateImageBuildRequest interface {
 	GetImage() *CreateImageBuildRequestImage
 	SetImageBuildJobName(v string) *CreateImageBuildRequest
 	GetImageBuildJobName() *string
+	SetImageBuildJobTags(v map[string]interface{}) *CreateImageBuildRequest
+	GetImageBuildJobTags() map[string]interface{}
 	SetOverwriteImageTag(v bool) *CreateImageBuildRequest
 	GetOverwriteImageTag() *bool
 	SetRegionId(v string) *CreateImageBuildRequest
@@ -40,7 +42,7 @@ type CreateImageBuildRequest struct {
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The visibility. Valid values:
+	// The visibility.
 	//
 	// - **PUBLIC**: Public.
 	//
@@ -50,7 +52,7 @@ type CreateImageBuildRequest struct {
 	//
 	// PUBLIC
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// **The build configuration, which specifies the content of the Dockerfile to be built.**
+	// **The build configuration. Specifies the content of the Dockerfile to be built.**
 	//
 	// This parameter is required.
 	BuildConfig *CreateImageBuildRequestBuildConfig `json:"BuildConfig,omitempty" xml:"BuildConfig,omitempty" type:"Struct"`
@@ -58,13 +60,19 @@ type CreateImageBuildRequest struct {
 	//
 	// This parameter is required.
 	Image *CreateImageBuildRequestImage `json:"Image,omitempty" xml:"Image,omitempty" type:"Struct"`
-	// The name of the image build task.
+	// The name of the image build job.
 	//
 	// example:
 	//
 	// build-my-image
 	ImageBuildJobName *string `json:"ImageBuildJobName,omitempty" xml:"ImageBuildJobName,omitempty"`
-	// Specifies whether to overwrite the existing image version in the image repository.
+	// The custom tags for the image build job.
+	//
+	// example:
+	//
+	// {"labelKey":"labelValue"}
+	ImageBuildJobTags map[string]interface{} `json:"ImageBuildJobTags,omitempty" xml:"ImageBuildJobTags,omitempty"`
+	// Specifies whether to overwrite an existing image version in the image repository.
 	OverwriteImageTag *bool `json:"OverwriteImageTag,omitempty" xml:"OverwriteImageTag,omitempty"`
 	// The region ID.
 	//
@@ -72,11 +80,11 @@ type CreateImageBuildRequest struct {
 	//
 	// cn-wulanchabu
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resources used to run the task.
+	// The runtime resources for the task.
 	//
 	// This parameter is required.
 	Resource *CreateImageBuildRequestResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Struct"`
-	// **The target registry configuration.**
+	// **The target image service configuration.**
 	//
 	// This parameter is required.
 	TargetRegistry *CreateImageBuildRequestTargetRegistry `json:"TargetRegistry,omitempty" xml:"TargetRegistry,omitempty" type:"Struct"`
@@ -118,6 +126,10 @@ func (s *CreateImageBuildRequest) GetImage() *CreateImageBuildRequestImage {
 
 func (s *CreateImageBuildRequest) GetImageBuildJobName() *string {
 	return s.ImageBuildJobName
+}
+
+func (s *CreateImageBuildRequest) GetImageBuildJobTags() map[string]interface{} {
+	return s.ImageBuildJobTags
 }
 
 func (s *CreateImageBuildRequest) GetOverwriteImageTag() *bool {
@@ -166,6 +178,11 @@ func (s *CreateImageBuildRequest) SetImage(v *CreateImageBuildRequestImage) *Cre
 
 func (s *CreateImageBuildRequest) SetImageBuildJobName(v string) *CreateImageBuildRequest {
 	s.ImageBuildJobName = &v
+	return s
+}
+
+func (s *CreateImageBuildRequest) SetImageBuildJobTags(v map[string]interface{}) *CreateImageBuildRequest {
+	s.ImageBuildJobTags = v
 	return s
 }
 
@@ -257,7 +274,7 @@ type CreateImageBuildRequestBuildConfig struct {
 	//
 	// docker/Dockerfile
 	DockerfilePath *string `json:"DockerfilePath,omitempty" xml:"DockerfilePath,omitempty"`
-	// The authentication information for private image repositories. You can specify the authentication information for an ACR image repository that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
+	// The authentication information for a private image registry. You can specify the authentication information for an ACR image registry that does not belong to the current user. Format: {"user_registry_domain":{"Auth":"base64 encoded auth"}}.
 	//
 	// example:
 	//
@@ -364,13 +381,13 @@ type CreateImageBuildRequestBuildConfigDataSources struct {
 	//
 	// /mnt/data/
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
+	// The custom mount property for the custom dataset. Only OSS is supported. Example: {"fs.oss.download.thread.concurrency":"10"}.
 	//
 	// example:
 	//
 	// {"fs.oss.download.thread.concurrency":"10"}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: OSS storage path oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
+	// The storage path, including the endpoint. This parameter is mutually exclusive with DataSourceId. Example: oss://{bucket-name}.oss-{region}-internal.aliyuncs.com/{subPath}/.
 	//
 	// example:
 	//
@@ -453,7 +470,7 @@ type CreateImageBuildRequestImage struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The image labels.
 	Labels []*CreateImageBuildRequestImageLabels `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The image name. The naming rules are as follows:
+	// The naming rules are as follows:
 	//
 	// 	- The name must be 1 to 50 characters in length.
 	//
@@ -580,7 +597,7 @@ func (s *CreateImageBuildRequestImageLabels) Validate() error {
 }
 
 type CreateImageBuildRequestResource struct {
-	// The pay-as-you-go resource specifications. This parameter is required when you use a public resource group.
+	// The pay-as-you-go resource specification. This parameter is required when you use a public resource group.
 	//
 	// example:
 	//
@@ -588,7 +605,7 @@ type CreateImageBuildRequestResource struct {
 	EcsSpec *string `json:"EcsSpec,omitempty" xml:"EcsSpec,omitempty"`
 	// The resource configuration. This parameter is required when you use subscription resources and must be left empty when you use a public resource group.
 	ResourceConfig *CreateImageBuildRequestResourceResourceConfig `json:"ResourceConfig,omitempty" xml:"ResourceConfig,omitempty" type:"Struct"`
-	// The resource quota ID. This parameter applies only to subscription resources and must not be specified when you use pay-as-you-go resources.
+	// The resource quota ID. This parameter applies only to subscription resources. Do not set this parameter when you use pay-as-you-go resources.
 	//
 	// example:
 	//
@@ -701,13 +718,13 @@ func (s *CreateImageBuildRequestResourceResourceConfig) Validate() error {
 }
 
 type CreateImageBuildRequestTargetRegistry struct {
-	// The registry instance ID. This parameter is required when you use Container Registry (ACR) as the image service.
+	// The image service instance ID. This parameter is required when you use ACR as the image service.
 	//
 	// example:
 	//
 	// cri-**abcd
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The registry type. Only Container Registry Enterprise Edition is supported as the target registry.
+	// Only ACR Enterprise Edition is supported as the target image service.
 	//
 	// This parameter is required.
 	//
@@ -748,9 +765,9 @@ func (s *CreateImageBuildRequestTargetRegistry) Validate() error {
 }
 
 type CreateImageBuildRequestUserVpc struct {
-	// The default routing of the network interface controller (NIC). Valid values:
+	// The default routing.
 	//
-	// 	- eth1: Uses the user\\"s elastic network interfaces (ENIs) to access external networks through a private NAT gateway. For the configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
+	// 	- eth1: Uses the user elastic network interfaces (ENIs) as the network interface controller (NIC) to access external networks through a private NAT gateway. For the specific configuration method, refer to [Configure a DSW instance to access the Internet through a private NAT gateway](https://www.alibabacloud.com/help/en/pai/user-guide/configure-a-dsw-instance-to-access-the-internet-through-a-private-nat-gateway).
 	//
 	// example:
 	//
@@ -774,7 +791,7 @@ type CreateImageBuildRequestUserVpc struct {
 	//
 	// vs-abcdef**
 	SwitchId *string `json:"SwitchId,omitempty" xml:"SwitchId,omitempty"`
-	// The VPC ID. When the build task accesses a user\\"s Container Registry Enterprise Edition instance, you must specify a VPC that is added to the access control list of the instance.
+	// The VPC ID. When the build task accesses an ACR Enterprise Edition instance, you must specify a VPC that is added to the access control list of the ACR instance.
 	//
 	// example:
 	//

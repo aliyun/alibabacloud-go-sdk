@@ -42,9 +42,9 @@ type CreateCodeSourceRequest struct {
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
 	// The clone mode. Valid values:
 	//
-	// - 0 (default): creates a new subdirectory.
+	// - 0: Create a subdirectory. This is the default value.
 	//
-	// - 1: tiles to the current directory.
+	// - 1: Tile to the current directory.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type CreateCodeSourceRequest struct {
 	//
 	// master
 	CodeBranch *string `json:"CodeBranch,omitempty" xml:"CodeBranch,omitempty"`
-	// The CommitID of the code. CodeCommit takes priority over CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.
+	// The commit ID of the code. CodeCommit has a higher priority than CodeBranch. If you specify CodeCommit, CodeBranch does not take effect.
 	//
 	// example:
 	//
@@ -68,19 +68,19 @@ type CreateCodeSourceRequest struct {
 	//
 	// https://code.aliyun.com/******
 	CodeRepo *string `json:"CodeRepo,omitempty" xml:"CodeRepo,omitempty"`
-	// The access token of the code repository.
+	// The access token for the code repository.
 	//
 	// example:
 	//
-	// ***
+	// RAT01*********
 	CodeRepoAccessToken *string `json:"CodeRepoAccessToken,omitempty" xml:"CodeRepoAccessToken,omitempty"`
-	// The username of the code repository.
+	// The username for the code repository.
 	//
 	// example:
 	//
 	// use***
 	CodeRepoUserName *string `json:"CodeRepoUserName,omitempty" xml:"CodeRepoUserName,omitempty"`
-	// The description of the code configuration, which helps distinguish different code configurations.
+	// The description of the code configuration. This helps you distinguish between different code configurations.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type CreateCodeSourceRequest struct {
 	//
 	// /root/code/code-source-1
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The workspace ID. For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+	// The workspace ID. For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
 	//
 	// This parameter is required.
 	//

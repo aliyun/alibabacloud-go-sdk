@@ -14,7 +14,7 @@ type iListFeaturesRequest interface {
 }
 
 type ListFeaturesRequest struct {
-	// Feature names, separated by commas.
+	// The attribute names, separated by commas.
 	//
 	// example:
 	//

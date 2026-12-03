@@ -50,9 +50,9 @@ type CreatePromptRequest struct {
 	//
 	//   "inputData":"{
 	//
-	//     \\"Reflective tape\\": \\"Usually yellow or alternating yellow and black, attached to permanent protruding obstacles such as wall corners to remind drivers to avoid them.\\",
+	//     \"Reflective tape\": \"Usually yellow or alternating yellow and black, attached to permanent protruding obstacles such as wall corners to remind drivers to avoid them.\",
 	//
-	//     \\"Parking lock\\": \\"Also known as a parking space lock, it prevents the parking space from being occupied when raised. If a parking lock is present, be sure to output whether it is in the raised or lowered state.\\",
+	//     \"Parking lock\": \"Also known as a parking space lock, it prevents the parking space from being occupied when raised. If a parking lock is present, be sure to output whether it is in the raised or lowered state.\",
 	//
 	//   }"
 	//

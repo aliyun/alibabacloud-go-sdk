@@ -16,15 +16,13 @@ type iGetMemberRequest interface {
 }
 
 type GetMemberRequest struct {
-	// The member UID. You must specify either UserId or MemberId. You cannot specify both at the same time.
+	// The member ID. You must specify either UserId or MemberId, but not both.
 	//
 	// example:
 	//
 	// 145883-21513926******88039
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The user UID. For information about how to view the user UID, see [ListWorkspaceUsers](https://help.aliyun.com/document_detail/449133.html).
-	//
-	// You must specify either UserId or MemberId. You cannot specify both at the same time.
+	// The user ID. For more information about how to view a user ID, see [ListWorkspaceUsers](https://help.aliyun.com/document_detail/449133.html). You must specify either UserId or MemberId, but not both.
 	//
 	// example:
 	//

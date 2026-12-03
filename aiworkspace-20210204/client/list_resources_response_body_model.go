@@ -24,9 +24,9 @@ type ListResourcesResponseBody struct {
 	//
 	// 1e195c5116124202371861018d5bde
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of resources.
+	// The resources.
 	Resources []*ListResourcesResponseBodyResources `json:"Resources,omitempty" xml:"Resources,omitempty" type:"Repeated"`
-	// The total number of entries that match the filter criteria.
+	// The number of resources that meet the filter conditions.
 	//
 	// example:
 	//
@@ -83,27 +83,27 @@ func (s *ListResourcesResponseBody) Validate() error {
 }
 
 type ListResourcesResponseBodyResources struct {
-	// The encryption details. This parameter is valid only for MaxCompute resources.
+	// The encryption information. This field is valid only for MaxCompute resources.
 	Encryption *ListResourcesResponseBodyResourcesEncryption `json:"Encryption,omitempty" xml:"Encryption,omitempty" type:"Struct"`
 	// The environment type. Valid values:
 	//
-	// - `dev`: development environment
+	// - dev: development environment
 	//
-	// - `prod`: production environment
+	// - prod: production environment
 	//
 	// example:
 	//
 	// prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// **Deprecated.*	- This parameter is no longer used.
+	// **[Deprecated]*	- This field is invalid and has been deprecated.
 	Executor *ListResourcesResponseBodyResourcesExecutor `json:"Executor,omitempty" xml:"Executor,omitempty" type:"Struct"`
-	// The time when the resource was created. The time is displayed in UTC and is formatted in ISO 8601.
+	// The creation time in UTC. The time format is ISO 8601.
 	//
 	// example:
 	//
 	// 2021-01-21T17:12:35.232Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The name of the resource group. The name must be unique within an Alibaba Cloud account.
+	// The resource group name, which is unique within the Alibaba Cloud account.
 	//
 	// example:
 	//
@@ -115,17 +115,17 @@ type ListResourcesResponseBodyResources struct {
 	//
 	// 123
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the resource is the default resource of its type. Each resource type has only one default resource. Valid values:
+	// Indicates whether the resource is the default resource. Each resource type has a default resource. Valid values:
 	//
-	// - `true`: The resource is the default resource.
+	// - true: The resource is the default resource.
 	//
-	// - `false`: The resource is not the default resource.
+	// - false: The resource is not the default resource.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The list of labels.
+	// The set of labels.
 	Labels []*ListResourcesResponseBodyResourcesLabels `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
 	// The resource name.
 	//
@@ -133,43 +133,45 @@ type ListResourcesResponseBodyResources struct {
 	//
 	// ResourceName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// **Deprecated.*	- This parameter is deprecated and will be removed in a future release. Use the `ResourceType` parameter instead.
+	// **[Deprecated]*	- This field is deprecated and will be removed. Use the ResourceType field instead.
 	//
 	// example:
 	//
 	// MaxCompute
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The list of quotas.
+	// The quotas.
 	Quotas []*ListResourcesResponseBodyResourcesQuotas `json:"Quotas,omitempty" xml:"Quotas,omitempty" type:"Repeated"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// - `MaxCompute`: MaxCompute resources
+	// - MaxCompute: big data computing EPS resource
 	//
-	// - `ECS`: ECS resources
+	// - ECS: general-purpose compute resource
 	//
-	// - `Lingjun`: Lingjun intelligent computing resources
+	// - Lingjun: Lingjun AI computing resource
 	//
-	// - `ACS`: ACS computing resources
+	// - ACS: ACS compute resource
 	//
-	// - `Flink`: Flink resources
+	// - FLINK: Flink resource
 	//
-	// - `SelfManagedAckPro`: self-managed cluster resources for AckPro
+	// - SelfManagedAckPro: ACK Pro unified management cluster resource
 	//
-	// - `SelfManagedAckLingjun`: self-managed cluster resources for AckLingjun
+	// - SelfManagedAckLingjun: ACK Lingjun unified management cluster resource
 	//
-	// - `SelfManagedASI`: self-managed cluster resources for ASI (third-party cloud)
+	// - SelfManagedASI: ASI unified management cluster resource (third-party cloud)
 	//
 	// example:
 	//
 	// MaxCompute
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The resource specifications.
+	// The specification description.
+	//
+	// This example applies to MaxCompute.
 	//
 	// example:
 	//
 	// {"Endpoint":"odps.alibaba-inc.com","Project":"mignshi"}
 	Spec map[string]interface{} `json:"Spec,omitempty" xml:"Spec,omitempty"`
-	// The ID of the workspace to which the resource belongs.
+	// The ID of the workspace.
 	//
 	// example:
 	//
@@ -356,7 +358,7 @@ type ListResourcesResponseBodyResourcesEncryption struct {
 	//
 	// false
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The encryption key.
+	// The encryption master key.
 	//
 	// example:
 	//
@@ -404,7 +406,7 @@ func (s *ListResourcesResponseBodyResourcesEncryption) Validate() error {
 }
 
 type ListResourcesResponseBodyResourcesExecutor struct {
-	// **Deprecated.*	- This parameter is no longer used.
+	// **[Deprecated]*	- This field is invalid and has been deprecated.
 	//
 	// example:
 	//
@@ -481,31 +483,31 @@ func (s *ListResourcesResponseBodyResourcesLabels) Validate() error {
 type ListResourcesResponseBodyResourcesQuotas struct {
 	// The card type. Valid values:
 	//
-	// - `CPU`
+	// - CPU
 	//
-	// - `GPU`
+	// - GPU
 	//
 	// example:
 	//
 	// CPU
 	CardType *string `json:"CardType,omitempty" xml:"CardType,omitempty"`
-	// The display name of the quota.
+	// The alias of the resource quota.
 	//
 	// example:
 	//
-	// 默认后付费Quota
+	// Default pay-as-you-go quota
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The quota ID.
+	// The resource quota ID.
 	//
 	// example:
 	//
 	// 123
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The billing method. Valid values:
+	// The billing mode. Valid values:
 	//
-	// - `isolate`: subscription
+	// - isolate: subscription
 	//
-	// - `share`: pay-as-you-go
+	// - share: pay-as-you-go
 	//
 	// example:
 	//
@@ -517,43 +519,43 @@ type ListResourcesResponseBodyResourcesQuotas struct {
 	//
 	// QuotaName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The product code. Valid values:
+	// The product name. Valid values:
 	//
-	// - `PAI_isolate`: PAI subscription resource group (PAI CPU)
+	// - PAI_isolate: subscription resource group for PAI (PAI CPU)
 	//
-	// - `PAI_share`: PAI pay-as-you-go resource group (PAI GPU)
+	// - PAI_share: pay-as-you-go resource group for PAI (PAI GPU)
 	//
-	// - `MaxCompute_share`: MaxCompute pay-as-you-go resource group
+	// - MaxCompute_share: pay-as-you-go resource group for MaxCompute
 	//
-	// - `MaxCompute_isolate`: MaxCompute subscription resource group
+	// - MaxCompute_isolate: subscription resource group for MaxCompute
 	//
-	// - `DataWorks_isolate`: DataWorks subscription resource group
+	// - DataWorks_isolate: subscription resource group for DataWorks
 	//
-	// - `DataWorks_share`: DataWorks pay-as-you-go resource group
+	// - DataWorks_share: pay-as-you-go resource group for DataWorks
 	//
-	// - `DLC_share`: DLC pay-as-you-go resource group
+	// - DLC_share: pay-as-you-go resource group for DLC
 	//
 	// example:
 	//
 	// MaxCompute_isolate
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The quota type. Valid values:
+	// The resource quota type. Valid values:
 	//
-	// - `PAI`
+	// - PAI
 	//
-	// - `MaxCompute`
+	// - MaxCompute
 	//
-	// - `DLC`
+	// - DLC
 	//
 	// example:
 	//
 	// MaxCompute
 	QuotaType *string `json:"QuotaType,omitempty" xml:"QuotaType,omitempty"`
-	// The list of specifications.
+	// The list of specification descriptions.
 	//
 	// example:
 	//
-	// {\\"cu\\":\\"11500\\",\\"minCu\\":\\"2300\\",\\"parentId\\":\\"0\\"}
+	// {\"cu\":\"11500\",\"minCu\":\"2300\",\"parentId\":\"0\"}
 	Specs []*ListResourcesResponseBodyResourcesQuotasSpecs `json:"Specs,omitempty" xml:"Specs,omitempty" type:"Repeated"`
 }
 
@@ -657,7 +659,7 @@ type ListResourcesResponseBodyResourcesQuotasSpecs struct {
 	//
 	// cu
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The specification value.
+	// The specification description.
 	//
 	// example:
 	//

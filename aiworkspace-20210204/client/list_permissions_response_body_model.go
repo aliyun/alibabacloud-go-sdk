@@ -26,7 +26,7 @@ type ListPermissionsResponseBody struct {
 	//
 	// 2AE63638-5420-56DC-B******8174039A0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of entries that meet the filter conditions.
+	// The total number of entries that meet the filter conditions.
 	//
 	// example:
 	//
@@ -83,9 +83,7 @@ func (s *ListPermissionsResponseBody) Validate() error {
 }
 
 type ListPermissionsResponseBodyPermissions struct {
-	// The name of the permission point. The name is unique within the same region. For more information about permission points, see [Appendix: Roles and permissions](https://help.aliyun.com/document_detail/2840449.html).
-	//
-	// For example, the value PaiDLC:GetTensorboard grants the permission to view Tensorboard details for the DLC feature.
+	// The name of the permission point, which is unique within a region. For more information about permission points, see [Appendix: Roles and permissions](https://help.aliyun.com/document_detail/2840449.html). For example, the sample value PaiDLC:GetTensorboard indicates the permission to view TensorBoard details in the DLC module.
 	//
 	// example:
 	//
@@ -137,25 +135,25 @@ func (s *ListPermissionsResponseBodyPermissions) Validate() error {
 type ListPermissionsResponseBodyPermissionsPermissionRules struct {
 	// The access type. Valid values:
 	//
-	// - PUBLIC: All members in the current workspace can perform the operation.
+	// - PUBLIC: All members in the current workspace can perform operations.
 	//
-	// - PRIVATE: Only the creator can perform the operation.
+	// - PRIVATE: Only the creator can perform operations.
 	//
-	// - ANY: Both the creator and non-creators can perform the operation.
+	// - ANY: Both the creator and non-creators can perform operations.
 	//
 	// example:
 	//
 	// PRIVATE
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// The entity access type.
+	// The access type.
 	//
-	// This parameter is invalid if Accessibility is set to PUBLIC. In this case, all users can perform the operation.
+	// If Accessibility is set to PUBLIC, all users can perform operations and this parameter does not take effect.
 	//
-	// If Accessibility is set to PRIVATE, the permission is determined by the value of EntityAccessType. Valid values:
+	// If Accessibility is set to PRIVATE, the permissions are determined by the value of EntityAccessType. Valid values of EntityAccessType:
 	//
-	// - CREATOR: Only the creator can perform the operation.
+	// - CREATOR: Only the creator can perform operations.
 	//
-	// - ANY: Both the creator and non-creators can perform the operation.
+	// - ANY: Both the creator and non-creators can perform operations.
 	//
 	// example:
 	//

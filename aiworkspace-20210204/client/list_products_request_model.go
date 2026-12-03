@@ -18,19 +18,24 @@ type iListProductsRequest interface {
 }
 
 type ListProductsRequest struct {
-	// The product codes, separated by commas.
+	// The comma-separated commodity codes.
 	//
 	// example:
 	//
 	// PAI_isolate
 	ProductCodes *string `json:"ProductCodes,omitempty" xml:"ProductCodes,omitempty"`
-	// The service codes, separated by commas.
+	// The comma-separated service codes.
 	//
 	// example:
 	//
 	// oss
 	ServiceCodes *string `json:"ServiceCodes,omitempty" xml:"ServiceCodes,omitempty"`
-	Verbose      *bool   `json:"Verbose,omitempty" xml:"Verbose,omitempty"`
+	// Specifies whether to return detailed information. Default value: false.
+	//
+	// example:
+	//
+	// false
+	Verbose *bool `json:"Verbose,omitempty" xml:"Verbose,omitempty"`
 }
 
 func (s ListProductsRequest) String() string {

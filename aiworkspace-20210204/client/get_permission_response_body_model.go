@@ -18,7 +18,7 @@ type iGetPermissionResponseBody interface {
 }
 
 type GetPermissionResponseBody struct {
-	// The name of the permission. The name is unique within a region. For more information about permissions, see [Appendix: Roles and permissions](https://help.aliyun.com/document_detail/2840449.html).
+	// The name of the permission. The name is unique within the same region. For more information about permissions, see [Appendix: Roles and permissions](https://help.aliyun.com/document_detail/2840449.html).
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type GetPermissionResponseBodyPermissionRules struct {
 	//
 	// PRIVATE
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// The entity access type.
+	// The access type.
 	//
 	// If Accessibility is set to PUBLIC, all users can perform operations and this parameter does not take effect.
 	//

@@ -18,7 +18,7 @@ type iListFeaturesResponseBody interface {
 }
 
 type ListFeaturesResponseBody struct {
-	// The list of features.
+	// The list of attributes.
 	Features []*string `json:"Features,omitempty" xml:"Features,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -26,7 +26,7 @@ type ListFeaturesResponseBody struct {
 	//
 	// 5A14FA81-DD4E-******-6343FE44B941
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of features.
+	// The total number of attributes.
 	//
 	// example:
 	//

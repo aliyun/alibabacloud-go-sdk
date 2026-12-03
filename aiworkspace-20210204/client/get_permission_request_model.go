@@ -41,11 +41,31 @@ type GetPermissionRequest struct {
 	// example:
 	//
 	// PUBLIC
-	Accessibility       *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	CallerAccessKeyId   *string `json:"CallerAccessKeyId,omitempty" xml:"CallerAccessKeyId,omitempty"`
+	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
+	// The AccessKey ID of the caller.
+	//
+	// example:
+	//
+	// STS.7kSgAcasuEWQ5FsaoxZXiO0****gSLCA7kSgAcA6UEWQJFsAOX7xIO
+	CallerAccessKeyId *string `json:"CallerAccessKeyId,omitempty" xml:"CallerAccessKeyId,omitempty"`
+	// The security token of the caller.
+	//
+	// example:
+	//
+	// BN******=
 	CallerSecurityToken *string `json:"CallerSecurityToken,omitempty" xml:"CallerSecurityToken,omitempty"`
-	CallerType          *string `json:"CallerType,omitempty" xml:"CallerType,omitempty"`
-	CallerUid           *string `json:"CallerUid,omitempty" xml:"CallerUid,omitempty"`
+	// The type of the caller.
+	//
+	// example:
+	//
+	// sub
+	CallerType *string `json:"CallerType,omitempty" xml:"CallerType,omitempty"`
+	// The user ID of the caller.
+	//
+	// example:
+	//
+	// 175820559832225071
+	CallerUid *string `json:"CallerUid,omitempty" xml:"CallerUid,omitempty"`
 	// The Alibaba Cloud account UID of the creator of the workspace permission.
 	//
 	// example:
@@ -53,12 +73,16 @@ type GetPermissionRequest struct {
 	// 17915******4216
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
 	// The labels.
+	//
+	// example:
+	//
+	// {"Key": "system.chipType","Value": "GPU"}
 	Labels map[string]interface{} `json:"Labels,omitempty" xml:"Labels,omitempty"`
 	// The optional configurations. Separate multiple configurations with commas (,). Valid values:
 	//
-	// - ResourceEmpty: The resource is empty. If Resource is not specified, this value is empty.
+	// - ResourceEmpty: The resource is empty. If Resource is not set, it is empty.
 	//
-	// - DisableRam: Disables RAM checks.
+	// - DisableRam: RAM checks are not performed.
 	//
 	// example:
 	//

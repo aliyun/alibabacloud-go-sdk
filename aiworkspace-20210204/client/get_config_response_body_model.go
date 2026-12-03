@@ -28,35 +28,35 @@ type iGetConfigResponseBody interface {
 }
 
 type GetConfigResponseBody struct {
-	// The category of the configuration item. The following categories are supported:
+	// The categorization of the configuration item. Valid values:
 	//
-	// - CommonResourceConfig: common resource configuration
+	// - CommonResourceConfig: general resource configuration
 	//
-	// - DLCAutoRecycle: DLC automatic reclamation
+	// - DLCAutoRecycle: automatic DLC revoke
 	//
 	// - DLCPriorityConfig: DLC priority settings
 	//
 	// - DSWPriorityConfig: DSW priority settings
 	//
-	// - QuotaMaximumDuration: maximum runtime duration configuration for DLC jobs in a quota
+	// - QuotaMaximumDuration: maximum runtime of DLC nodes for a quota
 	//
-	// - CommonTagConfig: tag settings
+	// - CommonTagConfig: label settings
 	//
 	// example:
 	//
 	// CommonResourceConfig
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
-	// The key of the configuration item. The following keys are supported:
+	// The key of the configuration item. Valid values:
 	//
-	// - tempStoragePath: the temporary storage path. This key is valid only when CategoryName is set to CommonResourceConfig.
+	// - tempStoragePath: temporary storage path, which can be used only when CategoryName is set to CommonResourceConfig
 	//
-	// - isAutoRecycle: the automatic reclamation configuration. This key is valid only when CategoryName is set to DLCAutoRecycle.
+	// - isAutoRecycle: automatic revoke configuration, which can be used only when CategoryName is set to DLCAutoRecycle
 	//
-	// - priorityConfig: the priority configuration. This key is valid only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig.
+	// - priorityConfig: priority configuration, which can be used only when CategoryName is set to DLCPriorityConfig or DSWPriorityConfig
 	//
-	// - quotaMaximumDuration: the maximum runtime duration configuration for DLC jobs in a quota. This key is valid only when CategoryName is set to QuotaMaximumDuration.
+	// - quotaMaximumDuration: maximum runtime of DLC nodes for a quota, which can be used only when CategoryName is set to QuotaMaximumDuration
 	//
-	// - predefinedTags: the preset tags for the workspace. Resources created in the workspace must include these tags.
+	// - predefinedTags: preset labels for the workspace, which must be added to created resources
 	//
 	// example:
 	//
@@ -68,13 +68,13 @@ type GetConfigResponseBody struct {
 	//
 	// oss://***
 	ConfigValue *string `json:"ConfigValue,omitempty" xml:"ConfigValue,omitempty"`
-	// The time when the configuration item was created, in UTC.
+	// The UTC time when the configuration item was created.
 	//
 	// example:
 	//
 	// 2026-07-17T06:53:04.000Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the configuration item was last modified, in UTC.
+	// The UTC time when the configuration item was modified.
 	//
 	// example:
 	//

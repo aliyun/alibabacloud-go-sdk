@@ -88,7 +88,7 @@ func (s *ListProductsResponseBody) Validate() error {
 }
 
 type ListProductsResponseBodyProducts struct {
-	// Indicates whether the user has permission to purchase the product.
+	// Whether user has permission to purchase
 	HasPermissionToPurchase *bool `json:"HasPermissionToPurchase,omitempty" xml:"HasPermissionToPurchase,omitempty"`
 	// Indicates whether the product is purchased.
 	//
@@ -96,13 +96,18 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// true
 	IsPurchased *bool `json:"IsPurchased,omitempty" xml:"IsPurchased,omitempty"`
-	// The product code.
+	// The commodity code.
 	//
 	// example:
 	//
 	// DataWorks_isolate
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	ProductId   *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// The product ID.
+	//
+	// example:
+	//
+	// PAI_share
+	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
 	// The purchase URL.
 	//
 	// example:
@@ -176,6 +181,10 @@ type ListProductsResponseBodyServices struct {
 	// true
 	IsOpen *bool `json:"IsOpen,omitempty" xml:"IsOpen,omitempty"`
 	// The activation URL.
+	//
+	// example:
+	//
+	// https://common-buy.aliyun.com/?commodityCode=oss
 	OpenUrl *string `json:"OpenUrl,omitempty" xml:"OpenUrl,omitempty"`
 	// The service code.
 	//

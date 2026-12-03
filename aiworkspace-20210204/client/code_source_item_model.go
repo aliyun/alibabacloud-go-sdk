@@ -42,7 +42,7 @@ type iCodeSourceItem interface {
 }
 
 type CodeSourceItem struct {
-	// The visibility of the code configuration.
+	// The visibility of the code source configuration.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type CodeSourceItem struct {
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
 	// The clone mode. Valid values:
 	//
-	// - 0: Create a subdirectory.
+	// - 0: Creates a subdirectory.
 	//
-	// - 1: Tile to the current directory.
+	// - 1: Tiles to the current directory.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type CodeSourceItem struct {
 	//
 	// 44da10**********
 	CodeCommit *string `json:"CodeCommit,omitempty" xml:"CodeCommit,omitempty"`
-	// The address of the code repository.
+	// The URL of the code repository.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type CodeSourceItem struct {
 	//
 	// example:
 	//
-	// xxxx
+	// RAT01F**********
 	CodeRepoAccessToken *string `json:"CodeRepoAccessToken,omitempty" xml:"CodeRepoAccessToken,omitempty"`
 	// The username used to access code in the repository.
 	//
@@ -88,7 +88,7 @@ type CodeSourceItem struct {
 	//
 	// user
 	CodeRepoUserName *string `json:"CodeRepoUserName,omitempty" xml:"CodeRepoUserName,omitempty"`
-	// The code configuration ID.
+	// The code source configuration ID.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type CodeSourceItem struct {
 	//
 	// 2021-01-18T12:52:15Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The modification time.
+	// The update time.
 	//
 	// example:
 	//

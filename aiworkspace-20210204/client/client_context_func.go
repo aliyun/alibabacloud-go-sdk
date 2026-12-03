@@ -300,7 +300,7 @@ func (client *Client) ChangeResourceGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+// Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
 //
 // @param request - CreateCodeSourceRequest
 //
@@ -1070,7 +1070,7 @@ func (client *Client) CreateExperimentWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+// Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
 //
 // Description:
 //
@@ -1110,6 +1110,10 @@ func (client *Client) CreateImageBuildWithContext(ctx context.Context, request *
 
 	if !dara.IsNil(request.ImageBuildJobName) {
 		body["ImageBuildJobName"] = request.ImageBuildJobName
+	}
+
+	if !dara.IsNil(request.ImageBuildJobTags) {
+		body["ImageBuildJobTags"] = request.ImageBuildJobTags
 	}
 
 	if !dara.IsNil(request.OverwriteImageTag) {
@@ -2105,7 +2109,7 @@ func (client *Client) DeleteDatasetFileMetasWithContext(ctx context.Context, Dat
 
 // Summary:
 //
-// Deletes a dataset Job.
+// Deletes a dataset task.
 //
 // @param request - DeleteDatasetJobRequest
 //
@@ -2976,7 +2980,7 @@ func (client *Client) DeleteWorkspaceRolesWithContext(ctx context.Context, Works
 
 // Summary:
 //
-// Retrieves the details of a code source configuration.
+// Retrieves the details of a code configuration.
 //
 // @param request - GetCodeSourceRequest
 //
@@ -3017,7 +3021,7 @@ func (client *Client) GetCodeSourceWithContext(ctx context.Context, CodeSourceId
 
 // Summary:
 //
-// Retrieves the workspace configuration.
+// Retrieves workspace configurations.
 //
 // @param request - GetConfigRequest
 //
@@ -3544,6 +3548,47 @@ func (client *Client) GetImageWithContext(ctx context.Context, ImageId *string, 
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetImageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of an image build.
+//
+// @param request - GetImageBuildRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetImageBuildResponse
+func (client *Client) GetImageBuildWithContext(ctx context.Context, ImageBuildId *string, request *GetImageBuildRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetImageBuildResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetImageBuild"),
+		Version:     dara.String("2021-02-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/imagebuilds/" + dara.PercentEncode(dara.StringValue(ImageBuildId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetImageBuildResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -4866,7 +4911,7 @@ func (client *Client) ListExperimentWithContext(ctx context.Context, tmpReq *Lis
 
 // Summary:
 //
-// Retrieves a list of features.
+// Lists attributes.
 //
 // @param request - ListFeaturesRequest
 //
@@ -4913,7 +4958,7 @@ func (client *Client) ListFeaturesWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries a list of image labels.
+// Retrieves a list of image labels.
 //
 // @param request - ListImageLabelsRequest
 //
@@ -5334,7 +5379,7 @@ func (client *Client) ListModelsWithContext(ctx context.Context, tmpReq *ListMod
 
 // Summary:
 //
-// Retrieves a list of user permissions in a workspace.
+// Queries the permissions of a user in a workspace.
 //
 // @param request - ListPermissionsRequest
 //
@@ -5544,7 +5589,7 @@ func (client *Client) ListQuotasWithContext(ctx context.Context, request *ListQu
 
 // Summary:
 //
-// Lists resources associated with a workspace.
+// Lists the resources associated with a workspace.
 //
 // @param request - ListResourcesRequest
 //
@@ -6527,7 +6572,7 @@ func (client *Client) StopDatasetJobWithContext(ctx context.Context, DatasetId *
 
 // Summary:
 //
-// Updates the code configuration.
+// Updates a code configuration.
 //
 // @param request - UpdateCodeSourceRequest
 //
@@ -6905,7 +6950,7 @@ func (client *Client) UpdateDatasetFileMetasWithContext(ctx context.Context, Dat
 
 // Summary:
 //
-// Updates a dataset job.
+// Updates a dataset task.
 //
 // @param request - UpdateDatasetJobRequest
 //

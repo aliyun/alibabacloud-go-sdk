@@ -505,7 +505,7 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+// Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
 //
 // @param request - CreateCodeSourceRequest
 //
@@ -592,7 +592,7 @@ func (client *Client) CreateCodeSourceWithOptions(request *CreateCodeSourceReque
 
 // Summary:
 //
-// Creates a code configuration in PAI. You can configure a Git code branch and CommitId. After the configuration is created, it can be referenced in DLC jobs.
+// Creates a code configuration in PAI. You can specify a Git branch and a commit ID. After the code configuration is created, you can reference it in DLC jobs.
 //
 // @param request - CreateCodeSourceRequest
 //
@@ -1477,7 +1477,7 @@ func (client *Client) CreateExperiment(request *CreateExperimentRequest) (_resul
 
 // Summary:
 //
-// Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+// Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
 //
 // Description:
 //
@@ -1517,6 +1517,10 @@ func (client *Client) CreateImageBuildWithOptions(request *CreateImageBuildReque
 
 	if !dara.IsNil(request.ImageBuildJobName) {
 		body["ImageBuildJobName"] = request.ImageBuildJobName
+	}
+
+	if !dara.IsNil(request.ImageBuildJobTags) {
+		body["ImageBuildJobTags"] = request.ImageBuildJobTags
 	}
 
 	if !dara.IsNil(request.OverwriteImageTag) {
@@ -1570,7 +1574,7 @@ func (client *Client) CreateImageBuildWithOptions(request *CreateImageBuildReque
 
 // Summary:
 //
-// Builds a custom image based on the specified configurations. After the build succeeds, the image is added to the custom images of the current workspace.
+// Builds a custom image based on the specified configuration. After the build succeeds, the image is added to the custom images of the current workspace.
 //
 // Description:
 //
@@ -2843,7 +2847,7 @@ func (client *Client) DeleteDatasetFileMetas(DatasetId *string, request *DeleteD
 
 // Summary:
 //
-// Deletes a dataset Job.
+// Deletes a dataset task.
 //
 // @param request - DeleteDatasetJobRequest
 //
@@ -2884,7 +2888,7 @@ func (client *Client) DeleteDatasetJobWithOptions(DatasetId *string, DatasetJobI
 
 // Summary:
 //
-// Deletes a dataset Job.
+// Deletes a dataset task.
 //
 // @param request - DeleteDatasetJobRequest
 //
@@ -4083,7 +4087,7 @@ func (client *Client) DeleteWorkspaceRoles(WorkspaceId *string, request *DeleteW
 
 // Summary:
 //
-// Retrieves the details of a code source configuration.
+// Retrieves the details of a code configuration.
 //
 // @param request - GetCodeSourceRequest
 //
@@ -4124,7 +4128,7 @@ func (client *Client) GetCodeSourceWithOptions(CodeSourceId *string, request *Ge
 
 // Summary:
 //
-// Retrieves the details of a code source configuration.
+// Retrieves the details of a code configuration.
 //
 // @param request - GetCodeSourceRequest
 //
@@ -4143,7 +4147,7 @@ func (client *Client) GetCodeSource(CodeSourceId *string, request *GetCodeSource
 
 // Summary:
 //
-// Retrieves the workspace configuration.
+// Retrieves workspace configurations.
 //
 // @param request - GetConfigRequest
 //
@@ -4198,7 +4202,7 @@ func (client *Client) GetConfigWithOptions(WorkspaceId *string, request *GetConf
 
 // Summary:
 //
-// Retrieves the workspace configuration.
+// Retrieves workspace configurations.
 //
 // @param request - GetConfigRequest
 //
@@ -4884,6 +4888,66 @@ func (client *Client) GetImage(ImageId *string, request *GetImageRequest) (_resu
 	headers := make(map[string]*string)
 	_result = &GetImageResponse{}
 	_body, _err := client.GetImageWithOptions(ImageId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of an image build.
+//
+// @param request - GetImageBuildRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetImageBuildResponse
+func (client *Client) GetImageBuildWithOptions(ImageBuildId *string, request *GetImageBuildRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetImageBuildResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetImageBuild"),
+		Version:     dara.String("2021-02-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/imagebuilds/" + dara.PercentEncode(dara.StringValue(ImageBuildId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetImageBuildResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of an image build.
+//
+// @param request - GetImageBuildRequest
+//
+// @return GetImageBuildResponse
+func (client *Client) GetImageBuild(ImageBuildId *string, request *GetImageBuildRequest) (_result *GetImageBuildResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetImageBuildResponse{}
+	_body, _err := client.GetImageBuildWithOptions(ImageBuildId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6553,7 +6617,7 @@ func (client *Client) ListExperiment(request *ListExperimentRequest) (_result *L
 
 // Summary:
 //
-// Retrieves a list of features.
+// Lists attributes.
 //
 // @param request - ListFeaturesRequest
 //
@@ -6600,7 +6664,7 @@ func (client *Client) ListFeaturesWithOptions(request *ListFeaturesRequest, head
 
 // Summary:
 //
-// Retrieves a list of features.
+// Lists attributes.
 //
 // @param request - ListFeaturesRequest
 //
@@ -6619,7 +6683,7 @@ func (client *Client) ListFeatures(request *ListFeaturesRequest) (_result *ListF
 
 // Summary:
 //
-// Queries a list of image labels.
+// Retrieves a list of image labels.
 //
 // @param request - ListImageLabelsRequest
 //
@@ -6682,7 +6746,7 @@ func (client *Client) ListImageLabelsWithOptions(request *ListImageLabelsRequest
 
 // Summary:
 //
-// Queries a list of image labels.
+// Retrieves a list of image labels.
 //
 // @param request - ListImageLabelsRequest
 //
@@ -7135,7 +7199,7 @@ func (client *Client) ListModels(request *ListModelsRequest) (_result *ListModel
 
 // Summary:
 //
-// Retrieves a list of user permissions in a workspace.
+// Queries the permissions of a user in a workspace.
 //
 // @param request - ListPermissionsRequest
 //
@@ -7176,7 +7240,7 @@ func (client *Client) ListPermissionsWithOptions(WorkspaceId *string, request *L
 
 // Summary:
 //
-// Retrieves a list of user permissions in a workspace.
+// Queries the permissions of a user in a workspace.
 //
 // @param request - ListPermissionsRequest
 //
@@ -7421,7 +7485,7 @@ func (client *Client) ListQuotas(request *ListQuotasRequest) (_result *ListQuota
 
 // Summary:
 //
-// Lists resources associated with a workspace.
+// Lists the resources associated with a workspace.
 //
 // @param request - ListResourcesRequest
 //
@@ -7512,7 +7576,7 @@ func (client *Client) ListResourcesWithOptions(request *ListResourcesRequest, he
 
 // Summary:
 //
-// Lists resources associated with a workspace.
+// Lists the resources associated with a workspace.
 //
 // @param request - ListResourcesRequest
 //
@@ -8747,7 +8811,7 @@ func (client *Client) StopDatasetJob(DatasetId *string, DatasetJobId *string, re
 
 // Summary:
 //
-// Updates the code configuration.
+// Updates a code configuration.
 //
 // @param request - UpdateCodeSourceRequest
 //
@@ -8826,7 +8890,7 @@ func (client *Client) UpdateCodeSourceWithOptions(CodeSourceId *string, request 
 
 // Summary:
 //
-// Updates the code configuration.
+// Updates a code configuration.
 //
 // @param request - UpdateCodeSourceRequest
 //
@@ -9239,7 +9303,7 @@ func (client *Client) UpdateDatasetFileMetas(DatasetId *string, request *UpdateD
 
 // Summary:
 //
-// Updates a dataset job.
+// Updates a dataset task.
 //
 // @param request - UpdateDatasetJobRequest
 //
@@ -9294,7 +9358,7 @@ func (client *Client) UpdateDatasetJobWithOptions(DatasetId *string, DatasetJobI
 
 // Summary:
 //
-// Updates a dataset job.
+// Updates a dataset task.
 //
 // @param request - UpdateDatasetJobRequest
 //

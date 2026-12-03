@@ -18,19 +18,19 @@ type iUpdateDatasetJobRequest interface {
 }
 
 type UpdateDatasetJobRequest struct {
-	// The name of the dataset version.
+	// The dataset version name.
 	//
 	// example:
 	//
 	// v1
 	DatasetVersion *string `json:"DatasetVersion,omitempty" xml:"DatasetVersion,omitempty"`
-	// The description of the dataset job.
+	// The description of the dataset task.
 	//
 	// example:
 	//
 	// This is a job description of a dataset.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the workspace. For more information about how to obtain a workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+	// The workspace ID. You can obtain the workspace ID by calling the [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) operation.
 	//
 	// example:
 	//

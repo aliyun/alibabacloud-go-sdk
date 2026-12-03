@@ -16,11 +16,11 @@ type iCreateProductOrdersRequest interface {
 }
 
 type CreateProductOrdersRequest struct {
-	// Specifies whether automatic payment is applied to all products specified in the Products parameter. Valid values:
+	// Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
 	//
-	// - true: automatic payment
+	// - true: Enables automatic payment.
 	//
-	// - false: no automatic payment
+	// - false: Disables automatic payment.
 	//
 	// example:
 	//
@@ -72,9 +72,9 @@ func (s *CreateProductOrdersRequest) Validate() error {
 type CreateProductOrdersRequestProducts struct {
 	// Specifies whether to enable auto-renewal. Valid values:
 	//
-	// - true: Auto-renewal is enabled.
+	// - true: Enables auto-renewal.
 	//
-	// - false: Auto-renewal is disabled.
+	// - false: Disables auto-renewal.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateProductOrdersRequestProducts struct {
 	//
 	// 1
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The list of instance property information.
+	// The list of instance properties.
 	//
 	// - DataWorks_share:
 	//
@@ -124,7 +124,7 @@ type CreateProductOrdersRequestProducts struct {
 	//
 	// "Value": "1:Hour",
 	//
-	// "Name": "1 hour"
+	// "Name": "1 Hour"
 	//
 	// }
 	//
@@ -192,9 +192,9 @@ type CreateProductOrdersRequestProducts struct {
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
 	// The pricing unit. Valid values:
 	//
-	// - Month: Monthly pricing. Only DataWorks_share supports this value.
+	// - Month: billed by month. Only DataWorks_share supports Month.
 	//
-	// - Hour: Hourly pricing. Only OSS_share and MaxCompute_share support this value.
+	// - Hour: billed by hour. Only OSS_share and MaxCompute_share support Hour.
 	//
 	// example:
 	//
@@ -202,13 +202,13 @@ type CreateProductOrdersRequestProducts struct {
 	PricingCycle *string `json:"PricingCycle,omitempty" xml:"PricingCycle,omitempty"`
 	// The product code. Valid values:
 	//
-	// - DataWorks_share: Pay-as-you-go DataWorks.
+	// - DataWorks_share: pay-as-you-go DataWorks.
 	//
-	// - MaxCompute_share: Pay-as-you-go MaxCompute.
+	// - MaxCompute_share: pay-as-you-go MaxCompute.
 	//
-	// - PAI_share: Pay-as-you-go PAI.
+	// - PAI_share: pay-as-you-go PAI.
 	//
-	// - OSS_share: Pay-as-you-go OSS.
+	// - OSS_share: pay-as-you-go OSS.
 	//
 	// example:
 	//

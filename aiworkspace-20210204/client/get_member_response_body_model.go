@@ -28,7 +28,13 @@ type iGetMemberResponseBody interface {
 }
 
 type GetMemberResponseBody struct {
-	// The account type of the member. Valid values: 1: primary account. 5: sub-account. 6: role account.
+	// The account type of the member. Valid values:
+	//
+	// - 1: Alibaba Cloud account.
+	//
+	// - 5: RAM user.
+	//
+	// - 6: RAM role.
 	//
 	// example:
 	//
@@ -40,7 +46,7 @@ type GetMemberResponseBody struct {
 	//
 	// myDisplayName
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The creation time in UTC, in ISO 8601 format.
+	// The creation time in UTC. The time is in ISO 8601 format.
 	//
 	// example:
 	//
@@ -64,7 +70,7 @@ type GetMemberResponseBody struct {
 	//
 	// 5A14FA81-DD4E-******-6343FE44B941
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of roles.
+	// The roles.
 	Roles []*string `json:"Roles,omitempty" xml:"Roles,omitempty" type:"Repeated"`
 	// The user ID.
 	//

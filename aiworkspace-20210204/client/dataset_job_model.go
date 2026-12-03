@@ -102,7 +102,7 @@ type DatasetJob struct {
 	//
 	// example:
 	//
-	// {\\"modelId\\":\\"xxx\\"}
+	// {\"modelId\":\"xxx\"}
 	JobSpec *string `json:"JobSpec,omitempty" xml:"JobSpec,omitempty"`
 	// The job logs.
 	Logs []*string `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`

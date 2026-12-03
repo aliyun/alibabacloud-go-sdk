@@ -58,7 +58,7 @@ type UpdateDatasetRequest struct {
 	//
 	// - To specify roles: ["PAI.AlgoOperator", "role-hiuwpd01ncrokkgp21"]
 	//
-	// - To specify all roles: ["\\*"]
+	// - To specify all roles: ["\*"]
 	//
 	// - To specify only the dataset creator: []
 	MountAccessReadWriteRoleIdList []*string `json:"MountAccessReadWriteRoleIdList,omitempty" xml:"MountAccessReadWriteRoleIdList,omitempty" type:"Repeated"`

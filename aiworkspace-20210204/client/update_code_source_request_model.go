@@ -32,9 +32,9 @@ type iUpdateCodeSourceRequest interface {
 type UpdateCodeSourceRequest struct {
 	// The clone mode. Valid values:
 	//
-	// - 0 (default): Create a subdirectory.
+	// - 0 (default): Creates a subdirectory.
 	//
-	// - 1: Tile to the current directory.
+	// - 1: Tiles to the current directory.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type UpdateCodeSourceRequest struct {
 	//
 	// 3a6*****
 	CodeCommit *string `json:"CodeCommit,omitempty" xml:"CodeCommit,omitempty"`
-	// The URL of the code repository.
+	// The address of the code repository.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type UpdateCodeSourceRequest struct {
 	//
 	// example:
 	//
-	// ***
+	// RAT01********
 	CodeRepoAccessToken *string `json:"CodeRepoAccessToken,omitempty" xml:"CodeRepoAccessToken,omitempty"`
 	// The username used to access the code repository.
 	//

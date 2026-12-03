@@ -44,7 +44,7 @@ type iGetCodeSourceResponseBody interface {
 }
 
 type GetCodeSourceResponseBody struct {
-	// The visibility of the code source configuration.
+	// The visibility of the code configuration.
 	//
 	// example:
 	//
@@ -52,69 +52,69 @@ type GetCodeSourceResponseBody struct {
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
 	// The clone mode. Valid values:
 	//
-	// - 0: Create a new subdirectory.
+	// - 0: Creates a subdirectory.
 	//
-	// - 1: Tile to the current directory.
+	// - 1: Tiles to the current directory.
 	//
 	// example:
 	//
 	// 0
 	CloneType *int32 `json:"CloneType,omitempty" xml:"CloneType,omitempty"`
-	// The code repository branch.
+	// The branch of the code repository.
 	//
 	// example:
 	//
 	// master
 	CodeBranch *string `json:"CodeBranch,omitempty" xml:"CodeBranch,omitempty"`
-	// The code commit ID.
+	// The commit ID of the code.
 	//
 	// example:
 	//
 	// 44da10***********
 	CodeCommit *string `json:"CodeCommit,omitempty" xml:"CodeCommit,omitempty"`
-	// The code repository URL.
+	// The URL of the code repository.
 	//
 	// example:
 	//
 	// https://code.aliyun.com/pai-dlc/examples.git
 	CodeRepo *string `json:"CodeRepo,omitempty" xml:"CodeRepo,omitempty"`
-	// The access code repository token.
+	// The access code for the code repository.
 	//
 	// example:
 	//
-	// xxxx
+	// RAT01*********
 	CodeRepoAccessToken *string `json:"CodeRepoAccessToken,omitempty" xml:"CodeRepoAccessToken,omitempty"`
-	// The username of the code repository.
+	// The username for the code repository.
 	//
 	// example:
 	//
 	// user1
 	CodeRepoUserName *string `json:"CodeRepoUserName,omitempty" xml:"CodeRepoUserName,omitempty"`
-	// The code source configuration ID.
+	// The ID of the code source configuration.
 	//
 	// example:
 	//
 	// code-202**********
 	CodeSourceId *string `json:"CodeSourceId,omitempty" xml:"CodeSourceId,omitempty"`
-	// The detailed description of the code source configuration.
+	// The detailed description of the code configuration.
 	//
 	// example:
 	//
 	// This is my data source 1.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The code source configuration name.
+	// The name of the code source configuration.
 	//
 	// example:
 	//
 	// MyCodeSource1
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The creation time of the code source configuration. The time is in ISO 8601 format.
+	// The time when the code configuration was created. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
 	// 2021-01-12T23:36:01.123Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The modification time of the code source configuration. The time is in ISO 8601 format.
+	// The time when the code configuration was updated. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
@@ -126,19 +126,19 @@ type GetCodeSourceResponseBody struct {
 	//
 	// /root/code
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 5A14FA81-DD4E-******-6343FE44B941
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The creator ID of the code source configuration.
+	// The ID of the user who created the code source configuration.
 	//
 	// example:
 	//
 	// 1722********
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace.
 	//
 	// example:
 	//

@@ -41,6 +41,10 @@ type CreateProductOrdersResponseBody struct {
 	// 210292536260646
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
 	// The list of IDs of the successfully purchased products.
+	//
+	// example:
+	//
+	// ["PAI_share"]
 	ProductIds []*string `json:"ProductIds,omitempty" xml:"ProductIds,omitempty" type:"Repeated"`
 	// The request ID.
 	//

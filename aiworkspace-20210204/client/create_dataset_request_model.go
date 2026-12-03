@@ -70,17 +70,17 @@ type iCreateDatasetRequest interface {
 type CreateDatasetRequest struct {
 	// The workspace visibility. Valid values:
 	//
-	// - PRIVATE: Visible only to the creator and administrators in the workspace. This is the default value.
+	// - PRIVATE: Visible only to you and administrators in the workspace. This is the default value.
 	//
 	// - PUBLIC: Visible to all users in the workspace.
 	//
-	// - ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility regardless of the specified roles.
+	// - ROLE_PUBLIC: Visible to specified workspace roles. For the role list, refer to AccessibleRoleIdList. The dataset owner and administrators always have visibility under this condition.
 	//
 	// example:
 	//
 	// PRIVATE
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// Takes effect only when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.
+	// Takes effect when Accessibility is set to ROLE_PUBLIC. The list of workspace role names that have visibility to the dataset. Role IDs starting with PAI are basic role IDs, and those starting with role- are custom role IDs.
 	AccessibleRoleIdList []*string `json:"AccessibleRoleIdList,omitempty" xml:"AccessibleRoleIdList,omitempty" type:"Repeated"`
 	// The number of files in the dataset.
 	//
@@ -96,19 +96,19 @@ type CreateDatasetRequest struct {
 	DataSize *int64 `json:"DataSize,omitempty" xml:"DataSize,omitempty"`
 	// The data source type. Valid values:
 	//
-	// - OSS: Alibaba Cloud Object Storage Service (OSS).
+	// - OSS: Object Storage Service (OSS).
 	//
-	// - NAS: Alibaba Cloud File Storage NAS (General-purpose).
+	// - NAS: File Storage NAS (General-purpose).
 	//
-	// - EXTREMENAS: Alibaba Cloud File Storage NAS (Extreme).
+	// - EXTREMENAS: File Storage NAS (Extreme).
 	//
-	// - CPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (General-purpose).
+	// - CPFS: Cloud Paralleled File System (CPFS) (General-purpose).
 	//
-	// - BMCPFS: Alibaba Cloud Cloud Paralleled File System (CPFS) (AI-optimized).
+	// - BMCPFS: Cloud Paralleled File System (CPFS) (AI-optimized).
 	//
-	// - MAXCOMPUTE: Alibaba Cloud MaxCompute.
+	// - MAXCOMPUTE: MaxCompute.
 	//
-	// - URL: A public HTTP or HTTPS URL.
+	// - URL: Public HTTP or HTTPS URL.
 	//
 	// This parameter is required.
 	//
@@ -118,15 +118,15 @@ type CreateDatasetRequest struct {
 	DataSourceType *string `json:"DataSourceType,omitempty" xml:"DataSourceType,omitempty"`
 	// The data type of the dataset. Default value: COMMON. Valid values:
 	//
-	// - COMMON: Common data.
+	// - COMMON: Common.
 	//
-	// - PIC: Image data.
+	// - PIC: Image.
 	//
-	// - TEXT: Text data.
+	// - TEXT: Text.
 	//
-	// - VIDEO: Video data.
+	// - VIDEO: Video.
 	//
-	// - AUDIO: Audio data.
+	// - AUDIO: Audio.
 	//
 	// example:
 	//
@@ -138,21 +138,25 @@ type CreateDatasetRequest struct {
 	//
 	// acs:ram::1234567890123456:role/role-name
 	DatasetTaskRamRole *string `json:"DatasetTaskRamRole,omitempty" xml:"DatasetTaskRamRole,omitempty"`
-	// The custom description of the dataset, which is used to distinguish it from other datasets.
+	// The custom description of the dataset to distinguish it from other datasets.
 	//
 	// example:
 	//
 	// This is a description of the dataset.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to perform only a dry run without actually creating the dataset.
+	// Specifies whether to perform a dry run without actually creating the dataset.
+	//
+	// example:
+	//
+	// true
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The dataset edition. Default value: BASIC. Valid values:
 	//
 	// - BASIC: Basic edition. Does not support file metadata management for the dataset.
 	//
-	// - ADVANCED: Advanced edition. Only OSS datasets are supported. Each version supports metadata management for up to 1 million files.
+	// - ADVANCED: Advanced edition. Only supported for OSS datasets. Supports file metadata management for up to 1 million files per version.
 	//
-	// - LOGICAL: Logical edition. Only OSS datasets are supported. Each version supports metadata management for up to 3 million files.
+	// - LOGICAL: Logical edition. Only supported for OSS datasets. Supports file metadata management for up to 3 million files per version.
 	//
 	// example:
 	//
@@ -274,7 +278,7 @@ type CreateDatasetRequest struct {
 	//
 	// myName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The extended fields in JSON string format. When DLC uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.
+	// The extended field in JSON string format. When Deep Learning Containers (DLC) uses the dataset, you can configure the mountPath field to specify the default mount path of the dataset.
 	//
 	// example:
 	//
@@ -312,13 +316,13 @@ type CreateDatasetRequest struct {
 	//
 	// Ecs
 	ProviderType *string `json:"ProviderType,omitempty" xml:"ProviderType,omitempty"`
-	// The ID of the source dataset from which the labeled dataset is generated.
+	// The ID of the source dataset for the labeled dataset.
 	//
 	// example:
 	//
 	// d-bvfasdfxxxxj8o411
 	SourceDatasetId *string `json:"SourceDatasetId,omitempty" xml:"SourceDatasetId,omitempty"`
-	// The version of the source dataset from which the labeled dataset is generated.
+	// The version of the source dataset for the labeled dataset.
 	//
 	// example:
 	//
@@ -328,9 +332,9 @@ type CreateDatasetRequest struct {
 	//
 	// - When SourceType is set to USER, SourceId can be customized.
 	//
-	// - When SourceType is set to ITAG, which indicates that the dataset is generated from the labeling results of the iTAG module, SourceId is the iTAG task ID.
+	// - When SourceType is set to ITAG, which indicates a dataset generated from iTAG labeling results, SourceId is the iTAG task ID.
 	//
-	// - When SourceType is set to PAI_PUBLIC_DATASET, which indicates that the dataset is created from a PAI public dataset, SourceId is empty by default.
+	// - When SourceType is set to PAI_PUBLIC_DATASET, which indicates a dataset created from a PAI public dataset, SourceId is empty by default.
 	//
 	// example:
 	//

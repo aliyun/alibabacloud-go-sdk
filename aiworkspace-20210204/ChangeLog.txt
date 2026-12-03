@@ -1,3 +1,6 @@
+2026-12-03 Version: v6.3.8
+- Generated golang 2021-02-04 for AIWorkSpace.
+
 2026-11-24 Version: v6.3.7
 - Generated golang 2021-02-04 for AIWorkSpace.
 

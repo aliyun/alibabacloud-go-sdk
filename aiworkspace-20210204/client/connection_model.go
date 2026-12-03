@@ -268,7 +268,7 @@ func (s *Connection) Validate() error {
 }
 
 type ConnectionModels struct {
-	// The model\\"s display name.
+	// The model\"s display name.
 	//
 	// example:
 	//

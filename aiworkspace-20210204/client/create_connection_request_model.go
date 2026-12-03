@@ -212,7 +212,7 @@ type CreateConnectionRequestModels struct {
 	//
 	// true
 	SupportReasoning *bool `json:"SupportReasoning,omitempty" xml:"SupportReasoning,omitempty"`
-	// Specifies whether the model supports structured output in the OpenAI API\\"s JSON Schema format.
+	// Specifies whether the model supports structured output in the OpenAI API\"s JSON Schema format.
 	//
 	// example:
 	//
