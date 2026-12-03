@@ -390,9 +390,9 @@ func (client *Client) AssociateGroup(groupId *string, request *AssociateGroupReq
 //
 // After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
 //
-// - Module: template
+// - Module: template.
 //
-// - ModuleVersion: template version
+// - ModuleVersion: template version.
 //
 // - Task: task.
 //
@@ -455,9 +455,9 @@ func (client *Client) AssociateParameterSetWithOptions(request *AssociateParamet
 //
 // After you create a parameter set, you must associate it with a resource. Valid values for the resource type:
 //
-// - Module: template
+// - Module: template.
 //
-// - ModuleVersion: template version
+// - ModuleVersion: template version.
 //
 // - Task: task.
 //
@@ -556,15 +556,15 @@ func (client *Client) CancelResourceExportTask(exportTaskId *string, request *Ca
 //
 // Description:
 //
-// ## Request Description
+// ## Request notes
 //
-// - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.
+// - If triggerType is set to Cron, a valid cronExpression must be provided.
 //
-// - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.
+// - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
 //
-// - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.
+// - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
 //
-// - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+// - Use a UUID as the value of clientToken to ensure the idempotence of the request.
 //
 // @param request - CreateDetectConfigRequest
 //
@@ -639,15 +639,15 @@ func (client *Client) CreateDetectConfigWithOptions(request *CreateDetectConfigR
 //
 // Description:
 //
-// ## Request Description
+// ## Request notes
 //
-// - When `triggerType` is set to `Cron`, a valid `cronExpression` must be provided.
+// - If triggerType is set to Cron, a valid cronExpression must be provided.
 //
-// - Each element in the `alarmConfigs` list must specify the alerting method `type` and the corresponding alerting address `address`.
+// - Each element in the alarmConfigs list must specify the alert channel type and the corresponding alert address.
 //
-// - If the `enabled` parameter is not explicitly set, its default value is `true`, meaning newly created detection configurations are enabled by default.
+// - If the enabled parameter is not explicitly set, the default value is true, which means the newly created detection configuration is enabled by default.
 //
-// - It is recommended to use a UUID as the value of `clientToken` to ensure request idempotence.
+// - Use a UUID as the value of clientToken to ensure the idempotence of the request.
 //
 // @param request - CreateDetectConfigRequest
 //
@@ -1070,19 +1070,19 @@ func (client *Client) CreateModuleVersion(moduleId *string, request *CreateModul
 
 // Summary:
 //
-// Adds a new parameter set. You can set the name, description, and parameter list.
+// Creates a parameter set.
 //
 // Description:
 //
 // ## Operation description
 //
-// - This operation creates a new parameter set.
+// - This operation creates a parameter set.
 //
 // - The `name` field is required and can be up to 128 characters in length.
 //
 // - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
 //
-// - Use the `clientToken` field to ensure idempotence of the request.
+// - You can use the `clientToken` field to ensure the idempotence of the request.
 //
 // - The request header must contain authentication information to ensure secure access.
 //
@@ -1143,19 +1143,19 @@ func (client *Client) CreateParameterSetWithOptions(request *CreateParameterSetR
 
 // Summary:
 //
-// Adds a new parameter set. You can set the name, description, and parameter list.
+// Creates a parameter set.
 //
 // Description:
 //
 // ## Operation description
 //
-// - This operation creates a new parameter set.
+// - This operation creates a parameter set.
 //
 // - The `name` field is required and can be up to 128 characters in length.
 //
 // - Each element in the `parameters` array must contain the `name` field. Other fields are optional.
 //
-// - Use the `clientToken` field to ensure idempotence of the request.
+// - You can use the `clientToken` field to ensure the idempotence of the request.
 //
 // - The request header must contain authentication information to ensure secure access.
 //
@@ -2066,7 +2066,7 @@ func (client *Client) DeleteModule(moduleId *string, request *DeleteModuleReques
 
 // Summary:
 //
-// Deletes a specified parameter set by its ID.
+// Deletes a specified parameter set by parameter set ID.
 //
 // Description:
 //
@@ -2111,7 +2111,7 @@ func (client *Client) DeleteParameterSetWithOptions(parameterSetId *string, requ
 
 // Summary:
 //
-// Deletes a specified parameter set by its ID.
+// Deletes a specified parameter set by parameter set ID.
 //
 // Description:
 //
@@ -2918,7 +2918,7 @@ func (client *Client) DissociateParameterSet(request *DissociateParameterSetRequ
 //
 // Description:
 //
-// This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+// This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
 //
 // @param request - ExecuteRegistryModuleRequest
 //
@@ -2973,7 +2973,7 @@ func (client *Client) ExecuteRegistryModuleWithOptions(namespaceName *string, mo
 //
 // Description:
 //
-// This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all necessary authentication information is correctly configured and that the Terraform code for the module meets the expected functional requirements.
+// This API is primarily used to execute Terraform module code to create or update cloud resources. Before using this API, ensure that all required authentication information is properly configured and the Terraform code for the module meets the expected functional requirements.
 //
 // @param request - ExecuteRegistryModuleRequest
 //
@@ -3406,7 +3406,7 @@ func (client *Client) GenerateModule(request *GenerateModuleRequest) (_result *G
 
 // Summary:
 //
-// # Retrieve drift detection configuration
+// Retrieves the drift detection configuration.
 //
 // @param request - GetDetectConfigRequest
 //
@@ -3447,7 +3447,7 @@ func (client *Client) GetDetectConfigWithOptions(detectConfigId *string, request
 
 // Summary:
 //
-// # Retrieve drift detection configuration
+// Retrieves the drift detection configuration.
 //
 // @param request - GetDetectConfigRequest
 //
@@ -3658,7 +3658,7 @@ func (client *Client) GetGroup(groupId *string, request *GetGroupRequest) (_resu
 //
 // Description:
 //
-// Rate limit per user: 100 calls per second.
+// The rate limit per user is 100 calls per second.
 //
 // @param request - GetJobRequest
 //
@@ -3709,7 +3709,7 @@ func (client *Client) GetJobWithOptions(taskId *string, jobId *string, request *
 //
 // Description:
 //
-// Rate limit per user: 100 calls per second.
+// The rate limit per user is 100 calls per second.
 //
 // @param request - GetJobRequest
 //
@@ -3806,7 +3806,7 @@ func (client *Client) GetModule(moduleId *string, request *GetModuleRequest) (_r
 //
 // ## Request description
 //
-// This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+// You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
 //
 // @param request - GetModuleVersionRequest
 //
@@ -3853,7 +3853,7 @@ func (client *Client) GetModuleVersionWithOptions(moduleId *string, moduleVersio
 //
 // ## Request description
 //
-// This operation retrieves the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
+// You can call this operation to retrieve the details of a specific version of a specified template, including the version number, description, and release time. Make sure that the provided template ID and version number are correct.
 //
 // @param request - GetModuleVersionRequest
 //
@@ -3872,13 +3872,73 @@ func (client *Client) GetModuleVersion(moduleId *string, moduleVersion *string, 
 
 // Summary:
 //
-// Retrieves the details of a parameter set by parameter set ID.
+// Queries the download URL for the code of a template version.
+//
+// @param request - GetModuleVersionCodeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetModuleVersionCodeResponse
+func (client *Client) GetModuleVersionCodeWithOptions(moduleId *string, moduleVersion *string, request *GetModuleVersionCodeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetModuleVersionCodeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetModuleVersionCode"),
+		Version:     dara.String("2021-08-06"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/modules/" + dara.PercentEncode(dara.StringValue(moduleId)) + "/versions/" + dara.PercentEncode(dara.StringValue(moduleVersion)) + "/code"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetModuleVersionCodeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the download URL for the code of a template version.
+//
+// @param request - GetModuleVersionCodeRequest
+//
+// @return GetModuleVersionCodeResponse
+func (client *Client) GetModuleVersionCode(moduleId *string, moduleVersion *string, request *GetModuleVersionCodeRequest) (_result *GetModuleVersionCodeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetModuleVersionCodeResponse{}
+	_body, _err := client.GetModuleVersionCodeWithOptions(moduleId, moduleVersion, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a single parameter set based on the parameter set ID.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+// - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
 //
 // - Authentication is required to access this operation.
 //
@@ -3923,13 +3983,13 @@ func (client *Client) GetParameterSetWithOptions(parameterSetId *string, request
 
 // Summary:
 //
-// Retrieves the details of a parameter set by parameter set ID.
+// Retrieves the details of a single parameter set based on the parameter set ID.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation retrieves detailed parameter set information by specifying a `parameterSetId`.
+// - This operation retrieves detailed parameter set information by using the specified `parameterSetId`.
 //
 // - Authentication is required to access this operation.
 //
@@ -4012,7 +4072,7 @@ func (client *Client) GetProject(projectId *string, request *GetProjectRequest) 
 
 // Summary:
 //
-// Retrieves the Terraform provider resource document.
+// Retrieves the Terraform provider resource documentation.
 //
 // @param request - GetProviderDocumentRequest
 //
@@ -4063,7 +4123,7 @@ func (client *Client) GetProviderDocumentWithOptions(request *GetProviderDocumen
 
 // Summary:
 //
-// Retrieves the Terraform provider resource document.
+// Retrieves the Terraform provider resource documentation.
 //
 // @param request - GetProviderDocumentRequest
 //
@@ -4596,7 +4656,7 @@ func (client *Client) GetStackDeployments(stackId *string, request *GetStackDepl
 
 // Summary:
 //
-// Retrieves the stack trigger results.
+// Retrieves the trigger results of a stack.
 //
 // @param request - GetStackExecutionResultRequest
 //
@@ -4637,7 +4697,7 @@ func (client *Client) GetStackExecutionResultWithOptions(triggerId *string, requ
 
 // Summary:
 //
-// Retrieves the stack trigger results.
+// Retrieves the trigger results of a stack.
 //
 // @param request - GetStackExecutionResultRequest
 //
@@ -4724,11 +4784,11 @@ func (client *Client) GetTask(taskId *string, request *GetTaskRequest) (_result 
 
 // Summary:
 //
-// Retrieves the state file detection results.
+// Retrieves the detection results of state files.
 //
 // Description:
 //
-// Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+// This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
 //
 // @param request - GetTerraformStateDetectionRequest
 //
@@ -4769,11 +4829,11 @@ func (client *Client) GetTerraformStateDetectionWithOptions(detectionId *string,
 
 // Summary:
 //
-// Retrieves the state file detection results.
+// Retrieves the detection results of state files.
 //
 // Description:
 //
-// Retrieves the detection results of state files for resource orchestration tasks and stack tasks on the automated service desk.
+// This operation retrieves the detection results of state files for resource orchestration jobs and resource stack jobs on the automation service desk.
 //
 // @param request - GetTerraformStateDetectionRequest
 //
@@ -4792,7 +4852,7 @@ func (client *Client) GetTerraformStateDetection(detectionId *string, request *G
 
 // Summary:
 //
-// # List drift detection associations
+// Lists the associations for drift detection.
 //
 // @param request - ListDetectConfigRelationsRequest
 //
@@ -4847,7 +4907,7 @@ func (client *Client) ListDetectConfigRelationsWithOptions(request *ListDetectCo
 
 // Summary:
 //
-// # List drift detection associations
+// Lists the associations for drift detection.
 //
 // @param request - ListDetectConfigRelationsRequest
 //
@@ -4866,7 +4926,7 @@ func (client *Client) ListDetectConfigRelations(request *ListDetectConfigRelatio
 
 // Summary:
 //
-// # List drift detection configurations
+// Lists drift detection configurations.
 //
 // @param request - ListDetectConfigsRequest
 //
@@ -4921,7 +4981,7 @@ func (client *Client) ListDetectConfigsWithOptions(request *ListDetectConfigsReq
 
 // Summary:
 //
-// # List drift detection configurations
+// Lists drift detection configurations.
 //
 // @param request - ListDetectConfigsRequest
 //
@@ -5402,11 +5462,11 @@ func (client *Client) ListGroup(request *ListGroupRequest) (_result *ListGroupRe
 
 // Summary:
 //
-// Queries a list of jobs.
+// Queries the list of jobs.
 //
 // Description:
 //
-// Single-user call frequency: 100 calls per second.
+// The rate limit per user is 100 calls per second.
 //
 // @param request - ListJobsRequest
 //
@@ -5469,11 +5529,11 @@ func (client *Client) ListJobsWithOptions(taskId *string, request *ListJobsReque
 
 // Summary:
 //
-// Queries a list of jobs.
+// Queries the list of jobs.
 //
 // Description:
 //
-// Single-user call frequency: 100 calls per second.
+// The rate limit per user is 100 calls per second.
 //
 // @param request - ListJobsRequest
 //
@@ -5706,7 +5766,7 @@ func (client *Client) ListModules(request *ListModulesRequest) (_result *ListMod
 
 // Summary:
 //
-// Lists the parameter sets associated with a resource.
+// Queries the parameter sets associated with a resource.
 //
 // @param request - ListParameterSetRelationRequest
 //
@@ -5757,7 +5817,7 @@ func (client *Client) ListParameterSetRelationWithOptions(request *ListParameter
 
 // Summary:
 //
-// Lists the parameter sets associated with a resource.
+// Queries the parameter sets associated with a resource.
 //
 // @param request - ListParameterSetRelationRequest
 //
@@ -5776,19 +5836,19 @@ func (client *Client) ListParameterSetRelation(request *ListParameterSetRelation
 
 // Summary:
 //
-// Queries and retrieves a paginated list of parameter sets with keyword search support.
+// Queries a paginated list of parameter sets and supports keyword search.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
+// This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
 //
-// ### Notes
+// ### Special notes
 //
 // - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
 //
-// - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+// - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
 //
 // @param request - ListParameterSetsRequest
 //
@@ -5847,19 +5907,19 @@ func (client *Client) ListParameterSetsWithOptions(request *ListParameterSetsReq
 
 // Summary:
 //
-// Queries and retrieves a paginated list of parameter sets with keyword search support.
+// Queries a paginated list of parameter sets and supports keyword search.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// This operation queries all parameter sets in the system and supports filtering by keyword and paginated results. Authentication information is required in the request.
+// This operation queries all parameter sets in the system and supports filtering by keyword and paginating the results. Authentication information is required for the request.
 //
-// ### Notes
+// ### Special notes
 //
 // - The `keyword` parameter can be used to fuzzy match parameter sets by name or description.
 //
-// - Pagination is controlled by `pageNumber` and `pageSize`. By default, results start from the first page. The page size is customizable but should be set to a reasonable value to avoid performance issues.
+// - Pagination is controlled by `pageNumber` and `pageSize`. By default, the query starts from the first page. You can customize the number of entries per page, but set it to a reasonable value to avoid performance issues.
 //
 // @param request - ListParameterSetsRequest
 //
@@ -6518,13 +6578,13 @@ func (client *Client) ListResourceExportTasks(request *ListResourceExportTasksRe
 
 // Summary:
 //
-// Queries a list of resource types by filter conditions with pagination support.
+// Retrieves a paginated list of resource types based on specified filter conditions.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+// This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
 //
 // @param tmpReq - ListResourceTypesRequest
 //
@@ -6617,13 +6677,13 @@ func (client *Client) ListResourceTypesWithOptions(tmpReq *ListResourceTypesRequ
 
 // Summary:
 //
-// Queries a list of resource types by filter conditions with pagination support.
+// Retrieves a paginated list of resource types based on specified filter conditions.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// This API allows you to perform a conditional query for a list of resource types based on conditions such as product code, Terraform Provider version, child class, status, and keyword. The results contain detailed information about resources, including product code, status, status effective version, child class, Terraform Provider version, and resource type code. Paging is supported for handling large amounts of data.
+// This API allows you to perform a conditional query for a list of resource types based on conditions such as the product code, Terraform Provider version, child class, status, and keywords. The results include detailed information about the resources, such as the product code, status, effective version of the status, child class, Terraform Provider version, and resource type code. Paging is supported to return results, which facilitates the processing of large amounts of data.
 //
 // @param request - ListResourceTypesRequest
 //
@@ -6724,7 +6784,7 @@ func (client *Client) ListResources(request *ListResourcesRequest) (_result *Lis
 
 // Summary:
 //
-// Queries stack configurations.
+// Queries the stack configurations.
 //
 // @param request - ListStackConfigsRequest
 //
@@ -6783,7 +6843,7 @@ func (client *Client) ListStackConfigsWithOptions(stackId *string, request *List
 
 // Summary:
 //
-// Queries stack configurations.
+// Queries the stack configurations.
 //
 // @param request - ListStackConfigsRequest
 //
@@ -7090,9 +7150,9 @@ func (client *Client) ListTerraformProviderVersions(request *ListTerraformProvid
 //
 // Description:
 //
-// This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
+// This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
 //
-// Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+// Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
 //
 // @param request - ManageTerraformStateRequest
 //
@@ -7163,9 +7223,9 @@ func (client *Client) ManageTerraformStateWithOptions(request *ManageTerraformSt
 //
 // Description:
 //
-// This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automated service desk.
+// This API is primarily used to manage state files for resource orchestration tasks and stack tasks on the automation service desk.
 //
-// Before you use this API, ensure that all required authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
+// Before calling this API, ensure that all necessary authentication information is correctly configured and that the Terraform code meets the expected functional requirements.
 //
 // @param request - ManageTerraformStateRequest
 //
@@ -8036,13 +8096,13 @@ func (client *Client) UpdateModuleAttribute(moduleId *string, request *UpdateMod
 //
 // - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
 //
-// - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
+// - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
 //
-// - The `clientToken` field can be used to ensure the idempotence of the request.
+// - You can use the `clientToken` field to ensure the idempotence of the request.
 //
 // - The update operation requires a valid `parameterSetId` as a path parameter.
 //
-// - The request must include authentication information to pass identity verification.
+// - The request must carry authentication information to pass identity verification.
 //
 // @param request - UpdateParameterSetAttributeRequest
 //
@@ -8105,13 +8165,13 @@ func (client *Client) UpdateParameterSetAttributeWithOptions(parameterSetId *str
 //
 // - This operation allows you to modify the basic information of an existing parameter set, including the name and description.
 //
-// - If the request includes the `parameters` field, the parameter list in the parameter set is updated.
+// - If the request contains the `parameters` field, the parameter list in the parameter set is updated.
 //
-// - The `clientToken` field can be used to ensure the idempotence of the request.
+// - You can use the `clientToken` field to ensure the idempotence of the request.
 //
 // - The update operation requires a valid `parameterSetId` as a path parameter.
 //
-// - The request must include authentication information to pass identity verification.
+// - The request must carry authentication information to pass identity verification.
 //
 // @param request - UpdateParameterSetAttributeRequest
 //
@@ -8478,7 +8538,7 @@ func (client *Client) UpdateResourceExportTaskAttribute(exportTaskId *string, re
 
 // Summary:
 //
-// Updates a stack and triggers stack deployment when configuration changes occur.
+// Updates a stack and triggers stack deployment when configurations change.
 //
 // @param request - UpdateStackRequest
 //
@@ -8549,7 +8609,7 @@ func (client *Client) UpdateStackWithOptions(stackId *string, request *UpdateSta
 
 // Summary:
 //
-// Updates a stack and triggers stack deployment when configuration changes occur.
+// Updates a stack and triggers stack deployment when configurations change.
 //
 // @param request - UpdateStackRequest
 //
@@ -8867,7 +8927,7 @@ func (client *Client) UploadModuleAdvance(resourceType *string, request *UploadM
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -8875,7 +8935,7 @@ func (client *Client) UploadModuleAdvance(resourceType *string, request *UploadM
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -8995,6 +9055,28 @@ func (client *Client) ValidateModule(request *ValidateModuleRequest) (_result *V
 	headers := make(map[string]*string)
 	_result = &ValidateModuleResponse{}
 	_body, _err := client.ValidateModuleWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) _uploadOSSObject(bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := client._postOSSObject(bucketName, form, runtime)
 	if _err != nil {
 		return _result, _err
 	}

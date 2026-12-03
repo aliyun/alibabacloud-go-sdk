@@ -30,7 +30,7 @@ type ListResourcesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+	// The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
 	//
 	// example:
 	//
@@ -155,7 +155,7 @@ type ListResourcesResponseBodyResources struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The ARN of the resource.
+	// The resource ARN.
 	//
 	// example:
 	//

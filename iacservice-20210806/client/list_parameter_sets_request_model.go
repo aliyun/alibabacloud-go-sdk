@@ -20,7 +20,7 @@ type iListParameterSetsRequest interface {
 }
 
 type ListParameterSetsRequest struct {
-	// The keyword for exact match search. The search is case-insensitive.
+	// The keyword. The search is case-insensitive and performs an exact match.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListParameterSetsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+	// The number of entries to return on each page. Default value: 20. Minimum value: 1. Maximum value: 200.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iListParameterSetRelationRequest interface {
 }
 
 type ListParameterSetRelationRequest struct {
-	// The ID of the resource. For ModuleVersion, concatenate <moduleId>-<versionId>.
+	// The ID of the other resource. For ModuleVersion, the ID is concatenated in the format of <moduleId>-<versionId>.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ListParameterSetRelationRequest struct {
 	//
 	// mod-edf123fr-v3
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The type of the resource. Valid values:
+	// The type of the other resource. Valid values:
 	//
 	// - Module
 	//
@@ -34,7 +34,7 @@ type ListParameterSetRelationRequest struct {
 	//
 	// - SceneTestingTask
 	//
-	// - Stack.
+	// - Stack
 	//
 	// This parameter is required.
 	//

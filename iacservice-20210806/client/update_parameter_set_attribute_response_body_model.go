@@ -14,7 +14,7 @@ type iUpdateParameterSetAttributeResponseBody interface {
 }
 
 type UpdateParameterSetAttributeResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

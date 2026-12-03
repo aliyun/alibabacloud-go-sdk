@@ -18,7 +18,7 @@ type iDissociateParameterSetRequest interface {
 }
 
 type DissociateParameterSetRequest struct {
-	// The list of parameter set IDs to be associated with the resource. Maximum length: 5.
+	// The list of parameter set IDs to associate with the resource. Maximum length: 5.
 	//
 	// This parameter is required.
 	ParameterSetIds []*string `json:"parameterSetIds,omitempty" xml:"parameterSetIds,omitempty" type:"Repeated"`
@@ -32,13 +32,13 @@ type DissociateParameterSetRequest struct {
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - Module: template
+	// - Module: template.
 	//
-	// - ModuleVersion: template version
+	// - ModuleVersion: template version.
 	//
-	// - Task: task
+	// - Task: task.
 	//
-	// - Stack: stack
+	// - Stack: stack.
 	//
 	// This parameter is required.
 	//

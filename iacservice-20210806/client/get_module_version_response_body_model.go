@@ -94,17 +94,17 @@ type GetModuleVersionResponseBodyVersion struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The source of the version. Valid values:
 	//
-	// - OSS: imported from OSS
+	// - OSS: imported from OSS.
 	//
-	// - Registry: created by using a template in the template center
+	// - Registry: created from a template in the template center.
 	//
-	// - ExportTask: referenced from a template exported by a resource export task
+	// - ExportTask: referenced from a template exported by a resource export task.
 	//
-	// - Upload: uploaded as a file
+	// - Upload: uploaded as a file.
 	//
-	// - Shared: cloned from a shared template
+	// - Shared: cloned from a shared template.
 	//
-	// - Editor: edited online
+	// - Editor: edited online.
 	//
 	// example:
 	//
@@ -122,19 +122,23 @@ type GetModuleVersionResponseBodyVersion struct {
 	//
 	// oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip
 	SourcePath *string `json:"sourcePath,omitempty" xml:"sourcePath,omitempty"`
-	// The path value of the state file corresponding to the template. Currently, only OSS paths are supported. The value is in the oss::<OSS path of the file>/terraform.tfstate format.
+	// The path value of the state file corresponding to the template. This parameter is applicable only to OSS paths. The value is in the oss::<OSS path of the file>/terraform.tfstate format.
 	//
 	// example:
 	//
 	// oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/terraform.tfstate
 	StatePath *string `json:"statePath,omitempty" xml:"statePath,omitempty"`
 	// The Terraform content.
+	//
+	// example:
+	//
+	// {"variables":[{"name":"vpc_name","defaultValue":"vpc-test"}]}
 	TerraformContext map[string]interface{} `json:"terraformContext,omitempty" xml:"terraformContext,omitempty"`
 	// The version generation strategy. Valid values:
 	//
-	// - Manual: manually generated version (default)
+	// - Manual: manually generated version. This is the default value.
 	//
-	// - SourcePathUpdated: a new version is generated when sourcePath is modified
+	// - SourcePathUpdated: a new version is generated when sourcePath is modified.
 	//
 	// example:
 	//

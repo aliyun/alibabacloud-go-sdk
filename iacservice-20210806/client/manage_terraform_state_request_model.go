@@ -24,7 +24,7 @@ type iManageTerraformStateRequest interface {
 }
 
 type ManageTerraformStateRequest struct {
-	// The modification action for the state file. Valid values:
+	// The action to modify the state file. Valid values:
 	//
 	// - Import
 	//
@@ -44,7 +44,7 @@ type ManageTerraformStateRequest struct {
 	//
 	// a65451293e64979ba7a4b573950217fe
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The task identifier. For stack tasks, the format is <$stackId>:<$deploymentName>. For regular tasks, the format is <$TaskId>.
+	// The task identifier. For Stack tasks, the value is <$stackId>:<$deploymentName>. For Task tasks, the value is <$TaskId>.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type ManageTerraformStateRequest struct {
 	//
 	// vsw-xxxxxxxx
 	ImportResourceId *string `json:"importResourceId,omitempty" xml:"importResourceId,omitempty"`
-	// The identifier of the resource in the Terraform template. For stack tasks, the format is <$componetName>:<$resourceName>. For regular tasks, the format is <$resourceName>.
+	// The identifier of the resource in the Terraform template. For Stack tasks, the value is <$componetName>:<$resourceName>. For Task tasks, the value is <$resourceName>.
 	//
 	// This parameter is required.
 	//

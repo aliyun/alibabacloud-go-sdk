@@ -121,7 +121,7 @@ type ListResourceTypesResponseBodyResourceTypes struct {
 	//
 	// example:
 	//
-	// Route Table
+	// Route table
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The product name.
 	//
@@ -133,7 +133,7 @@ type ListResourceTypesResponseBodyResourceTypes struct {
 	//
 	// example:
 	//
-	// 专有网络VPC
+	// VPC
 	ProductName *string `json:"productName,omitempty" xml:"productName,omitempty"`
 	// The URL of the resource details page.
 	//
@@ -147,7 +147,7 @@ type ListResourceTypesResponseBodyResourceTypes struct {
 	//
 	// https://vpc.console.aliyun.com/vpc/${RegionId}/route-tables
 	ResourceListPageUrl *string `json:"resourceListPageUrl,omitempty" xml:"resourceListPageUrl,omitempty"`
-	// The Alibaba Cloud resource type in the format of ALIYUN::\\<cloud service>::\\<resource type>.
+	// The Alibaba Cloud resource type, in the format of ALIYUN::<cloud product>::<resource type>.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type ListResourceTypesResponseBodyResourceTypes struct {
 	//
 	// 1.0.0
 	StatusStartVersion *string `json:"statusStartVersion,omitempty" xml:"statusStartVersion,omitempty"`
-	// The product subcategory in Terraform.
+	// The subcategory of the product in Terraform.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type ListResourceTypesResponseBodyResourceTypes struct {
 	//
 	// example:
 	//
-	// Route Table
+	// Route table
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 }
 

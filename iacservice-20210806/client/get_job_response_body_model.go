@@ -62,13 +62,13 @@ func (s *GetJobResponseBody) Validate() error {
 }
 
 type GetJobResponseBodyJob struct {
-	// The full set of job parameters, including sensitive and non-sensitive parameters.
+	// All job parameters, including sensitive and non-sensitive parameters.
 	AllParameters []*GetJobResponseBodyJobAllParameters `json:"allParameters,omitempty" xml:"allParameters,omitempty" type:"Repeated"`
-	// The list of assertion checks, applicable to scenario-based testing tasks.
+	// The list of assertion checks, which applies to scenario-based testing tasks.
 	AssertCheckDetail []*GetJobResponseBodyJobAssertCheckDetail `json:"assertCheckDetail,omitempty" xml:"assertCheckDetail,omitempty" type:"Repeated"`
 	// The job configuration.
 	Config *GetJobResponseBodyJobConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The job creation time.
+	// The time when the job was created.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ type GetJobResponseBodyJob struct {
 	//
 	// example:
 	//
-	// url
+	// {"tf-plan.run.log":"https://example.com/task/job/tf-plan.run.log"}
 	DownloadUrl map[string]interface{} `json:"downloadUrl,omitempty" xml:"downloadUrl,omitempty"`
 	// The execution duration.
 	//
 	// example:
 	//
-	// 3s
+	// 3000
 	ElapsedTime *int64 `json:"elapsedTime,omitempty" xml:"elapsedTime,omitempty"`
 	// The execution type. Valid values:
 	//
@@ -120,9 +120,11 @@ type GetJobResponseBodyJob struct {
 	//
 	// Default
 	JobType *string `json:"jobType,omitempty" xml:"jobType,omitempty"`
-	// The runtime logs. Currently, the following log content (that is, the values of the key) can be returned:
+	// The runtime logs. The following log content (that is, the values of the key) can be returned:
 	//
 	// - tf-init.run.error.log
+	//
+	//
 	//
 	// - tf-init.plan.log
 	//
@@ -130,7 +132,13 @@ type GetJobResponseBodyJob struct {
 	//
 	// - tf-apply.run.log
 	//
+	//
+	//
 	// - tf-init.apply.log
+	//
+	// example:
+	//
+	// {"tf-plan.run.log":"Plan: 1 to add, 0 to change, 0 to destroy."}
 	LogFile map[string]interface{} `json:"logFile,omitempty" xml:"logFile,omitempty"`
 	// The job output.
 	//
@@ -138,7 +146,7 @@ type GetJobResponseBodyJob struct {
 	//
 	// /
 	Output *string `json:"output,omitempty" xml:"output,omitempty"`
-	// The change details of the Plan phase.
+	// The change details in the Plan phase.
 	//
 	// example:
 	//
@@ -202,7 +210,7 @@ type GetJobResponseBodyJob struct {
 	//
 	// }
 	OutputJsonPlan interface{} `json:"outputJsonPlan,omitempty" xml:"outputJsonPlan,omitempty"`
-	// The parameter collection.
+	// **[Deprecated]*	- The parameter set. This field contains only non-sensitive parameters and is deprecated. You can obtain all job parameters from the allParameters field.
 	Parameters map[string]*string `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// The job status. Valid values:
 	//
@@ -212,9 +220,9 @@ type GetJobResponseBodyJob struct {
 	//
 	// - Planning: The state where the job is in the Plan phase.
 	//
-	// - ConfigProactiveInProgress: The state where the compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.
+	// - ConfigProactiveInProgress: The state where the compliance precheck is in progress. This requires the compliance precheck feature to be enabled for the account.
 	//
-	// - ConfigProactiveSuccess: The state where the compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.
+	// - ConfigProactiveSuccess: The state where the compliance precheck is successful. This requires the compliance precheck feature to be enabled for the account.
 	//
 	// - Planned: The state where the job has completed the Plan phase.
 	//
@@ -228,19 +236,23 @@ type GetJobResponseBodyJob struct {
 	//
 	// - Applied: The final state where the job has completed the Apply phase.
 	//
-	// - Errored: The final state where an error occurs during job execution.
+	// - Errored: The final state where an error occurred during job execution.
 	//
 	// - Canceled: The final state where the job execution is canceled.
 	//
 	// - Discarded: The final state where the plan of the job is discarded.
 	//
-	// - ConfigProactiveFailure: The state where the compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.
+	// - ConfigProactiveFailure: The state where the compliance precheck fails. This requires the compliance precheck feature to be enabled for the account.
 	//
 	// example:
 	//
 	// Errored
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The job status details.
+	//
+	// example:
+	//
+	// {"Planned":{"jobResult":"Plan: 1 to add, 0 to change, 0 to destroy.","timeStamps":"2022-06-13 17:11:34"}}
 	StatusDetail map[string]*JobStatusDetailValue `json:"statusDetail,omitempty" xml:"statusDetail,omitempty"`
 	// The task ID.
 	//
@@ -488,7 +500,7 @@ type GetJobResponseBodyJobAllParameters struct {
 	//
 	// regionId
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are stored in an encrypted manner.
+	// Specifies whether the parameter is confidential. Confidential parameters are hidden in API responses and console displays, and are encrypted for storage.
 	//
 	// example:
 	//
@@ -639,7 +651,7 @@ type GetJobResponseBodyJobConfig struct {
 	//
 	// true
 	AutoApply *bool `json:"autoApply,omitempty" xml:"autoApply,omitempty"`
-	// Specifies whether this job performs a compliance pre-check.
+	// Specifies whether this job performs a compliance precheck.
 	//
 	// example:
 	//
@@ -649,7 +661,7 @@ type GetJobResponseBodyJobConfig struct {
 	//
 	// example:
 	//
-	// fales
+	// false
 	IsDestroy *bool `json:"isDestroy,omitempty" xml:"isDestroy,omitempty"`
 	// The template version.
 	//

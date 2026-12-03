@@ -20,7 +20,7 @@ type iListParameterSetRelationResponseBody interface {
 type ListParameterSetRelationResponseBody struct {
 	// The list of parameter sets.
 	ParameterSets []*ListParameterSetRelationResponseBodyParameterSets `json:"parameterSets,omitempty" xml:"parameterSets,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *ListParameterSetRelationResponseBody) Validate() error {
 }
 
 type ListParameterSetRelationResponseBodyParameterSets struct {
-	// The time when the parameter set was created.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -108,6 +108,10 @@ type ListParameterSetRelationResponseBodyParameterSets struct {
 	// pts-kw1b11jlssrabb638ptums
 	ParameterSetId *string `json:"parameterSetId,omitempty" xml:"parameterSetId,omitempty"`
 	// The content of the parameter set.
+	//
+	// example:
+	//
+	// {"vpc_name":"vpc-test"}
 	Parameters map[string]*string `json:"parameters,omitempty" xml:"parameters,omitempty"`
 }
 

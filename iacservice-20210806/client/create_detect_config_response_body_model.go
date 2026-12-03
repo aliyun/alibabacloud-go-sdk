@@ -16,13 +16,13 @@ type iCreateDetectConfigResponseBody interface {
 }
 
 type CreateDetectConfigResponseBody struct {
-	// Drift detection configuration ID
+	// The ID of the drift detection configuration.
 	//
 	// example:
 	//
 	// dc-xxxx
 	DetectConfigId *string `json:"detectConfigId,omitempty" xml:"detectConfigId,omitempty"`
-	// request ID
+	// The request ID.
 	//
 	// example:
 	//

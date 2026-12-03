@@ -20,11 +20,11 @@ type iJobStatusDetailValue interface {
 }
 
 type JobStatusDetailValue struct {
-	// The remarks.
+	// The comment.
 	//
 	// example:
 	//
-	// Remarks
+	// Comment
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
 	// The execution result.
 	//

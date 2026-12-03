@@ -16,9 +16,9 @@ type iGetDetectConfigResponseBody interface {
 }
 
 type GetDetectConfigResponseBody struct {
-	// Drift detection configuration information
+	// The drift detection configuration information.
 	DetectConfig *GetDetectConfigResponseBodyDetectConfig `json:"detectConfig,omitempty" xml:"detectConfig,omitempty" type:"Struct"`
-	// ID of the request
+	// Id of the request
 	//
 	// example:
 	//
@@ -62,49 +62,49 @@ func (s *GetDetectConfigResponseBody) Validate() error {
 }
 
 type GetDetectConfigResponseBodyDetectConfig struct {
-	// List of alerting addresses
+	// The list of alert addresses.
 	AlarmConfigs []*GetDetectConfigResponseBodyDetectConfigAlarmConfigs `json:"alarmConfigs,omitempty" xml:"alarmConfigs,omitempty" type:"Repeated"`
-	// Creation Time.
+	// The creation time in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-04-10T02:30:04Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Cron expression (UTC+8). Required when the trigger type is Cron.
+	// The cron expression in UTC+8. This parameter is required when the trigger type is set to Cron.
 	//
 	// example:
 	//
 	// 0 0 0 ? 	- 1
 	CronExpression *string `json:"cronExpression,omitempty" xml:"cronExpression,omitempty"`
-	// Description.
+	// The description.
 	//
 	// example:
 	//
 	// this is a description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Drift detection configuration ID
+	// The ID of the drift detection configuration.
 	//
 	// example:
 	//
 	// dc-xxxx
 	DetectConfigId *string `json:"detectConfigId,omitempty" xml:"detectConfigId,omitempty"`
-	// Drift detection configuration name
+	// The name of the drift detection configuration.
 	//
 	// example:
 	//
 	// test
 	DetectConfigName *string `json:"detectConfigName,omitempty" xml:"detectConfigName,omitempty"`
-	// Is scheduled detection enabled
+	// Indicates whether scheduled detection is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Trigger type
+	// The trigger type. Valid values:
 	//
-	// - Manual: Execute manually
+	// - Manual: manual execution.
 	//
-	// - Cron: Trigger on schedule
+	// - Cron: scheduled execution.
 	//
 	// example:
 	//
@@ -206,13 +206,13 @@ func (s *GetDetectConfigResponseBodyDetectConfig) Validate() error {
 }
 
 type GetDetectConfigResponseBodyDetectConfigAlarmConfigs struct {
-	// Alerting address.
+	// The alert address.
 	//
 	// example:
 	//
 	// https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
-	// Alerting method. Currently, only `cms` is supported.
+	// The alert channel. Only `cms` is supported.
 	//
 	// example:
 	//

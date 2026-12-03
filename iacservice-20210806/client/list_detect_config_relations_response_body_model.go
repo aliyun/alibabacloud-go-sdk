@@ -18,15 +18,15 @@ type iListDetectConfigRelationsResponseBody interface {
 }
 
 type ListDetectConfigRelationsResponseBody struct {
-	// List of associations
+	// The list of associations.
 	DetectConfigRelations []*ListDetectConfigRelationsResponseBodyDetectConfigRelations `json:"detectConfigRelations,omitempty" xml:"detectConfigRelations,omitempty" type:"Repeated"`
-	// ID of the request
+	// Id of the request
 	//
 	// example:
 	//
 	// 0D797DC3-FF04-5C21-81EB-XXXXXXXXX
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -83,39 +83,39 @@ func (s *ListDetectConfigRelationsResponseBody) Validate() error {
 }
 
 type ListDetectConfigRelationsResponseBodyDetectConfigRelations struct {
-	// Association time
+	// The time when the association was created. The time follows the ISO 8601 standard and includes a UTC time zone offset. The format is YYYY-MM-DDTHH:mm:ss.SSS+00:00.
 	//
 	// example:
 	//
 	// 2026-04-08T08:53:07.000+00:00
 	AttachDate *string `json:"attachDate,omitempty" xml:"attachDate,omitempty"`
-	// Drift detection configuration ID
+	// The ID of the drift detection configuration.
 	//
 	// example:
 	//
 	// dc-xxxx
 	DetectConfigId *string `json:"detectConfigId,omitempty" xml:"detectConfigId,omitempty"`
-	// Whether enabled
+	// Indicates whether the association is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *string `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Target ID. StackId or TaskId
+	// The ID of the associated target. The value is a stack ID or a task ID.
 	//
 	// example:
 	//
 	// stack-xxxx
 	TargetId *string `json:"targetId,omitempty" xml:"targetId,omitempty"`
-	// Target name
+	// The name of the associated target.
 	//
 	// example:
 	//
 	// stack-name-xxx
 	TargetName *string `json:"targetName,omitempty" xml:"targetName,omitempty"`
-	// Target type
+	// The type of the associated target. Valid values:
 	//
-	// - Task: orchestration job
+	// - Task: orchestration task
 	//
 	// - Stack: resource stack
 	//

@@ -34,7 +34,13 @@ type GetStackExecutionResultResponseBody struct {
 	//
 	// event-xxx
 	TriggerId *string `json:"triggerId,omitempty" xml:"triggerId,omitempty"`
-	// The overall execution status of the current trigger task. Valid values: Waiting (Processing), Success (Succeeded), and Errored (Failed).
+	// The overall execution status of the current trigger task. Valid values:
+	//
+	// - Waiting: Processing.
+	//
+	// - Success: Processed successfully.
+	//
+	// - Errored: Processing failed.
 	//
 	// example:
 	//
@@ -103,6 +109,10 @@ type GetStackExecutionResultResponseBodyStackResults struct {
 	// The deployment results of the stack.
 	Deployments []*GetStackExecutionResultResponseBodyStackResultsDeployments `json:"deployments,omitempty" xml:"deployments,omitempty" type:"Repeated"`
 	// The error code for the stack execution.
+	//
+	// example:
+	//
+	// InvalidOperation.StackStatus
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
 	// The error message.
 	//
@@ -110,7 +120,7 @@ type GetStackExecutionResultResponseBodyStackResults struct {
 	//
 	// No corresponding Stack found.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique ID of the stack.
+	// The unique identifier of the stack.
 	//
 	// example:
 	//

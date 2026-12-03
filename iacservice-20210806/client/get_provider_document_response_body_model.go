@@ -20,7 +20,13 @@ type iGetProviderDocumentResponseBody interface {
 }
 
 type GetProviderDocumentResponseBody struct {
-	// The Terraform provider resource document.
+	// The Terraform provider resource documentation.
+	//
+	// example:
+	//
+	// # alicloud_route_table
+	//
+	// Terraform resource documentation.
 	Document *string `json:"document,omitempty" xml:"document,omitempty"`
 	// The Terraform provider version.
 	//

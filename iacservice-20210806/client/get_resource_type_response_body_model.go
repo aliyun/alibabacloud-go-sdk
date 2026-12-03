@@ -22,7 +22,7 @@ type GetResourceTypeResponseBody struct {
 	//
 	// 9bcaac3c-420d-4303-87ab-7638c07b0a0b
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The detailed information about the resource type.
+	// The detailed information of the resource type.
 	ResourceType *GetResourceTypeResponseBodyResourceType `json:"resourceType,omitempty" xml:"resourceType,omitempty" type:"Struct"`
 }
 
@@ -80,7 +80,7 @@ type GetResourceTypeResponseBodyResourceType struct {
 	//
 	// example:
 	//
-	// 专有网络VPC
+	// Virtual Private Cloud (VPC)
 	ProductName *string `json:"productName,omitempty" xml:"productName,omitempty"`
 	// The English name of the product.
 	//
@@ -106,7 +106,7 @@ type GetResourceTypeResponseBodyResourceType struct {
 	//
 	// https://vpc.console.aliyun.com/vpc/${RegionId}/route-tables
 	ResourceListPageUrl *string `json:"resourceListPageUrl,omitempty" xml:"resourceListPageUrl,omitempty"`
-	// The Alibaba Cloud resource type, in the format of ALIYUN::<cloud service>::<resource type>.
+	// The Alibaba Cloud resource type, in the format of ALIYUN::<Cloud product>::<Resource type>.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type GetResourceTypeResponseBodyResourceType struct {
 	//
 	// network
 	Subcategory *string `json:"subcategory,omitempty" xml:"subcategory,omitempty"`
-	// Indicates whether export is supported.
+	// Specifies whether export is supported.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type GetResourceTypeResponseBodyResourceType struct {
 	//
 	// example:
 	//
-	// 路由表
+	// Route table
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 }
 
@@ -334,7 +334,7 @@ type GetResourceTypeResponseBodyResourceTypeOperations struct {
 	//
 	// 2016-04-28
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
-	// The operation type. Valid values: Write, Read.
+	// The operation type. Valid values: Write and Read.
 	//
 	// example:
 	//

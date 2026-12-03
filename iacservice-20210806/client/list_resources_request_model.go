@@ -28,7 +28,7 @@ type ListResourcesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+	// The number of entries to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListResourcesRequest struct {
 	//
 	// - ExportTaskId: The resource export ID.
 	//
-	// - TaskId: The ID of the module execution task.
+	// - TaskId: The module execution task ID.
 	//
 	// - StatePath: The OSS address where the resource state is stored.
 	//

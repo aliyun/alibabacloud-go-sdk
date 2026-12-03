@@ -30,7 +30,7 @@ type iCreateStackRequest interface {
 }
 
 type CreateStackRequest struct {
-	// The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.
+	// The idempotency token. Format: [0-9a-zA-Z-]{1,64}. We recommend that you use a UUID.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type CreateStackRequest struct {
 	//
 	// a65451293e64979ba7a4b573950217fe
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The description of the stack. The description can be up to 256 characters in length.
+	// The description of the stack. The description cannot exceed 256 characters in length.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type CreateStackRequest struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The associated parameter sets.
 	ParameterSetIds []*string `json:"parameterSetIds,omitempty" xml:"parameterSetIds,omitempty" type:"Repeated"`
-	// The RAM role authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.
+	// The RAM role that is authorized for the task. This role is used to automatically resume the execution of scheduled tasks in auto-triggered or offline scenarios.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type CreateStackRequest struct {
 	//
 	// - OSS: a template stored in Object Storage Service (OSS).
 	//
-	// - IAC_SERVICE_MODULE: a template created in the automation service console.
+	// - IAC_SERVICE_MODULE: a template created in the automation service desk.
 	//
 	// This parameter is required.
 	//
@@ -72,11 +72,11 @@ type CreateStackRequest struct {
 	//
 	// OSS
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The path of the source. The value can be up to 1,000 characters in length.
+	// The path of the configuration source. The value cannot exceed 1,000 characters in length.
 	//
-	// - If the source is OSS, the value must be in the oss::<file URL> format and the file must be a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
+	// - If the source is OSS, the value is in the oss::<file URL> format and must point to a ZIP file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
 	//
-	// - If the source is IAC_SERVICE_MODULE, the value must be the template ID. Example: mod-xxxxx.
+	// - If the source is IAC_SERVICE_MODULE, the value is the template ID. Example: mod-xxxxx.
 	//
 	// example:
 	//

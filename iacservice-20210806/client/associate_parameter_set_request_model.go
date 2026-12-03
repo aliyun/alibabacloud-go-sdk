@@ -22,7 +22,7 @@ type AssociateParameterSetRequest struct {
 	//
 	// This parameter is required.
 	ParameterSetIds []*string `json:"parameterSetIds,omitempty" xml:"parameterSetIds,omitempty" type:"Repeated"`
-	// The resource ID. If the resource type is ModuleVersion, the ID is concatenated in the <moduleId>-<moduleversion> format, such as mod-34535345df123fr-v3.
+	// The resource ID. If the resource type is ModuleVersion, the ID is concatenated in the format of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
 	//
 	// This parameter is required.
 	//
@@ -32,13 +32,13 @@ type AssociateParameterSetRequest struct {
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - Module: template
+	// - Module: template.
 	//
-	// - ModuleVersion: template version
+	// - ModuleVersion: template version.
 	//
-	// - Task: task
+	// - Task: task.
 	//
-	// - Stack: resource stack
+	// - Stack: stack.
 	//
 	// This parameter is required.
 	//

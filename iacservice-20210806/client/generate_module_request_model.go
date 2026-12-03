@@ -41,6 +41,10 @@ type GenerateModuleRequest struct {
 	// Resource
 	GenerateSource *string `json:"generateSource,omitempty" xml:"generateSource,omitempty"`
 	// The parameter set. Pass parameters in the key:value format, such as {"vpc_name":"vpc-test"}.
+	//
+	// example:
+	//
+	// {"vpc_name":"vpc-test"}
 	Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// The region ID.
 	//
@@ -48,9 +52,9 @@ type GenerateModuleRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The syntax. Valid values:
+	// The syntax.
 	//
-	// - hcl: Default value.
+	// - hcl (default)
 	//
 	// example:
 	//

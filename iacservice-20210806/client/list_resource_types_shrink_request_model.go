@@ -34,7 +34,7 @@ type iListResourceTypesShrinkRequest interface {
 }
 
 type ListResourceTypesShrinkRequest struct {
-	// The language of the response. Valid values:
+	// The language in which results are returned. Valid values:
 	//
 	// - zh-CN: Chinese.
 	//
@@ -46,7 +46,7 @@ type ListResourceTypesShrinkRequest struct {
 	//
 	// zh-CN
 	AcceptLanguage *string `json:"acceptLanguage,omitempty" xml:"acceptLanguage,omitempty"`
-	// The keyword for searching resource code or name. Fuzzy match is supported.
+	// The keyword used to search for resource codes or names. Fuzzy match is supported.
 	//
 	// example:
 	//
@@ -72,25 +72,25 @@ type ListResourceTypesShrinkRequest struct {
 	Product *string `json:"product,omitempty" xml:"product,omitempty"`
 	// The order in which resource types are returned. Valid values:
 	//
-	// - Normal (default): returned in normal order.
+	// - Normal: Returns resource types in the default order.
 	//
-	// - Top: returned in order of popular access.
+	// - Top: Returns resource types sorted by access popularity.
 	//
 	// example:
 	//
 	// Normal
 	Sort *string `json:"sort,omitempty" xml:"sort,omitempty"`
-	// The status list for filtering. Valid values:
+	// The list of statuses used to filter resources. Valid values:
 	//
-	// - Available
+	// - Available: Available.
 	//
-	// - Deprecated
+	// - Deprecated: Deprecated.
 	//
 	// example:
 	//
 	// Available,Deprecated
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The product subcategory in Terraform.
+	// The subcategory of the product in Terraform.
 	//
 	// example:
 	//

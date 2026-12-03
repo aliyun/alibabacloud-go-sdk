@@ -26,7 +26,7 @@ type AssociateDetectConfigRequest struct {
 	//
 	// dc-xxxx
 	DetectConfigId *string `json:"detectConfigId,omitempty" xml:"detectConfigId,omitempty"`
-	// The ID of the association target. The value is a stack ID or a task ID.
+	// The ID of the association target. The value can be a stack ID or a task ID.
 	//
 	// This parameter is required.
 	//

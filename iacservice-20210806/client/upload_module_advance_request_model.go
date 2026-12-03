@@ -24,6 +24,10 @@ type iUploadModuleAdvanceRequest interface {
 
 type UploadModuleAdvanceRequest struct {
 	// The template content.
+	//
+	// example:
+	//
+	// {"main.tf":"variable \"vpc_name\" {\n  type = string\n  default = \"terraform-vpc\"\n}\n"}
 	Code map[string]*string `json:"code,omitempty" xml:"code,omitempty"`
 	// The module ID. This parameter is valid and required when resourceType is set to Module.
 	//
@@ -43,7 +47,7 @@ type UploadModuleAdvanceRequest struct {
 	//
 	// test_namespace
 	NamespaceName *string `json:"namespaceName,omitempty" xml:"namespaceName,omitempty"`
-	// The local zip file to upload. The file size cannot exceed 10 MB.
+	// The local ZIP file to upload. The file size cannot exceed 10 MB.
 	//
 	// example:
 	//

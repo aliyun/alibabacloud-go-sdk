@@ -24,13 +24,13 @@ type iListStackConfigsResponseBody interface {
 type ListStackConfigsResponseBody struct {
 	// The list of stack configurations.
 	Configs []*ListStackConfigsResponseBodyConfigs `json:"configs,omitempty" xml:"configs,omitempty" type:"Repeated"`
-	// The maximum number of records returned for the current request.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//
 	// 24
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token that indicates the position up to which the current call has read. An empty value indicates that all data has been read.
+	// The token that indicates the position to which the current call has read. If this parameter is empty, all data has been read.
 	//
 	// This parameter is required.
 	//
@@ -125,7 +125,7 @@ type ListStackConfigsResponseBodyConfigs struct {
 	//
 	// example:
 	//
-	// format_version: IaCService/2021-08-06\\ndescription: create ALB \\nvariable:\\n  - name: region\\n    type: string\\n ...
+	// format_version: IaCService/2021-08-06\ndescription: create ALB \nvariable:\n  - name: region\n    type: string\n ...
 	ComponentContent *string `json:"componentContent,omitempty" xml:"componentContent,omitempty"`
 	// The creation time.
 	//
@@ -139,9 +139,13 @@ type ListStackConfigsResponseBodyConfigs struct {
 	//
 	// example:
 	//
-	// format_version: IaCService/2021-08-06\\ndescription: create ALB\\nupstream_input:\\n  - name: stack_network\\n ...
+	// format_version: IaCService/2021-08-06\ndescription: create ALB\nupstream_input:\n  - name: stack_network\n ...
 	DeploymentContent *string `json:"deploymentContent,omitempty" xml:"deploymentContent,omitempty"`
 	// The error message indicating that the configuration processing failed.
+	//
+	// example:
+	//
+	// The upstream stack xxxx that this stack want to consume does not exist.
 	FailedReason *string `json:"failedReason,omitempty" xml:"failedReason,omitempty"`
 	// The status of the stack configuration. Valid values:
 	//
@@ -167,13 +171,13 @@ type ListStackConfigsResponseBodyConfigs struct {
 	//
 	// | DeleteFailed | Deletion failed |
 	//
-	// | DetectTriggered | Drift detection triggered successfully |
+	// | DetectTriggered | Drift detection triggered |
 	//
 	// example:
 	//
 	// Deployed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration is changed.
+	// The version number of the configuration, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
 	//
 	// example:
 	//
@@ -474,7 +478,7 @@ type ListStackConfigsResponseBodyConfigsComponentConfigVariable struct {
 	//
 	// region
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API. Valid values:
+	// Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:
 	//
 	// - true: The parameter is sensitive.
 	//
@@ -669,7 +673,7 @@ type ListStackConfigsResponseBodyConfigsDeploymentConfigPublishOutput struct {
 	//
 	// project_name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The actual output value after the stack is deployed.
+	// The actual output value after the stack deployment is completed.
 	//
 	// example:
 	//
@@ -681,7 +685,7 @@ type ListStackConfigsResponseBodyConfigsDeploymentConfigPublishOutput struct {
 	//
 	// string
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The original definition of the output value. Currently, string or list(string) is supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
+	// The original definition of the output value. Currently, string and list(string) are supported. You can reference deployment outputs in the format of deployment.{DeploymentName}.{DeploymentOutputName}.
 	//
 	// example:
 	//

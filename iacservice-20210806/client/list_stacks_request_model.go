@@ -26,13 +26,13 @@ type iListStacksRequest interface {
 }
 
 type ListStacksRequest struct {
-	// The keyword used to perform a fuzzy search by stack name.
+	// The keyword used for fuzzy search by stack name.
 	//
 	// example:
 	//
 	// key
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The key ID.
+	// The KMS key ID.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListStacksRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. This parameter is empty if no more pages are available.
+	// The pagination token. This value is empty if there is no next page.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListStacksRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 200.
+	// The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 200.
 	//
 	// example:
 	//
@@ -68,25 +68,25 @@ type ListStacksRequest struct {
 	//
 	// |------|------|
 	//
-	// | Creating | Being created. |
+	// | Creating | Creating |
 	//
-	// | Created | Created. |
+	// | Created | Created |
 	//
-	// | Waiting | Waiting for deployment. |
+	// | Waiting | Waiting for deployment |
 	//
-	// | Deploying | Being deployed. |
+	// | Deploying | Deploying |
 	//
-	// | Deployed | Deployed. |
+	// | Deployed | Deployed |
 	//
-	// | Errored | Deployment failed. |
+	// | Errored | Deployment failed |
 	//
-	// | Deleting | Being deleted. |
+	// | Deleting | Deleting |
 	//
-	// | Deleted | Deleted. |
+	// | Deleted | Deleted |
 	//
-	// | DeleteFailed | Deletion failed. |
+	// | DeleteFailed | Deletion failed |
 	//
-	// | DetectTriggered | Drift detection triggered. |
+	// | DetectTriggered | Drift detection triggered successfully |
 	//
 	// example:
 	//

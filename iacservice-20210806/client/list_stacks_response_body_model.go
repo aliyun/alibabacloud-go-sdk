@@ -22,13 +22,13 @@ type iListStacksResponseBody interface {
 }
 
 type ListStacksResponseBody struct {
-	// The maximum number of results returned.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. This parameter is empty if no more pages are available.
+	// The pagination token. This value is empty if there is no next page.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ func (s *ListStacksResponseBody) Validate() error {
 }
 
 type ListStacksResponseBodyStacks struct {
-	// The creation time in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2025-05-07T02:21:28Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the stack.
+	// The stack description.
 	//
 	// example:
 	//
@@ -137,37 +137,37 @@ type ListStacksResponseBodyStacks struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The creation source. Valid values:
 	//
-	// - OSS: a template stored in Object Storage Service (OSS).
+	// - OSS: Templates from OSS.
 	//
-	// - IAC_SERVICE_MODULE: a template created in the automation service console.
+	// - IAC_SERVICE_MODULE: Templates created in the automation service desk.
 	//
 	// example:
 	//
 	// OSS
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The path value of the configuration source. The value cannot exceed 1000 characters.
+	// The path value of the configuration source, which cannot exceed 1,000 characters.
 	//
-	// - If the source is OSS, the value is in the format oss::<file link> and must be a zip file. Example: oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip
+	// - If the source is OSS, the value is oss::<file URL>. The file must be a ZIP file, such as oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip.
 	//
-	// - If the source is IAC_SERVICE_MODULE, the value is a template ID. Example: mod-xxxxx
+	// - If the source is IAC_SERVICE_MODULE, the value is <template ID>, such as mod-xxxxx.
 	//
 	// example:
 	//
 	// oss::https://terraform-pipeline.oss-eu-central-1.aliyuncs.com/code.zip
 	SourcePath *string `json:"sourcePath,omitempty" xml:"sourcePath,omitempty"`
-	// The description of the stack.
+	// The stack description.
 	//
 	// example:
 	//
 	// description of stack
 	StackDescription *string `json:"stackDescription,omitempty" xml:"stackDescription,omitempty"`
-	// The stack ID, which is the unique identifier generated after the stack is created.
+	// The unique identifier of the stack after it is created.
 	//
 	// example:
 	//
 	// stack-as1d4vld898ppnqxxxxxx
 	StackId *string `json:"stackId,omitempty" xml:"stackId,omitempty"`
-	// The stack name (deprecated). Use name instead.
+	// **[Deprecated]*	- The stack name. Use name instead.
 	//
 	// example:
 	//
@@ -179,23 +179,23 @@ type ListStacksResponseBodyStacks struct {
 	//
 	// |------|------|
 	//
-	// | Creating | Being created. |
+	// | Creating | Creating |
 	//
-	// | Created | Created. |
+	// | Created | Created |
 	//
-	// | Waiting | Waiting for deployment. |
+	// | Waiting | Waiting for deployment |
 	//
-	// | Deploying | Being deployed. |
+	// | Deploying | Deploying |
 	//
-	// | Deployed | Deployed. |
+	// | Deployed | Deployed |
 	//
-	// | Errored | Deployment failed. |
+	// | Errored | Deployment failed |
 	//
-	// | Deleting | Being deleted. |
+	// | Deleting | Deleting |
 	//
-	// | Deleted | Deleted. |
+	// | Deleted | Deleted |
 	//
-	// | DeleteFailed | Deletion failed. |
+	// | DeleteFailed | Deletion failed |
 	//
 	// example:
 	//

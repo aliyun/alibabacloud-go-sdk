@@ -119,7 +119,7 @@ func (s *ListJobsResponseBody) Validate() error {
 type ListJobsResponseBodyJobs struct {
 	// The job configuration.
 	Config *ListJobsResponseBodyJobsConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The time when the job was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+	// The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -135,11 +135,11 @@ type ListJobsResponseBodyJobs struct {
 	//
 	// example:
 	//
-	// 5m
+	// 300000
 	ElapsedTime *int64 `json:"elapsedTime,omitempty" xml:"elapsedTime,omitempty"`
 	// The execution type. Valid values:
 	//
-	// - Manual: Manual execution (default).
+	// - Manual: Manual execution. This is the default value.
 	//
 	// - Auto: Automatic execution.
 	//
@@ -147,7 +147,7 @@ type ListJobsResponseBodyJobs struct {
 	//
 	// Manual
 	ExecuteType *string `json:"executeType,omitempty" xml:"executeType,omitempty"`
-	// Indicates whether the assertion check passed.
+	// Specifies whether the assertion check is passed.
 	//
 	// example:
 	//
@@ -161,41 +161,45 @@ type ListJobsResponseBodyJobs struct {
 	JobId *string `json:"jobId,omitempty" xml:"jobId,omitempty"`
 	// The job status. Valid values:
 	//
-	// - Pending: The initial status after the job is created.
+	// - Pending: The initial state after the job is created.
 	//
-	// - PlanQueued: After the job is created, if no workflow is available, the job is queued.
+	// - PlanQueued: The job is queued and waiting because no workflow is available after creation.
 	//
 	// - Planning: The resource job is in the Plan execution phase.
 	//
-	// - ConfigProactiveInProgress: Compliance pre-check is in progress. The account must have the compliance pre-check feature enabled.
+	// - ConfigProactiveInProgress: The compliance pre-check is in progress. This requires the compliance pre-check feature to be enabled for the account.
 	//
-	// - ConfigProactiveSuccess: Compliance pre-check succeeded. The account must have the compliance pre-check feature enabled.
+	// - ConfigProactiveSuccess: The compliance pre-check is successful. This requires the compliance pre-check feature to be enabled for the account.
 	//
-	// - Planned: The resource job has completed Plan execution.
+	// - Planned: The resource job has completed the Plan execution.
 	//
-	// - PlannedAndFinished: After Plan execution is completed, no diff is found. This is a final status.
+	// - PlannedAndFinished: No differences are found after the Plan execution is completed. This is a final state.
 	//
-	// - Confirmed: The resource job is waiting for confirmation after Plan execution is completed.
+	// - Confirmed: The resource job is waiting for confirmation after the Plan execution is completed.
 	//
-	// - ApplyQueued: During job execution, if no workflow is available, the job is queued.
+	// - ApplyQueued: The job is queued and waiting because no workflow is available during execution.
 	//
 	// - Applying: The resource job is in the Apply execution phase.
 	//
-	// - Applied: The resource job has completed Apply execution. This is a final status.
+	// - Applied: The resource job has completed the Apply execution. This is a final state.
 	//
-	// - Errored: The job execution encountered an error. This is a final status.
+	// - Errored: An error occurred during job execution. This is a final state.
 	//
-	// - Canceled: The job execution was canceled. This is a final status.
+	// - Canceled: The job execution is canceled. This is a final state.
 	//
-	// - Discarded: The plan of the resource job was discarded. This is a final status.
+	// - Discarded: The plan of the resource job is discarded. This is a final state.
 	//
-	// - ConfigProactiveFailure: Compliance pre-check failed. The account must have the compliance pre-check feature enabled.
+	// - ConfigProactiveFailure: The compliance pre-check fails. This requires the compliance pre-check feature to be enabled for the account.
 	//
 	// example:
 	//
 	// Errored
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The status details.
+	//
+	// example:
+	//
+	// {"Planned":{"jobResult":"Plan: 1 to add, 0 to change, 0 to destroy.","timeStamps":"2022-06-13 17:11:34"}}
 	StatusDetail map[string]*JobsStatusDetailValue `json:"statusDetail,omitempty" xml:"statusDetail,omitempty"`
 	// The task ID.
 	//
@@ -328,7 +332,7 @@ func (s *ListJobsResponseBodyJobs) Validate() error {
 }
 
 type ListJobsResponseBodyJobsConfig struct {
-	// Indicates whether the job is a destroy job.
+	// Specifies whether the job is a destroy job.
 	//
 	// example:
 	//
@@ -346,7 +350,7 @@ type ListJobsResponseBodyJobsConfig struct {
 	//
 	// v4
 	ModuleVersion *string `json:"moduleVersion,omitempty" xml:"moduleVersion,omitempty"`
-	// The resource change content.
+	// The resource changes.
 	//
 	// example:
 	//

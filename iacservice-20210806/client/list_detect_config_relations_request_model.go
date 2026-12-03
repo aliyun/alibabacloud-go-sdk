@@ -18,21 +18,21 @@ type iListDetectConfigRelationsRequest interface {
 }
 
 type ListDetectConfigRelationsRequest struct {
-	// Drift detection configuration ID
+	// The ID of the drift detection configuration.
 	//
 	// example:
 	//
 	// dc-xxxx
 	DetectConfigId *string `json:"detectConfigId,omitempty" xml:"detectConfigId,omitempty"`
-	// Target ID to associate. StackId or TaskId
+	// The ID of the associated target. The value is a stack ID or a task ID.
 	//
 	// example:
 	//
 	// stack-xxxxx
 	TargetId *string `json:"targetId,omitempty" xml:"targetId,omitempty"`
-	// Type of the association target
+	// The type of the associated target. Valid values:
 	//
-	// - Task: orchestration Job
+	// - Task: orchestration task
 	//
 	// - Stack: resource stack
 	//

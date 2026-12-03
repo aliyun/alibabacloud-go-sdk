@@ -17,6 +17,10 @@ type iGetParameterSetResponseBody interface {
 
 type GetParameterSetResponseBody struct {
 	// The parameter set details.
+	//
+	// example:
+	//
+	// {\"relationList\": [], \"parameters\": [{\"type\": \"string\", \"name\": \"name\", \"value\": \"name2\"}], \"createTime\": \"2025-12-12T02:01:36Z\", \"parameterSetId\": \"pts-al121ol89j10unjl18d0ajt\", \"name\": \"FPbXlolxz\"}
 	ParameterSet *GetParameterSetResponseBodyParameterSet `json:"parameterSet,omitempty" xml:"parameterSet,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,19 +66,19 @@ func (s *GetParameterSetResponseBody) Validate() error {
 }
 
 type GetParameterSetResponseBodyParameterSet struct {
-	// The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+	// The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-01-30T02:14:16Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the parameter set.
+	// The parameter set description.
 	//
 	// example:
 	//
 	// This is parameterSet
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The name of the parameter set.
+	// The parameter set name.
 	//
 	// example:
 	//
@@ -86,9 +90,17 @@ type GetParameterSetResponseBodyParameterSet struct {
 	//
 	// pts-3b6cb9fa4751afff9c5e4e01624b9
 	ParameterSetId *string `json:"parameterSetId,omitempty" xml:"parameterSetId,omitempty"`
-	// The parameters in the parameter set.
+	// The parameter set content.
+	//
+	// example:
+	//
+	// []
 	Parameters []*GetParameterSetResponseBodyParameterSetParameters `json:"parameters,omitempty" xml:"parameters,omitempty" type:"Repeated"`
 	// The association relationships.
+	//
+	// example:
+	//
+	// []
 	RelationList []*GetParameterSetResponseBodyParameterSetRelationList `json:"relationList,omitempty" xml:"relationList,omitempty" type:"Repeated"`
 }
 
@@ -177,15 +189,25 @@ func (s *GetParameterSetResponseBodyParameterSet) Validate() error {
 }
 
 type GetParameterSetResponseBodyParameterSetParameters struct {
-	// The name of the parameter.
+	// The parameter description.
+	//
+	// example:
+	//
+	// Auto created by CAP deployment.
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The parameter name.
 	//
 	// example:
 	//
 	// region
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the parameter is secret. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+	// Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted format.
+	//
+	// example:
+	//
+	// true
 	Secret *bool `json:"secret,omitempty" xml:"secret,omitempty"`
-	// The parameter set status. Valid values:
+	// The parameter status. Valid values:
 	//
 	// - HAS_VALUE (default): A specific value is defined.
 	//
@@ -195,13 +217,13 @@ type GetParameterSetResponseBodyParameterSetParameters struct {
 	//
 	// HAS_VALUE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The type of the parameter (string/number/bool/map(string)/list(string)).
+	// The parameter type, such as string, number, bool, map(string), or list(string).
 	//
 	// example:
 	//
 	// string
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the parameter.
+	// The parameter value.
 	//
 	// example:
 	//
@@ -215,6 +237,10 @@ func (s GetParameterSetResponseBodyParameterSetParameters) String() string {
 
 func (s GetParameterSetResponseBodyParameterSetParameters) GoString() string {
 	return s.String()
+}
+
+func (s *GetParameterSetResponseBodyParameterSetParameters) GetDescription() *string {
+	return s.Description
 }
 
 func (s *GetParameterSetResponseBodyParameterSetParameters) GetName() *string {
@@ -235,6 +261,11 @@ func (s *GetParameterSetResponseBodyParameterSetParameters) GetType() *string {
 
 func (s *GetParameterSetResponseBodyParameterSetParameters) GetValue() interface{} {
 	return s.Value
+}
+
+func (s *GetParameterSetResponseBodyParameterSetParameters) SetDescription(v string) *GetParameterSetResponseBodyParameterSetParameters {
+	s.Description = &v
+	return s
 }
 
 func (s *GetParameterSetResponseBodyParameterSetParameters) SetName(v string) *GetParameterSetResponseBodyParameterSetParameters {
@@ -267,13 +298,13 @@ func (s *GetParameterSetResponseBodyParameterSetParameters) Validate() error {
 }
 
 type GetParameterSetResponseBodyParameterSetRelationList struct {
-	// The creation time in UTC, in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+	// The creation time, in UTC. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-04-24T22:58:50Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The resource ID. When the resource type is ModuleVersion, the ID is composed of <moduleId>-<moduleversion>, such as mod-34535345df123fr-v3.
+	// The resource ID. If the resource type is ModuleVersion, the ID is a combination of <moduleId> and <moduleversion> separated by a hyphen, such as mod-34535345df123fr-v3.
 	//
 	// example:
 	//
@@ -281,11 +312,11 @@ type GetParameterSetResponseBodyParameterSetRelationList struct {
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - Module: template.
+	// - Module: Template.
 	//
-	// - ModuleVersion: template version.
+	// - ModuleVersion: Template version.
 	//
-	// - Task: task.
+	// - Task: Node.
 	//
 	// example:
 	//

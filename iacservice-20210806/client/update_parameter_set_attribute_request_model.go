@@ -18,13 +18,13 @@ type iUpdateParameterSetAttributeRequest interface {
 }
 
 type UpdateParameterSetAttributeRequest struct {
-	// The description of the parameter set. Maximum length: 1024 characters.
+	// The description of the parameter set. The maximum length is 1,024 characters.
 	//
 	// example:
 	//
 	// This is parameterSet
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The name of the parameter set. Maximum length: 128 characters.
+	// The name of the parameter set. The maximum length is 128 characters.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,11 @@ type UpdateParameterSetAttributeRequest struct {
 	//
 	// demo
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The parameter list.
+	// The list of parameters.
+	//
+	// example:
+	//
+	// {"region":"cn-hangzhou","vpcId":"vpc-bp145sc90s26q0qbkfb6i","functionName":"filemgr-cn-hangzhou-063fd4aead","mountPointsServerAddr":"063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com"}
 	Parameters []*UpdateParameterSetAttributeRequestParameters `json:"parameters,omitempty" xml:"parameters,omitempty" type:"Repeated"`
 }
 
@@ -85,31 +89,37 @@ func (s *UpdateParameterSetAttributeRequest) Validate() error {
 }
 
 type UpdateParameterSetAttributeRequestParameters struct {
-	// The parameter name.
+	// The description of the parameter.
+	//
+	// example:
+	//
+	// workspace api monitor update test
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The name of the parameter.
 	//
 	// example:
 	//
 	// region
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and console displays, and are stored with encryption.
+	// Specifies whether the parameter is a secret parameter. Secret parameters are hidden in API responses and the console, and are stored in an encrypted manner.
 	Secret *bool `json:"secret,omitempty" xml:"secret,omitempty"`
-	// The parameter set status. Valid values:
+	// The status of the parameter. Valid values:
 	//
-	// HAS_VALUE (default): Defines a specific value.
+	// - HAS_VALUE: A specific value is defined. This is the default value.
 	//
-	// EXPLICIT_NULL: Explicitly set to null.
+	// - EXPLICIT_NULL: The value is explicitly set to null.
 	//
 	// example:
 	//
 	// HAS_VALUE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The parameter type (string/number/bool/map(string)/list(string)).
+	// The type of the parameter. Valid values: string, number, bool, map(string), and list(string).
 	//
 	// example:
 	//
 	// string
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The parameter value. Use JSON for complex types.
+	// The value of the parameter. For complex types, use a JSON string.
 	//
 	// example:
 	//
@@ -123,6 +133,10 @@ func (s UpdateParameterSetAttributeRequestParameters) String() string {
 
 func (s UpdateParameterSetAttributeRequestParameters) GoString() string {
 	return s.String()
+}
+
+func (s *UpdateParameterSetAttributeRequestParameters) GetDescription() *string {
+	return s.Description
 }
 
 func (s *UpdateParameterSetAttributeRequestParameters) GetName() *string {
@@ -143,6 +157,11 @@ func (s *UpdateParameterSetAttributeRequestParameters) GetType() *string {
 
 func (s *UpdateParameterSetAttributeRequestParameters) GetValue() *string {
 	return s.Value
+}
+
+func (s *UpdateParameterSetAttributeRequestParameters) SetDescription(v string) *UpdateParameterSetAttributeRequestParameters {
+	s.Description = &v
+	return s
 }
 
 func (s *UpdateParameterSetAttributeRequestParameters) SetName(v string) *UpdateParameterSetAttributeRequestParameters {

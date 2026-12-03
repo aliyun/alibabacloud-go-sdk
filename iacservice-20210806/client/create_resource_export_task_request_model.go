@@ -294,7 +294,7 @@ type CreateResourceExportTaskRequestIncludeRules struct {
 	//
 	// - RegionId: required. The region to which the resource belongs. Only one region is supported. Example: cn-chengdu.
 	//
-	// - \\<ResourceType>:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.
+	// - \<ResourceType>:Id: the resource ID. Example: ALIYUN::VPC::VPC:Id.
 	//
 	// - ResourceGroupId: the resource group ID. Example: rg-1234.
 	//

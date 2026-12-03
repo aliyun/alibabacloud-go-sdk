@@ -24,11 +24,11 @@ type ExecuteRegistryModuleRequest struct {
   // 
   // a65451293e64979ba7a4b573950217fe
   ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-  // The set of parameters used by the template.
+  // The parameter set used by the template.
   // 
   // example:
   // 
-  // {\\"region\\": \\"cn-hangzhou\\", \\"vpcId\\": \\"vpc-bp145sc90s26q0qbkfb6i\\", \\"functionName\\": \\"filemgr-cn-hangzhou-063fd4aead\\", \\"mountPointsServerAddr\\": \\"063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com\\"}
+  // {"region":"cn-hangzhou","vpcId":"vpc-bp145sc90s26q0qbkfb6i","functionName":"filemgr-cn-hangzhou-063fd4aead","mountPointsServerAddr":"063fd4aead-dex50.cn-hangzhou.nas.aliyuncs.com"}
   Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
 }
 

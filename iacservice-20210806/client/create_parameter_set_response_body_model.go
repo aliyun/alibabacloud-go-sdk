@@ -16,7 +16,7 @@ type iCreateParameterSetResponseBody interface {
 }
 
 type CreateParameterSetResponseBody struct {
-	// The parameter set ID.
+	// The ID of the parameter set.
 	//
 	// example:
 	//

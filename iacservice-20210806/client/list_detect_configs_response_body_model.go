@@ -22,27 +22,27 @@ type iListDetectConfigsResponseBody interface {
 }
 
 type ListDetectConfigsResponseBody struct {
-	// List of drift detection configurations
+	// The list of drift detection configurations.
 	DetectConfigs []*ListDetectConfigsResponseBodyDetectConfigs `json:"detectConfigs,omitempty" xml:"detectConfigs,omitempty" type:"Repeated"`
-	// Maximum number of records to retrieve in a single request.
+	// The maximum number of records to return at a time.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// Paging nextToken.
+	// The pagination token.
 	//
 	// example:
 	//
 	// 30BaZ9ekYWXJdqshYecA++coNg7qT1Zbm3RfLyFIZeY=
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
 	// 79284133-D4BA-56B3-954C-D538256F7EAA
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -117,49 +117,49 @@ func (s *ListDetectConfigsResponseBody) Validate() error {
 }
 
 type ListDetectConfigsResponseBodyDetectConfigs struct {
-	// List of alerting addresses
+	// The list of alert addresses.
 	AlarmConfigs []*ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs `json:"alarmConfigs,omitempty" xml:"alarmConfigs,omitempty" type:"Repeated"`
-	// Creation Time.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-04-10T02:30:04Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Cron expression (UTC+8). Required when the trigger type is Cron.
+	// The cron expression in UTC+8. This parameter is required when the trigger type is Cron.
 	//
 	// example:
 	//
 	// 0 0 0 ? 	- 1
 	CronExpression *string `json:"cronExpression,omitempty" xml:"cronExpression,omitempty"`
-	// Description.
+	// The description.
 	//
 	// example:
 	//
 	// this is a description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Drift detection configuration ID
+	// The ID of the drift detection configuration.
 	//
 	// example:
 	//
 	// dc-xxxx
 	DetectConfigId *string `json:"detectConfigId,omitempty" xml:"detectConfigId,omitempty"`
-	// Name of the drift detection configuration.
+	// The name of the drift detection configuration.
 	//
 	// example:
 	//
 	// test
 	DetectConfigName *string `json:"detectConfigName,omitempty" xml:"detectConfigName,omitempty"`
-	// Whether drift detection is enabled.
+	// Specifies whether scheduled detection is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Trigger type
+	// The trigger type. Valid values:
 	//
-	// - Manual: Execute manually
+	// - Manual: manual execution.
 	//
-	// - Cron: Trigger on schedule
+	// - Cron: scheduled trigger.
 	//
 	// example:
 	//
@@ -261,13 +261,13 @@ func (s *ListDetectConfigsResponseBodyDetectConfigs) Validate() error {
 }
 
 type ListDetectConfigsResponseBodyDetectConfigsAlarmConfigs struct {
-	// Alerting address.
+	// The alert address.
 	//
 	// example:
 	//
 	// https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
-	// Alerting method. Currently only `cms` is supported.
+	// The alert channel. Only `cms` is supported.
 	//
 	// example:
 	//

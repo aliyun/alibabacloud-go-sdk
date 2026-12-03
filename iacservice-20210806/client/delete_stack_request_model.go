@@ -14,7 +14,7 @@ type iDeleteStackRequest interface {
 }
 
 type DeleteStackRequest struct {
-	// Specifies whether to synchronously clean up the resources managed by the stack. Default value: false.
+	// Specifies whether to clean up the resources managed by the stack. Default value: false.
 	//
 	// example:
 	//

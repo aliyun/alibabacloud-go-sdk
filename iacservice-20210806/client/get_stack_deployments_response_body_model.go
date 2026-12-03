@@ -19,6 +19,10 @@ type iGetStackDeploymentsResponseBody interface {
 
 type GetStackDeploymentsResponseBody struct {
 	// The deployment results of the stack.
+	//
+	// example:
+	//
+	// []
 	Deployments []*GetStackDeploymentsResponseBodyDeployments `json:"deployments,omitempty" xml:"deployments,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -26,7 +30,7 @@ type GetStackDeploymentsResponseBody struct {
 	//
 	// BF72A6FB-B071-5F2E-A036-9D62545B962C
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -83,7 +87,29 @@ func (s *GetStackDeploymentsResponseBody) Validate() error {
 }
 
 type GetStackDeploymentsResponseBodyDeployments struct {
+	// The code source.
+	//
+	// example:
+	//
+	// IAC_MODULE
+	CodeSource *string `json:"codeSource,omitempty" xml:"codeSource,omitempty"`
+	// The code source path.
+	//
+	// example:
+	//
+	// iacservice:mod-xx
+	CodeSourcePath *string `json:"codeSourcePath,omitempty" xml:"codeSourcePath,omitempty"`
+	// The code version.
+	//
+	// example:
+	//
+	// v1
+	CodeVersion *string `json:"codeVersion,omitempty" xml:"codeVersion,omitempty"`
 	// The configuration items.
+	//
+	// example:
+	//
+	// {}
 	Config *GetStackDeploymentsResponseBodyDeploymentsConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
 	// The configuration version, such as v1. The initial value is v1. The version number increments each time the stack is updated or refreshed and the configuration changes.
 	//
@@ -97,7 +123,7 @@ type GetStackDeploymentsResponseBodyDeployments struct {
 	//
 	// 2026-04-01T12:10:18Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The name of the deployment.
+	// The deployment name.
 	//
 	// example:
 	//
@@ -123,19 +149,19 @@ type GetStackDeploymentsResponseBodyDeployments struct {
 	ElapsedTime *int64 `json:"elapsedTime,omitempty" xml:"elapsedTime,omitempty"`
 	// The execution type. Valid values:
 	//
-	// - Manual: manual execution. This is the default value.
+	// - Manual: Manual execution. This is the default value.
 	//
-	// - Auto: automatic execution.
+	// - Auto: Automatic execution.
 	//
 	// example:
 	//
 	// Manual
 	ExecuteType *string `json:"executeType,omitempty" xml:"executeType,omitempty"`
-	// The cause of the failure.
+	// The cause of failure.
 	//
 	// example:
 	//
-	// \\n Error: Invalid value for input variable\\n \\n   on main.tf line 17, in module \\"alb\\":\\n   17:   log_project           = var.log_project.project_name\\n \\n The given value is not suitable for module.alb.var.log_project declared at\\n modules/alb/main.tf:34,1-23: string required.\\n╵\\n
+	// \n Error: Invalid value for input variable\n \n   on main.tf line 17, in module \"alb\":\n   17:   log_project           = var.log_project.project_name\n \n The given value is not suitable for module.alb.var.log_project declared at\n modules/alb/main.tf:34,1-23: string required.\n╵\n
 	FailedReason *string `json:"failedReason,omitempty" xml:"failedReason,omitempty"`
 	// The job ID.
 	//
@@ -150,62 +176,74 @@ type GetStackDeploymentsResponseBodyDeployments struct {
 	// 1234567890123456/default/task/task-al1qqm8wpxb0ezntwsqwcz
 	LogOutputPath *string `json:"logOutputPath,omitempty" xml:"logOutputPath,omitempty"`
 	// The outputs.
+	//
+	// example:
+	//
+	// []
 	Outputs []*GetStackDeploymentsResponseBodyDeploymentsOutputs `json:"outputs,omitempty" xml:"outputs,omitempty" type:"Repeated"`
 	// The content of the parameter set.
+	//
+	// example:
+	//
+	// {\"region\": \"cn-hangzhou\", \"vpcId\": \"vpc-bp1loh2jw0gplg8li2ezn\", \"functionName\": \"filemgr-cn-hangzhou-080564b131\", \"mountPointsServerAddr\": \"080564b131-jkc81.cn-hangzhou.nas.aliyuncs.com\"}
 	Parameters []*GetStackDeploymentsResponseBodyDeploymentsParameters `json:"parameters,omitempty" xml:"parameters,omitempty" type:"Repeated"`
 	// The output results of the state file.
+	//
+	// example:
+	//
+	// []
 	PlanOutputs []*GetStackDeploymentsResponseBodyDeploymentsPlanOutputs `json:"planOutputs,omitempty" xml:"planOutputs,omitempty" type:"Repeated"`
-	// The deployment status. Valid values:
+	// The deployment status.
 	//
 	// | Name | Description |
 	//
 	// |------|------|
 	//
-	// | Pending | The initial status after the deployment is created. |
+	// | Pending | The initial state after the deployment is created. |
 	//
-	// | PriorityQueued | The deployment is queued with priority. |
+	// | PriorityQueued | Queued with priority. |
 	//
-	// | PlanQueued | The deployment is queued and waiting for an available workflow after it is created. |
+	// | PlanQueued | The deployment is queued and waiting because no workflow is available after creation. |
 	//
-	// | ApplyQueued | The deployment is queued and waiting for an available workflow during execution. |
+	// | ApplyQueued | The deployment is queued and waiting because no workflow is available during execution. |
 	//
-	// | Planning | The deployment is in the plan phase. |
+	// | Planning | The deployment is in the Plan phase. |
 	//
-	// | Planned | The deployment has completed the plan phase. |
+	// | Planned | The deployment has completed the Plan phase. |
 	//
-	// | ConfigProactiveInProgress | The compliance precheck is in progress. |
+	// | ConfigProactiveInProgress | The compliance pre-check is in progress. |
 	//
-	// | ConfigProactiveSuccess | The compliance precheck is successful. |
+	// | ConfigProactiveSuccess | The compliance pre-check succeeded. |
 	//
 	// | DetectInProgress | Drift detection is in progress. |
 	//
-	// | ImportQueued | The deployment is queued and waiting for an available workflow during the import phase. |
+	// | ImportQueued | The deployment is queued and waiting because no workflow is available during import. |
 	//
-	// | Importing | The deployment is in the import phase. |
+	// | Importing | The deployment is in the Import phase. |
 	//
-	// | Imported | The deployment has completed the import phase. |
+	// | Imported | The deployment has completed the Import phase. |
 	//
-	// | StateQueued | The deployment is queued and waiting for an available workflow during the state command execution. |
+	// | StateQueued | The deployment is queued and waiting because no workflow is available during state command execution. |
 	//
 	// | Stating | The deployment is executing the state command. |
 	//
 	// | Stated | The deployment has completed the execution of the state command. |
 	//
-	// | Confirmed | The deployment is confirmed after the plan phase. |
+	// | Confirmed | The deployment is confirmed after the Plan phase. |
 	//
-	// | PlannedAndFinished | The deployment is in the final state because no differences are found after the plan phase. |
+	// | PlannedAndFinished | The deployment reaches the final state after the Plan phase because no differences are found. |
 	//
-	// | Applying | The deployment is in the apply phase. |
+	// | Applying | The deployment is in the Apply phase. |
 	//
-	// | Applied | The deployment has completed the apply phase. |
+	// | Applied | The deployment has completed the Apply phase. |
 	//
 	// | Discarded | The deployment is discarded and enters the final state. |
 	//
-	// | Errored | An error occurred during the deployment execution, and the deployment enters the final state. |
+	// | Errored | An error occurred during the execution of the deployment, and it enters the final state. |
 	//
-	// | ConfigProactiveFailure | The compliance precheck failed. |
+	// | ConfigProactiveFailure | The compliance pre-check failed. |
 	//
-	// | Canceled | The deployment execution is canceled, and the deployment enters the final state. |
+	// | Canceled | The execution of the deployment is canceled, and it enters the final state. |
 	//
 	// example:
 	//
@@ -225,6 +263,18 @@ func (s GetStackDeploymentsResponseBodyDeployments) String() string {
 
 func (s GetStackDeploymentsResponseBodyDeployments) GoString() string {
 	return s.String()
+}
+
+func (s *GetStackDeploymentsResponseBodyDeployments) GetCodeSource() *string {
+	return s.CodeSource
+}
+
+func (s *GetStackDeploymentsResponseBodyDeployments) GetCodeSourcePath() *string {
+	return s.CodeSourcePath
+}
+
+func (s *GetStackDeploymentsResponseBodyDeployments) GetCodeVersion() *string {
+	return s.CodeVersion
 }
 
 func (s *GetStackDeploymentsResponseBodyDeployments) GetConfig() *GetStackDeploymentsResponseBodyDeploymentsConfig {
@@ -289,6 +339,21 @@ func (s *GetStackDeploymentsResponseBodyDeployments) GetStatus() *string {
 
 func (s *GetStackDeploymentsResponseBodyDeployments) GetTaskId() *string {
 	return s.TaskId
+}
+
+func (s *GetStackDeploymentsResponseBodyDeployments) SetCodeSource(v string) *GetStackDeploymentsResponseBodyDeployments {
+	s.CodeSource = &v
+	return s
+}
+
+func (s *GetStackDeploymentsResponseBodyDeployments) SetCodeSourcePath(v string) *GetStackDeploymentsResponseBodyDeployments {
+	s.CodeSourcePath = &v
+	return s
+}
+
+func (s *GetStackDeploymentsResponseBodyDeployments) SetCodeVersion(v string) *GetStackDeploymentsResponseBodyDeployments {
+	s.CodeVersion = &v
+	return s
 }
 
 func (s *GetStackDeploymentsResponseBodyDeployments) SetConfig(v *GetStackDeploymentsResponseBodyDeploymentsConfig) *GetStackDeploymentsResponseBodyDeployments {
@@ -408,13 +473,13 @@ func (s *GetStackDeploymentsResponseBodyDeployments) Validate() error {
 }
 
 type GetStackDeploymentsResponseBodyDeploymentsConfig struct {
-	// Specifies whether to automatically execute the task. Default value: **false**. Valid values: **false**: no. **true**: yes.
+	// Specifies whether to automatically execute the task. Default value: false. Valid values: - **false**: No. - **true**: Yes.
 	//
 	// example:
 	//
 	// false
 	AutoApply *bool `json:"autoApply,omitempty" xml:"autoApply,omitempty"`
-	// Specifies whether the job is a destroy job.
+	// Specifies whether the job is a destruction job.
 	//
 	// example:
 	//
@@ -459,7 +524,7 @@ type GetStackDeploymentsResponseBodyDeploymentsOutputs struct {
 	//
 	// The name of the SLS log project
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The expression. You can reference component outputs in the format of component.{Component name}.{Component output name}.
+	// The expression. You can reference component outputs in the format of component.{component name}.{component output name}.
 	//
 	// example:
 	//
@@ -561,11 +626,15 @@ type GetStackDeploymentsResponseBodyDeploymentsParameters struct {
 	//
 	// region
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the parameter is a sensitive parameter. The values of sensitive parameters are invisible in both the console and API responses. Valid values:
+	// Specifies whether the parameter is sensitive. The values of sensitive parameters are invisible in both the console and API calls. Valid values:
 	//
-	// - true: The parameter is a sensitive parameter.
+	// - true: Sensitive value.
 	//
-	// - false: The parameter is not a sensitive parameter.
+	// - false: Non-sensitive value.
+	//
+	// example:
+	//
+	// true
 	Sensitive *bool `json:"sensitive,omitempty" xml:"sensitive,omitempty"`
 	// The parameter type.
 	//
@@ -656,15 +725,23 @@ type GetStackDeploymentsResponseBodyDeploymentsPlanOutputs struct {
 	//
 	// - read: All resource changes in the component are reads.
 	//
-	// - update: The resource changes in the component include two or more change types, such as creations, deletions, or reads.
+	// - update: The resource changes in the component include two or more change types among creation, deletion, and read.
 	//
 	// example:
 	//
 	// update
 	ModuleAction *string `json:"moduleAction,omitempty" xml:"moduleAction,omitempty"`
 	// The number of resources to be created, updated, and destroyed in this deployment.
+	//
+	// example:
+	//
+	// {}
 	ModuleActionDetail *GetStackDeploymentsResponseBodyDeploymentsPlanOutputsModuleActionDetail `json:"moduleActionDetail,omitempty" xml:"moduleActionDetail,omitempty" type:"Struct"`
 	// The resource change information.
+	//
+	// example:
+	//
+	// []
 	ResourceChanges []*GetStackDeploymentsResponseBodyDeploymentsPlanOutputsResourceChanges `json:"resourceChanges,omitempty" xml:"resourceChanges,omitempty" type:"Repeated"`
 	// The component name of the stack.
 	//
@@ -801,9 +878,13 @@ type GetStackDeploymentsResponseBodyDeploymentsPlanOutputsResourceChanges struct
 	//
 	// example:
 	//
-	// ~ resource \\"alicloud_log_store\\" \\"default\\" {\\n        id                    = \\"alb-log-project-v1-ph-xxxxx:alb-log-store-ph\\"\\n      ~ max_split_shard_count = 64 -> 32\\n        name                  = \\"alb-log-store-ph\\"\\n\\n        # (13 unchanged attributes hidden)\\n    }
+	// ~ resource \"alicloud_log_store\" \"default\" {\n        id                    = \"alb-log-project-v1-ph-xxxxx:alb-log-store-ph\"\n      ~ max_split_shard_count = 64 -> 32\n        name                  = \"alb-log-store-ph\"\n\n        # (13 unchanged attributes hidden)\n    }
 	Change *string `json:"change,omitempty" xml:"change,omitempty"`
 	// The types of specific resource change actions included in this resource change.
+	//
+	// example:
+	//
+	// update
 	ResourceActions []*string `json:"resourceActions,omitempty" xml:"resourceActions,omitempty" type:"Repeated"`
 	// The unique identifier of the resource.
 	//

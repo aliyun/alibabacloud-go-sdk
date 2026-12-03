@@ -26,9 +26,9 @@ type iCreateDetectConfigRequest interface {
 }
 
 type CreateDetectConfigRequest struct {
-	// List of alerting addresses
+	// The list of alert addresses.
 	AlarmConfigs []*CreateDetectConfigRequestAlarmConfigs `json:"alarmConfigs,omitempty" xml:"alarmConfigs,omitempty" type:"Repeated"`
-	// Idempotence token, format: `[0-9a-zA-Z-]{1,64}`. It is recommended to use a UUID.
+	// The idempotency token. Format: `[0-9a-zA-Z-]{1,64}`. Use a UUID.
 	//
 	// This parameter is required.
 	//
@@ -36,19 +36,19 @@ type CreateDetectConfigRequest struct {
 	//
 	// a65451293e64979ba7a4b573950217fe
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// Cron expression (UTC+8). Required when trigger type is `Cron`.
+	// The cron expression (UTC+8). Required when the trigger type is Cron.
 	//
 	// example:
 	//
 	// 0 0 0 ? 	- 1
 	CronExpression *string `json:"cronExpression,omitempty" xml:"cronExpression,omitempty"`
-	// Description, up to 256 characters in length.
+	// The description. The value cannot exceed 256 characters in length.
 	//
 	// example:
 	//
 	// example
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Detection configuration Name
+	// The name of the detection configuration.
 	//
 	// This parameter is required.
 	//
@@ -56,13 +56,13 @@ type CreateDetectConfigRequest struct {
 	//
 	// test
 	DetectConfigName *string `json:"detectConfigName,omitempty" xml:"detectConfigName,omitempty"`
-	// Whether the Detection feature is Enabled. The default value is `true`.
+	// Specifies whether to enable the detection feature. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Trigger type
+	// The trigger type. Valid values:
 	//
-	// - Manual: Execute manually
+	// - Manual: manual execution
 	//
-	// - Cron: Trigger on a schedule
+	// - Cron: scheduled trigger
 	//
 	// example:
 	//
@@ -155,13 +155,13 @@ func (s *CreateDetectConfigRequest) Validate() error {
 }
 
 type CreateDetectConfigRequestAlarmConfigs struct {
-	// Alerting address.
+	// The alert address.
 	//
 	// example:
 	//
 	// https://metrichub-cms-cn-hangzhou.aliyuncs.com/event/notify?xxxxx
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
-	// Alerting method. Currently only `cms` is supported.
+	// The alert channel. Only cms is supported.
 	//
 	// example:
 	//
