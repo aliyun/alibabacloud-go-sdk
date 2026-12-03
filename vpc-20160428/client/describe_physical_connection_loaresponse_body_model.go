@@ -68,13 +68,13 @@ type DescribePhysicalConnectionLOAResponseBodyPhysicalConnectionLOAType struct {
 	//
 	// company
 	CompanyLocalizedName *string `json:"CompanyLocalizedName,omitempty" xml:"CompanyLocalizedName,omitempty"`
-	// The name of the organization that requires the Express Connect circuit deployment.
+	// The name of the enterprise that requires the Express Connect circuit.
 	//
 	// example:
 	//
 	// test1234
 	CompanyName *string `json:"CompanyName,omitempty" xml:"CompanyName,omitempty"`
-	// The time when the construction starts. The time is in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+	// The time when the construction team enters the site. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type DescribePhysicalConnectionLOAResponseBodyPhysicalConnectionLOAType struct {
 	//
 	// aaa111
 	LineCode *string `json:"LineCode,omitempty" xml:"LineCode,omitempty"`
-	// The cable label in the data center building.
+	// The cable label in the data center.
 	//
 	// example:
 	//
@@ -110,15 +110,15 @@ type DescribePhysicalConnectionLOAResponseBodyPhysicalConnectionLOAType struct {
 	//
 	// 1388888****
 	LineSPContactInfo *string `json:"LineSPContactInfo,omitempty" xml:"LineSPContactInfo,omitempty"`
-	// The telecommunications service provider. Valid values:
+	// The carrier. Valid values:
 	//
-	// - **中国电信**
+	// - **China Telecom**.
 	//
-	// - **中国联通**
+	// - **China Unicom**.
 	//
-	// - **中国移动**
+	// - **China Mobile**.
 	//
-	// - **中国其他**
+	// - **Other carriers in China**.
 	//
 	// example:
 	//
@@ -145,7 +145,7 @@ type DescribePhysicalConnectionLOAResponseBodyPhysicalConnectionLOAType struct {
 	// http://******
 	LoaUrl *string                                                                   `json:"LoaUrl,omitempty" xml:"LoaUrl,omitempty"`
 	PMInfo *DescribePhysicalConnectionLOAResponseBodyPhysicalConnectionLOATypePMInfo `json:"PMInfo,omitempty" xml:"PMInfo,omitempty" type:"Struct"`
-	// The construction company.
+	// The construction company that enters the site.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type DescribePhysicalConnectionLOAResponseBodyPhysicalConnectionLOAType struct {
 	SI *string `json:"SI,omitempty" xml:"SI,omitempty"`
 	// The status of the LOA. Valid values:
 	//
-	// - **Applying**: The LOA application is being processed.
+	// - **Applying**: The LOA application is in progress.
 	//
 	// - **Accept**: The LOA application is approved.
 	//
@@ -161,9 +161,9 @@ type DescribePhysicalConnectionLOAResponseBodyPhysicalConnectionLOAType struct {
 	//
 	// - **Rejected**: The LOA application is rejected.
 	//
-	// - **Completing**: The circuit is under construction.
+	// - **Completing**: The Express Connect circuit is under construction.
 	//
-	// - **Complete**: The circuit construction is complete.
+	// - **Complete**: The construction of the Express Connect circuit is completed.
 	//
 	// - **Deleted**: The LOA is deleted.
 	//

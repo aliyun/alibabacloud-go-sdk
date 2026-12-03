@@ -17,6 +17,8 @@ type iDescribeVSwitchAttributesResponseBody interface {
 	GetCreationTime() *string
 	SetDescription(v string) *DescribeVSwitchAttributesResponseBody
 	GetDescription() *string
+	SetEnableDns64(v bool) *DescribeVSwitchAttributesResponseBody
+	GetEnableDns64() *bool
 	SetEnabledIpv6(v bool) *DescribeVSwitchAttributesResponseBody
 	GetEnabledIpv6() *bool
 	SetIpv6CidrBlock(v string) *DescribeVSwitchAttributesResponseBody
@@ -76,7 +78,17 @@ type DescribeVSwitchAttributesResponseBody struct {
 	//
 	// abc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether the IPv6 CIDR block is enabled and configured for the vSwitch. Valid values:
+	// Specifies whether DNS64 is enabled for the vSwitch. Valid values:
+	//
+	// - **true**: DNS64 is enabled.
+	//
+	// - **false**: DNS64 is disabled.
+	//
+	// example:
+	//
+	// false
+	EnableDns64 *bool `json:"EnableDns64,omitempty" xml:"EnableDns64,omitempty"`
+	// Specifies whether the IPv6 CIDR block feature is enabled and configured for the vSwitch. Valid values:
 	//
 	// - **true**: Enabled.
 	//
@@ -92,7 +104,7 @@ type DescribeVSwitchAttributesResponseBody struct {
 	//
 	// 2408:XXXX:3c5:44e::/64
 	Ipv6CidrBlock *string `json:"Ipv6CidrBlock,omitempty" xml:"Ipv6CidrBlock,omitempty"`
-	// Indicates whether the vSwitch is an IPv6 single-stack vSwitch. Valid values:
+	// Specifies whether the vSwitch is an IPv6 single-stack vSwitch. Valid values:
 	//
 	// - true: The vSwitch is an IPv6 single-stack vSwitch.
 	//
@@ -118,9 +130,9 @@ type DescribeVSwitchAttributesResponseBody struct {
 	//
 	// 1
 	NetworkAclId *string `json:"NetworkAclId,omitempty" xml:"NetworkAclId,omitempty"`
-	// The Alibaba Cloud account ID of the resource owner.
+	// The Alibaba Cloud account ID of the resource ownership.
 	//
-	// 	Notice: This value is of the Long type and may cause precision loss in some programming languages. Use it with caution.
+	// 	Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
 	//
 	// example:
 	//
@@ -140,13 +152,13 @@ type DescribeVSwitchAttributesResponseBody struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The route table information of the vSwitch.
 	RouteTable *DescribeVSwitchAttributesResponseBodyRouteTable `json:"RouteTable,omitempty" xml:"RouteTable,omitempty" type:"Struct"`
-	// The share type of the vSwitch.
+	// The sharing type of the vSwitch.
 	//
-	// - If the value is empty, the vSwitch is a standard vSwitch.
+	// - If the value is empty, the vSwitch is a regular vSwitch.
 	//
-	// - If the value is **Shared**, the vSwitch is a shared vSwitch.
+	// - **Shared**: The vSwitch is a shared vSwitch.
 	//
-	// - If the value is **Sharing**, the vSwitch is being shared.
+	// - **Sharing**: The vSwitch is being shared with other users.
 	//
 	// example:
 	//
@@ -154,9 +166,9 @@ type DescribeVSwitchAttributesResponseBody struct {
 	ShareType *string `json:"ShareType,omitempty" xml:"ShareType,omitempty"`
 	// The status of the vSwitch. Valid values:
 	//
-	// - **Pending**: Configuring.
+	// - **Pending**: The vSwitch is being configured.
 	//
-	// - **Available**: Available.
+	// - **Available**: The vSwitch is available.
 	//
 	// example:
 	//
@@ -211,6 +223,10 @@ func (s *DescribeVSwitchAttributesResponseBody) GetCreationTime() *string {
 
 func (s *DescribeVSwitchAttributesResponseBody) GetDescription() *string {
 	return s.Description
+}
+
+func (s *DescribeVSwitchAttributesResponseBody) GetEnableDns64() *bool {
+	return s.EnableDns64
 }
 
 func (s *DescribeVSwitchAttributesResponseBody) GetEnabledIpv6() *bool {
@@ -294,6 +310,11 @@ func (s *DescribeVSwitchAttributesResponseBody) SetCreationTime(v string) *Descr
 
 func (s *DescribeVSwitchAttributesResponseBody) SetDescription(v string) *DescribeVSwitchAttributesResponseBody {
 	s.Description = &v
+	return s
+}
+
+func (s *DescribeVSwitchAttributesResponseBody) SetEnableDns64(v bool) *DescribeVSwitchAttributesResponseBody {
+	s.EnableDns64 = &v
 	return s
 }
 
@@ -400,9 +421,9 @@ type DescribeVSwitchAttributesResponseBodyRouteTable struct {
 	RouteTableId *string `json:"RouteTableId,omitempty" xml:"RouteTableId,omitempty"`
 	// The type of the route table. Valid values:
 	//
-	// - **System**: System route table.
+	// - **System**: system route table.
 	//
-	// - **Custom**: Custom route table.
+	// - **Custom**: custom route table.
 	//
 	// example:
 	//

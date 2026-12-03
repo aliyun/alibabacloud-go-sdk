@@ -231,10 +231,6 @@ type DescribeExpressConnectTrafficQosQueueResponseBodyQueueListRuleList struct {
 	// The destination IP address IPv4 CIDR block for traffic matching in the QoS rule.
 	//
 	// > You cannot specify this parameter together with **SrcIPv6Cidr*	- or **DstIPv6Cidr**.
-	//
-	// example:
-	//
-	// ``1.1.**.**``/24
 	DstCidr *string `json:"DstCidr,omitempty" xml:"DstCidr,omitempty"`
 	// The destination IP address IPv6 CIDR block for traffic matching in the QoS rule.
 	//
@@ -375,10 +371,6 @@ type DescribeExpressConnectTrafficQosQueueResponseBodyQueueListRuleList struct {
 	// The source IPv4 CIDR block for traffic matching in the QoS rule.
 	//
 	// > You cannot specify this parameter together with **SrcIPv6Cidr*	- or **DstIPv6Cidr**.
-	//
-	// example:
-	//
-	// ``1.1.**.**``/24
 	SrcCidr *string `json:"SrcCidr,omitempty" xml:"SrcCidr,omitempty"`
 	// The source IPv6 CIDR block for traffic matching in the QoS rule.
 	//

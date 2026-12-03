@@ -26,7 +26,7 @@ type iModifyNatGatewayCapacityReservationResponseBody interface {
 type ModifyNatGatewayCapacityReservationResponseBody struct {
 	// The status of the resource reservation.
 	CapacityReservationStatus *ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus `json:"CapacityReservationStatus,omitempty" xml:"CapacityReservationStatus,omitempty" type:"Struct"`
-	// The remaining number of times that you can downgrade or cancel the resource reservation.
+	// The remaining number of times that you can downgrade the configuration or cancel the resource reservation.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ func (s *ModifyNatGatewayCapacityReservationResponseBody) Validate() error {
 }
 
 type ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus struct {
-	// The reason for the processing failure.
+	// The reason for the failure.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatus st
 	//
 	// - pending: The reservation is in progress.
 	//
-	// - provisioned: The reservation is completed.
+	// - provisioned: The resource is reserved.
 	//
 	// - failed: The reservation failed.
 	//
@@ -187,7 +187,7 @@ func (s *ModifyNatGatewayCapacityReservationResponseBodyCapacityReservationStatu
 }
 
 type ModifyNatGatewayCapacityReservationResponseBodyNatGatewayCapacity struct {
-	// The number of LCUs reserved per hour.
+	// The number of load balancer capacity units (LCUs) reserved per hour.
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type ModifyNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues 
 	//
 	// 100000
 	Cps *int32 `json:"Cps,omitempty" xml:"Cps,omitempty"`
-	// The number of packets per second.
+	// The number of packets. Unit: PPS.
 	//
 	// example:
 	//

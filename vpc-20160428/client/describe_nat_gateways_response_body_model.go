@@ -41,7 +41,7 @@ type DescribeNatGatewaysResponseBody struct {
 	//
 	// 4EC47282-1B74-4534-BD0E-403F3EE64CAF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of NAT gateways queried.
+	// The total number of NAT gateways returned.
 	//
 	// example:
 	//
@@ -167,6 +167,7 @@ type DescribeNatGatewaysResponseBodyNatGatewaysNatGateway struct {
 	InternetChargeType        *string                                                                    `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
 	IpLists                   *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpLists               `json:"IpLists,omitempty" xml:"IpLists,omitempty" type:"Struct"`
 	IpPrefixList              *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpPrefixList          `json:"IpPrefixList,omitempty" xml:"IpPrefixList,omitempty" type:"Struct"`
+	Ipv6Config                *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config            `json:"Ipv6Config,omitempty" xml:"Ipv6Config,omitempty" type:"Struct"`
 	Name                      *string                                                                    `json:"Name,omitempty" xml:"Name,omitempty"`
 	NatGatewayId              *string                                                                    `json:"NatGatewayId,omitempty" xml:"NatGatewayId,omitempty"`
 	NatGatewayPrivateInfo     *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo `json:"NatGatewayPrivateInfo,omitempty" xml:"NatGatewayPrivateInfo,omitempty" type:"Struct"`
@@ -262,6 +263,10 @@ func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) GetIpLists() *Des
 
 func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) GetIpPrefixList() *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpPrefixList {
 	return s.IpPrefixList
+}
+
+func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) GetIpv6Config() *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config {
+	return s.Ipv6Config
 }
 
 func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) GetName() *string {
@@ -414,6 +419,11 @@ func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) SetIpPrefixList(v
 	return s
 }
 
+func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) SetIpv6Config(v *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config) *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway {
+	s.Ipv6Config = v
+	return s
+}
+
 func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) SetName(v string) *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway {
 	s.Name = &v
 	return s
@@ -512,6 +522,11 @@ func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGateway) Validate() error 
 	}
 	if s.IpPrefixList != nil {
 		if err := s.IpPrefixList.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Ipv6Config != nil {
+		if err := s.Ipv6Config.Validate(); err != nil {
 			return err
 		}
 	}
@@ -776,6 +791,31 @@ func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpPrefixListIpPrefi
 	return dara.Validate(s)
 }
 
+type DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config struct {
+	Ipv6Enabled *bool `json:"Ipv6Enabled,omitempty" xml:"Ipv6Enabled,omitempty"`
+}
+
+func (s DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config) GetIpv6Enabled() *bool {
+	return s.Ipv6Enabled
+}
+
+func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config) SetIpv6Enabled(v bool) *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config {
+	s.Ipv6Enabled = &v
+	return s
+}
+
+func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayIpv6Config) Validate() error {
+	return dara.Validate(s)
+}
+
 type DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo struct {
 	EniInstanceId           *string `json:"EniInstanceId,omitempty" xml:"EniInstanceId,omitempty"`
 	EniType                 *string `json:"EniType,omitempty" xml:"EniType,omitempty"`
@@ -784,6 +824,7 @@ type DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo s
 	MaxSessionEstablishRate *int32  `json:"MaxSessionEstablishRate,omitempty" xml:"MaxSessionEstablishRate,omitempty"`
 	MaxSessionQuota         *int32  `json:"MaxSessionQuota,omitempty" xml:"MaxSessionQuota,omitempty"`
 	PrivateIpAddress        *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
+	PrivateIpv6Address      *string `json:"PrivateIpv6Address,omitempty" xml:"PrivateIpv6Address,omitempty"`
 	VswitchId               *string `json:"VswitchId,omitempty" xml:"VswitchId,omitempty"`
 }
 
@@ -823,6 +864,10 @@ func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateIn
 	return s.PrivateIpAddress
 }
 
+func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo) GetPrivateIpv6Address() *string {
+	return s.PrivateIpv6Address
+}
+
 func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo) GetVswitchId() *string {
 	return s.VswitchId
 }
@@ -859,6 +904,11 @@ func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateIn
 
 func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo) SetPrivateIpAddress(v string) *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo {
 	s.PrivateIpAddress = &v
+	return s
+}
+
+func (s *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo) SetPrivateIpv6Address(v string) *DescribeNatGatewaysResponseBodyNatGatewaysNatGatewayNatGatewayPrivateInfo {
+	s.PrivateIpv6Address = &v
 	return s
 }
 

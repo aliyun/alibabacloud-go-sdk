@@ -13,6 +13,10 @@ type iCreateRouteTargetGroupRequest interface {
 	GetClientToken() *string
 	SetConfigMode(v string) *CreateRouteTargetGroupRequest
 	GetConfigMode() *string
+	SetDryRun(v bool) *CreateRouteTargetGroupRequest
+	GetDryRun() *bool
+	SetIpVersion(v string) *CreateRouteTargetGroupRequest
+	GetIpVersion() *string
 	SetRegionId(v string) *CreateRouteTargetGroupRequest
 	GetRegionId() *string
 	SetResourceGroupId(v string) *CreateRouteTargetGroupRequest
@@ -30,7 +34,7 @@ type iCreateRouteTargetGroupRequest interface {
 }
 
 type CreateRouteTargetGroupRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters. If you do not specify this parameter, the system automatically uses the RequestId value as the ClientToken value. The RequestId value is different for each API request.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can only contain ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
 	//
 	// example:
 	//
@@ -38,7 +42,7 @@ type CreateRouteTargetGroupRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The configuration mode of the route target group. Valid values:
 	//
-	// - **Active-Standby**: active/standby mode.
+	// - **Active-Standby**: Active/standby mode.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +50,15 @@ type CreateRouteTargetGroupRequest struct {
 	//
 	// Active-Standby
 	ConfigMode *string `json:"ConfigMode,omitempty" xml:"ConfigMode,omitempty"`
-	// The region ID of the route target group. You can call the DescribeRegions operation to query the most recent region list.
+	// Specifies whether to perform a dry run without executing the operation.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The IP version.
+	//
+	// example:
+	//
+	// IPv4
+	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
+	// The region ID of the route target group. You can call the DescribeRegions operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +66,7 @@ type CreateRouteTargetGroupRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// For more information about resource groups, see [What is a resource group?](https://help.aliyun.com/document_detail/2381067.html).
 	//
@@ -62,7 +74,9 @@ type CreateRouteTargetGroupRequest struct {
 	//
 	// rg-acfmxazffggds****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The description of the route target group. The description must be 1 to 256 characters in length and cannot start with http:// or https://.
+	// The description of the route target group.
+	//
+	// The description must be 1 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -78,11 +92,11 @@ type CreateRouteTargetGroupRequest struct {
 	RouteTargetGroupName *string `json:"RouteTargetGroupName,omitempty" xml:"RouteTargetGroupName,omitempty"`
 	// The list of members in the route target group.
 	//
-	// In active/standby mode, the following limits apply to route target group members:
+	// In active/standby mode, the following limits apply to the members of the route target group:
 	//
-	// 1. The number of route target group members must be 2.
+	// 1. The number of members in the route target group must be 2.
 	//
-	// 2. The route target group members must be in different zones.
+	// 2. The members of the route target group must belong to different zones.
 	//
 	// This parameter is required.
 	RouteTargetMemberList []*CreateRouteTargetGroupRequestRouteTargetMemberList `json:"RouteTargetMemberList,omitempty" xml:"RouteTargetMemberList,omitempty" type:"Repeated"`
@@ -112,6 +126,14 @@ func (s *CreateRouteTargetGroupRequest) GetClientToken() *string {
 
 func (s *CreateRouteTargetGroupRequest) GetConfigMode() *string {
 	return s.ConfigMode
+}
+
+func (s *CreateRouteTargetGroupRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
+func (s *CreateRouteTargetGroupRequest) GetIpVersion() *string {
+	return s.IpVersion
 }
 
 func (s *CreateRouteTargetGroupRequest) GetRegionId() *string {
@@ -149,6 +171,16 @@ func (s *CreateRouteTargetGroupRequest) SetClientToken(v string) *CreateRouteTar
 
 func (s *CreateRouteTargetGroupRequest) SetConfigMode(v string) *CreateRouteTargetGroupRequest {
 	s.ConfigMode = &v
+	return s
+}
+
+func (s *CreateRouteTargetGroupRequest) SetDryRun(v bool) *CreateRouteTargetGroupRequest {
+	s.DryRun = &v
+	return s
+}
+
+func (s *CreateRouteTargetGroupRequest) SetIpVersion(v string) *CreateRouteTargetGroupRequest {
+	s.IpVersion = &v
 	return s
 }
 
@@ -210,7 +242,7 @@ func (s *CreateRouteTargetGroupRequest) Validate() error {
 }
 
 type CreateRouteTargetGroupRequestRouteTargetMemberList struct {
-	// The instance ID of the route target group member.
+	// The instance ID of the member in the routing target group.
 	//
 	// This parameter is required.
 	//
@@ -218,9 +250,9 @@ type CreateRouteTargetGroupRequestRouteTargetMemberList struct {
 	//
 	// ep-xxxx
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The type of the route target group member.
+	// The type of the member in the route target group.
 	//
-	// Supported type:
+	// Supported types:
 	//
 	// - **GatewayLoadBalancerEndpoint**
 	//
@@ -232,7 +264,7 @@ type CreateRouteTargetGroupRequestRouteTargetMemberList struct {
 	//
 	// GatewayLoadBalancerEndpoint
 	MemberType *string `json:"MemberType,omitempty" xml:"MemberType,omitempty"`
-	// The weight of the route target group member. Valid values:
+	// The weight of the member in the route target group. Valid values:
 	//
 	// - **100**: The member is the primary instance.
 	//
@@ -288,17 +320,17 @@ func (s *CreateRouteTargetGroupRequestRouteTargetMemberList) Validate() error {
 }
 
 type CreateRouteTargetGroupRequestTag struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
 	//
-	// The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
 	//
-	// The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

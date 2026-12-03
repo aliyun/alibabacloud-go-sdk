@@ -54,9 +54,9 @@ type DescribeVpnGatewaysRequest struct {
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
 	// The type of the VPN gateway. Valid values:
 	//
-	// - Traditional: a traditional VPN gateway that supports both IPsec-VPN and SSL-VPN features.
+	// - Traditional: traditional VPN gateway that covers IPsec and SSL features.
 	//
-	// - Enhanced.SiteToSite: an enhanced site-to-cloud VPN gateway that supports only the IPsec-VPN feature.
+	// - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type DescribeVpnGatewaysRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query. Valid values: **1*	- to **50**. Default value: **10**.
+	// The number of entries per page for paging queries. Valid values: **1*	- to **50**. Default value: **10**.
 	//
 	// example:
 	//

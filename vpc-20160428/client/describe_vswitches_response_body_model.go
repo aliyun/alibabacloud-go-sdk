@@ -150,6 +150,7 @@ type DescribeVSwitchesResponseBodyVSwitchesVSwitch struct {
 	CidrBlock               *string                                                  `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
 	CreationTime            *string                                                  `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	Description             *string                                                  `json:"Description,omitempty" xml:"Description,omitempty"`
+	EnableDns64             *bool                                                    `json:"EnableDns64,omitempty" xml:"EnableDns64,omitempty"`
 	EnabledIpv6             *bool                                                    `json:"EnabledIpv6,omitempty" xml:"EnabledIpv6,omitempty"`
 	Ipv6CidrBlock           *string                                                  `json:"Ipv6CidrBlock,omitempty" xml:"Ipv6CidrBlock,omitempty"`
 	IsDefault               *bool                                                    `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
@@ -188,6 +189,10 @@ func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetCreationTime() *strin
 
 func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetDescription() *string {
 	return s.Description
+}
+
+func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetEnableDns64() *bool {
+	return s.EnableDns64
 }
 
 func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetEnabledIpv6() *bool {
@@ -263,6 +268,11 @@ func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) SetCreationTime(v string
 
 func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) SetDescription(v string) *DescribeVSwitchesResponseBodyVSwitchesVSwitch {
 	s.Description = &v
+	return s
+}
+
+func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) SetEnableDns64(v bool) *DescribeVSwitchesResponseBodyVSwitchesVSwitch {
+	s.EnableDns64 = &v
 	return s
 }
 

@@ -18,7 +18,7 @@ type iCalculateNatGatewayCapacityUnitsResponseBody interface {
 }
 
 type CalculateNatGatewayCapacityUnitsResponseBody struct {
-	// The details of the calculated equivalent reserved CUs.
+	// The details of the calculated equivalent resource reservation CUs.
 	NatGatewayCapacity *CalculateNatGatewayCapacityUnitsResponseBodyNatGatewayCapacity `json:"NatGatewayCapacity,omitempty" xml:"NatGatewayCapacity,omitempty" type:"Struct"`
 	// The details of the calculated equivalent resource reservation metrics.
 	NatGatewayPerformanceValues *CalculateNatGatewayCapacityUnitsResponseBodyNatGatewayPerformanceValues `json:"NatGatewayPerformanceValues,omitempty" xml:"NatGatewayPerformanceValues,omitempty" type:"Struct"`

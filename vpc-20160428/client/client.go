@@ -69,7 +69,6 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"cn-zhengzhou-nebula-1":       dara.String("vpc-nebula.cn-qingdao-nebula.aliyuncs.com"),
 		"eu-west-1-oxs":               dara.String("vpc-nebula.cn-shenzhen-cloudstone.aliyuncs.com"),
 		"rus-west-1-pop":              dara.String("vpc.aliyuncs.com"),
-		"cn-nanjing":                  dara.String("vpc-smarthosting.cn-hangzhou-cloudstone.aliyuncs.com"),
 	}
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -654,7 +653,7 @@ func (client *Client) AddCommonBandwidthPackageIps(request *AddCommonBandwidthPa
 
 // Summary:
 //
-// Adds an Elastic IP Address (EIP) to a specified Internet Shared Bandwidth instance.
+// Adds an elastic IP address (EIP) to a specified shared bandwidth instance.
 //
 // @param request - AddGlobalAccelerationInstanceIpRequest
 //
@@ -722,7 +721,7 @@ func (client *Client) AddGlobalAccelerationInstanceIpWithOptions(request *AddGlo
 
 // Summary:
 //
-// Adds an Elastic IP Address (EIP) to a specified Internet Shared Bandwidth instance.
+// Adds an elastic IP address (EIP) to a specified shared bandwidth instance.
 //
 // @param request - AddGlobalAccelerationInstanceIpRequest
 //
@@ -969,13 +968,13 @@ func (client *Client) AddPublicIpAddressPoolCidrBlock(request *AddPublicIpAddres
 //
 // Description:
 //
-// - The **AddSourcesToTrafficMirrorSession*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not added yet. The system is still adding the traffic mirror sources in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the status of the traffic mirror sources:
+// - The **AddSourcesToTrafficMirrorSession*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the addition status of the traffic mirror sources:
 //
 //   - If the traffic mirror session is in the **Modifying*	- state, the traffic mirror sources are being added.
 //
 //   - If the traffic mirror session is in the **Created*	- state, the traffic mirror sources are added.
 //
-// - You cannot call the **AddSourcesToTrafficMirrorSession*	- operation to concurrently add traffic mirror sources to the same traffic mirror session.
+// - You cannot call the **AddSourcesToTrafficMirrorSession*	- operation to add traffic mirror sources to the same traffic mirror session concurrently.
 //
 // @param request - AddSourcesToTrafficMirrorSessionRequest
 //
@@ -1055,13 +1054,13 @@ func (client *Client) AddSourcesToTrafficMirrorSessionWithOptions(request *AddSo
 //
 // Description:
 //
-// - The **AddSourcesToTrafficMirrorSession*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not added yet. The system is still adding the traffic mirror sources in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the status of the traffic mirror sources:
+// - The **AddSourcesToTrafficMirrorSession*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately added. The addition task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the addition status of the traffic mirror sources:
 //
 //   - If the traffic mirror session is in the **Modifying*	- state, the traffic mirror sources are being added.
 //
 //   - If the traffic mirror session is in the **Created*	- state, the traffic mirror sources are added.
 //
-// - You cannot call the **AddSourcesToTrafficMirrorSession*	- operation to concurrently add traffic mirror sources to the same traffic mirror session.
+// - You cannot call the **AddSourcesToTrafficMirrorSession*	- operation to add traffic mirror sources to the same traffic mirror session concurrently.
 //
 // @param request - AddSourcesToTrafficMirrorSessionRequest
 //
@@ -4818,11 +4817,11 @@ func (client *Client) CreateBgpPeer(request *CreateBgpPeerRequest) (_result *Cre
 
 // Summary:
 //
-// Creates an Internet Shared Bandwidth instance by calling the CreateCommonBandwidthPackage operation.
+// Creates an Internet Shared Bandwidth instance.
 //
 // Description:
 //
-// <props="china"><ph>This operation supports only the creation of pay-as-you-go Internet Shared Bandwidth instances. To create a subscription Internet Shared Bandwidth instance, see [Create an Internet Shared Bandwidth instance](https://help.aliyun.com/document_detail/65223.html).</ph>
+// <props="china"><ph>This operation only supports creating pay-as-you-go Internet Shared Bandwidth instances. For information about how to create a subscription Internet Shared Bandwidth instance, see [Create an Internet Shared Bandwidth instance](https://help.aliyun.com/document_detail/65223.html).</ph>
 //
 // @param request - CreateCommonBandwidthPackageRequest
 //
@@ -4926,11 +4925,11 @@ func (client *Client) CreateCommonBandwidthPackageWithOptions(request *CreateCom
 
 // Summary:
 //
-// Creates an Internet Shared Bandwidth instance by calling the CreateCommonBandwidthPackage operation.
+// Creates an Internet Shared Bandwidth instance.
 //
 // Description:
 //
-// <props="china"><ph>This operation supports only the creation of pay-as-you-go Internet Shared Bandwidth instances. To create a subscription Internet Shared Bandwidth instance, see [Create an Internet Shared Bandwidth instance](https://help.aliyun.com/document_detail/65223.html).</ph>
+// <props="china"><ph>This operation only supports creating pay-as-you-go Internet Shared Bandwidth instances. For information about how to create a subscription Internet Shared Bandwidth instance, see [Create an Internet Shared Bandwidth instance](https://help.aliyun.com/document_detail/65223.html).</ph>
 //
 // @param request - CreateCommonBandwidthPackageRequest
 //
@@ -6298,9 +6297,9 @@ func (client *Client) CreateFailoverTestJob(request *CreateFailoverTestJobReques
 //
 // The **CreateFlowLog*	- operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/448670.html) operation to query the creation status of the flow log:
 //
-// - If the flow log is in the **Activating*	- state, the flow log is being created.
+// - When the flow log is in the **Activating*	- state, the flow log is being created.
 //
-// - If the flow log is in the **Active*	- state, the flow log is created and started.
+// - When the flow log is in the **Active*	- state, the flow log is created and started.
 //
 // @param request - CreateFlowLogRequest
 //
@@ -6418,9 +6417,9 @@ func (client *Client) CreateFlowLogWithOptions(request *CreateFlowLogRequest, ru
 //
 // The **CreateFlowLog*	- operation is asynchronous. The system returns an instance ID, but the flow log is not yet created and the creation task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/448670.html) operation to query the creation status of the flow log:
 //
-// - If the flow log is in the **Activating*	- state, the flow log is being created.
+// - When the flow log is in the **Activating*	- state, the flow log is being created.
 //
-// - If the flow log is in the **Active*	- state, the flow log is created and started.
+// - When the flow log is in the **Active*	- state, the flow log is created and started.
 //
 // @param request - CreateFlowLogRequest
 //
@@ -7992,11 +7991,11 @@ func (client *Client) CreateIpv6Gateway(request *CreateIpv6GatewayRequest) (_res
 //
 // When you call this operation, take note of the following items:
 //
-// - When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and attaches an access policy named AliyunServiceRolePolicyForNatgw to the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
+// - When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
 //
-// - After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This routes traffic to the NAT gateway.
+// - After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.
 //
-// - **CreateNatGateway*	- is an asynchronous operation. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created, and the creation task is still running in the background. You can call [DescribeNatGateways](https://help.aliyun.com/document_detail/36054.html) to query the status of the NAT gateway.
+// - The **CreateNatGateway*	- operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the [DescribeNatGateways](https://help.aliyun.com/document_detail/36054.html) operation to query the status of the NAT gateway.
 //
 //   - If the NAT gateway is in the **Creating*	- state, the NAT gateway is being created. In this state, you can only perform query operations.
 //
@@ -8020,6 +8019,10 @@ func (client *Client) CreateNatGatewayWithOptions(tmpReq *CreateNatGatewayReques
 	openapiutil.Convert(tmpReq, request)
 	if !dara.IsNil(tmpReq.AccessMode) {
 		request.AccessModeShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AccessMode, dara.String("AccessMode"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Ipv6Config) {
+		request.Ipv6ConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Ipv6Config, dara.String("Ipv6Config"), dara.String("json"))
 	}
 
 	query := map[string]interface{}{}
@@ -8065,6 +8068,10 @@ func (client *Client) CreateNatGatewayWithOptions(tmpReq *CreateNatGatewayReques
 
 	if !dara.IsNil(request.Ipv4Prefix) {
 		query["Ipv4Prefix"] = request.Ipv4Prefix
+	}
+
+	if !dara.IsNil(request.Ipv6ConfigShrink) {
+		query["Ipv6Config"] = request.Ipv6ConfigShrink
 	}
 
 	if !dara.IsNil(request.Name) {
@@ -8162,11 +8169,11 @@ func (client *Client) CreateNatGatewayWithOptions(tmpReq *CreateNatGatewayReques
 //
 // When you call this operation, take note of the following items:
 //
-// - When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and attaches an access policy named AliyunServiceRolePolicyForNatgw to the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
+// - When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see [Service-linked roles](https://help.aliyun.com/document_detail/174251.html).
 //
-// - After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This routes traffic to the NAT gateway.
+// - After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.
 //
-// - **CreateNatGateway*	- is an asynchronous operation. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created, and the creation task is still running in the background. You can call [DescribeNatGateways](https://help.aliyun.com/document_detail/36054.html) to query the status of the NAT gateway.
+// - The **CreateNatGateway*	- operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the [DescribeNatGateways](https://help.aliyun.com/document_detail/36054.html) operation to query the status of the NAT gateway.
 //
 //   - If the NAT gateway is in the **Creating*	- state, the NAT gateway is being created. In this state, you can only perform query operations.
 //
@@ -8433,6 +8440,128 @@ func (client *Client) CreateNatIpCidr(request *CreateNatIpCidrRequest) (_result 
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateNatIpCidrResponse{}
 	_body, _err := client.CreateNatIpCidrWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.
+//
+// Description:
+//
+// This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this topic refers to both types of NAT gateways unless otherwise specified.
+//
+// When you call this operation to add a rate limiting rule, take note of the following items:
+//
+// - The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.
+//
+//   - If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.
+//
+//   - If the rule is in the Available state, the source IP address-based rate limiting rule is created.
+//
+// @param request - CreateNatRateLimitRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateNatRateLimitRuleResponse
+func (client *Client) CreateNatRateLimitRuleWithOptions(request *CreateNatRateLimitRuleRequest, runtime *dara.RuntimeOptions) (_result *CreateNatRateLimitRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BandwidthLimit) {
+		query["BandwidthLimit"] = request.BandwidthLimit
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.MatchType) {
+		query["MatchType"] = request.MatchType
+	}
+
+	if !dara.IsNil(request.NatGatewayId) {
+		query["NatGatewayId"] = request.NatGatewayId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RuleDescription) {
+		query["RuleDescription"] = request.RuleDescription
+	}
+
+	if !dara.IsNil(request.RuleName) {
+		query["RuleName"] = request.RuleName
+	}
+
+	if !dara.IsNil(request.SourceCIDRs) {
+		query["SourceCIDRs"] = request.SourceCIDRs
+	}
+
+	if !dara.IsNil(request.TunnelIndex) {
+		query["TunnelIndex"] = request.TunnelIndex
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateNatRateLimitRule"),
+		Version:     dara.String("2016-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateNatRateLimitRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a rate limiting rule to limit the bandwidth for specified source CIDR blocks.
+//
+// Description:
+//
+// This operation creates a rate limiting rule for an enhanced Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this topic refers to both types of NAT gateways unless otherwise specified.
+//
+// When you call this operation to add a rate limiting rule, take note of the following items:
+//
+// - The CreateNatRateLimitRule operation is asynchronous. After you send the request, the system returns a rate limiting rule ID. However, the rule is not immediately created, and the system continues to process the request in the background.
+//
+//   - If the rule is in the Creating state, the source IP address-based rate limiting rule is being created. In this state, you can only perform query operations.
+//
+//   - If the rule is in the Available state, the source IP address-based rate limiting rule is created.
+//
+// @param request - CreateNatRateLimitRuleRequest
+//
+// @return CreateNatRateLimitRuleResponse
+func (client *Client) CreateNatRateLimitRule(request *CreateNatRateLimitRuleRequest) (_result *CreateNatRateLimitRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateNatRateLimitRuleResponse{}
+	_body, _err := client.CreateNatRateLimitRuleWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9202,19 +9331,19 @@ func (client *Client) CreateRouteEntries(request *CreateRouteEntriesRequest) (_r
 //
 // Description:
 //
-// - The **CreateRouteEntry*	- operation is asynchronous. The system returns an instance ID, but custom route entry creation is not yet complete and a background task is still running. You can call [DescribeRouteEntryList](https://help.aliyun.com/document_detail/138148.html) to query the creation status of custom route entry:
+// - The **CreateRouteEntry*	- operation is asynchronous. After you send the request, the system returns an instance ID, but custom route entry is not immediately created. A background task is still running. You can call the [DescribeRouteEntryList](https://help.aliyun.com/document_detail/138148.html) operation to query the status of custom route entry:
 //
 //   - If custom route entry is in the **Creating*	- state, custom route entry is being created.
 //
 //   - If custom route entry is in the **Created*	- state, custom route entry is created.
 //
-// - The **CreateRouteEntry*	- operation does not support concurrent creation of custom route entries in the same VPC or on the same VBR.
+// - You cannot use the **CreateRouteEntry*	- operation to concurrently create custom route entries in the same VPC or on the same VBR.
 //
-// - The **CreateRouteEntry*	- operation may return the **TaskConflict*	- error code in concurrent scenarios. Retry the operation as needed.
+// - The **CreateRouteEntry*	- operation may return the **TaskConflict*	- error code in case of concurrency. Retry the request as needed.
 //
 // **When you use this operation to add a custom route entry to the route table of a vRouter, take note of the following items:**
 //
-// > If the route entry to be added is a prefix list route, the route quota is calculated based on whether the sum of the number of existing routes and the maximum number of route entries for the prefix list route exceeds the route quota limit.
+// > When the route to be added is a prefix list route, the route quota is calculated based on whether the sum of the number of existing routes and the maximum number of route entries for the prefix list route exceeds the route quota limit.
 //
 // - A route table can contain at most 200 custom route entries.
 //
@@ -9226,13 +9355,13 @@ func (client *Client) CreateRouteEntries(request *CreateRouteEntriesRequest) (_r
 //
 // - Route entries in the same route table cannot have the same destination CIDR block (**DestinationCidrBlock**).
 //
-// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a 32-bit subnet mask.
+// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a CIDR block with a 32-bit subnet mask.
 //
-// - You can point more than one custom routing entry to the same next hop (**NextHopId**).
+// - Multiple custom route entries can point to the same next hop (**NextHopId**).
 //
 // - The next hop (**NextHopId**) of a custom route entry must be in the same VPC as the route table.
 //
-// - You can use the **NextHopList*	- parameter settings to configure equal-cost multi-path (ECMP) routing:
+// - You can configure equal-cost multi-path (ECMP) routing through the **NextHopList*	- parameter settings:
 //
 //   - When you add a regular (non-ECMP) custom route, you must specify the **DestinationCidrBlock**, **NextHopType**, and **NextHopId*	- parameters, and you cannot specify the **NextHopList*	- parameter.
 //
@@ -9246,19 +9375,19 @@ func (client *Client) CreateRouteEntries(request *CreateRouteEntriesRequest) (_r
 //
 // - The destination CIDR block (**DestinationCidrBlock**) of a custom route entry can be a more specific CIDR block than the system route CIDR block `100.64.0.0/10` for cloud services, but cannot be the same as `100.64.0.0/10`.
 //
-// <notice>The system route whose destination CIDR block is `100.64.0.0/10` is used for communication between cloud services in the VPC. Proceed with caution when you configure a more specific route. A configuration fault may prevent normal access and use of cloud services.</notice>
+// <notice>The system route whose destination CIDR block is `100.64.0.0/10` is used for communication between cloud services in the VPC. Proceed with caution when you configure a more specific route. Incorrect configurations may cause cloud services to become inaccessible.</notice>
 //
 // - Route entries in the same route table cannot have the same destination CIDR block (**DestinationCidrBlock**).
 //
-// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a 32-bit subnet mask.
+// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a CIDR block with a 32-bit subnet mask.
 //
-// - You can point more than one custom routing entry to the same next hop (**NextHopId**).
+// - Multiple custom route entries can point to the same next hop (**NextHopId**).
 //
 // - The next hop (**NextHopId**) of a custom route entry must be a vRouter interface associated with the VBR.
 //
-// - You can create a route entry on a VBR only when the VBR is in the **Active*	- state, the associated Express Connect circuit is in the **Enabled*	- state, and the VBR is not locked due to overdue payments.
+// - You can create a route entry on a VBR only when the VBR is in the **Active*	- state, the associated Express Connect circuit is in the **Enabled*	- state, and the VBR is not locked due to an overdue payment.
 //
-// - Only regular (non-ECMP) routing is supported. You must specify the **DestinationCidrBlock**, **NextHopType**, and **NextHopId*	- parameters, and you cannot specify the **NextHopList*	- parameter.
+// - Only regular (non-ECMP) routes can be added. You must specify the **DestinationCidrBlock**, **NextHopType**, and **NextHopId*	- parameters, and you cannot specify the **NextHopList*	- parameter.
 //
 // @param request - CreateRouteEntryRequest
 //
@@ -9358,19 +9487,19 @@ func (client *Client) CreateRouteEntryWithOptions(request *CreateRouteEntryReque
 //
 // Description:
 //
-// - The **CreateRouteEntry*	- operation is asynchronous. The system returns an instance ID, but custom route entry creation is not yet complete and a background task is still running. You can call [DescribeRouteEntryList](https://help.aliyun.com/document_detail/138148.html) to query the creation status of custom route entry:
+// - The **CreateRouteEntry*	- operation is asynchronous. After you send the request, the system returns an instance ID, but custom route entry is not immediately created. A background task is still running. You can call the [DescribeRouteEntryList](https://help.aliyun.com/document_detail/138148.html) operation to query the status of custom route entry:
 //
 //   - If custom route entry is in the **Creating*	- state, custom route entry is being created.
 //
 //   - If custom route entry is in the **Created*	- state, custom route entry is created.
 //
-// - The **CreateRouteEntry*	- operation does not support concurrent creation of custom route entries in the same VPC or on the same VBR.
+// - You cannot use the **CreateRouteEntry*	- operation to concurrently create custom route entries in the same VPC or on the same VBR.
 //
-// - The **CreateRouteEntry*	- operation may return the **TaskConflict*	- error code in concurrent scenarios. Retry the operation as needed.
+// - The **CreateRouteEntry*	- operation may return the **TaskConflict*	- error code in case of concurrency. Retry the request as needed.
 //
 // **When you use this operation to add a custom route entry to the route table of a vRouter, take note of the following items:**
 //
-// > If the route entry to be added is a prefix list route, the route quota is calculated based on whether the sum of the number of existing routes and the maximum number of route entries for the prefix list route exceeds the route quota limit.
+// > When the route to be added is a prefix list route, the route quota is calculated based on whether the sum of the number of existing routes and the maximum number of route entries for the prefix list route exceeds the route quota limit.
 //
 // - A route table can contain at most 200 custom route entries.
 //
@@ -9382,13 +9511,13 @@ func (client *Client) CreateRouteEntryWithOptions(request *CreateRouteEntryReque
 //
 // - Route entries in the same route table cannot have the same destination CIDR block (**DestinationCidrBlock**).
 //
-// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a 32-bit subnet mask.
+// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a CIDR block with a 32-bit subnet mask.
 //
-// - You can point more than one custom routing entry to the same next hop (**NextHopId**).
+// - Multiple custom route entries can point to the same next hop (**NextHopId**).
 //
 // - The next hop (**NextHopId**) of a custom route entry must be in the same VPC as the route table.
 //
-// - You can use the **NextHopList*	- parameter settings to configure equal-cost multi-path (ECMP) routing:
+// - You can configure equal-cost multi-path (ECMP) routing through the **NextHopList*	- parameter settings:
 //
 //   - When you add a regular (non-ECMP) custom route, you must specify the **DestinationCidrBlock**, **NextHopType**, and **NextHopId*	- parameters, and you cannot specify the **NextHopList*	- parameter.
 //
@@ -9402,19 +9531,19 @@ func (client *Client) CreateRouteEntryWithOptions(request *CreateRouteEntryReque
 //
 // - The destination CIDR block (**DestinationCidrBlock**) of a custom route entry can be a more specific CIDR block than the system route CIDR block `100.64.0.0/10` for cloud services, but cannot be the same as `100.64.0.0/10`.
 //
-// <notice>The system route whose destination CIDR block is `100.64.0.0/10` is used for communication between cloud services in the VPC. Proceed with caution when you configure a more specific route. A configuration fault may prevent normal access and use of cloud services.</notice>
+// <notice>The system route whose destination CIDR block is `100.64.0.0/10` is used for communication between cloud services in the VPC. Proceed with caution when you configure a more specific route. Incorrect configurations may cause cloud services to become inaccessible.</notice>
 //
 // - Route entries in the same route table cannot have the same destination CIDR block (**DestinationCidrBlock**).
 //
-// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a 32-bit subnet mask.
+// - If the specified destination CIDR block (**DestinationCidrBlock**) is an IP address, it is processed as a CIDR block with a 32-bit subnet mask.
 //
-// - You can point more than one custom routing entry to the same next hop (**NextHopId**).
+// - Multiple custom route entries can point to the same next hop (**NextHopId**).
 //
 // - The next hop (**NextHopId**) of a custom route entry must be a vRouter interface associated with the VBR.
 //
-// - You can create a route entry on a VBR only when the VBR is in the **Active*	- state, the associated Express Connect circuit is in the **Enabled*	- state, and the VBR is not locked due to overdue payments.
+// - You can create a route entry on a VBR only when the VBR is in the **Active*	- state, the associated Express Connect circuit is in the **Enabled*	- state, and the VBR is not locked due to an overdue payment.
 //
-// - Only regular (non-ECMP) routing is supported. You must specify the **DestinationCidrBlock**, **NextHopType**, and **NextHopId*	- parameters, and you cannot specify the **NextHopList*	- parameter.
+// - Only regular (non-ECMP) routes can be added. You must specify the **DestinationCidrBlock**, **NextHopType**, and **NextHopId*	- parameters, and you cannot specify the **NextHopList*	- parameter.
 //
 // @param request - CreateRouteEntryRequest
 //
@@ -9562,17 +9691,17 @@ func (client *Client) CreateRouteTable(request *CreateRouteTableRequest) (_resul
 //
 // Description:
 //
-// - **CreateRouteTargetGroup*	- is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing target group instance is not yet created. The creation task continues in the background. You can invoke **ListRouteTargetGroup*	- to query the creation status of the routing target group:
+// - The **CreateRouteTargetGroup*	- operation is asynchronous. The system returns an instance ID, but the routing target group instance is not yet created and the background creation node is still in progress. You can invoke **ListRouteTargetGroup*	- to query the creation status of the routing target group:
 //
-//   - If the routing target group is in the **Pending*	- state, the routing target group is being created.
+//   - When the routing target group is in the **Pending*	- state, it indicates that the routing target group is being created.
 //
-//   - If the routing target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, the routing target group is created.
+//   - When the routing target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, it indicates that the routing target group is created.
 //
-// - **Active/standby mode**: When you create a routing target group, configure primary and secondary instances that are in different zones and of the same type.
+// - **Active/standby pattern**: When you create a routing target group, you must configure primary and secondary instances that are of the same type and located in different zones.
 //
-// - **Primary instance**: The weight is 100. The primary instance handles all traffic under normal conditions and takes effect when health checks are successful.
+// - **Primary instance**: The weight is 100. It carries all traffic under normal circumstances and takes effect when the health check is normal.
 //
-// - **Secondary instance**: The weight is 0. The secondary instance takes over traffic when the primary instance fails, serving as disaster recovery and backup.
+// - **Secondary instance**: The weight is 0. It takes over traffic after the primary instance fails and serves as disaster recovery and backup.
 //
 // @param request - CreateRouteTargetGroupRequest
 //
@@ -9593,6 +9722,14 @@ func (client *Client) CreateRouteTargetGroupWithOptions(request *CreateRouteTarg
 
 	if !dara.IsNil(request.ConfigMode) {
 		query["ConfigMode"] = request.ConfigMode
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.IpVersion) {
+		query["IpVersion"] = request.IpVersion
 	}
 
 	if !dara.IsNil(request.RegionId) {
@@ -9652,17 +9789,17 @@ func (client *Client) CreateRouteTargetGroupWithOptions(request *CreateRouteTarg
 //
 // Description:
 //
-// - **CreateRouteTargetGroup*	- is an asynchronous operation. After you invoke this operation, the system returns an instance ID, but the routing target group instance is not yet created. The creation task continues in the background. You can invoke **ListRouteTargetGroup*	- to query the creation status of the routing target group:
+// - The **CreateRouteTargetGroup*	- operation is asynchronous. The system returns an instance ID, but the routing target group instance is not yet created and the background creation node is still in progress. You can invoke **ListRouteTargetGroup*	- to query the creation status of the routing target group:
 //
-//   - If the routing target group is in the **Pending*	- state, the routing target group is being created.
+//   - When the routing target group is in the **Pending*	- state, it indicates that the routing target group is being created.
 //
-//   - If the routing target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, the routing target group is created.
+//   - When the routing target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, it indicates that the routing target group is created.
 //
-// - **Active/standby mode**: When you create a routing target group, configure primary and secondary instances that are in different zones and of the same type.
+// - **Active/standby pattern**: When you create a routing target group, you must configure primary and secondary instances that are of the same type and located in different zones.
 //
-// - **Primary instance**: The weight is 100. The primary instance handles all traffic under normal conditions and takes effect when health checks are successful.
+// - **Primary instance**: The weight is 100. It carries all traffic under normal circumstances and takes effect when the health check is normal.
 //
-// - **Secondary instance**: The weight is 0. The secondary instance takes over traffic when the primary instance fails, serving as disaster recovery and backup.
+// - **Secondary instance**: The weight is 0. It takes over traffic after the primary instance fails and serves as disaster recovery and backup.
 //
 // @param request - CreateRouteTargetGroupRequest
 //
@@ -9688,13 +9825,13 @@ func (client *Client) CreateRouteTargetGroup(request *CreateRouteTargetGroupRequ
 //
 // - A maximum of one pair of interconnected router interfaces can exist between any two routers.
 //
-// - A maximum of five router interfaces can be created on a single router.
+// - You can create a maximum of five router interfaces on a single router.
 //
-// - If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.
+// - You cannot create a router interface if your account has overdue payments for router interfaces.
 //
 // - Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).
 //
-// - A Virtual Border Router (VBR) can only act as the requester and must be in the active state.
+// - A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.
 //
 // - You can use this operation to create subscription and pay-as-you-go router interfaces.
 //
@@ -9864,13 +10001,13 @@ func (client *Client) CreateRouterInterfaceWithOptions(request *CreateRouterInte
 //
 // - A maximum of one pair of interconnected router interfaces can exist between any two routers.
 //
-// - A maximum of five router interfaces can be created on a single router.
+// - You can create a maximum of five router interfaces on a single router.
 //
-// - If you have overdue payments for router interfaces under your account, you cannot create new router interfaces.
+// - You cannot create a router interface if your account has overdue payments for router interfaces.
 //
 // - Routes in the same route table cannot have the same destination CIDR block (DestinationCidrBlock).
 //
-// - A Virtual Border Router (VBR) can only act as the requester and must be in the active state.
+// - A Virtual Border Router (VBR) can only act as the connection initiator and must be in the activated state.
 //
 // - You can use this operation to create subscription and pay-as-you-go router interfaces.
 //
@@ -9896,19 +10033,19 @@ func (client *Client) CreateRouterInterface(request *CreateRouterInterfaceReques
 //
 // This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term **NAT gateway*	- in this document refers to both types unless otherwise specified.
 //
-// Note the following information when you call this operation to add an SNAT entry:
+// When you call this operation to create an SNAT entry, note the following items:
 //
-// - The **CreateSnatEntry*	- operation is asynchronous. The system first returns an SNAT entry ID, but the SNAT entry is not yet added. The addition task is still running in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
+// - The **CreateSnatEntry*	- operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
 //
-//   - If the SNAT entry is in the **Pending*	- state, the SNAT entry is being added. In this state, you can only perform query operations.
+//   - If the SNAT entry is in the **Pending*	- state, the SNAT entry is being created. In this state, you can only perform query operations.
 //
-//   - If the SNAT entry is in the **Available*	- state, the SNAT entry is added.
+//   - If the SNAT entry is in the **Available*	- state, the SNAT entry is created.
 //
 // - The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.
 //
 // - Each vSwitch and ECS instance can belong to only one SNAT entry.
 //
-// - If a high-availability virtual IP address (HaVip) is associated with the vSwitch, you cannot add an SNAT entry.
+// - If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.
 //
 // @param request - CreateSnatEntryRequest
 //
@@ -9933,6 +10070,10 @@ func (client *Client) CreateSnatEntryWithOptions(request *CreateSnatEntryRequest
 
 	if !dara.IsNil(request.EipAffinity) {
 		query["EipAffinity"] = request.EipAffinity
+	}
+
+	if !dara.IsNil(request.MatchType) {
+		query["MatchType"] = request.MatchType
 	}
 
 	if !dara.IsNil(request.NetworkInterfaceId) {
@@ -10010,19 +10151,19 @@ func (client *Client) CreateSnatEntryWithOptions(request *CreateSnatEntryRequest
 //
 // This operation adds an SNAT entry to an enhanced Internet NAT gateway or a VPC NAT gateway. The term **NAT gateway*	- in this document refers to both types unless otherwise specified.
 //
-// Note the following information when you call this operation to add an SNAT entry:
+// When you call this operation to create an SNAT entry, note the following items:
 //
-// - The **CreateSnatEntry*	- operation is asynchronous. The system first returns an SNAT entry ID, but the SNAT entry is not yet added. The addition task is still running in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
+// - The **CreateSnatEntry*	- operation is asynchronous. The system returns an SNAT entry ID, but the SNAT entry is not immediately created. The creation task is still running in the background. You can call the [DescribeSnatTableEntries](https://help.aliyun.com/document_detail/42677.html) operation to query the status of the SNAT entry:
 //
-//   - If the SNAT entry is in the **Pending*	- state, the SNAT entry is being added. In this state, you can only perform query operations.
+//   - If the SNAT entry is in the **Pending*	- state, the SNAT entry is being created. In this state, you can only perform query operations.
 //
-//   - If the SNAT entry is in the **Available*	- state, the SNAT entry is added.
+//   - If the SNAT entry is in the **Available*	- state, the SNAT entry is created.
 //
 // - The vSwitch and ECS instance specified in the SNAT entry must belong to the VPC to which the NAT gateway belongs.
 //
 // - Each vSwitch and ECS instance can belong to only one SNAT entry.
 //
-// - If a high-availability virtual IP address (HaVip) is associated with the vSwitch, you cannot add an SNAT entry.
+// - If a high-availability virtual IP address (HAVIP) exists in the vSwitch, you cannot create an SNAT entry.
 //
 // @param request - CreateSnatEntryRequest
 //
@@ -10556,7 +10697,7 @@ func (client *Client) CreateTrafficMirrorFilterRules(request *CreateTrafficMirro
 //
 // Description:
 //
-// The **CreateTrafficMirrorSession*	- operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not immediately created. The creation task continues to run in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the creation status of the traffic mirror session:
+// The **CreateTrafficMirrorSession*	- operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the creation status of the traffic mirror session:
 //
 // - If the traffic mirror session is in the **Creating*	- state, the traffic mirror session is being created.
 //
@@ -10680,7 +10821,7 @@ func (client *Client) CreateTrafficMirrorSessionWithOptions(request *CreateTraff
 //
 // Description:
 //
-// The **CreateTrafficMirrorSession*	- operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not immediately created. The creation task continues to run in the background. You can call the [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) operation to query the creation status of the traffic mirror session:
+// The **CreateTrafficMirrorSession*	- operation is asynchronous. The system returns an instance ID, but the traffic mirror session is not yet created and the creation task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the creation status of the traffic mirror session:
 //
 // - If the traffic mirror session is in the **Creating*	- state, the traffic mirror session is being created.
 //
@@ -10706,13 +10847,13 @@ func (client *Client) CreateTrafficMirrorSession(request *CreateTrafficMirrorSes
 //
 // Description:
 //
-// When you call this operation to create a vSwitch, take note of the following items:
+// Take note of the following items when you call this operation to create a vSwitch:
 //
-// - You can create up to 150 vSwitches in a VPC.
+// - You can create a maximum of 150 vSwitches in each VPC.
 //
 // - The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
 //
-// - The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.
+// - The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.
 //
 // - Each cloud service instance can belong to only one vSwitch.
 //
@@ -10720,7 +10861,7 @@ func (client *Client) CreateTrafficMirrorSession(request *CreateTrafficMirrorSes
 //
 // - After a vSwitch is created, you cannot modify its CIDR block.
 //
-// - The **CreateVSwitch*	- operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
+// - The **CreateVSwitch*	- operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
 //
 //   - If the vSwitch is in the **Pending*	- state, the vSwitch is being configured.
 //
@@ -10840,13 +10981,13 @@ func (client *Client) CreateVSwitchWithOptions(request *CreateVSwitchRequest, ru
 //
 // Description:
 //
-// When you call this operation to create a vSwitch, take note of the following items:
+// Take note of the following items when you call this operation to create a vSwitch:
 //
-// - You can create up to 150 vSwitches in a VPC.
+// - You can create a maximum of 150 vSwitches in each VPC.
 //
 // - The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.
 //
-// - The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC, which is 15,000 minus the current number of cloud service instances.
+// - The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.
 //
 // - Each cloud service instance can belong to only one vSwitch.
 //
@@ -10854,7 +10995,7 @@ func (client *Client) CreateVSwitchWithOptions(request *CreateVSwitchRequest, ru
 //
 // - After a vSwitch is created, you cannot modify its CIDR block.
 //
-// - The **CreateVSwitch*	- operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
+// - The **CreateVSwitch*	- operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the creation status of the vSwitch:
 //
 //   - If the vSwitch is in the **Pending*	- state, the vSwitch is being configured.
 //
@@ -11594,25 +11735,25 @@ func (client *Client) CreateVirtualPhysicalConnection(request *CreateVirtualPhys
 //
 // Description:
 //
-// When you call this operation to create a VPC, take note of the following items:
+// When you call this operation to create a VPC, note the following items:
 //
-// - A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.
+// - You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.
 //
-// - After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.
+// - After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.
 //
-// - Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.
+// - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.
 //
-// - After a VPC is created, a vRouter and a routing table are automatically created.
+//   - After a VPC is created, a vRouter and a route table are automatically created.
 //
-// - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.
+//   - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
 //
-// - **CreateVpc*	- is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) to query the VPC creation status:
+// - The **CreateVpc*	- operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) operation to query the creation status of the VPC:
 //
 //   - If the VPC is in the **Creating*	- state, the VPC is being created.
 //
 //   - If the VPC is in the **Created*	- state, the VPC is created.
 //
-// - **CreateVpc*	- supports concurrent creation of non-default VPCs in the same region, subject to [quota](https://help.aliyun.com/document_detail/27750.html) limits.
+//   - The **CreateVpc*	- operation supports concurrent creation of non-default VPCs in the same region, subject to [quotas](https://help.aliyun.com/document_detail/27750.html).
 //
 // @param request - CreateVpcRequest
 //
@@ -11740,25 +11881,25 @@ func (client *Client) CreateVpcWithOptions(request *CreateVpcRequest, runtime *d
 //
 // Description:
 //
-// When you call this operation to create a VPC, take note of the following items:
+// When you call this operation to create a VPC, note the following items:
 //
-// - A VPC can have only one primary IPv4 CIDR block. You can add IPv4 secondary CIDR blocks to expand the address space.
+// - You can specify only one primary Secondary CIDR block for a VPC. You can add secondary Secondary CIDR blocks to expand the CIDR blocks.
 //
-// - After a VPC is created, you can expand or shrink the original IPv4 CIDR block. When you shrink the IPv4 CIDR block of a VPC, if IP addresses already in use fall outside the target CIDR block, the modification fails.
+// - After a VPC is created, you can expand or shrink the IPv4 CIDR block within the original IPv4 CIDR block. If you shrink the IPv4 CIDR block of the VPC and some IP addresses in use fall outside the target CIDR block, the modification fails.
 //
-// - Each VPC supports up to 300,000 private network IP addresses for cloud resources. This quota cannot be upgraded.
+// - Each VPC supports up to 300,000 private network addresses for cloud resources, and you cannot increase the quota.
 //
-// - After a VPC is created, a vRouter and a routing table are automatically created.
+//   - After a VPC is created, a vRouter and a route table are automatically created.
 //
-// - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter mask takes effect. For example, between 10.0.0.0/16 and 10.0.0.0/24, 10.0.0.0/16 takes effect.
+//   - Each VPC supports up to three user CIDR blocks. If multiple user CIDR blocks overlap, the CIDR block with the shorter subnet mask takes effect. For example, if both 10.0.0.0/16 and 10.0.0.0/24 are specified, 10.0.0.0/16 takes effect.
 //
-// - **CreateVpc*	- is an asynchronous operation. After you send a request, the system returns an instance ID, but the VPC is not yet created. The creation task is still running in the background. You can invoke [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) to query the VPC creation status:
+// - The **CreateVpc*	- operation is asynchronous. The system returns an instance ID, but the VPC is not yet created and the creation task is still running in the background. You can call the [DescribeVpcAttribute](https://help.aliyun.com/document_detail/94565.html) operation to query the creation status of the VPC:
 //
 //   - If the VPC is in the **Creating*	- state, the VPC is being created.
 //
 //   - If the VPC is in the **Created*	- state, the VPC is created.
 //
-// - **CreateVpc*	- supports concurrent creation of non-default VPCs in the same region, subject to [quota](https://help.aliyun.com/document_detail/27750.html) limits.
+//   - The **CreateVpc*	- operation supports concurrent creation of non-default VPCs in the same region, subject to [quotas](https://help.aliyun.com/document_detail/27750.html).
 //
 // @param request - CreateVpcRequest
 //
@@ -12138,21 +12279,21 @@ func (client *Client) CreateVpconnFromVbr(request *CreateVpconnFromVbrRequest) (
 
 // Summary:
 //
-// Creates an IPsec-VPN connection to associate with a transit router instance.
+// Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.
 //
 // Description:
 //
 //	Notice:
 //
-// - In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: **ClientToken**, **Name**, **NetworkType**, **EffectImmediately**, the **Tags*	- array, **ResourceGroupId**, the **TunnelOptionsSpecification*	- array, and **EnableTunnelsBgp**. For more information, see [Instructions for dual-tunnel IPsec-VPN connections associated with transit routers](https://help.aliyun.com/document_detail/2853535.html).
+// - When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: **ClientToken**, **Name**, **NetworkType**, **EffectImmediately**, **Tags*	- array, **ResourceGroupId**, **TunnelOptionsSpecification*	- array, and **EnableTunnelsBgp**. For more information, see [Dual-tunnel IPsec-VPN connections bound to a transit router](https://help.aliyun.com/document_detail/2853535.html).
 //
-// - By default, an IPsec-VPN connection created by calling the `CreateVpnAttachment` operation is not associated with any resource. You can call the [CreateTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443993.html) operation to associate the IPsec-VPN connection with a transit router instance. After the association, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/2526951.html) operation to view the IP address.
+// - An IPsec-VPN connection created by calling the `CreateVpnAttachment` operation is not bound to any resource by default. You can call the [CreateTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443993.html) operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/2526951.html) operation to view the gateway IP address.
 //
 // ### Before you begin
 //
-// Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see [CreateCustomerGateway](https://help.aliyun.com/document_detail/120368.html).
+// Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see [CreateCustomerGateway](https://help.aliyun.com/document_detail/120368.html).
 //
-// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.
+// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.
 //
 // @param request - CreateVpnAttachmentRequest
 //
@@ -12297,21 +12438,21 @@ func (client *Client) CreateVpnAttachmentWithOptions(request *CreateVpnAttachmen
 
 // Summary:
 //
-// Creates an IPsec-VPN connection to associate with a transit router instance.
+// Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.
 //
 // Description:
 //
 //	Notice:
 //
-// - In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: **ClientToken**, **Name**, **NetworkType**, **EffectImmediately**, the **Tags*	- array, **ResourceGroupId**, the **TunnelOptionsSpecification*	- array, and **EnableTunnelsBgp**. For more information, see [Instructions for dual-tunnel IPsec-VPN connections associated with transit routers](https://help.aliyun.com/document_detail/2853535.html).
+// - When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: **ClientToken**, **Name**, **NetworkType**, **EffectImmediately**, **Tags*	- array, **ResourceGroupId**, **TunnelOptionsSpecification*	- array, and **EnableTunnelsBgp**. For more information, see [Dual-tunnel IPsec-VPN connections bound to a transit router](https://help.aliyun.com/document_detail/2853535.html).
 //
-// - By default, an IPsec-VPN connection created by calling the `CreateVpnAttachment` operation is not associated with any resource. You can call the [CreateTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443993.html) operation to associate the IPsec-VPN connection with a transit router instance. After the association, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/2526951.html) operation to view the IP address.
+// - An IPsec-VPN connection created by calling the `CreateVpnAttachment` operation is not bound to any resource by default. You can call the [CreateTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443993.html) operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/2526951.html) operation to view the gateway IP address.
 //
 // ### Before you begin
 //
-// Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see [CreateCustomerGateway](https://help.aliyun.com/document_detail/120368.html).
+// Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see [CreateCustomerGateway](https://help.aliyun.com/document_detail/120368.html).
 //
-// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.
+// If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.
 //
 // @param request - CreateVpnAttachmentRequest
 //
@@ -15474,15 +15615,15 @@ func (client *Client) DeleteIpv6EgressOnlyRule(request *DeleteIpv6EgressOnlyRule
 //
 // Description:
 //
-// Before you delete an IPv6 gateway, delete the IPv6 egress-only rules first. For more information, see [DeleteIpv6EgressOnlyRule](https://help.aliyun.com/document_detail/102201.html).
+// Before you delete an IPv6 gateway, delete the IPv6 egress-only rules. For more information, see [DeleteIpv6EgressOnlyRule](https://help.aliyun.com/document_detail/102201.html).
 //
-// - The **DeleteIpv6Gateway*	- operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPv6 gateway is not yet deleted. The deletion task is still running in the background. You can call [DescribeIpv6GatewayAttribute](https://help.aliyun.com/document_detail/102226.html) to query the deletion status of the IPv6 gateway:
+// - The **DeleteIpv6Gateway*	- operation is asynchronous. After you send the request, the system returns a request ID, but the IPv6 gateway is not immediately deleted. The deletion task is still running in the background. You can call the [DescribeIpv6GatewayAttribute](https://help.aliyun.com/document_detail/102226.html) operation to query the deletion status of the IPv6 gateway:
 //
 //   - If the IPv6 gateway is in the **Deleting*	- state, the IPv6 gateway is being deleted.
 //
 //   - If the specified IPv6 gateway cannot be found, the IPv6 gateway is deleted.
 //
-// - The **DeleteIpv6Gateway*	- operation does not support concurrent deletion of the same IPv6 gateway.
+// - You cannot call the **DeleteIpv6Gateway*	- operation to concurrently delete the same IPv6 gateway.
 //
 // @param request - DeleteIpv6GatewayRequest
 //
@@ -15562,15 +15703,15 @@ func (client *Client) DeleteIpv6GatewayWithOptions(request *DeleteIpv6GatewayReq
 //
 // Description:
 //
-// Before you delete an IPv6 gateway, delete the IPv6 egress-only rules first. For more information, see [DeleteIpv6EgressOnlyRule](https://help.aliyun.com/document_detail/102201.html).
+// Before you delete an IPv6 gateway, delete the IPv6 egress-only rules. For more information, see [DeleteIpv6EgressOnlyRule](https://help.aliyun.com/document_detail/102201.html).
 //
-// - The **DeleteIpv6Gateway*	- operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPv6 gateway is not yet deleted. The deletion task is still running in the background. You can call [DescribeIpv6GatewayAttribute](https://help.aliyun.com/document_detail/102226.html) to query the deletion status of the IPv6 gateway:
+// - The **DeleteIpv6Gateway*	- operation is asynchronous. After you send the request, the system returns a request ID, but the IPv6 gateway is not immediately deleted. The deletion task is still running in the background. You can call the [DescribeIpv6GatewayAttribute](https://help.aliyun.com/document_detail/102226.html) operation to query the deletion status of the IPv6 gateway:
 //
 //   - If the IPv6 gateway is in the **Deleting*	- state, the IPv6 gateway is being deleted.
 //
 //   - If the specified IPv6 gateway cannot be found, the IPv6 gateway is deleted.
 //
-// - The **DeleteIpv6Gateway*	- operation does not support concurrent deletion of the same IPv6 gateway.
+// - You cannot call the **DeleteIpv6Gateway*	- operation to concurrently delete the same IPv6 gateway.
 //
 // @param request - DeleteIpv6GatewayRequest
 //
@@ -16916,7 +17057,7 @@ func (client *Client) DeleteRouteTable(request *DeleteRouteTableRequest) (_resul
 //
 // Description:
 //
-// - **DeleteRouteTargetGroup*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the route target group is not yet deleted. The deletion task continues to run in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:
+// - The **DeleteRouteTargetGroup*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:
 //
 //   - If the route target group is in the **Deleting*	- state, the route target group is being deleted.
 //
@@ -16937,6 +17078,10 @@ func (client *Client) DeleteRouteTargetGroupWithOptions(request *DeleteRouteTarg
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.ForceDelete) {
@@ -16984,7 +17129,7 @@ func (client *Client) DeleteRouteTargetGroupWithOptions(request *DeleteRouteTarg
 //
 // Description:
 //
-// - **DeleteRouteTargetGroup*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the route target group is not yet deleted. The deletion task continues to run in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:
+// - The **DeleteRouteTargetGroup*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the route target group is not immediately deleted. The deletion task is still running in the background. You can call ListRouteTargetGroup to query the deletion status of the route target group:
 //
 //   - If the route target group is in the **Deleting*	- state, the route target group is being deleted.
 //
@@ -20134,7 +20279,7 @@ func (client *Client) DescribeEcGrantRelation(request *DescribeEcGrantRelationRe
 //
 // Description:
 //
-// This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip*	- error code may be returned. Reduce the query frequency or use sequential paging.
+// Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip*	- error code may be returned. Reduce the query frequency or use sequential paging.
 //
 // @param request - DescribeEipAddressesRequest
 //
@@ -20278,7 +20423,7 @@ func (client *Client) DescribeEipAddressesWithOptions(request *DescribeEipAddres
 //
 // Description:
 //
-// This operation queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and currently associated instance type. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip*	- error code may be returned. Reduce the query frequency or use sequential paging.
+// Queries the information about elastic IP addresses (EIPs) created in a specified region, including the peak bandwidth, billing method, and the type of the currently attached instance. If you frequently skip pages during deep paging, the **Throttling.DeepPageSkip*	- error code may be returned. Reduce the query frequency or use sequential paging.
 //
 // @param request - DescribeEipAddressesRequest
 //
@@ -22827,7 +22972,7 @@ func (client *Client) DescribeNatGatewayAssociateNetworkInterfaces(request *Desc
 
 // Summary:
 //
-// Queries the resource reservations of NAT gateway instances.
+// Queries the capacity reservation of a NAT gateway.
 //
 // @param request - DescribeNatGatewayCapacityReservationRequest
 //
@@ -22867,7 +23012,7 @@ func (client *Client) DescribeNatGatewayCapacityReservationWithOptions(request *
 
 // Summary:
 //
-// Queries the resource reservations of NAT gateway instances.
+// Queries the capacity reservation of a NAT gateway.
 //
 // @param request - DescribeNatGatewayCapacityReservationRequest
 //
@@ -22889,7 +23034,7 @@ func (client *Client) DescribeNatGatewayCapacityReservation(request *DescribeNat
 //
 // Description:
 //
-// This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types unless otherwise specified.
+// This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.
 //
 // @param request - DescribeNatGatewaysRequest
 //
@@ -23013,7 +23158,7 @@ func (client *Client) DescribeNatGatewaysWithOptions(request *DescribeNatGateway
 //
 // Description:
 //
-// This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types unless otherwise specified.
+// This operation queries the details of Internet NAT gateways and VPC NAT gateways. The term NAT gateway in this document refers to both types.
 //
 // @param request - DescribeNatGatewaysRequest
 //
@@ -23541,7 +23686,7 @@ func (client *Client) DescribePublicIpAddress(request *DescribePublicIpAddressRe
 
 // Summary:
 //
-// Queries the available regions.
+// Queries available regions by calling the DescribeRegions operation.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -23605,7 +23750,7 @@ func (client *Client) DescribeRegionsWithOptions(request *DescribeRegionsRequest
 
 // Summary:
 //
-// Queries the available regions.
+// Queries available regions by calling the DescribeRegions operation.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -27538,6 +27683,10 @@ func (client *Client) DiagnoseVpnGateway(request *DiagnoseVpnGatewayRequest) (_r
 //
 // Shuts down ClassicLink.
 //
+// Description:
+//
+// 目前该接口已标记为弃用。
+//
 // @param request - DisableVpcClassicLinkRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -27607,6 +27756,10 @@ func (client *Client) DisableVpcClassicLinkWithOptions(request *DisableVpcClassi
 // Summary:
 //
 // Shuts down ClassicLink.
+//
+// Description:
+//
+// 目前该接口已标记为弃用。
 //
 // @param request - DisableVpcClassicLinkRequest
 //
@@ -28209,6 +28362,10 @@ func (client *Client) EnablePhysicalConnection(request *EnablePhysicalConnection
 //
 // Enables ClassicLink.
 //
+// Description:
+//
+// 目前该接口已标记为弃用。
+//
 // @param request - EnableVpcClassicLinkRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -28278,6 +28435,10 @@ func (client *Client) EnableVpcClassicLinkWithOptions(request *EnableVpcClassicL
 // Summary:
 //
 // Enables ClassicLink.
+//
+// Description:
+//
+// 目前该接口已标记为弃用。
 //
 // @param request - EnableVpcClassicLinkRequest
 //
@@ -28668,11 +28829,11 @@ func (client *Client) GetIpv4GatewayAttribute(request *GetIpv4GatewayAttributeRe
 
 // Summary:
 //
-// Queries the details of a NAT gateway instance.
+// Queries the details of a NAT gateway.
 //
 // Description:
 //
-// This operation queries the details of an Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this document refers to both Internet NAT gateways and VPC NAT gateways.
+// This operation queries the details of an Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this document refers to both types unless otherwise specified.
 //
 // @param request - GetNatGatewayAttributeRequest
 //
@@ -28740,11 +28901,11 @@ func (client *Client) GetNatGatewayAttributeWithOptions(request *GetNatGatewayAt
 
 // Summary:
 //
-// Queries the details of a NAT gateway instance.
+// Queries the details of a NAT gateway.
 //
 // Description:
 //
-// This operation queries the details of an Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this document refers to both Internet NAT gateways and VPC NAT gateways.
+// This operation queries the details of an Internet NAT gateway or a VPC NAT gateway. The term "NAT gateway" in this document refers to both types unless otherwise specified.
 //
 // @param request - GetNatGatewayAttributeRequest
 //
@@ -31007,6 +31168,100 @@ func (client *Client) ListNatIps(request *ListNatIpsRequest) (_result *ListNatIp
 
 // Summary:
 //
+// Queries a list of rate limiting rules.
+//
+// @param request - ListNatRateLimitRulesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListNatRateLimitRulesResponse
+func (client *Client) ListNatRateLimitRulesWithOptions(request *ListNatRateLimitRulesRequest, runtime *dara.RuntimeOptions) (_result *ListNatRateLimitRulesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NatGatewayId) {
+		query["NatGatewayId"] = request.NatGatewayId
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.OwnerId) {
+		query["OwnerId"] = request.OwnerId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RuleIds) {
+		query["RuleIds"] = request.RuleIds
+	}
+
+	if !dara.IsNil(request.RuleName) {
+		query["RuleName"] = request.RuleName
+	}
+
+	if !dara.IsNil(request.SourceCIDR) {
+		query["SourceCIDR"] = request.SourceCIDR
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListNatRateLimitRules"),
+		Version:     dara.String("2016-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListNatRateLimitRulesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of rate limiting rules.
+//
+// @param request - ListNatRateLimitRulesRequest
+//
+// @return ListNatRateLimitRulesResponse
+func (client *Client) ListNatRateLimitRules(request *ListNatRateLimitRulesRequest) (_result *ListNatRateLimitRulesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListNatRateLimitRulesResponse{}
+	_body, _err := client.ListNatRateLimitRulesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the device-level capabilities supported by an Express Connect circuit.
 //
 // @param request - ListPhysicalConnectionFeaturesRequest
@@ -31411,11 +31666,11 @@ func (client *Client) ListPublicIpAddressPools(request *ListPublicIpAddressPools
 
 // Summary:
 //
-// Lists route target groups.
+// Queries route target groups.
 //
 // Description:
 //
-// Queries the list of route target groups.
+// Queries route target groups.
 //
 // @param request - ListRouteTargetGroupsRequest
 //
@@ -31432,6 +31687,10 @@ func (client *Client) ListRouteTargetGroupsWithOptions(request *ListRouteTargetG
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.IpVersion) {
+		query["IpVersion"] = request.IpVersion
 	}
 
 	if !dara.IsNil(request.MaxResults) {
@@ -31491,11 +31750,11 @@ func (client *Client) ListRouteTargetGroupsWithOptions(request *ListRouteTargetG
 
 // Summary:
 //
-// Lists route target groups.
+// Queries route target groups.
 //
 // Description:
 //
-// Queries the list of route target groups.
+// Queries route target groups.
 //
 // @param request - ListRouteTargetGroupsRequest
 //
@@ -34015,7 +34274,7 @@ func (client *Client) ModifyExpressConnectTrafficQosRule(request *ModifyExpressC
 //
 // Description:
 //
-// - The **ModifyFlowLogAttribute*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
+// - The **ModifyFlowLogAttribute*	- operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
 //
 //   - If the flow log is in the **Modifying*	- state, the flow log is being modified.
 //
@@ -34109,7 +34368,7 @@ func (client *Client) ModifyFlowLogAttributeWithOptions(request *ModifyFlowLogAt
 //
 // Description:
 //
-// - The **ModifyFlowLogAttribute*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the flow log is not immediately modified. The modification task is still running in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
+// - The **ModifyFlowLogAttribute*	- operation is asynchronous. The system returns a request ID, but the flow log is not immediately modified. The modification task runs in the background. You can call the [DescribeFlowLogs](https://help.aliyun.com/document_detail/87923.html) operation to query the modification status of the flow log:
 //
 //   - If the flow log is in the **Modifying*	- state, the flow log is being modified.
 //
@@ -35537,7 +35796,7 @@ func (client *Client) ModifyIpv6InternetBandwidth(request *ModifyIpv6InternetBan
 //
 // Description:
 //
-// The NAT gateways supported by this operation include Internet NAT gateways and VPC NAT gateways. The term "NAT gateway" in this document refers to both types without distinction.
+// The NAT gateways involved in this operation include Internet NAT gateways and VPC NAT gateways. The term "NAT gateway" in this document refers to both types unless otherwise specified.
 //
 // @param tmpReq - ModifyNatGatewayAttributeRequest
 //
@@ -35553,6 +35812,10 @@ func (client *Client) ModifyNatGatewayAttributeWithOptions(tmpReq *ModifyNatGate
 	}
 	request := &ModifyNatGatewayAttributeShrinkRequest{}
 	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Ipv6Config) {
+		request.Ipv6ConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Ipv6Config, dara.String("Ipv6Config"), dara.String("json"))
+	}
+
 	if !dara.IsNil(tmpReq.LogDelivery) {
 		request.LogDeliveryShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LogDelivery, dara.String("LogDelivery"), dara.String("json"))
 	}
@@ -35572,6 +35835,10 @@ func (client *Client) ModifyNatGatewayAttributeWithOptions(tmpReq *ModifyNatGate
 
 	if !dara.IsNil(request.IcmpReplyEnabled) {
 		query["IcmpReplyEnabled"] = request.IcmpReplyEnabled
+	}
+
+	if !dara.IsNil(request.Ipv6ConfigShrink) {
+		query["Ipv6Config"] = request.Ipv6ConfigShrink
 	}
 
 	if !dara.IsNil(request.LogDeliveryShrink) {
@@ -35635,7 +35902,7 @@ func (client *Client) ModifyNatGatewayAttributeWithOptions(tmpReq *ModifyNatGate
 //
 // Description:
 //
-// The NAT gateways supported by this operation include Internet NAT gateways and VPC NAT gateways. The term "NAT gateway" in this document refers to both types without distinction.
+// The NAT gateways involved in this operation include Internet NAT gateways and VPC NAT gateways. The term "NAT gateway" in this document refers to both types unless otherwise specified.
 //
 // @param request - ModifyNatGatewayAttributeRequest
 //
@@ -35653,11 +35920,11 @@ func (client *Client) ModifyNatGatewayAttribute(request *ModifyNatGatewayAttribu
 
 // Summary:
 //
-// Modifies the NAT gateway resource prefetch.
+// Modifies the NAT resource prefetch.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.
+// Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.
 //
 // @param tmpReq - ModifyNatGatewayCapacityReservationRequest
 //
@@ -35727,11 +35994,11 @@ func (client *Client) ModifyNatGatewayCapacityReservationWithOptions(tmpReq *Mod
 
 // Summary:
 //
-// Modifies the NAT gateway resource prefetch.
+// Modifies the NAT resource prefetch.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway. This operation supports creating, updating, and deleting resource reservations.
+// Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/nat-gateway/user-guide/nat-resource-reservation) and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.77e72b1bK9GnAX#/nat/detail/nat_gw) of NAT Gateway before you call this operation. This operation supports creating, updating, and deleting resource reservations.
 //
 // @param request - ModifyNatGatewayCapacityReservationRequest
 //
@@ -37515,17 +37782,17 @@ func (client *Client) ModifyVRouterAttribute(request *ModifyVRouterAttributeRequ
 
 // Summary:
 //
-// Modifies the configuration of a specified vSwitch.
+// Modifies the configurations of a specified vSwitch.
 //
 // Description:
 //
-// - **ModifyVSwitchAttribute*	- is an asynchronous operation. After you call this operation, the system returns a request ID, but the vSwitch configuration has not been modified yet. The modification task is still running in the background. You can call [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) to query the modification status of the vSwitch:
+// - The **ModifyVSwitchAttribute*	- operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the modification status of the vSwitch:
 //
-//   - If the vSwitch is in the **Pending*	- state, the configuration is being modified.
+//   - If the vSwitch is in the **Pending*	- state, the configurations of the vSwitch are being modified.
 //
 //   - If the vSwitch is in the **Available*	- state, the vSwitch is available.
 //
-// - **ModifyVSwitchAttribute*	- does not support concurrent modifications to the same vSwitch.
+// - The **ModifyVSwitchAttribute*	- operation does not support concurrent modifications to the configurations of the same vSwitch.
 //
 // @param request - ModifyVSwitchAttributeRequest
 //
@@ -37542,6 +37809,10 @@ func (client *Client) ModifyVSwitchAttributeWithOptions(request *ModifyVSwitchAt
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
 		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.EnableDns64) {
+		query["EnableDns64"] = request.EnableDns64
 	}
 
 	if !dara.IsNil(request.EnableIPv6) {
@@ -37613,17 +37884,17 @@ func (client *Client) ModifyVSwitchAttributeWithOptions(request *ModifyVSwitchAt
 
 // Summary:
 //
-// Modifies the configuration of a specified vSwitch.
+// Modifies the configurations of a specified vSwitch.
 //
 // Description:
 //
-// - **ModifyVSwitchAttribute*	- is an asynchronous operation. After you call this operation, the system returns a request ID, but the vSwitch configuration has not been modified yet. The modification task is still running in the background. You can call [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) to query the modification status of the vSwitch:
+// - The **ModifyVSwitchAttribute*	- operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the [DescribeVSwitchAttributes](https://help.aliyun.com/document_detail/94567.html) operation to query the modification status of the vSwitch:
 //
-//   - If the vSwitch is in the **Pending*	- state, the configuration is being modified.
+//   - If the vSwitch is in the **Pending*	- state, the configurations of the vSwitch are being modified.
 //
 //   - If the vSwitch is in the **Available*	- state, the vSwitch is available.
 //
-// - **ModifyVSwitchAttribute*	- does not support concurrent modifications to the same vSwitch.
+// - The **ModifyVSwitchAttribute*	- operation does not support concurrent modifications to the configurations of the same vSwitch.
 //
 // @param request - ModifyVSwitchAttributeRequest
 //
@@ -38177,7 +38448,7 @@ func (client *Client) ModifyVpcAttribute(request *ModifyVpcAttributeRequest) (_r
 
 // Summary:
 //
-// Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).
+// Modifies the primary or secondary CIDR block of a VPC.
 //
 // @param request - ModifyVpcCidrBlockRequest
 //
@@ -38241,7 +38512,7 @@ func (client *Client) ModifyVpcCidrBlockWithOptions(request *ModifyVpcCidrBlockR
 
 // Summary:
 //
-// Modifies the primary CIDR block or a secondary CIDR block of a virtual private cloud (VPC).
+// Modifies the primary or secondary CIDR block of a VPC.
 //
 // @param request - ModifyVpcCidrBlockRequest
 //
@@ -40813,7 +41084,7 @@ func (client *Client) RemoveCommonBandwidthPackageIp(request *RemoveCommonBandwi
 
 // Summary:
 //
-// Removes an EIP from an Internet Shared Bandwidth instance.
+// Removes an elastic IP address (EIP) from an Internet Shared Bandwidth instance.
 //
 // @param request - RemoveGlobalAccelerationInstanceIpRequest
 //
@@ -40881,7 +41152,7 @@ func (client *Client) RemoveGlobalAccelerationInstanceIpWithOptions(request *Rem
 
 // Summary:
 //
-// Removes an EIP from an Internet Shared Bandwidth instance.
+// Removes an elastic IP address (EIP) from an Internet Shared Bandwidth instance.
 //
 // @param request - RemoveGlobalAccelerationInstanceIpRequest
 //
@@ -40993,13 +41264,13 @@ func (client *Client) RemoveIPv6TranslatorAclListEntry(request *RemoveIPv6Transl
 //
 // Description:
 //
-// - **RemoveSourcesFromTrafficMirrorSession*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the traffic mirror sources have not been removed yet. The removal task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the status of the traffic mirror session:
+// - **RemoveSourcesFromTrafficMirrorSession*	- is an asynchronous operation. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately removed. The deletion task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the status of the traffic mirror session:
 //
 //   - If the traffic mirror session is in the **Modifying*	- state, the traffic mirror sources are being removed.
 //
-//   - If the traffic mirror session is in the **Created*	- state, the traffic mirror sources have been removed.
+//   - If the traffic mirror session is in the **Created*	- state, the traffic mirror sources are removed.
 //
-// - **RemoveSourcesFromTrafficMirrorSession*	- does not support concurrent removal of traffic mirror sources from the same traffic mirror session.
+// - You cannot call **RemoveSourcesFromTrafficMirrorSession*	- to concurrently remove traffic mirror sources from the same traffic mirror session.
 //
 // @param request - RemoveSourcesFromTrafficMirrorSessionRequest
 //
@@ -41079,13 +41350,13 @@ func (client *Client) RemoveSourcesFromTrafficMirrorSessionWithOptions(request *
 //
 // Description:
 //
-// - **RemoveSourcesFromTrafficMirrorSession*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the traffic mirror sources have not been removed yet. The removal task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the status of the traffic mirror session:
+// - **RemoveSourcesFromTrafficMirrorSession*	- is an asynchronous operation. After you call this operation, the system returns a request ID, but the traffic mirror sources are not immediately removed. The deletion task is still running in the background. You can call [ListTrafficMirrorSessions](https://help.aliyun.com/document_detail/261367.html) to query the status of the traffic mirror session:
 //
 //   - If the traffic mirror session is in the **Modifying*	- state, the traffic mirror sources are being removed.
 //
-//   - If the traffic mirror session is in the **Created*	- state, the traffic mirror sources have been removed.
+//   - If the traffic mirror session is in the **Created*	- state, the traffic mirror sources are removed.
 //
-// - **RemoveSourcesFromTrafficMirrorSession*	- does not support concurrent removal of traffic mirror sources from the same traffic mirror session.
+// - You cannot call **RemoveSourcesFromTrafficMirrorSession*	- to concurrently remove traffic mirror sources from the same traffic mirror session.
 //
 // @param request - RemoveSourcesFromTrafficMirrorSessionRequest
 //
@@ -41957,11 +42228,11 @@ func (client *Client) StopFailoverTestJob(request *StopFailoverTestJobRequest) (
 
 // Summary:
 //
-// Performs an active/standby switchover for a route target group.
+// Performs a primary/secondary switchover for a route target group.
 //
 // Description:
 //
-// Performs an active/standby switchover for a route target group.
+// Performs a primary/secondary switchover for a route target group.
 //
 // @param request - SwitchActiveRouteTargetRequest
 //
@@ -41978,6 +42249,10 @@ func (client *Client) SwitchActiveRouteTargetWithOptions(request *SwitchActiveRo
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.RegionId) {
@@ -42017,11 +42292,11 @@ func (client *Client) SwitchActiveRouteTargetWithOptions(request *SwitchActiveRo
 
 // Summary:
 //
-// Performs an active/standby switchover for a route target group.
+// Performs a primary/secondary switchover for a route target group.
 //
 // Description:
 //
-// Performs an active/standby switchover for a route target group.
+// Performs a primary/secondary switchover for a route target group.
 //
 // @param request - SwitchActiveRouteTargetRequest
 //
@@ -44614,15 +44889,15 @@ func (client *Client) UpdatePublicIpAddressPoolAttribute(request *UpdatePublicIp
 
 // Summary:
 //
-// Updates the information of a route target group instance, including the name, description, and disabled members.
+// Updates the information about a route target group instance, including the name, description, and disabled members.
 //
 // Description:
 //
-// - The **UpdateRouteTargetGroup*	- operation is asynchronous. The system returns a request ID, but the route target group is not yet updated. The update task is still running in the background. You can call the ListRouteTargetGroup operation to query the update status of the route target group:
+// - The **UpdateRouteTargetGroup*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the update task is still running in the background. You can call ListRouteTargetGroup to query the update status of the route target group:
 //
-//   - If the route target group is in the **Updating*	- state, the route target group is being updated.
+//   - When the route target group is in the **Updating*	- state, the route target group is being updated.
 //
-//   - If the route target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, the route target group is updated.
+//   - When the route target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, the update is complete.
 //
 // @param request - UpdateRouteTargetGroupRequest
 //
@@ -44639,6 +44914,14 @@ func (client *Client) UpdateRouteTargetGroupWithOptions(request *UpdateRouteTarg
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.IpVersion) {
+		query["IpVersion"] = request.IpVersion
 	}
 
 	if !dara.IsNil(request.RegionId) {
@@ -44686,15 +44969,15 @@ func (client *Client) UpdateRouteTargetGroupWithOptions(request *UpdateRouteTarg
 
 // Summary:
 //
-// Updates the information of a route target group instance, including the name, description, and disabled members.
+// Updates the information about a route target group instance, including the name, description, and disabled members.
 //
 // Description:
 //
-// - The **UpdateRouteTargetGroup*	- operation is asynchronous. The system returns a request ID, but the route target group is not yet updated. The update task is still running in the background. You can call the ListRouteTargetGroup operation to query the update status of the route target group:
+// - The **UpdateRouteTargetGroup*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the update task is still running in the background. You can call ListRouteTargetGroup to query the update status of the route target group:
 //
-//   - If the route target group is in the **Updating*	- state, the route target group is being updated.
+//   - When the route target group is in the **Updating*	- state, the route target group is being updated.
 //
-//   - If the route target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, the route target group is updated.
+//   - When the route target group is in the **Available**, **Unavailable**, **Switched**, or **Abnormal*	- state, the update is complete.
 //
 // @param request - UpdateRouteTargetGroupRequest
 //

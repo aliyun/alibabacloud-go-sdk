@@ -76,7 +76,7 @@ type ListBusinessAccessPointsResponseBodyBusinessAccessPoints struct {
 	//
 	// example:
 	//
-	// 杭州-萧山-B
+	// Hangzhou-Xiaoshan-B
 	AccessPointName *string `json:"AccessPointName,omitempty" xml:"AccessPointName,omitempty"`
 	// The CloudBox instance ID.
 	//

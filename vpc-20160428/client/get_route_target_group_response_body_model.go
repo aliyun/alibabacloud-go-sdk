@@ -13,6 +13,8 @@ type iGetRouteTargetGroupResponseBody interface {
 	GetConfigMode() *string
 	SetCreateTime(v string) *GetRouteTargetGroupResponseBody
 	GetCreateTime() *string
+	SetIpVersion(v string) *GetRouteTargetGroupResponseBody
+	GetIpVersion() *string
 	SetRegionId(v string) *GetRouteTargetGroupResponseBody
 	GetRegionId() *string
 	SetRequestId(v string) *GetRouteTargetGroupResponseBody
@@ -38,7 +40,7 @@ type iGetRouteTargetGroupResponseBody interface {
 type GetRouteTargetGroupResponseBody struct {
 	// The configuration mode of the route target group. Valid values:
 	//
-	// - **Active-Standby**: Active/standby mode.
+	// - **Active-Standby**: active/standby mode.
 	//
 	// example:
 	//
@@ -50,7 +52,15 @@ type GetRouteTargetGroupResponseBody struct {
 	//
 	// 2025-12-30T06:40:50Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID of the region where the VPC to which the route target group belongs is deployed. You can call the DescribeRegions operation to query the region ID.
+	// The IP version.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// IPv4
+	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
+	// The ID of the region where the VPC to which the route target group belongs is deployed. You can call the DescribeRegions operation to query region IDs.
 	//
 	// example:
 	//
@@ -74,7 +84,7 @@ type GetRouteTargetGroupResponseBody struct {
 	//
 	// myRouteTargetGroupDescription
 	RouteTargetGroupDescription *string `json:"RouteTargetGroupDescription,omitempty" xml:"RouteTargetGroupDescription,omitempty"`
-	// The routing target group instance ID.
+	// The ID of the route target group.
 	//
 	// example:
 	//
@@ -88,23 +98,23 @@ type GetRouteTargetGroupResponseBody struct {
 	RouteTargetGroupName *string `json:"RouteTargetGroupName,omitempty" xml:"RouteTargetGroupName,omitempty"`
 	// The members of the route target group.
 	RouteTargetMemberList []*GetRouteTargetGroupResponseBodyRouteTargetMemberList `json:"RouteTargetMemberList,omitempty" xml:"RouteTargetMemberList,omitempty" type:"Repeated"`
-	// The status of the routing target group. Valid values:
+	// The status of the route target group. Valid values:
 	//
-	// - **Recovering**: The system is switching back to the primary instance.
+	// - **Recovering**: Switching back to the primary instance.
 	//
-	// - **Switched**: The active/standby switchover is completed.
+	// - **Switched**: Primary and secondary instances switched.
 	//
-	// - **Available**: The routing target group is available.
+	// - **Available**: Active.
 	//
-	// - **Abnormal**: Secondary instance failures.
+	// - **Abnormal**: The secondary instance is abnormal.
 	//
-	// - **Pending**: The routing target group is being created.
+	// - **Pending**: Creating.
 	//
-	// - **Switching**: An active/standby switchover is in progress.
+	// - **Switching**: Switching between primary and secondary instances.
 	//
-	// - **Deleting**: The routing target group is being deleted.
+	// - **Deleting**: Delete in progress.
 	//
-	// - **Unavailable**: Both primary and secondary instances have instance failures.
+	// - **Unavailable**: Both primary and secondary instances are abnormal.
 	//
 	// example:
 	//
@@ -134,6 +144,10 @@ func (s *GetRouteTargetGroupResponseBody) GetConfigMode() *string {
 
 func (s *GetRouteTargetGroupResponseBody) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *GetRouteTargetGroupResponseBody) GetIpVersion() *string {
+	return s.IpVersion
 }
 
 func (s *GetRouteTargetGroupResponseBody) GetRegionId() *string {
@@ -183,6 +197,11 @@ func (s *GetRouteTargetGroupResponseBody) SetConfigMode(v string) *GetRouteTarge
 
 func (s *GetRouteTargetGroupResponseBody) SetCreateTime(v string) *GetRouteTargetGroupResponseBody {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *GetRouteTargetGroupResponseBody) SetIpVersion(v string) *GetRouteTargetGroupResponseBody {
+	s.IpVersion = &v
 	return s
 }
 
@@ -265,7 +284,7 @@ type GetRouteTargetGroupResponseBodyRouteTargetMemberList struct {
 	//
 	// - **Disable**: Disabled.
 	//
-	// You can replace only a disabled route target group member with another instance. You cannot modify an enabled route target group member.
+	// Only disabled route target group members can be replaced with other instances. Enabled route target group members cannot be modified.
 	//
 	// example:
 	//
@@ -281,15 +300,17 @@ type GetRouteTargetGroupResponseBodyRouteTargetMemberList struct {
 	//
 	// Normal
 	HealthCheckStatus *string `json:"HealthCheckStatus,omitempty" xml:"HealthCheckStatus,omitempty"`
-	// The routing target group member instance ID.
+	// The instance ID of the route target group member.
 	//
 	// example:
 	//
 	// ep-xxxx
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The type of the route target group member. Valid values:
+	// The type of the route target group member.
 	//
-	// - **GatewayLoadBalancerEndpoint**: Gateway load balancer endpoint.
+	// Currently supported types:
+	//
+	// - **GatewayLoadBalancerEndpoint**
 	//
 	// example:
 	//

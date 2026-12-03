@@ -42,7 +42,7 @@ type iCreateRouteEntryRequest interface {
 type CreateRouteEntryRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
 	//
 	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
@@ -58,7 +58,7 @@ type CreateRouteEntryRequest struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The destination CIDR block of the custom route entry. IPv4 CIDR blocks, IPv6 CIDR blocks, destination CIDR blocks of prefix lists, and instance IDs of prefix lists are supported. The destination CIDR block must meet the following requirements:
+	// The destination CIDR block of the custom route entry. IPv4 CIDR blocks, IPv6 CIDR blocks, destination CIDR blocks of prefix lists, and prefix list instance IDs are supported. The destination CIDR block must meet the following requirements:
 	//
 	//
 	//
@@ -76,9 +76,9 @@ type CreateRouteEntryRequest struct {
 	DestinationCidrBlock *string `json:"DestinationCidrBlock,omitempty" xml:"DestinationCidrBlock,omitempty"`
 	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: prechecks the request without creating the route entry. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+	// - **true**: The system prechecks the request without creating the route entry. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
+	// - **false*	- (default): The system sends a regular request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type CreateRouteEntryRequest struct {
 	//
 	// - **RouterInterface**: a vRouter interface.
 	//
-	// - **NetworkInterface**: an elastic network interface controller (NIC).
+	// - **NetworkInterface**: an elastic network interface (ENI).
 	//
 	// - **VpnGateway**: a VPN gateway.
 	//
@@ -112,7 +112,7 @@ type CreateRouteEntryRequest struct {
 	//
 	// - **NatGateway**: a NAT gateway.
 	//
-	// - **Attachment**: a forward router.
+	// - **Attachment**: a transit router.
 	//
 	// - **VpcPeer**: a VPC peering connection.
 	//
@@ -122,9 +122,9 @@ type CreateRouteEntryRequest struct {
 	//
 	// - **Ecr**: an Express Connect Router (ECR).
 	//
-	// - **GatewayLoadBalancerEndpoint**: a gateway load balancing endpoint (GWLBe).
+	// - **GatewayLoadBalancerEndpoint**: a Gateway Load Balancer endpoint (GWLBe).
 	//
-	// - **RouteTargetGroup**: a routing target group.
+	// - **RouteTargetGroup**: a route target group.
 	//
 	// example:
 	//
@@ -132,9 +132,9 @@ type CreateRouteEntryRequest struct {
 	NextHopType  *string `json:"NextHopType,omitempty" xml:"NextHopType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the region to which the route table belongs.
+	// The region ID of the route table.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
 	//
 	// example:
 	//
@@ -314,7 +314,7 @@ type CreateRouteEntryRequestNextHopList struct {
 	//
 	// ri-2zeo3xzyf3cd8r4****
 	NextHopId *string `json:"NextHopId,omitempty" xml:"NextHopId,omitempty"`
-	// The type of the next hop for the ECMP route. Set the value to **RouterInterface**, which specifies a router interface.
+	// The type of the next hop for the ECMP route. Valid value: **RouterInterface*	- (router interface).
 	//
 	// example:
 	//

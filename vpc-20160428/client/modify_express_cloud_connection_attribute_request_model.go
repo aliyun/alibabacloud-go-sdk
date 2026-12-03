@@ -44,7 +44,7 @@ type ModifyExpressCloudConnectionAttributeRequest struct {
 	//
 	// example:
 	//
-	// ``172.16.**.**``
+	// `172.16.**.**`
 	CeIp *string `json:"CeIp,omitempty" xml:"CeIp,omitempty"`
 	// The description of the Express Cloud Connection.
 	//
@@ -72,7 +72,7 @@ type ModifyExpressCloudConnectionAttributeRequest struct {
 	//
 	// example:
 	//
-	// ``10.10.**.**``
+	// `10.10.**.**`
 	PeIp *string `json:"PeIp,omitempty" xml:"PeIp,omitempty"`
 	// The region ID of the Express Cloud Connection instance.
 	//

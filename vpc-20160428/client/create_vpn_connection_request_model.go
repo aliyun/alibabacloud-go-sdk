@@ -200,7 +200,7 @@ type CreateVpnConnectionRequest struct {
 	//
 	// - **IkeConfig.Psk**: The pre-shared key used for authentication between the VPN gateway and the data center.
 	//
-	//     - The key must be 1 to 100 characters in length, and can contain digits, letters, and the following special characters: ```~!\\`@#$%^&*()_-+={}[]|;:\\",.<>/?``` The key cannot contain spaces.
+	//     - The key must be 1 to 100 characters in length, and can contain digits, letters, and the following special characters: ```~!\`@#$%^&*()_-+={}[]|;:\",.<>/?``` The key cannot contain spaces.
 	//
 	//     - If you do not specify a pre-shared key, the system randomly generates a string as the pre-shared key. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/2526951.html) operation to query the automatically generated pre-shared key.
 	//
@@ -965,7 +965,7 @@ type CreateVpnConnectionRequestTunnelOptionsSpecificationTunnelIkeConfig struct 
 	LocalId *string `json:"LocalId,omitempty" xml:"LocalId,omitempty"`
 	// The pre-shared key used for authentication between the tunnel and the peer.
 	//
-	// - The key must be 1 to 100 characters in length, and can contain digits, letters, and the following special characters: ```~!\\`@#$%^&*()_-+={}[]|;:\\",.<>/?``` The key cannot contain spaces.
+	// - The key must be 1 to 100 characters in length, and can contain digits, letters, and the following special characters: ```~!\`@#$%^&*()_-+={}[]|;:\",.<>/?``` The key cannot contain spaces.
 	//
 	// - If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/2526951.html) operation to query the automatically generated pre-shared key.
 	//

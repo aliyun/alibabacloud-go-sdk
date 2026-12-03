@@ -31,6 +31,8 @@ type iCreateNatGatewayRequest interface {
 	GetInternetChargeType() *string
 	SetIpv4Prefix(v string) *CreateNatGatewayRequest
 	GetIpv4Prefix() *string
+	SetIpv6Config(v *CreateNatGatewayRequestIpv6Config) *CreateNatGatewayRequest
+	GetIpv6Config() *CreateNatGatewayRequestIpv6Config
 	SetName(v string) *CreateNatGatewayRequest
 	GetName() *string
 	SetNatIp(v string) *CreateNatGatewayRequest
@@ -114,13 +116,13 @@ type CreateNatGatewayRequest struct {
 	//
 	// Invalid parameter
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The EIP binding mode of the NAT gateway. Valid values:
+	// The EIP attach mode of the NAT gateway. Valid values:
 	//
-	// - **MULTI_BINDED*	- (default): multi-EIP NIC-visible mode.
+	// - **MULTI_BINDED*	- (default): multi-EIP to network interface controller (NIC) mode.
 	//
-	// - **NAT**: NAT mode, which is compatible with IPv4 gateways.
+	// - **NAT**: standard mode, which is compatible with IPv4 gateways.
 	//
-	//   > When the EIP binding mode of the NAT gateway is set to NAT mode, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch to which the NAT gateway belongs does not have available idle private IP addresses, you cannot bind new EIPs. When the EIP binding mode of the NAT gateway is set to NAT mode, the NAT gateway supports a maximum of 50 EIPs.
+	//   > If the EIP attach mode of the NAT gateway is set to the standard mode, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch does not have available idle private IP addresses, you cannot attach new EIPs. In the standard mode, a NAT gateway supports up to 50 EIPs.
 	//
 	// example:
 	//
@@ -142,7 +144,7 @@ type CreateNatGatewayRequest struct {
 	//
 	//
 	//
-	// For more information, see [Internet NAT gateway billing](https://help.aliyun.com/document_detail/48126.html) and [VPC NAT gateway billing](https://help.aliyun.com/document_detail/270913.html).
+	// For more information, see [Billing of Internet NAT gateways](https://help.aliyun.com/document_detail/48126.html) and [Billing of VPC NAT gateways](https://help.aliyun.com/document_detail/270913.html).
 	//
 	// example:
 	//
@@ -154,7 +156,7 @@ type CreateNatGatewayRequest struct {
 	//
 	// PayByLcu
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
-	// The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unallocated reserved CIDR block in the vSwitch to which the NAT gateway belongs.
+	// The IP prefix CIDR block that is used to create NAT IP addresses in batches. Specify an unallocated reserved CIDR block in the vSwitch to which the NAT gateway belongs.
 	//
 	// > This parameter takes effect only for VPC NAT gateways.
 	//
@@ -162,9 +164,11 @@ type CreateNatGatewayRequest struct {
 	//
 	// 192.168.0.0/28
 	Ipv4Prefix *string `json:"Ipv4Prefix,omitempty" xml:"Ipv4Prefix,omitempty"`
+	// The IPv6 configuration.
+	Ipv6Config *CreateNatGatewayRequestIpv6Config `json:"Ipv6Config,omitempty" xml:"Ipv6Config,omitempty" type:"Struct"`
 	// The name of the NAT gateway.
 	//
-	// The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, underscores (_), and hyphens (-).
+	// The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), and hyphens (-).
 	//
 	// If you do not specify this parameter, the system generates a default name for the NAT gateway.
 	//
@@ -172,7 +176,7 @@ type CreateNatGatewayRequest struct {
 	//
 	// fortest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The private IP address that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block of the NAT gateway. If this parameter is left empty, an IP address is randomly allocated.
+	// The private IP address that is occupied by the NAT gateway. Specify an unallocated IP address from the vSwitch CIDR block to which the NAT gateway belongs. If this parameter is left empty, the system randomly allocates an IP address.
 	//
 	// > This parameter takes effect only for VPC NAT gateways.
 	//
@@ -326,6 +330,10 @@ func (s *CreateNatGatewayRequest) GetIpv4Prefix() *string {
 	return s.Ipv4Prefix
 }
 
+func (s *CreateNatGatewayRequest) GetIpv6Config() *CreateNatGatewayRequestIpv6Config {
+	return s.Ipv6Config
+}
+
 func (s *CreateNatGatewayRequest) GetName() *string {
 	return s.Name
 }
@@ -445,6 +453,11 @@ func (s *CreateNatGatewayRequest) SetIpv4Prefix(v string) *CreateNatGatewayReque
 	return s
 }
 
+func (s *CreateNatGatewayRequest) SetIpv6Config(v *CreateNatGatewayRequestIpv6Config) *CreateNatGatewayRequest {
+	s.Ipv6Config = v
+	return s
+}
+
 func (s *CreateNatGatewayRequest) SetName(v string) *CreateNatGatewayRequest {
 	s.Name = &v
 	return s
@@ -531,6 +544,11 @@ func (s *CreateNatGatewayRequest) Validate() error {
 			return err
 		}
 	}
+	if s.Ipv6Config != nil {
+		if err := s.Ipv6Config.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Tag != nil {
 		for _, item := range s.Tag {
 			if item != nil {
@@ -598,14 +616,48 @@ func (s *CreateNatGatewayRequestAccessMode) Validate() error {
 	return dara.Validate(s)
 }
 
+type CreateNatGatewayRequestIpv6Config struct {
+	// Specifies whether to enable IPv6. Valid values:
+	//
+	// - **true**: enables IPv6.
+	//
+	// - **false*	- (default): disables IPv6.
+	//
+	// example:
+	//
+	// false
+	Ipv6Enabled *bool `json:"Ipv6Enabled,omitempty" xml:"Ipv6Enabled,omitempty"`
+}
+
+func (s CreateNatGatewayRequestIpv6Config) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateNatGatewayRequestIpv6Config) GoString() string {
+	return s.String()
+}
+
+func (s *CreateNatGatewayRequestIpv6Config) GetIpv6Enabled() *bool {
+	return s.Ipv6Enabled
+}
+
+func (s *CreateNatGatewayRequestIpv6Config) SetIpv6Enabled(v bool) *CreateNatGatewayRequestIpv6Config {
+	s.Ipv6Enabled = &v
+	return s
+}
+
+func (s *CreateNatGatewayRequestIpv6Config) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateNatGatewayRequestTag struct {
-	// The tag key. You can use the Tag.N.Key format when you call API operations. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// The tag key. To specify a tag key in an API request, use the Tag.N.Key format, where N ranges from 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. You can use the Tag.N.Value format when you call API operations. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// The tag value. To specify a tag value in an API request, use the Tag.N.Value format, where N ranges from 1 to 20. The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//

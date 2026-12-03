@@ -86,13 +86,13 @@ type DescribeFlowLogsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **20**.
+	// The number of entries per page for a paging query. Maximum value: **50**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The Log Service project that manages the captured traffic.
+	// The Simple Log Service project that manages the captured traffic.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type DescribeFlowLogsRequest struct {
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 	// The region ID of the flow log.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +122,7 @@ type DescribeFlowLogsRequest struct {
 	ResourceId           *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The resource type of the traffic to catch. Valid values:
+	// The type of the resource whose traffic you want to catch. Valid values:
 	//
 	//
 	//
@@ -130,11 +130,11 @@ type DescribeFlowLogsRequest struct {
 	//
 	//
 	//
-	// - **VSwitch**: all elastic network interface controller (NIC) in a vSwitch.
+	// - **VSwitch**: all elastic network interface controller (NIC) instances in the vSwitch.
 	//
 	//
 	//
-	// - **VPC**: all elastic network interface controller (NIC) in a virtual private cloud (VPC).
+	// - **VPC**: all elastic network interface controller (NIC) instances in the virtual private cloud (VPC).
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type DescribeFlowLogsRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The list of tags.
 	Tags []*DescribeFlowLogsRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The traffic type to catch. Valid values:
+	// The traffic type to collect. Valid values:
 	//
 	//
 	//
@@ -162,11 +162,11 @@ type DescribeFlowLogsRequest struct {
 	//
 	//
 	//
-	// - **Allow**: traffic that access control allows.
+	// - **Allow**: traffic allowed by access control.
 	//
 	//
 	//
-	// - **Drop**: traffic that access control policies deny.
+	// - **Drop**: traffic that access control rules deny.
 	//
 	// example:
 	//
@@ -373,7 +373,7 @@ func (s *DescribeFlowLogsRequest) Validate() error {
 }
 
 type DescribeFlowLogsRequestTags struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
 	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
@@ -381,7 +381,7 @@ type DescribeFlowLogsRequestTags struct {
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
 	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//

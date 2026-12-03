@@ -171,7 +171,7 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	// 47.22.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// Indicates whether IPsec-VPN is enabled. Valid values:
+	// Indicates whether the IPsec-VPN feature is enabled. Valid values:
 	//
 	// - **enable**: enabled.
 	//
@@ -239,7 +239,7 @@ type DescribeVpnGatewayResponseBody struct {
 	SslVpn *string `json:"SslVpn,omitempty" xml:"SslVpn,omitempty"`
 	// The IP address for SSL-VPN connections.
 	//
-	// This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance that has a public network type and supports creating dual-tunnel IPsec-VPN connections.
+	// This parameter is returned only when the SSL-VPN feature is enabled on a VPN gateway instance with a public network type that supports creating dual-tunnel IPsec-VPN connections.
 	//
 	// example:
 	//
@@ -269,7 +269,7 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	//     - **false**: not supported.
 	//
-	// - **VisuallySsl**: indicates whether the VPN gateway supports viewing SSL client connection information.
+	// - **VisuallySsl**: indicates whether the VPN gateway supports viewing connection information of SSL clients.
 	//
 	//     - **true**: supported.
 	//
@@ -299,7 +299,7 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"VpnEnableBgp\\":\\"true\\",\\"VisuallySsl\\":\\"true\\",\\"PbrPriority\\":\\"true\\",\\"VpnNewImage\\":\\"true\\",\\"description\\":\\"Forwarding 1.3.24\\",\\"VpnVersion\\":\\"v1.2.4\\",\\"IDaaSNewVersion\\":\\"true\\"}
+	// {\"VpnEnableBgp\":\"true\",\"VisuallySsl\":\"true\",\"PbrPriority\":\"true\",\"VpnNewImage\":\"true\",\"description\":\"Forwarding 1.3.24\",\"VpnVersion\":\"v1.2.4\",\"IDaaSNewVersion\":\"true\"}
 	Tag  *string                             `json:"Tag,omitempty" xml:"Tag,omitempty"`
 	Tags *DescribeVpnGatewayResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
 	// The ID of the vSwitch to which the VPN gateway belongs.
@@ -706,7 +706,7 @@ type DescribeVpnGatewayResponseBodyReservationData struct {
 	//
 	// - **1**: the renewal or renewal with specification change order has not taken effect.
 	//
-	// - **2**: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl*	- indicate the specifications before the temporary upgrade.
+	// - **2**: the temporary upgrade order has taken effect. After the restoration time is reached, the system restores the VPN gateway to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl*	- indicate the specification before the temporary upgrade.
 	//
 	// example:
 	//

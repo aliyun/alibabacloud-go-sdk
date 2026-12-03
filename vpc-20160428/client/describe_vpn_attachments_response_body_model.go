@@ -163,7 +163,7 @@ type DescribeVpnAttachmentsResponseBodyVpnAttachments struct {
 	//
 	// example:
 	//
-	// {\\"description\\":\\"forwarding1.7.22\\",\\"VisuallySsl\\":\\"true\\",\\"PbrPriority\\":\\"true\\",\\"BGPSupport\\":\\"true\\",\\"IDaaSNewVersion\\":\\"true\\"}
+	// {\"description\":\"forwarding1.7.22\",\"VisuallySsl\":\"true\",\"PbrPriority\":\"true\",\"BGPSupport\":\"true\",\"IDaaSNewVersion\":\"true\"}
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
 	// The list of tags associated with the IPsec-VPN connection.
 	Tags []*DescribeVpnAttachmentsResponseBodyVpnAttachmentsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`

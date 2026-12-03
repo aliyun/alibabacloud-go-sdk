@@ -68,6 +68,14 @@ type ModifyVpnAttachmentAttributeResponseBody struct {
 	AttachInstanceId *string `json:"AttachInstanceId,omitempty" xml:"AttachInstanceId,omitempty"`
 	// The type of resource associated with the IPsec-VPN connection.
 	//
+	// Valid values:
+	//
+	// - **CEN**: The IPsec-VPN connection is attached to a transit router instance.
+	//
+	// - **VPNGW**: The IPsec-VPN connection is attached to a VPN gateway instance.
+	//
+	// - **NO_ASSOCIATED**: The IPsec-VPN connection is not attached to any resource.
+	//
 	// example:
 	//
 	// CEN
@@ -93,6 +101,12 @@ type ModifyVpnAttachmentAttributeResponseBody struct {
 	// desctest
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Indicates whether the IPsec-VPN connection configuration takes effect immediately.
+	//
+	// Valid values:
+	//
+	// - **true**: yes.
+	//
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -155,6 +169,12 @@ type ModifyVpnAttachmentAttributeResponseBody struct {
 	// nametest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The network type of the IPsec-VPN connection.
+	//
+	// Valid values:
+	//
+	// - **public**: public network.
+	//
+	// - **private**: private network.
 	//
 	// example:
 	//
@@ -727,11 +747,23 @@ type ModifyVpnAttachmentAttributeResponseBodyTunnelOptionsSpecification struct {
 	CustomerGatewayId *string `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
 	// Indicates whether the DPD feature is enabled for the tunnel.
 	//
+	// Valid values:
+	//
+	// - **true**: enabled.
+	//
+	// - **false**: disabled.
+	//
 	// example:
 	//
 	// true
 	EnableDpd *bool `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
 	// Indicates whether the NAT traversal feature is enabled for the tunnel.
+	//
+	// Valid values:
+	//
+	// - **true**: enabled.
+	//
+	// - **false**: disabled.
 	//
 	// example:
 	//
@@ -744,6 +776,12 @@ type ModifyVpnAttachmentAttributeResponseBodyTunnelOptionsSpecification struct {
 	// 47.XX.XX.66
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
 	// The role of the tunnel.
+	//
+	// Valid values:
+	//
+	// - **master**: The tunnel is the master tunnel.
+	//
+	// - **slave**: The tunnel is the backup tunnel.
 	//
 	// example:
 	//
@@ -772,6 +810,10 @@ type ModifyVpnAttachmentAttributeResponseBodyTunnelOptionsSpecification struct {
 	// The Phase 1 negotiation configuration.
 	TunnelIkeConfig *ModifyVpnAttachmentAttributeResponseBodyTunnelOptionsSpecificationTunnelIkeConfig `json:"TunnelIkeConfig,omitempty" xml:"TunnelIkeConfig,omitempty" type:"Struct"`
 	// The creation order of the tunnel.
+	//
+	// - **1**: the first tunnel.
+	//
+	// - **2**: the second tunnel.
 	//
 	// example:
 	//
@@ -1018,6 +1060,10 @@ type ModifyVpnAttachmentAttributeResponseBodyTunnelOptionsSpecificationTunnelIke
 	IkeLifetime *int64 `json:"IkeLifetime,omitempty" xml:"IkeLifetime,omitempty"`
 	// The negotiation mode of the IKE version. Valid values:
 	//
+	// - **main**: main mode. This mode ensures high security during negotiation.
+	//
+	// - **aggressive**: aggressive mode. This mode features fast negotiation and a high success rate.
+	//
 	// example:
 	//
 	// main
@@ -1231,6 +1277,12 @@ type ModifyVpnAttachmentAttributeResponseBodyVcoHealthCheck struct {
 	Dip *string `json:"Dip,omitempty" xml:"Dip,omitempty"`
 	// Indicates whether the health check feature is enabled for the IPsec-VPN connection.
 	//
+	// Valid values:
+	//
+	// - **true**: enabled.
+	//
+	// - **false**: disabled.
+	//
 	// example:
 	//
 	// true
@@ -1334,6 +1386,12 @@ func (s *ModifyVpnAttachmentAttributeResponseBodyVcoHealthCheck) Validate() erro
 type ModifyVpnAttachmentAttributeResponseBodyVpnBgpConfig struct {
 	// Indicates whether the BGP feature is enabled for the IPsec-VPN connection.
 	//
+	// Valid values:
+	//
+	// - **true**: enabled.
+	//
+	// - **false**: disabled.
+	//
 	// example:
 	//
 	// true
@@ -1363,6 +1421,12 @@ type ModifyVpnAttachmentAttributeResponseBodyVpnBgpConfig struct {
 	// 169.254.11.2
 	PeerBgpIp *string `json:"PeerBgpIp,omitempty" xml:"PeerBgpIp,omitempty"`
 	// The BGP negotiation status.
+	//
+	// Valid values:
+	//
+	// - **success**: normal.
+	//
+	// - **false**: abnormal.
 	//
 	// example:
 	//

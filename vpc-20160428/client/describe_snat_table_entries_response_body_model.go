@@ -147,6 +147,7 @@ func (s *DescribeSnatTableEntriesResponseBodySnatTableEntries) Validate() error 
 
 type DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry struct {
 	EipAffinity        *string `json:"EipAffinity,omitempty" xml:"EipAffinity,omitempty"`
+	MatchType          *string `json:"MatchType,omitempty" xml:"MatchType,omitempty"`
 	NatGatewayId       *string `json:"NatGatewayId,omitempty" xml:"NatGatewayId,omitempty"`
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitempty" xml:"NetworkInterfaceId,omitempty"`
 	SnatEntryId        *string `json:"SnatEntryId,omitempty" xml:"SnatEntryId,omitempty"`
@@ -156,6 +157,7 @@ type DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry struct {
 	SourceCIDR         *string `json:"SourceCIDR,omitempty" xml:"SourceCIDR,omitempty"`
 	SourceVSwitchId    *string `json:"SourceVSwitchId,omitempty" xml:"SourceVSwitchId,omitempty"`
 	Status             *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	TunnelIndex        *string `json:"TunnelIndex,omitempty" xml:"TunnelIndex,omitempty"`
 }
 
 func (s DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) String() string {
@@ -168,6 +170,10 @@ func (s DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) GoSt
 
 func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) GetEipAffinity() *string {
 	return s.EipAffinity
+}
+
+func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) GetMatchType() *string {
+	return s.MatchType
 }
 
 func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) GetNatGatewayId() *string {
@@ -206,8 +212,17 @@ func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) Get
 	return s.Status
 }
 
+func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) GetTunnelIndex() *string {
+	return s.TunnelIndex
+}
+
 func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) SetEipAffinity(v string) *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry {
 	s.EipAffinity = &v
+	return s
+}
+
+func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) SetMatchType(v string) *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry {
+	s.MatchType = &v
 	return s
 }
 
@@ -253,6 +268,11 @@ func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) Set
 
 func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) SetStatus(v string) *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry {
 	s.Status = &v
+	return s
+}
+
+func (s *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry) SetTunnelIndex(v string) *DescribeSnatTableEntriesResponseBodySnatTableEntriesSnatTableEntry {
+	s.TunnelIndex = &v
 	return s
 }
 

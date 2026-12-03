@@ -17,6 +17,8 @@ type iModifyNatGatewayAttributeShrinkRequest interface {
 	GetEnableSessionLog() *bool
 	SetIcmpReplyEnabled(v bool) *ModifyNatGatewayAttributeShrinkRequest
 	GetIcmpReplyEnabled() *bool
+	SetIpv6ConfigShrink(v string) *ModifyNatGatewayAttributeShrinkRequest
+	GetIpv6ConfigShrink() *string
 	SetLogDeliveryShrink(v string) *ModifyNatGatewayAttributeShrinkRequest
 	GetLogDeliveryShrink() *string
 	SetName(v string) *ModifyNatGatewayAttributeShrinkRequest
@@ -44,14 +46,14 @@ type ModifyNatGatewayAttributeShrinkRequest struct {
 	//
 	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The EIP attach pattern of the NAT gateway. Valid values: You can leave this parameter empty. If you specify a value, only **NAT*	- is allowed, which indicates the standard EIP attach pattern.
+	// The EIP attach mode of the NAT gateway. Valid values: Leave this parameter empty or set it to **NAT**, which indicates the standard EIP mode.
 	//
 	//
-	// > - You can only change the pattern from **MULTI_BINDED*	- to **NAT**. You cannot change the pattern from **NAT*	- to **MULTI_BINDED**. For more information about the **MULTI_BINDED*	- pattern, see [CreateNatGateway](https://help.aliyun.com/document_detail/120219.html).
+	// > - You can only change the mode from **MULTI_BINDED*	- to **NAT**. You cannot change the mode from **NAT*	- to **MULTI_BINDED**. For more information about the **MULTI_BINDED*	- mode, see [CreateNatGateway](https://help.aliyun.com/document_detail/120219.html).
 	//
-	// - During the EIP attach pattern switchover procedure, network connectivity may experience a transient connection at the second level (the duration of the transient connection increases with the number of EIPs. Currently, configuration changes are supported for NAT gateways with up to five EIPs attached), so execute the switchover operation during off-peak hours.
+	// - During the EIP attach mode switch procedure, network connectivity may experience a transient connection that lasts for a few seconds (the duration of the transient connection increases with the number of EIPs. Currently, configuration changes are supported only for NAT gateways with up to five EIPs attached). We recommend that you execute the switch operation during off-peak hours.
 	//
-	// - After the EIP attach pattern is changed to **NAT**, the Internet NAT gateway becomes compatible with the IPv4 gateway. However, when you attach a public EIP, a private IP address in the vSwitch where the NAT gateway resides is occupied. Ensure that the vSwitch has sufficient private IP addresses. If no available private IP address exists in the vSwitch, you cannot attach a new EIP.
+	// - After the EIP attach mode is changed to **NAT**, the Internet NAT gateway becomes compatible with the IPv4 gateway. However, attaching a public EIP consumes a private IP address from the vSwitch where the NAT gateway resides. Ensure that the vSwitch has sufficient private IP addresses. If no idle private IP address is available in the vSwitch, you cannot attach new EIPs.
 	//
 	// example:
 	//
@@ -59,9 +61,9 @@ type ModifyNatGatewayAttributeShrinkRequest struct {
 	EipBindMode *string `json:"EipBindMode,omitempty" xml:"EipBindMode,omitempty"`
 	// Specifies whether to enable the session log feature. Valid values:
 	//
-	// - **true**: enables the session log feature.
+	// - **true**: The session log feature is enabled.
 	//
-	// - **false**: disables the session log feature.
+	// - **false**: The session log feature is disabled.
 	//
 	// example:
 	//
@@ -69,14 +71,16 @@ type ModifyNatGatewayAttributeShrinkRequest struct {
 	EnableSessionLog *bool `json:"EnableSessionLog,omitempty" xml:"EnableSessionLog,omitempty"`
 	// Specifies whether to enable ICMP echo reply. Valid values:
 	//
-	// - **true*	- (default): enables ICMP echo reply.
+	// - **true*	- (default): Enabled.
 	//
-	// - **false**: disables ICMP echo reply.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	IcmpReplyEnabled *bool `json:"IcmpReplyEnabled,omitempty" xml:"IcmpReplyEnabled,omitempty"`
+	// The IPv6 configuration.
+	Ipv6ConfigShrink *string `json:"Ipv6Config,omitempty" xml:"Ipv6Config,omitempty"`
 	// The session log configuration.
 	LogDeliveryShrink *string `json:"LogDelivery,omitempty" xml:"LogDelivery,omitempty"`
 	// The name of the NAT gateway that you want to modify.
@@ -135,6 +139,10 @@ func (s *ModifyNatGatewayAttributeShrinkRequest) GetIcmpReplyEnabled() *bool {
 	return s.IcmpReplyEnabled
 }
 
+func (s *ModifyNatGatewayAttributeShrinkRequest) GetIpv6ConfigShrink() *string {
+	return s.Ipv6ConfigShrink
+}
+
 func (s *ModifyNatGatewayAttributeShrinkRequest) GetLogDeliveryShrink() *string {
 	return s.LogDeliveryShrink
 }
@@ -184,6 +192,11 @@ func (s *ModifyNatGatewayAttributeShrinkRequest) SetEnableSessionLog(v bool) *Mo
 
 func (s *ModifyNatGatewayAttributeShrinkRequest) SetIcmpReplyEnabled(v bool) *ModifyNatGatewayAttributeShrinkRequest {
 	s.IcmpReplyEnabled = &v
+	return s
+}
+
+func (s *ModifyNatGatewayAttributeShrinkRequest) SetIpv6ConfigShrink(v string) *ModifyNatGatewayAttributeShrinkRequest {
+	s.Ipv6ConfigShrink = &v
 	return s
 }
 

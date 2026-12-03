@@ -76,14 +76,21 @@ type CreateFlowLogRequest struct {
 	//
 	// IPv4
 	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
-	LogFormat *string `json:"LogFormat,omitempty" xml:"LogFormat,omitempty"`
-	// The name of the Log Service Logstore that is used to store the captured traffic.
+	// The custom log field format of the flow log. The format consists of one or more `${field_name}` variables separated by spaces. The fields cannot be duplicated and must be supported. If this parameter is left empty or set to `DEFAULT`, the default log fields are used. Supported fields: account-id, vpc-id, vswitch-id, vm-id, eni-id, start, end, srcaddr, srcport, dstaddr, dstport, packets, bytes, direction, protocol, action, traffic_path, type, log-status, tcp-flags, flow-encryption, and version. The flow-encryption field is an encrypted field and can be used only after it is separately enabled. The format can be up to 512 characters in length.
 	//
-	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// example:
+	//
+	// ${account-id} ${vpc-id} ${srcaddr} ${dstaddr}
+	LogFormat *string `json:"LogFormat,omitempty" xml:"LogFormat,omitempty"`
+	// The name of the Logstore that stores the captured traffic.
+	//
+	// - The Logstore name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
 	// - The name must start and end with a lowercase letter or a digit.
 	//
 	// - The name must be 3 to 63 characters in length.
+	//
+	// - This parameter must be configured together with ProjectName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.
 	//
 	// example:
 	//
@@ -91,19 +98,21 @@ type CreateFlowLogRequest struct {
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The name of the Log Service project that is used to manage the captured traffic.
+	// The name of the Simple Log Service project that manages the captured traffic.
 	//
-	// - The name can contain only lowercase letters, digits, and hyphens (-).
+	// - The project name can contain only lowercase letters, digits, and hyphens (-).
 	//
 	// - The name must start and end with a lowercase letter or a digit.
 	//
 	// - The name must be 3 to 63 characters in length.
 	//
+	// - This parameter must be configured together with LogStoreName. If ProjectName, LogStoreName, and TrafficAnalyzerId are all left empty, the system returns the MissingParam.TrafficAnalyzerIdOrLogProjectOrLogStore error.
+	//
 	// example:
 	//
 	// FlowLogProject
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The region ID of the flow log. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query region IDs.
+	// The region ID of the flow log. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -127,9 +136,9 @@ type CreateFlowLogRequest struct {
 	ResourceId           *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The type of the resource whose traffic you want to catch. Valid values:
+	// The type of the resource whose traffic you want to capture. Valid values:
 	//
-	// - **NetworkInterface**: elastic network interfaces (ENIs), which act as a network interface controller (NIC).
+	// - **NetworkInterface**: elastic network interfaces (ENIs).
 	//
 	//
 	//
@@ -147,29 +156,29 @@ type CreateFlowLogRequest struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The tags of the resource.
 	Tag []*CreateFlowLogRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The traffic path to catch. Valid values:
+	// The traffic path to capture. Valid values:
 	//
-	// - **all*	- (default): catches all traffic.
+	// - **all*	- (default): captures all traffic.
 	//
-	// -   **internetGateway**: catches traffic to access the Internet.
+	// -   **internetGateway**: captures traffic that accesses the Internet.
 	//
-	// -   **natGateway**: catches traffic through NAT gateways.
+	// -   **natGateway**: captures traffic through NAT gateway.
 	//
-	// -   **vpnGateway**: catches traffic through VPN gateways.
+	// -   **vpnGateway**: captures traffic through VPN gateway.
 	//
-	// -   **transitRouter**: catches traffic through TR.
+	// -   **transitRouter**: captures traffic through TR.
 	//
-	// -   **gatewayEndpoint**: catches traffic through gateway endpoints to access cloud services.
+	// -   **gatewayEndpoint**: captures traffic through gateway endpoint.
 	//
-	// -   **vbr**: catches traffic through the border router (VBR) to access Express Connect circuits.
+	// -   **vbr**: captures traffic through VBR.
 	//
-	// -   **ecr**: catches traffic through the Express Connect Router (ECR).
+	// -   **ecr**: captures traffic through ECR.
 	//
-	// -   **ipv4Gateway**: catches traffic to access the Internet through IPv4 gateways.
+	// -   **ipv4Gateway**: captures traffic that accesses the Internet through the IPv4 gateway.
 	//
-	// -   **gatewayLoadBalancerEndpoint**: catches traffic through the Gateway Load Balancer endpoint (GWLBe).
+	// -   **gatewayLoadBalancerEndpoint**: captures traffic through GWLB endpoint (Gateway Load Balancer endpoint (GWLBe)).
 	TrafficPath []*string `json:"TrafficPath,omitempty" xml:"TrafficPath,omitempty" type:"Repeated"`
-	// The traffic type to catch. Valid values:
+	// The traffic type to capture. Valid values:
 	//
 	// - **All**: all traffic.
 	//

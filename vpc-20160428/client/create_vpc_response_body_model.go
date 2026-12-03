@@ -28,19 +28,19 @@ type CreateVpcResponseBody struct {
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmxazb4ph6aiy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The ID of the route table that is automatically created when the VPC is created.
+	// The ID of the route table that is automatically created after you create a VPC.
 	//
 	// example:
 	//
 	// vtb-bp145q7glnuzdv****
 	RouteTableId *string `json:"RouteTableId,omitempty" xml:"RouteTableId,omitempty"`
-	// The ID of the vRouter that is automatically created when the VPC is created.
+	// The ID of the vRouter that is automatically created after you create a VPC.
 	//
 	// example:
 	//

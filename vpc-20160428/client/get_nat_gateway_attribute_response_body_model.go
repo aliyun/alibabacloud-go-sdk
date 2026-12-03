@@ -35,6 +35,8 @@ type iGetNatGatewayAttributeResponseBody interface {
 	GetFullNatTable() *GetNatGatewayAttributeResponseBodyFullNatTable
 	SetIpList(v []*GetNatGatewayAttributeResponseBodyIpList) *GetNatGatewayAttributeResponseBody
 	GetIpList() []*GetNatGatewayAttributeResponseBodyIpList
+	SetIpv6Config(v *GetNatGatewayAttributeResponseBodyIpv6Config) *GetNatGatewayAttributeResponseBody
+	GetIpv6Config() *GetNatGatewayAttributeResponseBodyIpv6Config
 	SetLogDelivery(v *GetNatGatewayAttributeResponseBodyLogDelivery) *GetNatGatewayAttributeResponseBody
 	GetLogDelivery() *GetNatGatewayAttributeResponseBodyLogDelivery
 	SetName(v string) *GetNatGatewayAttributeResponseBody
@@ -78,19 +80,19 @@ type GetNatGatewayAttributeResponseBody struct {
 	//
 	// CrossAZ
 	AvailabilityMode *string `json:"AvailabilityMode,omitempty" xml:"AvailabilityMode,omitempty"`
-	// The billing configuration.
+	// The billing configuration information.
 	BillingConfig *GetNatGatewayAttributeResponseBodyBillingConfig `json:"BillingConfig,omitempty" xml:"BillingConfig,omitempty" type:"Struct"`
 	// The service status of the NAT gateway. Valid values:
 	//
-	// - **Normal**: The NAT gateway is running normally.
+	// - **Normal**: normal.
 	//
-	// - **FinancialLocked**: The NAT gateway is locked due to an overdue payment.
+	// - **FinancialLocked**: locked due to overdue payment.
 	//
 	// example:
 	//
 	// Normal
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The time when the NAT gateway was created. The time is displayed in the YYYY-MM-DDThh:mm:ssZ format.
+	// The time when the NAT gateway was created. Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
@@ -104,39 +106,41 @@ type GetNatGatewayAttributeResponseBody struct {
 	//
 	// NAT
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the traffic monitoring feature is enabled. Valid values:
+	// Indicates whether gateway traffic monitoring is enabled. Valid values:
 	//
-	// - **true**: The traffic monitoring feature is enabled.
+	// - **true**: Gateway traffic monitoring is enabled.
 	//
-	// - **false**: The traffic monitoring feature is disabled.
+	// - **false**: Gateway traffic monitoring is disabled.
 	//
 	// example:
 	//
 	// true
 	EcsMetricEnabled *bool `json:"EcsMetricEnabled,omitempty" xml:"EcsMetricEnabled,omitempty"`
-	// Indicates whether the session log feature is enabled. Valid values:
+	// Indicates whether session logging is enabled. Valid values:
 	//
-	// - **true**: The session log feature is enabled.
+	// - **true**: Session logging is enabled.
 	//
-	// - **false**: The session log feature is disabled.
+	// - **false**: Session logging is disabled.
 	//
 	// example:
 	//
 	// true
 	EnableSessionLog *bool `json:"EnableSessionLog,omitempty" xml:"EnableSessionLog,omitempty"`
-	// The expiration time of the NAT gateway. The time is displayed in the YYYY-MM-DDThh:mm:ssZ format in UTC.
+	// The expiration time of the NAT gateway. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-12-26T12:20:20Z
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The information about the DNAT table.
+	// The DNAT table information.
 	ForwardTable *GetNatGatewayAttributeResponseBodyForwardTable `json:"ForwardTable,omitempty" xml:"ForwardTable,omitempty" type:"Struct"`
-	// The information about the FULLNAT table.
+	// The FULLNAT table information.
 	FullNatTable *GetNatGatewayAttributeResponseBodyFullNatTable `json:"FullNatTable,omitempty" xml:"FullNatTable,omitempty" type:"Struct"`
-	// The elastic IP addresses (EIPs) that are associated with the Internet NAT gateway.
+	// The elastic IP addresses (EIPs) associated with the Internet NAT gateway.
 	IpList []*GetNatGatewayAttributeResponseBodyIpList `json:"IpList,omitempty" xml:"IpList,omitempty" type:"Repeated"`
-	// The session log configuration.
+	// The IPv6 configuration information.
+	Ipv6Config *GetNatGatewayAttributeResponseBodyIpv6Config `json:"Ipv6Config,omitempty" xml:"Ipv6Config,omitempty" type:"Struct"`
+	// The session log configuration information.
 	LogDelivery *GetNatGatewayAttributeResponseBodyLogDelivery `json:"LogDelivery,omitempty" xml:"LogDelivery,omitempty" type:"Struct"`
 	// The name of the NAT gateway.
 	//
@@ -150,13 +154,13 @@ type GetNatGatewayAttributeResponseBody struct {
 	//
 	// ngw-bp1047e2d4z7kf2ki****
 	NatGatewayId *string `json:"NatGatewayId,omitempty" xml:"NatGatewayId,omitempty"`
-	// The type of the Internet NAT gateway. The value is **Enhanced**, which indicates an enhanced NAT gateway.
+	// The type of the Internet NAT gateway. Currently, the value is **Enhanced**, which indicates an enhanced NAT gateway.
 	//
 	// example:
 	//
 	// Enhanced
 	NatType *string `json:"NatType,omitempty" xml:"NatType,omitempty"`
-	// The type of the NAT gateway. Valid values:
+	// The network type of the NAT gateway. Valid values:
 	//
 	// - **internet**: Internet NAT gateway.
 	//
@@ -200,25 +204,25 @@ type GetNatGatewayAttributeResponseBody struct {
 	//
 	// 4EC47282-1B74-4534-BD0E-403F3EE64CAF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-bp67acfmxazb4ph****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The information about the SNAT table.
+	// The SNAT table information.
 	SnatTable *GetNatGatewayAttributeResponseBodySnatTable `json:"SnatTable,omitempty" xml:"SnatTable,omitempty" type:"Struct"`
 	// The status of the NAT gateway. Valid values:
 	//
-	// - **Creating**: The NAT gateway is being created. Creating a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Creating*	- state until the operation is complete.
+	// - **Creating**: The NAT gateway is being created. Creating a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Creating*	- state until it is created.
 	//
-	// - **Available**: The NAT gateway is available. This is the stable state of a NAT gateway after it is created.
+	// - **Available**: The NAT gateway is available. This is a stable state after the NAT gateway is created.
 	//
-	// - **Modifying**: The NAT gateway is being modified. Modifying the specifications of a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Modifying*	- state until the operation is complete.
+	// - **Modifying**: The NAT gateway is being modified. Modifying the specifications of a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Modifying*	- state until it is modified.
 	//
-	// - **Deleting**: The NAT gateway is being deleted. Deleting a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Deleting*	- state until the operation is complete.
+	// - **Deleting**: The NAT gateway is being deleted. Deleting a NAT gateway is an asynchronous operation. The NAT gateway remains in the **Deleting*	- state until it is deleted.
 	//
-	// - **Converting**: The NAT gateway is being upgraded. Upgrading a standard NAT gateway to an enhanced NAT gateway is an asynchronous operation. The NAT gateway remains in the **Converting*	- state until the operation is complete.
+	// - **Converting**: The NAT gateway is being upgraded. Upgrading a standard NAT gateway to an enhanced NAT gateway is an asynchronous operation. The NAT gateway remains in the **Converting*	- state until it is upgraded.
 	//
 	// example:
 	//
@@ -290,6 +294,10 @@ func (s *GetNatGatewayAttributeResponseBody) GetFullNatTable() *GetNatGatewayAtt
 
 func (s *GetNatGatewayAttributeResponseBody) GetIpList() []*GetNatGatewayAttributeResponseBodyIpList {
 	return s.IpList
+}
+
+func (s *GetNatGatewayAttributeResponseBody) GetIpv6Config() *GetNatGatewayAttributeResponseBodyIpv6Config {
+	return s.Ipv6Config
 }
 
 func (s *GetNatGatewayAttributeResponseBody) GetLogDelivery() *GetNatGatewayAttributeResponseBodyLogDelivery {
@@ -413,6 +421,11 @@ func (s *GetNatGatewayAttributeResponseBody) SetIpList(v []*GetNatGatewayAttribu
 	return s
 }
 
+func (s *GetNatGatewayAttributeResponseBody) SetIpv6Config(v *GetNatGatewayAttributeResponseBodyIpv6Config) *GetNatGatewayAttributeResponseBody {
+	s.Ipv6Config = v
+	return s
+}
+
 func (s *GetNatGatewayAttributeResponseBody) SetLogDelivery(v *GetNatGatewayAttributeResponseBodyLogDelivery) *GetNatGatewayAttributeResponseBody {
 	s.LogDelivery = v
 	return s
@@ -518,6 +531,11 @@ func (s *GetNatGatewayAttributeResponseBody) Validate() error {
 			}
 		}
 	}
+	if s.Ipv6Config != nil {
+		if err := s.Ipv6Config.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.LogDelivery != nil {
 		if err := s.LogDelivery.Validate(); err != nil {
 			return err
@@ -539,7 +557,7 @@ func (s *GetNatGatewayAttributeResponseBody) Validate() error {
 type GetNatGatewayAttributeResponseBodyAccessMode struct {
 	// The access mode. Valid values:
 	//
-	// - **route**: route mode.
+	// - **route**: routing mode.
 	//
 	// - **tunnel**: tunnel mode.
 	//
@@ -547,7 +565,7 @@ type GetNatGatewayAttributeResponseBodyAccessMode struct {
 	//
 	// route
 	ModeValue *string `json:"ModeValue,omitempty" xml:"ModeValue,omitempty"`
-	// The tunnel type. Valid value:
+	// The tunnel mode type. Valid values:
 	//
 	// - **geneve**: Geneve.
 	//
@@ -588,13 +606,13 @@ func (s *GetNatGatewayAttributeResponseBodyAccessMode) Validate() error {
 }
 
 type GetNatGatewayAttributeResponseBodyBillingConfig struct {
-	// Indicates whether automatic payment is enabled. This parameter is returned when the **InstanceChargeType*	- parameter is set to **PrePaid**. Valid values:
+	// Indicates whether automatic payment is enabled. When the **InstanceChargeType*	- parameter is set to **PrePaid**, the following values are returned:
 	//
-	// - **false**: Automatic payment is disabled. You must complete the payment in the User Center after the order is generated.
+	// - **false**: Automatic payment is disabled. After an order is generated, you must complete the payment in the User Center.
 	//
-	// - **true**: Automatic payment is enabled. The order is automatically paid.
+	// - **true**: Automatic payment is enabled. Orders are automatically paid.
 	//
-	// If the **InstanceChargeType*	- parameter is set to **PostPaid**, this parameter is empty.
+	// When the **InstanceChargeType*	- parameter is set to **PostPaid**, this parameter is empty.
 	//
 	// example:
 	//
@@ -612,17 +630,17 @@ type GetNatGatewayAttributeResponseBodyBillingConfig struct {
 	//
 	// PostPaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
-	// The billing type of the NAT gateway instance. Valid values:
+	// The billing method of the NAT gateway instance. Valid values:
 	//
-	// - **PayBySpec**: billing by defined specifications.
+	// - **PayBySpec**: billed by defined specifications.
 	//
-	// - **PayByLcu**: billing by usage.
+	// - **PayByLcu**: billed by usage.
 	//
 	// example:
 	//
 	// PayBySpec
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
-	// The specification of the Internet NAT gateway. This parameter is returned when the **InternetChargeType*	- parameter is set to **PayBySpec**. Valid values:
+	// The specification of the Internet NAT gateway. When **InternetChargeType*	- is set to **PayBySpec**, the following values are returned:
 	//
 	// - **Small**: small.
 	//
@@ -630,7 +648,7 @@ type GetNatGatewayAttributeResponseBodyBillingConfig struct {
 	//
 	// - **Large**: large.
 	//
-	// If the **InternetChargeType*	- parameter is set to **PayByLcu**, this parameter is empty.
+	// When **InternetChargeType*	- is set to **PayByLcu**, this parameter is empty.
 	//
 	// example:
 	//
@@ -825,7 +843,7 @@ type GetNatGatewayAttributeResponseBodyIpList struct {
 	IpAddress *string `json:"IpAddress,omitempty" xml:"IpAddress,omitempty"`
 	// The association status of the EIP that is associated with the Internet NAT gateway. Valid values:
 	//
-	// - **idle**: The EIP is not associated with an SNAT entry or a DNAT entry.
+	// - **idle**: The EIP is not associated with any SNAT or DNAT entry.
 	//
 	// - **UsedBySnatTable**: The EIP is associated with an SNAT entry.
 	//
@@ -876,18 +894,52 @@ func (s *GetNatGatewayAttributeResponseBodyIpList) Validate() error {
 	return dara.Validate(s)
 }
 
+type GetNatGatewayAttributeResponseBodyIpv6Config struct {
+	// Indicates whether IPv6 is enabled. Valid values:
+	//
+	// - **true**: IPv6 is enabled.
+	//
+	// - **false**: IPv6 is disabled.
+	//
+	// example:
+	//
+	// false
+	Ipv6Enabled *bool `json:"Ipv6Enabled,omitempty" xml:"Ipv6Enabled,omitempty"`
+}
+
+func (s GetNatGatewayAttributeResponseBodyIpv6Config) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetNatGatewayAttributeResponseBodyIpv6Config) GoString() string {
+	return s.String()
+}
+
+func (s *GetNatGatewayAttributeResponseBodyIpv6Config) GetIpv6Enabled() *bool {
+	return s.Ipv6Enabled
+}
+
+func (s *GetNatGatewayAttributeResponseBodyIpv6Config) SetIpv6Enabled(v bool) *GetNatGatewayAttributeResponseBodyIpv6Config {
+	s.Ipv6Enabled = &v
+	return s
+}
+
+func (s *GetNatGatewayAttributeResponseBodyIpv6Config) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetNatGatewayAttributeResponseBodyLogDelivery struct {
-	// The error message returned when session log delivery fails.
+	// The error message for session log delivery failure.
 	//
 	// example:
 	//
 	// LogStoreNotExist: logstore session_log_test does not exist
 	DeliverLogsErrorMessage *string `json:"DeliverLogsErrorMessage,omitempty" xml:"DeliverLogsErrorMessage,omitempty"`
-	// The delivery status of session logs. Valid values:
+	// The session log delivery status. Valid values:
 	//
-	// - **Succsess**: The delivery is successful.
+	// - **Succsess**: success.
 	//
-	// - **Failure**: The delivery failed.
+	// - **Failure**: failure.
 	//
 	// example:
 	//
@@ -970,7 +1022,7 @@ type GetNatGatewayAttributeResponseBodyPrivateInfo struct {
 	//
 	// cn-qingdao-b
 	IzNo *string `json:"IzNo,omitempty" xml:"IzNo,omitempty"`
-	// The maximum bandwidth. Unit: Mbit/s.
+	// The maximum bandwidth value. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -982,6 +1034,12 @@ type GetNatGatewayAttributeResponseBodyPrivateInfo struct {
 	//
 	// 192.168.XX.XX
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
+	// The private IPv6 address.
+	//
+	// example:
+	//
+	// 2408:XXXX:153:3921:851c:c435:7b12:1c5f
+	PrivateIpv6Address *string `json:"PrivateIpv6Address,omitempty" xml:"PrivateIpv6Address,omitempty"`
 	// The ID of the vSwitch to which the NAT gateway belongs.
 	//
 	// example:
@@ -1014,6 +1072,10 @@ func (s *GetNatGatewayAttributeResponseBodyPrivateInfo) GetPrivateIpAddress() *s
 	return s.PrivateIpAddress
 }
 
+func (s *GetNatGatewayAttributeResponseBodyPrivateInfo) GetPrivateIpv6Address() *string {
+	return s.PrivateIpv6Address
+}
+
 func (s *GetNatGatewayAttributeResponseBodyPrivateInfo) GetVswitchId() *string {
 	return s.VswitchId
 }
@@ -1035,6 +1097,11 @@ func (s *GetNatGatewayAttributeResponseBodyPrivateInfo) SetMaxBandwidth(v int32)
 
 func (s *GetNatGatewayAttributeResponseBodyPrivateInfo) SetPrivateIpAddress(v string) *GetNatGatewayAttributeResponseBodyPrivateInfo {
 	s.PrivateIpAddress = &v
+	return s
+}
+
+func (s *GetNatGatewayAttributeResponseBodyPrivateInfo) SetPrivateIpv6Address(v string) *GetNatGatewayAttributeResponseBodyPrivateInfo {
+	s.PrivateIpv6Address = &v
 	return s
 }
 

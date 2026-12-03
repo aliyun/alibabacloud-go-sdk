@@ -72,11 +72,11 @@ type iCreateRouterInterfaceRequest interface {
 type CreateRouterInterfaceRequest struct {
 	// The ID of the access point to which the VBR belongs.
 	//
-	// You can call the [DescribeAccessPoints](https://help.aliyun.com/document_detail/36062.html) operation to query the IDs of access points for Express Connect circuits.
+	// You can call the [DescribeAccessPoints](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeAccessPoints) operation to query the ID of the Express Connect circuit access point.
 	//
 	//
 	//
-	// > This parameter is required when you connect to an Express Connect circuit.
+	// > This parameter is required in Express Connect circuit scenarios.
 	//
 	// example:
 	//
@@ -88,9 +88,9 @@ type CreateRouterInterfaceRequest struct {
 	//
 	// - **false*	- (default): disables automatic payment. You must complete the payment in the User Center after the order is generated.
 	//
-	// - **true**: enables automatic payment. The system automatically pays the order.
+	// - **true**: enables automatic payment. The order is automatically paid.
 	//
-	// > This parameter is required when **InstanceChargeType*	- is set to **PrePaid**.
+	// > This parameter is required if **InstanceChargeType*	- is set to **PrePaid**.
 	//
 	// example:
 	//
@@ -98,9 +98,9 @@ type CreateRouterInterfaceRequest struct {
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// Specifies whether to enable auto-renewal. Valid values:
 	//
-	// - **false*	- (default): no.
+	// - **false*	- (default): disables auto-renewal.
 	//
-	// - **true**: yes.
+	// - **true**: enables auto-renewal.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type CreateRouterInterfaceRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The description of the router interface.
 	//
-	// The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+	// The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// abcabc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether the router interface is an uplink router interface of a VBR created in fast connection mode. Fast connection mode allows the router interfaces at the VBR and VPC ends to be automatically connected after they are created. Valid values:
+	// Specifies whether the router interface is an uplink router interface created in fast connection mode for a VBR. The fast connection mode automatically connects the router interfaces at the VBR and VPC ends after they are created. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -133,15 +133,15 @@ type CreateRouterInterfaceRequest struct {
 	//
 	// > - This parameter takes effect only when **RouterType*	- is set to **VBR*	- and **OppositeRouterType*	- is set to **VRouter**.
 	//
-	// - When **FastLinkMode*	- is set to **true**, **Role*	- must be set to **InitiatingSide**, and **AccessPointId**, **OppositeRouterType**, **OppsiteRouterId**, and **OppositeInterfaceOwnerId*	- are required.
+	// - If **FastLinkMode*	- is set to **true**, **Role*	- must be set to **InitiatingSide**, and **AccessPointId**, **OppositeRouterType**, **OppositeRouterId**, and **OppositeInterfaceOwnerId*	- are required.
 	//
 	// example:
 	//
 	// false
 	FastLinkMode *bool `json:"FastLinkMode,omitempty" xml:"FastLinkMode,omitempty"`
-	// The source IP address for health checks. It must be an unused IP address in the local VPC.
+	// The source IP address for health checks. The IP address must be an unused IP address in the local VPC.
 	//
-	// > You can specify this parameter when you connect to an Express Connect circuit.
+	// > You can specify this parameter in Express Connect circuit scenarios.
 	//
 	// example:
 	//
@@ -149,7 +149,7 @@ type CreateRouterInterfaceRequest struct {
 	HealthCheckSourceIp *string `json:"HealthCheckSourceIp,omitempty" xml:"HealthCheckSourceIp,omitempty"`
 	// The destination IP address for health checks.
 	//
-	// > This parameter is required when **HealthCheckSourceIp*	- is specified.
+	// > This parameter is required if **HealthCheckSourceIp*	- is specified.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type CreateRouterInterfaceRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The ID of the access point to which the peer belongs.
 	//
-	// > This parameter is required when the peer router interface belongs to a VBR. It cannot be modified after the router interface is created.
+	// > This parameter is required if the peer router interface belongs to a VBR. The parameter cannot be modified after the router interface is created.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type CreateRouterInterfaceRequest struct {
 	//
 	// 253460731706911258
 	OppositeInterfaceOwnerId *string `json:"OppositeInterfaceOwnerId,omitempty" xml:"OppositeInterfaceOwnerId,omitempty"`
-	// The region ID of the accepter.
+	// The region ID of the connection accepter.
 	//
 	// This parameter is required.
 	//
@@ -209,9 +209,9 @@ type CreateRouterInterfaceRequest struct {
 	OppositeRouterId *string `json:"OppositeRouterId,omitempty" xml:"OppositeRouterId,omitempty"`
 	// The type of the router associated with the peer router interface. Valid values:
 	//
-	// - **VRouter**: vRouter.
+	// - **VRouter**: a vRouter.
 	//
-	// - **VBR**: Virtual Border Router.
+	// - **VBR**: a Virtual Border Router (VBR).
 	//
 	// example:
 	//
@@ -221,11 +221,11 @@ type CreateRouterInterfaceRequest struct {
 	OwnerId            *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The subscription duration. Valid values:
 	//
-	// - If you select monthly subscription, valid values are **1*	- to **9**.
+	// - If you select monthly billing, valid values are **1*	- to **9**.
 	//
-	// - If you select yearly subscription, valid values are **1*	- to **3**.
+	// - If you select yearly billing, valid values are **1*	- to **3**.
 	//
-	// > This parameter is required when **InstanceChargeType*	- is set to **PrePaid**.
+	// > This parameter is required if **InstanceChargeType*	- is set to **PrePaid**.
 	//
 	// example:
 	//
@@ -235,13 +235,13 @@ type CreateRouterInterfaceRequest struct {
 	//
 	//
 	//
-	// - **Month*	- (default): monthly subscription.
+	// - **Month*	- (default): monthly billing.
 	//
-	// - **Year**: yearly subscription.
+	// - **Year**: yearly billing.
 	//
 	//
 	//
-	// > This parameter is required when **InstanceChargeType*	- is set to **PrePaid**.
+	// > This parameter is required if **InstanceChargeType*	- is set to **PrePaid**.
 	//
 	// example:
 	//
@@ -271,9 +271,9 @@ type CreateRouterInterfaceRequest struct {
 	//
 	//
 	//
-	// - **InitiatingSide**: requester.
+	// - **InitiatingSide**: the connection initiator.
 	//
-	// - **AcceptingSide**: accepter.
+	// - **AcceptingSide**: the connection accepter.
 	//
 	// This parameter is required.
 	//
@@ -291,9 +291,9 @@ type CreateRouterInterfaceRequest struct {
 	RouterId *string `json:"RouterId,omitempty" xml:"RouterId,omitempty"`
 	// The type of the router associated with the router interface. Valid values:
 	//
-	// - **VRouter**: vRouter.
+	// - **VRouter**: a vRouter.
 	//
-	// - **VBR**: Virtual Border Router.
+	// - **VBR**: a Virtual Border Router (VBR).
 	//
 	// This parameter is required.
 	//
@@ -331,7 +331,7 @@ type CreateRouterInterfaceRequest struct {
 	//
 	// - **Xlarge.1**: 10000 Mbit/s
 	//
-	// > When **Role*	- is set to **AcceptingSide*	- (accepter), set **Spec*	- to **Negative**. This means that specifications are not required when you create an accepter router interface.
+	// > If **Role*	- is set to **AcceptingSide*	- (connection accepter), set **Spec*	- to **Negative**. This means that no specification is required when you create a router interface for the connection accepter.
 	//
 	// This parameter is required.
 	//
@@ -628,7 +628,7 @@ func (s *CreateRouterInterfaceRequest) Validate() error {
 type CreateRouterInterfaceRequestTags struct {
 	// The tag key of the resource. You must specify at least one tag key and can specify up to 20 tag keys. This value cannot be an empty string.
 	//
-	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// A tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
@@ -636,7 +636,7 @@ type CreateRouterInterfaceRequestTags struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the resource. You can specify up to 20 tag values. This value can be an empty string.
 	//
-	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// A tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//

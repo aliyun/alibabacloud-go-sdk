@@ -63,10 +63,6 @@ type CreateExpressConnectTrafficQosRuleRequest struct {
 	// The IPv4 CIDR block of the destination IP address for the traffic to be matched by the QoS rule.
 	//
 	// > You cannot specify this parameter together with the **SrcIPv6Cidr*	- or **DstIPv6Cidr*	- parameter.
-	//
-	// example:
-	//
-	// ``1.1.**.**``/24
 	DstCidr *string `json:"DstCidr,omitempty" xml:"DstCidr,omitempty"`
 	// The IPv6 CIDR block of the destination IP address for the traffic to be matched by the QoS rule.
 	//
@@ -222,10 +218,6 @@ type CreateExpressConnectTrafficQosRuleRequest struct {
 	// The source IPv4 CIDR block to be matched by the QoS rule.
 	//
 	// > You cannot specify this parameter together with the **SrcIPv6Cidr*	- or **DstIPv6Cidr*	- parameter.
-	//
-	// example:
-	//
-	// ``1.1.**.**``/24
 	SrcCidr *string `json:"SrcCidr,omitempty" xml:"SrcCidr,omitempty"`
 	// The source IPv6 CIDR block to be matched by the QoS rule.
 	//

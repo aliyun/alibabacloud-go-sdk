@@ -11,6 +11,10 @@ type iUpdateRouteTargetGroupRequest interface {
 	GoString() string
 	SetClientToken(v string) *UpdateRouteTargetGroupRequest
 	GetClientToken() *string
+	SetDryRun(v bool) *UpdateRouteTargetGroupRequest
+	GetDryRun() *bool
+	SetIpVersion(v string) *UpdateRouteTargetGroupRequest
+	GetIpVersion() *string
 	SetRegionId(v string) *UpdateRouteTargetGroupRequest
 	GetRegionId() *string
 	SetRouteTargetGroupDescription(v string) *UpdateRouteTargetGroupRequest
@@ -24,12 +28,20 @@ type iUpdateRouteTargetGroupRequest interface {
 }
 
 type UpdateRouteTargetGroupRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// Specifies whether to perform a dry run without executing the actual operation.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The IP version.
+	//
+	// example:
+	//
+	// IPv4
+	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
 	// The region ID of the route target group instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
 	// This parameter is required.
@@ -46,7 +58,7 @@ type UpdateRouteTargetGroupRequest struct {
 	//
 	// myRouteTargetGroupDescription
 	RouteTargetGroupDescription *string `json:"RouteTargetGroupDescription,omitempty" xml:"RouteTargetGroupDescription,omitempty"`
-	// The instance ID of the routing target group.
+	// The routing target group instance ID.
 	//
 	// This parameter is required.
 	//
@@ -84,6 +96,14 @@ func (s *UpdateRouteTargetGroupRequest) GetClientToken() *string {
 	return s.ClientToken
 }
 
+func (s *UpdateRouteTargetGroupRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
+func (s *UpdateRouteTargetGroupRequest) GetIpVersion() *string {
+	return s.IpVersion
+}
+
 func (s *UpdateRouteTargetGroupRequest) GetRegionId() *string {
 	return s.RegionId
 }
@@ -106,6 +126,16 @@ func (s *UpdateRouteTargetGroupRequest) GetRouteTargetMemberList() []*UpdateRout
 
 func (s *UpdateRouteTargetGroupRequest) SetClientToken(v string) *UpdateRouteTargetGroupRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *UpdateRouteTargetGroupRequest) SetDryRun(v bool) *UpdateRouteTargetGroupRequest {
+	s.DryRun = &v
+	return s
+}
+
+func (s *UpdateRouteTargetGroupRequest) SetIpVersion(v string) *UpdateRouteTargetGroupRequest {
+	s.IpVersion = &v
 	return s
 }
 
@@ -148,13 +178,13 @@ func (s *UpdateRouteTargetGroupRequest) Validate() error {
 }
 
 type UpdateRouteTargetGroupRequestRouteTargetMemberList struct {
-	// The instance ID of the member in the routing target group.
+	// The routing target group member instance ID.
 	//
 	// example:
 	//
 	// ep-xxxx
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The type of the member in the route target group.
+	// The type of the route target group member.
 	//
 	// Valid values:
 	//
@@ -166,7 +196,7 @@ type UpdateRouteTargetGroupRequestRouteTargetMemberList struct {
 	//
 	// GatewayLoadBalancerEndpoint
 	MemberType *string `json:"MemberType,omitempty" xml:"MemberType,omitempty"`
-	// The weight of the member in the route target group. Valid values:
+	// The weight of the route target group member. Valid values:
 	//
 	// - 100: The member is the primary instance.
 	//

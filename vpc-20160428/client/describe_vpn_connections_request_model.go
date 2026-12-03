@@ -73,6 +73,8 @@ type DescribeVpnConnectionsRequest struct {
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The list of tags bound to the IPsec-VPN connection.
+	//
+	// You can specify up to 20 tags at a time.
 	Tag []*DescribeVpnConnectionsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The ID of the IPsec-VPN connection.
 	//
@@ -229,6 +231,10 @@ type DescribeVpnConnectionsRequestTag struct {
 	// TagKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value.
+	//
+	// The tag value can be up to 128 characters in length and can be an empty string. The tag value cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	//
+	// Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
 	//
 	// example:
 	//

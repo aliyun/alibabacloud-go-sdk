@@ -22,13 +22,13 @@ type iListRouteTargetGroupsResponseBody interface {
 }
 
 type ListRouteTargetGroupsResponseBody struct {
-	// The number of entries returned per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token used to retrieve the next page of results. If NextToken is empty, no subsequent query is required. If NextToken is returned, the value indicates the token for the next query.
+	// The token for the next query. If the NextToken parameter is empty, no subsequent query is available. If the NextToken parameter is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -125,12 +125,20 @@ type ListRouteTargetGroupsResponseBodyRouteTargetGroups struct {
 	//
 	// Active-Standby
 	ConfigMode *string `json:"ConfigMode,omitempty" xml:"ConfigMode,omitempty"`
-	// The time when the route target group was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+	// The time when the route target group was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2025-12-30T06:40:50Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The IP version of the route target group.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// IPv4
+	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
 	// The region ID of the VPC to which the route target group belongs.
 	//
 	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
@@ -151,7 +159,7 @@ type ListRouteTargetGroupsResponseBodyRouteTargetGroups struct {
 	//
 	// myRouteTargetGroupDescription
 	RouteTargetGroupDescription *string `json:"RouteTargetGroupDescription,omitempty" xml:"RouteTargetGroupDescription,omitempty"`
-	// The instance ID of the routing target group.
+	// The instance ID of the route target group.
 	//
 	// example:
 	//
@@ -165,29 +173,31 @@ type ListRouteTargetGroupsResponseBodyRouteTargetGroups struct {
 	RouteTargetGroupName *string `json:"RouteTargetGroupName,omitempty" xml:"RouteTargetGroupName,omitempty"`
 	// The list of members in the route target group.
 	RouteTargetMemberList []*ListRouteTargetGroupsResponseBodyRouteTargetGroupsRouteTargetMemberList `json:"RouteTargetMemberList,omitempty" xml:"RouteTargetMemberList,omitempty" type:"Repeated"`
-	// The status of the routing target group. Valid values:
+	// The status of the route target group. Valid values:
 	//
-	// - **Recovering**: Switching back to the primary instance.
+	// - **Recovering**: The active/standby switchback is in progress.
 	//
-	// - **Switched**: Primary/secondary switchover completed.
+	// - **Switched**: The active/standby switchover is completed.
 	//
-	// - **Available**: active.
+	// - **Available**: The route target group is available.
 	//
-	// - **Abnormal**: Secondary instance failures.
+	// - **Abnormal**: The secondary instance is abnormal.
 	//
-	// - **Pending**: Creating.
+	// - **Pending**: The route target group is being created.
 	//
-	// - **Switching**: Performing primary/secondary switchover.
+	// - **Switching**: The active/standby switchover is in progress.
 	//
-	// - **Deleting**: delete.
+	// - **Deleting**: The route target group is being deleted.
 	//
-	// - **Unavailable**: Both primary and secondary instances have instance failures.
+	// - **Unavailable**: Both the primary and secondary instances are abnormal.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string. A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+	//
+	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	Tags []*ListRouteTargetGroupsResponseBodyRouteTargetGroupsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The ID of the VPC to which the route target group belongs.
 	//
@@ -211,6 +221,10 @@ func (s *ListRouteTargetGroupsResponseBodyRouteTargetGroups) GetConfigMode() *st
 
 func (s *ListRouteTargetGroupsResponseBodyRouteTargetGroups) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *ListRouteTargetGroupsResponseBodyRouteTargetGroups) GetIpVersion() *string {
+	return s.IpVersion
 }
 
 func (s *ListRouteTargetGroupsResponseBodyRouteTargetGroups) GetRegionId() *string {
@@ -256,6 +270,11 @@ func (s *ListRouteTargetGroupsResponseBodyRouteTargetGroups) SetConfigMode(v str
 
 func (s *ListRouteTargetGroupsResponseBodyRouteTargetGroups) SetCreateTime(v string) *ListRouteTargetGroupsResponseBodyRouteTargetGroups {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *ListRouteTargetGroupsResponseBodyRouteTargetGroups) SetIpVersion(v string) *ListRouteTargetGroupsResponseBodyRouteTargetGroups {
+	s.IpVersion = &v
 	return s
 }
 
@@ -333,7 +352,7 @@ type ListRouteTargetGroupsResponseBodyRouteTargetGroupsRouteTargetMemberList str
 	//
 	// - **Disable**: Disabled.
 	//
-	// Only members in the Disabled state can be changed to other instances. Members in the Enabled state cannot be modified.
+	// Only members in the Disabled state can be changed to other instances. Members in the Enabled state cannot be changed.
 	//
 	// example:
 	//
@@ -349,13 +368,13 @@ type ListRouteTargetGroupsResponseBodyRouteTargetGroupsRouteTargetMemberList str
 	//
 	// Normal
 	HealthCheckStatus *string `json:"HealthCheckStatus,omitempty" xml:"HealthCheckStatus,omitempty"`
-	// The member instance ID of the routing target group.
+	// The instance ID of the member in the route target group.
 	//
 	// example:
 	//
 	// ep-xxxx
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The member type of the route target group.
+	// The type of the member in the route target group.
 	//
 	// Currently supported types:
 	//
@@ -443,7 +462,9 @@ type ListRouteTargetGroupsResponseBodyRouteTargetGroupsTags struct {
 	//
 	// image/upload/cbbec42e0be33abb27babefcbe0397f0
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string. A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+	//
+	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

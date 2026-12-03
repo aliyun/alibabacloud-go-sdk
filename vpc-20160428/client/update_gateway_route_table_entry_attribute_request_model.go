@@ -42,9 +42,9 @@ type iUpdateGatewayRouteTableEntryAttributeRequest interface {
 type UpdateGatewayRouteTableEntryAttributeRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can generate the parameter value on your client. Make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is different.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type UpdateGatewayRouteTableEntryAttributeRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The description of the gateway route table.
 	//
-	// The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+	// The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// new
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The destination CIDR block of the route entry in the gateway route table.
+	// The destination CIDR block of the route in the gateway route table.
 	//
 	// This parameter is required.
 	//
@@ -66,23 +66,23 @@ type UpdateGatewayRouteTableEntryAttributeRequest struct {
 	//
 	// 47.100.XX.XX/16
 	DestinationCidrBlock *string `json:"DestinationCidrBlock,omitempty" xml:"DestinationCidrBlock,omitempty"`
-	// Specifies whether to only precheck the request. Valid values:
+	// Specifies whether to perform only a dry run. Valid values:
 	//
-	// - **true**: prechecks the request without modifying the gateway route table. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+	// - **true**: performs only a dry run and does not modify the gateway route table. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
 	//
-	// - **false*	- (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the gateway route table is modified.
+	// - **false*	- (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the gateway route table is modified.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The ID of the gateway route table that you want to modify.
+	// The ID of the gateway route table to be modified.
 	//
 	// example:
 	//
 	// vtb-5ts0ohchwkp3dydt2****
 	GatewayRouteTableId *string `json:"GatewayRouteTableId,omitempty" xml:"GatewayRouteTableId,omitempty"`
-	// The ID of the gateway route table that you want to modify.
+	// The ID of the gateway route table to be modified.
 	//
 	// example:
 	//
@@ -96,25 +96,25 @@ type UpdateGatewayRouteTableEntryAttributeRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The instance ID of the next hop that you want to modify.
+	// The instance ID of the next hop to be modified.
 	//
 	// - If **NextHopType*	- is set to **Instance**, **NextHopId*	- is the ID of the ECS instance.
 	//
-	// - If **NextHopType*	- is set to **NetworkInterface**, **NextHopId*	- is the ID of the ENI.
+	// - If **NextHopType*	- is set to **NetworkInterface**, **NextHopId*	- is the ID of the elastic network interface controller (NIC).
 	//
 	// - If **NextHopType*	- is set to **Local**, **NextHopId*	- is empty, which indicates local.
 	//
-	// > If the next hop type of the route is **Instance*	- or **NetworkInterface*	- and you want to modify the next hop, you must first change **NextHopType*	- to **Local**, and then change **NextHopType*	- back to **Instance*	- or **NetworkInterface*	- before modifying the specific **NextHopId**. You cannot directly change the next hop from one ENI or ECS instance to another ENI or ECS instance.
+	// > If the next hop type of the routing entry is **Instance*	- or **NetworkInterface*	- and you want to modify the next hop, you must first change **NextHopType*	- to **Local**, and then change **NextHopType*	- back to **Instance*	- or **NetworkInterface*	- before modifying the specific **NextHopId**. You cannot directly change the next hop from an elastic network interface controller (NIC) or an ECS instance to another elastic network interface controller (NIC) or ECS instance.
 	//
 	// example:
 	//
 	// i-bp18xq9yguxoxe7m****
 	NextHopId *string `json:"NextHopId,omitempty" xml:"NextHopId,omitempty"`
-	// The next hop type of the route that you want to modify. Valid values:
+	// The next hop type of the routing entry to be modified. Valid values:
 	//
-	// - **Instance**: ECS instance.
+	// - **Instance**: an ECS instance.
 	//
-	// - **NetworkInterface**: elastic network interface (ENI).
+	// - **NetworkInterface**: an elastic network interface controller (NIC).
 	//
 	// - **Local**: local.
 	//
@@ -126,7 +126,7 @@ type UpdateGatewayRouteTableEntryAttributeRequest struct {
 	NextHopType  *string `json:"NextHopType,omitempty" xml:"NextHopType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the gateway route table that you want to modify.
+	// The region ID of the gateway route table to be modified.
 	//
 	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//

@@ -26,19 +26,19 @@ type iDescribeNatGatewayCapacityReservationResponseBody interface {
 }
 
 type DescribeNatGatewayCapacityReservationResponseBody struct {
-	// The resource reservation status.
+	// The capacity reservation status.
 	CapacityReservationStatus *DescribeNatGatewayCapacityReservationResponseBodyCapacityReservationStatus `json:"CapacityReservationStatus,omitempty" xml:"CapacityReservationStatus,omitempty" type:"Struct"`
-	// The remaining number of times that you can downgrade or cancel the resource reservation.
+	// The remaining number of times that you can downgrade or cancel the capacity reservation.
 	//
 	// example:
 	//
 	// 2
 	DecreaseRequestsRemaining *string `json:"DecreaseRequestsRemaining,omitempty" xml:"DecreaseRequestsRemaining,omitempty"`
-	// The time when the resource reservation was last modified.
+	// The time when the capacity reservation was last modified. The time is a UNIX timestamp in milliseconds, such as 1767323045000.
 	//
 	// example:
 	//
-	// 2026-07-02 10:07:51
+	// 1767323045000
 	LastModifiedTime *int64 `json:"LastModifiedTime,omitempty" xml:"LastModifiedTime,omitempty"`
 	// The number of capacity units (CUs) reserved for the NAT gateway.
 	NatGatewayCapacity *DescribeNatGatewayCapacityReservationResponseBodyNatGatewayCapacity `json:"NatGatewayCapacity,omitempty" xml:"NatGatewayCapacity,omitempty" type:"Struct"`
@@ -48,7 +48,7 @@ type DescribeNatGatewayCapacityReservationResponseBody struct {
 	//
 	// ngw-bp1uewa15k4iy5770****
 	NatGatewayId *string `json:"NatGatewayId,omitempty" xml:"NatGatewayId,omitempty"`
-	// The performance metrics of the NAT gateway resource reservation.
+	// The performance metrics of the NAT gateway capacity reservation.
 	NatGatewayPerformanceValues *DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues `json:"NatGatewayPerformanceValues,omitempty" xml:"NatGatewayPerformanceValues,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -155,11 +155,11 @@ type DescribeNatGatewayCapacityReservationResponseBodyCapacityReservationStatus 
 	//
 	// No Available Resource
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The resource reservation status. Valid values:
+	// The capacity reservation status. Valid values:
 	//
-	// - pending: The reservation is in progress.
+	// - pending: The reservation is pending.
 	//
-	// - provisioned: The reservation is completed.
+	// - provisioned: The reservation is provisioned.
 	//
 	// - failed: The reservation failed.
 	//
@@ -234,13 +234,13 @@ func (s *DescribeNatGatewayCapacityReservationResponseBodyNatGatewayCapacity) Va
 }
 
 type DescribeNatGatewayCapacityReservationResponseBodyNatGatewayPerformanceValues struct {
-	// The bandwidth value. Unit: Gbit/s.
+	// The bandwidth value. Unit: Gbps.
 	//
 	// example:
 	//
 	// 20
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The number of new connections per second.
+	// The number of new connections.
 	//
 	// example:
 	//

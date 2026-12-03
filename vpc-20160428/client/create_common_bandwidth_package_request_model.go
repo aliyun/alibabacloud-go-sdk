@@ -44,19 +44,19 @@ type iCreateCommonBandwidthPackageRequest interface {
 }
 
 type CreateCommonBandwidthPackageRequest struct {
-	// The maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+	// The peak bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
 	//
-	// <props="intl"><ph>Default value range: **1*	- to **1000**. Default value: **1**.</ph>
+	// <props="intl"><ph>Valid values: **1*	- to **1000**. Default value: **1**.</ph>
 	//
 	// <props="china">
 	//
-	// - If **InternetChargeType*	- is set to **PayByBandwidth**, which indicates the billing method is pay-by-bandwidth, the default value range of **Bandwidth*	- is **2*	- to **20000**.
+	// - If **InternetChargeType*	- is set to **PayByBandwidth**, which indicates that the billing method of the Internet Shared Bandwidth instance is pay-by-bandwidth, the valid values of **Bandwidth*	- are **2*	- to **20000**.
 	//
-	// - If **InternetChargeType*	- is set to **PayBy95**, which indicates the billing method is enhanced 95th percentile, the default value range of **Bandwidth*	- is **200*	- to **20000**.
+	// - If **InternetChargeType*	- is set to **PayBy95**, which indicates that the billing method of the Internet Shared Bandwidth instance is pay-by-enhanced-95th-percentile, the valid values of **Bandwidth*	- are **200*	- to **20000**.
 	//
-	// - If **InternetChargeType*	- is set to **PayByDominantTraffic**, which indicates the billing method is pay-by-dominant-traffic, the default value range of **Bandwidth*	- is **1*	- to **2000**.
+	// - If **InternetChargeType*	- is set to **PayByDominantTraffic**, which indicates that the billing method of the Internet Shared Bandwidth instance is pay-by-dominant-traffic, the valid values of **Bandwidth*	- are **1*	- to **2000**.
 	//
-	//  Default value: **1000**.
+	// Default value: **1000**.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +66,9 @@ type CreateCommonBandwidthPackageRequest struct {
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- may be different for each API request.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type CreateCommonBandwidthPackageRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The description of the Internet Shared Bandwidth instance.
 	//
-	// The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The description must be 0 to 256 characters in length, and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -84,11 +84,11 @@ type CreateCommonBandwidthPackageRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The line type. Valid values:
 	//
-	// - **BGP*	- (default): BGP (multi-ISP) lines. All regions support BGP (multi-ISP) lines.
+	// - **BGP*	- (default): BGP (multi-ISP) line. BGP (multi-ISP) lines are supported in all regions.
 	//
-	// - **BGP_PRO**: BGP (Multi-ISP) Pro lines. Currently, only Hong Kong (China), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions support BGP (Multi-ISP) Pro Internet Shared Bandwidth instances.
+	// - **BGP_PRO**: BGP (multi-ISP) Pro line. BGP (multi-ISP) Pro Internet Shared Bandwidth is supported only in the Hong Kong (China), Singapore, Japan (Tokyo), Philippines (Manila), Malaysia (Kuala Lumpur), Indonesia (Jakarta), and Thailand (Bangkok) regions.
 	//
-	// If you are a single-ISP bandwidth whitelist user, you can also select the following types:
+	// If your account is added to the whitelist for single-ISP bandwidth, you can also select the following values:
 	//
 	// - **ChinaTelecom**: China Telecom
 	//
@@ -102,7 +102,7 @@ type CreateCommonBandwidthPackageRequest struct {
 	//
 	// - **ChinaMobile_L2**: China Mobile L2
 	//
-	// If you are a China (Hangzhou) Finance Cloud user, this field is required. Set the value to **BGP_FinanceCloud**.
+	// If you use Alibaba Finance Cloud in the China (Hangzhou) region, this parameter is required. Set the value to **BGP_FinanceCloud**.
 	//
 	// example:
 	//
@@ -116,9 +116,9 @@ type CreateCommonBandwidthPackageRequest struct {
 	//
 	// - **PayByBandwidth*	- (default): pay-by-bandwidth.
 	//
-	// - **PayBy95**: enhanced 95th percentile.
+	// - **PayBy95**: pay-by-enhanced-95th-percentile.
 	//
-	// -  **PayByDominantTraffic**: pay-by-dominant-traffic.
+	// - **PayByDominantTraffic**: pay-by-dominant-traffic.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type CreateCommonBandwidthPackageRequest struct {
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
 	// The name of the Internet Shared Bandwidth instance.
 	//
-	// The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
+	// The name must be 0 to 128 characters in length, and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -134,11 +134,11 @@ type CreateCommonBandwidthPackageRequest struct {
 	Name         *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The minimum bandwidth commitment percentage of the Internet Shared Bandwidth instance. Set the value to **20**.
+	// The minimum bandwidth percentage of the Internet Shared Bandwidth instance. Set the value to **20**.
 	//
-	//  <props="china"><ph>This parameter is required when **InternetChargeType*	- is set to **PayBy95**.</ph>
+	// <props="china"><ph>This parameter is required when **InternetChargeType*	- is set to **PayBy95**.</ph>
 	//
-	// >Only the China site supports this parameter.
+	// >This parameter is supported only on the Alibaba Cloud China site.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type CreateCommonBandwidthPackageRequest struct {
 	Ratio *int32 `json:"Ratio,omitempty" xml:"Ratio,omitempty"`
 	// The region ID of the Internet Shared Bandwidth instance.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -154,7 +154,7 @@ type CreateCommonBandwidthPackageRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -164,13 +164,13 @@ type CreateCommonBandwidthPackageRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The security protection level.
 	//
-	// - If you do not set this parameter, Anti-DDoS Origin Basic is used by default.
+	// - If this parameter is left empty, Anti-DDoS Basic is used by default.
 	//
-	// - If you set this parameter to **AntiDDoS_Enhanced**, Anti-DDoS Origin Enhanced is used.
+	// - If this parameter is set to **AntiDDoS_Enhanced**, Anti-DDoS (Enhanced) is used.
 	//
-	// <props="china"><ph>This parameter can be configured when **InternetChargeType*	- is set to **PayBy95**.</ph>
+	// <props="china"><ph>You can configure this parameter when **InternetChargeType*	- is set to **PayBy95**.</ph>
 	//
-	// You can specify up to 10 security protection levels.
+	// You can add up to 10 security protection levels.
 	//
 	// > **[Deprecated]*	- This parameter is deprecated.
 	//
@@ -178,11 +178,11 @@ type CreateCommonBandwidthPackageRequest struct {
 	//
 	// AntiDDoS_Enhanced
 	SecurityProtectionTypes []*string `json:"SecurityProtectionTypes,omitempty" xml:"SecurityProtectionTypes,omitempty" type:"Repeated"`
-	// The list of tags for the Internet Shared Bandwidth instance.
+	// The list of tags of the Internet Shared Bandwidth instance.
 	Tag []*CreateCommonBandwidthPackageRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The zone of the Internet Shared Bandwidth instance.
 	//
-	// This parameter is required when you create an Internet Shared Bandwidth instance for a cloud box.
+	// This parameter is required when you create an Internet Shared Bandwidth instance for a CloudBox.
 	//
 	// example:
 	//
@@ -356,17 +356,17 @@ func (s *CreateCommonBandwidthPackageRequest) Validate() error {
 }
 
 type CreateCommonBandwidthPackageRequestTag struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
 	//
-	// A tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
 	//
-	// The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
