@@ -13,11 +13,17 @@ type iInvokeSkillHeaders interface {
 	GetCommonHeaders() map[string]*string
 	SetAccountContext(v *InvokeSkillHeadersAccountContext) *InvokeSkillHeaders
 	GetAccountContext() *InvokeSkillHeadersAccountContext
+	SetAgentIdentityToken(v string) *InvokeSkillHeaders
+	GetAgentIdentityToken() *string
+	SetAgentProofToken(v string) *InvokeSkillHeaders
+	GetAgentProofToken() *string
 }
 
 type InvokeSkillHeaders struct {
-	CommonHeaders  map[string]*string                `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	AccountContext *InvokeSkillHeadersAccountContext `json:"AccountContext,omitempty" xml:"AccountContext,omitempty" type:"Struct"`
+	CommonHeaders      map[string]*string                `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	AccountContext     *InvokeSkillHeadersAccountContext `json:"AccountContext,omitempty" xml:"AccountContext,omitempty" type:"Struct"`
+	AgentIdentityToken *string                           `json:"Agent-Identity-Token,omitempty" xml:"Agent-Identity-Token,omitempty"`
+	AgentProofToken    *string                           `json:"Agent-Proof-Token,omitempty" xml:"Agent-Proof-Token,omitempty"`
 }
 
 func (s InvokeSkillHeaders) String() string {
@@ -36,6 +42,14 @@ func (s *InvokeSkillHeaders) GetAccountContext() *InvokeSkillHeadersAccountConte
 	return s.AccountContext
 }
 
+func (s *InvokeSkillHeaders) GetAgentIdentityToken() *string {
+	return s.AgentIdentityToken
+}
+
+func (s *InvokeSkillHeaders) GetAgentProofToken() *string {
+	return s.AgentProofToken
+}
+
 func (s *InvokeSkillHeaders) SetCommonHeaders(v map[string]*string) *InvokeSkillHeaders {
 	s.CommonHeaders = v
 	return s
@@ -43,6 +57,16 @@ func (s *InvokeSkillHeaders) SetCommonHeaders(v map[string]*string) *InvokeSkill
 
 func (s *InvokeSkillHeaders) SetAccountContext(v *InvokeSkillHeadersAccountContext) *InvokeSkillHeaders {
 	s.AccountContext = v
+	return s
+}
+
+func (s *InvokeSkillHeaders) SetAgentIdentityToken(v string) *InvokeSkillHeaders {
+	s.AgentIdentityToken = &v
+	return s
+}
+
+func (s *InvokeSkillHeaders) SetAgentProofToken(v string) *InvokeSkillHeaders {
+	s.AgentProofToken = &v
 	return s
 }
 

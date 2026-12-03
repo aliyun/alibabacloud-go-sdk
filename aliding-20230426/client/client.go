@@ -18215,6 +18215,113 @@ func (client *Client) InvokeContainer(request *InvokeContainerRequest) (_result 
 
 // Summary:
 //
+// # InvokeDesktopService2
+//
+// @param request - InvokeDesktopServiceRequest
+//
+// @param headers - InvokeDesktopServiceHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return InvokeDesktopServiceResponse
+func (client *Client) InvokeDesktopServiceWithOptions(serviceCode *string, request *InvokeDesktopServiceRequest, headers *InvokeDesktopServiceHeaders, runtime *dara.RuntimeOptions) (_result *InvokeDesktopServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccountId) {
+		query["accountId"] = request.AccountId
+	}
+
+	if !dara.IsNil(request.ContentType) {
+		query["contentType"] = request.ContentType
+	}
+
+	if !dara.IsNil(request.HeaderJson) {
+		query["headerJson"] = request.HeaderJson
+	}
+
+	if !dara.IsNil(request.Host) {
+		query["host"] = request.Host
+	}
+
+	if !dara.IsNil(request.Method) {
+		query["method"] = request.Method
+	}
+
+	if !dara.IsNil(request.ParamJson) {
+		query["paramJson"] = request.ParamJson
+	}
+
+	if !dara.IsNil(request.Path) {
+		query["path"] = request.Path
+	}
+
+	if !dara.IsNil(request.SandboxId) {
+		query["sandboxId"] = request.SandboxId
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.AgentIdentityToken) {
+		realHeaders["Agent-Identity-Token"] = dara.String(dara.ToString(dara.StringValue(headers.AgentIdentityToken)))
+	}
+
+	if !dara.IsNil(headers.AgentProofToken) {
+		realHeaders["Agent-Proof-Token"] = dara.String(dara.ToString(dara.StringValue(headers.AgentProofToken)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("InvokeDesktopService"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/desktop/service/" + dara.PercentEncode(dara.StringValue(serviceCode)) + "/invoke"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("none"),
+	}
+	_result = &InvokeDesktopServiceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// # InvokeDesktopService2
+//
+// @param request - InvokeDesktopServiceRequest
+//
+// @return InvokeDesktopServiceResponse
+func (client *Client) InvokeDesktopService(serviceCode *string, request *InvokeDesktopServiceRequest) (_result *InvokeDesktopServiceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := &InvokeDesktopServiceHeaders{}
+	_result = &InvokeDesktopServiceResponse{}
+	_body, _err := client.InvokeDesktopServiceWithOptions(serviceCode, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 调用页面操作
 //
 // @param request - InvokePageRequest
@@ -18369,6 +18476,14 @@ func (client *Client) InvokeSkillWithOptions(tmpReq *InvokeSkillRequest, tmpHead
 
 	if !dara.IsNil(headers.AccountContextShrink) {
 		realHeaders["AccountContext"] = dara.String(dara.Stringify(dara.StringValue(headers.AccountContextShrink)))
+	}
+
+	if !dara.IsNil(headers.AgentIdentityToken) {
+		realHeaders["Agent-Identity-Token"] = dara.String(dara.ToString(dara.StringValue(headers.AgentIdentityToken)))
+	}
+
+	if !dara.IsNil(headers.AgentProofToken) {
+		realHeaders["Agent-Proof-Token"] = dara.String(dara.ToString(dara.StringValue(headers.AgentProofToken)))
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -30392,6 +30507,14 @@ func (client *Client) invokeSkillWithSSE_opYieldFunc(_yield chan *InvokeSkillRes
 
 	if !dara.IsNil(headers.AccountContextShrink) {
 		realHeaders["AccountContext"] = dara.String(dara.Stringify(dara.StringValue(headers.AccountContextShrink)))
+	}
+
+	if !dara.IsNil(headers.AgentIdentityToken) {
+		realHeaders["Agent-Identity-Token"] = dara.String(dara.ToString(dara.StringValue(headers.AgentIdentityToken)))
+	}
+
+	if !dara.IsNil(headers.AgentProofToken) {
+		realHeaders["Agent-Proof-Token"] = dara.String(dara.ToString(dara.StringValue(headers.AgentProofToken)))
 	}
 
 	req := &openapiutil.OpenApiRequest{
