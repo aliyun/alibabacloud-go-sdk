@@ -22,23 +22,7 @@ type iListVersionDistributionRequest interface {
 }
 
 type ListVersionDistributionRequest struct {
-	// The terminal type. Valid values:
-	//
-	// - 1: hardware terminal.
-	//
-	// - 2: software terminal.
-	//
-	// - 3: secure browser plugin.
-	//
-	// - 4: GuestOS application.
-	//
-	// - 5: DingTalk Wuying plugin.
-	//
-	// - 6: cloud application component.
-	//
-	// - 7: Cloud Hub.
-	//
-	// - 8: H5.
+	// The endpoint type. Valid values: 1: hardware endpoint. 2: software endpoint. 3: secure browser plug-in. 4: GuestOS application. 5: DingTalk Wuying plug-in. 6: cloud application component. 7: Cloud Hub. 8: H5.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +30,7 @@ type ListVersionDistributionRequest struct {
 	//
 	// 1
 	ClientType *int32 `json:"ClientType,omitempty" xml:"ClientType,omitempty"`
-	// The management status. A value of true indicates managed, and a value of false indicates unmanaged. If this parameter is not specified, all terminals are queried.
+	// Specifies whether the endpoint is managed. Valid values: true: The endpoint is managed. false: The endpoint is not managed. If you do not specify this parameter, all endpoints are queried.
 	InManage *bool `json:"InManage,omitempty" xml:"InManage,omitempty"`
 	// The business type. Default value: enterprise.
 	//
@@ -54,7 +38,7 @@ type ListVersionDistributionRequest struct {
 	//
 	// enterprise
 	MainBizType *string `json:"MainBizType,omitempty" xml:"MainBizType,omitempty"`
-	// The terminal model.
+	// The endpoint model.
 	//
 	// This parameter is required.
 	//
@@ -62,11 +46,7 @@ type ListVersionDistributionRequest struct {
 	//
 	// AS05-2DCXG
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The version type. Valid values:
-	//
-	// - SYS: system version.
-	//
-	// - APP: application version.
+	// The version type. Valid values: SYS: system version. APP: application version.
 	//
 	// This parameter is required.
 	//

@@ -24,7 +24,7 @@ type iGetCustomResourceStatsResponseBody interface {
 }
 
 type GetCustomResourceStatsResponseBody struct {
-	// The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+	// The status code. 200 is returned if the call is successful, and an error code is returned if the call fails.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetCustomResourceStatsResponseBody struct {
 	//
 	// 400
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message. This parameter is empty if the call is successful.
+	// The error message. This field is empty if the call is successful.
 	//
 	// example:
 	//
@@ -126,25 +126,25 @@ func (s *GetCustomResourceStatsResponseBody) Validate() error {
 }
 
 type GetCustomResourceStatsResponseBodyData struct {
-	// The number of terminals with custom resources configured.
+	// The number of endpoints configured with custom resources.
 	//
 	// example:
 	//
 	// 10
 	CustomResourceCount *int64 `json:"CustomResourceCount,omitempty" xml:"CustomResourceCount,omitempty"`
-	// The number of terminals on which custom resources have taken effect.
+	// The number of endpoints for which custom resources have taken effect.
 	//
 	// example:
 	//
 	// 8
 	EffectiveCount *int64 `json:"EffectiveCount,omitempty" xml:"EffectiveCount,omitempty"`
-	// The number of terminals without custom resources configured.
+	// The number of endpoints not configured with custom resources.
 	//
 	// example:
 	//
 	// 90
 	NoCustomResourceCount *int64 `json:"NoCustomResourceCount,omitempty" xml:"NoCustomResourceCount,omitempty"`
-	// The number of terminals on which custom resources have not taken effect.
+	// The number of endpoints for which custom resources have not taken effect.
 	//
 	// example:
 	//

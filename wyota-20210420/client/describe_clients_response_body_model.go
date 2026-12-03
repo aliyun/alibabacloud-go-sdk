@@ -48,7 +48,7 @@ type DescribeClientsResponseBody struct {
 	//
 	// terminal not found
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The token for the next query. If the results are not fully returned in a single query, a non-empty NextToken is returned. You can pass the returned NextToken in subsequent queries to continue retrieving results.
+	// The token for the next query. If a single query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeClientsResponseBody struct {
 	//
 	// C5DCE54A-B266-522E-A6ED-468AF45F5AAA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type DescribeClientsResponseBodyData struct {
 	//
 	// DemoDevice
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The area site.
+	// The regional site.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type DescribeClientsResponseBodyData struct {
 	//
 	// 1
 	BindUserCount *int32 `json:"BindUserCount,omitempty" xml:"BindUserCount,omitempty"`
-	// The password-free logon user.
+	// The account-free logon user.
 	//
 	// example:
 	//
@@ -216,13 +216,13 @@ type DescribeClientsResponseBodyData struct {
 	//
 	// 1.2.1-DAILY-20240906.140842
 	ClientVersion *string `json:"ClientVersion,omitempty" xml:"ClientVersion,omitempty"`
-	// The currently used desktop.
+	// The ID of the current desktop.
 	//
 	// example:
 	//
 	// ecd-drqmaogzbmbdf****
 	CurrentConnectDesktop *string `json:"CurrentConnectDesktop,omitempty" xml:"CurrentConnectDesktop,omitempty"`
-	// The currently logged-on user.
+	// The current logon user.
 	//
 	// example:
 	//
@@ -232,61 +232,61 @@ type DescribeClientsResponseBodyData struct {
 	//
 	// example:
 	//
-	// ***
+	// The resource is invalid
 	CustomResInvalidReason *string `json:"CustomResInvalidReason,omitempty" xml:"CustomResInvalidReason,omitempty"`
-	// The custom resource ID.
+	// The ID of the custom resource.
 	//
 	// example:
 	//
 	// ***
 	CustomResourceId *string `json:"CustomResourceId,omitempty" xml:"CustomResourceId,omitempty"`
-	// The custom resource name.
+	// The name of the custom resource.
 	//
 	// example:
 	//
-	// ***
+	// Sample custom resource
 	CustomResourceName *string `json:"CustomResourceName,omitempty" xml:"CustomResourceName,omitempty"`
-	// The custom resource status.
+	// The status of the custom resource.
 	//
 	// example:
 	//
 	// ***
 	CustomResourceStatus *bool `json:"CustomResourceStatus,omitempty" xml:"CustomResourceStatus,omitempty"`
-	// The currently used desktop.
+	// The ID of the current desktop.
 	//
 	// example:
 	//
 	// ecd-9ior729dcvn91uo9i
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The desktop region.
+	// The region of the desktop.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	DesktopRegionId *string `json:"DesktopRegionId,omitempty" xml:"DesktopRegionId,omitempty"`
-	// The device operating system.
+	// The operating system of the device.
 	//
 	// example:
 	//
 	// Windows
 	DeviceOs *string `json:"DeviceOs,omitempty" xml:"DeviceOs,omitempty"`
-	// The features and support information.
+	// The supported features.
 	FunctionSupport *DescribeClientsResponseBodyDataFunctionSupport `json:"FunctionSupport,omitempty" xml:"FunctionSupport,omitempty" type:"Struct"`
 	// The hardware information.
 	HardwareInfo *DescribeClientsResponseBodyDataHardwareInfo `json:"HardwareInfo,omitempty" xml:"HardwareInfo,omitempty" type:"Struct"`
-	// The host operating system information.
+	// The operating system of the host.
 	//
 	// example:
 	//
 	// Windows
 	HostOsInfo *string `json:"HostOsInfo,omitempty" xml:"HostOsInfo,omitempty"`
-	// Indicates whether the client is managed.
+	// Indicates whether the terminal is managed.
 	//
 	// example:
 	//
 	// True
 	InManage *bool `json:"InManage,omitempty" xml:"InManage,omitempty"`
-	// The geolocation of the public IP address.
+	// The geographic location of the public IP address.
 	//
 	// example:
 	//
@@ -298,67 +298,67 @@ type DescribeClientsResponseBodyData struct {
 	//
 	// 192.168.XX.XX
 	Ipv4 *string `json:"Ipv4,omitempty" xml:"Ipv4,omitempty"`
-	// The most recently logged-on user.
+	// The last logon user.
 	//
 	// example:
 	//
-	// ***
+	// demouser-alpha-A
 	LastLoginUser *string `json:"LastLoginUser,omitempty" xml:"LastLoginUser,omitempty"`
-	// The on-premises device SN.
+	// The serial number (SN) of the on-premises device.
 	//
 	// example:
 	//
 	// ***
 	LocalDeviceSn *string `json:"LocalDeviceSn,omitempty" xml:"LocalDeviceSn,omitempty"`
-	// The location remarks.
+	// The location remark.
 	//
 	// example:
 	//
-	// 杭州市
+	// Hangzhou
 	LocationInfo *string `json:"LocationInfo,omitempty" xml:"LocationInfo,omitempty"`
-	// The currently logged-on user.
+	// The current logon user.
 	//
 	// example:
 	//
 	// ***
 	LoginUser *string `json:"LoginUser,omitempty" xml:"LoginUser,omitempty"`
-	// The main business type.
+	// The primary business type.
 	//
 	// example:
 	//
 	// enterprise
 	MainBizType *string `json:"MainBizType,omitempty" xml:"MainBizType,omitempty"`
-	// The time when the client was managed.
+	// The time when the terminal was managed.
 	//
 	// example:
 	//
 	// 2020-01-01 00:00:00
 	ManageTime *string `json:"ManageTime,omitempty" xml:"ManageTime,omitempty"`
-	// The timestamp when the client was managed.
+	// The timestamp when the terminal was managed.
 	//
 	// example:
 	//
 	// 1000000
 	ManageTimestamp *int64 `json:"ManageTimestamp,omitempty" xml:"ManageTimestamp,omitempty"`
-	// The device model.
+	// The model.
 	//
 	// example:
 	//
 	// US01
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The preview image URL of the device type.
+	// The preview image of the device type.
 	//
 	// example:
 	//
 	// ***
 	ModelPreviewUrl *string `json:"ModelPreviewUrl,omitempty" xml:"ModelPreviewUrl,omitempty"`
-	// Indicates whether the client is online.
+	// Indicates whether the terminal is online.
 	//
 	// example:
 	//
 	// true
 	Online *bool `json:"Online,omitempty" xml:"Online,omitempty"`
-	// Indicates whether the client is online.
+	// Indicates whether the terminal is online.
 	//
 	// example:
 	//
@@ -370,7 +370,7 @@ type DescribeClientsResponseBodyData struct {
 	//
 	// ***
 	PasswordFreeLoginUser *string `json:"PasswordFreeLoginUser,omitempty" xml:"PasswordFreeLoginUser,omitempty"`
-	// The device type.
+	// The type of the device.
 	//
 	// example:
 	//
@@ -400,7 +400,7 @@ type DescribeClientsResponseBodyData struct {
 	//
 	// tg-default
 	TerminalGroupId *string `json:"TerminalGroupId,omitempty" xml:"TerminalGroupId,omitempty"`
-	// The upgrade type. Valid values: internet and lan.
+	// The upgrade type, such as Internet or LAN.
 	//
 	// example:
 	//
@@ -845,19 +845,19 @@ func (s *DescribeClientsResponseBodyData) Validate() error {
 }
 
 type DescribeClientsResponseBodyDataFunctionSupport struct {
-	// Indicates whether standalone policy is supported.
+	// Specifies whether standalone policies are supported.
 	//
 	// example:
 	//
 	// True
 	EnablePolicy *bool `json:"EnablePolicy,omitempty" xml:"EnablePolicy,omitempty"`
-	// The reason why password-free logon is forbidden.
+	// The reason why password-free logon is disabled.
 	//
 	// example:
 	//
 	// Reason
 	PasswordFreeLoginForbiddenReason *string `json:"PasswordFreeLoginForbiddenReason,omitempty" xml:"PasswordFreeLoginForbiddenReason,omitempty"`
-	// Indicates whether assisted logon is supported.
+	// Specifies whether assisted logon is supported.
 	//
 	// example:
 	//
@@ -869,25 +869,25 @@ type DescribeClientsResponseBodyDataFunctionSupport struct {
 	//
 	// True
 	SupportDiagnose *bool `json:"SupportDiagnose,omitempty" xml:"SupportDiagnose,omitempty"`
-	// Indicates whether restricting logon users is supported.
+	// Specifies whether restricting logon users is supported.
 	//
 	// example:
 	//
 	// True
 	SupportLimitLoginUser *bool `json:"SupportLimitLoginUser,omitempty" xml:"SupportLimitLoginUser,omitempty"`
-	// Indicates whether localDeviceSn is supported.
+	// Specifies whether localDeviceSn is supported.
 	//
 	// example:
 	//
 	// True
 	SupportLocalDeviceSn *bool `json:"SupportLocalDeviceSn,omitempty" xml:"SupportLocalDeviceSn,omitempty"`
-	// Indicates whether management is supported.
+	// Specifies whether management is supported.
 	//
 	// example:
 	//
 	// True
 	SupportManage *bool `json:"SupportManage,omitempty" xml:"SupportManage,omitempty"`
-	// Indicates whether policy modification is supported.
+	// Specifies whether modifying policies is supported.
 	//
 	// example:
 	//
@@ -911,7 +911,7 @@ type DescribeClientsResponseBodyDataFunctionSupport struct {
 	//
 	// True
 	SupportReset *bool `json:"SupportReset,omitempty" xml:"SupportReset,omitempty"`
-	// Indicates whether the clear PIN button is grayed out.
+	// Specifies whether the option to clear the PIN is grayed out.
 	//
 	// example:
 	//
@@ -929,31 +929,31 @@ type DescribeClientsResponseBodyDataFunctionSupport struct {
 	//
 	// True
 	SupportUpgrade *bool `json:"SupportUpgrade,omitempty" xml:"SupportUpgrade,omitempty"`
-	// The reason why assisted logon is forbidden.
+	// The reason why assisted logon is disabled.
 	//
 	// example:
 	//
 	// Reason
 	UnsupportAssistLoginReason *string `json:"UnsupportAssistLoginReason,omitempty" xml:"UnsupportAssistLoginReason,omitempty"`
-	// The reason why management is forbidden.
+	// The reason why management is disabled.
 	//
 	// example:
 	//
 	// Reason
 	UnsupportManageReason *string `json:"UnsupportManageReason,omitempty" xml:"UnsupportManageReason,omitempty"`
-	// The reason why localDeviceSn is forbidden.
+	// The reason why localDeviceSn is disabled.
 	//
 	// example:
 	//
 	// Reason
 	UnsupportedLocalDeviceSnReason *string `json:"UnsupportedLocalDeviceSnReason,omitempty" xml:"UnsupportedLocalDeviceSnReason,omitempty"`
-	// Indicates whether the version is supported (V7.12.0 or later).
+	// Specifies whether the version is supported (V7.12.0 and later).
 	//
 	// example:
 	//
 	// True
 	VersionSupported *bool `json:"VersionSupported,omitempty" xml:"VersionSupported,omitempty"`
-	// Indicates whether the version is too low and an upgrade is recommended.
+	// Specifies whether the version is outdated and an upgrade is recommended.
 	//
 	// example:
 	//

@@ -42,11 +42,11 @@ type iDescribeClientsRequest interface {
 }
 
 type DescribeClientsRequest struct {
-	// The Alibaba Cloud account ID.
+	// aliuid
 	//
 	// example:
 	//
-	// ***
+	// 1234567890123456
 	CallerAliUid *string `json:"CallerAliUid,omitempty" xml:"CallerAliUid,omitempty"`
 	// The client type.
 	//
@@ -56,19 +56,13 @@ type DescribeClientsRequest struct {
 	//
 	// 1
 	ClientType *int32 `json:"ClientType,omitempty" xml:"ClientType,omitempty"`
-	// The custom task ID.
+	// The ID of the custom task.
 	//
 	// example:
 	//
 	// cr-***
 	CustomResourceId *string `json:"CustomResourceId,omitempty" xml:"CustomResourceId,omitempty"`
-	// The effective status of the custom task. Valid values:
-	//
-	// - true: effective.
-	//
-	// - false: ineffective.
-	//
-	// - null: all.
+	// The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).
 	CustomResourceStatus *bool `json:"CustomResourceStatus,omitempty" xml:"CustomResourceStatus,omitempty"`
 	// Specifies whether the client is managed.
 	//
@@ -82,13 +76,13 @@ type DescribeClientsRequest struct {
 	//
 	// false
 	IncludeSubGroups *bool `json:"IncludeSubGroups,omitempty" xml:"IncludeSubGroups,omitempty"`
-	// The maximum number of results to return.
+	// The maximum number of results.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The device model.
+	// The model.
 	//
 	// example:
 	//
@@ -100,19 +94,19 @@ type DescribeClientsRequest struct {
 	//
 	// AAAAAdEdsXbwG2ZlbWCzN4wTTg6wQvfp7u1BJl4bxCAby41POSaYAlCvfULQpkAnb0ff****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The soft client status.
+	// The status of the software client.
 	//
 	// example:
 	//
 	// True
 	OnlineStatus *bool `json:"OnlineStatus,omitempty" xml:"OnlineStatus,omitempty"`
-	// The soft client platform.
+	// The platform of the software client.
 	//
 	// example:
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The fuzzy search parameter. Supports fuzzy search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
+	// The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
 	//
 	// example:
 	//
@@ -126,7 +120,7 @@ type DescribeClientsRequest struct {
 	TerminalGroupId *string `json:"TerminalGroupId,omitempty" xml:"TerminalGroupId,omitempty"`
 	// The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
 	Uuids []*string `json:"Uuids,omitempty" xml:"Uuids,omitempty" type:"Repeated"`
-	// Specifies whether to return bound users.
+	// Specifies whether to return the bound users.
 	WithBindUser *bool `json:"WithBindUser,omitempty" xml:"WithBindUser,omitempty"`
 }
 

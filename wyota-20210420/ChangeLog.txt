@@ -1,3 +1,6 @@
+2026-12-03 Version: v3.2.1
+- Generated golang 2021-04-20 for wyota.
+
 2026-10-15 Version: v3.2.0
 - Support API CreateUserInvitationCode.
 

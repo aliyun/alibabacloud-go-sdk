@@ -232,19 +232,67 @@ func (client *Client) BindPasswordFreeLoginUserWithContext(ctx context.Context, 
 
 // Summary:
 //
+// Closes a feedback record by issue ID and specifies the reason for closing.
+//
+// @param request - CloseFeedbackIssueRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CloseFeedbackIssueResponse
+func (client *Client) CloseFeedbackIssueWithContext(ctx context.Context, request *CloseFeedbackIssueRequest, runtime *dara.RuntimeOptions) (_result *CloseFeedbackIssueResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CloseReason) {
+		body["CloseReason"] = request.CloseReason
+	}
+
+	if !dara.IsNil(request.IssueId) {
+		body["IssueId"] = request.IssueId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CloseFeedbackIssue"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CloseFeedbackIssueResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates dedicated terminal management invitation codes for one or more users under the current Alibaba Cloud account, generates an eight-digit code for each user, and uniformly specifies the terminal group and validity period.
 //
 // Description:
 //
 // ## Usage notes
 //
-// - Call this operation over HTTPS POST, sign the request with an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
+// - Call this operation over HTTPS POST, sign the request by using an AccessKey pair or STS credentials, and grant the ecd:CreateUserInvitationCode permission. You can only create management codes for users and terminal groups that belong to the Alibaba Cloud account of the caller identity.
 //
 // - You must specify either EndUserIds or the single-user compatible parameter EndUserId. Batch requests support 1 to 100 users. An independent eight-digit management code is generated for each user. Empty items or duplicate users are not supported.
 //
-// - Users in a single request share the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
+// - Users in a single request use the same TerminalGroupId and ValidityMinutes. Repeated calls can create multiple different management codes for the same user.
 //
-// - Both users and groups must already exist and belong to the current account. The group cannot be in a deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
+// - Both users and groups must already exist and belong to the current account. The group cannot be in the deleted state. After parameter and user validation passes, the entire batch is written. The system does not create codes user by user and return partial results.
 //
 // - A management code is a terminal redemption credential. Provide it to the corresponding user only through trusted channels and avoid recording the complete code in public logs.
 //
@@ -308,7 +356,7 @@ func (client *Client) CreateUserInvitationCodeWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Removes managed terminal devices by UUID.
+// Removes endpoint devices from management based on their UUIDs.
 //
 // @param request - DeleteClientsRequest
 //
@@ -365,7 +413,147 @@ func (client *Client) DeleteClientsWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
-// Queries information about all managed clients.
+// Deletes a custom resource.
+//
+// @param request - DeleteCustomResourceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteCustomResourceResponse
+func (client *Client) DeleteCustomResourceWithContext(ctx context.Context, request *DeleteCustomResourceRequest, runtime *dara.RuntimeOptions) (_result *DeleteCustomResourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomResourceId) {
+		body["CustomResourceId"] = request.CustomResourceId
+	}
+
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteCustomResource"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteCustomResourceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified terminal group by terminal group ID.
+//
+// @param request - DeleteTerminalGroupRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteTerminalGroupResponse
+func (client *Client) DeleteTerminalGroupWithContext(ctx context.Context, request *DeleteTerminalGroupRequest, runtime *dara.RuntimeOptions) (_result *DeleteTerminalGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	if !dara.IsNil(request.TerminalGroupId) {
+		body["TerminalGroupId"] = request.TerminalGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteTerminalGroup"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteTerminalGroupResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an endpoint policy.
+//
+// @param request - DeleteTerminalPolicyRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteTerminalPolicyResponse
+func (client *Client) DeleteTerminalPolicyWithContext(ctx context.Context, request *DeleteTerminalPolicyRequest, runtime *dara.RuntimeOptions) (_result *DeleteTerminalPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.TerminalPolicyId) {
+		body["TerminalPolicyId"] = request.TerminalPolicyId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteTerminalPolicy"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteTerminalPolicyResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the information of all managed clients.
 //
 // @param request - DescribeClientsRequest
 //
@@ -514,11 +702,7 @@ func (client *Client) GetCustomResourceStatsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves or creates an invitation code for desktop device enrollment.
-//
-// Query mode: Pass only terminalGroupId to return the current invitation code and its expiration status in read-only mode.
-//
-// Creation mode: Pass terminalGroupId along with an expiration duration (expireDays or expireMinutes) to generate a new code that overwrites the existing invitation code.
+// Retrieves the invitation code for desktop client management. In query mode, if only TerminalGroupId is specified, the current invitation code and its expiration status are returned. In creation mode, if TerminalGroupId and an expiration duration (ExpireDays or ExpireMinutes) are specified, a new code is generated and overwrites the existing invitation code.
 //
 // @param request - GetOrCreateInvitationCodeRequest
 //
@@ -710,7 +894,7 @@ func (client *Client) ListTerminalWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries the version distribution of terminals.
+// Queries the distribution of endpoint versions.
 //
 // @param request - ListVersionDistributionRequest
 //
@@ -839,6 +1023,54 @@ func (client *Client) SendOpsMessageToTerminalsWithContext(ctx context.Context, 
 
 // Summary:
 //
+// Sets the location remark.
+//
+// @param request - SetLocationInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetLocationInfoResponse
+func (client *Client) SetLocationInfoWithContext(ctx context.Context, request *SetLocationInfoRequest, runtime *dara.RuntimeOptions) (_result *SetLocationInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.LocationInfo) {
+		body["LocationInfo"] = request.LocationInfo
+	}
+
+	if !dara.IsNil(request.SerialNumber) {
+		body["SerialNumber"] = request.SerialNumber
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetLocationInfo"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetLocationInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // 解绑免账号登录用户
 //
 // @param request - UnbindAccountLessLoginUserRequest
@@ -877,6 +1109,54 @@ func (client *Client) UnbindAccountLessLoginUserWithContext(ctx context.Context,
 		BodyType:    dara.String("json"),
 	}
 	_result = &UnbindAccountLessLoginUserResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Dissociates the specified custom access domain name.
+//
+// @param request - UnbindCustomDomainRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UnbindCustomDomainResponse
+func (client *Client) UnbindCustomDomainWithContext(ctx context.Context, request *UnbindCustomDomainRequest, runtime *dara.RuntimeOptions) (_result *UnbindCustomDomainResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomDomain) {
+		body["CustomDomain"] = request.CustomDomain
+	}
+
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UnbindCustomDomain"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UnbindCustomDomainResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

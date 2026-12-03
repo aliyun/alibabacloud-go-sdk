@@ -130,7 +130,7 @@ func (s *GetOrCreateInvitationCodeResponseBody) Validate() error {
 }
 
 type GetOrCreateInvitationCodeResponseBodyData struct {
-	// The authentication code for device enrollment.
+	// The authentication code for device authentication.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type GetOrCreateInvitationCodeResponseBodyData struct {
 	//
 	// 1772162247
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// Indicates whether the invitation code has expired.
+	// Indicates whether the code has expired.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type iGetTerminalCountResponseBody interface {
 }
 
 type GetTerminalCountResponseBody struct {
-	// The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
+	// The status code. 200 indicates success, and an error code indicates failure.
 	//
 	// example:
 	//
 	// PARAM_ERROR
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The terminal count statistics information.
+	// The statistics information on the number of terminals.
 	Data *GetTerminalCountResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -38,7 +38,7 @@ type GetTerminalCountResponseBody struct {
 	//
 	// 400
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message. This parameter is empty if the call is successful.
+	// The error message. This field is empty if the call is successful.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *GetTerminalCountResponseBody) Validate() error {
 }
 
 type GetTerminalCountResponseBodyData struct {
-	// The number of hardware terminals that are bound to users. This parameter is returned only when ClientType is set to 1.
+	// The number of hardware terminals bound to users. This field is returned only when ClientType is set to 1.
 	//
 	// example:
 	//

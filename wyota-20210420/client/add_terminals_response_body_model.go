@@ -110,6 +110,7 @@ func (s *AddTerminalsResponseBody) Validate() error {
 type AddTerminalsResponseBodyData struct {
 	ErrorCode    *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
+	Uuid         *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 }
 
 func (s AddTerminalsResponseBodyData) String() string {
@@ -128,6 +129,10 @@ func (s *AddTerminalsResponseBodyData) GetSerialNumber() *string {
 	return s.SerialNumber
 }
 
+func (s *AddTerminalsResponseBodyData) GetUuid() *string {
+	return s.Uuid
+}
+
 func (s *AddTerminalsResponseBodyData) SetErrorCode(v string) *AddTerminalsResponseBodyData {
 	s.ErrorCode = &v
 	return s
@@ -135,6 +140,11 @@ func (s *AddTerminalsResponseBodyData) SetErrorCode(v string) *AddTerminalsRespo
 
 func (s *AddTerminalsResponseBodyData) SetSerialNumber(v string) *AddTerminalsResponseBodyData {
 	s.SerialNumber = &v
+	return s
+}
+
+func (s *AddTerminalsResponseBodyData) SetUuid(v string) *AddTerminalsResponseBodyData {
+	s.Uuid = &v
 	return s
 }
 

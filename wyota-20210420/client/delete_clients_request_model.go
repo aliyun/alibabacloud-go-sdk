@@ -18,7 +18,7 @@ type iDeleteClientsRequest interface {
 }
 
 type DeleteClientsRequest struct {
-	// The Alibaba Cloud account ID.
+	// aliuid
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DeleteClientsRequest struct {
 	//
 	// True
 	InManage *bool `json:"InManage,omitempty" xml:"InManage,omitempty"`
-	// The UUIDs of the asset instances. Separate multiple UUIDs with commas (,).
+	// The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,).
 	//
 	// This parameter is required.
 	Uuids []*string `json:"Uuids,omitempty" xml:"Uuids,omitempty" type:"Repeated"`

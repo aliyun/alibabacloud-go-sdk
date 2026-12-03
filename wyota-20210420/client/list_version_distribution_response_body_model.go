@@ -24,7 +24,7 @@ type iListVersionDistributionResponseBody interface {
 }
 
 type ListVersionDistributionResponseBody struct {
-	// The status code. A value of 200 is returned if the call is successful. An error code is returned if the call fails.
+	// The status code. 200 is returned if the call is successful. An error code is returned if the call fails.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListVersionDistributionResponseBody struct {
 	//
 	// C5DCE54A-B266-522E-A6ED-468AF45F5AAA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -130,7 +130,7 @@ func (s *ListVersionDistributionResponseBody) Validate() error {
 }
 
 type ListVersionDistributionResponseBodyData struct {
-	// The number of terminals corresponding to this version.
+	// The number of endpoints that run this version.
 	//
 	// example:
 	//

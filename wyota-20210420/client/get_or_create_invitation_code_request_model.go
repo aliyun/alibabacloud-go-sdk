@@ -20,13 +20,13 @@ type iGetOrCreateInvitationCodeRequest interface {
 }
 
 type GetOrCreateInvitationCodeRequest struct {
-	// The validity period in days, calculated from the current time. Set to -1 for permanent validity.
+	// The validity period in days from the current time. A value of -1 indicates that the code is permanently valid.
 	//
 	// example:
 	//
 	// 1
 	ExpireDays *int32 `json:"ExpireDays,omitempty" xml:"ExpireDays,omitempty"`
-	// The validity period in minutes, calculated from the current time. Set to -1 for permanent validity.
+	// The validity period in minutes from the current time. A value of -1 indicates that the code is permanently valid.
 	//
 	// example:
 	//
@@ -38,15 +38,11 @@ type GetOrCreateInvitationCodeRequest struct {
 	//
 	// tg-XXX
 	TerminalGroupId *string `json:"TerminalGroupId,omitempty" xml:"TerminalGroupId,omitempty"`
-	// The validity period type. Valid values:
-	//
-	// - 1: The response returns the expiration in days. This is the default value if Type is not specified.
-	//
-	// - 2: The response returns the expiration in minutes.
+	// The validity period type. If this parameter is not specified or is set to 1, the expiration time is calculated in days. If this parameter is set to 2, the expiration time is calculated in minutes.
 	//
 	// example:
 	//
-	// cron
+	// 1
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

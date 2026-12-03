@@ -16,21 +16,21 @@ type iGetTerminalCountRequest interface {
 type GetTerminalCountRequest struct {
 	// The terminal type. Valid values:
 	//
-	// - 1: hardware terminal.
+	// - 1: hardware terminal
 	//
-	// - 2: software terminal.
+	// - 2: software terminal
 	//
-	// - 3: secure browser plug-in.
+	// - 3: secure browser plugin
 	//
-	// - 4: GuestOS application.
+	// - 4: GuestOS application
 	//
-	// - 5: DingTalk Wuying plug-in.
+	// - 5: DingTalk Wuying plugin
 	//
-	// - 6: cloud application component.
+	// - 6: cloud application component
 	//
-	// - 7: Cloud Hub.
+	// - 7: Cloud Hub
 	//
-	// - 8: H5.
+	// - 8: H5
 	//
 	// Default value: 1.
 	//
