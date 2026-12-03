@@ -24,7 +24,7 @@ type iChatappBindWabaResponseBody interface {
 }
 
 type ChatappBindWabaResponseBody struct {
-	// The access denied detail.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ChatappBindWabaResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -144,7 +144,7 @@ type ChatappBindWabaResponseBodyData struct {
 	//
 	// C0202939293****
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// waba Id。
+	// The WABA ID.
 	//
 	// example:
 	//

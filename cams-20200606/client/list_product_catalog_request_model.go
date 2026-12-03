@@ -42,7 +42,7 @@ type ListProductCatalogRequest struct {
 	//
 	// wiidkd939kek93
 	Before *string `json:"Before,omitempty" xml:"Before,omitempty"`
-	// The ID of the business platform where the WABA is located. You can view the business platform ID in the Chat App Message Service console after WABA registration is complete.
+	// The ID of the business platform where the WhatsApp Business Account (WABA) is located. You can view the business platform ID in the Chat App Message Service console after the WABA registration is completed.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,7 @@ type ListProductCatalogRequest struct {
 	//
 	// C29398882929
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The list of fields, separated by commas (,).
-	//
-	// For specific fields, see [Catalog fields](https://help.aliyun.com/document_detail/2579419.html).
+	// The list of fields. Separate multiple fields with commas (,). For specific fields, refer to [Catalog fields](https://help.aliyun.com/document_detail/2579419.html).
 	//
 	// example:
 	//

@@ -22,15 +22,15 @@ type iRequestWhatsappConversionApiResponseBody interface {
 }
 
 type RequestWhatsappConversionApiResponseBody struct {
-	// The access denied details.
+	// The access denial details.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code.
+	// The status code of the request.
 	//
-	// - A value of OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -50,11 +50,11 @@ type RequestWhatsappConversionApiResponseBody struct {
 	//
 	// example
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**
+	// - **true**: The call is successful.
 	//
-	// - **false**.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

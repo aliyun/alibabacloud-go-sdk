@@ -48,7 +48,7 @@ type ListChatFlowRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The business extension information. Default value: an empty set.
 	//
 	// example:
 	//
@@ -58,13 +58,13 @@ type ListChatFlowRequest struct {
 	//
 	// example:
 	//
-	// SampleValueSampleValue
+	// Example value
 	FlowCode *string `json:"FlowCode,omitempty" xml:"FlowCode,omitempty"`
 	// The flow status.
 	//
 	// example:
 	//
-	// SampleValueSampleValue
+	// Example value
 	FlowStatus *string `json:"FlowStatus,omitempty" xml:"FlowStatus,omitempty"`
 	// The flow trigger type. Valid values:
 	//
@@ -82,7 +82,7 @@ type ListChatFlowRequest struct {
 	//
 	// TriggeredByWhatsApp
 	FlowTriggerType *string `json:"FlowTriggerType,omitempty" xml:"FlowTriggerType,omitempty"`
-	// The search keyword. This parameter is used for fuzzy match of flow names.
+	// The search keyword. This parameter is used to perform a fuzzy match on flow names.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type ListChatFlowRequest struct {
 	//
 	// example:
 	//
-	// SampleValue
+	// Example value
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
 	// example:
 	//
@@ -138,7 +138,7 @@ type ListChatFlowRequest struct {
 	//
 	// example:
 	//
-	// SampleValueSampleValue
+	// Example value
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

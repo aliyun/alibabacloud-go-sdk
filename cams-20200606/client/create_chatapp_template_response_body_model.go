@@ -24,7 +24,7 @@ type iCreateChatappTemplateResponseBody interface {
 }
 
 type CreateChatappTemplateResponseBody struct {
-	// The access denied details.
+	// The details of the access denied error.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CreateChatappTemplateResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
 	//
@@ -41,10 +41,6 @@ type CreateChatappTemplateResponseBody struct {
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
-	//
-	// example:
-	//
-	// {"templateCode": "****4b5c79c9432497a075bdfca36bf5"，"templateName": "hello_whatsapp"}
 	Data *CreateChatappTemplateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -58,6 +54,12 @@ type CreateChatappTemplateResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the call is successful. Valid values:
+	//
+	// - **true**: The call is successful.
+	//
+	// - **false**: The call fails.
+	//
 	// example:
 	//
 	// true

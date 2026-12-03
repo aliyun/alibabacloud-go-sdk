@@ -48,23 +48,23 @@ type AddMarketingFlowShrinkRequest struct {
 	//
 	// example:
 	//
-	// Example value example value.
+	// Sample value
 	ActivityDesc *string `json:"ActivityDesc,omitempty" xml:"ActivityDesc,omitempty"`
-	// The name of the node instance.
+	// The name of the node task instance.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Example value example value.
+	// Sample value
 	ActivityName *string `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
 	// The business code.
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The business extension information. Default value: an empty set.
 	//
 	// example:
 	//
@@ -74,17 +74,17 @@ type AddMarketingFlowShrinkRequest struct {
 	//
 	// example:
 	//
-	// Example value example value example value.
+	// Sample value
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
-	// The end time.
+	// The end time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
-	// Example value example value example value.
+	// Sample value
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The trigger method of the baseline scan. Valid values:
+	// The trigger method for baseline scans. Valid values:
 	//
-	// - **Schedule**: Triggered by a periodic configuration task.
+	// - **Schedule**: Triggered by a scheduled task.
 	//
 	// - **Manual**: Manually triggered.
 	//
@@ -92,14 +92,14 @@ type AddMarketingFlowShrinkRequest struct {
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	ExecutionType *string `json:"ExecutionType,omitempty" xml:"ExecutionType,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The parameter flag.
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	ParamFlag *string `json:"ParamFlag,omitempty" xml:"ParamFlag,omitempty"`
 	// The API parameters.
 	//
@@ -111,13 +111,13 @@ type AddMarketingFlowShrinkRequest struct {
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	RelatedFlowCode *string `json:"RelatedFlowCode,omitempty" xml:"RelatedFlowCode,omitempty"`
 	// The name of the associated flow.
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	RelatedFlowName *string `json:"RelatedFlowName,omitempty" xml:"RelatedFlowName,omitempty"`
 	// The ID of the related group.
 	//
@@ -127,11 +127,11 @@ type AddMarketingFlowShrinkRequest struct {
 	RelatedGroupId       *int64  `json:"RelatedGroupId,omitempty" xml:"RelatedGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time.
+	// The start time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
 }
 

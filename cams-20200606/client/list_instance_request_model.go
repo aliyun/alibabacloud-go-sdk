@@ -32,6 +32,11 @@ type iListInstanceRequest interface {
 }
 
 type ListInstanceRequest struct {
+	// The binding ID.
+	//
+	// example:
+	//
+	// 10001
 	BindId *string `json:"BindId,omitempty" xml:"BindId,omitempty"`
 	// The channel type. Valid values:
 	//
@@ -47,7 +52,7 @@ type ListInstanceRequest struct {
 	//
 	// VIBER
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The filter condition.
+	// The filter conditions.
 	//
 	// example:
 	//
@@ -65,26 +70,27 @@ type ListInstanceRequest struct {
 	//
 	// viber_ins
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	IsBind       *bool   `json:"IsBind,omitempty" xml:"IsBind,omitempty"`
+	// Specifies whether the instance is bound.
+	IsBind *bool `json:"IsBind,omitempty" xml:"IsBind,omitempty"`
 	// The page number.
 	//
 	// example:
 	//
 	// 92
 	PageIndex *int64 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 87
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the enterprise resource group to which the instance belongs.
+	// The ID of the resource group to which the instance belongs.
 	//
 	// example:
 	//
 	// 11
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The submit time.
+	// The submission time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iDeleteFlowVersionResponseBody interface {
 }
 
 type DeleteFlowVersionResponseBody struct {
-	// The detailed reason why access was denied.
+	// The details about the access denial.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type DeleteFlowVersionResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response content.
+	// The response data.
 	//
 	// example:
 	//
 	// 434991
 	Response map[string]interface{} `json:"Response,omitempty" xml:"Response,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Specifies whether the operation is successful. Valid values:
 	//
 	// - true: Successful.
 	//

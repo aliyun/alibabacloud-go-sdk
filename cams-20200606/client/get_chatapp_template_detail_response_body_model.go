@@ -24,7 +24,7 @@ type iGetChatappTemplateDetailResponseBody interface {
 }
 
 type GetChatappTemplateDetailResponseBody struct {
-	// The access denied detail information.
+	// The details of the access denied error.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type GetChatappTemplateDetailResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -40,11 +40,11 @@ type GetChatappTemplateDetailResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The response data.
 	//
 	// example:
 	//
-	// { 		"category": "ACCOUNT_UPDATE", 		"name": "account_notice", 		"language": "en_US", 		"templateCode": "744c4b5c79c9432497a075bdfca3****", 		"auditStatus": "APPROVED", 		"components": "[{\\"type\\":\\"BODY\\",\\"text\\":\\"body_text$(textVariable)\\"},{\\"type\\":\\"HEADER\\",\\"formate\\":\\"IMAGE\\",\\"url\\":\\"$(linkVariable)\\"},{\\"type\\":\\"FOOTER\\",\\"text\\":\\"footer-text\\"},{\\"type\\":\\"BUTTONS\\",\\"buttons\\":[{\\"type\\":\\"PHONE_NUMBER\\",\\"text\\":\\"phone-button-text\\",\\"phone_number\\":\\"+861388888****\\"},{\\"type\\":\\"URL\\",\\"text\\":\\"url-button-text\\",\\"url\\":\\"https://www.website.com/\\"}]}]", 		"example": "{\\"textVariable\\": \\"text\\", \\"linkVariable\\": \\"link\\"}" 	}
+	// { 		"category": "ACCOUNT_UPDATE", 		"name": "account_notice", 		"language": "en_US", 		"templateCode": "744c4b5c79c9432497a075bdfca3****", 		"auditStatus": "APPROVED", 		"components": "[{\"type\":\"BODY\",\"text\":\"body_text$(textVariable)\"},{\"type\":\"HEADER\",\"formate\":\"IMAGE\",\"url\":\"$(linkVariable)\"},{\"type\":\"FOOTER\",\"text\":\"footer-text\"},{\"type\":\"BUTTONS\",\"buttons\":[{\"type\":\"PHONE_NUMBER\",\"text\":\"phone-button-text\",\"phone_number\":\"+861388888****\"},{\"type\":\"URL\",\"text\":\"url-button-text\",\"url\":\"https://www.website.com/\"}]}]", 		"example": "{\"textVariable\": \"text\", \"linkVariable\": \"link\"}" 	}
 	Data *GetChatappTemplateDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -58,6 +58,8 @@ type GetChatappTemplateDetailResponseBody struct {
 	//
 	// 744c4b5c79c9432497a075bdfca3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -136,13 +138,13 @@ func (s *GetChatappTemplateDetailResponseBody) Validate() error {
 }
 
 type GetChatappTemplateDetailResponseBodyData struct {
-	// Indicates whether the current template can be used for sending. This parameter is valid only for Marketing templates.
+	// Indicates whether the current template can be sent. This parameter is valid only for marketing templates.
 	//
 	// example:
 	//
 	// true
 	AllowSend *bool `json:"AllowSend,omitempty" xml:"AllowSend,omitempty"`
-	// The audit status. Valid values:
+	// The review status. Valid values:
 	//
 	// - **pass**: Approved.
 	//
@@ -156,27 +158,27 @@ type GetChatappTemplateDetailResponseBodyData struct {
 	//
 	// pass
 	AuditStatus *string `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// The WhatsApp template category. Valid values:
+	// The WhatsApp template categorization. Valid values:
 	//
-	// - **UTILITY**: transaction-related.
+	// - **UTILITY**: Transaction-related.
 	//
-	// - **MARKETING**: marketing template.
+	// - **MARKETING**: Marketing template.
 	//
-	// - **AUTHENTICATION**: identity verification.
+	// - **AUTHENTICATION**: Identity verification.
 	//
-	// Viber template category. Valid values:
+	// Viber template categorization:
 	//
-	// - **UTILITY**: transaction-related.
+	// - **UTILITY**: Transaction-related.
 	//
-	// - **MARKETING**: marketing template.
+	// - **MARKETING**: Marketing template.
 	//
-	// - **AUTHENTICATION**: identity verification.
+	// - **AUTHENTICATION**: Identity verification.
 	//
 	// example:
 	//
 	// UTILITY
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// Indicates whether template sending is paused when a Utility template is changed to a Marketing template.
+	// Indicates whether the sending of the template is paused when a utility template is changed to a marketing template.
 	//
 	// example:
 	//
@@ -185,14 +187,18 @@ type GetChatappTemplateDetailResponseBodyData struct {
 	// The list of message template components.
 	Components []*GetChatappTemplateDetailResponseBodyDataComponents `json:"Components,omitempty" xml:"Components,omitempty" type:"Repeated"`
 	// The variable example.
+	//
+	// example:
+	//
+	// {"textVariable":"text"}
 	Example map[string]*string `json:"Example,omitempty" xml:"Example,omitempty"`
-	// The language of the template. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+	// The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
 	//
 	// example:
 	//
 	// en_US
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The message time-to-live when sending WhatsApp Authentication template messages.
+	// The time-to-live (TTL) in seconds for messages sent by using WhatsApp authentication templates.
 	//
 	// example:
 	//
@@ -210,13 +216,13 @@ type GetChatappTemplateDetailResponseBodyData struct {
 	//
 	// 939***
 	ProductSetId *string `json:"ProductSetId,omitempty" xml:"ProductSetId,omitempty"`
-	// The template quality.
+	// The template quality. Valid values:
 	//
 	// - RED: Low quality.
 	//
 	// - YELLOW: Medium quality.
 	//
-	// - UNKNOWN: Quality unknown.
+	// - UNKNOWN: Unknown quality.
 	//
 	// - GREEN: High quality.
 	//
@@ -224,19 +230,19 @@ type GetChatappTemplateDetailResponseBodyData struct {
 	//
 	// GREEN
 	QualityScore *string `json:"QualityScore,omitempty" xml:"QualityScore,omitempty"`
-	// The reason for template review rejection.
+	// The reason why the template was rejected.
 	//
 	// example:
 	//
 	// None
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The code of the template.
+	// The template code.
 	//
 	// example:
 	//
 	// 744c4b5c79c9432497a075bdfca3****
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The templatetype.
+	// The templatetype. Valid values:
 	//
 	// - **WHATSAPP**
 	//
@@ -396,25 +402,25 @@ func (s *GetChatappTemplateDetailResponseBodyData) Validate() error {
 }
 
 type GetChatappTemplateDetailResponseBodyDataComponents struct {
-	// Valid for WhatsApp templates when Category is Authentication and Component Type is Body. Indicates whether a security recommendation message that advises users not to share the verification code is displayed above the Body.
+	// Indicates whether to display a security recommendation above the body to remind users not to share the verification code with others. This parameter is valid only for WhatsApp templates whose category is AUTHENTICATION and component type is BODY.
 	//
 	// example:
 	//
 	// false
 	AddSecretRecommendation *bool `json:"AddSecretRecommendation,omitempty" xml:"AddSecretRecommendation,omitempty"`
-	// The button list. Applicable only to the **BUTTONS*	- component.
+	// The list of buttons. This parameter is valid only for the **BUTTONS*	- component.
 	//
-	// > WhatsApp button quantity rules:
+	// > WhatsApp button limits
 	//
-	// > - For WhatsApp templates with Category set to MARKETING or UTILITY, a maximum of 10 buttons are allowed.
+	// > - For MARKETING or UTILITY templates, a maximum of 10 buttons are allowed.
 	//
-	// > - Only 1 PHONE_NUMBER button is allowed.
+	// > - Only one PHONE_NUMBER button is allowed.
 	//
-	// > - A maximum of 2 URL buttons are allowed.
+	// > - A maximum of two URL buttons are allowed.
 	//
-	// > - QUICK_REPLY buttons cannot be mixed in random order with PHONE_NUMBER or URL buttons.
+	// > - QUICK_REPLY buttons cannot be mixed with PHONE_NUMBER or URL buttons in an unordered manner.
 	Buttons []*GetChatappTemplateDetailResponseBodyDataComponentsButtons `json:"Buttons,omitempty" xml:"Buttons,omitempty" type:"Repeated"`
-	// The file description.
+	// The description of the file.
 	//
 	// example:
 	//
@@ -422,25 +428,25 @@ type GetChatappTemplateDetailResponseBodyDataComponents struct {
 	Caption *string `json:"Caption,omitempty" xml:"Caption,omitempty"`
 	// The list of carousel cards.
 	Cards []*GetChatappTemplateDetailResponseBodyDataComponentsCards `json:"Cards,omitempty" xml:"Cards,omitempty" type:"Repeated"`
-	// The verification code validity period in minutes for WhatsApp Authentication templates. Valid only when the message type is WhatsApp, Category is Authentication, and Component Type is Footer. This information is displayed in the Footer position.
+	// The validity period of the verification code in minutes for WhatsApp authentication templates. This is valid only for WhatsApp messages where the category is Authentication and the component type is Footer. This information is displayed in the footer.
 	//
 	// example:
 	//
 	// 5
 	CodeExpirationMinutes *int32 `json:"CodeExpirationMinutes,omitempty" xml:"CodeExpirationMinutes,omitempty"`
-	// The video duration of a Viber video message. Valid values: 0 to 600.
+	// The video duration in seconds for Viber video messages. Valid values: 0 to 600.
 	//
 	// example:
 	//
 	// 50
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The file name.
+	// The name of the file.
 	//
 	// example:
 	//
 	// example
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file type of a Viber file message.
+	// The file type for Viber file messages.
 	//
 	// example:
 	//
@@ -458,13 +464,13 @@ type GetChatappTemplateDetailResponseBodyDataComponents struct {
 	//
 	// 28.001
 	Latitude *string `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
-	// The location address.
+	// The address of the location.
 	//
 	// example:
 	//
 	// hangzhou
 	LocationAddress *string `json:"LocationAddress,omitempty" xml:"LocationAddress,omitempty"`
-	// The location name.
+	// The name of the location.
 	//
 	// example:
 	//
@@ -476,25 +482,25 @@ type GetChatappTemplateDetailResponseBodyDataComponents struct {
 	//
 	// 120.002
 	Longitude *string `json:"Longitude,omitempty" xml:"Longitude,omitempty"`
-	// The offer code expiration variable in a Limited Time Offer (LTO) template.
+	// The offer expiration variable for limited-time offer (LTO) templates.
 	//
 	// example:
 	//
 	// $(offerExpirationTimeMs)
 	OfferExpirationTimeMs *string `json:"OfferExpirationTimeMs,omitempty" xml:"OfferExpirationTimeMs,omitempty"`
-	// The text of the message to be sent.
+	// The text of the message to send.
 	//
 	// example:
 	//
 	// hello
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The thumbnail for a Viber video message.
+	// The thumbnail URL for Viber video messages.
 	//
 	// example:
 	//
 	// https://img.png
 	ThumbUrl *string `json:"ThumbUrl,omitempty" xml:"ThumbUrl,omitempty"`
-	// The component type.
+	// The component type. Valid values:
 	//
 	// - **BODY**
 	//
@@ -508,23 +514,23 @@ type GetChatappTemplateDetailResponseBodyDataComponents struct {
 	//
 	// - **LIMITED_TIME_OFFER**
 	//
-	// > - For WhatsApp templates, the **BODY*	- component cannot exceed 1024 characters. The **HEADER*	- and **FOOTER*	- components cannot exceed 60 characters.
+	// > - For WhatsApp templates, the **BODY*	- component cannot exceed 1,024 characters. The **HEADER*	- and **FOOTER*	- components cannot exceed 60 characters.
 	//
 	// > - For Viber templates, the **FOOTER**, **CAROUSEL**, and **LIMITED_TIME_OFFER*	- types are invalid.
 	//
-	// > - For Viber templates, images, videos, and files are placed in the **HEADER*	- (the device displays images below the text).
+	// > - In Viber templates, images, videos, and files are placed in the **HEADER**. The client displays the image below the text.
 	//
 	// example:
 	//
 	// BODY
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The material URL.
+	// The media URL.
 	//
 	// example:
 	//
 	// https://image.developer.aliyundoc.com
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
-	// Specifies whether the offer code has an expiration time in a Limited Time Offer (LTO) template.
+	// Specifies whether the offer code has an expiration time in LTO templates.
 	//
 	// example:
 	//
@@ -734,7 +740,7 @@ func (s *GetChatappTemplateDetailResponseBodyDataComponents) Validate() error {
 }
 
 type GetChatappTemplateDetailResponseBodyDataComponentsButtons struct {
-	// Required for WhatsApp templates with Category set to Authentication and Button Type set to ONE_TAP. Specifies the button text for the WhatsApp Autofill operation.
+	// The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates whose category is AUTHENTICATION and button type is ONE_TAP.
 	//
 	// example:
 	//
@@ -746,13 +752,13 @@ type GetChatappTemplateDetailResponseBodyDataComponentsButtons struct {
 	//
 	// 202039ksjs
 	CouponCode *string `json:"CouponCode,omitempty" xml:"CouponCode,omitempty"`
-	// The extended fields.
+	// The extended attributes.
 	ExtendAttrs *GetChatappTemplateDetailResponseBodyDataComponentsButtonsExtendAttrs `json:"ExtendAttrs,omitempty" xml:"ExtendAttrs,omitempty" type:"Struct"`
-	// The Flow data event type. Valid values:
+	// The flow data event type. Valid values:
 	//
-	// - NAVIGATE: navigation.
+	// - NAVIGATE: Navigation.
 	//
-	// - DATA_EXCHANGE: data exchange.
+	// - DATA_EXCHANGE: Data exchange.
 	//
 	// example:
 	//
@@ -764,37 +770,37 @@ type GetChatappTemplateDetailResponseBodyDataComponentsButtons struct {
 	//
 	// 3838292983
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// Valid for WhatsApp templates with Category set to Marketing and Button Type set to QUICK_REPLY. Indicates that the button is a marketing opt-out button. If a customer clicks this button and the send control operation is configured on the Chat App Message Service platform, subsequent Marketing messages will not be sent to the customer.
+	// Indicates whether the button is a marketing opt-out button. This parameter is valid only for WhatsApp templates whose category is MARKETING and button type is QUICK_REPLY. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer.
 	//
 	// example:
 	//
 	// false
 	IsOptOut *bool `json:"IsOptOut,omitempty" xml:"IsOptOut,omitempty"`
-	// The navigate screen. Required when FlowAction is set to NAVIGATE.
+	// The navigation screen. This parameter is required when FlowAction is set to NAVIGATE.
 	//
 	// example:
 	//
 	// DETAILS
 	NavigateScreen *string `json:"NavigateScreen,omitempty" xml:"NavigateScreen,omitempty"`
-	// Required for WhatsApp templates with Category set to Authentication and Button Type set to ONE_TAP. Specifies the package name for WhatsApp to launch the application.
+	// The package name of the application invoked by WhatsApp. This parameter is required for WhatsApp templates whose category is AUTHENTICATION and button type is ONE_TAP.
 	//
 	// example:
 	//
 	// com.aliyun
 	PackageName *string `json:"PackageName,omitempty" xml:"PackageName,omitempty"`
-	// The phone number. Valid only when the button type is **PHONE_NUMBER**.
+	// The phone number. This parameter is valid only when the button type is **PHONE_NUMBER**.
 	//
 	// example:
 	//
 	// +861398745****
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// Required for WhatsApp templates with Category set to Authentication and Button Type set to ONE_TAP. Specifies the signature hash value for WhatsApp to launch the application.
+	// The signature hash value of the application invoked by WhatsApp. This parameter is required for WhatsApp templates whose category is AUTHENTICATION and button type is ONE_TAP.
 	//
 	// example:
 	//
 	// 2993839
 	SignatureHash *string `json:"SignatureHash,omitempty" xml:"SignatureHash,omitempty"`
-	// The applications supported by the ONE_TAP/ZERO_TAP verification code.
+	// The applications supported by the ONE_TAP or ZERO_TAP verification code.
 	SupportedApps []*GetChatappTemplateDetailResponseBodyDataComponentsButtonsSupportedApps `json:"SupportedApps,omitempty" xml:"SupportedApps,omitempty" type:"Repeated"`
 	// The display name of the button.
 	//
@@ -802,45 +808,51 @@ type GetChatappTemplateDetailResponseBodyDataComponentsButtons struct {
 	//
 	// example
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The button type.
+	// The validity period.
 	//
-	// - **PHONE_NUMBER**: phone call button.
+	// example:
 	//
-	// - **URL**: web page button.
+	// 10800
+	TtlMinutes *int64 `json:"TtlMinutes,omitempty" xml:"TtlMinutes,omitempty"`
+	// The button type. Valid values:
 	//
-	// - **QUICK_REPLY**: quick reply button.
+	// - **PHONE_NUMBER**: Call button.
 	//
-	// - **COPY_CODE**: copy verification code or coupon code.
+	// - **URL**: URL button.
 	//
-	// - **ONE_TAP**: autofill button for AUTHENTICATION templates.
+	// - **QUICK_REPLY**: Quick reply button.
 	//
-	// - **ZERO_TAP**: autofill button for AUTHENTICATION templates.
+	// - **COPY_CODE**: Copy verification code or coupon code button.
 	//
-	// - **MPM**: multi-product catalog.
+	// - **ONE_TAP**: Autofill button for AUTHENTICATION templates.
 	//
-	// - **CATALOG**: catalog.
+	// - **ZERO_TAP**: Autofill button for AUTHENTICATION templates.
 	//
-	// - **FLOW**: open WhatsApp flow.
+	// - **MPM**: Multi-product message.
 	//
-	// > - For WhatsApp templates with Category set to AUTHENTICATION, only one button is allowed, and the type can only be COPY_CODE or ONE_TAP. If the type is COPY_CODE, Text is required. If the type is ONE_TAP, Text (displayed when the target application is not installed on the device, indicating the name of the copy verification code button), SignatureHash, PackageName, and AutofillText are required.
+	// - **CATALOG**: Catalog.
 	//
-	// > - Viber templates allow only one button, and it must be of the URL type.
+	// - **FLOW**: Open WhatsApp flow.
+	//
+	// > - For WhatsApp templates whose category is AUTHENTICATION, only one button is allowed, and the type must be COPY_CODE or ONE_TAP. If the type is COPY_CODE, Text is required. If the type is ONE_TAP, Text (displayed when the target application is not installed on the terminal, indicating the name of the copy verification code button), SignatureHash, PackageName, and AutofillText are required.
+	//
+	// > - For Viber templates, only one button is allowed, and the type must be URL.
 	//
 	// example:
 	//
 	// PHONE_NUMBER
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The URL that is accessed when the link button is clicked.
+	// The URL to be accessed when the link button is clicked.
 	//
 	// example:
 	//
 	// https://example.com
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The URL type.
+	// The URL type. Valid values:
 	//
-	// - **static**: static.
+	// - **static**: Static.
 	//
-	// - **dynamic**: dynamic.
+	// - **dynamic**: Dynamic.
 	//
 	// example:
 	//
@@ -902,6 +914,10 @@ func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtons) GetSupported
 
 func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtons) GetText() *string {
 	return s.Text
+}
+
+func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtons) GetTtlMinutes() *int64 {
+	return s.TtlMinutes
 }
 
 func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtons) GetType() *string {
@@ -976,6 +992,11 @@ func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtons) SetText(v st
 	return s
 }
 
+func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtons) SetTtlMinutes(v int64) *GetChatappTemplateDetailResponseBodyDataComponentsButtons {
+	s.TtlMinutes = &v
+	return s
+}
+
 func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtons) SetType(v string) *GetChatappTemplateDetailResponseBodyDataComponentsButtons {
 	s.Type = &v
 	return s
@@ -1022,19 +1043,19 @@ type GetChatappTemplateDetailResponseBodyDataComponentsButtonsExtendAttrs struct
 	//
 	// test
 	IntentCode *string `json:"IntentCode,omitempty" xml:"IntentCode,omitempty"`
-	// The next template language.
+	// The language of the next template.
 	//
 	// example:
 	//
 	// en
 	NextLanguageCode *string `json:"NextLanguageCode,omitempty" xml:"NextLanguageCode,omitempty"`
-	// The next template code.
+	// The code of the next template.
 	//
 	// example:
 	//
 	// 20939920093993
 	NextTemplateCode *string `json:"NextTemplateCode,omitempty" xml:"NextTemplateCode,omitempty"`
-	// The next template name.
+	// The name of the next template.
 	//
 	// example:
 	//
@@ -1145,7 +1166,7 @@ func (s *GetChatappTemplateDetailResponseBodyDataComponentsButtonsSupportedApps)
 }
 
 type GetChatappTemplateDetailResponseBodyDataComponentsCards struct {
-	// The list of card components.
+	// The list of card controls.
 	CardComponents []*GetChatappTemplateDetailResponseBodyDataComponentsCardsCardComponents `json:"CardComponents,omitempty" xml:"CardComponents,omitempty" type:"Repeated"`
 }
 
@@ -1182,13 +1203,13 @@ func (s *GetChatappTemplateDetailResponseBodyDataComponentsCards) Validate() err
 type GetChatappTemplateDetailResponseBodyDataComponentsCardsCardComponents struct {
 	// The list of card buttons.
 	Buttons []*GetChatappTemplateDetailResponseBodyDataComponentsCardsCardComponentsButtons `json:"Buttons,omitempty" xml:"Buttons,omitempty" type:"Repeated"`
-	// The header type in a carousel template. Only IMAGE and VIDEO are supported. All cards must have the same header type.
+	// The header type for carousel templates. Only IMAGE and VIDEO are supported. The header must be consistent across all cards.
 	//
 	// example:
 	//
 	// HEADER
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The card text content.
+	// The text content of the card.
 	//
 	// example:
 	//
@@ -1200,7 +1221,7 @@ type GetChatappTemplateDetailResponseBodyDataComponentsCardsCardComponents struc
 	//
 	// HEADER
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The web URL.
+	// The web address.
 	//
 	// example:
 	//
@@ -1287,13 +1308,13 @@ type GetChatappTemplateDetailResponseBodyDataComponentsCardsCardComponentsButton
 	//
 	// example
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The button type for a carousel template. Valid values: URL, PHONE_NUMBER, or QUICK_REPLY.
+	// The button type for carousel templates. Valid values: URL, PHONE_NUMBER, and QUICK_REQLY.
 	//
 	// example:
 	//
 	// URL
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The URL to visit when the button is clicked.
+	// The URL to visit after the button is clicked.
 	//
 	// example:
 	//
@@ -1301,11 +1322,9 @@ type GetChatappTemplateDetailResponseBodyDataComponentsCardsCardComponentsButton
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 	// The URL type. Valid values:
 	//
+	// - static: Static.
 	//
-	//
-	// - static: static.
-	//
-	// - dynamic: dynamic.
+	// - dynamic: Dynamic.
 	//
 	// example:
 	//

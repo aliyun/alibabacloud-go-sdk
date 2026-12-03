@@ -24,15 +24,15 @@ type iCreateCustomAudienceResponseBody interface {
 }
 
 type CreateCustomAudienceResponseBody struct {
-	// Details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code.
+	// The status code of the request.
 	//
-	// - A value of OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -58,7 +58,7 @@ type CreateCustomAudienceResponseBody struct {
 	//
 	// dd**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call was successful. Valid values:
 	//
 	// - **true**: The call was successful.
 	//

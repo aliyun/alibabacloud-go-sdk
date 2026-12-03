@@ -36,7 +36,7 @@ type GetChatappTemplateDetailRequest struct {
 	//
 	// The WabaId of the ISV customer.
 	//
-	// > Deprecated parameter. Use CustSpaceId instead.
+	// > This parameter is deprecated. Use CustSpaceId instead.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type GetChatappTemplateDetailRequest struct {
 	CustWabaId *string `json:"CustWabaId,omitempty" xml:"CustWabaId,omitempty"`
 	// Deprecated
 	//
-	// The ISV verification code, which is used to verify whether the sub-account is authorized by the ISV.
+	// The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.
 	//
 	// example:
 	//
 	// skdi3kksloslikdkkdk
 	IsvCode *string `json:"IsvCode,omitempty" xml:"IsvCode,omitempty"`
-	// The language of the template. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+	// The language of the template. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type GetChatappTemplateDetailRequest struct {
 	//
 	// en_US
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The code of the template.
+	// The template code.
 	//
 	// example:
 	//

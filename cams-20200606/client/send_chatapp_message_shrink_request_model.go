@@ -578,6 +578,16 @@ type SendChatappMessageShrinkRequest struct {
 	// test_name
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 	// The collection of template parameters.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "param1": "value1",
+	//
+	//   "param2": "value2"
+	//
+	// }
 	TemplateParamsShrink *string `json:"TemplateParams,omitempty" xml:"TemplateParams,omitempty"`
 	// The recipient number.
 	//

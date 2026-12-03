@@ -24,7 +24,7 @@ type iRequestWhatsappConversionApiRequest interface {
 }
 
 type RequestWhatsappConversionApiRequest struct {
-	// The space ID or instance ID of the customer.
+	// The customer Space ID or instance ID.
 	//
 	// This parameter is required.
 	//
@@ -33,7 +33,7 @@ type RequestWhatsappConversionApiRequest struct {
 	// 929399382
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of Meta.
+	// The Meta Page ID.
 	//
 	// This parameter is required.
 	//
@@ -123,29 +123,27 @@ func (s *RequestWhatsappConversionApiRequest) Validate() error {
 }
 
 type RequestWhatsappConversionApiRequestRequestData struct {
-	// Specifies where the conversion occurred. Knowing where the event occurred helps ensure that ads are delivered to the correct audience. By using the Conversions API, you agree that the action_source parameter is accurate to the best of your knowledge.
+	// This field specifies where the conversion occurred. Knowing where the event occurred helps ensure that ads are delivered to the right audience. By using the Conversions API, you agree that the action_source parameter is accurate to the best of your knowledge.
 	//
+	// The values that you can send in the action_source field are as follows:
 	//
-	// The values you can send in the action_source field are as follows:
+	// - email: The conversion occurred via email.
 	//
+	// - website: The conversion occurred on a website.
 	//
-	// - email: The conversion occurred through email.
+	// - app: The conversion occurred on a shift app.
 	//
-	// - website: The conversion was made on a website.
+	// - phone_call: The conversion occurred over a phone call.
 	//
-	// - app: The conversion was made on a shift application.
+	// - chat: The conversion occurred via a messaging app, SMS, or online messaging feature.
 	//
-	// - phone_call: The conversion was made over the phone.
+	// - physical_store: The conversion occurred in person at an entity store.
 	//
-	// - chat: The conversion was made through a messaging app, SMS, or online messaging feature.
+	// - system_generated: The conversion occurred automatically, such as when you subscribe and set the renewal Settings to monthly automatic payment.
 	//
-	// - physical_store: The conversion was made in person at a physical store entity.
+	// - other: The conversion occurred via other methods not listed in this topic.
 	//
-	// - system_generated: The conversion occurred automatically, such as a subscribe renewal with Settings for monthly automatic payment.
-	//
-	// - other: The conversion was made through a method not listed in this topic.
-	//
-	// Note: All action source values support ads measurement and custom audience creation. All action sources except physical_store support ads optimization.
+	// Note: All action source values support ad performance measurement and custom audience creation. All action sources except physical_store support ad optimization.
 	//
 	// This parameter is required.
 	//
@@ -157,35 +155,31 @@ type RequestWhatsappConversionApiRequestRequestData struct {
 	//
 	// These parameters are used to share app data and device information with the Conversions API.
 	AppData map[string]interface{} `json:"AppData,omitempty" xml:"AppData,omitempty"`
-	// A map that contains additional business data for the event.
+	// The map that contains additional business data for the event.
 	CustomData map[string]interface{} `json:"CustomData,omitempty" xml:"CustomData,omitempty"`
-	// The processing options you want to enable for a specific event. For Limited Data Use, the currently accepted value is LDU. You can send an empty array to explicitly specify that the event must not be processed with Limited Data Use restrictions.
+	// The processing options that you want to enable for a specific event. For Limited Data Use, the current valid value is LDU. You can send an empty array to explicitly specify that this event must not be processed with the Limited Data Use restrictions.
 	DataProcessingOptions []*string `json:"DataProcessingOptions,omitempty" xml:"DataProcessingOptions,omitempty" type:"Repeated"`
-	// Required if you send LDU under data_processing_options.
-	//
-	// The country you want to associate with this data processing option. Currently accepted values are 1 (representing the United States) or 0 (requesting that we geolocate this event).
+	// Required if you send LDU under data_processing_options. The country or region that you want to associate with this data processing option. Valid values: 1 (United States) or 0 (request geolocation for this event).
 	//
 	// example:
 	//
 	// 100
 	DataProcessingOptionsCountry *int64 `json:"DataProcessingOptionsCountry,omitempty" xml:"DataProcessingOptionsCountry,omitempty"`
-	// Required in some cases. (See the notes below for details.)
-	//
-	// The state you want to associate with this data processing option. Currently accepted values are 1000 (representing California) or 0 (requesting that we geolocate this event).
+	// Required in certain cases. Refer to the notes below for details. The state or province that you want to associate with this data processing option. Valid values: 1000 (California) or 0 (request geolocation for this event).
 	//
 	// example:
 	//
 	// 26
 	DataProcessingOptionsState *int64 `json:"DataProcessingOptionsState,omitempty" xml:"DataProcessingOptionsState,omitempty"`
-	// This ID can be any unique string chosen by the advertiser. The event_name and event_id parameters are used to deduplicate events sent by a website (through Meta Pixel), an app (through the SDK or App Events API), and the Conversions API. Although event_id is marked as optional, we recommend that you use this parameter for deduplication.
+	// This ID can be any unique string chosen by the advertiser. The event_name and event_id parameters are used to deduplicate events sent by websites (via Meta Pixel), apps (via SDK or App Events API), and the Conversions API. Note that although event_id is marked as optional, we recommend that you use this parameter for event deduplication.
 	//
 	// example:
 	//
 	// 20029399299
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// - The name of a standard event or custom event. This field is used to deduplicate events sent by a website (through Meta Pixel), an app (through the SDK or App Events API), and the Conversions API. The event_id parameter is also used for deduplication.
+	// - The name of a standard or custom event. This field is used to deduplicate events sent by websites (via Meta Pixel), apps (via SDK or App Events API), and the Conversions API. The event_id parameter is also used for deduplication.
 	//
-	// - For the same customer action, the event from the browser or app should match the event_name from the server event. If a match is found between events sent within 48 hours, only the first event is considered. If server and browser/app events are received at approximately the same time (within 5 minutes of each other), the browser/app event takes priority. Learn more about deduplicating Pixel events and server events.
+	// - For the same customer action, the event of a browser or app event should match the event_name of the server event. If a match is found between events sent within 48 hours, only the first event is considered. If server and browser or app events are received at almost the same time (within 5 minutes of each other), the browser or app event takes precedence. Learn more about deduplicating Pixel and server events.
 	//
 	// This parameter is required.
 	//
@@ -193,13 +187,13 @@ type RequestWhatsappConversionApiRequestRequestData struct {
 	//
 	// Purchase
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The browser URL where the event occurred. The URL must start with http:// or https:// and should match the verified domain.
+	// The browser URL where the event occurred. The URL must start with http:// or https:// and match a verified domain.
 	//
 	// example:
 	//
 	// http://alibaba.com
 	EventSourceUrl *string `json:"EventSourceUrl,omitempty" xml:"EventSourceUrl,omitempty"`
-	// A Unix timestamp in seconds indicating when the event actually occurred. The specified time may be earlier than the time you send the event to Facebook. This is intended for batch processing and server performance optimization. You must send the date in Greenwich Mean Time (GMT) time zone format.
+	// The UNIX timestamp in seconds that indicates the actual time when the event occurred. The specified time can be earlier than the time when you send the event to Facebook. This allows for batch processing and server performance optimization. You must send this timestamp in the Greenwich Mean Time (GMT) format.
 	//
 	// This parameter is required.
 	//
@@ -209,21 +203,21 @@ type RequestWhatsappConversionApiRequestRequestData struct {
 	EventTime *int64 `json:"EventTime,omitempty" xml:"EventTime,omitempty"`
 	// Required parameters for app events.
 	//
-	// Extended device information, such as the width and height of the screen. This parameter is an array with values separated by commas. When using extinfo, all values are required and must be arranged in the following index order. If a value is missing, use an empty string as a placeholder.
+	// Extended device information, such as the width and height of the screen. This parameter is an array with values separated by commas. When you use extinfo, all values are required and must be arranged in the following index order. If a value is missing, you must use an empty string as a placeholder.
 	ExtInfo map[string]interface{} `json:"ExtInfo,omitempty" xml:"ExtInfo,omitempty"`
-	// The source. Fixed value: whatsapp.
+	// The source channel. Fixed value: whatsapp.
 	//
 	// example:
 	//
 	// whatsapp
 	MessagingChannel *string `json:"MessagingChannel,omitempty" xml:"MessagingChannel,omitempty"`
-	// A flag that indicates this event should not be used for ad delivery optimization. When set to true, the event can only be used for attribution.
+	// Specifies whether the event should not be used for ad delivery optimization. If this parameter is set to true, the event can only be used for attribution.
 	//
 	// example:
 	//
 	// true
 	OptOut *bool `json:"OptOut,omitempty" xml:"OptOut,omitempty"`
-	// A map that contains customer information data.
+	// The map that contains customer data.
 	//
 	// This parameter is required.
 	UserData map[string]interface{} `json:"UserData,omitempty" xml:"UserData,omitempty"`

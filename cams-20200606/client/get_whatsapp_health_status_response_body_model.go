@@ -24,29 +24,29 @@ type iGetWhatsappHealthStatusResponseBody interface {
 }
 
 type GetWhatsappHealthStatusResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code.
+	// The request status code.
 	//
-	// - The value OK indicates that the request was successful.
+	// - A return value of OK indicates that the request is successful.
 	//
-	// - For more information about other response codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+	// - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *GetWhatsappHealthStatusResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
 	// example:
 	//
-	// 无
+	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -54,11 +54,11 @@ type GetWhatsappHealthStatusResponseBody struct {
 	//
 	// DAC72B08-3327-33EF-BEDC-8EC3E83A6575
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful.
 	//
-	// - **true**
+	// - **true**: The call is successful.
 	//
-	// - **false**
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -138,13 +138,13 @@ func (s *GetWhatsappHealthStatusResponseBody) Validate() error {
 }
 
 type GetWhatsappHealthStatusResponseBodyData struct {
-	// Indicates whether the messages can be sent.
+	// Specifies whether messages can be sent.
 	//
 	// example:
 	//
 	// AVAILABLE
 	CanSendMessage *string `json:"CanSendMessage,omitempty" xml:"CanSendMessage,omitempty"`
-	// The queried entities.
+	// The retrieved entity data.
 	Entities []*GetWhatsappHealthStatusResponseBodyDataEntities `json:"Entities,omitempty" xml:"Entities,omitempty" type:"Repeated"`
 }
 
@@ -188,13 +188,13 @@ func (s *GetWhatsappHealthStatusResponseBodyData) Validate() error {
 }
 
 type GetWhatsappHealthStatusResponseBodyDataEntities struct {
-	// The Business Manager ID.
+	// The business platform ID.
 	//
 	// example:
 	//
 	// 3992****
 	BusinessId *string `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// Indicates whether the messages can be sent.
+	// Specifies whether messages can be sent.
 	//
 	// example:
 	//
@@ -206,7 +206,7 @@ type GetWhatsappHealthStatusResponseBodyDataEntities struct {
 	//
 	// PHONE_NUMBER
 	EntityType *string `json:"EntityType,omitempty" xml:"EntityType,omitempty"`
-	// The reasons why the messages failed to be sent.
+	// The list of errors.
 	Errors []*GetWhatsappHealthStatusResponseBodyDataEntitiesErrors `json:"Errors,omitempty" xml:"Errors,omitempty" type:"Repeated"`
 	// The template language.
 	//
@@ -214,19 +214,19 @@ type GetWhatsappHealthStatusResponseBodyDataEntities struct {
 	//
 	// en
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The phone number to which the messages are sent.
+	// The sender phone number.
 	//
 	// example:
 	//
 	// 86138****
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// The template code. This parameter is returned when the NodeType parameter is set to **template**.
+	// The template code. This field is required when NodeType is set to **template**.
 	//
 	// example:
 	//
 	// 939928****
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The WABA ID. You can view the WABA ID in the Chat App Message Service console after you create the WABA.
+	// The WABA account ID. You can view the WABA ID in the [Chat App Message Service console](https://cams.console.aliyun.com/) after WABA registration is completed.
 	//
 	// example:
 	//
@@ -334,13 +334,13 @@ type GetWhatsappHealthStatusResponseBodyDataEntitiesErrors struct {
 	//
 	// 141006
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The description of the error.
+	// The error description.
 	//
 	// example:
 	//
 	// There is an error with the payment method.
 	ErrorDescription *string `json:"ErrorDescription,omitempty" xml:"ErrorDescription,omitempty"`
-	// The possible solution to the error.
+	// The possible solutions.
 	//
 	// example:
 	//

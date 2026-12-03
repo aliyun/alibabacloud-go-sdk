@@ -24,45 +24,45 @@ type iAddChatGroupResponseBody interface {
 }
 
 type AddChatGroupResponseBody struct {
-	// Details of the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response status code. Valid values:
+	// The status code of the request. Valid values:
 	//
-	// - `OK`: The request was successful.
+	// - OK: The request is successful.
 	//
-	// - For other error codes, see the [error code list](https://help.aliyun.com/document_detail/196974.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The error message.
 	//
 	// example:
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier for the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates if the API call succeeded. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The API call was successful.
+	// - **true**: The call succeeded.
 	//
-	// - **false**: The API call failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The unique request code.
+	// The unique code of the request.
 	//
 	// example:
 	//

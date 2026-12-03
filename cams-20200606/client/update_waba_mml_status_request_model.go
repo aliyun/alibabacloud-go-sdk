@@ -30,26 +30,26 @@ type UpdateWabaMmlStatusRequest struct {
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channels Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	CustSpaceId          *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// waba Id。
+	// The WABA ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值
+	// Example value
 	WabaId *string `json:"WabaId,omitempty" xml:"WabaId,omitempty"`
 }
 

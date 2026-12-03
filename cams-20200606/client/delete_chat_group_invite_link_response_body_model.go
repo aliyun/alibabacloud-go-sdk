@@ -24,15 +24,15 @@ type iDeleteChatGroupInviteLinkResponseBody interface {
 }
 
 type DeleteChatGroupInviteLinkResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code. Valid values:
+	// The request status code. Valid values:
 	//
-	// - OK: The request was successful.
+	// - OK: The request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -58,11 +58,11 @@ type DeleteChatGroupInviteLinkResponseBody struct {
 	//
 	// 1
 	Result *int64 `json:"Result,omitempty" xml:"Result,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

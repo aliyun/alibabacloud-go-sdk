@@ -26,15 +26,15 @@ type iListInstanceResponseBody interface {
 }
 
 type ListInstanceResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code.
+	// The status code of the request.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -44,7 +44,7 @@ type ListInstanceResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data []*ListInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The response message.
+	// The message returned by the operation.
 	//
 	// example:
 	//
@@ -56,17 +56,17 @@ type ListInstanceResponseBody struct {
 	//
 	// 2993*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records that meet the conditions.
+	// The total number of entries that meet the conditions.
 	//
 	// example:
 	//
@@ -207,7 +207,7 @@ type ListInstanceResponseBodyData struct {
 	//
 	// viber_ins
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The ISV/Client agreement file name.
+	// The name of the ISV or client agreement file.
 	//
 	// example:
 	//
@@ -237,7 +237,7 @@ type ListInstanceResponseBodyData struct {
 	//
 	// published
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The submit time.
+	// The submission time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

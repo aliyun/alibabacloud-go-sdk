@@ -20,13 +20,13 @@ type iDeleteContactsByIdsRequest interface {
 }
 
 type DeleteContactsByIdsRequest struct {
-	// The list of contact codes, separated by commas (,).
+	// The list of contact codes, separated by commas.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value example value example value
 	Contacts             *string `json:"Contacts,omitempty" xml:"Contacts,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`

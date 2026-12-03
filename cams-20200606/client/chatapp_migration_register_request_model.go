@@ -31,7 +31,7 @@ type ChatappMigrationRegisterRequest struct {
 	// 29348393884****
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The phone number.
+	// The mobile phone number.
 	//
 	// This parameter is required.
 	//

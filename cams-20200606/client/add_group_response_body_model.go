@@ -24,15 +24,15 @@ type iAddGroupResponseBody interface {
 }
 
 type AddGroupResponseBody struct {
-	// The access denied details.
+	// The access denial details.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -46,7 +46,7 @@ type AddGroupResponseBody struct {
 	//
 	// true
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The prompt message. This parameter has a value when an exception is returned.
+	// The message. This parameter has a value when an exception is returned.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type AddGroupResponseBody struct {
 	//
 	// dgdf5-bvcv**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Specifies whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

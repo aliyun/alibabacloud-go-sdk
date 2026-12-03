@@ -22,15 +22,15 @@ type iSyncBusinessAppHistoryResponseBody interface {
 }
 
 type SyncBusinessAppHistoryResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code. Valid values:
+	// The status code of the request.
 	//
-	// - OK: The request was successful.
+	// - OK: indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -44,7 +44,7 @@ type SyncBusinessAppHistoryResponseBody struct {
 	//
 	// example
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//

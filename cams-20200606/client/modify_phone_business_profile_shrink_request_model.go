@@ -77,7 +77,7 @@ type ModifyPhoneBusinessProfileShrinkRequest struct {
 	//
 	// 861380000****
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// The profile picture URL.
+	// The URL of the profile picture.
 	//
 	// example:
 	//
@@ -85,7 +85,7 @@ type ModifyPhoneBusinessProfileShrinkRequest struct {
 	ProfilePictureUrl    *string `json:"ProfilePictureUrl,omitempty" xml:"ProfilePictureUrl,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The industry vertical.
+	// The industry.
 	//
 	// example:
 	//

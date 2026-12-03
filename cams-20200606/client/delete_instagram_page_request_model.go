@@ -28,10 +28,10 @@ type DeleteInstagramPageRequest struct {
 	//
 	// example:
 	//
-	// Sample value.
+	// Sample value
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of the Messenger page.
+	// The Messenger page ID.
 	//
 	// This parameter is required.
 	//

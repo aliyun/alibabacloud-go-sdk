@@ -30,7 +30,7 @@ type iAddChatGroupRequest interface {
 }
 
 type AddChatGroupRequest struct {
-	// The phone number associated with the business account.
+	// The mobile phone number.
 	//
 	// This parameter is required.
 	//
@@ -38,17 +38,18 @@ type AddChatGroupRequest struct {
 	//
 	// 8613800***
 	BusinessNumber *string `json:"BusinessNumber,omitempty" xml:"BusinessNumber,omitempty"`
-	// The channel type. Valid value:
+	// The channel type. Valid values:
 	//
 	// - **WHATSAPP**
 	//
-	// > Currently, only the WhatsApp channel type is supported.
+	//
+	// > Currently, only WhatsApp channel messages are supported.
 	//
 	// example:
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The SpaceId or instance ID of the ISV sub-customer, which is the channel ID. Find it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -56,13 +57,13 @@ type AddChatGroupRequest struct {
 	//
 	// cams-***
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The group description.
+	// The description of the group.
 	//
 	// example:
 	//
 	// This is a newly created group
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The link to the WhatsApp group.
+	// The Telegram group link.
 	//
 	// example:
 	//
@@ -71,7 +72,7 @@ type AddChatGroupRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The group title.
+	// The title of the group.
 	//
 	// example:
 	//

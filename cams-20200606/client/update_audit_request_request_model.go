@@ -26,7 +26,7 @@ type iUpdateAuditRequestRequest interface {
 }
 
 type UpdateAuditRequestRequest struct {
-	// Viber audit items.
+	// The Viber audit items.
 	//
 	// This parameter is required.
 	AuditRecord *UpdateAuditRequestRequestAuditRecord `json:"AuditRecord,omitempty" xml:"AuditRecord,omitempty" type:"Struct"`
@@ -36,7 +36,7 @@ type UpdateAuditRequestRequest struct {
 	//
 	// unAudit
 	AuditResult *string `json:"AuditResult,omitempty" xml:"AuditResult,omitempty"`
-	// The Space ID of the ISV sub-customer or the instance ID. View it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type UpdateAuditRequestRequest struct {
 	//
 	// 1500111740532860
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The request number.
+	// The request number to update.
 	//
 	// This parameter is required.
 	//
@@ -147,173 +147,173 @@ func (s *UpdateAuditRequestRequest) Validate() error {
 }
 
 type UpdateAuditRequestRequestAuditRecord struct {
-	// Age limit.
+	// The age limit.
 	//
 	// example:
 	//
 	// unlimited
 	AgeLimit *string `json:"AgeLimit,omitempty" xml:"AgeLimit,omitempty"`
-	// Application reason.
+	// The reason for the application.
 	//
 	// example:
 	//
 	// reason
 	ApplyReason *string `json:"ApplyReason,omitempty" xml:"ApplyReason,omitempty"`
-	// Business account name.
+	// The business account name.
 	//
 	// example:
 	//
 	// testaccount
 	BusinessAccountName *string `json:"BusinessAccountName,omitempty" xml:"BusinessAccountName,omitempty"`
-	// Business license registration number.
+	// The business license registration number.
 	//
 	// example:
 	//
 	// 9211515**345
 	BusinessLicenseRegistrationNumber *string `json:"BusinessLicenseRegistrationNumber,omitempty" xml:"BusinessLicenseRegistrationNumber,omitempty"`
-	// Company addresses.
+	// The company address.
 	CompanyAddress []*UpdateAuditRequestRequestAuditRecordCompanyAddress `json:"CompanyAddress,omitempty" xml:"CompanyAddress,omitempty" type:"Repeated"`
-	// Company English name.
+	// The English name of the company.
 	//
 	// example:
 	//
 	// baidu
 	CompanyEnglishName *string `json:"CompanyEnglishName,omitempty" xml:"CompanyEnglishName,omitempty"`
-	// Company legal name.
+	// The legal name of the company.
 	//
 	// example:
 	//
 	// example
 	CompanyLegalName *string `json:"CompanyLegalName,omitempty" xml:"CompanyLegalName,omitempty"`
-	// Company legal person name.
+	// The name of the legal representative of the company.
 	//
 	// example:
 	//
 	// example
 	CompanyLegalPerson *string `json:"CompanyLegalPerson,omitempty" xml:"CompanyLegalPerson,omitempty"`
-	// Company profile.
+	// The company profile.
 	//
 	// example:
 	//
 	// xxx
 	CompanyProfile *string `json:"CompanyProfile,omitempty" xml:"CompanyProfile,omitempty"`
-	// Company registered country or region.
+	// The country or region where the company is registered.
 	//
 	// example:
 	//
 	// example
 	CompanyRegisteredCountry *string `json:"CompanyRegisteredCountry,omitempty" xml:"CompanyRegisteredCountry,omitempty"`
-	// Company phone numbers.
+	// The company telephone number.
 	CompanyTel []*UpdateAuditRequestRequestAuditRecordCompanyTel `json:"CompanyTel,omitempty" xml:"CompanyTel,omitempty" type:"Repeated"`
-	// Complete address of headquarters.
+	// The complete address of the headquarters.
 	//
 	// example:
 	//
 	// xxxstreet
 	CompleteAddressOfHeadquarters *string `json:"CompleteAddressOfHeadquarters,omitempty" xml:"CompleteAddressOfHeadquarters,omitempty"`
-	// Contact mailbox.
+	// The email address of the contact.
 	//
 	// example:
 	//
 	// 5**8585@gmail.com
 	ContactEmail *string `json:"ContactEmail,omitempty" xml:"ContactEmail,omitempty"`
-	// Contact mailbox.
+	// The contact email address.
 	//
 	// example:
 	//
 	// xxxx@gamil.com
 	ContactMail *string `json:"ContactMail,omitempty" xml:"ContactMail,omitempty"`
-	// Contact name.
+	// The name of the contact.
 	//
 	// example:
 	//
 	// mary
 	ContactName *string `json:"ContactName,omitempty" xml:"ContactName,omitempty"`
-	// Contact phone number.
+	// The phone number of the contact.
 	//
 	// example:
 	//
 	// 861515115***
 	ContactPhone *string `json:"ContactPhone,omitempty" xml:"ContactPhone,omitempty"`
-	// Contact position.
+	// The position of the contact.
 	//
 	// example:
 	//
 	// job
 	ContactPosition *string `json:"ContactPosition,omitempty" xml:"ContactPosition,omitempty"`
-	// Enable auto-reply (this field is deprecated).
+	// Specifies whether to enable auto-reply. This field is deprecated.
 	//
 	// example:
 	//
 	// N/A‌
 	EnableAutoReply *string `json:"EnableAutoReply,omitempty" xml:"EnableAutoReply,omitempty"`
-	// Industry description.
+	// The industry description.
 	//
 	// example:
 	//
 	// description
 	IndustryDescription *string `json:"IndustryDescription,omitempty" xml:"IndustryDescription,omitempty"`
-	// Industry involved.
+	// The industry to which the company belongs.
 	//
 	// example:
 	//
 	// telecommunicationsAndIT
 	IndustryInvolved *string `json:"IndustryInvolved,omitempty" xml:"IndustryInvolved,omitempty"`
-	// Letter of guarantee (download address).
+	// The letter of guarantee (download URL).
 	//
 	// example:
 	//
 	// https://xxx.xxx.xxx
 	LetterGuarantee *string `json:"LetterGuarantee,omitempty" xml:"LetterGuarantee,omitempty"`
-	// Logo
+	// logo
 	Logo []*string `json:"Logo,omitempty" xml:"Logo,omitempty" type:"Repeated"`
-	// Local destination countries or regions.
+	// The local destination countries or regions.
 	MessageDestinationCountry []*string `json:"MessageDestinationCountry,omitempty" xml:"MessageDestinationCountry,omitempty" type:"Repeated"`
-	// International destination countries and regions.
+	// The international destination countries and regions.
 	MessageDestinationInternationalCountry []*string `json:"MessageDestinationInternationalCountry,omitempty" xml:"MessageDestinationInternationalCountry,omitempty" type:"Repeated"`
-	// Commercial message dialogue introduction.
+	// The introduction to the business message dialogue.
 	//
 	// example:
 	//
 	// hello!
 	MessageDialogueIntroduction *string `json:"MessageDialogueIntroduction,omitempty" xml:"MessageDialogueIntroduction,omitempty"`
-	// Commercial message enable date (GMT).
+	// The date on which business messaging is enabled (GMT time zone).
 	//
 	// example:
 	//
 	// 2025-11-07
 	MessageEnableDate *string `json:"MessageEnableDate,omitempty" xml:"MessageEnableDate,omitempty"`
-	// Commercial message dialogue name.
+	// The business message session name.
 	//
 	// example:
 	//
 	// test
 	MessageSessionName *string `json:"MessageSessionName,omitempty" xml:"MessageSessionName,omitempty"`
-	// Supplementary material address.
+	// The URL of the supplementary document.
 	//
 	// example:
 	//
 	// https://xxx.xxx.com
 	OtherLetterGuarantee *string `json:"OtherLetterGuarantee,omitempty" xml:"OtherLetterGuarantee,omitempty"`
-	// Recovery date.
+	// The recovery date, in YYYY-MM-DD format.
 	//
 	// example:
 	//
 	// 2025-11-07
 	RecoveryDate *string `json:"RecoveryDate,omitempty" xml:"RecoveryDate,omitempty"`
-	// Reply content (deprecated).
+	// The reply content. This field is deprecated.
 	//
 	// example:
 	//
 	// N/A
 	ReplyContent *string `json:"ReplyContent,omitempty" xml:"ReplyContent,omitempty"`
-	// Deprecated.
+	// This field is deprecated.
 	//
 	// example:
 	//
 	// N/A
 	SuspensionDate *string `json:"SuspensionDate,omitempty" xml:"SuspensionDate,omitempty"`
-	// Company website.
+	// The company web address.
 	//
 	// example:
 	//
@@ -640,13 +640,13 @@ func (s *UpdateAuditRequestRequestAuditRecord) Validate() error {
 }
 
 type UpdateAuditRequestRequestAuditRecordCompanyAddress struct {
-	// Company address.
+	// The company address.
 	//
 	// example:
 	//
 	// 123 Sunshine Street, City, Country
 	CompanyAddress *string `json:"CompanyAddress,omitempty" xml:"CompanyAddress,omitempty"`
-	// Company address title.
+	// The company address title.
 	//
 	// example:
 	//
@@ -685,13 +685,13 @@ func (s *UpdateAuditRequestRequestAuditRecordCompanyAddress) Validate() error {
 }
 
 type UpdateAuditRequestRequestAuditRecordCompanyTel struct {
-	// Company phone number.
+	// The company telephone number.
 	//
 	// example:
 	//
 	// 07364245xxxx
 	CompanyTelNumber *string `json:"CompanyTelNumber,omitempty" xml:"CompanyTelNumber,omitempty"`
-	// Phone number title.
+	// The telephone number title.
 	//
 	// example:
 	//

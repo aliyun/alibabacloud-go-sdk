@@ -28,11 +28,11 @@ type ListProductCatalogResponseBody struct {
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -180,7 +180,7 @@ func (s *ListProductCatalogResponseBodyModel) Validate() error {
 }
 
 type ListProductCatalogResponseBodyModelPaging struct {
-	// The cursor position for pagination.
+	// The pagination cursors.
 	Cursors *ListProductCatalogResponseBodyModelPagingCursors `json:"Cursors,omitempty" xml:"Cursors,omitempty" type:"Struct"`
 }
 
@@ -211,13 +211,13 @@ func (s *ListProductCatalogResponseBodyModelPaging) Validate() error {
 }
 
 type ListProductCatalogResponseBodyModelPagingCursors struct {
-	// The position of the next record.
+	// The cursor for the next record.
 	//
 	// example:
 	//
 	// sjsuueu83838
 	After *string `json:"After,omitempty" xml:"After,omitempty"`
-	// The position of the previous record.
+	// The cursor for the previous record.
 	//
 	// example:
 	//

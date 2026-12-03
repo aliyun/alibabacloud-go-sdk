@@ -24,7 +24,7 @@ type iUpdateWabaMmlStatusResponseBody interface {
 }
 
 type UpdateWabaMmlStatusResponseBody struct {
-	// The details about the access denial.
+	// The detailed reason for access denial.
 	//
 	// example:
 	//
@@ -32,19 +32,19 @@ type UpdateWabaMmlStatusResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The error message.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The returned result.
 	//
@@ -56,13 +56,13 @@ type UpdateWabaMmlStatusResponseBody struct {
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Specifies whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation is successful.
 	//
-	// - false: Failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//

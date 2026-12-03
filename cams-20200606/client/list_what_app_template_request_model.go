@@ -22,7 +22,7 @@ type ListWhatAppTemplateRequest struct {
 	//
 	// 2983883892
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// This parameter is reserved for internal use.
+	// The internal parameter.
 	//
 	// example:
 	//

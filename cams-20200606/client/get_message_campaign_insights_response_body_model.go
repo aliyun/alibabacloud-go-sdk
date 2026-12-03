@@ -24,7 +24,7 @@ type iGetMessageCampaignInsightsResponseBody interface {
 }
 
 type GetMessageCampaignInsightsResponseBody struct {
-	// Details about the access denial.
+	// The details about the access denial.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type GetMessageCampaignInsightsResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code. Valid values:
 	//
-	// - OK: The request was successful.
+	// - OK: The request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -40,9 +40,9 @@ type GetMessageCampaignInsightsResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The returned data object.
 	Data []*GetMessageCampaignInsightsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error description.
+	// The error message.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type GetMessageCampaignInsightsResponseBody struct {
 	//
 	// s39**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: successful.
+	// - true: Successful.
 	//
-	// - false: failed.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -142,13 +142,13 @@ func (s *GetMessageCampaignInsightsResponseBody) Validate() error {
 }
 
 type GetMessageCampaignInsightsResponseBodyData struct {
-	// The start time.
+	// The start date in YYYY-MM-DD format.
 	//
 	// example:
 	//
 	// 2025-07-01
 	DateStart *string `json:"DateStart,omitempty" xml:"DateStart,omitempty"`
-	// The end time.
+	// The end date in YYYY-MM-DD format.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type GetMessageCampaignInsightsResponseBodyData struct {
 	//
 	// 268
 	MarketingMessagesCostPerLinkBtnClick *string `json:"MarketingMessagesCostPerLinkBtnClick,omitempty" xml:"MarketingMessagesCostPerLinkBtnClick,omitempty"`
-	// The number of messages that are sent by the business and successfully delivered to users. Some messages may fail to deliver if a user\\"s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric is an estimate. The value may differ from the data on your bill due to minor discrepancies during data processing.
+	// The number of messages that businesses send to users and that are successfully delivered. Some messages may not be delivered, such as when the user\"s device is unavailable. This metric excludes messages delivered to Europe and Japan. In some cases, this metric may be an estimate, and there may be data inconsistency between its value and the data displayed on your bill due to minor differences in the data processing procedure.
 	//
 	// example:
 	//
@@ -178,25 +178,25 @@ type GetMessageCampaignInsightsResponseBodyData struct {
 	//
 	// 79.419238
 	MarketingMessagesDeliveryRate *string `json:"MarketingMessagesDeliveryRate,omitempty" xml:"MarketingMessagesDeliveryRate,omitempty"`
-	// The number of times users click or tap a marketing message that take users to an on-Meta or off-Meta destination, as specified by the advertiser. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
+	// The number of times users clicked or tapped links in marketing messages that directed them to on-platform or off-platform destinations specified by the advertiser. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
 	//
 	// example:
 	//
 	// 268
 	MarketingMessagesLinkBtnClick *string `json:"MarketingMessagesLinkBtnClick,omitempty" xml:"MarketingMessagesLinkBtnClick,omitempty"`
-	// The percentage of delivered messages that received a link click. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
+	// The percentage of delivered messages that received link clicks out of the total number of delivered messages. This metric excludes messages sent to Europe, Argentina, Türkiye, South Korea, and Japan.
 	//
 	// example:
 	//
 	// 79.419238
 	MarketingMessagesLinkBtnClickRate *string `json:"MarketingMessagesLinkBtnClickRate,omitempty" xml:"MarketingMessagesLinkBtnClickRate,omitempty"`
-	// The number of read messages divided by the number of delivered messages. The read status of some messages may not be captured if a customer disables read receipts. This metric excludes messages sent to Europe and Japan.
+	// The number of read messages divided by the number of delivered messages. The system may not capture the read status of some messages, such as when customers turn off read receipts. This metric excludes messages sent to Europe and Japan.
 	//
 	// example:
 	//
 	// 79.419238
 	MarketingMessagesReadRate *string `json:"MarketingMessagesReadRate,omitempty" xml:"MarketingMessagesReadRate,omitempty"`
-	// The total amount spent on a campaign, message group, or message during over its lifetime.
+	// The total amount spent on message campaigns, message sets, or messages over the entire delivery period.
 	//
 	// example:
 	//

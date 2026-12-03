@@ -24,7 +24,7 @@ type iFlowUnbindPhoneResponseBody interface {
 }
 
 type FlowUnbindPhoneResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -42,22 +42,27 @@ type FlowUnbindPhoneResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the result is successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: Yes.
 	//
-	// - false: The operation failed.
+	// - false: No.
 	//
 	// example:
 	//
 	// true
-	Model     *bool   `json:"Model,omitempty" xml:"Model,omitempty"`
+	Model *bool `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: Successful.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//

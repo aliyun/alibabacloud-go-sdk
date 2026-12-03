@@ -26,7 +26,7 @@ type iAddChatGroupInviteLinkRequest interface {
 }
 
 type AddChatGroupInviteLinkRequest struct {
-	// The business phone number. You can view the business phone number by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+	// The business phone number. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) API operation to query the business phone number.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type AddChatGroupInviteLinkRequest struct {
 	//
 	// - **WHATSAPP**
 	//
-	// > Only the WhatsApp channel type is supported.
+	// > Currently, only the WhatsApp channel type is supported.
 	//
 	// example:
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channels Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type AddChatGroupInviteLinkRequest struct {
 	//
 	// cams-x***
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The group ID. You can view the group ID by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+	// The group ID. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) API operation to query the group ID.
 	//
 	// This parameter is required.
 	//

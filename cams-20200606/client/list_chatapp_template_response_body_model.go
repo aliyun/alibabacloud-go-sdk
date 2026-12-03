@@ -26,15 +26,15 @@ type iListChatappTemplateResponseBody interface {
 }
 
 type ListChatappTemplateResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code.
+	// The status code of the request.
 	//
-	// - A value of OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -56,11 +56,11 @@ type ListChatappTemplateResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A9486641****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -167,27 +167,27 @@ type ListChatappTemplateResponseBodyListTemplate struct {
 	//
 	// - **auditing**: Under review.
 	//
-	// - **unaudit**: Review suspended.
+	// - **unaudit**: Review paused.
 	//
 	// example:
 	//
 	// pass
 	AuditStatus *string `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// The WhatsApp template category. Valid values:
+	// The categorization of the WhatsApp template. Valid values:
 	//
-	// - **UTILITY**: Transaction-related.
+	// - **UTILITY**: Transactional.
 	//
-	// - **MARKETING**: Marketing template.
+	// - **MARKETING**: Marketing.
 	//
-	// - **AUTHENTICATION**: Identity verification.
+	// - **AUTHENTICATION**: authenticate.
 	//
-	// Viber template category. Valid values:
+	// The categorization of Viber templates. Valid values:
 	//
-	// - **UTILITY**: Transaction-related.
+	// - **UTILITY**: Transactional.
 	//
-	// - **MARKETING**: Marketing template.
+	// - **MARKETING**: Marketing.
 	//
-	// - **AUTHENTICATION**: Identity verification.
+	// - **AUTHENTICATION**: authenticate.
 	//
 	// example:
 	//
@@ -199,13 +199,13 @@ type ListChatappTemplateResponseBodyListTemplate struct {
 	//
 	// en
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The time when the template was last updated.
+	// The last modification time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1711006633000
 	LastUpdateTime *int64 `json:"LastUpdateTime,omitempty" xml:"LastUpdateTime,omitempty"`
-	// The reason why the template was rejected during review.
+	// The reason why the template was rejected.
 	//
 	// example:
 	//

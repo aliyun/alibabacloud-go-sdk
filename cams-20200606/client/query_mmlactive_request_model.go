@@ -20,7 +20,7 @@ type iQueryMMLActiveRequest interface {
 }
 
 type QueryMMLActiveRequest struct {
-	// The SpaceId of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// example:
 	//

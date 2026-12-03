@@ -38,7 +38,7 @@ type CreateMessageCampaignRequest struct {
 	//
 	// 3993**
 	AdAccountId *string `json:"AdAccountId,omitempty" xml:"AdAccountId,omitempty"`
-	// The budget, in cents.
+	// The budget amount in cents.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type CreateMessageCampaignRequest struct {
 	//
 	// daily
 	BudgetType *string `json:"BudgetType,omitempty" xml:"BudgetType,omitempty"`
-	// The space ID of an Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.
+	// The space ID of the ISV sub-customer or the instance ID of the direct customer.
 	//
 	// This parameter is required.
 	//
@@ -71,7 +71,7 @@ type CreateMessageCampaignRequest struct {
 	// Example
 	Name    *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The Messenger Page ID.
+	// The page ID of Messenger.
 	//
 	// This parameter is required.
 	//

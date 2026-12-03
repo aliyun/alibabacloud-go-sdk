@@ -22,15 +22,15 @@ type iModifyPhoneBusinessProfileResponseBody interface {
 }
 
 type ModifyPhoneBusinessProfileResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denied error.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code.
+	// The status code of the request.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -38,7 +38,7 @@ type ModifyPhoneBusinessProfileResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The prompt message. A value is returned when an exception occurs.
+	// The message. This parameter has a value when an exception is returned.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type ModifyPhoneBusinessProfileResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful.
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
 	// - **false**: The call failed.
 	//

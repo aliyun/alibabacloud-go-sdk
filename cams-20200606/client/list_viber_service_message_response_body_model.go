@@ -24,7 +24,7 @@ type iListViberServiceMessageResponseBody interface {
 }
 
 type ListViberServiceMessageResponseBody struct {
-	// The access denial details.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListViberServiceMessageResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -48,13 +48,13 @@ type ListViberServiceMessageResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID. This is used for troubleshooting when an error occurs.
+	// The request ID. You can use this ID to troubleshoot issues when errors occur.
 	//
 	// example:
 	//
 	// ddhjdn-dnjdnkdjknd**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
 	// - true: Successful.
 	//
@@ -146,17 +146,17 @@ type ListViberServiceMessageResponseBodyData struct {
 	//
 	// example:
 	//
-	// Test.
+	// Test
 	BusinessAccountName *string `json:"BusinessAccountName,omitempty" xml:"BusinessAccountName,omitempty"`
-	// The destination country or region ID.
+	// The ID of the destination country or region.
 	DestinationCountryId []*string `json:"DestinationCountryId,omitempty" xml:"DestinationCountryId,omitempty" type:"Repeated"`
-	// The destination country or region ID.
+	// The ID of the destination country or region.
 	DestinationInternationalCountryId []*string `json:"DestinationInternationalCountryId,omitempty" xml:"DestinationInternationalCountryId,omitempty" type:"Repeated"`
-	// The industry involved.
+	// The involved industry.
 	//
 	// example:
 	//
-	// Healthcare.
+	// Healthcare
 	IndustryInvolved *string `json:"IndustryInvolved,omitempty" xml:"IndustryInvolved,omitempty"`
 	// The collection of destination countries or regions.
 	MessageDestinationCountry []*string `json:"MessageDestinationCountry,omitempty" xml:"MessageDestinationCountry,omitempty" type:"Repeated"`

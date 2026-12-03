@@ -45,7 +45,7 @@ type UpdateConversationalAutomationShrinkRequest struct {
 	// true
 	EnableWelcomeMessage *bool  `json:"EnableWelcomeMessage,omitempty" xml:"EnableWelcomeMessage,omitempty"`
 	OwnerId              *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The business phone number.
+	// The merchant phone number.
 	//
 	// This parameter is required.
 	//
@@ -53,7 +53,7 @@ type UpdateConversationalAutomationShrinkRequest struct {
 	//
 	// 86130000***
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// The list of conversation starters.
+	// The list of prompts.
 	PromptsShrink        *string `json:"Prompts,omitempty" xml:"Prompts,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`

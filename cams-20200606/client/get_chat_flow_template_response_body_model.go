@@ -24,7 +24,7 @@ type iGetChatFlowTemplateResponseBody interface {
 }
 
 type GetChatFlowTemplateResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type GetChatFlowTemplateResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
 	// - true: Successful.
 	//
@@ -135,6 +135,10 @@ func (s *GetChatFlowTemplateResponseBody) Validate() error {
 
 type GetChatFlowTemplateResponseBodyData struct {
 	// The content of the returned data.
+	//
+	// example:
+	//
+	// {}
 	Response map[string]interface{} `json:"Response,omitempty" xml:"Response,omitempty"`
 }
 

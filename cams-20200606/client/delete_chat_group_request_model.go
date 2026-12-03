@@ -26,7 +26,7 @@ type iDeleteChatGroupRequest interface {
 }
 
 type DeleteChatGroupRequest struct {
-	// The business phone number.
+	// The business number.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type DeleteChatGroupRequest struct {
 	//
 	// - **WHATSAPP**
 	//
-	// > Only the WhatsApp channel type is supported.
+	// > Currently, only WhatsApp channel messages are supported.
 	//
 	// example:
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//

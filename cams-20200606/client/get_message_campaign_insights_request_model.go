@@ -34,7 +34,7 @@ type GetMessageCampaignInsightsRequest struct {
 	//
 	// 23***
 	AdAccountId *string `json:"AdAccountId,omitempty" xml:"AdAccountId,omitempty"`
-	// The ID of the campaign.
+	// The budget ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type GetMessageCampaignInsightsRequest struct {
 	//
 	// 23**
 	CampaignId *string `json:"CampaignId,omitempty" xml:"CampaignId,omitempty"`
-	// The Space ID of the Independent Software Vendor (ISV) sub-customer or the instance ID of the direct customers. This is the channel ID. You can find the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -51,7 +51,7 @@ type GetMessageCampaignInsightsRequest struct {
 	// cams-x**
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The Page ID.
+	// The page number.
 	//
 	// This parameter is required.
 	//

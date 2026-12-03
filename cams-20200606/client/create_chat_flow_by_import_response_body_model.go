@@ -24,7 +24,7 @@ type iCreateChatFlowByImportResponseBody interface {
 }
 
 type CreateChatFlowByImportResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -37,6 +37,10 @@ type CreateChatFlowByImportResponseBody struct {
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data object.
+	//
+	// example:
+	//
+	// {}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error message.
 	//
@@ -50,7 +54,7 @@ type CreateChatFlowByImportResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
 	// - true: Successful.
 	//

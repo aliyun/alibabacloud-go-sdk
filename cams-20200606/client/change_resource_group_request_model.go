@@ -18,7 +18,7 @@ type iChangeResourceGroupRequest interface {
 }
 
 type ChangeResourceGroupRequest struct {
-	// The target resource group.
+	// The destination resource group.
 	//
 	// This parameter is required.
 	//

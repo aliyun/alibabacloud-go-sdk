@@ -24,7 +24,7 @@ type iRequestWhatsappConversionApiShrinkRequest interface {
 }
 
 type RequestWhatsappConversionApiShrinkRequest struct {
-	// The space ID or instance ID of the customer.
+	// The customer Space ID or instance ID.
 	//
 	// This parameter is required.
 	//
@@ -33,7 +33,7 @@ type RequestWhatsappConversionApiShrinkRequest struct {
 	// 929399382
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of Meta.
+	// The Meta Page ID.
 	//
 	// This parameter is required.
 	//

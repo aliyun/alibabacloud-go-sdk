@@ -32,7 +32,7 @@ type AddAuditViberOpenShrinkRequest struct {
 	//
 	// example
 	AuditResult *string `json:"AuditResult,omitempty" xml:"AuditResult,omitempty"`
-	// The Space ID of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// This parameter is required.
 	//

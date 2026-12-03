@@ -22,7 +22,7 @@ type iSyncMessageCampaignRequest interface {
 }
 
 type SyncMessageCampaignRequest struct {
-	// The ID of the Meta ad account.
+	// The Meta ad account ID.
 	//
 	// This parameter is required.
 	//
@@ -31,7 +31,7 @@ type SyncMessageCampaignRequest struct {
 	// 244**
 	AdAccountId *string `json:"AdAccountId,omitempty" xml:"AdAccountId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the Messenger page.
+	// The Messenger page ID.
 	//
 	// This parameter is required.
 	//

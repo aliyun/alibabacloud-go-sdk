@@ -34,13 +34,13 @@ type MoveContactToGroupShrinkRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The business extension information. Default value: an empty set.
 	//
 	// example:
 	//
 	// {}
 	BizExtendShrink *string `json:"BizExtend,omitempty" xml:"BizExtend,omitempty"`
-	// The list of contacts whose group associations are to be modified.
+	// The list of contacts whose groups are to be modified.
 	//
 	// This parameter is required.
 	//
@@ -48,13 +48,13 @@ type MoveContactToGroupShrinkRequest struct {
 	//
 	// [{"id":1}]
 	Contacts *string `json:"Contacts,omitempty" xml:"Contacts,omitempty"`
-	// The list of existing group IDs to associate with.
+	// The list of existing group IDs to associate with the contacts.
 	//
 	// example:
 	//
 	// [{"id":1}]
 	LinkExistGroups *string `json:"LinkExistGroups,omitempty" xml:"LinkExistGroups,omitempty"`
-	// The list of new group names to associate with.
+	// The list of new group names to associate with the contacts.
 	//
 	// example:
 	//

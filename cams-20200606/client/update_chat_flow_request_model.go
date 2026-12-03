@@ -34,24 +34,24 @@ type UpdateChatFlowRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The business extension information. Default value: an empty set.
 	//
 	// example:
 	//
 	// {}
 	BizExtend map[string]interface{} `json:"BizExtend,omitempty" xml:"BizExtend,omitempty"`
-	// The flow code. View the flow code in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+	// The flow code. You can view the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 	//
 	// example:
 	//
 	// 9ccc41**************************
 	FlowCode *string `json:"FlowCode,omitempty" xml:"FlowCode,omitempty"`
 	OwnerId  *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The updated flow remark.
+	// The updated flow remarks.
 	//
 	// example:
 	//
-	// FlowRemark.
+	// Flow remarks
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -59,7 +59,7 @@ type UpdateChatFlowRequest struct {
 	//
 	// example:
 	//
-	// TestFlow.
+	// Test flow
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

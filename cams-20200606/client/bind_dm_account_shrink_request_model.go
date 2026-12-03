@@ -30,15 +30,15 @@ type BindDmAccountShrinkRequest struct {
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value
 	AccountCode *string `json:"AccountCode,omitempty" xml:"AccountCode,omitempty"`
-	// The SpaceId of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	// The extended attributes.
 	//

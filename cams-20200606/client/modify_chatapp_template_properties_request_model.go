@@ -36,7 +36,7 @@ type ModifyChatappTemplatePropertiesRequest struct {
 	//
 	// true
 	AllowSend *bool `json:"AllowSend,omitempty" xml:"AllowSend,omitempty"`
-	// Specifies whether to block sending after the Utility template category is changed.
+	// Specifies whether sending is blocked for utility templates after a category change.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ModifyChatappTemplatePropertiesRequest struct {
 	//
 	// cams-idk***
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The template language. For more information about language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+	// The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
 	//
 	// This parameter is required.
 	//

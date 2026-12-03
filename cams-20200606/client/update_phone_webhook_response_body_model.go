@@ -20,17 +20,17 @@ type iUpdatePhoneWebhookResponseBody interface {
 }
 
 type UpdatePhoneWebhookResponseBody struct {
-	// The access denied details.
+	// The details of the access denial.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - OK: The request is successful.
 	//
-	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+	// - Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
 	// example:
 	//

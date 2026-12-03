@@ -30,7 +30,7 @@ type iGetWhatsappHealthStatusRequest interface {
 }
 
 type GetWhatsappHealthStatusRequest struct {
-	// The space ID of the RAM user within the independent software vendor (ISV) account or the instance ID of the customer of Alibaba Cloud.
+	// The space ID of the ISV sub-customer or the instance ID of the direct customer.
 	//
 	// This parameter is required.
 	//
@@ -46,14 +46,6 @@ type GetWhatsappHealthStatusRequest struct {
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
 	// The node type.
 	//
-	// Valid values:
-	//
-	// - template: message template
-	//
-	// - phone: phone number
-	//
-	// - waba: WhatsApp Business Account (WABA)
-	//
 	// This parameter is required.
 	//
 	// example:
@@ -61,7 +53,7 @@ type GetWhatsappHealthStatusRequest struct {
 	// waba
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	OwnerId  *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The phone number of the enterprise.
+	// The merchant phone number.
 	//
 	// example:
 	//
@@ -75,7 +67,7 @@ type GetWhatsappHealthStatusRequest struct {
 	//
 	// 399299***
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// WabaId
+	// The WABA ID.
 	//
 	// example:
 	//

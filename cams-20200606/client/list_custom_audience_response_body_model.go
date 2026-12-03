@@ -26,7 +26,7 @@ type iListCustomAudienceResponseBody interface {
 }
 
 type ListCustomAudienceResponseBody struct {
-	// Details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListCustomAudienceResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - A value of OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -56,11 +56,11 @@ type ListCustomAudienceResponseBody struct {
 	//
 	// 39**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful.
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type ListCustomAudienceResponseBodyData struct {
 	//
 	// 339**
 	AdAccountId *string `json:"AdAccountId,omitempty" xml:"AdAccountId,omitempty"`
-	// The time when the audience was created.
+	// The creation time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -189,7 +189,7 @@ type ListCustomAudienceResponseBodyData struct {
 	//
 	// desc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The Page ID for Messenger.
+	// The Page ID of Messenger.
 	//
 	// example:
 	//
@@ -213,13 +213,13 @@ type ListCustomAudienceResponseBodyData struct {
 	//
 	// custom
 	TokenType *string `json:"TokenType,omitempty" xml:"TokenType,omitempty"`
-	// The time when the audience was last updated.
+	// The update time.
 	//
 	// example:
 	//
 	// 51
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The upload type.
+	// The user upload type.
 	//
 	// example:
 	//

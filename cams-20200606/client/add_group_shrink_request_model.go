@@ -40,7 +40,7 @@ type AddGroupShrinkRequest struct {
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value sample value sample value
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
 	// The business extension information.
 	//
@@ -70,7 +70,7 @@ type AddGroupShrinkRequest struct {
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value sample value
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
 	// The file path.
 	//

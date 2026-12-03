@@ -24,7 +24,7 @@ type iBindMessengerPageResponseBody interface {
 }
 
 type BindMessengerPageResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type BindMessengerPageResponseBodyData struct {
 	//
 	// CONNECTED
 	ConnectionStatus *string `json:"ConnectionStatus,omitempty" xml:"ConnectionStatus,omitempty"`
-	// The current page ID.
+	// The current page number.
 	//
 	// example:
 	//

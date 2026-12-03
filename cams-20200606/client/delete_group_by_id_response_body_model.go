@@ -24,7 +24,7 @@ type iDeleteGroupByIdResponseBody interface {
 }
 
 type DeleteGroupByIdResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DeleteGroupByIdResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A return value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -44,13 +44,13 @@ type DeleteGroupByIdResponseBody struct {
 	//
 	// example:
 	//
-	// Sample value sample value sample value.
+	// Sample value sample value sample value
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error message.
 	//
 	// example:
 	//
-	// Sample value sample value sample value.
+	// Sample value sample value sample value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -58,11 +58,11 @@ type DeleteGroupByIdResponseBody struct {
 	//
 	// 1223-1111
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

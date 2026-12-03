@@ -31,7 +31,7 @@ type SyncBusinessAppHistoryRequest struct {
 	// cams-x***
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The phone number of the business.
+	// The phone number of the merchant.
 	//
 	// This parameter is required.
 	//

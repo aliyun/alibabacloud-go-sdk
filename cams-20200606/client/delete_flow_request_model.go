@@ -22,13 +22,13 @@ type iDeleteFlowRequest interface {
 }
 
 type DeleteFlowRequest struct {
-	// The SpaceId of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// example:
 	//
 	// cams-awlkj23a09jd
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The workflow ID.
+	// The flow ID.
 	//
 	// This parameter is required.
 	//

@@ -30,7 +30,7 @@ type GetPhoneNumberVerificationStatusResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK: The request was successful.
+	// - OK: The request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -135,7 +135,7 @@ type GetPhoneNumberVerificationStatusResponseBodyData struct {
 	//
 	// 222434****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The phone number.
+	// The mobile phone number.
 	//
 	// example:
 	//

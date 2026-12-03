@@ -28,7 +28,7 @@ type UpdateFlowJSONAssetResponseBody struct {
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code. OK indicates success.
+	// The response code. A value of OK indicates a successful call.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *UpdateFlowJSONAssetResponseBody) Validate() error {
 }
 
 type UpdateFlowJSONAssetResponseBodyData struct {
-	// Flow ID。
+	// The flow ID.
 	//
 	// example:
 	//

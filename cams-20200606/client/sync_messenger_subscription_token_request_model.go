@@ -41,7 +41,7 @@ type SyncMessengerSubscriptionTokenRequest struct {
 	// 20399***
 	CustomAudienceId *string `json:"CustomAudienceId,omitempty" xml:"CustomAudienceId,omitempty"`
 	OwnerId          *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of Messenger.
+	// The page ID of Messenger.
 	//
 	// This parameter is required.
 	//

@@ -32,7 +32,7 @@ type iFlowBindPhoneRequest interface {
 }
 
 type FlowBindPhoneRequest struct {
-	// The message channel code, which is the channel ID. View the channel ID in the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The message channel code, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type FlowBindPhoneRequest struct {
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The flow code. View the flow code in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
+	// The flow code. You can view the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 	//
 	// This parameter is required.
 	//
@@ -62,24 +62,24 @@ type FlowBindPhoneRequest struct {
 	//
 	// 9ccc41**************************
 	FlowCode *string `json:"FlowCode,omitempty" xml:"FlowCode,omitempty"`
-	// The flow version. Click the flow name in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to enter the flow builder canvas and view the flow version.
+	// The flow version. To view the flow version, click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas page.
 	//
 	// example:
 	//
 	// 1
 	FlowVersion *string `json:"FlowVersion,omitempty" xml:"FlowVersion,omitempty"`
-	// The multi-WABA binding configuration.
+	// The multi-WABA binding.
 	MultiWabaPhoneNumbers []*FlowBindPhoneRequestMultiWabaPhoneNumbers `json:"MultiWabaPhoneNumbers,omitempty" xml:"MultiWabaPhoneNumbers,omitempty" type:"Repeated"`
 	OwnerId               *int64                                       `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The list of phone numbers, PageIds, or AccountIds<props="intl">, or ServiceIds under the channel instance.
+	// The list of phone numbers, Page IDs, or account IDs<props="intl">, or service IDs under the channel instance.
 	PhoneNumbers         []*string `json:"PhoneNumbers,omitempty" xml:"PhoneNumbers,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The WABA account ID, PageId, or AccountId<props="intl">, or ServiceId.
+	// The WABA account ID, Page ID, or account ID<props="intl">, or service ID.
 	//
-	// - If the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. View the WABA account ID in [**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement) > **Manage*	- > **WABA Management**.
+	// - If the ChannelType parameter is set to WHATSAPP, specify the WABA account ID. You can view the WABA account ID by choosing [**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement) > **Management*	- > **WABA Management**.
 	//
-	// - If the ChannelType parameter is not set to WHATSAPP, specify the PageId for MESSENGER, the AccountId for INSTAGRAM<props="intl">, or the ServiceId for VIBER.
+	// - If the ChannelType parameter is not set to WHATSAPP, specify the Page ID for MESSENGER, the account ID for INSTAGRAM<props="intl">, or the service ID for VIBER.
 	//
 	// example:
 	//
@@ -203,15 +203,15 @@ type FlowBindPhoneRequestMultiWabaPhoneNumbers struct {
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value Sample value
 	ChannelCode *string `json:"ChannelCode,omitempty" xml:"ChannelCode,omitempty"`
-	// The list of phone numbers.
+	// The phone number list.
 	PhoneNumbers []*string `json:"PhoneNumbers,omitempty" xml:"PhoneNumbers,omitempty" type:"Repeated"`
 	// wabaId
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value Sample value
 	WabaId *string `json:"WabaId,omitempty" xml:"WabaId,omitempty"`
 }
 

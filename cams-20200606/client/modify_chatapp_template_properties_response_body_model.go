@@ -24,7 +24,7 @@ type iModifyChatappTemplatePropertiesResponseBody interface {
 }
 
 type ModifyChatappTemplatePropertiesResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ModifyChatappTemplatePropertiesResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A return value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/cams/latest/api-error-codes).
 	//
@@ -58,9 +58,9 @@ type ModifyChatappTemplatePropertiesResponseBody struct {
 	//
 	// 399s88-***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
 	// - **false**: The call failed.
 	//

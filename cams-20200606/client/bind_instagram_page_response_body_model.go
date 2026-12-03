@@ -24,11 +24,11 @@ type iBindInstagramPageResponseBody interface {
 }
 
 type BindInstagramPageResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The status code.
 	//
@@ -50,7 +50,7 @@ type BindInstagramPageResponseBody struct {
 	//
 	// fdsfdsf-22fk***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call was successful.
 	//
 	// - **true**: The call was successful.
 	//
@@ -150,7 +150,7 @@ type BindInstagramPageResponseBodyData struct {
 	//
 	// connected
 	ConnectionStatus *string `json:"ConnectionStatus,omitempty" xml:"ConnectionStatus,omitempty"`
-	// The current page ID.
+	// The page ID.
 	//
 	// example:
 	//

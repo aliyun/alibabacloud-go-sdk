@@ -24,45 +24,45 @@ type iAddAuditViberOpenResponseBody interface {
 }
 
 type AddAuditViberOpenResponseBody struct {
-	// Detailed information about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response status code.
+	// The request status code.
 	//
-	// - `OK`: The request succeeded.
+	// - OK indicates that the request succeeded.
 	//
-	// - For other values, see [Error Codes](https://help.aliyun.com/document_detail/196974.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The returned data.
 	//
 	// example:
 	//
 	// 122
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
-	// A message describing the result of the request.
+	// The error message.
 	//
 	// example:
 	//
 	// example
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 2121-112
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the request succeeded.
+	// Indicates whether the call was successful.
 	//
-	// - **true**: The request succeeded.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

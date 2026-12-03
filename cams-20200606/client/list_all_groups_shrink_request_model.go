@@ -28,7 +28,7 @@ type ListAllGroupsShrinkRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The business extension information. Default value: an empty set.
 	//
 	// example:
 	//

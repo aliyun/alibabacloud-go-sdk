@@ -30,9 +30,9 @@ type ListChatappMessageResponseBody struct {
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code.
+	// The request status code.
 	//
-	// - OK: The request was successful.
+	// - OK: The request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -54,11 +54,11 @@ type ListChatappMessageResponseBody struct {
 	//
 	// 608F9CCA-B5EB-3D72-8047-B25D6D75BDEC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ func (s *ListChatappMessageResponseBody) Validate() error {
 }
 
 type ListChatappMessageResponseBodyData struct {
-	// The business phone number.
+	// The business number.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The name of the message receiving status.
+	// The name of the message reception status.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// success
 	ClientReadStatus *string `json:"ClientReadStatus,omitempty" xml:"ClientReadStatus,omitempty"`
-	// The message read status name.
+	// The name of the message read status.
 	//
 	// example:
 	//
@@ -178,17 +178,17 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// 805a66**************************
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The inbound or outbound message type.
+	// The upstream or downstream message type.
 	//
 	// example:
 	//
 	// DOWN
 	EventAction *string `json:"EventAction,omitempty" xml:"EventAction,omitempty"`
-	// The name of the inbound or outbound message type. Valid values:
+	// The name of the upstream or downstream message. Valid values:
 	//
-	// - DOWN: outbound message.
+	// - DOWN: downstream message.
 	//
-	// - UP: inbound message.
+	// - UP: upstream message.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// None
 	FailBackContent *string `json:"FailBackContent,omitempty" xml:"FailBackContent,omitempty"`
-	// Indicates whether the message falls back to SMS. Valid values:
+	// Specifies whether the message falls back to SMS. Valid values:
 	//
 	// - Y: Yes.
 	//
@@ -246,7 +246,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// success
 	MessageStatus *string `json:"MessageStatus,omitempty" xml:"MessageStatus,omitempty"`
-	// The message status name.
+	// The name of the message status.
 	//
 	// example:
 	//
@@ -258,7 +258,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// INTERACTIVE
 	MessageType *string `json:"MessageType,omitempty" xml:"MessageType,omitempty"`
-	// The message type name.
+	// The name of the message type.
 	//
 	// example:
 	//
@@ -270,7 +270,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// 202507
 	Month *string `json:"Month,omitempty" xml:"Month,omitempty"`
-	// The sending time.
+	// The sending time in ISO 8601 format, including the time zone offset.
 	//
 	// example:
 	//

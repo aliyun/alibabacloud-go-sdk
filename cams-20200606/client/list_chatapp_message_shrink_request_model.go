@@ -25,6 +25,8 @@ type iListChatappMessageShrinkRequest interface {
 	GetEventAction() *string
 	SetGroupMessageId(v string) *ListChatappMessageShrinkRequest
 	GetGroupMessageId() *string
+	SetMessageItem(v string) *ListChatappMessageShrinkRequest
+	GetMessageItem() *string
 	SetMessageStatus(v string) *ListChatappMessageShrinkRequest
 	GetMessageStatus() *string
 	SetOwnerId(v int64) *ListChatappMessageShrinkRequest
@@ -46,11 +48,11 @@ type iListChatappMessageShrinkRequest interface {
 }
 
 type ListChatappMessageShrinkRequest struct {
-	// The business phone number.
+	// The business number.
 	//
-	// - For WhatsApp channels, view the business phone number in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **WABA Management*	- > **Phone Number Management*	- console.
+	// - For a WhatsApp channel, you can view the business number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **WABA Management*	- > **Number Management*	- page.
 	//
-	// <props="intl">- For Viber channels, view the Service ID in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Service Account Management*	- console.
+	// <props="intl">- For a Viber channel, you can view the Service ID on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Service Account Management*	- page.
 	//
 	// This parameter is required.
 	//
@@ -70,13 +72,13 @@ type ListChatappMessageShrinkRequest struct {
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The message receiving status of the user.
+	// The user reception status.
 	//
 	// example:
 	//
 	// success
 	ClientAcceptStatus *string `json:"ClientAcceptStatus,omitempty" xml:"ClientAcceptStatus,omitempty"`
-	// The space ID of the ISV sub-customer or the instance ID of the direct customer. View the Space ID in the [Channel Management](https://chatapp.console.aliyun.com/CustomerList) console.
+	// The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the [Channel Management](https://chatapp.console.aliyun.com/CustomerList) page.
 	//
 	// This parameter is required.
 	//
@@ -84,32 +86,38 @@ type ListChatappMessageShrinkRequest struct {
 	//
 	// cams-************
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The end time. This value is a UNIX timestamp in milliseconds.
+	// The end time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1727057232686
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The end time. Format: YYYY-MM-DD HH:mm:ss.
+	//
 	// example:
 	//
 	// 2024-01-30 00:00:00
 	EndTimeStr *string `json:"EndTimeStr,omitempty" xml:"EndTimeStr,omitempty"`
 	// The message type. Valid values:
 	//
-	// - DOWN: outbound message.
+	// - DOWN: downstream message.
 	//
-	// - UP: inbound message.
+	// - UP: upstream message.
 	//
 	// example:
 	//
 	// UP
 	EventAction *string `json:"EventAction,omitempty" xml:"EventAction,omitempty"`
-	// The bulk message ID. View the bulk message ID in the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **Message List*	- > **Bulk Sending List*	- console.
+	// The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **Message List*	- > **Batch Sending List*	- page.
 	//
 	// example:
 	//
 	// 9292****
 	GroupMessageId *string `json:"GroupMessageId,omitempty" xml:"GroupMessageId,omitempty"`
+	// example:
+	//
+	// 示例值
+	MessageItem *string `json:"MessageItem,omitempty" xml:"MessageItem,omitempty"`
 	// The message status.
 	//
 	// example:
@@ -117,29 +125,31 @@ type ListChatappMessageShrinkRequest struct {
 	// success
 	MessageStatus *string `json:"MessageStatus,omitempty" xml:"MessageStatus,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The pagination object.
+	// The pagination parameter object.
 	//
 	// This parameter is required.
 	PageShrink           *string `json:"Page,omitempty" xml:"Page,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time. This value is a UNIX timestamp in milliseconds.
+	// The start time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1727057232686
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The start time. Format: YYYY-MM-DD HH:mm:ss.
+	//
 	// example:
 	//
 	// 2024-01-01 00:00:00
 	StartTimeStr *string `json:"StartTimeStr,omitempty" xml:"StartTimeStr,omitempty"`
-	// The template code. View the template code in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Template Design*	- console.
+	// The template code. You can view the template code on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Template Design*	- page.
 	//
 	// example:
 	//
 	// 9938***
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The user phone number. This is the phone number that you imported when sending messages in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message Sending*	- console.
+	// The user phone number. This refers to the user phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message Sending*	- page.
 	//
 	// example:
 	//
@@ -185,6 +195,10 @@ func (s *ListChatappMessageShrinkRequest) GetEventAction() *string {
 
 func (s *ListChatappMessageShrinkRequest) GetGroupMessageId() *string {
 	return s.GroupMessageId
+}
+
+func (s *ListChatappMessageShrinkRequest) GetMessageItem() *string {
+	return s.MessageItem
 }
 
 func (s *ListChatappMessageShrinkRequest) GetMessageStatus() *string {
@@ -260,6 +274,11 @@ func (s *ListChatappMessageShrinkRequest) SetEventAction(v string) *ListChatappM
 
 func (s *ListChatappMessageShrinkRequest) SetGroupMessageId(v string) *ListChatappMessageShrinkRequest {
 	s.GroupMessageId = &v
+	return s
+}
+
+func (s *ListChatappMessageShrinkRequest) SetMessageItem(v string) *ListChatappMessageShrinkRequest {
+	s.MessageItem = &v
 	return s
 }
 

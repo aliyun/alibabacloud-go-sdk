@@ -32,25 +32,25 @@ type iListMessageCampaignRequest interface {
 }
 
 type ListMessageCampaignRequest struct {
-	// The ID of the Meta ad account.
+	// The Meta ad account ID.
 	//
 	// example:
 	//
 	// 239**
 	AdAccountId *string `json:"AdAccountId,omitempty" xml:"AdAccountId,omitempty"`
-	// The ID of the budget.
+	// The budget ID.
 	//
 	// example:
 	//
 	// 233**
 	CampaignId *string `json:"CampaignId,omitempty" xml:"CampaignId,omitempty"`
-	// The name of the campaign.
+	// The budget name.
 	//
 	// example:
 	//
 	// test-campaign
 	CampaignName *string `json:"CampaignName,omitempty" xml:"CampaignName,omitempty"`
-	// The Space ID of the ISV sub-customer or the instance ID of the direct customer. You can view this ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -59,11 +59,11 @@ type ListMessageCampaignRequest struct {
 	// cams-**
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The pagination parameters.
+	// The pagination parameter object.
 	//
 	// This parameter is required.
 	Page *ListMessageCampaignRequestPage `json:"Page,omitempty" xml:"Page,omitempty" type:"Struct"`
-	// The Page ID for Messenger.
+	// The Page ID of Messenger.
 	//
 	// This parameter is required.
 	//
@@ -73,7 +73,7 @@ type ListMessageCampaignRequest struct {
 	PageId               *string `json:"PageId,omitempty" xml:"PageId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The status of the budget.
+	// The budget status.
 	//
 	// example:
 	//
@@ -197,7 +197,7 @@ type ListMessageCampaignRequestPage struct {
 	//
 	// 7
 	Index *int64 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// This parameter is required.
 	//

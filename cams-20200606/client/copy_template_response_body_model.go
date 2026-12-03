@@ -24,17 +24,17 @@ type iCopyTemplateResponseBody interface {
 }
 
 type CopyTemplateResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The status code.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *CopyTemplateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -42,13 +42,13 @@ type CopyTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// 示例值
+	// Example value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call was successful. Valid values:
 	//
@@ -138,19 +138,19 @@ type CopyTemplateResponseBodyData struct {
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	SceneTemplateCode *string `json:"SceneTemplateCode,omitempty" xml:"SceneTemplateCode,omitempty"`
 	// The template name.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value
 	SceneTemplateName *string `json:"SceneTemplateName,omitempty" xml:"SceneTemplateName,omitempty"`
 	// The WhatsApp category.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value
 	WhatsappCatagory *string `json:"WhatsappCatagory,omitempty" xml:"WhatsappCatagory,omitempty"`
 }
 

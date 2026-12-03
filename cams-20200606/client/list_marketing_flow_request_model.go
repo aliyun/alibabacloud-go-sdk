@@ -36,7 +36,7 @@ type iListMarketingFlowRequest interface {
 }
 
 type ListMarketingFlowRequest struct {
-	// The campaign code. You can use the system code or modify it to use a custom code.
+	// The operational activity code. You can use the system-generated code or modify it to use a custom code.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListMarketingFlowRequest struct {
 	//
 	// werewew
 	ActivityName *string `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
-	// The campaign status.
+	// The operational activity status.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListMarketingFlowRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: "{}".
+	// The business extension information. Default value: {}.
 	//
 	// example:
 	//
@@ -73,7 +73,7 @@ type ListMarketingFlowRequest struct {
 	//
 	// 1
 	PageIndex *string `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//

@@ -22,17 +22,17 @@ type iDeleteMarketingFlowRequest interface {
 }
 
 type DeleteMarketingFlowRequest struct {
-	// The activity code. You can use the system-generated code or modify it to use a custom code.
+	// The campaign code. You can use the system-generated code or modify it to use a custom code.
 	//
 	// example:
 	//
 	// 1111
 	ActivityCode *string `json:"ActivityCode,omitempty" xml:"ActivityCode,omitempty"`
-	// The activity ID (deprecated).
+	// The campaign ID. This parameter is deprecated.
 	//
 	// example:
 	//
-	// 已弃用
+	// Deprecated
 	ActivityId           *string `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`

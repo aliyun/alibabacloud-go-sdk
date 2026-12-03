@@ -40,7 +40,7 @@ type CreateChatFlowByImportRequest struct {
 	//
 	// {}
 	BizExtend map[string]interface{} `json:"BizExtend,omitempty" xml:"BizExtend,omitempty"`
-	// The imported flow DSL data, which is a JSON-formatted string. You can arrange flow components on the canvas in the flow orchestration console in advance, save the flow, and then click **Settings*	- > **Export*	- in the upper-right corner of the canvas to export a JSON data file for viewing.
+	// The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click **Settings*	- > **Export*	- in the upper-right corner of the canvas to export and view it as a JSON data file.
 	//
 	// example:
 	//
@@ -67,19 +67,19 @@ type CreateChatFlowByImportRequest struct {
 	// }
 	FlowViewModel *string `json:"FlowViewModel,omitempty" xml:"FlowViewModel,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The flow remarks.
+	// The remark of the flow.
 	//
 	// example:
 	//
-	// Trigger Subscription.
+	// Trigger subscription
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The flow title.
+	// The title of the flow.
 	//
 	// example:
 	//
-	// WhatsApp Trigger Subscription.
+	// WhatsApp trigger subscription
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

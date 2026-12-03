@@ -24,7 +24,7 @@ type iSyncMessengerSubscriptionTokenResponseBody interface {
 }
 
 type SyncMessengerSubscriptionTokenResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type SyncMessengerSubscriptionTokenResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A return value of OK indicates that the request succeeded.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//

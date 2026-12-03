@@ -57,7 +57,7 @@ type AddChatappPhoneNumberRequest struct {
 	//
 	// The pre-validated phone number.
 	//
-	// > This parameter is deprecated.
+	// > **[Deprecated]**
 	//
 	// example:
 	//
@@ -65,7 +65,7 @@ type AddChatappPhoneNumberRequest struct {
 	PreValidateId        *string `json:"PreValidateId,omitempty" xml:"PreValidateId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The display name of the phone number.
+	// The name of the phone number.
 	//
 	// This parameter is required.
 	//

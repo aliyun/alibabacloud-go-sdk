@@ -24,7 +24,7 @@ type iUpdateChatFlowResponseBody interface {
 }
 
 type UpdateChatFlowResponseBody struct {
-	// The access denied details.
+	// The details of the access denied error.
 	//
 	// example:
 	//
@@ -48,13 +48,17 @@ type UpdateChatFlowResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response content.
+	// The content of the returned data.
+	//
+	// example:
+	//
+	// {}
 	Response map[string]interface{} `json:"Response,omitempty" xml:"Response,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Specifies whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation is successful.
 	//
-	// - false: Failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//

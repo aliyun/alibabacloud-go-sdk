@@ -22,24 +22,14 @@ type iGetPhoneEncryptionPublicKeyRequest interface {
 }
 
 type GetPhoneEncryptionPublicKeyRequest struct {
-	// The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the Space ID on the
-	//
-	// <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)
-	//
-	// <props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList)
-	//
-	// page.
+	// The space ID of the ISV sub-customer or the instance ID of the direct customer. You can view the space ID on the <props="china">[Channel management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel management](https://chatapp.console.alibabacloud.com/CustomerList) page.
 	//
 	// example:
 	//
 	// cams-kei****
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The phone number. You can view it on the
-	//
-	// <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)
-	//
-	// <props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList)> **Manage*	- > **WABA Management*	- > **Number Management*	- page.
+	// The phone number. You can view the phone number on the **Phone number management*	- page by navigating to <props="china">[**Channel management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel management](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **WABA management*	- > **Phone number management**.
 	//
 	// This parameter is required.
 	//

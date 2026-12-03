@@ -30,7 +30,7 @@ type iListMessengerSubscriptionTokenRequest interface {
 }
 
 type ListMessengerSubscriptionTokenRequest struct {
-	// The space ID of the ISV sub-customer or the instance ID. View the ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -44,14 +44,14 @@ type ListMessengerSubscriptionTokenRequest struct {
 	//
 	// 233**
 	CustomAudienceId *string `json:"CustomAudienceId,omitempty" xml:"CustomAudienceId,omitempty"`
-	// The number of entries to return. Valid values: 1 to 1000.
+	// The number of entries to query. Valid values: 1 to 1000.
 	//
 	// example:
 	//
 	// 67
 	Limit   *int64 `json:"Limit,omitempty" xml:"Limit,omitempty"`
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page ID for Messenger.
+	// The Page ID of Messenger.
 	//
 	// This parameter is required.
 	//

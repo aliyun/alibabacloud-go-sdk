@@ -21,6 +21,8 @@ type iCreateChatFlowShrinkRequest interface {
 	GetFlowTriggerType() *string
 	SetLifeCycleExtendDataShrink(v string) *CreateChatFlowShrinkRequest
 	GetLifeCycleExtendDataShrink() *string
+	SetLifeCycleExtendDataV2Shrink(v string) *CreateChatFlowShrinkRequest
+	GetLifeCycleExtendDataV2Shrink() *string
 	SetOwnerId(v int64) *CreateChatFlowShrinkRequest
 	GetOwnerId() *int64
 	SetRemark(v string) *CreateChatFlowShrinkRequest
@@ -46,17 +48,17 @@ type CreateChatFlowShrinkRequest struct {
 	//
 	// {}
 	BizExtendShrink *string `json:"BizExtend,omitempty" xml:"BizExtend,omitempty"`
-	// The source flowCode for creation.
+	// The source flow code.
 	//
 	// example:
 	//
-	// 示例值
+	// Example value
 	CreateFromFlowCode *string `json:"CreateFromFlowCode,omitempty" xml:"CreateFromFlowCode,omitempty"`
-	// The source flowVersion for creation.
+	// The source flow version.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value example value example value
 	CreateFromFlowVersion *string `json:"CreateFromFlowVersion,omitempty" xml:"CreateFromFlowVersion,omitempty"`
 	// The flow trigger type. Valid values:
 	//
@@ -74,14 +76,18 @@ type CreateChatFlowShrinkRequest struct {
 	//
 	// TriggeredByWhatsApp
 	FlowTriggerType *string `json:"FlowTriggerType,omitempty" xml:"FlowTriggerType,omitempty"`
+	// Deprecated
+	//
 	// The lifecycle extension input parameters.
 	LifeCycleExtendDataShrink *string `json:"LifeCycleExtendData,omitempty" xml:"LifeCycleExtendData,omitempty"`
-	OwnerId                   *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The flow remarks.
+	// The lifecycle extension input parameters.
+	LifeCycleExtendDataV2Shrink *string `json:"LifeCycleExtendDataV2,omitempty" xml:"LifeCycleExtendDataV2,omitempty"`
+	OwnerId                     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The flow remark.
 	//
 	// example:
 	//
-	// Send verification template triggered by API
+	// Trigger and deliver a verification template through the API
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -123,6 +129,10 @@ func (s *CreateChatFlowShrinkRequest) GetFlowTriggerType() *string {
 
 func (s *CreateChatFlowShrinkRequest) GetLifeCycleExtendDataShrink() *string {
 	return s.LifeCycleExtendDataShrink
+}
+
+func (s *CreateChatFlowShrinkRequest) GetLifeCycleExtendDataV2Shrink() *string {
+	return s.LifeCycleExtendDataV2Shrink
 }
 
 func (s *CreateChatFlowShrinkRequest) GetOwnerId() *int64 {
@@ -172,6 +182,11 @@ func (s *CreateChatFlowShrinkRequest) SetFlowTriggerType(v string) *CreateChatFl
 
 func (s *CreateChatFlowShrinkRequest) SetLifeCycleExtendDataShrink(v string) *CreateChatFlowShrinkRequest {
 	s.LifeCycleExtendDataShrink = &v
+	return s
+}
+
+func (s *CreateChatFlowShrinkRequest) SetLifeCycleExtendDataV2Shrink(v string) *CreateChatFlowShrinkRequest {
+	s.LifeCycleExtendDataV2Shrink = &v
 	return s
 }
 

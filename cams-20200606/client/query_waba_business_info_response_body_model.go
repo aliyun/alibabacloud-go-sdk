@@ -162,7 +162,7 @@ type QueryWabaBusinessInfoResponseBodyData struct {
 	//
 	// example:
 	//
-	// Retail
+	// 零售
 	Vertical *string `json:"Vertical,omitempty" xml:"Vertical,omitempty"`
 }
 

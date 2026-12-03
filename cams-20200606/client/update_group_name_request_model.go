@@ -28,7 +28,7 @@ type UpdateGroupNameRequest struct {
 	//
 	// example:
 	//
-	// Sample value sample value sample value.
+	// Example value
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The group name.
 	//
@@ -36,7 +36,7 @@ type UpdateGroupNameRequest struct {
 	//
 	// example:
 	//
-	// Sample value sample value.
+	// Example value
 	GroupName            *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`

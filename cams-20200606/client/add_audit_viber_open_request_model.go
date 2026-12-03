@@ -32,7 +32,7 @@ type AddAuditViberOpenRequest struct {
 	//
 	// example
 	AuditResult *string `json:"AuditResult,omitempty" xml:"AuditResult,omitempty"`
-	// The Space ID of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// This parameter is required.
 	//
@@ -144,7 +144,7 @@ type AddAuditViberOpenRequestAuditRecord struct {
 	//
 	// example
 	BusinessLicenseRegistrationNumber *string `json:"BusinessLicenseRegistrationNumber,omitempty" xml:"BusinessLicenseRegistrationNumber,omitempty"`
-	// A list of company addresses.
+	// The list of company addresses.
 	CompanyAddress []*AddAuditViberOpenRequestAuditRecordCompanyAddress `json:"CompanyAddress,omitempty" xml:"CompanyAddress,omitempty" type:"Repeated"`
 	// The English name of the company.
 	//
@@ -176,7 +176,7 @@ type AddAuditViberOpenRequestAuditRecord struct {
 	//
 	// cn
 	CompanyRegisteredCountry *string `json:"CompanyRegisteredCountry,omitempty" xml:"CompanyRegisteredCountry,omitempty"`
-	// A list of company phone number objects.
+	// The list of company telephone objects.
 	CompanyTel []*AddAuditViberOpenRequestAuditRecordCompanyTel `json:"CompanyTel,omitempty" xml:"CompanyTel,omitempty" type:"Repeated"`
 	// The complete address of the headquarters.
 	//
@@ -184,7 +184,7 @@ type AddAuditViberOpenRequestAuditRecord struct {
 	//
 	// example
 	CompleteAddressOfHeadquarters *string `json:"CompleteAddressOfHeadquarters,omitempty" xml:"CompleteAddressOfHeadquarters,omitempty"`
-	// The email address of the contact person.
+	// The email address of the contact.
 	//
 	// example:
 	//
@@ -196,31 +196,31 @@ type AddAuditViberOpenRequestAuditRecord struct {
 	//
 	// 123@123.com
 	ContactMail *string `json:"ContactMail,omitempty" xml:"ContactMail,omitempty"`
-	// The name of the contact person.
+	// The name of the contact.
 	//
 	// example:
 	//
 	// mary
 	ContactName *string `json:"ContactName,omitempty" xml:"ContactName,omitempty"`
-	// The phone number of the contact person.
+	// The phone number of the contact.
 	//
 	// example:
 	//
 	// 8615115**777
 	ContactPhone *string `json:"ContactPhone,omitempty" xml:"ContactPhone,omitempty"`
-	// The position of the contact person.
+	// The position of the contact.
 	//
 	// example:
 	//
 	// example
 	ContactPosition *string `json:"ContactPosition,omitempty" xml:"ContactPosition,omitempty"`
-	// Specifies whether to enable auto-reply.
+	// Specifies whether auto-reply is enabled.
 	//
 	// example:
 	//
 	// example
 	EnableAutoReply *string `json:"EnableAutoReply,omitempty" xml:"EnableAutoReply,omitempty"`
-	// A description of the industry.
+	// The industry description.
 	//
 	// example:
 	//
@@ -238,19 +238,19 @@ type AddAuditViberOpenRequestAuditRecord struct {
 	//
 	// tiCaYNHR8ttt
 	LetterGuarantee *string `json:"LetterGuarantee,omitempty" xml:"LetterGuarantee,omitempty"`
-	// A list of logos.
+	// The list of logos.
 	Logo []*string `json:"Logo,omitempty" xml:"Logo,omitempty" type:"Repeated"`
-	// A list of destination countries/regions for messages.
+	// The list of message destination countries.
 	MessageDestinationCountry []*string `json:"MessageDestinationCountry,omitempty" xml:"MessageDestinationCountry,omitempty" type:"Repeated"`
-	// A list of destination countries/regions for international messages.
+	// The list of international destination countries for messages.
 	MessageDestinationInternationalCountry []*string `json:"MessageDestinationInternationalCountry,omitempty" xml:"MessageDestinationInternationalCountry,omitempty" type:"Repeated"`
-	// The introduction in the message dialog box.
+	// The introduction to the message dialog box.
 	//
 	// example:
 	//
 	// example
 	MessageDialogueIntroduction *string `json:"MessageDialogueIntroduction,omitempty" xml:"MessageDialogueIntroduction,omitempty"`
-	// The date when messaging is enabled.
+	// The message activation date in the YYYY-MM-DD format.
 	//
 	// example:
 	//
@@ -262,19 +262,19 @@ type AddAuditViberOpenRequestAuditRecord struct {
 	//
 	// nPHK8uaRo
 	MessageSessionName *string `json:"MessageSessionName,omitempty" xml:"MessageSessionName,omitempty"`
-	// Other letters of guarantee.
+	// The other letter of guarantee.
 	//
 	// example:
 	//
 	// example
 	OtherLetterGuarantee *string `json:"OtherLetterGuarantee,omitempty" xml:"OtherLetterGuarantee,omitempty"`
-	// The content of the reply.
+	// The reply content.
 	//
 	// example:
 	//
 	// hello
 	ReplyContent *string `json:"ReplyContent,omitempty" xml:"ReplyContent,omitempty"`
-	// The website address.
+	// The web address.
 	//
 	// example:
 	//
@@ -619,13 +619,13 @@ func (s *AddAuditViberOpenRequestAuditRecordCompanyAddress) Validate() error {
 }
 
 type AddAuditViberOpenRequestAuditRecordCompanyTel struct {
-	// The company phone number.
+	// The company telephone number.
 	//
 	// example:
 	//
 	// 156********
 	CompanyTelNumber *string `json:"CompanyTelNumber,omitempty" xml:"CompanyTelNumber,omitempty"`
-	// The title of the company phone number.
+	// The title of the company telephone.
 	//
 	// example:
 	//

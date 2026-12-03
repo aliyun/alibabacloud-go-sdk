@@ -24,7 +24,7 @@ type iAddMarketingFlowResponseBody interface {
 }
 
 type AddMarketingFlowResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -34,25 +34,25 @@ type AddMarketingFlowResponseBody struct {
 	//
 	// example:
 	//
-	// Example value example value.
+	// Sample value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	//
 	// example:
 	//
-	// Example value example value.
+	// Sample value
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The message returned with the result.
+	// The message returned in the response.
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
 	// example:
 	//
-	// Example value.
+	// Sample value
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call was successful. Valid values:
 	//

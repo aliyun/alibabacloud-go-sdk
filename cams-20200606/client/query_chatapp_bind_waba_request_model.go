@@ -28,7 +28,7 @@ type QueryChatappBindWabaRequest struct {
 	//
 	// 293483****49493
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The ISV verification code, used to verify that the sub-account is authorized.
+	// The ISV verification code used to verify whether the sub-account is authorized by the ISV.
 	//
 	// example:
 	//

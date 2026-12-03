@@ -28,7 +28,7 @@ type iDeleteChatGroupParticipantsShrinkRequest interface {
 }
 
 type DeleteChatGroupParticipantsShrinkRequest struct {
-	// The business number. You can obtain the business number by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+	// The business number. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) operation to view the business number.
 	//
 	// This parameter is required.
 	//
@@ -36,17 +36,17 @@ type DeleteChatGroupParticipantsShrinkRequest struct {
 	//
 	// 8613800**
 	BusinessNumber *string `json:"BusinessNumber,omitempty" xml:"BusinessNumber,omitempty"`
-	// The channel type. Valid value:
+	// The channel type. Valid values:
 	//
 	// - **WHATSAPP**
 	//
-	// > Currently, only the WhatsApp channel is supported.
+	// > Currently, only WhatsApp channel messages are supported.
 	//
 	// example:
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The space ID of the ISV sub-customer or the instance ID. This ID is also the channel ID. You can find the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The space ID or instance ID of the ISV sub-customer. This is the channel ID. You can view it on the [Channels Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type DeleteChatGroupParticipantsShrinkRequest struct {
 	//
 	// cams-**
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The group ID. You can obtain the group ID by calling the [ListChatGroup](https://help.aliyun.com/document_detail/2932629.html) operation.
+	// The group ID. You can call the [ListChatGroup](https://api.aliyun.com/document/cams/2020-06-06/ListChatGroup) operation to obtain the group ID.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type DeleteChatGroupParticipantsShrinkRequest struct {
 	//
 	// EA93UU****
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// A list of group members to remove.
+	// The list of group members.
 	ListShrink           *string `json:"List,omitempty" xml:"List,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`

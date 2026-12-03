@@ -40,9 +40,7 @@ type CreateCustomAudienceRequest struct {
 	//
 	// 23**
 	AdAccountId *string `json:"AdAccountId,omitempty" xml:"AdAccountId,omitempty"`
-	// The Space ID of the ISV sub-customer, or the instance ID of the direct customer. View the Space ID on the
-	//
-	// <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+	// The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which you can view on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
 	//
 	// This parameter is required.
 	//
@@ -71,7 +69,7 @@ type CreateCustomAudienceRequest struct {
 	// audience name
 	Name    *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The Page ID for Messenger.
+	// The Page ID of Messenger.
 	//
 	// This parameter is required.
 	//
@@ -81,7 +79,7 @@ type CreateCustomAudienceRequest struct {
 	PageId               *string `json:"PageId,omitempty" xml:"PageId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The upload method.
+	// The user upload type.
 	//
 	// This parameter is required.
 	//

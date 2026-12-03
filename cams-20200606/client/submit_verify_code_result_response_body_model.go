@@ -24,7 +24,7 @@ type iSubmitVerifyCodeResultResponseBody interface {
 }
 
 type SubmitVerifyCodeResultResponseBody struct {
-	// The access denied details.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -32,9 +32,9 @@ type SubmitVerifyCodeResultResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - A value of `OK` indicates that the request was successful.
+	// - A return value of OK indicates that the request is successful.
 	//
-	// - See the [error code list](https://help.aliyun.com/document_detail/196974.html) for other error codes.
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type SubmitVerifyCodeResultResponseBody struct {
 	//
 	// example
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: Successful.
 	//
-	// - false: The request failed.
+	// - false: Failed.
 	//
 	// example:
 	//

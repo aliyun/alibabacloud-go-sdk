@@ -24,7 +24,7 @@ type iQueryPhoneBusinessProfileResponseBody interface {
 }
 
 type QueryPhoneBusinessProfileResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type QueryPhoneBusinessProfileResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - OK: The request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -54,11 +54,11 @@ type QueryPhoneBusinessProfileResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type QueryPhoneBusinessProfileResponseBodyData struct {
 	//
 	// example@aliyun.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// The profile picture URL.
+	// The profile picture.
 	//
 	// example:
 	//

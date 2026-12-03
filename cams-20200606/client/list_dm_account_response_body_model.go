@@ -32,9 +32,9 @@ type ListDmAccountResponseBody struct {
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response status code. Valid values:
+	// The status code of the request. Valid values:
 	//
-	// - OK: The request was successful.
+	// - OK: The request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -56,17 +56,17 @@ type ListDmAccountResponseBody struct {
 	//
 	// xis-sx***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation is successful.
 	//
-	// - false: Failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type ListDmAccountResponseBodyData struct {
 	//
 	// send1@xx.xx.asia
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The time when the account was created.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -179,9 +179,9 @@ type ListDmAccountResponseBodyData struct {
 	MailAddressId *string `json:"MailAddressId,omitempty" xml:"MailAddressId,omitempty"`
 	// The type of the sender address. Valid values:
 	//
-	// - batch: batch emails
+	// - batch: batch email
 	//
-	// - trigger: triggered emails
+	// - trigger: triggered email
 	//
 	// example:
 	//

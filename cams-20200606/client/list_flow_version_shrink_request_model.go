@@ -36,13 +36,13 @@ type ListFlowVersionShrinkRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The business extension information. Default value: an empty set.
 	//
 	// example:
 	//
 	// {}
 	BizExtendShrink *string `json:"BizExtend,omitempty" xml:"BizExtend,omitempty"`
-	// The flow code. You can query the flow code on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
+	// The flow code. You can query the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 	//
 	// example:
 	//
@@ -55,7 +55,7 @@ type ListFlowVersionShrinkRequest struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of records per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//
@@ -63,15 +63,15 @@ type ListFlowVersionShrinkRequest struct {
 	PageSize             *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The flow version status. Valid values:
+	// The status of the flow version. Valid values:
 	//
-	// - DRAFT: draft.
+	// - DRAFT: Draft.
 	//
-	// - DELETED: deleted.
+	// - DELETED: Deleted.
 	//
-	// - ONLINE: online.
+	// - ONLINE: Online.
 	//
-	// - OFFLINE: offline.
+	// - OFFLINE: Offline.
 	//
 	// example:
 	//

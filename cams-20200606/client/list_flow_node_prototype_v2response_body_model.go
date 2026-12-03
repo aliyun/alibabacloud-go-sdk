@@ -24,7 +24,7 @@ type iListFlowNodePrototypeV2ResponseBody interface {
 }
 
 type ListFlowNodePrototypeV2ResponseBody struct {
-	// The access denied details.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -44,17 +44,17 @@ type ListFlowNodePrototypeV2ResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: successful
 	//
-	// - false: The operation failed.
+	// - false: failed
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListFlowNodePrototypeV2ResponseBody) Validate() error {
 }
 
 type ListFlowNodePrototypeV2ResponseBodyData struct {
-	// The list of request result data.
+	// The list of result data.
 	Model []*ListFlowNodePrototypeV2ResponseBodyDataModel `json:"Model,omitempty" xml:"Model,omitempty" type:"Repeated"`
 }
 
@@ -169,19 +169,19 @@ func (s *ListFlowNodePrototypeV2ResponseBodyData) Validate() error {
 }
 
 type ListFlowNodePrototypeV2ResponseBodyDataModel struct {
-	// The component prototype code.
+	// The code of the component prototype.
 	//
 	// example:
 	//
 	// SendWhatsAppMessageNode
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The component group code.
+	// The code of the component group.
 	//
 	// example:
 	//
 	// Core
 	GroupCode *string `json:"GroupCode,omitempty" xml:"GroupCode,omitempty"`
-	// The public extension information. This is used by the frontend to display extended information of flow components. The value is a JSON string. The first parameter in the string represents the flow component title. The following section describes the other fields:
+	// The public extension information. This information is used to display the extension information of the flow component on the frontend. It is a string in JSON format. The first parameter in the string represents the title of the flow component. The other fields are described as follows:
 	//
 	// - en: the English information of the flow component.
 	//
@@ -195,7 +195,7 @@ type ListFlowNodePrototypeV2ResponseBodyDataModel struct {
 	//
 	// - style: the style of the flow component.
 	//
-	// - svg: the icon URL of the flow component.
+	// - svg: the URL of the flow component icon.
 	//
 	// - icon: a deprecated field.
 	//
@@ -203,9 +203,9 @@ type ListFlowNodePrototypeV2ResponseBodyDataModel struct {
 	//
 	// example:
 	//
-	// {\\"i18n\\": {\\"en\\": {\\"name\\": \\"Send a WhatsApp Message\\", \\"remark\\": \\"Send a message with the ability for the user to reply utilizing WhatsApp specific features.\\"}, \\"zh\\": {\\"name\\": \\"Send WhatsApp messages\\", \\"remark\\": \\"Send a message that allows users to reply using specific features of WhatsApp\\"}}, \\"order\\": \\"9000\\", \\"style\\": {\\"svg\\": \\"https://img.alicdn.com/***********************************\\", \\"icon\\": \\"https://img.alicdn.com/***********************************\\", \\"bgcolor\\": \\"blue\\"}}
+	// {\"i18n\": {\"en\": {\"name\": \"Send a WhatsApp Message\", \"remark\": \"Send a message with the ability for the user to reply utilizing WhatsApp specific features.\"}, \"zh\": {\"name\": \"Send WhatsApp messages\", \"remark\": \"Send a message that allows users to reply using specific features of WhatsApp\"}}, \"order\": \"9000\", \"style\": {\"svg\": \"https://img.alicdn.com/***********************************\", \"icon\": \"https://img.alicdn.com/***********************************\", \"bgcolor\": \"blue\"}}
 	PublicExtend *string `json:"PublicExtend,omitempty" xml:"PublicExtend,omitempty"`
-	// The component prototype status. Default value: NORMAL.
+	// The status of the component prototype. Default value: NORMAL (normal).
 	//
 	// example:
 	//

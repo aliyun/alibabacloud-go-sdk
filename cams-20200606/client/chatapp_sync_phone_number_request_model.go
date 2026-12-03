@@ -20,7 +20,7 @@ type iChatappSyncPhoneNumberRequest interface {
 }
 
 type ChatappSyncPhoneNumberRequest struct {
-	// The SpaceId of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// This parameter is required.
 	//

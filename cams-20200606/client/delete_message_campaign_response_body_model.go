@@ -22,7 +22,7 @@ type iDeleteMessageCampaignResponseBody interface {
 }
 
 type DeleteMessageCampaignResponseBody struct {
-	// Details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DeleteMessageCampaignResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - A value of OK indicates that the request was successful.
+	// - A return value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -50,11 +50,11 @@ type DeleteMessageCampaignResponseBody struct {
 	//
 	// 239***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	//
-	// - **true**: successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

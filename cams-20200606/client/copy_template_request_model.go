@@ -30,13 +30,13 @@ type CopyTemplateRequest struct {
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	// The language.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value
 	Language             *string `json:"Language,omitempty" xml:"Language,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
@@ -55,7 +55,7 @@ type CopyTemplateRequest struct {
 	//
 	// example:
 	//
-	// 示例值
+	// Example value
 	SceneTemplateName *string `json:"SceneTemplateName,omitempty" xml:"SceneTemplateName,omitempty"`
 }
 

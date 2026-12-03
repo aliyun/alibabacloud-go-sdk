@@ -9,6 +9,8 @@ type iChatappBindWabaRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetCurrency(v string) *ChatappBindWabaRequest
+	GetCurrency() *string
 	SetOwnerId(v int64) *ChatappBindWabaRequest
 	GetOwnerId() *int64
 	SetResourceOwnerAccount(v string) *ChatappBindWabaRequest
@@ -20,10 +22,16 @@ type iChatappBindWabaRequest interface {
 }
 
 type ChatappBindWabaRequest struct {
+	// The currency type.
+	//
+	// example:
+	//
+	// Sample value
+	Currency             *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// waba Id。
+	// The WABA ID.
 	//
 	// This parameter is required.
 	//
@@ -41,6 +49,10 @@ func (s ChatappBindWabaRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ChatappBindWabaRequest) GetCurrency() *string {
+	return s.Currency
+}
+
 func (s *ChatappBindWabaRequest) GetOwnerId() *int64 {
 	return s.OwnerId
 }
@@ -55,6 +67,11 @@ func (s *ChatappBindWabaRequest) GetResourceOwnerId() *int64 {
 
 func (s *ChatappBindWabaRequest) GetWabaId() *string {
 	return s.WabaId
+}
+
+func (s *ChatappBindWabaRequest) SetCurrency(v string) *ChatappBindWabaRequest {
+	s.Currency = &v
+	return s
 }
 
 func (s *ChatappBindWabaRequest) SetOwnerId(v int64) *ChatappBindWabaRequest {

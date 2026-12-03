@@ -22,15 +22,17 @@ type iSyncMessageCampaignResponseBody interface {
 }
 
 type SyncMessageCampaignResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code of the request. A value of OK indicates that the request was successful.
+	// The request status code. Valid values:
 	//
-	// For other error codes, see Error Codes.
+	// - OK: The request is successful.
+	//
+	// For other error codes, refer to the error code list.
 	//
 	// example:
 	//
@@ -42,17 +44,17 @@ type SyncMessageCampaignResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 233**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

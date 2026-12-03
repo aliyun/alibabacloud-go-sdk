@@ -31,7 +31,7 @@ type DeleteMessengerPageRequest struct {
 	// e01-in-71cc15xxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of the Messenger page.
+	// The Messenger page ID.
 	//
 	// This parameter is required.
 	//

@@ -20,7 +20,7 @@ type iListViberServiceMessageRequest interface {
 }
 
 type ListViberServiceMessageRequest struct {
-	// The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) interface.
+	// The SpaceId or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//

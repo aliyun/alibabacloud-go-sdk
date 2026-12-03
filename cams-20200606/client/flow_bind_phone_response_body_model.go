@@ -42,11 +42,11 @@ type FlowBindPhoneResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the returned result is successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: Yes.
 	//
-	// - false: The operation failed.
+	// - false: No.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type FlowBindPhoneResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: Successful.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//

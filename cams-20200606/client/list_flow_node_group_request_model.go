@@ -31,7 +31,7 @@ type ListFlowNodeGroupRequest struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// This parameter is required.
 	//

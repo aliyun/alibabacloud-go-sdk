@@ -32,7 +32,7 @@ type CreateMessengerPageShrinkRequest struct {
 	//
 	// This parameter is required.
 	AdAccountIdsShrink *string `json:"AdAccountIds,omitempty" xml:"AdAccountIds,omitempty"`
-	// The authorization code obtained after the embedded authorization is completed.
+	// The authorization code obtained after the embedding process is completed.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type CreateMessengerPageShrinkRequest struct {
 	//
 	// EAA****
 	AuthenticationCode *string `json:"AuthenticationCode,omitempty" xml:"AuthenticationCode,omitempty"`
-	// The Business platform ID.
+	// The ID of the Business platform.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type CreateMessengerPageShrinkRequest struct {
 	//
 	// 293***
 	BusinessId *string `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
+	// The space ID of the ISV sub-customer or the instance ID of the direct customer.
 	//
 	// This parameter is required.
 	//
@@ -57,7 +57,7 @@ type CreateMessengerPageShrinkRequest struct {
 	// cams-s***
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of the messenger.
+	// The Page ID of the Messenger.
 	//
 	// This parameter is required.
 	//

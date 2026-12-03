@@ -26,7 +26,7 @@ type iListMessageCampaignResponseBody interface {
 }
 
 type ListMessageCampaignResponseBody struct {
-	// Details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListMessageCampaignResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - A value of OK indicates that the request was successful.
+	// - OK: The request was successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -58,15 +58,15 @@ type ListMessageCampaignResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: successful.
+	// - true: The operation was successful.
 	//
-	// - false: failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ func (s *ListMessageCampaignResponseBody) Validate() error {
 }
 
 type ListMessageCampaignResponseBodyData struct {
-	// The ID of the Meta ad account.
+	// The Meta ad account ID.
 	//
 	// example:
 	//
@@ -177,31 +177,31 @@ type ListMessageCampaignResponseBodyData struct {
 	//
 	// daily
 	BudgetType *string `json:"BudgetType,omitempty" xml:"BudgetType,omitempty"`
-	// The campaign ID.
+	// The budget ID.
 	//
 	// example:
 	//
 	// 233**
 	CampaignId *string `json:"CampaignId,omitempty" xml:"CampaignId,omitempty"`
-	// The name of the campaign.
+	// The budget name.
 	//
 	// example:
 	//
 	// campaign-name
 	CampaignName *string `json:"CampaignName,omitempty" xml:"CampaignName,omitempty"`
-	// The time when the campaign was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 173029392838
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The Page ID for Messenger.
+	// The Page ID of Messenger.
 	//
 	// example:
 	//
 	// 238***
 	PageId *string `json:"PageId,omitempty" xml:"PageId,omitempty"`
-	// The status of the campaign.
+	// The budget status.
 	//
 	// example:
 	//

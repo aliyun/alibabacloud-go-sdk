@@ -36,7 +36,7 @@ type ReadFlowVersionShrinkRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The business extension information. Default value: an empty set.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type ReadFlowVersionShrinkRequest struct {
 	//
 	// Sample valueSample value
 	DraftVersion *string `json:"DraftVersion,omitempty" xml:"DraftVersion,omitempty"`
-	// The flow code. You can view the flow code on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page.
+	// The flow code. You can view the flow code in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 	//
 	// example:
 	//
 	// 9ccc41**************************
 	FlowCode *string `json:"FlowCode,omitempty" xml:"FlowCode,omitempty"`
-	// The flow version. You can click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and view the flow version, or call [ListFlowVersion](https://help.aliyun.com/document_detail/2937202.html) to retrieve the flow version.
+	// The flow version. You can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view the flow version, or call the [ListFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/ListFlowVersion) operation to obtain the flow version.
 	//
 	// example:
 	//
@@ -63,15 +63,15 @@ type ReadFlowVersionShrinkRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The flow version status. Valid values:
+	// The status of the flow version. Valid values:
 	//
-	// - DRAFT: draft.
+	// - DRAFT: Draft.
 	//
-	// - DELETED: deleted.
+	// - DELETED: Deleted.
 	//
-	// - ONLINE: online.
+	// - ONLINE: Online.
 	//
-	// - OFFLINE: offline.
+	// - OFFLINE: Offline.
 	//
 	// example:
 	//

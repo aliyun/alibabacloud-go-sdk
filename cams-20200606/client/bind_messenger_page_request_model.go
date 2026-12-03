@@ -30,10 +30,10 @@ type BindMessengerPageRequest struct {
 	//
 	// example:
 	//
-	// Sample value sample value sample value.
+	// Sample value sample value sample value
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of the Messenger.
+	// The Messenger page ID.
 	//
 	// This parameter is required.
 	//

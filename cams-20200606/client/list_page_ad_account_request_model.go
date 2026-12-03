@@ -31,7 +31,7 @@ type ListPageAdAccountRequest struct {
 	// cams-**
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The PageId of Messenger.
+	// The Page ID of Messenger.
 	//
 	// This parameter is required.
 	//

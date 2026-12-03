@@ -22,7 +22,7 @@ type iGetFbMessengerPagesRequest interface {
 }
 
 type GetFbMessengerPagesRequest struct {
-	// The token of the Meta public page.
+	// The token for the Meta public page.
 	//
 	// This parameter is required.
 	//

@@ -24,7 +24,7 @@ type iGetChatFlowMetricResponseBody interface {
 }
 
 type GetChatFlowMetricResponseBody struct {
-	// The details about the access denial.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -37,6 +37,10 @@ type GetChatFlowMetricResponseBody struct {
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data object.
+	//
+	// example:
+	//
+	// {}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error message.
 	//
@@ -44,17 +48,17 @@ type GetChatFlowMetricResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: successful.
+	// - true: successful
 	//
-	// - false: failed.
+	// - false: failed
 	//
 	// example:
 	//

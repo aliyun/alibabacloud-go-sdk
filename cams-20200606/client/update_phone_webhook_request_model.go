@@ -30,7 +30,7 @@ type iUpdatePhoneWebhookRequest interface {
 }
 
 type UpdatePhoneWebhookRequest struct {
-	// The SpaceId of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// This parameter is required.
 	//
@@ -69,13 +69,13 @@ type UpdatePhoneWebhookRequest struct {
 	QueueFlag            *string `json:"QueueFlag,omitempty" xml:"QueueFlag,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The callback URL for the HTTP-based status report.
+	// The callback URL for the status report API over HTTP.
 	//
 	// example:
 	//
 	// http://www.aliyun.com
 	StatusCallbackUrl *string `json:"StatusCallbackUrl,omitempty" xml:"StatusCallbackUrl,omitempty"`
-	// The callback URL for the HTTP-based upstream message.
+	// The callback URL for the upstream message API over HTTP.
 	//
 	// example:
 	//

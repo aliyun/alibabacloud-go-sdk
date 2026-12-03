@@ -22,9 +22,7 @@ type iGetFbInstagramPagesRequest interface {
 }
 
 type GetFbInstagramPagesRequest struct {
-	// The personal access token.
-	//
-	// This field is not required if you use Alibaba Cloud AccessKey pair (AK+SK) or STS temporary authorization.
+	// The personal access token. This parameter is not required if you use an Alibaba Cloud AccessKey pair or Security Token Service (STS) for temporary authorization.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +30,7 @@ type GetFbInstagramPagesRequest struct {
 	//
 	// ftete3254***
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
-	// The instance ID. The unique identifier of the instance.
+	// The instance ID, which is the unique identity of the instance.
 	//
 	// This parameter is required.
 	//

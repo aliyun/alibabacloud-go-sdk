@@ -22,14 +22,14 @@ type iGetViberByRequestNoRequest interface {
 }
 
 type GetViberByRequestNoRequest struct {
-	// The Space ID of an ISV sub-customer or the Instance ID of a direct customer.
+	// The space ID of the ISV sub-customer or the instance ID of the direct customer.
 	//
 	// example:
 	//
 	// 28251486512358****
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The request ID.
+	// The request number.
 	//
 	// This parameter is required.
 	//

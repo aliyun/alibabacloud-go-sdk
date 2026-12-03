@@ -26,7 +26,7 @@ type SubmitVerifyCodeResultRequest struct {
 	//
 	// 202605012020***
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
-	// The verification result.
+	// The backfill result.
 	//
 	// This parameter is required.
 	//

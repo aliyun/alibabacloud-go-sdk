@@ -24,15 +24,15 @@ type iMoveContactToGroupResponseBody interface {
 }
 
 type MoveContactToGroupResponseBody struct {
-	// The details about the access denial. This field is returned only when RAM authentication fails.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code.
+	// The status code of the request.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -41,22 +41,26 @@ type MoveContactToGroupResponseBody struct {
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned object.
+	//
+	// example:
+	//
+	// {}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The message returned with the result.
+	// The message returned in the response.
 	//
 	// example:
 	//
-	// Sample value.
+	// Example value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
-	// Sample value.
+	// Example value
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The call is successful.
 	//
 	// - **false**: The call failed.
 	//

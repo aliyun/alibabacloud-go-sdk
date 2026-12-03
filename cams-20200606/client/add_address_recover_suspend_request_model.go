@@ -30,14 +30,14 @@ type AddAddressRecoverSuspendRequest struct {
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value example value example value
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The request type.
 	//
 	// example:
 	//
-	// 示例值
+	// Example value
 	RequestType          *string `json:"RequestType,omitempty" xml:"RequestType,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -119,23 +119,23 @@ type AddAddressRecoverSuspendRequestAuditRecord struct {
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Example value example value example value
 	ApplyReason *string `json:"ApplyReason,omitempty" xml:"ApplyReason,omitempty"`
-	// The list of destination countries for messages.
+	// The list of countries for the message destination.
 	MessageDestinationCountry []*string `json:"MessageDestinationCountry,omitempty" xml:"MessageDestinationCountry,omitempty" type:"Repeated"`
-	// The list of international destination countries for messages.
+	// The list of international countries for the message destination.
 	MessageDestinationInternationalCountry []*string `json:"MessageDestinationInternationalCountry,omitempty" xml:"MessageDestinationInternationalCountry,omitempty" type:"Repeated"`
-	// The recovery date.
+	// The recovery date in YYYY-MM-DD format.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value example value
 	RecoveryDate *string `json:"RecoveryDate,omitempty" xml:"RecoveryDate,omitempty"`
-	// The suspension date.
+	// The suspension date in YYYY-MM-DD format.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value example value
 	SuspensionDate *string `json:"SuspensionDate,omitempty" xml:"SuspensionDate,omitempty"`
 }
 

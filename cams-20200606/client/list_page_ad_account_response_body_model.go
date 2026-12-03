@@ -24,17 +24,17 @@ type iListPageAdAccountResponseBody interface {
 }
 
 type ListPageAdAccountResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// - For other error codes, refer to [Error codes](https://help.aliyun.com/document_detail/196974.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListPageAdAccountResponseBody struct {
 	//
 	// 39**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
 	// - true: Successful.
 	//
@@ -160,7 +160,7 @@ type ListPageAdAccountResponseBodyData struct {
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The PageId of Messenger.
+	// The Page ID of Messenger.
 	//
 	// example:
 	//

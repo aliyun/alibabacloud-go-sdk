@@ -30,7 +30,7 @@ type GetGroupExistRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: "{}".
+	// The business extension information. Default value: {}.
 	//
 	// example:
 	//

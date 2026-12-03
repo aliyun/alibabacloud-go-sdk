@@ -38,9 +38,9 @@ type UpdateContactByIdShrinkRequest struct {
 	//
 	// example:
 	//
-	// Sample value.
+	// Example value
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: an empty collection.
+	// The extended business information. Default value: an empty set.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type UpdateContactByIdShrinkRequest struct {
 	//
 	// example:
 	//
-	// Sample value sample value.
+	// Example value
 	ContactDetails *string `json:"ContactDetails,omitempty" xml:"ContactDetails,omitempty"`
 	// The ID of the contact.
 	//
@@ -60,7 +60,7 @@ type UpdateContactByIdShrinkRequest struct {
 	//
 	// example:
 	//
-	// Sample value sample value sample value.
+	// Example value
 	ContactId *string `json:"ContactId,omitempty" xml:"ContactId,omitempty"`
 	// The name of the contact.
 	//
@@ -68,7 +68,7 @@ type UpdateContactByIdShrinkRequest struct {
 	//
 	// example:
 	//
-	// Sample value sample value.
+	// Example value
 	ContactName *string `json:"ContactName,omitempty" xml:"ContactName,omitempty"`
 	// The country code.
 	//
@@ -76,13 +76,13 @@ type UpdateContactByIdShrinkRequest struct {
 	//
 	// example:
 	//
-	// Sample value sample value.
+	// Example value
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
 	// The email address.
 	//
 	// example:
 	//
-	// Sample value.
+	// Example value
 	Email   *string `json:"Email,omitempty" xml:"Email,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The remarks.

@@ -24,7 +24,7 @@ type iOnlineFlowVersionResponseBody interface {
 }
 
 type OnlineFlowVersionResponseBody struct {
-	// The access denied details.
+	// The details about the access denial.
 	//
 	// example:
 	//
@@ -48,9 +48,13 @@ type OnlineFlowVersionResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response content.
+	// The content of the returned data.
+	//
+	// example:
+	//
+	// {}
 	Response map[string]interface{} `json:"Response,omitempty" xml:"Response,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
 	// - true: Successful.
 	//

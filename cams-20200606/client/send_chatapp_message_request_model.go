@@ -578,6 +578,16 @@ type SendChatappMessageRequest struct {
 	// test_name
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 	// The collection of template parameters.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "param1": "value1",
+	//
+	//   "param2": "value2"
+	//
+	// }
 	TemplateParams map[string]*string `json:"TemplateParams,omitempty" xml:"TemplateParams,omitempty"`
 	// The recipient number.
 	//
@@ -969,6 +979,14 @@ func (s *SendChatappMessageRequest) Validate() error {
 
 type SendChatappMessageRequestFlowAction struct {
 	// The collection of Flow default parameters.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "name": "name"
+	//
+	// }
 	FlowActionData map[string]interface{} `json:"FlowActionData,omitempty" xml:"FlowActionData,omitempty"`
 	// The custom Flow token information.
 	//

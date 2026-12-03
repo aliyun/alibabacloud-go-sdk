@@ -26,23 +26,23 @@ type iListMessengerSubscriptionTokenResponseBody interface {
 }
 
 type ListMessengerSubscriptionTokenResponseBody struct {
-	// Details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code of the request.
+	// The request status code.
 	//
-	// - A return value of OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// - For a list of other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The returned data object.
 	Data []*ListMessengerSubscriptionTokenResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The error message.
 	//
@@ -50,7 +50,7 @@ type ListMessengerSubscriptionTokenResponseBody struct {
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The identifier for the next page. Pass this value to query the next page.
+	// The next page token. This parameter is required when you query the next page.
 	//
 	// example:
 	//
@@ -62,11 +62,11 @@ type ListMessengerSubscriptionTokenResponseBody struct {
 	//
 	// ei**
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: successful.
+	// - true: Successful.
 	//
-	// - false: failed.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ func (s *ListMessengerSubscriptionTokenResponseBody) Validate() error {
 }
 
 type ListMessengerSubscriptionTokenResponseBodyData struct {
-	// The time when the security token was created.
+	// The creation time of the token.
 	//
 	// example:
 	//
@@ -177,49 +177,49 @@ type ListMessengerSubscriptionTokenResponseBodyData struct {
 	//
 	// 172546854885
 	NextEligibleTime *int64 `json:"NextEligibleTime,omitempty" xml:"NextEligibleTime,omitempty"`
-	// The re-subscription status.
+	// The resubscription status.
 	//
 	// example:
 	//
 	// Example
 	NotificationMessagesReoptin *string `json:"NotificationMessagesReoptin,omitempty" xml:"NotificationMessagesReoptin,omitempty"`
-	// The customer\\"s time zone.
+	// The time zone of the customer.
 	//
 	// example:
 	//
 	// Example
 	NotificationMessagesTimezone *string `json:"NotificationMessagesTimezone,omitempty" xml:"NotificationMessagesTimezone,omitempty"`
-	// The page-scoped ID of the customer.
+	// The public page scope ID of the customer.
 	//
 	// example:
 	//
 	// Example
 	NotificationMessagesToken *string `json:"NotificationMessagesToken,omitempty" xml:"NotificationMessagesToken,omitempty"`
-	// The page ID for Messenger.
+	// The Page ID of Messenger.
 	//
 	// example:
 	//
 	// 239***
 	PageId *string `json:"PageId,omitempty" xml:"PageId,omitempty"`
-	// The customer\\"s Page-scoped ID (PSID)
+	// The customer\"s Page-scoped ID (PSID)
 	//
 	// example:
 	//
 	// Example
 	RecipientId *string `json:"RecipientId,omitempty" xml:"RecipientId,omitempty"`
-	// The expiration time of the security token.
+	// The expiration time of the token.
 	//
 	// example:
 	//
 	// 172546854885
 	TokenExpiryTimestamp *int64 `json:"TokenExpiryTimestamp,omitempty" xml:"TokenExpiryTimestamp,omitempty"`
-	// The message\\"s title
+	// The message\"s title
 	//
 	// example:
 	//
 	// Example
 	TopicTitle *string `json:"TopicTitle,omitempty" xml:"TopicTitle,omitempty"`
-	// The status of the security token.
+	// The token status.
 	//
 	// example:
 	//

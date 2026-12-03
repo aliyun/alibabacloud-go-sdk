@@ -44,39 +44,39 @@ type iUpdateMarketingFLowRequest interface {
 }
 
 type UpdateMarketingFLowRequest struct {
-	// The code of the campaign to modify.
+	// The code of the campaign to be updated.
 	//
 	// example:
 	//
 	// 115311507XXXX49888
 	ActivityCode *string `json:"ActivityCode,omitempty" xml:"ActivityCode,omitempty"`
-	// The campaign description.
+	// The description of the campaign.
 	//
 	// example:
 	//
-	// 活动描述
+	// Campaign description
 	ActivityDesc *string `json:"ActivityDesc,omitempty" xml:"ActivityDesc,omitempty"`
-	// The ID of the campaign to modify.
+	// The ID of the campaign to be updated.
 	//
 	// example:
 	//
 	// 674574575658675XX
 	ActivityId *string `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
-	// The campaign name.
+	// The name of the campaign.
 	//
 	// example:
 	//
 	// test
 	ActivityName *string `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
-	// The cron expression for timed scheduling.
+	// The cron expression for periodic scheduling.
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
-	// The end time.
+	// The end time in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2025-11-26 09:59:00
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The execution method. Set this parameter to 1 (cron).
+	// The execution method. Set the value to 1, which indicates cron.
 	//
 	// This parameter is required.
 	//
@@ -85,13 +85,13 @@ type UpdateMarketingFLowRequest struct {
 	// 1
 	ExecutionType *string `json:"ExecutionType,omitempty" xml:"ExecutionType,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to use custom pass-through parameters.
+	// Specifies whether to pass custom parameters.
 	//
 	// example:
 	//
-	// Y:传入自定义参数 N:不传参数
+	// Y: Pass custom parameters. N: Do not pass parameters
 	ParamFlag *string `json:"ParamFlag,omitempty" xml:"ParamFlag,omitempty"`
-	// The custom pass-through parameters.
+	// The custom parameters.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ type UpdateMarketingFLowRequest struct {
 	RelatedGroupId       *int64  `json:"RelatedGroupId,omitempty" xml:"RelatedGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time.
+	// The start time in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//

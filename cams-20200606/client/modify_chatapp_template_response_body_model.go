@@ -24,15 +24,15 @@ type iModifyChatappTemplateResponseBody interface {
 }
 
 type ModifyChatappTemplateResponseBody struct {
-	// The access denied details.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code.
+	// The status code of the request.
 	//
-	// - OK indicates that the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -48,12 +48,14 @@ type ModifyChatappTemplateResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 90E63D28-E31D-1EB2-8939-A9486641****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -132,13 +134,13 @@ func (s *ModifyChatappTemplateResponseBody) Validate() error {
 }
 
 type ModifyChatappTemplateResponseBodyData struct {
-	// The template code.
+	// The code of the template.
 	//
 	// example:
 	//
 	// 8472929283883
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//

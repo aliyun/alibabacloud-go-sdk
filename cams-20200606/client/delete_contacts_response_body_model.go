@@ -24,7 +24,7 @@ type iDeleteContactsResponseBody interface {
 }
 
 type DeleteContactsResponseBody struct {
-	// The details of the permission check failure.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DeleteContactsResponseBody struct {
 	//
 	// example:
 	//
-	// Sample value.
+	// Sample value Sample value Sample value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -58,7 +58,7 @@ type DeleteContactsResponseBody struct {
 	//
 	// 11111
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call was successful. Valid values:
 	//
 	// - **true**: The call was successful.
 	//

@@ -19,6 +19,8 @@ type iWhatsappCallShrinkRequest interface {
 	GetCustSpaceId() *string
 	SetOwnerId(v int64) *WhatsappCallShrinkRequest
 	GetOwnerId() *int64
+	SetRecipientType(v string) *WhatsappCallShrinkRequest
+	GetRecipientType() *string
 	SetResourceOwnerAccount(v string) *WhatsappCallShrinkRequest
 	GetResourceOwnerAccount() *string
 	SetResourceOwnerId(v int64) *WhatsappCallShrinkRequest
@@ -52,15 +54,21 @@ type WhatsappCallShrinkRequest struct {
 	//
 	// wamid-xx**
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// The space ID or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
+	// The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view it on the <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[Channel Management](https://chatapp.console.alibabacloud.com/CustomerList) page.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cams-xx**
-	CustSpaceId          *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
+	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The recipient type.
+	//
+	// example:
+	//
+	// individual
+	RecipientType        *string `json:"RecipientType,omitempty" xml:"RecipientType,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The call negotiation information.
@@ -101,6 +109,10 @@ func (s *WhatsappCallShrinkRequest) GetOwnerId() *int64 {
 	return s.OwnerId
 }
 
+func (s *WhatsappCallShrinkRequest) GetRecipientType() *string {
+	return s.RecipientType
+}
+
 func (s *WhatsappCallShrinkRequest) GetResourceOwnerAccount() *string {
 	return s.ResourceOwnerAccount
 }
@@ -139,6 +151,11 @@ func (s *WhatsappCallShrinkRequest) SetCustSpaceId(v string) *WhatsappCallShrink
 
 func (s *WhatsappCallShrinkRequest) SetOwnerId(v int64) *WhatsappCallShrinkRequest {
 	s.OwnerId = &v
+	return s
+}
+
+func (s *WhatsappCallShrinkRequest) SetRecipientType(v string) *WhatsappCallShrinkRequest {
+	s.RecipientType = &v
 	return s
 }
 

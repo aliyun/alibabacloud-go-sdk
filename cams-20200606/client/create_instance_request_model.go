@@ -34,6 +34,8 @@ type iCreateInstanceRequest interface {
 type CreateInstanceRequest struct {
 	// The channel type.
 	//
+	// 	Notice: The Singapore site supports all channels. The Germany site currently supports only WhatsApp.</notice>
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -52,19 +54,19 @@ type CreateInstanceRequest struct {
 	//
 	// 1
 	CountryId *string `json:"CountryId,omitempty" xml:"CountryId,omitempty"`
-	// The ID of the Facebook Business Manager (BM).
+	// FacebookBmId
 	//
 	// example:
 	//
 	// 393992929
 	FacebookBmId *string `json:"FacebookBmId,omitempty" xml:"FacebookBmId,omitempty"`
-	// The description of the instance.
+	// The instance description.
 	//
 	// example:
 	//
 	// ins
 	InstanceDescription *string `json:"InstanceDescription,omitempty" xml:"InstanceDescription,omitempty"`
-	// The name of the instance.
+	// The instance name.
 	//
 	// This parameter is required.
 	//
@@ -72,25 +74,25 @@ type CreateInstanceRequest struct {
 	//
 	// viber_ins
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// Specifies whether to confirm the audit.
+	// Specifies whether the audit is confirmed.
 	//
 	// example:
 	//
 	// Y
 	IsConfirmAudit *string `json:"IsConfirmAudit,omitempty" xml:"IsConfirmAudit,omitempty"`
-	// The URL of the ISV terms file.
+	// The name of the ISV/Client agreement file.
 	//
 	// example:
 	//
 	// https://a.com/1.pdf
 	IsvTerms *string `json:"IsvTerms,omitempty" xml:"IsvTerms,omitempty"`
-	// The office address of the business.
+	// The enterprise address.
 	//
 	// example:
 	//
 	// example
 	OfficeAddress *string `json:"OfficeAddress,omitempty" xml:"OfficeAddress,omitempty"`
-	// The ID of the resource group that contains the instance.
+	// The ID of the resource group to which the instance belongs.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iReadChatFlowLogSettingResponseBody interface {
 }
 
 type ReadChatFlowLogSettingResponseBody struct {
-	// The access denied details.
+	// The details about the access denial.
 	//
 	// example:
 	//
@@ -37,6 +37,10 @@ type ReadChatFlowLogSettingResponseBody struct {
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
+	//
+	// example:
+	//
+	// {}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error message.
 	//

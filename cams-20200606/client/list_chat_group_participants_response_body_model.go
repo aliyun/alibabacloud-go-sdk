@@ -24,7 +24,7 @@ type iListChatGroupParticipantsResponseBody interface {
 }
 
 type ListChatGroupParticipantsResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListChatGroupParticipantsResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code. Valid values:
 	//
-	// - OK: The request was successful.
+	// - OK: The request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -188,7 +188,7 @@ func (s *ListChatGroupParticipantsResponseBodyData) Validate() error {
 }
 
 type ListChatGroupParticipantsResponseBodyDataList struct {
-	// The group member number.
+	// The group member.
 	//
 	// example:
 	//

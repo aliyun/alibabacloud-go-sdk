@@ -38,49 +38,51 @@ type iModifyChatappTemplateShrinkRequest interface {
 }
 
 type ModifyChatappTemplateShrinkRequest struct {
-	// The templatetype cannot be modified.
+	// The category of the template when you modify a Viber template. This parameter is invalid when you modify a WhatsApp template.
 	//
 	// example:
 	//
-	// text
+	// MARKETING
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// When a Utility template is changed to Marketing type, the template is paused for sending.
+	// Specifies whether to pause sending the template when a utility template is changed to a marketing template.
 	//
 	// example:
 	//
-	// 120
+	// true
 	CategoryChangePaused *bool `json:"CategoryChangePaused,omitempty" xml:"CategoryChangePaused,omitempty"`
 	// The list of message template components.
 	//
-	// > When Category is AUTHENTICATION, Components cannot contain a node with Type set to HEADER. When Type is BODY/FOOTER, the Text content is empty and is automatically generated.
+	// > When Category is set to AUTHENTICATION, Components cannot contain nodes with Type set to HEADER. If Type is set to BODY or FOOTER, the Text content is left empty and automatically generated.
 	//
 	// This parameter is required.
 	ComponentsShrink *string `json:"Components,omitempty" xml:"Components,omitempty"`
-	// The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
+	// The SpaceId of the ISV sub-customer or the instanceId of the direct customer.
 	//
 	// example:
 	//
-	// 28251486512358****
+	// cams-did***
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The ISV customer WabaId.
-	//
-	// > This parameter is deprecated. Use CustSpaceId instead.
+	// The WabaId of the ISV customer. This parameter is deprecated. Use CustSpaceId instead.
 	//
 	// example:
 	//
-	// 65921621816****
+	// 939***
 	CustWabaId *string `json:"CustWabaId,omitempty" xml:"CustWabaId,omitempty"`
-	// The example for creating a template.
+	// The variables in a key-value structure.
+	//
+	// example:
+	//
+	// {}
 	ExampleShrink *string `json:"Example,omitempty" xml:"Example,omitempty"`
 	// Deprecated
 	//
-	// The ISV verification code used to verify whether the sub-account is authorized by the ISV.
+	// The ISV verification code used to verify whether the RAM user is authorized by the ISV.
 	//
 	// example:
 	//
-	// ksiekdki39ksks93939
+	// 9393***
 	IsvCode *string `json:"IsvCode,omitempty" xml:"IsvCode,omitempty"`
-	// The template language. For language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+	// The language.
 	//
 	// This parameter is required.
 	//
@@ -88,11 +90,13 @@ type ModifyChatappTemplateShrinkRequest struct {
 	//
 	// en
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The validity period for sending template messages in WhatsApp.
+	// The time-to-live (TTL) for sending template messages in WhatsApp. Valid values:
 	//
-	// - AUTHENTICATION: valid values range from 30 to 900.
+	// - AUTHENTICATION: 30 to 900.
 	//
-	// - UTILITY: valid values range from 30 to 43200.
+	// - UTILITY: 30 to 43200.
+	//
+	// - MARKETING: 43200 to 2592000.
 	//
 	// example:
 	//
@@ -104,21 +108,25 @@ type ModifyChatappTemplateShrinkRequest struct {
 	//
 	// 939***
 	ProductSetId *string `json:"ProductSetId,omitempty" xml:"ProductSetId,omitempty"`
-	// The message template code.
+	// The code of the message template.
 	//
 	// example:
 	//
-	// 8472929283883
+	// 93938**
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//
 	// test_name
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The templatetype.
+	// The templatetype to be modified. Valid values:
 	//
-	// - **WHATSAPP**
+	// - WHATSAPP
+	//
+	// - VIBER
+	//
+	// Default value: WHATSAPP.
 	//
 	// example:
 	//

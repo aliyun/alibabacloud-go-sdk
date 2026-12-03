@@ -36,7 +36,7 @@ type ListChatFlowTemplateRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The search keyword. Used for fuzzy match of template names.
+	// The search keyword. This parameter is used to fuzzy match template names.
 	//
 	// example:
 	//
@@ -49,7 +49,7 @@ type ListChatFlowTemplateRequest struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//

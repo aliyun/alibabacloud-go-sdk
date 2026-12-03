@@ -24,7 +24,7 @@ type iQueryChatappBindWabaResponseBody interface {
 }
 
 type QueryChatappBindWabaResponseBody struct {
-	// The access denial details.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type QueryChatappBindWabaResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - A value of `OK` indicates the request was successful.
+	// - A value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -40,7 +40,7 @@ type QueryChatappBindWabaResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *QueryChatappBindWabaResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -54,11 +54,11 @@ type QueryChatappBindWabaResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A9486641****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - **true**: The call is successful.
 	//
-	// - `false`: The request failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -138,34 +138,44 @@ func (s *QueryChatappBindWabaResponseBody) Validate() error {
 }
 
 type QueryChatappBindWabaResponseBodyData struct {
-	// The account review status. Valid values:
+	// The WABA review status. Valid values:
 	//
-	// - `PENDING`: The account is under review.
+	// - PENDING: Pending review.
 	//
-	// - `APPROVED`: The account is approved.
+	// - APPROVED: Approved.
 	//
-	// - `REJECTED`: The account is rejected.
+	// - REJECTED: Rejected.
 	//
-	// - `DISABLED`: The account is disabled.
+	// - DISABLED: Disabled.
 	//
 	// example:
 	//
 	// APPROVED
 	AccountReviewStatus *string `json:"AccountReviewStatus,omitempty" xml:"AccountReviewStatus,omitempty"`
-	// Details about the WABA account.
+	// The WABA-related information.
+	//
+	// example:
+	//
+	// {"exception_countries":[{"country_code":"ID","start_time":1721952000}]}
 	AuthInternationalRateEligibility map[string]interface{} `json:"AuthInternationalRateEligibility,omitempty" xml:"AuthInternationalRateEligibility,omitempty"`
-	// The Business platform ID.
+	// The ID of the Business platform.
 	//
 	// example:
 	//
 	// 19293988***
 	BusinessId *string `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The Business platform name.
+	// The name of the Business platform.
 	//
 	// example:
 	//
 	// Alibaba
 	BusinessName *string `json:"BusinessName,omitempty" xml:"BusinessName,omitempty"`
+	// Indicates whether templates can be synchronized.
+	//
+	// example:
+	//
+	// true
+	CanSyncTemplate *bool `json:"CanSyncTemplate,omitempty" xml:"CanSyncTemplate,omitempty"`
 	// The currency.
 	//
 	// example:
@@ -178,6 +188,8 @@ type QueryChatappBindWabaResponseBodyData struct {
 	//
 	// 20393988393993***
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// Indicates whether the phone number is being used in the WhatsApp Business app.
+	//
 	// example:
 	//
 	// N
@@ -200,7 +212,7 @@ type QueryChatappBindWabaResponseBodyData struct {
 	//
 	// Alibaba
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The international rate capability qualification.
+	// The international rate capability eligibility.
 	//
 	// example:
 	//
@@ -230,6 +242,10 @@ func (s *QueryChatappBindWabaResponseBodyData) GetBusinessId() *string {
 
 func (s *QueryChatappBindWabaResponseBodyData) GetBusinessName() *string {
 	return s.BusinessName
+}
+
+func (s *QueryChatappBindWabaResponseBodyData) GetCanSyncTemplate() *bool {
+	return s.CanSyncTemplate
 }
 
 func (s *QueryChatappBindWabaResponseBodyData) GetCurrency() *string {
@@ -277,6 +293,11 @@ func (s *QueryChatappBindWabaResponseBodyData) SetBusinessId(v string) *QueryCha
 
 func (s *QueryChatappBindWabaResponseBodyData) SetBusinessName(v string) *QueryChatappBindWabaResponseBodyData {
 	s.BusinessName = &v
+	return s
+}
+
+func (s *QueryChatappBindWabaResponseBodyData) SetCanSyncTemplate(v bool) *QueryChatappBindWabaResponseBodyData {
+	s.CanSyncTemplate = &v
 	return s
 }
 

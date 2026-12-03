@@ -26,7 +26,7 @@ type iQueryChatappPhoneNumbersResponseBody interface {
 }
 
 type QueryChatappPhoneNumbersResponseBody struct {
-	// Details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type QueryChatappPhoneNumbersResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
-	// - A value of OK indicates that the request was successful.
+	// - A return value of OK indicates that the request is successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/196974.html).
 	//
@@ -42,11 +42,13 @@ type QueryChatappPhoneNumbersResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned data.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The returned message.
+	// The message.
 	//
 	// example:
 	//
@@ -60,6 +62,12 @@ type QueryChatappPhoneNumbersResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the call is successful. Valid values:
+	//
+	// - **true**: The call is successful.
+	//
+	// - **false**: The call fails.
+	//
 	// example:
 	//
 	// true
@@ -151,13 +159,16 @@ func (s *QueryChatappPhoneNumbersResponseBody) Validate() error {
 }
 
 type QueryChatappPhoneNumbersResponseBodyPhoneNumbers struct {
+	// The calling configuration.
 	CallingConfigure *QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigure `json:"CallingConfigure,omitempty" xml:"CallingConfigure,omitempty" type:"Struct"`
-	// The verification status of the phone number.
+	// The code verification status of the phone number.
 	//
 	// example:
 	//
 	// VERIFIED
 	CodeVerificationStatus *string `json:"CodeVerificationStatus,omitempty" xml:"CodeVerificationStatus,omitempty"`
+	// Indicates whether the phone number is verified.
+	//
 	// example:
 	//
 	// N
@@ -168,7 +179,7 @@ type QueryChatappPhoneNumbersResponseBodyPhoneNumbers struct {
 	//
 	// TIER_10K
 	MessagingLimitTier *string `json:"MessagingLimitTier,omitempty" xml:"MessagingLimitTier,omitempty"`
-	// The status of the name.
+	// The name status.
 	//
 	// example:
 	//
@@ -192,37 +203,37 @@ type QueryChatappPhoneNumbersResponseBodyPhoneNumbers struct {
 	//
 	// GREEN
 	QualityRating *string `json:"QualityRating,omitempty" xml:"QualityRating,omitempty"`
-	// The status of the phone number.
+	// The phone number status.
 	//
 	// example:
 	//
 	// CONNECTED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The callback URL for delivery receipts.
+	// The URL for status report notifications.
 	//
 	// example:
 	//
 	// https://ali.com/status
 	StatusCallbackUrl *string `json:"StatusCallbackUrl,omitempty" xml:"StatusCallbackUrl,omitempty"`
-	// The queue for delivery receipts of mobile terminated messages.
+	// The queue for status report notifications.
 	//
 	// example:
 	//
 	// Alicom-Queue-****-ChatAppStatus
 	StatusQueue *string `json:"StatusQueue,omitempty" xml:"StatusQueue,omitempty"`
-	// The callback URL for mobile originated messages.
+	// The URL for inbound message notifications.
 	//
 	// example:
 	//
 	// https://ali.com/inbound
 	UpCallbackUrl *string `json:"UpCallbackUrl,omitempty" xml:"UpCallbackUrl,omitempty"`
-	// The queue for mobile originated messages.
+	// The inbound message notification queue.
 	//
 	// example:
 	//
 	// Alicom-Queue-****-ChatAppInbound
 	UpQueue *string `json:"UpQueue,omitempty" xml:"UpQueue,omitempty"`
-	// The name used for the request.
+	// The applied name.
 	//
 	// example:
 	//
@@ -374,11 +385,16 @@ func (s *QueryChatappPhoneNumbersResponseBodyPhoneNumbers) Validate() error {
 }
 
 type QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigure struct {
+	// The calling feature configuration.
 	Calling *QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCalling `json:"Calling,omitempty" xml:"Calling,omitempty" type:"Struct"`
+	// The calling callback URL.
+	//
 	// example:
 	//
 	// https://aliyun.com
 	CallingCallbackUrl *string `json:"CallingCallbackUrl,omitempty" xml:"CallingCallbackUrl,omitempty"`
+	// The maximum talk time.
+	//
 	// example:
 	//
 	// 1000
@@ -430,7 +446,10 @@ func (s *QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigure) Valid
 }
 
 type QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCalling struct {
+	// The calling hours configuration.
 	CallHours *QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHours `json:"CallHours,omitempty" xml:"CallHours,omitempty" type:"Struct"`
+	// The calling feature status.
+	//
 	// example:
 	//
 	// ENABLED
@@ -473,23 +492,33 @@ func (s *QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCalling
 }
 
 type QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHours struct {
+	// The call icon visibility.
+	//
 	// example:
 	//
 	// DEFAULT
 	CallIconVisibility *string `json:"CallIconVisibility,omitempty" xml:"CallIconVisibility,omitempty"`
+	// The callback permission status.
+	//
 	// example:
 	//
 	// ENABLED
-	CallbackPermissionStatus *string                                                                                            `json:"CallbackPermissionStatus,omitempty" xml:"CallbackPermissionStatus,omitempty"`
-	HolidaySchedule          []*QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHoursHolidaySchedule `json:"HolidaySchedule,omitempty" xml:"HolidaySchedule,omitempty" type:"Repeated"`
+	CallbackPermissionStatus *string `json:"CallbackPermissionStatus,omitempty" xml:"CallbackPermissionStatus,omitempty"`
+	// The holiday calling schedule.
+	HolidaySchedule []*QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHoursHolidaySchedule `json:"HolidaySchedule,omitempty" xml:"HolidaySchedule,omitempty" type:"Repeated"`
+	// The calling hours configuration status.
+	//
 	// example:
 	//
 	// ENABLED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The time zone ID, such as Asia/Shanghai.
+	//
 	// example:
 	//
 	// Asia/Shanghai
-	TimezoneId           *string                                                                                                 `json:"TimezoneId,omitempty" xml:"TimezoneId,omitempty"`
+	TimezoneId *string `json:"TimezoneId,omitempty" xml:"TimezoneId,omitempty"`
+	// The weekly operating hours schedule.
 	WeeklyOperatingHours []*QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHoursWeeklyOperatingHours `json:"WeeklyOperatingHours,omitempty" xml:"WeeklyOperatingHours,omitempty" type:"Repeated"`
 }
 
@@ -578,14 +607,20 @@ func (s *QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCalling
 }
 
 type QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHoursHolidaySchedule struct {
+	// The date in the YYYY-MM-DD format.
+	//
 	// example:
 	//
 	// 2026-01-01
 	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
+	// The end time in the HHmm format.
+	//
 	// example:
 	//
 	// 2359
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The start time in the HHmm format.
+	//
 	// example:
 	//
 	// 0000
@@ -632,14 +667,20 @@ func (s *QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCalling
 }
 
 type QueryChatappPhoneNumbersResponseBodyPhoneNumbersCallingConfigureCallingCallHoursWeeklyOperatingHours struct {
+	// The closing time in the HHmm format.
+	//
 	// example:
 	//
 	// 2359
 	CloseTime *string `json:"CloseTime,omitempty" xml:"CloseTime,omitempty"`
+	// The day of the week.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value sample value sample value
 	DayOfWeek *string `json:"DayOfWeek,omitempty" xml:"DayOfWeek,omitempty"`
+	// The opening time in the HHmm format.
+	//
 	// example:
 	//
 	// 0000

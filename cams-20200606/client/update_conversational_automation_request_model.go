@@ -45,7 +45,7 @@ type UpdateConversationalAutomationRequest struct {
 	// true
 	EnableWelcomeMessage *bool  `json:"EnableWelcomeMessage,omitempty" xml:"EnableWelcomeMessage,omitempty"`
 	OwnerId              *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The business phone number.
+	// The merchant phone number.
 	//
 	// This parameter is required.
 	//
@@ -53,7 +53,7 @@ type UpdateConversationalAutomationRequest struct {
 	//
 	// 86130000***
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// The list of conversation starters.
+	// The list of prompts.
 	Prompts              []*string `json:"Prompts,omitempty" xml:"Prompts,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -153,13 +153,13 @@ func (s *UpdateConversationalAutomationRequest) Validate() error {
 }
 
 type UpdateConversationalAutomationRequestCommands struct {
-	// The command description.
+	// The description of the command.
 	//
 	// example:
 	//
 	// Command 1
 	CommandDescription *string `json:"CommandDescription,omitempty" xml:"CommandDescription,omitempty"`
-	// The command name.
+	// The name of the command.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type BindInstagramPageRequest struct {
 	//
 	// example:
 	//
-	// 示例值
+	// Sample value
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The page ID of the instance.
@@ -41,7 +41,7 @@ type BindInstagramPageRequest struct {
 	//
 	// 14711522522
 	PageId *string `json:"PageId,omitempty" xml:"PageId,omitempty"`
-	// The region of the instance.
+	// The region ID of the instance.
 	//
 	// example:
 	//

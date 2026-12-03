@@ -40,7 +40,7 @@ type GetDownloadExcelListRequest struct {
 	//
 	// ALICOM_OPAAS
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
-	// The business extension information. Default value: "{}".
+	// The business extension information. Default value: {}.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetDownloadExcelListRequest struct {
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
 	// The country names.
 	CountryNames []*string `json:"CountryNames,omitempty" xml:"CountryNames,omitempty" type:"Repeated"`
-	// The end time.
+	// The end time in the YYYY-MM-DD format.
 	//
 	// example:
 	//
@@ -71,7 +71,7 @@ type GetDownloadExcelListRequest struct {
 	OwnerId              *int64    `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time.
+	// The start time in the YYYY-MM-DD format.
 	//
 	// example:
 	//

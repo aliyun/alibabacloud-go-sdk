@@ -24,7 +24,7 @@ type iTriggerChatFlowResponseBody interface {
 }
 
 type TriggerChatFlowResponseBody struct {
-	// Details about the access denied error.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -37,6 +37,10 @@ type TriggerChatFlowResponseBody struct {
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
+	//
+	// example:
+	//
+	// {}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error message.
 	//
@@ -50,11 +54,11 @@ type TriggerChatFlowResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A94866411B2O
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

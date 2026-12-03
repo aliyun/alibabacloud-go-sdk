@@ -24,13 +24,13 @@ type iQueryChatappPhoneNumbersRequest interface {
 }
 
 type QueryChatappPhoneNumbersRequest struct {
-	// The Space ID of the ISV sub-customer.
+	// The space ID of the ISV sub-customer.
 	//
 	// example:
 	//
 	// 29348393884****
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
-	// The verification code of the Independent Software Vendor (ISV). This code is used to verify if the user is authorized by the ISV.
+	// The ISV verification code used to verify whether the RAM user is authorized by the ISV.
 	//
 	// example:
 	//
@@ -39,7 +39,7 @@ type QueryChatappPhoneNumbersRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The status of the phone number.
+	// The phone number status.
 	//
 	// example:
 	//

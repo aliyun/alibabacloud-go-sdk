@@ -34,7 +34,7 @@ type DeleteMessageCampaignRequest struct {
 	//
 	// 293**
 	AdAccountId *string `json:"AdAccountId,omitempty" xml:"AdAccountId,omitempty"`
-	// The campaign ID.
+	// The budget ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DeleteMessageCampaignRequest struct {
 	//
 	// 329**
 	CampaignId *string `json:"CampaignId,omitempty" xml:"CampaignId,omitempty"`
-	// The space ID of an Independent Software Vendor (ISV) sub-customer or the instance ID of a direct customer.
+	// The Space ID of the ISV sub-customer or the instance ID of the direct customer.
 	//
 	// This parameter is required.
 	//
@@ -51,7 +51,7 @@ type DeleteMessageCampaignRequest struct {
 	// cams-x**
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The Page ID of Messenger.
+	// The Messenger Page ID.
 	//
 	// This parameter is required.
 	//

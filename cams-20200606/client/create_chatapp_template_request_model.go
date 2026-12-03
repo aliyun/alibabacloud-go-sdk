@@ -38,79 +38,91 @@ type iCreateChatappTemplateRequest interface {
 }
 
 type CreateChatappTemplateRequest struct {
-	// Specifies whether to allow Facebook to automatically change the template category (to improve the template approval rate). This property is valid only when TemplateType is set to WHATSAPP.
-	//
-	// 	Notice: This property has been deprecated. WhatsApp no longer supports this property.</notice>
-	//
-	// example:
-	//
-	// true
-	AllowCategoryChange *bool `json:"AllowCategoryChange,omitempty" xml:"AllowCategoryChange,omitempty"`
-	// WhatsApp template category. Valid values:
-	//
-	// - **UTILITY**: transaction-related.
-	//
-	// - **MARKETING**: marketing.
-	//
-	// - **AUTHENTICATION**: identity verification.
-	//
-	// Viber template category. Valid values:
-	//
-	// - **UTILITY**: transaction-related.
-	//
-	// - **MARKETING**: marketing.
-	//
-	// - **AUTHENTICATION**: identity verification.
-	//
-	// This parameter is required.
-	//
-	// example:
-	//
-	// UTILITY
-	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// Specifies whether to pause template sending when a Utility template is changed to Marketing type. This property is valid only for WhatsApp templates.
+	// Specifies whether to allow Facebook to automatically change the category of the template to improve the approval rate. This parameter is valid only when TemplateType is set to WHATSAPP.
 	//
 	// example:
 	//
 	// false
-	CategoryChangePaused *bool `json:"CategoryChangePaused,omitempty" xml:"CategoryChangePaused,omitempty"`
-	// The list of message template components.
+	AllowCategoryChange *bool `json:"AllowCategoryChange,omitempty" xml:"AllowCategoryChange,omitempty"`
+	// The template category.
 	//
-	// > When Category=AUTHENTICATION, Components cannot contain nodes with Type=HEADER. When Type=BODY or FOOTER, the Text content must be empty.
+	// <details>
+	//
+	// <summary>Valid values for WHATSAPP</summary>
+	//
+	//
+	//
+	// - AUTHENTICATION
+	//
+	// > The body must contain a verificationCode variable.
+	//
+	// - UTILITY
+	//
+	// - MARKETING
+	//
+	// </details>
+	//
+	// <details>
+	//
+	// <summary>Valid values for VIBER</summary>
+	//
+	//
+	//
+	// - AUTHENTICATION
+	//
+	// > The body must contain a pin variable.
+	//
+	// - UTILITY
+	//
+	// - MARKETING
+	//
+	// </details>
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// MARKETING
+	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
+	// Specifies whether to pause sending the template when a utility template is changed to a marketing template.
+	//
+	// example:
+	//
+	// true
+	CategoryChangePaused *bool `json:"CategoryChangePaused,omitempty" xml:"CategoryChangePaused,omitempty"`
+	// The template content.
 	//
 	// This parameter is required.
 	Components []*CreateChatappTemplateRequestComponents `json:"Components,omitempty" xml:"Components,omitempty" type:"Repeated"`
-	// The SpaceId of the ISV sub-customer or the direct customer instance ID.
+	// The SpaceId of the ISV sub-customer or the instance ID of the direct customer.
 	//
 	// example:
 	//
-	// 293483938849493
+	// cams-jd***
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	// Deprecated
 	//
-	// The ISV customer WabaId.
-	//
-	// > Deprecated parameter. Use CustSpaceId instead.
+	// The WabaId of the ISV customer. This parameter will be deprecated. Use CustSpaceId instead.
 	//
 	// example:
 	//
-	// 65921621816****
+	// 9393***
 	CustWabaId *string `json:"CustWabaId,omitempty" xml:"CustWabaId,omitempty"`
-	// The example for creating the template.
+	// The variables in key-value format.
 	//
 	// example:
 	//
-	// hello_whatsapp
+	// {}
 	Example map[string]*string `json:"Example,omitempty" xml:"Example,omitempty"`
 	// Deprecated
 	//
-	// The ISV verification code, used to verify whether the sub-account is authorized by the ISV.
+	// The ISV verification code used to verify whether the RAM user is authorized by the ISV.
 	//
 	// example:
 	//
-	// skdi3kksloslikdkkdk
+	// idk***
 	IsvCode *string `json:"IsvCode,omitempty" xml:"IsvCode,omitempty"`
-	// The template language. For detailed language codes, see [Language codes](https://help.aliyun.com/document_detail/463420.html).
+	// The language.
 	//
 	// This parameter is required.
 	//
@@ -118,15 +130,19 @@ type CreateChatappTemplateRequest struct {
 	//
 	// en
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The time-to-live (TTL) for template messages in WhatsApp.
+	// The validity period of the template message sent in WhatsApp.
 	//
-	// - AUTHENTICATION: valid values range from 30 to 900.
+	// > Valid values:
 	//
-	// - UTILITY: valid values range from 30 to 43200.
+	// > - AUTHENTICATION: 30 to 900
+	//
+	// > - UTILITY: 30 to 43200
+	//
+	// > - MARKETING: 43200 to 2592000
 	//
 	// example:
 	//
-	// 120
+	// 62
 	MessageSendTtlSeconds *int32 `json:"MessageSendTtlSeconds,omitempty" xml:"MessageSendTtlSeconds,omitempty"`
 	// The template name.
 	//
@@ -134,7 +150,7 @@ type CreateChatappTemplateRequest struct {
 	//
 	// example:
 	//
-	// hello_whatsapp
+	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// productSetId
 	//
@@ -142,11 +158,7 @@ type CreateChatappTemplateRequest struct {
 	//
 	// 9928**
 	ProductSetId *string `json:"ProductSetId,omitempty" xml:"ProductSetId,omitempty"`
-	// The templatetype. Valid values:
-	//
-	// - **WHATSAPP**
-	//
-	// - **VIBER**
+	// The templatetype.
 	//
 	// This parameter is required.
 	//
@@ -295,79 +307,57 @@ func (s *CreateChatappTemplateRequest) Validate() error {
 }
 
 type CreateChatappTemplateRequestComponents struct {
-	// Valid for WhatsApp templates when Category is AUTHENTICATION and Component Type is Body. Displays a prompt above the Body advising not to share the verification code with others.
+	// Specifies whether to display a warning message above the body advising users not to share their verification code with others. This parameter is valid only for WhatsApp templates where the category is Authentication and the component type is Body.
 	//
 	// example:
 	//
-	// true
+	// false
 	AddSecretRecommendation *bool `json:"AddSecretRecommendation,omitempty" xml:"AddSecretRecommendation,omitempty"`
-	// The button list. Applicable only to **BUTTONS*	- components.
-	//
-	// > WhatsApp button quantity rules:
-	//
-	// > - For WhatsApp templates with Category MARKETING/UTILITY, a maximum of 10 buttons are allowed.
-	//
-	// > - Only 1 PHONE_NUMBER button is allowed.
-	//
-	// > - A maximum of 2 URL buttons are allowed.
-	//
-	// > - QUICK_REPLY buttons cannot appear in mixed order with PHONE_NUMBER/URL buttons.
-	//
-	// > Viber button quantity rules:
-	//
-	// > - Only URL type is supported, and only one button is allowed.
-	//
-	// > - When the HEADER contains a VIDEO, the button type is URL, but you cannot set a URL address.
+	// The buttons.
 	Buttons []*CreateChatappTemplateRequestComponentsButtons `json:"Buttons,omitempty" xml:"Buttons,omitempty" type:"Repeated"`
-	// The description of the file.
+	// The caption. You can add a caption when the type is Header and the format is IMAGE, DOCUMENT, or VIDEO.
 	//
 	// example:
 	//
 	// This is a video
 	Caption *string `json:"Caption,omitempty" xml:"Caption,omitempty"`
-	// The Carousel template card list.
+	// The list of cards in the carousel template.
+	//
+	// example:
+	//
+	// []
 	Cards []*CreateChatappTemplateRequestComponentsCards `json:"Cards,omitempty" xml:"Cards,omitempty" type:"Repeated"`
-	// The validity period (in minutes) of the verification code for WhatsApp AUTHENTICATION templates. Valid only for WhatsApp messages when Category is AUTHENTICATION and Component Type is Footer (displayed in the Footer position).
+	// The validity period of the verification code in minutes for WhatsApp authentication templates. This parameter is valid only for WhatsApp messages where the category is Authentication and the component type is Footer. This information is displayed in the footer.
 	//
 	// example:
 	//
 	// 5
 	CodeExpirationMinutes *int32 `json:"CodeExpirationMinutes,omitempty" xml:"CodeExpirationMinutes,omitempty"`
-	// The duration (in seconds) of Viber video messages. Valid values: 0 to 600.
+	// The duration of the Viber video message. Valid values: 0 to 600.
 	//
 	// example:
 	//
 	// 120
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The name of the file.
+	// The file name. You can specify a file name when the type is Header and the format is DOCUMENT.
 	//
 	// example:
 	//
-	// Express delivery video
+	// name.txt
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file type for Viber file messages.
+	// The file type of the Viber file message.
 	//
 	// example:
 	//
 	// docx
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The media resource type.
-	//
-	// - **TEXT**: text
-	//
-	//
-	//
-	// - **IMAGE**: image
-	//
-	// - **DOCUMENT**: document
-	//
-	// - **VIDEO**: video
+	// The format. Valid values: TEXT, IMAGE, DOCUMENT, and VIDEO.
 	//
 	// example:
 	//
-	// TEXT
+	// IMAGE
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// Specifies whether the coupon code has an expiration time. This parameter is used when type = LIMITED_TIME_OFFER.
+	// Specifies whether the limited-time offer (LTO) template has an expiration time.
 	//
 	// example:
 	//
@@ -375,51 +365,31 @@ type CreateChatappTemplateRequestComponents struct {
 	HasExpiration *bool `json:"HasExpiration,omitempty" xml:"HasExpiration,omitempty"`
 	// The text of the message to be sent.
 	//
-	// > For WHATSAPP type, this property value is empty when Category=AUTHENTICATION.
-	//
 	// example:
 	//
-	// hello whatsapp
+	// body
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 	// The thumbnail for Viber video messages.
 	//
 	// example:
 	//
-	// https://cdn.multiplymall.mobiapp.cloud/yunmall/B-LM-LMALL202207130001/20220730/d712a057-a6af-4513-bbe6-7ee57ea60983.png?x-oss-process=image/resize,w_100
+	// https://img.png
 	ThumbUrl *string `json:"ThumbUrl,omitempty" xml:"ThumbUrl,omitempty"`
-	// The component type. Valid values:
+	// The component type.
 	//
-	// - **BODY**
-	//
-	// - **HEADER**
-	//
-	// - **FOOTER**
-	//
-	//  - **BUTTONS**
-	//
-	// - **CAROUSEL**
-	//
-	// - **LIMITED_TIME_OFFER**
-	//
-	// > - For WhatsApp templates, the **BODY*	- component cannot exceed 1024 characters. The **HEADER*	- and **FOOTER*	- components cannot exceed 60 characters.
-	//
-	// > - For Viber templates, the **FOOTER**, **CAROUSEL**, and **LIMITED_TIME_OFFER*	- types are invalid.
-	//
-	// > - For Viber templates, images, videos, and files are placed in the **HEADER*	- (the device displays images below the text). Text is placed in the **BODY**.
+	// Valid values: BODY, HEADER, FOOTER, and BUTTONS.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// BODY
+	// HEADER
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The media resource path.
-	//
-	// > For Viber type, the recommended image size is 800 px × 800 px.
+	// The media path.
 	//
 	// example:
 	//
-	// https://image.developer.aliyundoc.com
+	// https://img.png
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 
@@ -580,113 +550,89 @@ func (s *CreateChatappTemplateRequestComponents) Validate() error {
 }
 
 type CreateChatappTemplateRequestComponentsButtons struct {
-	// Required for WhatsApp templates when Category is AUTHENTICATION and Button Type is ONE_TAP/ZERO_TAP. The button text for the WhatsApp Autofill operation.
+	// The button text for the WhatsApp autofill operation. This parameter is required for WhatsApp templates where the category is Authentication and the button type is ONE_TAP.
 	//
 	// example:
 	//
 	// Autofill
 	AutofillText *string `json:"AutofillText,omitempty" xml:"AutofillText,omitempty"`
-	// The coupon code value. Only letters and numbers are supported. You can pass in a variable such as $(couponCode) and provide the actual coupon code when sending.
+	// The coupon code.
 	//
 	// example:
 	//
-	// 120293
+	// 23838jdjdj
 	CouponCode *string `json:"CouponCode,omitempty" xml:"CouponCode,omitempty"`
-	// The Flow data event type. Valid values:
-	//
-	// - DATA_EXCHANGE: data exchange.
-	//
-	// - NAVIGATE: navigation.
+	// The flow data event type. Valid values: NAVIGATE and DATA_EXCHANGE.
 	//
 	// example:
 	//
 	// NAVIGATE
 	FlowAction *string `json:"FlowAction,omitempty" xml:"FlowAction,omitempty"`
-	// Flow ID。
+	// Flow id
 	//
 	// example:
 	//
-	// 479884093605****
+	// 28383872***
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// Valid for WhatsApp templates when Category is Marketing and Button type is QUICK_REPLY. Indicates the button is a marketing opt-out button. If the customer clicks this button and send control is configured on ChatApp, subsequent Marketing messages will not be sent to the customer.
+	// Specifies whether the button is a marketing opt-out button. If a customer clicks this button and send control operations are configured on the Chat App Message Service platform, subsequent marketing messages are not sent to the customer. This parameter is valid only for WhatsApp templates where the category is Marketing and the button type is QUICK_REPLY.
 	//
 	// example:
 	//
-	// false
+	// true
 	IsOptOut *bool `json:"IsOptOut,omitempty" xml:"IsOptOut,omitempty"`
-	// The navigate screen. Required when FlowAction=NAVIGATE.
+	// The navigation screen. This parameter is required when FlowAction is set to NAVIGATE.
 	//
 	// example:
 	//
-	// DETAILS
+	// SIGN_UP
 	NavigateScreen *string `json:"NavigateScreen,omitempty" xml:"NavigateScreen,omitempty"`
-	// Use the properties under SupportedApps instead.
+	// The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
 	//
 	// example:
 	//
-	// com.demo
+	// com.aliyun.pack.***
 	PackageName *string `json:"PackageName,omitempty" xml:"PackageName,omitempty"`
-	// The phone number. Valid only when the button type is **PHONE_NUMBER**.
+	// The phone number.
 	//
 	// example:
 	//
-	// +861368897****
+	// 8613800**
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// Use the properties under SupportedApps instead.
+	// The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
 	//
 	// example:
 	//
-	// wi299382
+	// 293882
 	SignatureHash *string `json:"SignatureHash,omitempty" xml:"SignatureHash,omitempty"`
-	// The list of supported applications.
+	// The applications supported by the ONE_TAP or ZERO_TAP verification code.
 	SupportedApps []*CreateChatappTemplateRequestComponentsButtonsSupportedApps `json:"SupportedApps,omitempty" xml:"SupportedApps,omitempty" type:"Repeated"`
-	// The display name of the button.
+	// The text of the message to be sent.
 	//
 	// example:
 	//
-	// Call Me
+	// CTA
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The button type.
+	// The validity period.
 	//
-	// - **PHONE_NUMBER**: dial phone button
+	// example:
 	//
-	// - **URL**: web button
-	//
-	// - **QUICK_REPLY**: quick reply button
-	//
-	// - **COPY_CODE**: copy verification code or coupon code
-	//
-	// - **ONE_TAP**: autofill button for AUTHENTICATION templates
-	//
-	// - **ZERO_TAP**: autofill button for AUTHENTICATION templates
-	//
-	// - **MPM**: multi-product catalog
-	//
-	// - **CATALOG**: catalog
-	//
-	// - **FLOW**: open WhatsApp flow
-	//
-	// > - For WhatsApp templates with Category AUTHENTICATION, only one button is allowed, and the type can only be COPY_CODE/ONE_TAP. When COPY_CODE is selected, Text is required. When ONE_TAP is selected, Text (displayed when the target application is not installed on the device, representing the copy verification code button name), SignatureHash, PackageName, and AutofillText are required.
-	//
-	// > - Viber templates allow only one Button, and it must be URL type.
+	// 10800
+	TtlMinutes *int64 `json:"TtlMinutes,omitempty" xml:"TtlMinutes,omitempty"`
+	// The button type. Valid values: PHONE_NUMBER, URL, and QUICK_REPLY.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// PHONE_NUMBER
+	// URL
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The URL to visit when the link button is clicked.
+	// The URL to be accessed when the button is clicked.
 	//
 	// example:
 	//
-	// https://example.com
+	// https://aliyun.com
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The URL type.
-	//
-	// - **static**: static
-	//
-	// - **dynamic**: dynamic
+	// The URL type. Valid values: static and dynamic.
 	//
 	// example:
 	//
@@ -744,6 +690,10 @@ func (s *CreateChatappTemplateRequestComponentsButtons) GetSupportedApps() []*Cr
 
 func (s *CreateChatappTemplateRequestComponentsButtons) GetText() *string {
 	return s.Text
+}
+
+func (s *CreateChatappTemplateRequestComponentsButtons) GetTtlMinutes() *int64 {
+	return s.TtlMinutes
 }
 
 func (s *CreateChatappTemplateRequestComponentsButtons) GetType() *string {
@@ -813,6 +763,11 @@ func (s *CreateChatappTemplateRequestComponentsButtons) SetText(v string) *Creat
 	return s
 }
 
+func (s *CreateChatappTemplateRequestComponentsButtons) SetTtlMinutes(v int64) *CreateChatappTemplateRequestComponentsButtons {
+	s.TtlMinutes = &v
+	return s
+}
+
 func (s *CreateChatappTemplateRequestComponentsButtons) SetType(v string) *CreateChatappTemplateRequestComponentsButtons {
 	s.Type = &v
 	return s
@@ -842,17 +797,17 @@ func (s *CreateChatappTemplateRequestComponentsButtons) Validate() error {
 }
 
 type CreateChatappTemplateRequestComponentsButtonsSupportedApps struct {
-	// Required for WhatsApp templates when Category is AUTHENTICATION and Button Type is ONE_TAP/ZERO_TAP. The package name of the application invoked by WhatsApp.
+	// The package name of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
 	//
 	// example:
 	//
-	// com.kuaidian.waimaistaff
+	// com.aliyun.pack.***
 	PackageName *string `json:"PackageName,omitempty" xml:"PackageName,omitempty"`
-	// Required for WhatsApp templates when Category is AUTHENTICATION and Button Type is ONE_TAP/ZERO_TAP. The signature hash value for the application invoked by WhatsApp.
+	// The signature hash value of the application invoked by WhatsApp. This parameter is valid for WhatsApp templates where the category is Authentication and the button type is ONE_TAP or ZERO_TAP.
 	//
 	// example:
 	//
-	// ieid83kdiek
+	// 293882
 	SignatureHash *string `json:"SignatureHash,omitempty" xml:"SignatureHash,omitempty"`
 }
 
@@ -887,7 +842,7 @@ func (s *CreateChatappTemplateRequestComponentsButtonsSupportedApps) Validate() 
 }
 
 type CreateChatappTemplateRequestComponentsCards struct {
-	// The list of components in the Carousel card.
+	// The list of components in the carousel card.
 	CardComponents []*CreateChatappTemplateRequestComponentsCardsCardComponents `json:"CardComponents,omitempty" xml:"CardComponents,omitempty" type:"Repeated"`
 }
 
@@ -922,31 +877,21 @@ func (s *CreateChatappTemplateRequestComponentsCards) Validate() error {
 }
 
 type CreateChatappTemplateRequestComponentsCardsCardComponents struct {
-	// The button list. Applicable only to BUTTONS components. Each Carousel card can have a maximum of two buttons.
+	// The buttons in the carousel card. The button type, name, and order must be consistent across all cards. Each card can have a maximum of two buttons.
 	Buttons []*CreateChatappTemplateRequestComponentsCardsCardComponentsButtons `json:"Buttons,omitempty" xml:"Buttons,omitempty" type:"Repeated"`
-	// The media resource type. Valid when Type = HEADER.
-	//
-	// - **IMAGE**: image
-	//
-	// - **VIDEO**: video
+	// The header format in the carousel template. Only IMAGE and VIDEO are supported. The header format must be consistent across all cards. Valid values: IMAGE and VIDEO.
 	//
 	// example:
 	//
 	// IMAGE
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The BODY content in the Carousel card.
+	// The body text in the carousel card.
 	//
 	// example:
 	//
-	// Who is the very powerful team
+	// text
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The component type. Valid values:
-	//
-	// - **BODY**
-	//
-	// - **HEADER**
-	//
-	// - **BUTTONS**
+	// The component type. Valid values: BODY, HEADER, and BUTTONS.
 	//
 	// This parameter is required.
 	//
@@ -954,11 +899,11 @@ type CreateChatappTemplateRequestComponentsCardsCardComponents struct {
 	//
 	// BODY
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The material path.
+	// The URL of the image or video in the header.
 	//
 	// example:
 	//
-	// https://alibaba.com/img.png
+	// https://aliyun.com
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 
@@ -1033,39 +978,29 @@ type CreateChatappTemplateRequestComponentsCardsCardComponentsButtons struct {
 	//
 	// example:
 	//
-	// +86138007****
+	// 8613800**
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
 	// The button text.
 	//
 	// example:
 	//
-	// Call me
+	// CTA
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The button type.
-	//
-	// - **PHONE_NUMBER**: dial phone button
-	//
-	// - **URL**: web button
-	//
-	// - **QUICK_REPLY**: quick reply button
+	// The button type in the carousel template. Valid values: URL, PHONE_NUMBER, and QUICK_REPLY.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// PHONE_NUMBER
+	// URL
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The URL that is accessed when the button is clicked.
+	// The URL to be accessed when the button is clicked.
 	//
 	// example:
 	//
-	// https://alibaba.com/xx
+	// https://aliyun.com
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The URL type.
-	//
-	// - **static**: Static.
-	//
-	// - **dynamic**: Dynamic.
+	// The URL type. Valid values: static and dynamic.
 	//
 	// example:
 	//

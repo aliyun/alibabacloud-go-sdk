@@ -34,7 +34,7 @@ type iListChatGroupShrinkRequest interface {
 }
 
 type ListChatGroupShrinkRequest struct {
-	// The business phone number.
+	// The business number.
 	//
 	// This parameter is required.
 	//
@@ -44,13 +44,13 @@ type ListChatGroupShrinkRequest struct {
 	BusinessNumber *string `json:"BusinessNumber,omitempty" xml:"BusinessNumber,omitempty"`
 	// The channel type. Valid values: **WHATSAPP**.
 	//
-	// > Only the WhatsApp channel type is supported.
+	// > Currently, only messages of the WhatsApp channel type are supported.
 	//
 	// example:
 	//
 	// WHATSAPP
 	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// The SpaceId or instance ID of the ISV sub-customer. This is the channel ID, which can be viewed on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
+	// The space ID or instance ID of the ISV sub-customer, which is the channel ID. You can view the channel ID on the [Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement) page.
 	//
 	// This parameter is required.
 	//
@@ -66,17 +66,17 @@ type ListChatGroupShrinkRequest struct {
 	GroupLink *string `json:"GroupLink,omitempty" xml:"GroupLink,omitempty"`
 	// The group status. Valid values:
 	//
-	// - ACTIVE: In use.
+	// - ACTIVE: The group is in use.
 	//
-	// - INACTIVE: Not activated.
+	// - INACTIVE: The group is inactive.
 	//
-	// - SUSPENDED: Suspended.
+	// - SUSPENDED: The group is suspended.
 	//
-	// - CREATING: Being created.
+	// - CREATING: The group is being created.
 	//
-	// - DELETING: Being deleted.
+	// - DELETING: The group is being deleted.
 	//
-	// - UPDATING: Being updated.
+	// - UPDATING: The group is being updated.
 	//
 	// example:
 	//

@@ -30,21 +30,21 @@ type iUpdateInstanceRequest interface {
 }
 
 type UpdateInstanceRequest struct {
-	// The contact email address.
+	// The email address of the contact.
 	//
 	// example:
 	//
 	// 123@alibaba.com
 	ContactMail *string `json:"ContactMail,omitempty" xml:"ContactMail,omitempty"`
-	// The country code.
+	// The country code ID.
 	//
-	// > For a list of country codes, see [Country Codes](https://help.aliyun.com/document_detail/608210.html).
+	// > For detailed country codes, refer to [Country codes](https://help.aliyun.com/document_detail/608210.html).
 	//
 	// example:
 	//
 	// 1
 	CountryId *string `json:"CountryId,omitempty" xml:"CountryId,omitempty"`
-	// The Facebook Business Manager ID.
+	// fb bmId
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type UpdateInstanceRequest struct {
 	//
 	// ins
 	InstanceDescription *string `json:"InstanceDescription,omitempty" xml:"InstanceDescription,omitempty"`
-	// The ID of the instance.
+	// The instance ID, which uniquely identifies the instance.
 	//
 	// This parameter is required.
 	//
@@ -72,19 +72,19 @@ type UpdateInstanceRequest struct {
 	//
 	// viber_ins
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// Specifies whether to enable automatic audit confirmation.
+	// Specifies whether to automatically confirm.
 	//
 	// example:
 	//
 	// Y
 	IsConfirmAudit *string `json:"IsConfirmAudit,omitempty" xml:"IsConfirmAudit,omitempty"`
-	// The URL of the Independent Software Vendor (ISV) agreement file.
+	// The ISV/client agreement file name.
 	//
 	// example:
 	//
 	// https://aa.com/a.pdf
 	IsvTerms *string `json:"IsvTerms,omitempty" xml:"IsvTerms,omitempty"`
-	// The company address.
+	// The enterprise address.
 	//
 	// example:
 	//

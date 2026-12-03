@@ -24,7 +24,7 @@ type iDeleteContactsByIdsResponseBody interface {
 }
 
 type DeleteContactsByIdsResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -34,13 +34,13 @@ type DeleteContactsByIdsResponseBody struct {
 	//
 	// example:
 	//
-	// 示例值
+	// Example value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The error message.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value example value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The returned result.
 	//
@@ -52,9 +52,9 @@ type DeleteContactsByIdsResponseBody struct {
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Example value example value
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Specifies whether the call was successful. Valid values:
 	//
 	// - **true**: The call was successful.
 	//

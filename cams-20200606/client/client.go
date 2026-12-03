@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,10 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("regional")
-	client.EndpointMap = map[string]*string{
-		"ap-southeast-1": dara.String("cams.ap-southeast-1.aliyuncs.com"),
+	client.ProductId = dara.String("cams")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
 	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -61,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Submits a request to change the destination, resume, or pause.
+// Applies for a destination change, resumption, or suspension.
 //
 // @param tmpReq - AddAddressRecoverSuspendRequest
 //
@@ -131,7 +136,7 @@ func (client *Client) AddAddressRecoverSuspendWithOptions(tmpReq *AddAddressReco
 
 // Summary:
 //
-// Submits a request to change the destination, resume, or pause.
+// Applies for a destination change, resumption, or suspension.
 //
 // @param request - AddAddressRecoverSuspendRequest
 //
@@ -149,7 +154,7 @@ func (client *Client) AddAddressRecoverSuspend(request *AddAddressRecoverSuspend
 
 // Summary:
 //
-// Signs up for a Viber account.
+// Registers a Viber account and opens an account.
 //
 // @param tmpReq - AddAuditViberOpenRequest
 //
@@ -219,7 +224,7 @@ func (client *Client) AddAuditViberOpenWithOptions(tmpReq *AddAuditViberOpenRequ
 
 // Summary:
 //
-// Signs up for a Viber account.
+// Registers a Viber account and opens an account.
 //
 // @param request - AddAuditViberOpenRequest
 //
@@ -241,15 +246,15 @@ func (client *Client) AddAuditViberOpen(request *AddAuditViberOpenRequest) (_res
 //
 // Description:
 //
-//	Notice:
+// <notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice>
 //
-// Creating IM groups via the API is a feature in closed beta testing by Meta. Please contact your account manager to be added to the allowlist.
+// - You can obtain your OBA information from the [Meta official documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups).
 //
-// - You can only create an IM group by calling this API.
+// - You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.
 //
-// - After creating an IM group, you can call the [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) API to generate an invite link.
+// - After the group is created, you can call the [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operation to add an invitation link and invite members to join the IM group.
 //
-// - For the WhatsApp channel type, an IM group is limited to eight members.
+// - For a group whose channel type is WhatsApp, the maximum number of members is 8.
 //
 // @param request - AddChatGroupRequest
 //
@@ -329,15 +334,15 @@ func (client *Client) AddChatGroupWithOptions(request *AddChatGroupRequest, runt
 //
 // Description:
 //
-//	Notice:
+// <notice>The feature to create an IM group by calling API operations is available only to customers with an official Meta business account (OBA).</notice>
 //
-// Creating IM groups via the API is a feature in closed beta testing by Meta. Please contact your account manager to be added to the allowlist.
+// - You can obtain your OBA information from the [Meta official documentation](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups).
 //
-// - You can only create an IM group by calling this API.
+// - You can call this operation to create an IM group. Currently, you can create an IM group only by calling API operations.
 //
-// - After creating an IM group, you can call the [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) API to generate an invite link.
+// - After the group is created, you can call the [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operation to add an invitation link and invite members to join the IM group.
 //
-// - For the WhatsApp channel type, an IM group is limited to eight members.
+// - For a group whose channel type is WhatsApp, the maximum number of members is 8.
 //
 // @param request - AddChatGroupRequest
 //
@@ -355,21 +360,21 @@ func (client *Client) AddChatGroup(request *AddChatGroupRequest) (_result *AddCh
 
 // Summary:
 //
-// Adds an invite link for an IM group.
+// Creates an IM group invitation link.
 //
 // Description:
 //
-//	Notice: Adding IM group invite links through the API is a Meta beta feature. Contact your account manager to apply for access.
+// <notice>The feature of adding an IM group invitation link through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that you have a successfully created IM group.
+// - Before calling this API operation, make sure that you have created an IM group.
 //
-// - If you do not have a successfully created IM group, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
+// - If you do not have an IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) API operation to create one.
 //
-// - After you call this operation to add an IM group invite link, you can use the link to invite members to join the IM group.
+// - After you call this API operation to generate an IM group invitation link, you can use the link to invite members to the IM group.
 //
-// - Currently, members can join an IM group only through an invite link.
+// - Currently, members can only join an IM group by using an invitation link.
 //
-// - The maximum number of members in a WhatsApp group is 8.
+// - The maximum number of members in a group with the WhatsApp channel type is 8.
 //
 // @param request - AddChatGroupInviteLinkRequest
 //
@@ -437,21 +442,21 @@ func (client *Client) AddChatGroupInviteLinkWithOptions(request *AddChatGroupInv
 
 // Summary:
 //
-// Adds an invite link for an IM group.
+// Creates an IM group invitation link.
 //
 // Description:
 //
-//	Notice: Adding IM group invite links through the API is a Meta beta feature. Contact your account manager to apply for access.
+// <notice>The feature of adding an IM group invitation link through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that you have a successfully created IM group.
+// - Before calling this API operation, make sure that you have created an IM group.
 //
-// - If you do not have a successfully created IM group, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
+// - If you do not have an IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) API operation to create one.
 //
-// - After you call this operation to add an IM group invite link, you can use the link to invite members to join the IM group.
+// - After you call this API operation to generate an IM group invitation link, you can use the link to invite members to the IM group.
 //
-// - Currently, members can join an IM group only through an invite link.
+// - Currently, members can only join an IM group by using an invitation link.
 //
-// - The maximum number of members in a WhatsApp group is 8.
+// - The maximum number of members in a group with the WhatsApp channel type is 8.
 //
 // @param request - AddChatGroupInviteLinkRequest
 //
@@ -469,11 +474,11 @@ func (client *Client) AddChatGroupInviteLink(request *AddChatGroupInviteLinkRequ
 
 // Summary:
 //
-// Adds a phone number to a WABA.
+// Adds a phone number to WABA.
 //
 // Description:
 //
-// The China site (Chinese mainland) QPS limit for a single user on this API is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The QPS limit per user for this API operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation as needed.
 //
 // @param request - AddChatappPhoneNumberRequest
 //
@@ -545,11 +550,11 @@ func (client *Client) AddChatappPhoneNumberWithOptions(request *AddChatappPhoneN
 
 // Summary:
 //
-// Adds a phone number to a WABA.
+// Adds a phone number to WABA.
 //
 // Description:
 //
-// The China site (Chinese mainland) QPS limit for a single user on this API is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The QPS limit per user for this API operation is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation as needed.
 //
 // @param request - AddChatappPhoneNumberRequest
 //
@@ -683,11 +688,11 @@ func (client *Client) AddContacts(request *AddContactsRequest) (_result *AddCont
 
 // Summary:
 //
-// Adds users to a custom audience.
+// Adds a custom audience.
 //
 // Description:
 //
-// After users are submitted to a custom audience, Meta matches them. If fewer than 100 users are matched, Meta discards the data. This prevents phone numbers from being linked directly to user tokens. Each API call supports up to 10,000 user records.
+// After the users in the added custom audience are submitted to Meta, Meta discards the matching data if the number of successfully matched users is less than 100. This prevents the submitted phone numbers from being compared with tokens to establish direct relationships. You can pass up to 10,000 user data records at a time in a single request.
 //
 // @param tmpReq - AddCustomAudienceUserRequest
 //
@@ -773,11 +778,11 @@ func (client *Client) AddCustomAudienceUserWithOptions(tmpReq *AddCustomAudience
 
 // Summary:
 //
-// Adds users to a custom audience.
+// Adds a custom audience.
 //
 // Description:
 //
-// After users are submitted to a custom audience, Meta matches them. If fewer than 100 users are matched, Meta discards the data. This prevents phone numbers from being linked directly to user tokens. Each API call supports up to 10,000 user records.
+// After the users in the added custom audience are submitted to Meta, Meta discards the matching data if the number of successfully matched users is less than 100. This prevents the submitted phone numbers from being compared with tokens to establish direct relationships. You can pass up to 10,000 user data records at a time in a single request.
 //
 // @param request - AddCustomAudienceUserRequest
 //
@@ -907,7 +912,7 @@ func (client *Client) AddGroup(request *AddGroupRequest) (_result *AddGroupRespo
 
 // Summary:
 //
-// Creates a campaign.
+// Creates a marketing campaign.
 //
 // @param tmpReq - AddMarketingFlowRequest
 //
@@ -1021,7 +1026,7 @@ func (client *Client) AddMarketingFlowWithOptions(tmpReq *AddMarketingFlowReques
 
 // Summary:
 //
-// Creates a campaign.
+// Creates a marketing campaign.
 //
 // @param request - AddMarketingFlowRequest
 //
@@ -1039,7 +1044,7 @@ func (client *Client) AddMarketingFlow(request *AddMarketingFlowRequest) (_resul
 
 // Summary:
 //
-// Archives a Chat App Message Service template. Currently, only WhatsApp templates support archiving.
+// Archives Chat App templates. Currently, only WhatsApp templates support archiving.
 //
 // @param tmpReq - ArchiveChatappTemplateRequest
 //
@@ -1101,7 +1106,7 @@ func (client *Client) ArchiveChatappTemplateWithOptions(tmpReq *ArchiveChatappTe
 
 // Summary:
 //
-// Archives a Chat App Message Service template. Currently, only WhatsApp templates support archiving.
+// Archives Chat App templates. Currently, only WhatsApp templates support archiving.
 //
 // @param request - ArchiveChatappTemplateRequest
 //
@@ -1207,7 +1212,7 @@ func (client *Client) BindDmAccount(request *BindDmAccountRequest) (_result *Bin
 
 // Summary:
 //
-// Associates a page with an instance.
+// Binds a page to an instance.
 //
 // @param request - BindInstagramPageRequest
 //
@@ -1271,7 +1276,7 @@ func (client *Client) BindInstagramPageWithOptions(request *BindInstagramPageReq
 
 // Summary:
 //
-// Associates a page with an instance.
+// Binds a page to an instance.
 //
 // @param request - BindInstagramPageRequest
 //
@@ -1289,7 +1294,7 @@ func (client *Client) BindInstagramPage(request *BindInstagramPageRequest) (_res
 
 // Summary:
 //
-// Binds the selected pageId.
+// Binds the selected page ID.
 //
 // @param request - BindMessengerPageRequest
 //
@@ -1353,7 +1358,7 @@ func (client *Client) BindMessengerPageWithOptions(request *BindMessengerPageReq
 
 // Summary:
 //
-// Binds the selected pageId.
+// Binds the selected page ID.
 //
 // @param request - BindMessengerPageRequest
 //
@@ -1371,7 +1376,7 @@ func (client *Client) BindMessengerPage(request *BindMessengerPageRequest) (_res
 
 // Summary:
 //
-// Moves a resource to a different resource group.
+// Transfers resources to another resource group.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -1423,7 +1428,7 @@ func (client *Client) ChangeResourceGroupWithOptions(request *ChangeResourceGrou
 
 // Summary:
 //
-// Moves a resource to a different resource group.
+// Transfers resources to another resource group.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -1441,11 +1446,11 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// Binds a WhatsApp Business Account (WABA) through the northbound interface.
+// Binds a WABA to the northbound interface.
 //
 // Description:
 //
-// The per-user QPS limit for this API is 10 calls per second. If this limit is exceeded, API calls will be throttled, which may affect your business. Call this operation at a reasonable frequency.
+// The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - ChatappBindWabaRequest
 //
@@ -1460,6 +1465,10 @@ func (client *Client) ChatappBindWabaWithOptions(request *ChatappBindWabaRequest
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.Currency) {
+		query["Currency"] = request.Currency
+	}
+
 	if !dara.IsNil(request.OwnerId) {
 		query["OwnerId"] = request.OwnerId
 	}
@@ -1501,11 +1510,11 @@ func (client *Client) ChatappBindWabaWithOptions(request *ChatappBindWabaRequest
 
 // Summary:
 //
-// Binds a WhatsApp Business Account (WABA) through the northbound interface.
+// Binds a WABA to the northbound interface.
 //
 // Description:
 //
-// The per-user QPS limit for this API is 10 calls per second. If this limit is exceeded, API calls will be throttled, which may affect your business. Call this operation at a reasonable frequency.
+// The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - ChatappBindWabaRequest
 //
@@ -1527,7 +1536,7 @@ func (client *Client) ChatappBindWaba(request *ChatappBindWabaRequest) (_result 
 //
 // Description:
 //
-// The queries per second (QPS) limit for this operation is 10 calls per second per user. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - ChatappMigrationRegisterRequest
 //
@@ -1591,7 +1600,7 @@ func (client *Client) ChatappMigrationRegisterWithOptions(request *ChatappMigrat
 //
 // Description:
 //
-// The queries per second (QPS) limit for this operation is 10 calls per second per user. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - ChatappMigrationRegisterRequest
 //
@@ -1699,11 +1708,11 @@ func (client *Client) ChatappMigrationVerified(request *ChatappMigrationVerified
 
 // Summary:
 //
-// Deregisters a phone number from WABA.
+// Unregisters a phone number from WABA.
 //
 // Description:
 //
-// The China Mainland site (Chinese) QPS limit for a single user for this API is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Manage your calls appropriately.
+// The queries per second (QPS) limit per user for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - ChatappPhoneNumberDeregisterRequest
 //
@@ -1763,11 +1772,11 @@ func (client *Client) ChatappPhoneNumberDeregisterWithOptions(request *ChatappPh
 
 // Summary:
 //
-// Deregisters a phone number from WABA.
+// Unregisters a phone number from WABA.
 //
 // Description:
 //
-// The China Mainland site (Chinese) QPS limit for a single user for this API is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Manage your calls appropriately.
+// The queries per second (QPS) limit per user for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - ChatappPhoneNumberDeregisterRequest
 //
@@ -1785,11 +1794,11 @@ func (client *Client) ChatappPhoneNumberDeregister(request *ChatappPhoneNumberDe
 
 // Summary:
 //
-// Registers a phone number through the northbound interface.
+// Registers a phone number.
 //
 // Description:
 //
-// The China Mainland Messaging API has a single-user QPS limit of 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - ChatappPhoneNumberRegisterRequest
 //
@@ -1849,11 +1858,11 @@ func (client *Client) ChatappPhoneNumberRegisterWithOptions(request *ChatappPhon
 
 // Summary:
 //
-// Registers a phone number through the northbound interface.
+// Registers a phone number.
 //
 // Description:
 //
-// The China Mainland Messaging API has a single-user QPS limit of 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - ChatappPhoneNumberRegisterRequest
 //
@@ -1875,7 +1884,7 @@ func (client *Client) ChatappPhoneNumberRegister(request *ChatappPhoneNumberRegi
 //
 // Description:
 //
-// The China-specific QPS limit for this API is 10 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+// The single-user QPS limit for this API operation is 10 requests per second. If you exceed the limit, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - ChatappSyncPhoneNumberRequest
 //
@@ -1935,7 +1944,7 @@ func (client *Client) ChatappSyncPhoneNumberWithOptions(request *ChatappSyncPhon
 //
 // Description:
 //
-// The China-specific QPS limit for this API is 10 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
+// The single-user QPS limit for this API operation is 10 requests per second. If you exceed the limit, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - ChatappSyncPhoneNumberRequest
 //
@@ -1953,11 +1962,11 @@ func (client *Client) ChatappSyncPhoneNumber(request *ChatappSyncPhoneNumberRequ
 
 // Summary:
 //
-// Verifies a verification code and registers through the northbound interface.
+// Verifies the verification code and registers a user through the northbound API.
 //
 // Description:
 //
-// The queries per second (QPS) limit for this API is 10 calls per second per user. If this limit is exceeded, API calls are throttled, which may affect your business. Call this API appropriately.
+// The QPS limit per user is 10 requests per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
 //
 // @param request - ChatappVerifyAndRegisterRequest
 //
@@ -2021,11 +2030,11 @@ func (client *Client) ChatappVerifyAndRegisterWithOptions(request *ChatappVerify
 
 // Summary:
 //
-// Verifies a verification code and registers through the northbound interface.
+// Verifies the verification code and registers a user through the northbound API.
 //
 // Description:
 //
-// The queries per second (QPS) limit for this API is 10 calls per second per user. If this limit is exceeded, API calls are throttled, which may affect your business. Call this API appropriately.
+// The QPS limit per user is 10 requests per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
 //
 // @param request - ChatappVerifyAndRegisterRequest
 //
@@ -2217,9 +2226,9 @@ func (client *Client) CopyTemplate(request *CopyTemplateRequest) (_result *CopyT
 //
 // Description:
 //
-// - You can create a flow by calling this operation or manually in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can use this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) interface.
 //
-// - After creating a flow, refer to [Flow editor component description](https://help.aliyun.com/document_detail/2836818.html) to orchestrate the canvas.
+// - After creating a flow, refer to [Flow Editor component description](https://help.aliyun.com/document_detail/2836818.html) for canvas orchestration.
 //
 // @param tmpReq - CreateChatFlowRequest
 //
@@ -2241,6 +2250,10 @@ func (client *Client) CreateChatFlowWithOptions(tmpReq *CreateChatFlowRequest, r
 
 	if !dara.IsNil(tmpReq.LifeCycleExtendData) {
 		request.LifeCycleExtendDataShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LifeCycleExtendData, dara.String("LifeCycleExtendData"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.LifeCycleExtendDataV2) {
+		request.LifeCycleExtendDataV2Shrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LifeCycleExtendDataV2, dara.String("LifeCycleExtendDataV2"), dara.String("json"))
 	}
 
 	query := map[string]interface{}{}
@@ -2266,6 +2279,10 @@ func (client *Client) CreateChatFlowWithOptions(tmpReq *CreateChatFlowRequest, r
 
 	if !dara.IsNil(request.LifeCycleExtendDataShrink) {
 		query["LifeCycleExtendData"] = request.LifeCycleExtendDataShrink
+	}
+
+	if !dara.IsNil(request.LifeCycleExtendDataV2Shrink) {
+		query["LifeCycleExtendDataV2"] = request.LifeCycleExtendDataV2Shrink
 	}
 
 	if !dara.IsNil(request.OwnerId) {
@@ -2317,9 +2334,9 @@ func (client *Client) CreateChatFlowWithOptions(tmpReq *CreateChatFlowRequest, r
 //
 // Description:
 //
-// - You can create a flow by calling this operation or manually in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can use this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) interface.
 //
-// - After creating a flow, refer to [Flow editor component description](https://help.aliyun.com/document_detail/2836818.html) to orchestrate the canvas.
+// - After creating a flow, refer to [Flow Editor component description](https://help.aliyun.com/document_detail/2836818.html) for canvas orchestration.
 //
 // @param request - CreateChatFlowRequest
 //
@@ -2341,11 +2358,11 @@ func (client *Client) CreateChatFlow(request *CreateChatFlowRequest) (_result *C
 //
 // Description:
 //
-// - You can call this operation to create and import a flow, or manually create and import a flow in the [flow orchestration](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+// - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure you have exported flow DSL data.
+// - Before calling this operation, ensure that you have the exported flow DSL data.
 //
-// - If you do not have exported flow DSL data, go to the [flow orchestration](https://chatapp.console.aliyun.com/ChatFlowBuilder) console, click a flow name to open the canvas orchestration page, arrange canvas components, save the flow, and export it as a JSON data file.
+// - If you do not have the exported flow DSL data, click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.
 //
 // @param tmpReq - CreateChatFlowByImportRequest
 //
@@ -2427,11 +2444,11 @@ func (client *Client) CreateChatFlowByImportWithOptions(tmpReq *CreateChatFlowBy
 //
 // Description:
 //
-// - You can call this operation to create and import a flow, or manually create and import a flow in the [flow orchestration](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+// - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure you have exported flow DSL data.
+// - Before calling this operation, ensure that you have the exported flow DSL data.
 //
-// - If you do not have exported flow DSL data, go to the [flow orchestration](https://chatapp.console.aliyun.com/ChatFlowBuilder) console, click a flow name to open the canvas orchestration page, arrange canvas components, save the flow, and export it as a JSON data file.
+// - If you do not have the exported flow DSL data, click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.
 //
 // @param request - CreateChatFlowByImportRequest
 //
@@ -2449,17 +2466,17 @@ func (client *Client) CreateChatFlowByImport(request *CreateChatFlowByImportRequ
 
 // Summary:
 //
-// Creates a flow log setting.
+// Creates chat flow log settings.
 //
 // Description:
 //
-// - To update a flow log setting by using an API, you must first create a flow log setting. After the setting is created, you can call the [ReadChatFlowLogSetting](https://help.aliyun.com/document_detail/2937212.html) operation to view the flow log setting information, and then call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the flow log setting.
+// - To update chat flow log settings by calling API operations, you must first create the log settings. After the log settings are created, you can call the [ReadChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/ReadChatFlowLogSetting) operation to query the log settings, and then call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the log settings.
 //
-// - If you do not need to update the flow log setting by using an API, you can manually update the flow log information in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- > **Log*	- page.
+// - If you do not need to update chat flow log settings by calling API operations, you can manually update the log settings by choosing **Settings*	- > **Log*	- in [**Chat Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that you have a successfully created flow.
+// - Before you call this operation, make sure that a chat flow is created.
 //
-// - If you do not have a successfully created flow, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or call the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation to create a flow.
+// - If no chat flow is created, you can manually create a chat flow in [Chat Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation to create a chat flow.
 //
 // @param request - CreateChatFlowLogSettingRequest
 //
@@ -2515,17 +2532,17 @@ func (client *Client) CreateChatFlowLogSettingWithOptions(request *CreateChatFlo
 
 // Summary:
 //
-// Creates a flow log setting.
+// Creates chat flow log settings.
 //
 // Description:
 //
-// - To update a flow log setting by using an API, you must first create a flow log setting. After the setting is created, you can call the [ReadChatFlowLogSetting](https://help.aliyun.com/document_detail/2937212.html) operation to view the flow log setting information, and then call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the flow log setting.
+// - To update chat flow log settings by calling API operations, you must first create the log settings. After the log settings are created, you can call the [ReadChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/ReadChatFlowLogSetting) operation to query the log settings, and then call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the log settings.
 //
-// - If you do not need to update the flow log setting by using an API, you can manually update the flow log information in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- > **Log*	- page.
+// - If you do not need to update chat flow log settings by calling API operations, you can manually update the log settings by choosing **Settings*	- > **Log*	- in [**Chat Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that you have a successfully created flow.
+// - Before you call this operation, make sure that a chat flow is created.
 //
-// - If you do not have a successfully created flow, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or call the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation to create a flow.
+// - If no chat flow is created, you can manually create a chat flow in [Chat Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation to create a chat flow.
 //
 // @param request - CreateChatFlowLogSettingRequest
 //
@@ -2633,17 +2650,17 @@ func (client *Client) CreateChatappMigrationInitiate(request *CreateChatappMigra
 
 // Summary:
 //
-// Creates a message template. After the template is approved, you can use it to send messages.
+// Creates a message template. Messages can be sent after the template is approved.
 //
 // Description:
 //
 // ### QPS limit
 //
-// The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.
+// The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
 //
 // ### Status changes
 //
-// You can monitor template status and quality changes through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+// You can listen for template status and quality changes by using MNS or HTTP. For more information, see [Message receipts](https://help.aliyun.com/document_detail/421545.html).
 //
 // @param tmpReq - CreateChatappTemplateRequest
 //
@@ -2745,17 +2762,17 @@ func (client *Client) CreateChatappTemplateWithOptions(tmpReq *CreateChatappTemp
 
 // Summary:
 //
-// Creates a message template. After the template is approved, you can use it to send messages.
+// Creates a message template. Messages can be sent after the template is approved.
 //
 // Description:
 //
 // ### QPS limit
 //
-// The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.
+// The QPS limit for a single user calling this API operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
 //
 // ### Status changes
 //
-// You can monitor template status and quality changes through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+// You can listen for template status and quality changes by using MNS or HTTP. For more information, see [Message receipts](https://help.aliyun.com/document_detail/421545.html).
 //
 // @param request - CreateChatappTemplateRequest
 //
@@ -2975,11 +2992,11 @@ func (client *Client) CreateFlow(request *CreateFlowRequest) (_result *CreateFlo
 //
 // Description:
 //
-// - You can call this operation to create a new flow version, or click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to enter the canvas orchestration page and manually copy a new flow version.
+// - You can call this operation to create a new flow version. Alternatively, you can go to the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, click the flow name to go to the canvas orchestration page, and manually copy a new flow version.
 //
-// - Before calling this operation, make sure that you have a successfully created flow.
+// - Before calling this operation, ensure that you have created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created a flow, you can manually create one on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation.
 //
 // @param tmpReq - CreateFlowVersionRequest
 //
@@ -3061,11 +3078,11 @@ func (client *Client) CreateFlowVersionWithOptions(tmpReq *CreateFlowVersionRequ
 //
 // Description:
 //
-// - You can call this operation to create a new flow version, or click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to enter the canvas orchestration page and manually copy a new flow version.
+// - You can call this operation to create a new flow version. Alternatively, you can go to the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, click the flow name to go to the canvas orchestration page, and manually copy a new flow version.
 //
-// - Before calling this operation, make sure that you have a successfully created flow.
+// - Before calling this operation, ensure that you have created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created a flow, you can manually create one on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation.
 //
 // @param request - CreateFlowVersionRequest
 //
@@ -3275,7 +3292,7 @@ func (client *Client) CreateMessageCampaign(request *CreateMessageCampaignReques
 
 // Summary:
 //
-// Authorizes an embedded messenger.
+// Authorizes an embedded Messenger.
 //
 // @param tmpReq - CreateMessengerPageRequest
 //
@@ -3353,7 +3370,7 @@ func (client *Client) CreateMessengerPageWithOptions(tmpReq *CreateMessengerPage
 
 // Summary:
 //
-// Authorizes an embedded messenger.
+// Authorizes an embedded Messenger.
 //
 // @param request - CreateMessengerPageRequest
 //
@@ -3493,7 +3510,7 @@ func (client *Client) CreatePhoneMessageQrdl(request *CreatePhoneMessageQrdlRequ
 
 // Summary:
 //
-// Retrieves and stores the pageId based on the embedded code.
+// Retrieves the page ID based on the embedded code and stores it in the database.
 //
 // @param tmpReq - CreateWhatsappConversionApiRequest
 //
@@ -3563,7 +3580,7 @@ func (client *Client) CreateWhatsappConversionApiWithOptions(tmpReq *CreateWhats
 
 // Summary:
 //
-// Retrieves and stores the pageId based on the embedded code.
+// Retrieves the page ID based on the embedded code and stores it in the database.
 //
 // @param request - CreateWhatsappConversionApiRequest
 //
@@ -3585,9 +3602,9 @@ func (client *Client) CreateWhatsappConversionApi(request *CreateWhatsappConvers
 //
 // Description:
 //
-// - You can call this operation to delete a flow, or manually delete a flow in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can call this operation to delete a flow, or manually delete it in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before deleting a flow, make sure the flow status is offline.
+// - Before deleting a flow, make sure that the flow is offline.
 //
 // - A deleted flow cannot be recovered. Proceed with caution.
 //
@@ -3663,9 +3680,9 @@ func (client *Client) DeleteChatFlowWithOptions(tmpReq *DeleteChatFlowRequest, r
 //
 // Description:
 //
-// - You can call this operation to delete a flow, or manually delete a flow in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can call this operation to delete a flow, or manually delete it in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before deleting a flow, make sure the flow status is offline.
+// - Before deleting a flow, make sure that the flow is offline.
 //
 // - A deleted flow cannot be recovered. Proceed with caution.
 //
@@ -3685,17 +3702,17 @@ func (client *Client) DeleteChatFlow(request *DeleteChatFlowRequest) (_result *D
 
 // Summary:
 //
-// Deletes a successfully created IM group.
+// Deletes an existing IM group.
 //
 // Description:
 //
-//	Notice: The API-based IM group deletion feature is a Meta beta feature. Contact your account manager to apply for access.
+// <notice>The feature to delete an IM group by calling an API operation is in the closed beta phase of Meta. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that you have a successfully created IM group.
+// - Before calling this operation, make sure that you have created an IM group.
 //
-// - If you do not have a successfully created IM group, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
+// - If you do not have an IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
 //
-// - A deleted IM group cannot be recovered. Proceed with caution.
+// - An IM group cannot be recovered after it is deleted. Proceed with caution.
 //
 // @param request - DeleteChatGroupRequest
 //
@@ -3763,17 +3780,17 @@ func (client *Client) DeleteChatGroupWithOptions(request *DeleteChatGroupRequest
 
 // Summary:
 //
-// Deletes a successfully created IM group.
+// Deletes an existing IM group.
 //
 // Description:
 //
-//	Notice: The API-based IM group deletion feature is a Meta beta feature. Contact your account manager to apply for access.
+// <notice>The feature to delete an IM group by calling an API operation is in the closed beta phase of Meta. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that you have a successfully created IM group.
+// - Before calling this operation, make sure that you have created an IM group.
 //
-// - If you do not have a successfully created IM group, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
+// - If you do not have an IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
 //
-// - A deleted IM group cannot be recovered. Proceed with caution.
+// - An IM group cannot be recovered after it is deleted. Proceed with caution.
 //
 // @param request - DeleteChatGroupRequest
 //
@@ -3791,17 +3808,17 @@ func (client *Client) DeleteChatGroup(request *DeleteChatGroupRequest) (_result 
 
 // Summary:
 //
-// Deletes an IM group invitation link.
+// Deletes an IM group invite link.
 //
 // Description:
 //
-//	Notice: The ability to delete IM group invitation links through the API is a Meta beta feature. Contact your account manager to request access.
+//	Notice: The feature to delete an IM group invite link through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that the IM group you created already has an IM group invitation link added.
+// - Before you call this operation, make sure that an IM group invite link has been added to the IM group you created.
 //
-// - If you do not have an existing IM group, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invitation link.
+// - If you do not have a successfully created IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invite link.
 //
-// - After you delete an IM group invitation link, the IM group can no longer invite members to join. Proceed with caution.
+// - After the IM group invite link is deleted, the IM group cannot invite members. Proceed with caution.
 //
 // @param request - DeleteChatGroupInviteLinkRequest
 //
@@ -3869,17 +3886,17 @@ func (client *Client) DeleteChatGroupInviteLinkWithOptions(request *DeleteChatGr
 
 // Summary:
 //
-// Deletes an IM group invitation link.
+// Deletes an IM group invite link.
 //
 // Description:
 //
-//	Notice: The ability to delete IM group invitation links through the API is a Meta beta feature. Contact your account manager to request access.
+//	Notice: The feature to delete an IM group invite link through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that the IM group you created already has an IM group invitation link added.
+// - Before you call this operation, make sure that an IM group invite link has been added to the IM group you created.
 //
-// - If you do not have an existing IM group, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invitation link.
+// - If you do not have a successfully created IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invite link.
 //
-// - After you delete an IM group invitation link, the IM group can no longer invite members to join. Proceed with caution.
+// - After the IM group invite link is deleted, the IM group cannot invite members. Proceed with caution.
 //
 // @param request - DeleteChatGroupInviteLinkRequest
 //
@@ -3901,15 +3918,13 @@ func (client *Client) DeleteChatGroupInviteLink(request *DeleteChatGroupInviteLi
 //
 // Description:
 //
-//	Notice:
+//	Notice: The feature of removing IM group members through the API is a Meta beta feature. Contact your account manager to request whitelist access.
 //
-// This operation is a beta feature from Meta. Contact your account manager to add your account to the allowlist before use.
+// - Before calling this API operation, make sure that an IM group invite link has been added to the created IM group and members have joined the group through the link.
 //
-// - This operation requires an existing IM group that members have joined via an invitation link.
+// - If you do not have a created IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invite link.
 //
-// - To create an IM group and add an invitation link, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations.
-//
-// - Removed members no longer receive messages from the group. Use this operation with caution.
+// - After a member is removed from an IM group, the member no longer receives any messages from the group. Proceed with caution.
 //
 // @param tmpReq - DeleteChatGroupParticipantsRequest
 //
@@ -3991,15 +4006,13 @@ func (client *Client) DeleteChatGroupParticipantsWithOptions(tmpReq *DeleteChatG
 //
 // Description:
 //
-//	Notice:
+//	Notice: The feature of removing IM group members through the API is a Meta beta feature. Contact your account manager to request whitelist access.
 //
-// This operation is a beta feature from Meta. Contact your account manager to add your account to the allowlist before use.
+// - Before calling this API operation, make sure that an IM group invite link has been added to the created IM group and members have joined the group through the link.
 //
-// - This operation requires an existing IM group that members have joined via an invitation link.
+// - If you do not have a created IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invite link.
 //
-// - To create an IM group and add an invitation link, call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations.
-//
-// - Removed members no longer receive messages from the group. Use this operation with caution.
+// - After a member is removed from an IM group, the member no longer receives any messages from the group. Proceed with caution.
 //
 // @param request - DeleteChatGroupParticipantsRequest
 //
@@ -4127,7 +4140,7 @@ func (client *Client) DeleteChatappTemplate(request *DeleteChatappTemplateReques
 
 // Summary:
 //
-// Deletes a contact from the contact list.
+// Deletes a contact.
 //
 // @param tmpReq - DeleteContactsRequest
 //
@@ -4209,7 +4222,7 @@ func (client *Client) DeleteContactsWithOptions(tmpReq *DeleteContactsRequest, r
 
 // Summary:
 //
-// Deletes a contact from the contact list.
+// Deletes a contact.
 //
 // @param request - DeleteContactsRequest
 //
@@ -4227,7 +4240,7 @@ func (client *Client) DeleteContacts(request *DeleteContactsRequest) (_result *D
 
 // Summary:
 //
-// Deletes contacts by selecting and removing them.
+// Deletes contacts.
 //
 // @param request - DeleteContactsByIdsRequest
 //
@@ -4283,7 +4296,7 @@ func (client *Client) DeleteContactsByIdsWithOptions(request *DeleteContactsById
 
 // Summary:
 //
-// Deletes contacts by selecting and removing them.
+// Deletes contacts.
 //
 // @param request - DeleteContactsByIdsRequest
 //
@@ -4301,11 +4314,11 @@ func (client *Client) DeleteContactsByIds(request *DeleteContactsByIdsRequest) (
 
 // Summary:
 //
-// Deletes a Flow (only Flows in DRAFT status can be deleted).
+// Deletes a flow. Only flows in the DRAFT state can be deleted.
 //
 // Description:
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit per user for this API operation is 5. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
 //
 // @param request - DeleteFlowRequest
 //
@@ -4365,11 +4378,11 @@ func (client *Client) DeleteFlowWithOptions(request *DeleteFlowRequest, runtime 
 
 // Summary:
 //
-// Deletes a Flow (only Flows in DRAFT status can be deleted).
+// Deletes a flow. Only flows in the DRAFT state can be deleted.
 //
 // Description:
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit per user for this API operation is 5. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
 //
 // @param request - DeleteFlowRequest
 //
@@ -4391,13 +4404,13 @@ func (client *Client) DeleteFlow(request *DeleteFlowRequest) (_result *DeleteFlo
 //
 // Description:
 //
-// - You can call this operation to delete a flow version, or click a flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually delete the flow version.
+// - You can call this operation to delete a flow version, or click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually delete the flow version.
 //
-// - Before calling this operation, make sure that the flow version is in the offline state and that at least two flow versions exist.
+// - Before calling this operation, ensure that the flow version is offline and that at least two flow versions are available.
 //
-// - If the flow version is in the online state, click the flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually take the flow version offline, or call the [OfflineFlowVersion](https://help.aliyun.com/document_detail/2937198.html) operation to take the flow version offline.
+// - If your flow version is online, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually take the flow version offline, or call the [OfflineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OfflineFlowVersion) operation to take the flow version offline.
 //
-// - After a flow version is deleted, the canvas flow that you orchestrated cannot be recovered. Proceed with caution.
+// - After a flow version is deleted, the orchestrated canvas flow cannot be recovered. Proceed with caution.
 //
 // @param tmpReq - DeleteFlowVersionRequest
 //
@@ -4475,13 +4488,13 @@ func (client *Client) DeleteFlowVersionWithOptions(tmpReq *DeleteFlowVersionRequ
 //
 // Description:
 //
-// - You can call this operation to delete a flow version, or click a flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually delete the flow version.
+// - You can call this operation to delete a flow version, or click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually delete the flow version.
 //
-// - Before calling this operation, make sure that the flow version is in the offline state and that at least two flow versions exist.
+// - Before calling this operation, ensure that the flow version is offline and that at least two flow versions are available.
 //
-// - If the flow version is in the online state, click the flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually take the flow version offline, or call the [OfflineFlowVersion](https://help.aliyun.com/document_detail/2937198.html) operation to take the flow version offline.
+// - If your flow version is online, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually take the flow version offline, or call the [OfflineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OfflineFlowVersion) operation to take the flow version offline.
 //
-// - After a flow version is deleted, the canvas flow that you orchestrated cannot be recovered. Proceed with caution.
+// - After a flow version is deleted, the orchestrated canvas flow cannot be recovered. Proceed with caution.
 //
 // @param request - DeleteFlowVersionRequest
 //
@@ -4573,7 +4586,7 @@ func (client *Client) DeleteGroupById(request *DeleteGroupByIdRequest) (_result 
 
 // Summary:
 //
-// Deletes a page from an Instagram instance.
+// Deletes a page of an instance.
 //
 // @param request - DeleteInstagramPageRequest
 //
@@ -4633,7 +4646,7 @@ func (client *Client) DeleteInstagramPageWithOptions(request *DeleteInstagramPag
 
 // Summary:
 //
-// Deletes a page from an Instagram instance.
+// Deletes a page of an instance.
 //
 // @param request - DeleteInstagramPageRequest
 //
@@ -4651,7 +4664,7 @@ func (client *Client) DeleteInstagramPage(request *DeleteInstagramPageRequest) (
 
 // Summary:
 //
-// Deletes the specified instance.
+// Deletes an instance.
 //
 // @param request - DeleteInstanceRequest
 //
@@ -4695,7 +4708,7 @@ func (client *Client) DeleteInstanceWithOptions(request *DeleteInstanceRequest, 
 
 // Summary:
 //
-// Deletes the specified instance.
+// Deletes an instance.
 //
 // @param request - DeleteInstanceRequest
 //
@@ -4791,7 +4804,7 @@ func (client *Client) DeleteMarketingFlow(request *DeleteMarketingFlowRequest) (
 
 // Summary:
 //
-// Deletes the budget for a marketing campaign.
+// Deletes the campaign budget created for sending Messenger messages.
 //
 // @param request - DeleteMessageCampaignRequest
 //
@@ -4859,7 +4872,7 @@ func (client *Client) DeleteMessageCampaignWithOptions(request *DeleteMessageCam
 
 // Summary:
 //
-// Deletes the budget for a marketing campaign.
+// Deletes the campaign budget created for sending Messenger messages.
 //
 // @param request - DeleteMessageCampaignRequest
 //
@@ -5315,21 +5328,21 @@ func (client *Client) EnableWhatsappROIMetric(request *EnableWhatsappROIMetricRe
 
 // Summary:
 //
-// Binds a phone number or merchant account ID to a flow.
+// Associates a phone number or business account ID with a flow.
 //
 // Description:
 //
-// - You can call this operation to bind a phone number or merchant account ID to a flow, or manually bind them in the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- page.
+// - You can call this operation to associate a phone number or business account ID with a flow. You can also manually bind them on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that you have a successfully created flow and a successfully created message channel that corresponds to the flow type.
+// - Before you call this operation, ensure that you have created a flow and a message channel of the corresponding flow type.
 //
-// - For the WhatsApp channel type, complete [WABA registration and bindng](https://help.aliyun.com/document_detail/172335.html) and [add a phone number](https://help.aliyun.com/document_detail/2656131.html).
+// - For the WhatsApp channel type, you must have completed [WABA registration and binding](https://help.aliyun.com/document_detail/172335.html) and [added a phone number](https://help.aliyun.com/document_detail/2656131.html).
 //
-// - For the Messenger channel type, complete [connecting a public page account](https://help.aliyun.com/document_detail/2837713.html).
+// - For the Messenger channel type, you must have [connected a Page account](https://help.aliyun.com/document_detail/2837713.html).
 //
-// - For the Instagram channel type, complete [connecting a professional account](https://help.aliyun.com/document_detail/2837720.html).
+// - For the Instagram channel type, you must have [connected a professional account](https://help.aliyun.com/document_detail/2837720.html).
 //
-// <props="intl">- For the Viber channel type, complete [applying for a service ID](https://help.aliyun.com/document_detail/2807995.html).
+// <props="intl">- For the Viber channel type, you must have [applied for a service account](https://help.aliyun.com/document_detail/2807995.html).
 //
 // @param tmpReq - FlowBindPhoneRequest
 //
@@ -5419,21 +5432,21 @@ func (client *Client) FlowBindPhoneWithOptions(tmpReq *FlowBindPhoneRequest, run
 
 // Summary:
 //
-// Binds a phone number or merchant account ID to a flow.
+// Associates a phone number or business account ID with a flow.
 //
 // Description:
 //
-// - You can call this operation to bind a phone number or merchant account ID to a flow, or manually bind them in the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- page.
+// - You can call this operation to associate a phone number or business account ID with a flow. You can also manually bind them on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that you have a successfully created flow and a successfully created message channel that corresponds to the flow type.
+// - Before you call this operation, ensure that you have created a flow and a message channel of the corresponding flow type.
 //
-// - For the WhatsApp channel type, complete [WABA registration and bindng](https://help.aliyun.com/document_detail/172335.html) and [add a phone number](https://help.aliyun.com/document_detail/2656131.html).
+// - For the WhatsApp channel type, you must have completed [WABA registration and binding](https://help.aliyun.com/document_detail/172335.html) and [added a phone number](https://help.aliyun.com/document_detail/2656131.html).
 //
-// - For the Messenger channel type, complete [connecting a public page account](https://help.aliyun.com/document_detail/2837713.html).
+// - For the Messenger channel type, you must have [connected a Page account](https://help.aliyun.com/document_detail/2837713.html).
 //
-// - For the Instagram channel type, complete [connecting a professional account](https://help.aliyun.com/document_detail/2837720.html).
+// - For the Instagram channel type, you must have [connected a professional account](https://help.aliyun.com/document_detail/2837720.html).
 //
-// <props="intl">- For the Viber channel type, complete [applying for a service ID](https://help.aliyun.com/document_detail/2807995.html).
+// <props="intl">- For the Viber channel type, you must have [applied for a service account](https://help.aliyun.com/document_detail/2807995.html).
 //
 // @param request - FlowBindPhoneRequest
 //
@@ -5451,15 +5464,15 @@ func (client *Client) FlowBindPhone(request *FlowBindPhoneRequest) (_result *Flo
 
 // Summary:
 //
-// Rebinds a phone number or merchant account ID to a flow.
+// Rebinds a phone number or a merchant account ID to a flow.
 //
 // Description:
 //
-// - Call this operation to rebind a phone number or merchant account ID to a flow that already has a binding. You can also manually rebind in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings**.
+// - You can call this operation to rebind a phone number or a merchant account ID to a bound flow. You can also manually rebind it on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that your flow already has a phone number or merchant account ID bound to it.
+// - Before calling this operation, ensure that the flow you created is bound to a phone number or a merchant account ID.
 //
-// - If you are binding a phone number or merchant account ID to a flow for the first time, use the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation.
+// - If you are binding a phone number or a merchant account ID to a flow for the first time, you can call the [FlowBindPhone](https://api.aliyun.com/document/cams/2020-06-06/FlowBindPhone) operation.
 //
 // @param tmpReq - FlowRebindPhoneRequest
 //
@@ -5549,15 +5562,15 @@ func (client *Client) FlowRebindPhoneWithOptions(tmpReq *FlowRebindPhoneRequest,
 
 // Summary:
 //
-// Rebinds a phone number or merchant account ID to a flow.
+// Rebinds a phone number or a merchant account ID to a flow.
 //
 // Description:
 //
-// - Call this operation to rebind a phone number or merchant account ID to a flow that already has a binding. You can also manually rebind in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings**.
+// - You can call this operation to rebind a phone number or a merchant account ID to a bound flow. You can also manually rebind it on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that your flow already has a phone number or merchant account ID bound to it.
+// - Before calling this operation, ensure that the flow you created is bound to a phone number or a merchant account ID.
 //
-// - If you are binding a phone number or merchant account ID to a flow for the first time, use the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation.
+// - If you are binding a phone number or a merchant account ID to a flow for the first time, you can call the [FlowBindPhone](https://api.aliyun.com/document/cams/2020-06-06/FlowBindPhone) operation.
 //
 // @param request - FlowRebindPhoneRequest
 //
@@ -5579,15 +5592,15 @@ func (client *Client) FlowRebindPhone(request *FlowRebindPhoneRequest) (_result 
 //
 // Description:
 //
-// - Before calling this operation, make sure your flow is in the offline state. If your flow is in the online state, go to the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, click the flow name to enter the canvas orchestration page, and manually take it offline, or call the [OfflineFlowVersion](https://help.aliyun.com/document_detail/2937198.html) operation to take the flow offline.
+// - Before you call this operation, ensure that your flow is offline. If your flow is online, click the flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and manually take it offline, or call the [OfflineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OfflineFlowVersion) operation to take the flow offline.
 //
-// - You can call this operation to dissociate a phone number or merchant account ID from a flow, or manually dissociate them on the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- page.
+// - You can call this operation to dissociate a phone number or merchant account ID from a flow, or manually dissociate it on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure your successfully created flow has a phone number or merchant account ID associated with it.
+// - Before you call this operation, ensure that a phone number or merchant account ID is associated with the flow you created.
 //
-// - If you have not associated a phone number or merchant account ID, you can manually associate one on the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- page, or call the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation to associate one.
+// - If no phone number or merchant account ID is associated, you can manually associate one on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation.
 //
-// - After dissociating a phone number or merchant account ID from a flow, the flow cannot be published. You must re-associate a phone number or merchant account ID before the flow can be published.
+// - After a phone number or merchant account ID is dissociated from a flow, the flow cannot be taken online. You must associate a phone number or merchant account ID again before the flow can be taken online.
 //
 // @param tmpReq - FlowUnbindPhoneRequest
 //
@@ -5665,15 +5678,15 @@ func (client *Client) FlowUnbindPhoneWithOptions(tmpReq *FlowUnbindPhoneRequest,
 //
 // Description:
 //
-// - Before calling this operation, make sure your flow is in the offline state. If your flow is in the online state, go to the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, click the flow name to enter the canvas orchestration page, and manually take it offline, or call the [OfflineFlowVersion](https://help.aliyun.com/document_detail/2937198.html) operation to take the flow offline.
+// - Before you call this operation, ensure that your flow is offline. If your flow is online, click the flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and manually take it offline, or call the [OfflineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OfflineFlowVersion) operation to take the flow offline.
 //
-// - You can call this operation to dissociate a phone number or merchant account ID from a flow, or manually dissociate them on the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- page.
+// - You can call this operation to dissociate a phone number or merchant account ID from a flow, or manually dissociate it on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure your successfully created flow has a phone number or merchant account ID associated with it.
+// - Before you call this operation, ensure that a phone number or merchant account ID is associated with the flow you created.
 //
-// - If you have not associated a phone number or merchant account ID, you can manually associate one on the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- page, or call the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation to associate one.
+// - If no phone number or merchant account ID is associated, you can manually associate one on the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation.
 //
-// - After dissociating a phone number or merchant account ID from a flow, the flow cannot be published. You must re-associate a phone number or merchant account ID before the flow can be published.
+// - After a phone number or merchant account ID is dissociated from a flow, the flow cannot be taken online. You must associate a phone number or merchant account ID again before the flow can be taken online.
 //
 // @param request - FlowUnbindPhoneRequest
 //
@@ -5765,7 +5778,7 @@ func (client *Client) GeneratePresignedUrl(request *GeneratePresignedUrlRequest)
 
 // Summary:
 //
-// Queries pending review tickets for an individual by type.
+// Queries personal pending review requests by type.
 //
 // @param request - GetAuditRequestByTypeUnAuditRequest
 //
@@ -5825,7 +5838,7 @@ func (client *Client) GetAuditRequestByTypeUnAuditWithOptions(request *GetAuditR
 
 // Summary:
 //
-// Queries pending review tickets for an individual by type.
+// Queries personal pending review requests by type.
 //
 // @param request - GetAuditRequestByTypeUnAuditRequest
 //
@@ -5917,13 +5930,13 @@ func (client *Client) GetAutoGeneratedTemplate(request *GetAutoGeneratedTemplate
 //
 // Description:
 //
-// - Before calling this operation, make sure that the flow you created is online and has been triggered.
+// - Before calling this operation, ensure that the flow you created is online and has been triggered.
 //
-// - If your flow is not online, go to the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, click the flow name to enter the canvas orchestration page, and manually bring the flow online. Alternatively, call the [OnlineFlowVersion](https://help.aliyun.com/document_detail/2937203.html) operation to bring the flow online.
+// - If your flow is not online, click the flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and manually bring the flow online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow online.
 //
-// - For flows with a manual trigger type, call the [TriggerChatFlow](https://help.aliyun.com/document_detail/2859101.html) operation to trigger the flow, or go to the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) page and trigger the flow by associating it with a marketing activity.
+// - For flows with a manual trigger, trigger the flow by calling the [TriggerChatFlow](https://help.aliyun.com/document_detail/2859101.html) operation or by associating a marketing campaign on the [Marketing Campaign Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) page.
 //
-// - For flows with a non-manual trigger type, you do not need to manually trigger the flow. The flow is triggered when a message is sent to the business account bound to the flow.
+// - Flows with a non-manual trigger do not require manual triggering. The flow is automatically triggered after a message is sent to the merchant from the associated bound merchant account.
 //
 // @param tmpReq - GetChatFlowMetricRequest
 //
@@ -6021,13 +6034,13 @@ func (client *Client) GetChatFlowMetricWithOptions(tmpReq *GetChatFlowMetricRequ
 //
 // Description:
 //
-// - Before calling this operation, make sure that the flow you created is online and has been triggered.
+// - Before calling this operation, ensure that the flow you created is online and has been triggered.
 //
-// - If your flow is not online, go to the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, click the flow name to enter the canvas orchestration page, and manually bring the flow online. Alternatively, call the [OnlineFlowVersion](https://help.aliyun.com/document_detail/2937203.html) operation to bring the flow online.
+// - If your flow is not online, click the flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and manually bring the flow online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow online.
 //
-// - For flows with a manual trigger type, call the [TriggerChatFlow](https://help.aliyun.com/document_detail/2859101.html) operation to trigger the flow, or go to the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) page and trigger the flow by associating it with a marketing activity.
+// - For flows with a manual trigger, trigger the flow by calling the [TriggerChatFlow](https://help.aliyun.com/document_detail/2859101.html) operation or by associating a marketing campaign on the [Marketing Campaign Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) page.
 //
-// - For flows with a non-manual trigger type, you do not need to manually trigger the flow. The flow is triggered when a message is sent to the business account bound to the flow.
+// - Flows with a non-manual trigger do not require manual triggering. The flow is automatically triggered after a message is sent to the merchant from the associated bound merchant account.
 //
 // @param request - GetChatFlowMetricRequest
 //
@@ -6049,9 +6062,9 @@ func (client *Client) GetChatFlowMetric(request *GetChatFlowMetricRequest) (_res
 //
 // Description:
 //
-// - You can call this operation to query the details of a flow template. You can also view template details by clicking the template name on the **Template View*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can call this operation to query the details of a flow template. You can also click the template name on the **View Templates*	- page in [**Chat Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) to view the template details.
 //
-// - After you view template details by clicking the template name on the **Template View*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder), you can directly use the template to create a flow.
+// - After you view the template details by clicking the template name on the **View Templates*	- page in [**Chat Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder), you can directly use the template to create a flow.
 //
 // @param request - GetChatFlowTemplateRequest
 //
@@ -6115,9 +6128,9 @@ func (client *Client) GetChatFlowTemplateWithOptions(request *GetChatFlowTemplat
 //
 // Description:
 //
-// - You can call this operation to query the details of a flow template. You can also view template details by clicking the template name on the **Template View*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can call this operation to query the details of a flow template. You can also click the template name on the **View Templates*	- page in [**Chat Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) to view the template details.
 //
-// - After you view template details by clicking the template name on the **Template View*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder), you can directly use the template to create a flow.
+// - After you view the template details by clicking the template name on the **View Templates*	- page in [**Chat Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder), you can directly use the template to create a flow.
 //
 // @param request - GetChatFlowTemplateRequest
 //
@@ -6327,7 +6340,7 @@ func (client *Client) GetChatappPhoneNumberMetric(request *GetChatappPhoneNumber
 
 // Summary:
 //
-// Retrieves other controls for a ChatApp phone number.
+// Retrieves other control settings for a Chatapp phone number.
 //
 // @param request - GetChatappPhoneNumberSettingRequest
 //
@@ -6387,7 +6400,7 @@ func (client *Client) GetChatappPhoneNumberSettingWithOptions(request *GetChatap
 
 // Summary:
 //
-// Retrieves other controls for a ChatApp phone number.
+// Retrieves other control settings for a Chatapp phone number.
 //
 // @param request - GetChatappPhoneNumberSettingRequest
 //
@@ -6405,13 +6418,13 @@ func (client *Client) GetChatappPhoneNumberSetting(request *GetChatappPhoneNumbe
 
 // Summary:
 //
-// Retrieves the details of a Chat App Message Service message template.
+// Retrieves the details of a Chat App message template.
 //
 // Description:
 //
-// ### QPS limit
+// ### Rate limit
 //
-// The single-user QPS limit for this API is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+// The rate limit for this API operation is 5 queries per second (QPS) per user. If you exceed the limit, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - GetChatappTemplateDetailRequest
 //
@@ -6479,13 +6492,13 @@ func (client *Client) GetChatappTemplateDetailWithOptions(request *GetChatappTem
 
 // Summary:
 //
-// Retrieves the details of a Chat App Message Service message template.
+// Retrieves the details of a Chat App message template.
 //
 // Description:
 //
-// ### QPS limit
+// ### Rate limit
 //
-// The single-user QPS limit for this API is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+// The rate limit for this API operation is 5 queries per second (QPS) per user. If you exceed the limit, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - GetChatappTemplateDetailRequest
 //
@@ -6985,7 +6998,7 @@ func (client *Client) GetConversationalAutomation(request *GetConversationalAuto
 
 // Summary:
 //
-// Queries the source site of a customer.
+// Queries the source site of the customer.
 //
 // @param request - GetCustomerSiteRequest
 //
@@ -7037,7 +7050,7 @@ func (client *Client) GetCustomerSiteWithOptions(request *GetCustomerSiteRequest
 
 // Summary:
 //
-// Queries the source site of a customer.
+// Queries the source site of the customer.
 //
 // @param request - GetCustomerSiteRequest
 //
@@ -7171,7 +7184,7 @@ func (client *Client) GetDownloadExcelList(request *GetDownloadExcelListRequest)
 
 // Summary:
 //
-// Retrieves the list of Instagram pages for an instance.
+// Retrieves a list of Instagram pages.
 //
 // @param request - GetFbInstagramPagesRequest
 //
@@ -7231,7 +7244,7 @@ func (client *Client) GetFbInstagramPagesWithOptions(request *GetFbInstagramPage
 
 // Summary:
 //
-// Retrieves the list of Instagram pages for an instance.
+// Retrieves a list of Instagram pages.
 //
 // @param request - GetFbInstagramPagesRequest
 //
@@ -7625,7 +7638,7 @@ func (client *Client) GetFlowPreviewUrl(request *GetFlowPreviewUrlRequest) (_res
 
 // Summary:
 //
-// Queries whether a group name already exists.
+// Checks whether a group name is duplicated.
 //
 // @param tmpReq - GetGroupExistRequest
 //
@@ -7695,7 +7708,7 @@ func (client *Client) GetGroupExistWithOptions(tmpReq *GetGroupExistRequest, run
 
 // Summary:
 //
-// Queries whether a group name already exists.
+// Checks whether a group name is duplicated.
 //
 // @param request - GetGroupExistRequest
 //
@@ -7713,7 +7726,73 @@ func (client *Client) GetGroupExist(request *GetGroupExistRequest) (_result *Get
 
 // Summary:
 //
-// Retrieves campaign metrics.
+// Queries Instagram user information.
+//
+// @param request - GetInstagramUserInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetInstagramUserInfoResponse
+func (client *Client) GetInstagramUserInfoWithOptions(request *GetInstagramUserInfoRequest, runtime *dara.RuntimeOptions) (_result *GetInstagramUserInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CustSpaceId) {
+		query["CustSpaceId"] = request.CustSpaceId
+	}
+
+	if !dara.IsNil(request.QueryId) {
+		query["QueryId"] = request.QueryId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetInstagramUserInfo"),
+		Version:     dara.String("2020-06-06"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetInstagramUserInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries Instagram user information.
+//
+// @param request - GetInstagramUserInfoRequest
+//
+// @return GetInstagramUserInfoResponse
+func (client *Client) GetInstagramUserInfo(request *GetInstagramUserInfoRequest) (_result *GetInstagramUserInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetInstagramUserInfoResponse{}
+	_body, _err := client.GetInstagramUserInfoWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries budget metrics.
 //
 // @param request - GetMessageCampaignInsightsRequest
 //
@@ -7781,7 +7860,7 @@ func (client *Client) GetMessageCampaignInsightsWithOptions(request *GetMessageC
 
 // Summary:
 //
-// Retrieves campaign metrics.
+// Queries budget metrics.
 //
 // @param request - GetMessageCampaignInsightsRequest
 //
@@ -7790,6 +7869,72 @@ func (client *Client) GetMessageCampaignInsights(request *GetMessageCampaignInsi
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetMessageCampaignInsightsResponse{}
 	_body, _err := client.GetMessageCampaignInsightsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries Messenger user information.
+//
+// @param request - GetMessengerUserInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMessengerUserInfoResponse
+func (client *Client) GetMessengerUserInfoWithOptions(request *GetMessengerUserInfoRequest, runtime *dara.RuntimeOptions) (_result *GetMessengerUserInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CustSpaceId) {
+		query["CustSpaceId"] = request.CustSpaceId
+	}
+
+	if !dara.IsNil(request.QueryId) {
+		query["QueryId"] = request.QueryId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMessengerUserInfo"),
+		Version:     dara.String("2020-06-06"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMessengerUserInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries Messenger user information.
+//
+// @param request - GetMessengerUserInfoRequest
+//
+// @return GetMessengerUserInfoResponse
+func (client *Client) GetMessengerUserInfo(request *GetMessengerUserInfoRequest) (_result *GetMessengerUserInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetMessengerUserInfoResponse{}
+	_body, _err := client.GetMessengerUserInfoWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7993,13 +8138,13 @@ func (client *Client) GetPermissionByCode(request *GetPermissionByCodeRequest) (
 //
 // Description:
 //
-// - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
+// - Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
 //
-// - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register the phone number.
+// - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
 //
 // #### QPS limit
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+// The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
 //
 // @param request - GetPhoneEncryptionPublicKeyRequest
 //
@@ -8063,13 +8208,13 @@ func (client *Client) GetPhoneEncryptionPublicKeyWithOptions(request *GetPhoneEn
 //
 // Description:
 //
-// - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
+// - Before calling this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
 //
-// - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register the phone number.
+// - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
 //
 // #### QPS limit
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+// The Queries Per Second (QPS) limit per user for this operation is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
 //
 // @param request - GetPhoneEncryptionPublicKeyRequest
 //
@@ -8091,19 +8236,19 @@ func (client *Client) GetPhoneEncryptionPublicKey(request *GetPhoneEncryptionPub
 //
 // Description:
 //
-// - You can call this operation to retrieve the verification status of a phone number. You can also view the verification status in the
+// - You can call this operation to retrieve the verification status of a phone number. You can also view the verification status on the
 //
 // <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)
 //
-// <props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList)> **Manage*	- > **WABA Management*	- > **Phone Number Management*	- page.
+// <props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **WABA Management*	- > **Number Management*	- page.
 //
-// - This operation only queries the verification status of a phone number. If the phone number status is verified, you can directly call the registration operation to register the phone number without obtaining a new verification code.
+// - This operation only queries the verification status of a phone number. If the phone number is verified, you can directly call the registration operation to register the phone number without obtaining a new verification code.
 //
-// - Before calling this operation, make sure that a phone number has been added to your WABA and that phone number verification has been submitted.
+// - Before calling this operation, make sure that you have added a phone number to your WABA and submitted it for verification.
 //
-// - If a phone number has been added to your WABA and needs to be registered, but the verification status is unverified or verification has expired, call [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) to obtain a verification code and register the phone number.
+// - If you have a new phone number in your WABA that needs to be registered, but its verification status is unverified or the verification has expired, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the phone number, and register it.
 //
-// The queries per second (QPS) limit for a single user on this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit per user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit.
 //
 // @param request - GetPhoneNumberVerificationStatusRequest
 //
@@ -8167,19 +8312,19 @@ func (client *Client) GetPhoneNumberVerificationStatusWithOptions(request *GetPh
 //
 // Description:
 //
-// - You can call this operation to retrieve the verification status of a phone number. You can also view the verification status in the
+// - You can call this operation to retrieve the verification status of a phone number. You can also view the verification status on the
 //
 // <props="china">[Channel Management](https://chatapp.console.aliyun.com/ChannelsManagement)
 //
-// <props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList)> **Manage*	- > **WABA Management*	- > **Phone Number Management*	- page.
+// <props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **WABA Management*	- > **Number Management*	- page.
 //
-// - This operation only queries the verification status of a phone number. If the phone number status is verified, you can directly call the registration operation to register the phone number without obtaining a new verification code.
+// - This operation only queries the verification status of a phone number. If the phone number is verified, you can directly call the registration operation to register the phone number without obtaining a new verification code.
 //
-// - Before calling this operation, make sure that a phone number has been added to your WABA and that phone number verification has been submitted.
+// - Before calling this operation, make sure that you have added a phone number to your WABA and submitted it for verification.
 //
-// - If a phone number has been added to your WABA and needs to be registered, but the verification status is unverified or verification has expired, call [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) to obtain a verification code and register the phone number.
+// - If you have a new phone number in your WABA that needs to be registered, but its verification status is unverified or the verification has expired, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the phone number, and register it.
 //
-// The queries per second (QPS) limit for a single user on this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit per user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit.
 //
 // @param request - GetPhoneNumberVerificationStatusRequest
 //
@@ -8349,7 +8494,7 @@ func (client *Client) GetPreValidatePhoneId(request *GetPreValidatePhoneIdReques
 
 // Summary:
 //
-// Retrieves the application by its requestNo.
+// Queries an application by request number.
 //
 // @param request - GetViberByRequestNoRequest
 //
@@ -8409,7 +8554,7 @@ func (client *Client) GetViberByRequestNoWithOptions(request *GetViberByRequestN
 
 // Summary:
 //
-// Retrieves the application by its requestNo.
+// Queries an application by request number.
 //
 // @param request - GetViberByRequestNoRequest
 //
@@ -8427,7 +8572,7 @@ func (client *Client) GetViberByRequestNo(request *GetViberByRequestNoRequest) (
 
 // Summary:
 //
-// Queries the number of times that a pause can be requested.
+// Queries the number of allowed pause requests.
 //
 // @param request - GetViberPauseTimesRequest
 //
@@ -8483,7 +8628,7 @@ func (client *Client) GetViberPauseTimesWithOptions(request *GetViberPauseTimesR
 
 // Summary:
 //
-// Queries the number of times that a pause can be requested.
+// Queries the number of allowed pause requests.
 //
 // @param request - GetViberPauseTimesRequest
 //
@@ -8661,15 +8806,15 @@ func (client *Client) GetWhatsappConversionApi(request *GetWhatsappConversionApi
 
 // Summary:
 //
-// Queries the messaging health status of different types of nodes.
+// Retrieves the message sending health status for different node types.
 //
 // Description:
 //
-// ### [](#qps-)QPS limit
+// ### QPS limits
 //
-// This operation allows a maximum of 5 requests per second per account. Excess requests are throttled, which may affect your business. Stay within the specified limit.
+// The QPS limit per user is 5 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Call this API at a reasonable frequency.
 //
-// This operation retrieves data directly from Meta. Meta imposes its own rate limits on the total number of calls. Stay within the specified limit.
+// This API directly retrieves data from Facebook. The total number of Facebook API calls is limited. Use this API as needed.
 //
 // @param request - GetWhatsappHealthStatusRequest
 //
@@ -8745,15 +8890,15 @@ func (client *Client) GetWhatsappHealthStatusWithOptions(request *GetWhatsappHea
 
 // Summary:
 //
-// Queries the messaging health status of different types of nodes.
+// Retrieves the message sending health status for different node types.
 //
 // Description:
 //
-// ### [](#qps-)QPS limit
+// ### QPS limits
 //
-// This operation allows a maximum of 5 requests per second per account. Excess requests are throttled, which may affect your business. Stay within the specified limit.
+// The QPS limit per user is 5 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Call this API at a reasonable frequency.
 //
-// This operation retrieves data directly from Meta. Meta imposes its own rate limits on the total number of calls. Stay within the specified limit.
+// This API directly retrieves data from Facebook. The total number of Facebook API calls is limited. Use this API as needed.
 //
 // @param request - GetWhatsappHealthStatusRequest
 //
@@ -8993,7 +9138,7 @@ func (client *Client) IsvGetAppId(request *IsvGetAppIdRequest) (_result *IsvGetA
 
 // Summary:
 //
-// Queries the list of groups.
+// Queries a list of groups.
 //
 // @param tmpReq - ListAllGroupsRequest
 //
@@ -9059,7 +9204,7 @@ func (client *Client) ListAllGroupsWithOptions(tmpReq *ListAllGroupsRequest, run
 
 // Summary:
 //
-// Queries the list of groups.
+// Queries a list of groups.
 //
 // @param request - ListAllGroupsRequest
 //
@@ -9151,15 +9296,15 @@ func (client *Client) ListBindDmAccount(request *ListBindDmAccountRequest) (_res
 
 // Summary:
 //
-// Queries the list of phone numbers or business account IDs bound to a flow based on the flow code.
+// Queries the list of phone numbers or merchant account IDs bound to a flow based on the flow code.
 //
 // Description:
 //
-// - You can call this operation to query the list of phone numbers or business account IDs bound to a flow. You can also view the list in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings**.
+// - You can call this operation to query the list of phone numbers or merchant account IDs bound to a flow. You can also view the list on the **Settings*	- page of the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that your flow is already bound to phone numbers or business account IDs.
+// - Before calling this operation, ensure that the flow you created is bound to a phone number or merchant account ID.
 //
-// - If your flow is not bound to phone numbers or business account IDs, manually bind them in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings**, or call the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation to bind them.
+// - If the flow you created is not bound to a phone number or merchant account ID, you can manually bind a phone number or merchant account ID on the **Settings*	- page of the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder), or call the [FlowBindPhone](https://api.aliyun.com/document/cams/2020-06-06/FlowBindPhone) operation to bind a phone number or merchant account ID.
 //
 // @param request - ListBindingRelationsForFlowVersionRequest
 //
@@ -9219,15 +9364,15 @@ func (client *Client) ListBindingRelationsForFlowVersionWithOptions(request *Lis
 
 // Summary:
 //
-// Queries the list of phone numbers or business account IDs bound to a flow based on the flow code.
+// Queries the list of phone numbers or merchant account IDs bound to a flow based on the flow code.
 //
 // Description:
 //
-// - You can call this operation to query the list of phone numbers or business account IDs bound to a flow. You can also view the list in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings**.
+// - You can call this operation to query the list of phone numbers or merchant account IDs bound to a flow. You can also view the list on the **Settings*	- page of the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that your flow is already bound to phone numbers or business account IDs.
+// - Before calling this operation, ensure that the flow you created is bound to a phone number or merchant account ID.
 //
-// - If your flow is not bound to phone numbers or business account IDs, manually bind them in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings**, or call the [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operation to bind them.
+// - If the flow you created is not bound to a phone number or merchant account ID, you can manually bind a phone number or merchant account ID on the **Settings*	- page of the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder), or call the [FlowBindPhone](https://api.aliyun.com/document/cams/2020-06-06/FlowBindPhone) operation to bind a phone number or merchant account ID.
 //
 // @param request - ListBindingRelationsForFlowVersionRequest
 //
@@ -9249,13 +9394,13 @@ func (client *Client) ListBindingRelationsForFlowVersion(request *ListBindingRel
 //
 // Description:
 //
-// - You can call this operation to query flows, or manually query flows in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+// - You can call this operation to query flows, or manually query flows in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
 //
-// - Before calling this operation, make sure that you have successfully created flows.
+// - Before you call this operation, make sure that you have created at least one flow.
 //
-// - If you do not have any successfully created flows, you can manually create a flow in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created any flows, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
-// - The optional parameters in this operation are filter conditions for querying flows. If you do not specify them, all flows are queried.
+// - The optional parameters in this operation are used as filter conditions for querying flows. If you do not specify these parameters, all flows are queried.
 //
 // @param tmpReq - ListChatFlowRequest
 //
@@ -9365,13 +9510,13 @@ func (client *Client) ListChatFlowWithOptions(tmpReq *ListChatFlowRequest, runti
 //
 // Description:
 //
-// - You can call this operation to query flows, or manually query flows in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
+// - You can call this operation to query flows, or manually query flows in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
 //
-// - Before calling this operation, make sure that you have successfully created flows.
+// - Before you call this operation, make sure that you have created at least one flow.
 //
-// - If you do not have any successfully created flows, you can manually create a flow in the [Flow Builder](https://chatapp.console.aliyun.com/ChatFlowBuilder) console or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created any flows, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
-// - The optional parameters in this operation are filter conditions for querying flows. If you do not specify them, all flows are queried.
+// - The optional parameters in this operation are used as filter conditions for querying flows. If you do not specify these parameters, all flows are queried.
 //
 // @param request - ListChatFlowRequest
 //
@@ -9393,9 +9538,9 @@ func (client *Client) ListChatFlow(request *ListChatFlowRequest) (_result *ListC
 //
 // Description:
 //
-// - You can call this operation to view the template list, or view the template list in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Template View*	- page.
+// - You can call this operation to view the template list. You can also view the template list on the **View Templates*	- page in the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - The optional parameters in this operation are filter conditions for the template list. If not specified, all templates are queried.
+// - The optional parameters in this operation are filter conditions for the template list. If you do not specify these parameters, all templates are queried.
 //
 // @param request - ListChatFlowTemplateRequest
 //
@@ -9471,9 +9616,9 @@ func (client *Client) ListChatFlowTemplateWithOptions(request *ListChatFlowTempl
 //
 // Description:
 //
-// - You can call this operation to view the template list, or view the template list in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Template View*	- page.
+// - You can call this operation to view the template list. You can also view the template list on the **View Templates*	- page in the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - The optional parameters in this operation are filter conditions for the template list. If not specified, all templates are queried.
+// - The optional parameters in this operation are filter conditions for the template list. If you do not specify these parameters, all templates are queried.
 //
 // @param request - ListChatFlowTemplateRequest
 //
@@ -9491,17 +9636,17 @@ func (client *Client) ListChatFlowTemplate(request *ListChatFlowTemplateRequest)
 
 // Summary:
 //
-// Retrieves the list of IM groups.
+// Queries the list of IM groups.
 //
 // Description:
 //
-//	Notice: The feature of retrieving IM group lists through API is a Meta beta feature. Contact your account manager to apply for access.
+//	Notice: The feature to query the list of IM groups through the API is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure you have successfully created IM groups.
+// - Before calling this API operation, make sure that you have created an IM group.
 //
-// - If you do not have any created IM groups, you can only create IM groups through the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation.
+// - If you have not created an IM group, you can only create one by calling the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) API operation.
 //
-// - The optional parameters of this operation are filter conditions for the IM group list. If you do not specify them, all IM groups are returned.
+// - The optional parameters of this API operation are filter conditions for the IM group list. If you do not specify these parameters, all IM groups are queried.
 //
 // @param tmpReq - ListChatGroupRequest
 //
@@ -9591,17 +9736,17 @@ func (client *Client) ListChatGroupWithOptions(tmpReq *ListChatGroupRequest, run
 
 // Summary:
 //
-// Retrieves the list of IM groups.
+// Queries the list of IM groups.
 //
 // Description:
 //
-//	Notice: The feature of retrieving IM group lists through API is a Meta beta feature. Contact your account manager to apply for access.
+//	Notice: The feature to query the list of IM groups through the API is a Meta closed beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure you have successfully created IM groups.
+// - Before calling this API operation, make sure that you have created an IM group.
 //
-// - If you do not have any created IM groups, you can only create IM groups through the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation.
+// - If you have not created an IM group, you can only create one by calling the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) API operation.
 //
-// - The optional parameters of this operation are filter conditions for the IM group list. If you do not specify them, all IM groups are returned.
+// - The optional parameters of this API operation are filter conditions for the IM group list. If you do not specify these parameters, all IM groups are queried.
 //
 // @param request - ListChatGroupRequest
 //
@@ -9623,11 +9768,11 @@ func (client *Client) ListChatGroup(request *ListChatGroupRequest) (_result *Lis
 //
 // Description:
 //
-//	Notice: The feature of retrieving IM group member lists through API is a Meta beta feature. Contact your account manager to apply for access.
+// <notice>The feature to retrieve the IM group member list through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that the IM group you created has an IM group invitation link added and that members have joined the IM group through the link.
+// - Before you call this operation, make sure that an IM group invite link has been added to the created IM group and that members have joined the group through the link.
 //
-// - If you do not have a created IM group, use the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invitation link.
+// - If you do not have a created IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invite link.
 //
 // @param tmpReq - ListChatGroupParticipantsRequest
 //
@@ -9709,11 +9854,11 @@ func (client *Client) ListChatGroupParticipantsWithOptions(tmpReq *ListChatGroup
 //
 // Description:
 //
-//	Notice: The feature of retrieving IM group member lists through API is a Meta beta feature. Contact your account manager to apply for access.
+// <notice>The feature to retrieve the IM group member list through the API is a Meta beta feature. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Before calling this operation, make sure that the IM group you created has an IM group invitation link added and that members have joined the IM group through the link.
+// - Before you call this operation, make sure that an IM group invite link has been added to the created IM group and that members have joined the group through the link.
 //
-// - If you do not have a created IM group, use the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invitation link.
+// - If you do not have a created IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) and [AddChatGroupInviteLink](https://help.aliyun.com/document_detail/3019211.html) operations to create an IM group and add an invite link.
 //
 // @param request - ListChatGroupParticipantsRequest
 //
@@ -9735,11 +9880,11 @@ func (client *Client) ListChatGroupParticipants(request *ListChatGroupParticipan
 //
 // Description:
 //
-// - You can call this operation to query the message list. You can also view the message list in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message List*	- console.
+// - You can call this operation to query the message list, or view it on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message List*	- page.
 //
-// - This operation only supports querying the message list for WhatsApp<props="intl"> and Viber channel types.
+// - This operation only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
 //
-// - Before calling this operation, make sure that you have created a WhatsApp<props="intl"> or Viber channel, bound a phone number or merchant account ID, created a template that has passed the review, and sent messages through the channel.
+// - Before you call this operation, make sure that you have created a WhatsApp<props="intl"> or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.
 //
 // @param tmpReq - ListChatappMessageRequest
 //
@@ -9790,6 +9935,10 @@ func (client *Client) ListChatappMessageWithOptions(tmpReq *ListChatappMessageRe
 
 	if !dara.IsNil(request.GroupMessageId) {
 		query["GroupMessageId"] = request.GroupMessageId
+	}
+
+	if !dara.IsNil(request.MessageItem) {
+		query["MessageItem"] = request.MessageItem
 	}
 
 	if !dara.IsNil(request.MessageStatus) {
@@ -9857,11 +10006,11 @@ func (client *Client) ListChatappMessageWithOptions(tmpReq *ListChatappMessageRe
 //
 // Description:
 //
-// - You can call this operation to query the message list. You can also view the message list in the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message List*	- console.
+// - You can call this operation to query the message list, or view it on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message List*	- page.
 //
-// - This operation only supports querying the message list for WhatsApp<props="intl"> and Viber channel types.
+// - This operation only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
 //
-// - Before calling this operation, make sure that you have created a WhatsApp<props="intl"> or Viber channel, bound a phone number or merchant account ID, created a template that has passed the review, and sent messages through the channel.
+// - Before you call this operation, make sure that you have created a WhatsApp<props="intl"> or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.
 //
 // @param request - ListChatappMessageRequest
 //
@@ -9879,13 +10028,13 @@ func (client *Client) ListChatappMessage(request *ListChatappMessageRequest) (_r
 
 // Summary:
 //
-// Retrieves a list of message templates.
+// Retrieves the list of message templates.
 //
 // Description:
 //
-// ### QPS limit
+// ### Rate limits
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+// The rate limit for this API operation is 5 queries per second (QPS) per user. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
 //
 // @param tmpReq - ListChatappTemplateRequest
 //
@@ -9983,13 +10132,13 @@ func (client *Client) ListChatappTemplateWithOptions(tmpReq *ListChatappTemplate
 
 // Summary:
 //
-// Retrieves a list of message templates.
+// Retrieves the list of message templates.
 //
 // Description:
 //
-// ### QPS limit
+// ### Rate limits
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation appropriately.
+// The rate limit for this API operation is 5 queries per second (QPS) per user. If you exceed the limit, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
 //
 // @param request - ListChatappTemplateRequest
 //
@@ -10111,7 +10260,7 @@ func (client *Client) ListCustomAudience(request *ListCustomAudienceRequest) (_r
 
 // Summary:
 //
-// Queries the DirectMail accounts under your Alibaba Cloud account.
+// Queries the Direct Mail accounts under the account.
 //
 // @param request - ListDmAccountRequest
 //
@@ -10179,7 +10328,7 @@ func (client *Client) ListDmAccountWithOptions(request *ListDmAccountRequest, ru
 
 // Summary:
 //
-// Queries the DirectMail accounts under your Alibaba Cloud account.
+// Queries the Direct Mail accounts under the account.
 //
 // @param request - ListDmAccountRequest
 //
@@ -10197,7 +10346,7 @@ func (client *Client) ListDmAccount(request *ListDmAccountRequest) (_result *Lis
 
 // Summary:
 //
-// Queries the tags of DirectMail.
+// Queries DM tags.
 //
 // @param request - ListDmTagRequest
 //
@@ -10261,7 +10410,7 @@ func (client *Client) ListDmTagWithOptions(request *ListDmTagRequest, runtime *d
 
 // Summary:
 //
-// Queries the tags of DirectMail.
+// Queries DM tags.
 //
 // @param request - ListDmTagRequest
 //
@@ -10279,7 +10428,7 @@ func (client *Client) ListDmTag(request *ListDmTagRequest) (_result *ListDmTagRe
 
 // Summary:
 //
-// Queries the list of Facebook posts.
+// Queries a list of Facebook posts.
 //
 // @param request - ListFacebookPostsRequest
 //
@@ -10335,7 +10484,7 @@ func (client *Client) ListFacebookPostsWithOptions(request *ListFacebookPostsReq
 
 // Summary:
 //
-// Queries the list of Facebook posts.
+// Queries a list of Facebook posts.
 //
 // @param request - ListFacebookPostsRequest
 //
@@ -10531,9 +10680,9 @@ func (client *Client) ListFlowNodeGroup(request *ListFlowNodeGroupRequest) (_res
 //
 // Description:
 //
-// - You can call this operation to query flow component prototypes. You can also click a flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view flow component prototypes.
+// - You can call this operation to query flow component prototypes. Alternatively, you can click a flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view the flow component prototypes.
 //
-// - The optional parameters in this operation are filter conditions for flow component prototypes. If you do not specify them, all flow component prototypes are queried.
+// - The optional parameters in this operation are used as filter conditions for flow component prototypes. If you do not specify these parameters, all flow component prototypes are queried.
 //
 // @param request - ListFlowNodePrototypeV2Request
 //
@@ -10609,9 +10758,9 @@ func (client *Client) ListFlowNodePrototypeV2WithOptions(request *ListFlowNodePr
 //
 // Description:
 //
-// - You can call this operation to query flow component prototypes. You can also click a flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view flow component prototypes.
+// - You can call this operation to query flow component prototypes. Alternatively, you can click a flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view the flow component prototypes.
 //
-// - The optional parameters in this operation are filter conditions for flow component prototypes. If you do not specify them, all flow component prototypes are queried.
+// - The optional parameters in this operation are used as filter conditions for flow component prototypes. If you do not specify these parameters, all flow component prototypes are queried.
 //
 // @param request - ListFlowNodePrototypeV2Request
 //
@@ -10633,13 +10782,13 @@ func (client *Client) ListFlowNodePrototypeV2(request *ListFlowNodePrototypeV2Re
 //
 // Description:
 //
-// - You can call this operation to query flow versions. You can also click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and view flow versions.
+// - You can call this operation to query flow versions, or click a flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view the flow versions.
 //
-// - Before calling this operation, make sure that you have a successfully created flow.
+// - Before calling this operation, make sure that you have created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created a flow, you can manually create one in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
-// - The optional parameters in this operation are filter conditions for querying flow versions. If you do not specify them, all flow versions are queried.
+// - The optional parameters in this operation are used as filter conditions for querying flow versions. If you do not specify these parameters, all flow versions are queried.
 //
 // @param tmpReq - ListFlowVersionRequest
 //
@@ -10725,13 +10874,13 @@ func (client *Client) ListFlowVersionWithOptions(tmpReq *ListFlowVersionRequest,
 //
 // Description:
 //
-// - You can call this operation to query flow versions. You can also click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and view flow versions.
+// - You can call this operation to query flow versions, or click a flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view the flow versions.
 //
-// - Before calling this operation, make sure that you have a successfully created flow.
+// - Before calling this operation, make sure that you have created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created a flow, you can manually create one in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
-// - The optional parameters in this operation are filter conditions for querying flow versions. If you do not specify them, all flow versions are queried.
+// - The optional parameters in this operation are used as filter conditions for querying flow versions. If you do not specify these parameters, all flow versions are queried.
 //
 // @param request - ListFlowVersionRequest
 //
@@ -10749,7 +10898,7 @@ func (client *Client) ListFlowVersion(request *ListFlowVersionRequest) (_result 
 
 // Summary:
 //
-// Retrieves the Instagram pages associated with an instance.
+// Retrieves Instagram pages.
 //
 // @param request - ListInstagramPageRequest
 //
@@ -10805,7 +10954,7 @@ func (client *Client) ListInstagramPageWithOptions(request *ListInstagramPageReq
 
 // Summary:
 //
-// Retrieves the Instagram pages associated with an instance.
+// Retrieves Instagram pages.
 //
 // @param request - ListInstagramPageRequest
 //
@@ -10823,7 +10972,7 @@ func (client *Client) ListInstagramPage(request *ListInstagramPageRequest) (_res
 
 // Summary:
 //
-// Queries the list of Instagram posts.
+// Queries a list of Instagram posts.
 //
 // @param request - ListInstagramPostsRequest
 //
@@ -10879,7 +11028,7 @@ func (client *Client) ListInstagramPostsWithOptions(request *ListInstagramPostsR
 
 // Summary:
 //
-// Queries the list of Instagram posts.
+// Queries a list of Instagram posts.
 //
 // @param request - ListInstagramPostsRequest
 //
@@ -10897,7 +11046,7 @@ func (client *Client) ListInstagramPosts(request *ListInstagramPostsRequest) (_r
 
 // Summary:
 //
-// Queries a list of instances.
+// Queries the list of instances.
 //
 // @param request - ListInstanceRequest
 //
@@ -10977,7 +11126,7 @@ func (client *Client) ListInstanceWithOptions(request *ListInstanceRequest, runt
 
 // Summary:
 //
-// Queries a list of instances.
+// Queries the list of instances.
 //
 // @param request - ListInstanceRequest
 //
@@ -10995,7 +11144,7 @@ func (client *Client) ListInstance(request *ListInstanceRequest) (_result *ListI
 
 // Summary:
 //
-// Queries a list of marketing campaigns.
+// Queries the list of operational activities.
 //
 // @param tmpReq - ListMarketingFlowRequest
 //
@@ -11089,7 +11238,7 @@ func (client *Client) ListMarketingFlowWithOptions(tmpReq *ListMarketingFlowRequ
 
 // Summary:
 //
-// Queries a list of marketing campaigns.
+// Queries the list of operational activities.
 //
 // @param request - ListMarketingFlowRequest
 //
@@ -11107,7 +11256,7 @@ func (client *Client) ListMarketingFlow(request *ListMarketingFlowRequest) (_res
 
 // Summary:
 //
-// Retrieves a list of budgets.
+// Queries the budget list.
 //
 // @param tmpReq - ListMessageCampaignRequest
 //
@@ -11193,7 +11342,7 @@ func (client *Client) ListMessageCampaignWithOptions(tmpReq *ListMessageCampaign
 
 // Summary:
 //
-// Retrieves a list of budgets.
+// Queries the budget list.
 //
 // @param request - ListMessageCampaignRequest
 //
@@ -11305,7 +11454,7 @@ func (client *Client) ListMessengerSubscriptionToken(request *ListMessengerSubsc
 
 // Summary:
 //
-// Queries the list of ad accounts bound to a page.
+// Queries the ad accounts bound to a page.
 //
 // @param request - ListPageAdAccountRequest
 //
@@ -11365,7 +11514,7 @@ func (client *Client) ListPageAdAccountWithOptions(request *ListPageAdAccountReq
 
 // Summary:
 //
-// Queries the list of ad accounts bound to a page.
+// Queries the ad accounts bound to a page.
 //
 // @param request - ListPageAdAccountRequest
 //
@@ -11575,11 +11724,11 @@ func (client *Client) ListProduct(request *ListProductRequest) (_result *ListPro
 
 // Summary:
 //
-// Queries the catalog list of the Meta Business platform.
+// Queries the list of catalogs on the Meta Business platform.
 //
 // Description:
 //
-// The China (Hangzhou) region is used as an example. The China (Hangzhou) region is used as an example. The China (Hangzhou) region is used as an example. The per-user QPS limit for this API is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
 //
 // @param request - ListProductCatalogRequest
 //
@@ -11655,11 +11804,11 @@ func (client *Client) ListProductCatalogWithOptions(request *ListProductCatalogR
 
 // Summary:
 //
-// Queries the catalog list of the Meta Business platform.
+// Queries the list of catalogs on the Meta Business platform.
 //
 // Description:
 //
-// The China (Hangzhou) region is used as an example. The China (Hangzhou) region is used as an example. The China (Hangzhou) region is used as an example. The per-user QPS limit for this API is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately.
+// The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable frequency.
 //
 // @param request - ListProductCatalogRequest
 //
@@ -11677,7 +11826,7 @@ func (client *Client) ListProductCatalog(request *ListProductCatalogRequest) (_r
 
 // Summary:
 //
-// Displays the Viber service number card for an application form.
+// Retrieves the Viber service account card of an application.
 //
 // @param request - ListViberServiceMessageRequest
 //
@@ -11733,7 +11882,7 @@ func (client *Client) ListViberServiceMessageWithOptions(request *ListViberServi
 
 // Summary:
 //
-// Displays the Viber service number card for an application form.
+// Retrieves the Viber service account card of an application.
 //
 // @param request - ListViberServiceMessageRequest
 //
@@ -11751,7 +11900,7 @@ func (client *Client) ListViberServiceMessage(request *ListViberServiceMessageRe
 
 // Summary:
 //
-// Lists message templates.
+// Queries a list of templates.
 //
 // @param request - ListWhatAppTemplateRequest
 //
@@ -11799,7 +11948,7 @@ func (client *Client) ListWhatAppTemplateWithOptions(request *ListWhatAppTemplat
 
 // Summary:
 //
-// Lists message templates.
+// Queries a list of templates.
 //
 // @param request - ListWhatAppTemplateRequest
 //
@@ -11817,17 +11966,17 @@ func (client *Client) ListWhatAppTemplate(request *ListWhatAppTemplateRequest) (
 
 // Summary:
 //
-// Modifies a message template. Only templates that have not been reviewed or that failed the review can be modified.
+// Modifies a message template. You can only modify templates that are pending review or have failed the review.
 //
 // Description:
 //
 // ### QPS limit
 //
-// The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.
+// The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // ### Status changes
 //
-// You can monitor template status and quality changes through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+// You can listen for changes in template status and quality by using MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
 //
 // @param tmpReq - ModifyChatappTemplateRequest
 //
@@ -11929,17 +12078,17 @@ func (client *Client) ModifyChatappTemplateWithOptions(tmpReq *ModifyChatappTemp
 
 // Summary:
 //
-// Modifies a message template. Only templates that have not been reviewed or that failed the review can be modified.
+// Modifies a message template. You can only modify templates that are pending review or have failed the review.
 //
 // Description:
 //
 // ### QPS limit
 //
-// The single-user QPS limit for this operation is 50 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.
+// The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // ### Status changes
 //
-// You can monitor template status and quality changes through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+// You can listen for changes in template status and quality by using MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
 //
 // @param request - ModifyChatappTemplateRequest
 //
@@ -11957,7 +12106,7 @@ func (client *Client) ModifyChatappTemplate(request *ModifyChatappTemplateReques
 
 // Summary:
 //
-// Modifies some properties of a template.
+// Modifies specific attributes of a template.
 //
 // @param request - ModifyChatappTemplatePropertiesRequest
 //
@@ -12033,7 +12182,7 @@ func (client *Client) ModifyChatappTemplatePropertiesWithOptions(request *Modify
 
 // Summary:
 //
-// Modifies some properties of a template.
+// Modifies specific attributes of a template.
 //
 // @param request - ModifyChatappTemplatePropertiesRequest
 //
@@ -12155,11 +12304,11 @@ func (client *Client) ModifyFlow(request *ModifyFlowRequest) (_result *ModifyFlo
 
 // Summary:
 //
-// Modifies the commercial information of a phone number.
+// Updates the business information of a phone number.
 //
 // Description:
 //
-// The China Message Service (China) API has a single-user QPS limit of 10 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Manage your calls appropriately.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
 //
 // @param tmpReq - ModifyPhoneBusinessProfileRequest
 //
@@ -12253,11 +12402,11 @@ func (client *Client) ModifyPhoneBusinessProfileWithOptions(tmpReq *ModifyPhoneB
 
 // Summary:
 //
-// Modifies the commercial information of a phone number.
+// Updates the business information of a phone number.
 //
 // Description:
 //
-// The China Message Service (China) API has a single-user QPS limit of 10 calls per second. If this limit is exceeded, throttling is triggered, which may affect your business. Manage your calls appropriately.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
 //
 // @param request - ModifyPhoneBusinessProfileRequest
 //
@@ -12275,7 +12424,7 @@ func (client *Client) ModifyPhoneBusinessProfile(request *ModifyPhoneBusinessPro
 
 // Summary:
 //
-// Modifies the group associations of contacts.
+// Modifies the groups of contacts.
 //
 // @param tmpReq - MoveContactToGroupRequest
 //
@@ -12353,7 +12502,7 @@ func (client *Client) MoveContactToGroupWithOptions(tmpReq *MoveContactToGroupRe
 
 // Summary:
 //
-// Modifies the group associations of contacts.
+// Modifies the groups of contacts.
 //
 // @param request - MoveContactToGroupRequest
 //
@@ -12371,17 +12520,17 @@ func (client *Client) MoveContactToGroup(request *MoveContactToGroupRequest) (_r
 
 // Summary:
 //
-// Offlines a flow version.
+// Takes a flow version offline.
 //
 // Description:
 //
-// - You can call this operation to offline a flow version, or click the flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to enter the canvas orchestration page and manually offline the flow version.
+// - You can call this operation to take a flow version offline, or click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually take the flow version offline.
 //
-// - Before calling this operation, make sure the flow you created is already online.
+// - Before calling this operation, make sure that the flow you created is online.
 //
-// - If the flow you created is not online, click the flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to enter the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://help.aliyun.com/document_detail/2937203.html) operation to bring the flow version online.
+// - If the flow you created is not online, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow version online.
 //
-// - After the flow version is offlined, the orchestrated flow stops running, which may affect your business. Proceed with caution.
+// - After a flow version is taken offline, the orchestrated flow stops running. This may affect your business. Proceed with caution.
 //
 // @param tmpReq - OfflineFlowVersionRequest
 //
@@ -12459,17 +12608,17 @@ func (client *Client) OfflineFlowVersionWithOptions(tmpReq *OfflineFlowVersionRe
 
 // Summary:
 //
-// Offlines a flow version.
+// Takes a flow version offline.
 //
 // Description:
 //
-// - You can call this operation to offline a flow version, or click the flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to enter the canvas orchestration page and manually offline the flow version.
+// - You can call this operation to take a flow version offline, or click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually take the flow version offline.
 //
-// - Before calling this operation, make sure the flow you created is already online.
+// - Before calling this operation, make sure that the flow you created is online.
 //
-// - If the flow you created is not online, click the flow name in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to enter the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://help.aliyun.com/document_detail/2937203.html) operation to bring the flow version online.
+// - If the flow you created is not online, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow version online.
 //
-// - After the flow version is offlined, the orchestrated flow stops running, which may affect your business. Proceed with caution.
+// - After a flow version is taken offline, the orchestrated flow stops running. This may affect your business. Proceed with caution.
 //
 // @param request - OfflineFlowVersionRequest
 //
@@ -12491,13 +12640,13 @@ func (client *Client) OfflineFlowVersion(request *OfflineFlowVersionRequest) (_r
 //
 // Description:
 //
-// - You can call this operation to publish a flow version. You can also click a flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and manually publish a flow version.
+// - You can call this operation to publish a flow version. You can also click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually publish the flow version.
 //
-// - Before calling this operation, make sure that you have a successfully created flow and that your flow is bindded to a phone number or merchant account ID.
+// - Before you call this operation, make sure that you have created a flow and bound a phone number or merchant account ID to it.
 //
-// - If you do not have a successfully created flow, you can manually create a flow and bindded it to a phone number or merchant account ID on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, or call the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) and [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operations to create a flow and bind it to a phone number or merchant account ID.
+// - If you do not have a created flow, you can manually create a flow and bind a phone number or merchant account ID to it in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder), or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) and [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operations to create a flow and bind a phone number or merchant account ID to it.
 //
-// - After a flow with a non-manual trigger type is published, the flow is triggered when the bound phone number or merchant account sends a message to the merchant. If your flow contains components that incur fees for corresponding cloud services, such as message sending or function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.
+// - After a flow with a non-manual trigger type is published, the flow is triggered when the bound phone number or merchant account sends a message to the merchant. If your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before you use this operation.
 //
 // @param tmpReq - OnlineFlowVersionRequest
 //
@@ -12579,13 +12728,13 @@ func (client *Client) OnlineFlowVersionWithOptions(tmpReq *OnlineFlowVersionRequ
 //
 // Description:
 //
-// - You can call this operation to publish a flow version. You can also click a flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and manually publish a flow version.
+// - You can call this operation to publish a flow version. You can also click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and manually publish the flow version.
 //
-// - Before calling this operation, make sure that you have a successfully created flow and that your flow is bindded to a phone number or merchant account ID.
+// - Before you call this operation, make sure that you have created a flow and bound a phone number or merchant account ID to it.
 //
-// - If you do not have a successfully created flow, you can manually create a flow and bindded it to a phone number or merchant account ID on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page, or call the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) and [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operations to create a flow and bind it to a phone number or merchant account ID.
+// - If you do not have a created flow, you can manually create a flow and bind a phone number or merchant account ID to it in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder), or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) and [FlowBindPhone](https://help.aliyun.com/document_detail/2937190.html) operations to create a flow and bind a phone number or merchant account ID to it.
 //
-// - After a flow with a non-manual trigger type is published, the flow is triggered when the bound phone number or merchant account sends a message to the merchant. If your flow contains components that incur fees for corresponding cloud services, such as message sending or function calling, make sure that you fully understand the billing methods and pricing of the related services before using this operation.
+// - After a flow with a non-manual trigger type is published, the flow is triggered when the bound phone number or merchant account sends a message to the merchant. If your flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, make sure that you fully understand the billing methods and pricing of the related services before you use this operation.
 //
 // @param request - OnlineFlowVersionRequest
 //
@@ -12849,11 +12998,11 @@ func (client *Client) PublishFlow(request *PublishFlowRequest) (_result *Publish
 
 // Summary:
 //
-// Queries the WhatsApp Business Account (WABA) that is bound to a customer account.
+// Queries the WABA associated with a customer.
 //
 // Description:
 //
-// This API has a per-user QPS limit of 10. Calls that exceed this limit are subject to flow control, which may impact your business. Make API calls at a reasonable rate.
+// The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
 //
 // @param request - QueryChatappBindWabaRequest
 //
@@ -12913,11 +13062,11 @@ func (client *Client) QueryChatappBindWabaWithOptions(request *QueryChatappBindW
 
 // Summary:
 //
-// Queries the WhatsApp Business Account (WABA) that is bound to a customer account.
+// Queries the WABA associated with a customer.
 //
 // Description:
 //
-// This API has a per-user QPS limit of 10. Calls that exceed this limit are subject to flow control, which may impact your business. Make API calls at a reasonable rate.
+// The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
 //
 // @param request - QueryChatappBindWabaRequest
 //
@@ -12935,11 +13084,11 @@ func (client *Client) QueryChatappBindWaba(request *QueryChatappBindWabaRequest)
 
 // Summary:
 //
-// Queries all phone numbers used for sending messages and their statuses for a customer.
+// Queries all sender phone numbers and their statuses for a customer.
 //
 // Description:
 //
-// This API is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this API within the specified limit.
+// The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
 //
 // @param request - QueryChatappPhoneNumbersRequest
 //
@@ -13003,11 +13152,11 @@ func (client *Client) QueryChatappPhoneNumbersWithOptions(request *QueryChatappP
 
 // Summary:
 //
-// Queries all phone numbers used for sending messages and their statuses for a customer.
+// Queries all sender phone numbers and their statuses for a customer.
 //
 // Description:
 //
-// This API is limited to 10 queries per second (QPS) for each user. If you exceed this limit, API calls are throttled, which can affect your business. Call this API within the specified limit.
+// The queries per second (QPS) limit per user for this API operation is 10. If you exceed this limit, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
 //
 // @param request - QueryChatappPhoneNumbersRequest
 //
@@ -13025,7 +13174,7 @@ func (client *Client) QueryChatappPhoneNumbers(request *QueryChatappPhoneNumbers
 
 // Summary:
 //
-// Gets the details of a specified instance.
+// Queries an instance.
 //
 // @param request - QueryInstanceRequest
 //
@@ -13069,7 +13218,7 @@ func (client *Client) QueryInstanceWithOptions(request *QueryInstanceRequest, ru
 
 // Summary:
 //
-// Gets the details of a specified instance.
+// Queries an instance.
 //
 // @param request - QueryInstanceRequest
 //
@@ -13087,7 +13236,7 @@ func (client *Client) QueryInstance(request *QueryInstanceRequest) (_result *Que
 
 // Summary:
 //
-// Queries whether a marketing message is effective.
+// Queries whether a marketing message takes effect.
 //
 // @param request - QueryMMLActiveRequest
 //
@@ -13143,7 +13292,7 @@ func (client *Client) QueryMMLActiveWithOptions(request *QueryMMLActiveRequest, 
 
 // Summary:
 //
-// Queries whether a marketing message is effective.
+// Queries whether a marketing message takes effect.
 //
 // @param request - QueryMMLActiveRequest
 //
@@ -13165,7 +13314,7 @@ func (client *Client) QueryMMLActive(request *QueryMMLActiveRequest) (_result *Q
 //
 // Description:
 //
-// The queries per second (QPS) limit for this operation is 10 per user. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+// The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - QueryPhoneBusinessProfileRequest
 //
@@ -13229,7 +13378,7 @@ func (client *Client) QueryPhoneBusinessProfileWithOptions(request *QueryPhoneBu
 //
 // Description:
 //
-// The queries per second (QPS) limit for this operation is 10 per user. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+// The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - QueryPhoneBusinessProfileRequest
 //
@@ -13337,11 +13486,11 @@ func (client *Client) QueryWabaBusinessInfo(request *QueryWabaBusinessInfoReques
 //
 // Description:
 //
-// - You can call this operation to retrieve flow details, or manually view flow details in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can call this operation to retrieve flow details or manually view the flow details in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, ensure that you have a successfully created flow.
+// - Before calling this operation, ensure that you have successfully created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you do not have a successfully created flow, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create one.
 //
 // @param tmpReq - ReadChatFlowRequest
 //
@@ -13415,11 +13564,11 @@ func (client *Client) ReadChatFlowWithOptions(tmpReq *ReadChatFlowRequest, runti
 //
 // Description:
 //
-// - You can call this operation to retrieve flow details, or manually view flow details in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can call this operation to retrieve flow details or manually view the flow details in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, ensure that you have a successfully created flow.
+// - Before calling this operation, ensure that you have successfully created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow in the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you do not have a successfully created flow, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create one.
 //
 // @param request - ReadChatFlowRequest
 //
@@ -13441,11 +13590,11 @@ func (client *Client) ReadChatFlow(request *ReadChatFlowRequest) (_result *ReadC
 //
 // Description:
 //
-// - Before calling this operation, make sure that flow log settings have been created for your flow.
+// - Before calling this operation, make sure that flow log settings are created for your flow.
 //
-// - If flow log settings have not been created for your flow, first create them by calling the [CreateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937211.html) operation.
+// - If flow log settings are not created for your flow, call the [CreateChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlowLogSetting) operation to create flow log settings first.
 //
-// - You can use the unique ID returned by this operation to call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the flow log settings.
+// - You can use the unique ID of the settings returned by this operation to call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the flow log settings.
 //
 // @param request - ReadChatFlowLogSettingRequest
 //
@@ -13505,11 +13654,11 @@ func (client *Client) ReadChatFlowLogSettingWithOptions(request *ReadChatFlowLog
 //
 // Description:
 //
-// - Before calling this operation, make sure that flow log settings have been created for your flow.
+// - Before calling this operation, make sure that flow log settings are created for your flow.
 //
-// - If flow log settings have not been created for your flow, first create them by calling the [CreateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937211.html) operation.
+// - If flow log settings are not created for your flow, call the [CreateChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlowLogSetting) operation to create flow log settings first.
 //
-// - You can use the unique ID returned by this operation to call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the flow log settings.
+// - You can use the unique ID of the settings returned by this operation to call the [UpdateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937210.html) operation to update the flow log settings.
 //
 // @param request - ReadChatFlowLogSettingRequest
 //
@@ -13527,15 +13676,15 @@ func (client *Client) ReadChatFlowLogSetting(request *ReadChatFlowLogSettingRequ
 
 // Summary:
 //
-// Retrieves a flow version.
+// Retrieves the flow version.
 //
 // Description:
 //
-// - You can call this operation to query a flow version. You can also click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and view the flow version.
+// - You can call this operation to query the flow version, or click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view the flow version.
 //
-// - Before calling this operation, make sure that you have successfully created a flow.
+// - Before calling this operation, make sure that you have created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html).
+// - If you do not have a created flow, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
 // @param tmpReq - ReadFlowVersionRequest
 //
@@ -13617,15 +13766,15 @@ func (client *Client) ReadFlowVersionWithOptions(tmpReq *ReadFlowVersionRequest,
 
 // Summary:
 //
-// Retrieves a flow version.
+// Retrieves the flow version.
 //
 // Description:
 //
-// - You can call this operation to query a flow version. You can also click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and view the flow version.
+// - You can call this operation to query the flow version, or click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration page and view the flow version.
 //
-// - Before calling this operation, make sure that you have successfully created a flow.
+// - Before calling this operation, make sure that you have created a flow.
 //
-// - If you do not have a successfully created flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html).
+// - If you do not have a created flow, you can manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
 // @param request - ReadFlowVersionRequest
 //
@@ -13721,11 +13870,11 @@ func (client *Client) RemoveContactById(request *RemoveContactByIdRequest) (_res
 
 // Summary:
 //
-// Sends a request to the WhatsApp Conversions API.
+// Calls the WhatsApp Conversion API.
 //
 // Description:
 //
-// The China-specific QPS limit for a single user of this API operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+// The queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param tmpReq - RequestWhatsappConversionApiRequest
 //
@@ -13795,11 +13944,11 @@ func (client *Client) RequestWhatsappConversionApiWithOptions(tmpReq *RequestWha
 
 // Summary:
 //
-// Sends a request to the WhatsApp Conversions API.
+// Calls the WhatsApp Conversion API.
 //
 // Description:
 //
-// The China-specific QPS limit for a single user of this API operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
+// The queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - RequestWhatsappConversionApiRequest
 //
@@ -13821,27 +13970,27 @@ func (client *Client) RequestWhatsappConversionApi(request *RequestWhatsappConve
 //
 // Description:
 //
-// - You can call this operation to send messages in batches. You can also manually send messages in batches on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **Message Sending*	- page.
+// - You can call this operation to send messages in batches, or manually send messages in batches on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage*	- > **Message Sending*	- page.
 //
 // - Before calling this operation, make sure that you have created a channel and have an approved template.
 //
-// - For WhatsApp channels, complete [WABA registration and bindng](https://help.aliyun.com/document_detail/172335.html) and [add a phone number](https://help.aliyun.com/document_detail/2656131.html).
+// - For the WhatsApp channel type, complete [WABA registration and binding](https://help.aliyun.com/document_detail/172335.html) and [add a phone number](https://help.aliyun.com/document_detail/2656131.html).
 //
-// - For Messenger channels, complete [connecting a public page account](https://help.aliyun.com/document_detail/2837713.html).
+// - For the Messenger channel type, complete [connecting a public page account](https://help.aliyun.com/document_detail/2837713.html).
 //
-// - For Instagram channels, complete [connecting a professional account](https://help.aliyun.com/document_detail/2837720.html).
+// - For the Instagram channel type, complete [connecting a professional account](https://help.aliyun.com/document_detail/2837720.html).
 //
-// <props="intl">- For Viber channels, complete [applying for a service ID](https://help.aliyun.com/document_detail/2807995.html).
+// <props="intl">- For the Viber channel type, complete [applying for a service number](https://help.aliyun.com/document_detail/2807995.html).
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.
+// - The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.
 //
-// - A maximum of 1,000 phone numbers are supported per request.
+// - A single request supports a maximum of 1,000 phone numbers.
 //
 // ### Status changes
 //
-// You can monitor message sending status through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+// You can monitor message delivery status changes through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
 //
 // @param tmpReq - SendChatappMassMessageRequest
 //
@@ -13971,27 +14120,27 @@ func (client *Client) SendChatappMassMessageWithOptions(tmpReq *SendChatappMassM
 //
 // Description:
 //
-// - You can call this operation to send messages in batches. You can also manually send messages in batches on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **Message Sending*	- page.
+// - You can call this operation to send messages in batches, or manually send messages in batches on the <props="china">[**Channel Management**](https://chatapp.console.aliyun.com/ChannelsManagement)<props="intl">[**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Manage*	- > **Message Sending*	- page.
 //
 // - Before calling this operation, make sure that you have created a channel and have an approved template.
 //
-// - For WhatsApp channels, complete [WABA registration and bindng](https://help.aliyun.com/document_detail/172335.html) and [add a phone number](https://help.aliyun.com/document_detail/2656131.html).
+// - For the WhatsApp channel type, complete [WABA registration and binding](https://help.aliyun.com/document_detail/172335.html) and [add a phone number](https://help.aliyun.com/document_detail/2656131.html).
 //
-// - For Messenger channels, complete [connecting a public page account](https://help.aliyun.com/document_detail/2837713.html).
+// - For the Messenger channel type, complete [connecting a public page account](https://help.aliyun.com/document_detail/2837713.html).
 //
-// - For Instagram channels, complete [connecting a professional account](https://help.aliyun.com/document_detail/2837720.html).
+// - For the Instagram channel type, complete [connecting a professional account](https://help.aliyun.com/document_detail/2837720.html).
 //
-// <props="intl">- For Viber channels, complete [applying for a service ID](https://help.aliyun.com/document_detail/2807995.html).
+// <props="intl">- For the Viber channel type, complete [applying for a service number](https://help.aliyun.com/document_detail/2807995.html).
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - The single-user QPS limit for this operation is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.
+// - The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable rate.
 //
-// - A maximum of 1,000 phone numbers are supported per request.
+// - A single request supports a maximum of 1,000 phone numbers.
 //
 // ### Status changes
 //
-// You can monitor message sending status through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
+// You can monitor message delivery status changes through MNS or HTTP. For more information, see [Receipt messages](https://help.aliyun.com/document_detail/421545.html).
 //
 // @param request - SendChatappMassMessageRequest
 //
@@ -14265,7 +14414,7 @@ func (client *Client) SendChatappMessage(request *SendChatappMessageRequest) (_r
 
 // Summary:
 //
-// Submits the result of a verification code check.
+// Submits the verification code validation result.
 //
 // @param request - SubmitVerifyCodeResultRequest
 //
@@ -14317,7 +14466,7 @@ func (client *Client) SubmitVerifyCodeResultWithOptions(request *SubmitVerifyCod
 
 // Summary:
 //
-// Submits the result of a verification code check.
+// Submits the verification code validation result.
 //
 // @param request - SubmitVerifyCodeResultRequest
 //
@@ -14335,13 +14484,13 @@ func (client *Client) SubmitVerifyCodeResult(request *SubmitVerifyCodeResultRequ
 
 // Summary:
 //
-// Synchronizes business app historical records.
+// Synchronizes the history records of a business app.
 //
 // Description:
 //
-// - Before calling this operation, configure the webhooks for messages and receipts by using [UpdatePhoneWebhook](https://help.aliyun.com/document_detail/600763.html) and [UpdateAccountWebhook](https://help.aliyun.com/document_detail/600765.html). Otherwise, the webhook address cannot be found during historical message synchronization, which causes the synchronization to fail.
+// - Before calling this operation, configure webhooks for messages and receipts by using [UpdatePhoneWebhook](https://help.aliyun.com/document_detail/600763.html) and [UpdateAccountWebhook](https://help.aliyun.com/document_detail/600765.html). Otherwise, the system cannot find the configured webhook URLs during history message synchronization, which causes the synchronization to fail.
 //
-// - This operation takes effect only once. After the first call, subsequent calls do not trigger historical message pushes.
+// - This operation takes effect only once. Subsequent calls do not push history messages again.
 //
 // @param request - SyncBusinessAppHistoryRequest
 //
@@ -14401,13 +14550,13 @@ func (client *Client) SyncBusinessAppHistoryWithOptions(request *SyncBusinessApp
 
 // Summary:
 //
-// Synchronizes business app historical records.
+// Synchronizes the history records of a business app.
 //
 // Description:
 //
-// - Before calling this operation, configure the webhooks for messages and receipts by using [UpdatePhoneWebhook](https://help.aliyun.com/document_detail/600763.html) and [UpdateAccountWebhook](https://help.aliyun.com/document_detail/600765.html). Otherwise, the webhook address cannot be found during historical message synchronization, which causes the synchronization to fail.
+// - Before calling this operation, configure webhooks for messages and receipts by using [UpdatePhoneWebhook](https://help.aliyun.com/document_detail/600763.html) and [UpdateAccountWebhook](https://help.aliyun.com/document_detail/600765.html). Otherwise, the system cannot find the configured webhook URLs during history message synchronization, which causes the synchronization to fail.
 //
-// - This operation takes effect only once. After the first call, subsequent calls do not trigger historical message pushes.
+// - This operation takes effect only once. Subsequent calls do not push history messages again.
 //
 // @param request - SyncBusinessAppHistoryRequest
 //
@@ -14425,7 +14574,7 @@ func (client *Client) SyncBusinessAppHistory(request *SyncBusinessAppHistoryRequ
 
 // Summary:
 //
-// Syncs a WhatsApp flow.
+// Synchronizes a flow.
 //
 // @param request - SyncFlowRequest
 //
@@ -14481,7 +14630,7 @@ func (client *Client) SyncFlowWithOptions(request *SyncFlowRequest, runtime *dar
 
 // Summary:
 //
-// Syncs a WhatsApp flow.
+// Synchronizes a flow.
 //
 // @param request - SyncFlowRequest
 //
@@ -14499,7 +14648,7 @@ func (client *Client) SyncFlow(request *SyncFlowRequest) (_result *SyncFlowRespo
 
 // Summary:
 //
-// Synchronously queries the budget.
+// Queries the budget synchronously.
 //
 // @param request - SyncMessageCampaignRequest
 //
@@ -14559,7 +14708,7 @@ func (client *Client) SyncMessageCampaignWithOptions(request *SyncMessageCampaig
 
 // Summary:
 //
-// Synchronously queries the budget.
+// Queries the budget synchronously.
 //
 // @param request - SyncMessageCampaignRequest
 //
@@ -14663,17 +14812,17 @@ func (client *Client) SyncMessengerSubscriptionToken(request *SyncMessengerSubsc
 
 // Summary:
 //
-// Triggers an online chat flow that has a manual trigger.
+// Triggers an online flow version whose trigger type is manual.
 //
 // Description:
 //
-// - You can call this operation to trigger a published version of a flow that has a manual trigger. You can also trigger the flow from the [Marketing Campaign Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) page if the flow is associated with a marketing campaign.
+// - You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) console by using a flow with a manual trigger that is associated with a marketing activity.
 //
-// - Before you call this operation, make sure that the flow has a manual trigger and is published.
+// - Before calling this operation, ensure that the flow you created has a manual trigger and is online.
 //
-// - If a flow with a manual trigger does not have a published version, you must publish it. In [Chat Flow](https://chatapp.console.aliyun.com/ChatFlowBuilder), you can click the flow name to open the canvas and publish the version. Alternatively, you can call the [OnlineFlowVersion](https://help.aliyun.com/document_detail/2937203.html) API to publish the version.
+// - If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow version online.
 //
-// - If your flow contains components that incur costs, such as message sending or function invocations, make sure that you understand the billing methods and pricing for these products before you trigger the flow.
+// - After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.
 //
 // @param tmpReq - TriggerChatFlowRequest
 //
@@ -14755,17 +14904,17 @@ func (client *Client) TriggerChatFlowWithOptions(tmpReq *TriggerChatFlowRequest,
 
 // Summary:
 //
-// Triggers an online chat flow that has a manual trigger.
+// Triggers an online flow version whose trigger type is manual.
 //
 // Description:
 //
-// - You can call this operation to trigger a published version of a flow that has a manual trigger. You can also trigger the flow from the [Marketing Campaign Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) page if the flow is associated with a marketing campaign.
+// - You can call this operation to trigger an online flow version whose trigger type is manual. You can also trigger the flow in the [Marketing Activity Management](https://chatapp.console.aliyun.com/MarketingActivityManagement) console by using a flow with a manual trigger that is associated with a marketing activity.
 //
-// - Before you call this operation, make sure that the flow has a manual trigger and is published.
+// - Before calling this operation, ensure that the flow you created has a manual trigger and is online.
 //
-// - If a flow with a manual trigger does not have a published version, you must publish it. In [Chat Flow](https://chatapp.console.aliyun.com/ChatFlowBuilder), you can click the flow name to open the canvas and publish the version. Alternatively, you can call the [OnlineFlowVersion](https://help.aliyun.com/document_detail/2937203.html) API to publish the version.
+// - If the flow with a manual trigger that you created does not have an online version, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page and manually bring the flow version online, or call the [OnlineFlowVersion](https://api.aliyun.com/document/cams/2020-06-06/OnlineFlowVersion) operation to bring the flow version online.
 //
-// - If your flow contains components that incur costs, such as message sending or function invocations, make sure that you understand the billing methods and pricing for these products before you trigger the flow.
+// - After you trigger an online flow, if the flow contains components that incur fees for corresponding cloud services, such as message sending and function calling, ensure that you fully understand the billing methods and pricing of the related services before you use this operation.
 //
 // @param request - TriggerChatFlowRequest
 //
@@ -14783,7 +14932,7 @@ func (client *Client) TriggerChatFlow(request *TriggerChatFlowRequest) (_result 
 
 // Summary:
 //
-// Unbinds an email account.
+// Disassociates an email account.
 //
 // @param request - UnbindDmAccountRequest
 //
@@ -14839,7 +14988,7 @@ func (client *Client) UnbindDmAccountWithOptions(request *UnbindDmAccountRequest
 
 // Summary:
 //
-// Unbinds an email account.
+// Disassociates an email account.
 //
 // @param request - UnbindDmAccountRequest
 //
@@ -14951,7 +15100,7 @@ func (client *Client) UpdateAccountWebhook(request *UpdateAccountWebhookRequest)
 
 // Summary:
 //
-// Modifies a Viber application.
+// Updates a Viber application form.
 //
 // @param tmpReq - UpdateAuditRequestRequest
 //
@@ -15025,7 +15174,7 @@ func (client *Client) UpdateAuditRequestWithOptions(tmpReq *UpdateAuditRequestRe
 
 // Summary:
 //
-// Modifies a Viber application.
+// Updates a Viber application form.
 //
 // @param request - UpdateAuditRequestRequest
 //
@@ -15047,11 +15196,11 @@ func (client *Client) UpdateAuditRequest(request *UpdateAuditRequestRequest) (_r
 //
 // Description:
 //
-// - You can call this operation to update the basic information of a flow, or manually update it in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- > **Basic Information**.
+// - You can call this operation to update the basic information of a flow, or manually update it on the **Basic Information*	- page by choosing **Settings*	- > **Basic Information*	- in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure you have a successfully created flow.
+// - Before calling this operation, ensure that you have created a flow.
 //
-// - If you do not have a successfully created flow, click **Create Flow*	- in the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) to manually create one.
+// - If you do not have a created flow, you can click **Create Flow*	- in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) to manually create one.
 //
 // @param tmpReq - UpdateChatFlowRequest
 //
@@ -15133,11 +15282,11 @@ func (client *Client) UpdateChatFlowWithOptions(tmpReq *UpdateChatFlowRequest, r
 //
 // Description:
 //
-// - You can call this operation to update the basic information of a flow, or manually update it in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- > **Basic Information**.
+// - You can call this operation to update the basic information of a flow, or manually update it on the **Basic Information*	- page by choosing **Settings*	- > **Basic Information*	- in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure you have a successfully created flow.
+// - Before calling this operation, ensure that you have created a flow.
 //
-// - If you do not have a successfully created flow, click **Create Flow*	- in the [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) to manually create one.
+// - If you do not have a created flow, you can click **Create Flow*	- in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder) to manually create one.
 //
 // @param request - UpdateChatFlowRequest
 //
@@ -15159,13 +15308,13 @@ func (client *Client) UpdateChatFlow(request *UpdateChatFlowRequest) (_result *U
 //
 // Description:
 //
-// - You can call this operation to update flow log settings, or manually update them in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- > **Log**.
+// - You can call this operation to update the flow log settings, or manually update them on the **Logs*	- tab of the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that you have activated [Simple Log Service](https://sls.console.aliyun.com/lognext/open) and created flow log settings.
+// - Before you call this operation, make sure that you have activated [Simple Log Service](https://sls.console.aliyun.com/lognext/open) and created flow log settings.
 //
-// - If you have not created flow log settings for the flow, first create them by calling the [CreateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937211.html) operation.
+// - If you have not created flow log settings for the flow, call the [CreateChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlowLogSetting) operation to create flow log settings first.
 //
-// - Updating flow log settings may affect your business. Proceed with caution.
+// - Updating the flow log settings may affect your business. Proceed with caution.
 //
 // @param request - UpdateChatFlowLogSettingRequest
 //
@@ -15233,13 +15382,13 @@ func (client *Client) UpdateChatFlowLogSettingWithOptions(request *UpdateChatFlo
 //
 // Description:
 //
-// - You can call this operation to update flow log settings, or manually update them in [**Flow Builder**](https://chatapp.console.aliyun.com/ChatFlowBuilder) > **Settings*	- > **Log**.
+// - You can call this operation to update the flow log settings, or manually update them on the **Logs*	- tab of the **Settings*	- page in the [**Flow Editor**](https://chatapp.console.aliyun.com/ChatFlowBuilder).
 //
-// - Before calling this operation, make sure that you have activated [Simple Log Service](https://sls.console.aliyun.com/lognext/open) and created flow log settings.
+// - Before you call this operation, make sure that you have activated [Simple Log Service](https://sls.console.aliyun.com/lognext/open) and created flow log settings.
 //
-// - If you have not created flow log settings for the flow, first create them by calling the [CreateChatFlowLogSetting](https://help.aliyun.com/document_detail/2937211.html) operation.
+// - If you have not created flow log settings for the flow, call the [CreateChatFlowLogSetting](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlowLogSetting) operation to create flow log settings first.
 //
-// - Updating flow log settings may affect your business. Proceed with caution.
+// - Updating the flow log settings may affect your business. Proceed with caution.
 //
 // @param request - UpdateChatFlowLogSettingRequest
 //
@@ -15261,13 +15410,13 @@ func (client *Client) UpdateChatFlowLogSetting(request *UpdateChatFlowLogSetting
 //
 // Description:
 //
-//	Notice: Modifying IM group information through API is a Meta beta feature. Contact your account manager to request allowlisting.
+// <notice>The feature to modify IM groups through the API is in the Meta closed beta. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Creating WhatsApp groups through API is a Meta beta feature. Contact your account manager to request allowlisting.
+// - The feature to create WhatsApp groups through the API is in the Meta closed beta. Contact your account manager to apply for whitelist access.
 //
-// - Before calling this operation, make sure that you have an IM group that has been created.
+// - Before you call this operation, make sure that you have created an IM group.
 //
-// - If you do not have a created IM group, create one by calling the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation.
+// - If you do not have an IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
 //
 // @param request - UpdateChatGroupRequest
 //
@@ -15351,13 +15500,13 @@ func (client *Client) UpdateChatGroupWithOptions(request *UpdateChatGroupRequest
 //
 // Description:
 //
-//	Notice: Modifying IM group information through API is a Meta beta feature. Contact your account manager to request allowlisting.
+// <notice>The feature to modify IM groups through the API is in the Meta closed beta. Contact your account manager to apply for whitelist access.</notice>
 //
-// - Creating WhatsApp groups through API is a Meta beta feature. Contact your account manager to request allowlisting.
+// - The feature to create WhatsApp groups through the API is in the Meta closed beta. Contact your account manager to apply for whitelist access.
 //
-// - Before calling this operation, make sure that you have an IM group that has been created.
+// - Before you call this operation, make sure that you have created an IM group.
 //
-// - If you do not have a created IM group, create one by calling the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation.
+// - If you do not have an IM group, you can call the [AddChatGroup](https://help.aliyun.com/document_detail/2998429.html) operation to create one.
 //
 // @param request - UpdateChatGroupRequest
 //
@@ -15469,7 +15618,7 @@ func (client *Client) UpdateCommerceSetting(request *UpdateCommerceSettingReques
 
 // Summary:
 //
-// Modifies a contact.
+// Updates a contact.
 //
 // @param tmpReq - UpdateContactByIdRequest
 //
@@ -15559,7 +15708,7 @@ func (client *Client) UpdateContactByIdWithOptions(tmpReq *UpdateContactByIdRequ
 
 // Summary:
 //
-// Modifies a contact.
+// Updates a contact.
 //
 // @param request - UpdateContactByIdRequest
 //
@@ -15577,15 +15726,15 @@ func (client *Client) UpdateContactById(request *UpdateContactByIdRequest) (_res
 
 // Summary:
 //
-// Modifies the welcome message, conversation starters, and commands for a phone number.
+// Modifies the welcome message, prompts, and commands for a phone number.
 //
 // Description:
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The single-user QPS limit for this API is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.
+// The QPS limit per user is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
 //
-// This API directly retrieves data from Facebook. Facebook imposes a limit on the total number of API calls. Use this API appropriately.
+// This operation directly pulls data from Facebook. The total number of Facebook API calls is limited. Use this operation reasonably.
 //
 // @param tmpReq - UpdateConversationalAutomationRequest
 //
@@ -15667,15 +15816,15 @@ func (client *Client) UpdateConversationalAutomationWithOptions(tmpReq *UpdateCo
 
 // Summary:
 //
-// Modifies the welcome message, conversation starters, and commands for a phone number.
+// Modifies the welcome message, prompts, and commands for a phone number.
 //
 // Description:
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The single-user QPS limit for this API is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this API appropriately.
+// The QPS limit per user is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
 //
-// This API directly retrieves data from Facebook. Facebook imposes a limit on the total number of API calls. Use this API appropriately.
+// This operation directly pulls data from Facebook. The total number of Facebook API calls is limited. Use this operation reasonably.
 //
 // @param request - UpdateConversationalAutomationRequest
 //
@@ -15697,7 +15846,7 @@ func (client *Client) UpdateConversationalAutomation(request *UpdateConversation
 //
 // Description:
 //
-// The China Mobile (China) QPS limit for this API is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Manage your calls appropriately.
+// The queries per second (QPS) limit per user is 5. If the number of API calls exceeds this limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - UpdateFlowJSONAssetRequest
 //
@@ -15765,7 +15914,7 @@ func (client *Client) UpdateFlowJSONAssetWithOptions(request *UpdateFlowJSONAsse
 //
 // Description:
 //
-// The China Mobile (China) QPS limit for this API is 5 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Manage your calls appropriately.
+// The queries per second (QPS) limit per user is 5. If the number of API calls exceeds this limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - UpdateFlowJSONAssetRequest
 //
@@ -15783,15 +15932,15 @@ func (client *Client) UpdateFlowJSONAsset(request *UpdateFlowJSONAssetRequest) (
 
 // Summary:
 //
-// Updates the DSL data of a flow version, used for updating the flow version on the canvas.
+// Updates the DSL data of a flow version for updating the flow version on the canvas.
 //
 // Description:
 //
-// - You can call this operation to update the DSL data of a flow version, or click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and update the DSL data of the flow version.
+// - You can call this operation to update the DSL data of a flow version. Alternatively, you can click the flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and update the DSL data of the flow version.
 //
-// - Before calling this operation, make sure that you have created a flow and the flow status is offline.
+// - Before calling this operation, ensure that you have created a flow and the flow is offline.
 //
-// - If you have not created a flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created a flow, you can manually create one on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
 // @param tmpReq - UpdateFlowVersionRequest
 //
@@ -15877,15 +16026,15 @@ func (client *Client) UpdateFlowVersionWithOptions(tmpReq *UpdateFlowVersionRequ
 
 // Summary:
 //
-// Updates the DSL data of a flow version, used for updating the flow version on the canvas.
+// Updates the DSL data of a flow version for updating the flow version on the canvas.
 //
 // Description:
 //
-// - You can call this operation to update the DSL data of a flow version, or click a flow name on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and update the DSL data of the flow version.
+// - You can call this operation to update the DSL data of a flow version. Alternatively, you can click the flow name on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page to go to the canvas orchestration page and update the DSL data of the flow version.
 //
-// - Before calling this operation, make sure that you have created a flow and the flow status is offline.
+// - Before calling this operation, ensure that you have created a flow and the flow is offline.
 //
-// - If you have not created a flow, you can manually create a flow on the [flow editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or create a flow by calling the [CreateChatFlow](https://help.aliyun.com/document_detail/2937204.html) operation.
+// - If you have not created a flow, you can manually create one on the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) page or call the [CreateChatFlow](https://api.aliyun.com/document/cams/2020-06-06/CreateChatFlow) operation to create a flow.
 //
 // @param request - UpdateFlowVersionRequest
 //
@@ -15981,7 +16130,7 @@ func (client *Client) UpdateGroupName(request *UpdateGroupNameRequest) (_result 
 
 // Summary:
 //
-// Updates the specified instance.
+// Modifies an instance.
 //
 // @param request - UpdateInstanceRequest
 //
@@ -16057,7 +16206,7 @@ func (client *Client) UpdateInstanceWithOptions(request *UpdateInstanceRequest, 
 
 // Summary:
 //
-// Updates the specified instance.
+// Modifies an instance.
 //
 // @param request - UpdateInstanceRequest
 //
@@ -16075,7 +16224,7 @@ func (client *Client) UpdateInstance(request *UpdateInstanceRequest) (_result *U
 
 // Summary:
 //
-// Modifies campaign information.
+// Updates the marketing campaign information.
 //
 // @param tmpReq - UpdateMarketingFLowRequest
 //
@@ -16185,7 +16334,7 @@ func (client *Client) UpdateMarketingFLowWithOptions(tmpReq *UpdateMarketingFLow
 
 // Summary:
 //
-// Modifies campaign information.
+// Updates the marketing campaign information.
 //
 // @param request - UpdateMarketingFLowRequest
 //
@@ -16207,13 +16356,13 @@ func (client *Client) UpdateMarketingFLow(request *UpdateMarketingFLowRequest) (
 //
 // Description:
 //
-// - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
+// - Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
 //
-// - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register a phone number.
+// - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
 //
 // #### QPS limit
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.
+// The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
 //
 // @param request - UpdatePhoneEncryptionPublicKeyRequest
 //
@@ -16281,13 +16430,13 @@ func (client *Client) UpdatePhoneEncryptionPublicKeyWithOptions(request *UpdateP
 //
 // Description:
 //
-// - Before calling this operation, make sure that a phone number has been added under your WABA and has passed phone number verification.
+// - Before you call this operation, make sure that a phone number has been added to your WhatsApp Business Account (WABA) and has passed phone number verification.
 //
-// - If no phone number has been added under your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code and register a phone number.
+// - If no phone number has been added to your WABA, call the [GetChatappVerifyCode](https://help.aliyun.com/document_detail/600746.html) and [ChatappVerifyAndRegister](https://help.aliyun.com/document_detail/600770.html) operations to obtain a verification code, verify the code, and register the phone number.
 //
 // #### QPS limit
 //
-// The single-user QPS limit for this operation is 5 calls per second. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation as appropriate.
+// The queries per second (QPS) limit per user is 5. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
 //
 // @param request - UpdatePhoneEncryptionPublicKeyRequest
 //
@@ -16419,11 +16568,11 @@ func (client *Client) UpdatePhoneMessageQrdl(request *UpdatePhoneMessageQrdlRequ
 
 // Summary:
 //
-// Modifies the callback URL information for a phone number.
+// Updates the callback URL information for a phone number.
 //
 // Description:
 //
-// The per-user QPS limit for this API is 10 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Call this API at a reasonable frequency.
+// The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
 //
 // @param request - UpdatePhoneWebhookRequest
 //
@@ -16499,11 +16648,11 @@ func (client *Client) UpdatePhoneWebhookWithOptions(request *UpdatePhoneWebhookR
 
 // Summary:
 //
-// Modifies the callback URL information for a phone number.
+// Updates the callback URL information for a phone number.
 //
 // Description:
 //
-// The per-user QPS limit for this API is 10 calls per second. If the limit is exceeded, API calls will be throttled, which may affect your business. Call this API at a reasonable frequency.
+// The queries per second (QPS) limit per user is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
 //
 // @param request - UpdatePhoneWebhookRequest
 //
@@ -16677,7 +16826,7 @@ func (client *Client) UpdateWhatsappUserName(request *UpdateWhatsappUserNameRequ
 
 // Summary:
 //
-// Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.
+// Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.
 //
 // @param tmpReq - WhatsappCallRequest
 //
@@ -16716,6 +16865,10 @@ func (client *Client) WhatsappCallWithOptions(tmpReq *WhatsappCallRequest, runti
 
 	if !dara.IsNil(request.OwnerId) {
 		query["OwnerId"] = request.OwnerId
+	}
+
+	if !dara.IsNil(request.RecipientType) {
+		query["RecipientType"] = request.RecipientType
 	}
 
 	if !dara.IsNil(request.ResourceOwnerAccount) {
@@ -16759,7 +16912,7 @@ func (client *Client) WhatsappCallWithOptions(tmpReq *WhatsappCallRequest, runti
 
 // Summary:
 //
-// Calls, answers, or hangs up a WhatsApp voice call. The WhatsApp voice call feature is currently in an invite-only phase. To use this feature, contact your account manager or customer service representative to request allowlisting. This feature cannot be used without allowlisting.
+// Initiates, answers, or hangs up WhatsApp voice calls. The WhatsApp voice call feature is currently available by invitation only. To use this feature, contact your account manager or customer service representative to request whitelist access. The feature is unavailable without whitelist access.
 //
 // @param request - WhatsappCallRequest
 //

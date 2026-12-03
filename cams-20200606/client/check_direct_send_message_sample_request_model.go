@@ -29,6 +29,10 @@ type CheckDirectSendMessageSampleRequest struct {
 	// cams-xx**
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	// The message body of the interactive type.
+	//
+	// example:
+	//
+	// {"type": "cta_url", "header": { "type": "text","text": "Order Update"}, "body": { "text": "Your order is ready."}, "action": { "name": "cta_url", "parameters": { "display_text": "View Order","url": "https://example.com"  } } }
 	Interactive map[string]interface{} `json:"Interactive,omitempty" xml:"Interactive,omitempty"`
 	// The message body of the text content.
 	//

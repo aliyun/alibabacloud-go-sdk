@@ -46,7 +46,7 @@ type ListChatappTemplateShrinkRequest struct {
 	//
 	// - **auditing**: Under review.
 	//
-	// - **unaudit**: Review suspended.
+	// - **unaudit**: Review paused.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type ListChatappTemplateShrinkRequest struct {
 	//
 	// 838888822*****
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The space ID of the ISV sub-customer, or the instance ID of a direct customer.
+	// The space ID of the ISV sub-customer or the instance ID of the direct customer.
 	//
 	// example:
 	//
@@ -72,15 +72,15 @@ type ListChatappTemplateShrinkRequest struct {
 	CustSpaceId *string `json:"CustSpaceId,omitempty" xml:"CustSpaceId,omitempty"`
 	// Deprecated
 	//
-	// The WabaId of the ISV customer.
+	// The WABA ID of the ISV customer.
 	//
-	// > This is a deprecated parameter. Use CustSpaceId instead.
+	// > **[Deprecated]*	- This parameter is deprecated. Use CustSpaceId instead.
 	//
 	// example:
 	//
 	// 65921621816****
 	CustWabaId *string `json:"CustWabaId,omitempty" xml:"CustWabaId,omitempty"`
-	// The ISV verification code, which is used to verify whether the RAM user is authorized by the ISV.
+	// The verification code of the ISV, which is used to verify whether the RAM user is authorized by the ISV.
 	//
 	// example:
 	//
@@ -99,11 +99,7 @@ type ListChatappTemplateShrinkRequest struct {
 	// hello_whatsapp
 	Name    *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The pagination settings.
-	//
-	// example:
-	//
-	// "page": "{\\"index\\": 1,\\"size\\": 20}
+	// The pagination parameters.
 	PageShrink           *string `json:"Page,omitempty" xml:"Page,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
