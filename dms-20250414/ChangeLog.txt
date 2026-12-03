@@ -1,3 +1,6 @@
+2026-12-03 Version: v5.0.1
+- Generated golang 2025-04-14 for Dms.
+
 2026-11-26 Version: v5.0.0
 - Delete API BatchCreateDataLakePartitions.
 - Update API CreateAirflow: add request parameters EnableLineage.

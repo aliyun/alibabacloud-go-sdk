@@ -28,7 +28,7 @@ type iSearchAgenticDatabaseResponseBody interface {
 type SearchAgenticDatabaseResponseBody struct {
 	// The list of databases.
 	Data []*AgenticDatabase `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error code. This parameter is returned when a request exception occurs.
+	// The error code. This parameter is returned when an exception occurs.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type SearchAgenticDatabaseResponseBody struct {
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The maximum number of entries returned per page in the current query.
+	// The maximum number of entries returned per page in this query.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type SearchAgenticDatabaseResponseBody struct {
 	//
 	// 67E910F2-4B62-5B0C-ACA3-7547695C****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

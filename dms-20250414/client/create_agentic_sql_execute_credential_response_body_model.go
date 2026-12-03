@@ -36,7 +36,7 @@ type CreateAgenticSqlExecuteCredentialResponseBody struct {
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ type CreateAgenticSqlExecuteCredentialResponseBodyData struct {
 	//
 	// example:
 	//
-	// ak_xxxxxxxx
+	// 0AHZ****
 	AccessKey *string `json:"AccessKey,omitempty" xml:"AccessKey,omitempty"`
-	// The AccessSecret of the credential. This value is returned only once when the credential is created. Keep it secure.
+	// The AccessKey secret of the credential. This value is returned only once when the credential is created. Keep it secure.
 	//
 	// example:
 	//
-	// xxxxxxxx
+	// 4nG8R****
 	AccessSecret *string `json:"AccessSecret,omitempty" xml:"AccessSecret,omitempty"`
 	// The name of the instance.
 	//

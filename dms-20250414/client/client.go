@@ -4068,7 +4068,7 @@ func (client *Client) GetAgenticDataSource(request *GetAgenticDataSourceRequest)
 
 // Summary:
 //
-// Queries the details of a database in Agentic DMS based on the database UUID.
+// Queries the details of a database in Agentic DMS by database UUID.
 //
 // @param request - GetAgenticDatabaseRequest
 //
@@ -4112,7 +4112,7 @@ func (client *Client) GetAgenticDatabaseWithOptions(request *GetAgenticDatabaseR
 
 // Summary:
 //
-// Queries the details of a database in Agentic DMS based on the database UUID.
+// Queries the details of a database in Agentic DMS by database UUID.
 //
 // @param request - GetAgenticDatabaseRequest
 //
@@ -5999,7 +5999,7 @@ func (client *Client) ListAgenticDataSources(request *ListAgenticDataSourcesRequ
 
 // Summary:
 //
-// Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.
+// Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.
 //
 // @param request - ListAgenticDatabaseRequest
 //
@@ -6063,7 +6063,7 @@ func (client *Client) ListAgenticDatabaseWithOptions(request *ListAgenticDatabas
 
 // Summary:
 //
-// Performs a paged query for the list of databases in a specified catalog, with options to filter by name prefix and specify the sorting method for paging.
+// Performs a paging query to list databases in a specified catalog. You can filter the results by name prefix and specify the sorting method.
 //
 // @param request - ListAgenticDatabaseRequest
 //
@@ -9501,7 +9501,7 @@ func (client *Client) SearchAgenticCatalog(request *SearchAgenticCatalogRequest)
 
 // Summary:
 //
-// Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.
+// Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.
 //
 // @param request - SearchAgenticDatabaseRequest
 //
@@ -9565,7 +9565,7 @@ func (client *Client) SearchAgenticDatabaseWithOptions(request *SearchAgenticDat
 
 // Summary:
 //
-// Searches for databases across catalogs by keyword. You can filter the results by catalog, database type, and environment type. The results are paginated.
+// Searches for databases across catalogs by keyword. You can filter the results by the associated catalog, database type, and environment type. The results are paginated.
 //
 // @param request - SearchAgenticDatabaseRequest
 //

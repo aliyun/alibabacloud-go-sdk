@@ -24,7 +24,7 @@ type iListAgenticDatabaseRequest interface {
 }
 
 type ListAgenticDatabaseRequest struct {
-	// The UUID of the catalog to which the database belongs. You can obtain the UUID by calling ListAgenticCatalog or SearchAgenticCatalog.
+	// The UUID of the catalog to which the database belongs. You can obtain the UUID by calling the ListAgenticCatalog or SearchAgenticCatalog operation.
 	//
 	// This parameter is required.
 	//
@@ -38,37 +38,37 @@ type ListAgenticDatabaseRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. You do not need to specify this parameter for the first query. When you query the next page, set this parameter to the NextToken value returned in the previous response.
+	// The token for the next query. You do not need to specify this parameter for the first query. When you query the next page, set this parameter to the value of NextToken returned from the previous query.
 	//
 	// example:
 	//
 	// f056501ada12****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The search keyword used to match the database name or the prefix of the fully qualified name.
+	// The search keyword. The system matches the keyword against the database name or the prefix of the fully qualified name.
 	//
 	// example:
 	//
 	// order
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// The field used for sorting. This parameter is case-sensitive. Valid values:
+	// The field by which to sort the results. This parameter is case-sensitive. Valid values:
 	//
-	// - **name**: Sorts by database name.
+	// - **name**: Sorts the results by database name.
 	//
-	// - **qualifiedName**: Sorts by the fully qualified name of the database.
+	// - **qualifiedName**: Sorts the results by the fully qualified name of the database.
 	//
-	// If you specify other values, the request fails. If you do not specify this parameter, the results are returned in the default order, and the SortOrder parameter does not take effect.
+	// If you specify another value, the request fails. If you do not specify this parameter, the results are returned in the default order, and the SortOrder parameter does not take effect.
 	//
 	// example:
 	//
 	// name
 	SortFieldName *string `json:"SortFieldName,omitempty" xml:"SortFieldName,omitempty"`
-	// The sort order. This parameter takes effect only when SortFieldName is specified. This parameter is case-insensitive. Valid values:
+	// The sort order. This parameter takes effect only when SortFieldName is specified. This parameter is not case-sensitive. Valid values:
 	//
 	// - **ASC*	- (default): Ascending order.
 	//
 	// - **DESC**: Descending order.
 	//
-	// If you specify other values, the request fails.
+	// If you specify another value, the request fails.
 	//
 	// example:
 	//

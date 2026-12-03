@@ -30,13 +30,13 @@ type SearchAgenticDatabaseRequest struct {
 	//
 	// mc-HZ-OfjcNc2z***
 	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
-	// The database type. This parameter filters the results exactly by the database type of the data source associated with the catalog. The value is the uppercase name of the database type, such as MYSQL.
+	// The database type. This parameter filters the results by the database type of the data source associated with the catalog. The value must be an uppercase database type name, such as MYSQL.
 	//
 	// example:
 	//
 	// MYSQL
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The environment type. This parameter filters the results exactly by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, and stag.
+	// The environment type. This parameter filters the results by the environment of the associated data source. Valid values: product, pre, dev, test, sit, uat, pet, stag.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type SearchAgenticDatabaseRequest struct {
 	//
 	// f056501ada12****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The search keyword. It matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.
+	// The search keyword. This parameter matches the name, fully qualified name, and search name of the database, as well as the name or data source alias of the associated catalog.
 	//
 	// example:
 	//

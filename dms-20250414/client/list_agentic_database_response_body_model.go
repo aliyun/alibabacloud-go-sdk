@@ -28,7 +28,7 @@ type iListAgenticDatabaseResponseBody interface {
 type ListAgenticDatabaseResponseBody struct {
 	// The list of databases.
 	Data []*AgenticDatabase `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error code returned when a request exception occurs.
+	// The error code returned when an exception occurs.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListAgenticDatabaseResponseBody struct {
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The maximum number of entries returned per page in the current query.
+	// The maximum number of entries returned per page in this query.
 	//
 	// example:
 	//

@@ -638,6 +638,24 @@ func (s *CreateCustomAgentRequestCallbackConfig) Validate() error {
 }
 
 type CreateCustomAgentRequestExecutionConfig struct {
+	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+	//
+	// The following are descriptions of some tendency values:
+	//
+	// - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
+	//
+	// - 0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.
+	//
+	// - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
+	//
+	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+	//
+	// - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
+	//
+	// example:
+	//
+	// 1.0
+	ClarificationTendency *float64 `json:"ClarificationTendency,omitempty" xml:"ClarificationTendency,omitempty"`
 	// Specifies whether to prohibit appending data sources in the session.
 	//
 	// example:
@@ -678,6 +696,10 @@ func (s CreateCustomAgentRequestExecutionConfig) GoString() string {
 	return s.String()
 }
 
+func (s *CreateCustomAgentRequestExecutionConfig) GetClarificationTendency() *float64 {
+	return s.ClarificationTendency
+}
+
 func (s *CreateCustomAgentRequestExecutionConfig) GetForbiddenAppendDataSource() *bool {
 	return s.ForbiddenAppendDataSource
 }
@@ -696,6 +718,11 @@ func (s *CreateCustomAgentRequestExecutionConfig) GetSkipSqlConfirm() *bool {
 
 func (s *CreateCustomAgentRequestExecutionConfig) GetSkipWebReportConfirm() *bool {
 	return s.SkipWebReportConfirm
+}
+
+func (s *CreateCustomAgentRequestExecutionConfig) SetClarificationTendency(v float64) *CreateCustomAgentRequestExecutionConfig {
+	s.ClarificationTendency = &v
+	return s
 }
 
 func (s *CreateCustomAgentRequestExecutionConfig) SetForbiddenAppendDataSource(v bool) *CreateCustomAgentRequestExecutionConfig {

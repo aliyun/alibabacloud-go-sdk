@@ -34,21 +34,25 @@ type iAgenticCatalog interface {
 }
 
 type AgenticCatalog struct {
-	// The business attributes of the catalog, returned as key-value pairs. The following keys may be included:
+	// The business property of the catalog, returned as key-value pairs. The following keys may be included:
 	//
-	// - **ALIAS**: the alias of the data source
+	// - **ALIAS**: The alias of the data source.
 	//
-	// - **HOST**: the endpoint of the data source
+	// - **HOST**: The endpoint of the data source.
 	//
-	// - **PORT**: the connection port of the data source
+	// - **PORT**: The connection port of the data source.
 	//
-	// - **ENV_TYPE**: the environment type of the data source
+	// - **ENV_TYPE**: The environment type of the data source.
 	//
-	// - **VERSION**: the database version of the data source
+	// - **VERSION**: The database version of the data source.
 	//
-	// - **SYNC_ALIAS**: whether automatic synchronization of instance aliases is enabled
+	// - **SYNC_ALIAS**: Specifies whether automatic synchronization of the instance alias is enabled.
+	//
+	// example:
+	//
+	// {"ALIAS":"prod","SYNC_ALIAS":1}
 	CatalogBizAttrs map[string]interface{} `json:"CatalogBizAttrs,omitempty" xml:"CatalogBizAttrs,omitempty"`
-	// The type of the catalog. Valid values:
+	// The catalog type. Valid values:
 	//
 	// - **JDBC**: relational database catalog
 	//
@@ -91,6 +95,10 @@ type AgenticCatalog struct {
 	// prod_mysql_order
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The extended properties of the catalog, returned as key-value pairs.
+	//
+	// example:
+	//
+	// {"env":"prod"}
 	Properties map[string]interface{} `json:"Properties,omitempty" xml:"Properties,omitempty"`
 	// The region ID of the data source associated with the catalog.
 	//
@@ -98,13 +106,13 @@ type AgenticCatalog struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The status of the catalog. Valid values:
+	// The catalog state. Valid values:
 	//
 	// - **0**: Normal. This value is set when the data source is created.
 	//
 	// - **-1**: Deleted. This value is set when the data source is deleted.
 	//
-	// Disabling a data source does not change the status of the catalog.
+	// Disabling the data source does not change the catalog state.
 	//
 	// example:
 	//
