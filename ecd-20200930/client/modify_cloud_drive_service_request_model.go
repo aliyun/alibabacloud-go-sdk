@@ -38,7 +38,7 @@ type ModifyCloudDriveServiceRequest struct {
 	//
 	// ON
 	AutoCreateUserEnable *string `json:"AutoCreateUserEnable,omitempty" xml:"AutoCreateUserEnable,omitempty"`
-	// The maximum size of the personal space for a user during the automatic creation of a cloud disk user, in bytes.
+	// The maximum personal space capacity for a user during the automatic creation of a cloud disk user, in bytes.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ModifyCloudDriveServiceRequest struct {
 	//
 	// Wuying cloud disk
 	CdsName *string `json:"CdsName,omitempty" xml:"CdsName,omitempty"`
-	// The maximum storage space of the cloud disk, in bytes.
+	// The maximum storage capacity of the cloud disk, in bytes.
 	//
 	// example:
 	//

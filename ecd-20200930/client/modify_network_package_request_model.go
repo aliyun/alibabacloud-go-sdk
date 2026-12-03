@@ -18,7 +18,7 @@ type iModifyNetworkPackageRequest interface {
 }
 
 type ModifyNetworkPackageRequest struct {
-	// The peak public network bandwidth. Unit: Mbit/s. If the type is PayByTraffic, Internet bandwidth ranges from 10 to 200. If the type is PayByBandwidth, Internet bandwidth ranges from 10 to 1000.
+	// The peak Internet bandwidth. Unit: Mbps. If the type is PayByTraffic, the valid values are 10 to 200. If the type is PayByBandwidth, the valid values are 10 to 1000.
 	//
 	// example:
 	//

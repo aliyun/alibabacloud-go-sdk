@@ -16,7 +16,7 @@ type iDescribeUserProfilePathRulesResponseBody interface {
 }
 
 type DescribeUserProfilePathRulesResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *DescribeUserProfilePathRulesResponseBody) Validate() error {
 }
 
 type DescribeUserProfilePathRulesResponseBodyUserProfilePathRule struct {
-	// The ID of the desktop group.
+	// The desktop group ID.
 	//
 	// example:
 	//

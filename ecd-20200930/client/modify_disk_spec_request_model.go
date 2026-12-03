@@ -36,7 +36,7 @@ type ModifyDiskSpecRequest struct {
 	//
 	// false
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// The cloud desktop ID.
+	// The ID of the cloud desktop.
 	//
 	// This parameter is required.
 	//
@@ -44,13 +44,13 @@ type ModifyDiskSpecRequest struct {
 	//
 	// ecd-2yjhqxo1monbf****
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The ID of the promotion. You can call the pricing API operation to obtain the list of matched promotion IDs.
+	// The ID of the promotional event. You can obtain the list of matched event IDs by calling the pricing API operation.
 	//
 	// example:
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionId *string `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
-	// The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by cloud desktops.
+	// The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the regions supported by Wuying Workspace.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type ModifyDiskSpecRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of the resource owner in the reseller model. This parameter is not required in the non-reseller model.
+	// The ID of the user to whom the resource belongs in reseller mode. You do not need to specify this parameter in non-reseller mode.
 	//
 	// example:
 	//

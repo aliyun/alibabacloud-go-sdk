@@ -57,7 +57,10 @@ type DescribeSnapshotsRequest struct {
 	// example:
 	//
 	// testName
-	DesktopName     *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
+	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
+	// example:
+	//
+	// office
 	DesktopScenario *string `json:"DesktopScenario,omitempty" xml:"DesktopScenario,omitempty"`
 	// The end time of snapshot creation. Specify the time in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard. The time must be in UTC.
 	//
