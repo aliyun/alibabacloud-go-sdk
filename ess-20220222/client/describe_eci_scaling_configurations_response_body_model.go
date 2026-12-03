@@ -271,7 +271,7 @@ type DescribeEciScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// example:
 	//
-	// [\\"hehe.com\\", \\"haha.com\\"]
+	// [\"hehe.com\", \"haha.com\"]
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
 	// The image registry information.
 	ImageRegistryCredentials []*DescribeEciScalingConfigurationsResponseBodyScalingConfigurationsImageRegistryCredentials `json:"ImageRegistryCredentials,omitempty" xml:"ImageRegistryCredentials,omitempty" type:"Repeated"`

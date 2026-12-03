@@ -20,7 +20,7 @@ type iDescribeWarmPoolInstancesResponseBody interface {
 }
 
 type DescribeWarmPoolInstancesResponseBody struct {
-	// The token for the next query. An empty NextToken value indicates that no more results are available.
+	// The token for the next query. An empty NextToken indicates that no more results are available.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *DescribeWarmPoolInstancesResponseBody) Validate() error {
 }
 
 type DescribeWarmPoolInstancesResponseBodyWarmPoolInstances struct {
-	// The time when the ECS instance was added to the warm pool, accurate to the second. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The time when the ECS instance was added to the warm pool, accurate to seconds. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -126,17 +126,17 @@ type DescribeWarmPoolInstancesResponseBodyWarmPoolInstances struct {
 	LaunchTemplateVersion *string `json:"LaunchTemplateVersion,omitempty" xml:"LaunchTemplateVersion,omitempty"`
 	// The lifecycle state of the ECS instance in the warm pool. Valid values:
 	//
-	// - Pending: The ECS instance is being added to the warm pool.
+	// - Pending: Joining. The ECS instance is being added to the warm pool.
 	//
-	// - Pending:Wait: The addition of the ECS instance is suspended. If a lifecycle hook that applies to scale-out activities for the warm pool is created in the scaling group, the ECS instance is suspended when it is added to the warm pool and waits for the lifecycle hook to time out.
+	// - Pending:Wait: Joining suspended. If a lifecycle hook applicable to warm pool scale-out activities is created in the scaling group, the ECS instance is suspended when added to the warm pool and waits for the hook timeout period to end.
 	//
-	// - Removing: The ECS instance is being removed from the warm pool.
+	// - Removing: Removing. The ECS instance is being removed from the warm pool during a scale-in.
 	//
-	// - Removing:Wait: The removal of the ECS instance is suspended. If a lifecycle hook that applies to scale-in activities for the warm pool is created in the scaling group, the ECS instance is suspended when it is removed from the warm pool and waits for the lifecycle hook to time out.
+	// - Removing:Wait: Removing suspended. If a lifecycle hook applicable to warm pool scale-in activities is created in the scaling group, the ECS instance is suspended when removed from the warm pool and waits for the hook timeout period to end.
 	//
-	// - Running: The ECS instance is successfully added to the warm pool and is in the running state.
+	// - Running: Running. The ECS instance is successfully added to the warm pool and is in the running state.
 	//
-	// - Stopped: The ECS instance is successfully added to the warm pool and is in the economical mode.
+	// - Stopped: Economical mode. The ECS instance is successfully added to the warm pool and is in the stopped state.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type DescribeWarmPoolInstancesResponseBodyWarmPoolInstances struct {
 	//
 	// asg-bp18p2yfxow2dloq****
 	ScalingGroupId *string `json:"ScalingGroupId,omitempty" xml:"ScalingGroupId,omitempty"`
-	// The instance identity in the scaling group, which corresponds one-to-one with the ID of the ECS instance.
+	// The instance identity in the scaling group, which has a one-to-one correspondence with the ECS instance ID.
 	//
 	// example:
 	//

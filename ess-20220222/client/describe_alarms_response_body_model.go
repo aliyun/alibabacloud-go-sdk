@@ -289,7 +289,7 @@ type DescribeAlarmsResponseBodyAlarmList struct {
 	//
 	// example:
 	//
-	// (avg(last_over_time(AliyunMnsnew_ActiveMessages{region=\\"cn-hangzhou\\",userId=\\"123456****\\",queue=\\"testQueue\\"}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=\\"asg-bp1****\\"}[900s])) by (userId) != 0)
+	// (avg(last_over_time(AliyunMnsnew_ActiveMessages{region=\"cn-hangzhou\",userId=\"123456****\",queue=\"testQueue\"}[900s])) by (userId))/(avg(last_over_time(AliyunEss_RunningInstanceCount{instanceId=\"asg-bp1****\"}[900s])) by (userId) != 0)
 	PromQL *string `json:"PromQL,omitempty" xml:"PromQL,omitempty"`
 	// The ID of the scaling group with which the event-triggered task is associated.
 	//

@@ -22,7 +22,7 @@ type DescribeScalingActivityDetailResponseBody struct {
 	//
 	// example:
 	//
-	// new ECS instances \\"i-bp16t2cgmiiymeqv****\\" are created.
+	// new ECS instances \"i-bp16t2cgmiiymeqv****\" are created.
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// The ID of the request.
 	//

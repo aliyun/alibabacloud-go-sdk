@@ -74,9 +74,9 @@ type DescribeScalingGroupsRequest struct {
 	//
 	// cn-qingdao
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the scaling groups to query belong.
+	// The ID of the resource group to which the scaling groups belong.
 	//
-	// > If no scaling group belongs to the specified resource group, an empty result is returned and no error is returned.
+	// > If no scaling group belongs to the specified resource group, an empty result is returned and no error is reported.
 	//
 	// example:
 	//
@@ -84,9 +84,9 @@ type DescribeScalingGroupsRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IDs of the scaling groups to query.
+	// The IDs of the scaling groups to be queried.
 	//
-	// Invalid scaling group IDs are ignored in the response and no error is returned.
+	// Invalid scaling group IDs are ignored and no error is returned.
 	ScalingGroupIds []*string `json:"ScalingGroupIds,omitempty" xml:"ScalingGroupIds,omitempty" type:"Repeated"`
 	// The name of the scaling group.
 	//
@@ -94,11 +94,11 @@ type DescribeScalingGroupsRequest struct {
 	//
 	// scalinggroup****
 	ScalingGroupName *string `json:"ScalingGroupName,omitempty" xml:"ScalingGroupName,omitempty"`
-	// The names of the scaling groups to query.
+	// The names of the scaling groups to be queried.
 	//
-	// Invalid scaling group names are ignored in the response and no error is returned.
+	// Invalid scaling group names are ignored and no error is returned.
 	ScalingGroupNames []*string `json:"ScalingGroupNames,omitempty" xml:"ScalingGroupNames,omitempty" type:"Repeated"`
-	// The tags of the scaling group.
+	// The tags of the scaling groups.
 	Tags []*DescribeScalingGroupsRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

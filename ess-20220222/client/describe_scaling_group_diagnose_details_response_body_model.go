@@ -68,7 +68,7 @@ func (s *DescribeScalingGroupDiagnoseDetailsResponseBody) Validate() error {
 type DescribeScalingGroupDiagnoseDetailsResponseBodyDetails struct {
 	// Item type for diagnostics. Possible values:
 	//
-	// - AccountArrearage: Checks if the user\\"s account is in arrears.
+	// - AccountArrearage: Checks if the user\"s account is in arrears.
 	//
 	// - AccountNotEnoughBalance: Checks the account balance.
 	//

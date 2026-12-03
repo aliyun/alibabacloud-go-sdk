@@ -18,13 +18,13 @@ type iCancelScalingGroupZoneShiftRequest interface {
 }
 
 type CancelScalingGroupZoneShiftRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can generate a unique value for this parameter on your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+	// Ensures request idempotence. You can generate a parameter value from your client to ensure that the value is unique across different requests. The value can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-42665544****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the region to which the scaling group belongs.
+	// The region ID of the scaling group.
 	//
 	// This parameter is required.
 	//

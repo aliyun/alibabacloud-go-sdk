@@ -121,7 +121,7 @@ type DescribeScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// example:
 	//
-	// {\\"goatscaler.io/managed\\":\\"true\\"}
+	// {\"goatscaler.io/managed\":\"true\"}
 	ActivityMetadata *string `json:"ActivityMetadata,omitempty" xml:"ActivityMetadata,omitempty"`
 	// The total number of manually added instances in the scaling group after the scaling activity is completed.
 	//
@@ -139,7 +139,7 @@ type DescribeScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// example:
 	//
-	// A user requests to execute scaling rule \\"asr-bp12tcnol686y1ik****\\", changing the Total Capacity from \\"1\\" to \\"2\\".
+	// A user requests to execute scaling rule \"asr-bp12tcnol686y1ik****\", changing the Total Capacity from \"1\" to \"2\".
 	Cause *string `json:"Cause,omitempty" xml:"Cause,omitempty"`
 	// The number of instances created during the current scaling activity.
 	//
@@ -153,7 +153,7 @@ type DescribeScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// example:
 	//
-	// Add \\"1\\" ECS instance
+	// Add \"1\" ECS instance
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The number of instances released during the current scaling activity.
 	//
@@ -259,7 +259,7 @@ type DescribeScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// example:
 	//
-	// \\"1\\" ECS instances are added
+	// \"1\" ECS instances are added
 	StatusMessage *string `json:"StatusMessage,omitempty" xml:"StatusMessage,omitempty"`
 	// The number of instances that entered the economical mode during the current scaling activity.
 	//

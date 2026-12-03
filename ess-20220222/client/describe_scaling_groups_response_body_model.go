@@ -40,7 +40,7 @@ type DescribeScalingGroupsResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The scaling groups.
+	// The collection of scaling group information.
 	ScalingGroups []*DescribeScalingGroupsResponseBodyScalingGroups `json:"ScalingGroups,omitempty" xml:"ScalingGroups,omitempty" type:"Repeated"`
 	// The total number of scaling groups.
 	//
@@ -117,7 +117,7 @@ func (s *DescribeScalingGroupsResponseBody) Validate() error {
 }
 
 type DescribeScalingGroupsResponseBodyScalingGroups struct {
-	// The number of ECS instances that have been added to the scaling group and are running normally.
+	// The number of ECS instances that have been added to the scaling group and are running properly.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	ActiveScalingConfigurationId *string `json:"ActiveScalingConfigurationId,omitempty" xml:"ActiveScalingConfigurationId,omitempty"`
 	// The collection of information about Application Load Balancer (ALB) server groups.
 	AlbServerGroups []*DescribeScalingGroupsResponseBodyScalingGroupsAlbServerGroups `json:"AlbServerGroups,omitempty" xml:"AlbServerGroups,omitempty" type:"Repeated"`
-	// The capacity allocation strategy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution strategy applies to both pay-as-you-go and spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
+	// The capacity allocation policy, which determines how the scaling group selects available instance types to meet the capacity requirements. The capacity distribution policy applies to both pay-as-you-go and spot capacities. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
 	//
 	// - priority: Creates instances based on the order of the configured instance types.
 	//
@@ -141,17 +141,17 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// priority
 	AllocationStrategy *string `json:"AllocationStrategy,omitempty" xml:"AllocationStrategy,omitempty"`
-	// Specifies whether to enable automatic balancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for the zone balance scaling group. Valid values:
+	// Indicates whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for zone balancing. Valid values:
 	//
-	// - false: Automatic balancing for the scaling group is disabled.
+	// - false: Automatic rebalancing is disabled.
 	//
-	// - true: Automatic balancing for the scaling group is enabled. The scaling group automatically detects the capacity across zones. If the capacity is unbalanced, the scaling group proactively scales in or out to rebalance the capacity across zones.
+	// - true: Automatic rebalancing is enabled. The scaling group automatically detects the capacity across zones. When the capacity is unbalanced, the scaling group proactively scales out or in to rebalance the capacity across zones.
 	//
 	// example:
 	//
 	// false
 	AutoRebalance *bool `json:"AutoRebalance,omitempty" xml:"AutoRebalance,omitempty"`
-	// Specifies whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
+	// Indicates whether the capacity of the scaling group is evenly distributed across multiple zones. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
 	//
 	// - true: The capacity of the scaling group is evenly distributed across multiple zones.
 	//
@@ -161,13 +161,11 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// false
 	AzBalance *bool `json:"AzBalance,omitempty" xml:"AzBalance,omitempty"`
-	// The zone balance mode. This parameter takes effect only when the zone balance mode is enabled. Valid values:
+	// The zone balancing mode. This parameter takes effect only when the zone balancing mode is enabled. Valid values:
 	//
+	// - BalancedBestEffort: When resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
 	//
-	//
-	// - BalancedBestEffort: If resource creation fails in a zone, the system falls back to other zones to ensure best-effort delivery of resources.
-	//
-	// - BalancedOnly: If resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
+	// - BalancedOnly: When resource creation fails in a zone, the system does not fall back to other zones. The scale-out activity partially succeeds to avoid excessive imbalance of resources across different zones.
 	//
 	// example:
 	//
@@ -175,7 +173,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	BalanceMode *string `json:"BalanceMode,omitempty" xml:"BalanceMode,omitempty"`
 	// The capacity options.
 	CapacityOptions *DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions `json:"CapacityOptions,omitempty" xml:"CapacityOptions,omitempty" type:"Struct"`
-	// Specifies whether to automatically create pay-as-you-go instances to meet the requirement for the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and spot instances cannot be created due to price or inventory issues. Valid values:
+	// Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and the required number of spot instances cannot be created due to insufficient resources or price limits. Valid values:
 	//
 	// - true: Allowed.
 	//
@@ -197,7 +195,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// hostname
 	CurrentHostName *string `json:"CurrentHostName,omitempty" xml:"CurrentHostName,omitempty"`
-	// The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy in RemovalPolicies is set to CustomPolicy.
+	// The Alibaba Cloud Resource Name (ARN) of the Function Compute function for the custom scale-in policy. This parameter takes effect only when the first removal policy configured in RemovalPolicies is CustomPolicy.
 	//
 	// example:
 	//
@@ -207,29 +205,29 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	DBInstanceIds []*string `json:"DBInstanceIds,omitempty" xml:"DBInstanceIds,omitempty" type:"Repeated"`
 	// The list of databases associated with the scaling group.
 	DBInstances []*DescribeScalingGroupsResponseBodyScalingGroupsDBInstances `json:"DBInstances,omitempty" xml:"DBInstances,omitempty" type:"Repeated"`
-	// The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter takes effect only for a scaling activity triggered by [CloudMonitor](https://help.aliyun.com/document_detail/35170.html) event-triggered tasks.
+	// The default cooldown time of the scaling group. During the cooldown time, the scaling group does not execute any other scaling activity. This parameter applies only to a scaling activity triggered by CloudMonitor event-triggered tasks.
 	//
 	// example:
 	//
 	// 60
 	DefaultCooldown *int32 `json:"DefaultCooldown,omitempty" xml:"DefaultCooldown,omitempty"`
-	// The expected number of ECS instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
+	// The expected number of instances in the scaling group. The scaling group automatically maintains the number of ECS instances at the expected number of instances.
 	//
 	// example:
 	//
 	// 5
 	DesiredCapacity *int32 `json:"DesiredCapacity,omitempty" xml:"DesiredCapacity,omitempty"`
-	// Specifies whether the expected number of instances feature is enabled. Valid values:
+	// Indicates whether the expected number of instances feature is enabled. Valid values:
 	//
 	// - true: The expected number of instances feature is enabled.
 	//
-	// - false: The expected number of instances feature is disabled.
+	// - false: The expected number of instances feature is not enabled.
 	//
 	// example:
 	//
 	// false
 	EnableDesiredCapacity *bool `json:"EnableDesiredCapacity,omitempty" xml:"EnableDesiredCapacity,omitempty"`
-	// Indicates whether deletion protection is enabled for the scaling group. Valid values:
+	// Specifies whether deletion protection is enabled for the scaling group. Valid values:
 	//
 	// - true: Deletion protection is enabled. The scaling group cannot be deleted.
 	//
@@ -249,9 +247,9 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// - NONE: No health check is performed.
 	//
-	// - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
+	// - ECS: Health checks are performed on instances in the scaling group. This value applies to both ECS and ECI scaling groups.
 	//
-	// - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing (CLB load balancing is not supported).
+	// - LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).
 	//
 	// example:
 	//
@@ -263,7 +261,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// - ECS: Health checks are performed on instances in the scaling group. This value is used to enable instance health checks for both ECS and ECI scaling groups.
 	//
-	// - LOAD_BALANCER: The health status of instances is determined based on the load balancing health check results (the CLB load balancing type is not currently supported).
+	// - LOAD_BALANCER: The health status of instances is determined based on the health check results of load balancing. The CLB load balancing type is not supported.
 	HealthCheckTypes []*string `json:"HealthCheckTypes,omitempty" xml:"HealthCheckTypes,omitempty" type:"Repeated"`
 	// The number of instances in the initialization state before scale-out in the scaling group.
 	//
@@ -271,6 +269,16 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// 0
 	InitCapacity *int32 `json:"InitCapacity,omitempty" xml:"InitCapacity,omitempty"`
+	// The handling policy for an instance when it fails to start during scale-out. Valid values:
+	//
+	// - release: Releases the instance that failed to start.
+	//
+	// - retain: Retains the instance that failed to start in the stopped state in the scaling group. The system will continue to attempt to start the instance during the next scale-out activity. Note: Stopped instances are counted towards the MaxSize of the scaling group. If the capacity of stopped instances reaches MaxSize, scale-out will not create new instances and will only attempt to start instances from the stopped state, which may cause continuous scale-out failures.
+	//
+	// example:
+	//
+	// release
+	InstanceStartFailurePolicy *string `json:"InstanceStartFailurePolicy,omitempty" xml:"InstanceStartFailurePolicy,omitempty"`
 	// > This parameter is not available.
 	//
 	// example:
@@ -283,7 +291,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// lt-m5e3ofjr1zn1aw7****
 	LaunchTemplateId *string `json:"LaunchTemplateId,omitempty" xml:"LaunchTemplateId,omitempty"`
-	// The instance type information that extends the launch template.
+	// The extended instance type information of the launch template.
 	LaunchTemplateOverrides []*DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides `json:"LaunchTemplateOverrides,omitempty" xml:"LaunchTemplateOverrides,omitempty" type:"Repeated"`
 	// The version of the launch template used by the scaling group.
 	//
@@ -295,15 +303,15 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// - Active: The scaling group is active. Only active scaling groups can accept requests to execute scaling rules and trigger a scaling activity.
 	//
-	// - Inactive: The scaling group is inactive. Inactive scaling groups do not receive any requests to execute scaling rules.
+	// - Inactive: The scaling group is inactive. Inactive scaling groups do not accept any requests to execute scaling rules.
 	//
-	// - Deleting: The scaling group is being deleted. Scaling groups in the deleting state do not receive any requests to execute scaling rules, and their parameters cannot be modified.
+	// - Deleting: The scaling group is being deleted. Scaling groups in the Deleting state do not accept any requests to execute scaling rules, and their parameters cannot be modified.
 	//
 	// example:
 	//
 	// Active
 	LifecycleState *string `json:"LifecycleState,omitempty" xml:"LifecycleState,omitempty"`
-	// The list of load balancing configurations.
+	// The load balancing configurations.
 	LoadBalancerConfigs []*DescribeScalingGroupsResponseBodyScalingGroupsLoadBalancerConfigs `json:"LoadBalancerConfigs,omitempty" xml:"LoadBalancerConfigs,omitempty" type:"Repeated"`
 	// The list of IDs of the load balancing instances associated with the scaling group.
 	LoadBalancerIds []*string `json:"LoadBalancerIds,omitempty" xml:"LoadBalancerIds,omitempty" type:"Repeated"`
@@ -313,7 +321,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// Default value: null.
 	//
-	// >This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the No Fees for Stopped Instances feature enabled.
+	// > This parameter is not supported for scaling groups of the Elastic Container Instance (ECI) type or scaling groups that have the no fees for stopped instances feature enabled.
 	//
 	// example:
 	//
@@ -345,13 +353,15 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	MonitorGroupId *string `json:"MonitorGroupId,omitempty" xml:"MonitorGroupId,omitempty"`
 	// The scale-out and scale-in policy for ECS instances in a multi-zone scaling group. Valid values:
 	//
-	// - PRIORITY: Scales out and scales in instances based on the vSwitches defined in VSwitchIds. If ECS instances cannot be created in the active zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
 	//
-	// - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. When the scaling configuration specifies multiple instance types with the spot billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically attempt to create pay-as-you-go instances when spot instances cannot be created due to inventory issues.
 	//
-	//     > COST_OPTIMIZED takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+	// - PRIORITY: Scales instances based on the defined vSwitches (VSwitchIds). If ECS instances cannot be created in the zone of the vSwitch with the highest priority, the system automatically uses the vSwitch with the next highest priority to create ECS instances.
 	//
-	// - BALANCE: Evenly allocates ECS instances across the active zones specified for the scaling group. If the distribution becomes unbalanced due to insufficient inventory, you can call the RebalanceInstance operation to balance the resources.
+	// - COST_OPTIMIZED: Attempts to create instances based on the unit price of vCPUs from low to high. If the scaling configuration specifies multiple instance types that use the preemptible billing method, the system preferentially creates spot instances. You can use the CompensateWithOnDemand parameter to specify whether to automatically create pay-as-you-go instances when spot instances cannot be created due to insufficient resources.
+	//
+	//     > The COST_OPTIMIZED value takes effect only when the scaling configuration specifies multiple instance types or uses spot instances.
+	//
+	// - BALANCE: Evenly allocates ECS instances across the zones specified by the scaling group. If instances are unevenly distributed across zones due to insufficient resources, you can call the RebalanceInstance operation to balance the resources.
 	//
 	// example:
 	//
@@ -363,25 +373,25 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// 30
 	OnDemandBaseCapacity *int32 `json:"OnDemandBaseCapacity,omitempty" xml:"OnDemandBaseCapacity,omitempty"`
-	// The percentage of pay-as-you-go instances to be created when the scaling group exceeds the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+	// The percentage of pay-as-you-go instances to be created when the number of instances exceeds the value of OnDemandBaseCapacity. Valid values: 0 to 100.
 	//
 	// example:
 	//
 	// 20
 	OnDemandPercentageAboveBaseCapacity *int32 `json:"OnDemandPercentageAboveBaseCapacity,omitempty" xml:"OnDemandPercentageAboveBaseCapacity,omitempty"`
-	// The number of ECS instances that are being added to the scaling group but have not completed the related configurations.
+	// The number of ECS instances that are being added to the scaling group but have not been configured.
 	//
 	// example:
 	//
 	// 0
 	PendingCapacity *int32 `json:"PendingCapacity,omitempty" xml:"PendingCapacity,omitempty"`
-	// The number of ECS instances that are in the pending wait state in the scaling group.
+	// The number of ECS instances that are in the Pending and Wait state in the scaling group.
 	//
 	// example:
 	//
 	// 1
 	PendingWaitCapacity *int32 `json:"PendingWaitCapacity,omitempty" xml:"PendingWaitCapacity,omitempty"`
-	// The number of ECS instances that are in the protected state in the scaling group.
+	// The number of ECS instances that are in the Protected state in the scaling group.
 	//
 	// example:
 	//
@@ -397,9 +407,9 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// - OldestInstance: Removes the ECS instance that was created earliest.
 	//
-	// - NewestInstance: Removes the ECS instance that was created latest.
+	// - NewestInstance: Removes the ECS instance that was created most recently.
 	//
-	// - OldestScalingConfiguration: Removes the ECS instance that was created earliest based on the scaling configuration.
+	// - OldestScalingConfiguration: Removes the ECS instance that was created earliest by using the scaling configuration.
 	RemovalPolicies []*string `json:"RemovalPolicies,omitempty" xml:"RemovalPolicies,omitempty" type:"Repeated"`
 	// The number of ECS instances that are being removed from the scaling group.
 	//
@@ -407,7 +417,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// 0
 	RemovingCapacity *int32 `json:"RemovingCapacity,omitempty" xml:"RemovingCapacity,omitempty"`
-	// The number of ECS instances that are in the removing wait state in the scaling group.
+	// The number of ECS instances that are in the Removing and Wait state in the scaling group.
 	//
 	// example:
 	//
@@ -433,7 +443,9 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	ScalingGroupName *string `json:"ScalingGroupName,omitempty" xml:"ScalingGroupName,omitempty"`
 	// The reclaim mode of the scaling group. Valid values:
 	//
-	// - recycle: The scaling group uses the shutdown and reclaim mode.
+	//
+	//
+	// - recycle: The scaling group uses the shutdown reclaim mode.
 	//
 	// - release: The scaling group uses the release mode.
 	//
@@ -447,11 +459,11 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	ScalingPolicy *string `json:"ScalingPolicy,omitempty" xml:"ScalingPolicy,omitempty"`
 	// The collection of information about load balancing server groups.
 	//
-	// > You can use this parameter to obtain the collection of information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
+	// > You can use this parameter to obtain the information about ALB service groups, NLB server groups, and GWLB service groups associated with the scaling group.
 	//
 	// >
 	ServerGroups []*DescribeScalingGroupsResponseBodyScalingGroupsServerGroups `json:"ServerGroups,omitempty" xml:"ServerGroups,omitempty" type:"Repeated"`
-	// The spot capacity distribution strategy. You can use this parameter to separately specify the distribution strategy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
+	// The spot capacity distribution policy. You can use this parameter to separately specify the distribution policy for spot capacity. This parameter takes effect only when the MultiAZPolicy parameter is set to COMPOSABLE. Valid values:
 	//
 	// - priority: Creates instances based on the order of the configured instance types.
 	//
@@ -469,19 +481,19 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// 0
 	SpotCapacity *int32 `json:"SpotCapacity,omitempty" xml:"SpotCapacity,omitempty"`
-	// The number of available instance types specified. The scaling group evenly creates spot instances based on the most cost-effective instance types. Valid values: 0 to 10.
+	// The number of available instance types specified. The scaling group creates spot instances evenly across the specified instance types with the lowest cost. Valid values: 0 to 10.
 	//
 	// example:
 	//
 	// 5
 	SpotInstancePools *int32 `json:"SpotInstancePools,omitempty" xml:"SpotInstancePools,omitempty"`
-	// Indicates whether the spot instance replacement feature is enabled. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
+	// Specifies whether to enable the spot instance replenishment feature. After this feature is enabled, when the scaling group receives a system message indicating that a spot instance will be reclaimed, the scaling group attempts to create a new instance to replace the spot instance to be reclaimed.
 	//
 	// example:
 	//
 	// true
 	SpotInstanceRemedy *bool `json:"SpotInstanceRemedy,omitempty" xml:"SpotInstanceRemedy,omitempty"`
-	// The number of instances that are in the standby state in the scaling group.
+	// The number of instances that are in the Standby state in the scaling group.
 	//
 	// example:
 	//
@@ -511,9 +523,9 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// - ScheduledAction: The scheduled task process.
 	SuspendedProcesses []*string `json:"SuspendedProcesses,omitempty" xml:"SuspendedProcesses,omitempty" type:"Repeated"`
-	// Indicates whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
+	// Specifies whether Auto Scaling stops executing any scaling activity in the scaling group. Valid values:
 	//
-	// - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to resume the execution of the scaling activity.
+	// - true: Auto Scaling stops executing any scaling activity in the scaling group. This indicates that the scaling group has failed to execute scale-out or scale-in for more than seven consecutive days. You must modify the scaling group or scaling configuration to recover the execution of the scaling activity.
 	//
 	// - false: Auto Scaling executes the scaling activity in the scaling group.
 	//
@@ -521,7 +533,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// true
 	SystemSuspended *bool `json:"SystemSuspended,omitempty" xml:"SystemSuspended,omitempty"`
-	// The tags of the scaling group.
+	// The tags of the scaling groups.
 	Tags []*DescribeScalingGroupsResponseBodyScalingGroupsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The total weighted capacity of all ECS instances in the scaling group if instance type weights are configured. Otherwise, this parameter indicates the total number of ECS instances in the scaling group.
 	//
@@ -543,7 +555,7 @@ type DescribeScalingGroupsResponseBodyScalingGroups struct {
 	//
 	// vsw-bp1whw2u46cn8zubm****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The collection of IDs of the vSwitches associated with the scaling group. If you use the VSwitchIds parameter, the VSwitchId parameter is ignored.
+	// The collection of IDs of the vSwitches associated with the scaling group. If you specify the VSwitchIds parameter, the VSwitchId parameter is ignored.
 	VSwitchIds []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
 	// The ID of the VPC to which the scaling group belongs.
 	//
@@ -657,6 +669,10 @@ func (s *DescribeScalingGroupsResponseBodyScalingGroups) GetHealthCheckTypes() [
 
 func (s *DescribeScalingGroupsResponseBodyScalingGroups) GetInitCapacity() *int32 {
 	return s.InitCapacity
+}
+
+func (s *DescribeScalingGroupsResponseBodyScalingGroups) GetInstanceStartFailurePolicy() *string {
+	return s.InstanceStartFailurePolicy
 }
 
 func (s *DescribeScalingGroupsResponseBodyScalingGroups) GetIsElasticStrengthInAlarm() *bool {
@@ -950,6 +966,11 @@ func (s *DescribeScalingGroupsResponseBodyScalingGroups) SetHealthCheckTypes(v [
 
 func (s *DescribeScalingGroupsResponseBodyScalingGroups) SetInitCapacity(v int32) *DescribeScalingGroupsResponseBodyScalingGroups {
 	s.InitCapacity = &v
+	return s
+}
+
+func (s *DescribeScalingGroupsResponseBodyScalingGroups) SetInstanceStartFailurePolicy(v string) *DescribeScalingGroupsResponseBodyScalingGroups {
+	s.InstanceStartFailurePolicy = &v
 	return s
 }
 
@@ -1326,7 +1347,7 @@ func (s *DescribeScalingGroupsResponseBodyScalingGroupsAlbServerGroups) Validate
 }
 
 type DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions struct {
-	// Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
+	// Specifies whether to automatically attempt to create pay-as-you-go instances to meet the required number of ECS instances when the MultiAZPolicy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory reasons. Valid values:
 	//
 	// - true: Allowed.
 	//
@@ -1336,23 +1357,21 @@ type DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions struct {
 	//
 	// true
 	CompensateWithOnDemand *bool `json:"CompensateWithOnDemand,omitempty" xml:"CompensateWithOnDemand,omitempty"`
-	// The minimum number of pay-as-you-go instances required in the scaling group. If the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
+	// The minimum number of pay-as-you-go instances required in the scaling group. When the number of pay-as-you-go instances in the scaling group is less than this value, the system preferentially creates pay-as-you-go instances. Valid values: 0 to 1000.
 	//
 	// example:
 	//
 	// 0
 	OnDemandBaseCapacity *int32 `json:"OnDemandBaseCapacity,omitempty" xml:"OnDemandBaseCapacity,omitempty"`
-	// The percentage of pay-as-you-go instances among the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
+	// The percentage of pay-as-you-go instances in the excess instances after the scaling group meets the minimum number of pay-as-you-go instances specified by OnDemandBaseCapacity. Valid values: 0 to 100.
 	//
 	// example:
 	//
 	// 0
 	OnDemandPercentageAboveBaseCapacity *int32 `json:"OnDemandPercentageAboveBaseCapacity,omitempty" xml:"OnDemandPercentageAboveBaseCapacity,omitempty"`
-	// The price comparison mode of the cost optimization strategy for the scaling group. Valid values:
+	// The price comparison mode of the cost optimization policy for the scaling group. Valid values:
 	//
-	// - PricePerUnit: Compares prices based on the price per unit of capacity.
-	//
-	//   The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
+	// - PricePerUnit: Compares prices based on the price per unit of capacity. The capacity of an instance in the scaling group is equal to the weight set for the instance type. The default weight is 1, which means one ECS instance occupies one unit of capacity.
 	//
 	// - PricePerVCpu: Compares prices based on the price per vCPU.
 	//
@@ -1360,7 +1379,7 @@ type DescribeScalingGroupsResponseBodyScalingGroupsCapacityOptions struct {
 	//
 	// PricePerUnit
 	PriceComparisonMode *string `json:"PriceComparisonMode,omitempty" xml:"PriceComparisonMode,omitempty"`
-	// Specifies whether to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the value of OnDemandPercentageAboveBaseCapacity. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
+	// Specifies whether to attempt to use spot instances to replace pay-as-you-go capacity when CompensateWithOnDemand is enabled and the percentage of pay-as-you-go instances exceeds the OnDemandPercentageAboveBaseCapacity value. In common scenarios where CompensateWithOnDemand downgrades spot instances to pay-as-you-go instances due to spot inventory or price reasons, this feature attempts to use spot instances to replace the excess pay-as-you-go capacity to avoid long-term retention of pay-as-you-go instances. Valid values:
 	//
 	// - true: Allowed.
 	//
@@ -1438,7 +1457,7 @@ type DescribeScalingGroupsResponseBodyScalingGroupsDBInstances struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The list of security group whitelists added to the database by the scaling group.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The type of the database. Valid values:
+	// The database type. Valid values:
 	//
 	// - RDS
 	//
@@ -1498,7 +1517,7 @@ type DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides struc
 	//
 	// ecs.c5.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The maximum hourly price for the instance type specified in the launch template override (namely LaunchTemplateOverride.InstanceType).
+	// The maximum spot price for the instance type specified by LaunchTemplateOverride.InstanceType that overrides the launch template.
 	//
 	// > This parameter takes effect only when the LaunchTemplateId parameter is specified.
 	//
@@ -1506,7 +1525,7 @@ type DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides struc
 	//
 	// 0.025
 	SpotPriceLimit *float32 `json:"SpotPriceLimit,omitempty" xml:"SpotPriceLimit,omitempty"`
-	// The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A higher weight indicates that fewer instances of this type are required to meet the expected capacity.
+	// The weight of the specified instance type, which indicates the capacity of a single instance of this type in the scaling group. A greater weight indicates that fewer instances of this type are required to meet the expected capacity.
 	//
 	// example:
 	//
@@ -1554,7 +1573,7 @@ func (s *DescribeScalingGroupsResponseBodyScalingGroupsLaunchTemplateOverrides) 
 }
 
 type DescribeScalingGroupsResponseBodyScalingGroupsLoadBalancerConfigs struct {
-	// The ID of the Classic Load Balancer (CLB) instance for load balancing.
+	// The ID of the load balancing CLB (formerly SLB) instance.
 	//
 	// example:
 	//
@@ -1613,11 +1632,11 @@ type DescribeScalingGroupsResponseBodyScalingGroupsServerGroups struct {
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
 	// The type of the server group. Valid values:
 	//
-	// - ALB: Application Load Balancer (ALB).
+	// - ALB: Application Load Balancer (ALB), which provides load balancing.
 	//
-	// - NLB: Network Load Balancer (NLB).
+	// - NLB: Network Load Balancer (NLB), which provides load balancing.
 	//
-	// - GWLB: Gateway Load Balancer (GWLB).
+	// - GWLB: Gateway Load Balancer (GWLB), which provides load balancing.
 	//
 	// example:
 	//
@@ -1680,9 +1699,9 @@ func (s *DescribeScalingGroupsResponseBodyScalingGroupsServerGroups) Validate() 
 }
 
 type DescribeScalingGroupsResponseBodyScalingGroupsTags struct {
-	// Specifies whether the tag is propagated. Valid values:
+	// Indicates whether the tag is a propagated tag. Valid values:
 	//
-	// - true: Tags on the scaling group are propagated only to newly created instances, but not to existing instances in the scaling group.
+	// - true: Tags on the scaling group are propagated only to newly created instances, but not to instances that are already running in the scaling group.
 	//
 	// - false: Tags on the scaling group are not propagated to instances.
 	//
@@ -1752,7 +1771,7 @@ type DescribeScalingGroupsResponseBodyScalingGroupsVServerGroups struct {
 	//
 	// 147b46d767c-cn-qingdao-cm5****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The attributes of the backend server group.
+	// The property of the backend server group.
 	VServerGroupAttributes []*DescribeScalingGroupsResponseBodyScalingGroupsVServerGroupsVServerGroupAttributes `json:"VServerGroupAttributes,omitempty" xml:"VServerGroupAttributes,omitempty" type:"Repeated"`
 }
 
@@ -1802,7 +1821,7 @@ type DescribeScalingGroupsResponseBodyScalingGroupsVServerGroupsVServerGroupAttr
 	//
 	// 22
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The attributes of the backend server group.
+	// The property of the backend server group.
 	//
 	// example:
 	//
@@ -1862,9 +1881,9 @@ type DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration struct 
 	InstanceReusePolicy *DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationInstanceReusePolicy `json:"InstanceReusePolicy,omitempty" xml:"InstanceReusePolicy,omitempty" type:"Struct"`
 	// The state of instances in the warm pool. Valid values:
 	//
-	// - Running: The instances are in the running state. Scale-out is faster, but you are charged for the full cost of the instances.
+	// - Running: The instances are running. This state enables faster scale-out, but you are charged for the full cost of the instances.
 	//
-	// - Stopped: The instances are in the economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail during scale-out due to insufficient inventory.
+	// - Stopped: The instances are in economical mode. You are charged only for resources such as cloud disks, elastic IP addresses (EIPs), and snapshots of the instances. However, instance startup may fail due to insufficient inventory during scale-out.
 	//
 	// example:
 	//
@@ -1872,9 +1891,9 @@ type DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration struct 
 	PoolState *string `json:"PoolState,omitempty" xml:"PoolState,omitempty"`
 	// The status of the warm pool. Valid values:
 	//
-	// - Active: Active.
+	// - Active: The warm pool is active.
 	//
-	// - Deleting: Deleting.
+	// - Deleting: The warm pool is being deleted.
 	//
 	// example:
 	//
@@ -1941,13 +1960,13 @@ func (s *DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfiguration) Va
 }
 
 type DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationCapacityOptions struct {
-	// The expected number of pre-warmed instances to cover. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
+	// The expected number of instances covered by warming. The system maintains the sum of the current number of instances in the scaling group and the number of instances in the warm pool at this value.
 	//
 	// example:
 	//
 	// 5
 	DesiredGroupPreparedCapacity *int32 `json:"DesiredGroupPreparedCapacity,omitempty" xml:"DesiredGroupPreparedCapacity,omitempty"`
-	// The minimum number of instances in the warm pool. The system always retains no less than this number of pre-warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
+	// The minimum number of instances in the warm pool. The system always retains no less than this number of warmed instances in the warm pool to ensure rapid scale-out from the warm pool at any time.
 	//
 	// example:
 	//
@@ -1986,7 +2005,7 @@ func (s *DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationCapa
 }
 
 type DescribeScalingGroupsResponseBodyScalingGroupsWarmPoolConfigurationInstanceReusePolicy struct {
-	// Specifies whether instances are returned to the warm pool when the scaling group scales in.
+	// Specifies whether to add instances back to the warm pool during scale-in.
 	//
 	// example:
 	//
@@ -2023,10 +2042,6 @@ type DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptions struct {
 	// 2026-01-01T12:05Z
 	ExpiryTime *string `json:"ExpiryTime,omitempty" xml:"ExpiryTime,omitempty"`
 	// The list of impaired zone IDs.
-	//
-	// example:
-	//
-	// cn-hangzhou-g
 	ImpairedZoneIds []*string `json:"ImpairedZoneIds,omitempty" xml:"ImpairedZoneIds,omitempty" type:"Repeated"`
 	// The behavior policy of the scaling group during the zone shift.
 	ZoneShiftPolicy *DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptionsZoneShiftPolicy `json:"ZoneShiftPolicy,omitempty" xml:"ZoneShiftPolicy,omitempty" type:"Struct"`
@@ -2087,23 +2102,19 @@ type DescribeScalingGroupsResponseBodyScalingGroupsZoneShiftOptionsZoneShiftPoli
 	//
 	// ReplaceUnhealthy
 	ImpairedZoneHealthCheckBehavior *string `json:"ImpairedZoneHealthCheckBehavior,omitempty" xml:"ImpairedZoneHealthCheckBehavior,omitempty"`
-	// Blocks scale-in triggered by specified types of scaling rules. The blocking scope covers all zones under the scaling group, not just the impaired zones. This prevents false scale-in caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values:
+	// Blocks scale-in activities triggered by specified types of scaling rules. The blocking scope applies to all zones under the scaling group, not just the impaired zones. This prevents false scale-in activities caused by seemingly improved monitoring metrics due to unreachable instances in impaired zones. Valid values:
 	//
-	// - StepScalingRule: Blocks scale-in triggered by step scaling rules.
+	// - StepScalingRule: Blocks scale-in activities triggered by step scaling rules.
 	//
-	// - TargetTrackingScalingRule: Blocks scale-in triggered by target tracking scaling rules.
+	// - TargetTrackingScalingRule: Blocks scale-in activities triggered by target tracking scaling rules.
 	//
-	// - None: No blocking.
-	//
-	// example:
-	//
-	// StepScalingRule
+	// - None: Does not block any scale-in activities.
 	ScaleInBlockedRuleTypes []*string `json:"ScaleInBlockedRuleTypes,omitempty" xml:"ScaleInBlockedRuleTypes,omitempty" type:"Repeated"`
-	// Specifies whether scale-out creates instances only in healthy zones during the shift. Valid values:
+	// Specifies whether to create instances only in healthy zones during scale-out when the shift is in effect. Valid values:
 	//
-	// - true: Scale-out creates instances only in healthy zones and skips impaired zones.
+	// - true: Instances are created only in healthy zones during scale-out. Impaired zones are skipped.
 	//
-	// - false: Scale-out is not restricted by zone and can create instances in any zone under the scaling group.
+	// - false: Zones are not restricted. Instances can be created in any zone under the scaling group during scale-out.
 	//
 	// example:
 	//
