@@ -28,7 +28,7 @@ type iUpdateIndexRequest interface {
 }
 
 type UpdateIndexRequest struct {
-	// The top K value for AISearch. The system generates a vector for the input text and retrieves the K text chunks with the most similar vector representations from the knowledge base. Valid values: 0 to 100.
+	// The top K value for AISearch. This parameter specifies the number of text chunks retrieved from the knowledge base that are most similar to the vector representation of the input text. Valid values: 0 to 100.
 	//
 	// The sum of `DenseSimilarityTopK` and `SparseSimilarityTopK` must be less than or equal to 200.
 	//
@@ -38,7 +38,7 @@ type UpdateIndexRequest struct {
 	//
 	// 100
 	DenseSimilarityTopK *int32 `json:"DenseSimilarityTopK,omitempty" xml:"DenseSimilarityTopK,omitempty"`
-	// The knowledge base description.
+	// The description of the knowledge base.
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type UpdateIndexRequest struct {
 	//
 	// 79c0alxxxx
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The knowledge base name.
+	// The name of the knowledge base.
 	//
 	// example:
 	//
 	// Enterprise help documentation library
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of RCUs for an Ultimate Edition knowledge base. This parameter is required only when pipelineCommercialType is set to enterprise.
+	// The number of RCUs for the Ultimate Edition knowledge base. This parameter is required only when PipelineCommercialType is set to enterprise.
 	//
 	// Valid values: 1 to 200.
 	//
@@ -66,11 +66,11 @@ type UpdateIndexRequest struct {
 	//
 	// 3
 	PipelineCommercialCu *int32 `json:"PipelineCommercialCu,omitempty" xml:"PipelineCommercialCu,omitempty"`
-	// The specification type of the knowledge base. Valid values:
+	// The edition of the knowledge base. Valid values:
 	//
-	// - standard: Standard Edition.
+	// - standard: Standard Edition
 	//
-	// - enterprise: Ultimate Edition.
+	// - enterprise: Ultimate Edition
 	//
 	// example:
 	//
@@ -82,9 +82,7 @@ type UpdateIndexRequest struct {
 	//
 	// 0.01
 	RerankMinScore *string `json:"RerankMinScore,omitempty" xml:"RerankMinScore,omitempty"`
-	// The top K value for keyword retrieval. The system retrieves text chunks in the knowledge base that are an exact match for the keywords of the input text. This helps filter out irrelevant text chunks and provides more accurate results.
-	//
-	// Valid values: 0 to 100.
+	// The top K value for keyword search. This parameter specifies the number of text chunks retrieved from the knowledge base that are an exact match for the keywords in the input text. This helps you filter out irrelevant text chunks and provide more accurate results. Valid values: 0 to 100.
 	//
 	// The sum of `DenseSimilarityTopK` and `SparseSimilarityTopK` must be less than or equal to 200.
 	//

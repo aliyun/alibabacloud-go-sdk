@@ -22,7 +22,7 @@ type GetAlipayTransferStatusRequest struct {
 	//
 	// xxx-xxxx
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The Bailian workspace ID.
+	// The ID of the Model Studio workspace.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type iApplyTempStorageLeaseResponseBody interface {
 }
 
 type ApplyTempStorageLeaseResponseBody struct {
-	// The status code.
+	// The error status code.
 	//
 	// example:
 	//
 	// DataCenter.FileTooLarge
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data fields.
+	// The business data field.
 	Data *ApplyTempStorageLeaseResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -44,13 +44,13 @@ type ApplyTempStorageLeaseResponseBody struct {
 	//
 	// 778C0B3B-xxxx-5FC1-A947-36EDD13606AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The HTTP status code returned.
+	// The status code returned by the API operation.
 	//
 	// example:
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the API operation is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -126,9 +126,9 @@ func (s *ApplyTempStorageLeaseResponseBody) Validate() error {
 }
 
 type ApplyTempStorageLeaseResponseBodyData struct {
-	// HTTP parameters used for uploading the file.
+	// The HTTP parameters used to upload the file.
 	Param *ApplyTempStorageLeaseResponseBodyDataParam `json:"Param,omitempty" xml:"Param,omitempty" type:"Struct"`
-	// Unique lease ID. This parameter is required when retrieving the uploaded file within the application later.
+	// The unique ID of the lease. This parameter is required when you retrieve the uploaded file in the application.
 	//
 	// example:
 	//
@@ -172,19 +172,23 @@ func (s *ApplyTempStorageLeaseResponseBodyData) Validate() error {
 }
 
 type ApplyTempStorageLeaseResponseBodyDataParam struct {
-	// K-V fields to be included in the Header; both Key and Value are strings.
+	// The key-value pairs to be included in the HTTP header. Both keys and values are strings.
 	//
 	// example:
 	//
 	// Content-Type: application/json
 	Headers interface{} `json:"Headers,omitempty" xml:"Headers,omitempty"`
-	// HTTP method for the call. Valid values: PUT POST
+	// The HTTP method. Valid values:
+	//
+	// - PUT
+	//
+	// - POST
 	//
 	// example:
 	//
 	// PUT
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
-	// Authorized URL for the file upload.
+	// The authorized URL for uploading the file.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type iDeleteChunkResponseBody interface {
 }
 
 type DeleteChunkResponseBody struct {
-	// The error status code.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data returned when the request succeeds.
+	// The business data returned upon a successful request.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type DeleteChunkResponseBody struct {
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: The call was successful.
 	//
-	// - false: The operation failed.
+	// - false: The call failed.
 	//
 	// example:
 	//

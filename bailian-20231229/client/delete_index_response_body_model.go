@@ -22,7 +22,7 @@ type iDeleteIndexResponseBody interface {
 }
 
 type DeleteIndexResponseBody struct {
-	// The error code.
+	// The error status code.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DeleteIndexResponseBody struct {
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The call was successful.
+	// - true: The operation is successful.
 	//
-	// - false: The call failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

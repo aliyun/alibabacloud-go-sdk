@@ -30,7 +30,7 @@ type UpdateIndexResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data field returned by the operation.
+	// The business data field.
 	Data *UpdateIndexResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -50,11 +50,11 @@ type UpdateIndexResponseBody struct {
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// true: The call was successful.
+	// - true: Successful.
 	//
-	// false: The call failed.
+	// - false: Failed.
 	//
 	// example:
 	//

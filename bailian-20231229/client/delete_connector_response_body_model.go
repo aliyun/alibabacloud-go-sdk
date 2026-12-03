@@ -24,13 +24,13 @@ type iDeleteConnectorResponseBody interface {
 }
 
 type DeleteConnectorResponseBody struct {
-	// The error status code.
+	// The error code.
 	//
 	// example:
 	//
 	// Index.InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data field of the operation.
+	// The business data field of the API.
 	Data *DeleteConnectorResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -50,11 +50,11 @@ type DeleteConnectorResponseBody struct {
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Specifies whether the operation was successful. Valid values:
 	//
-	// - true: Succeeded.
+	// - true: The operation was successful.
 	//
-	// - false: Failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *DeleteConnectorResponseBody) Validate() error {
 }
 
 type DeleteConnectorResponseBodyData struct {
-	// The connector ID.
+	// The ID of the connector.
 	//
 	// example:
 	//

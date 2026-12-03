@@ -16,13 +16,13 @@ type iGetAlipayUrlRequest interface {
 }
 
 type GetAlipayUrlRequest struct {
-	// The ID of the Bailian application.
+	// The ID of the Model Studio application.
 	//
 	// example:
 	//
 	// asfasdfxxasdf
 	AppId *string `json:"app_id,omitempty" xml:"app_id,omitempty"`
-	// The ID of the Bailian workspace.
+	// The ID of the Model Studio workspace.
 	//
 	// example:
 	//

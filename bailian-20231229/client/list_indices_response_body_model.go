@@ -336,7 +336,7 @@ type ListIndicesResponseBodyDataIndices struct {
 	RerankModelName *string `json:"RerankModelName,omitempty" xml:"RerankModelName,omitempty"`
 	// The sentence separator. If multiple separators are used, they are separated by |. Valid values:
 	//
-	// - \\
+	// - \
 	//
 	// : line break
 	//
@@ -362,7 +362,7 @@ type ListIndicesResponseBodyDataIndices struct {
 	//
 	// example:
 	//
-	// \\n
+	// \n
 	Separator *string `json:"Separator,omitempty" xml:"Separator,omitempty"`
 	// The instance ID of the vector storage for the knowledge base.
 	//

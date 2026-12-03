@@ -16,13 +16,13 @@ type iCreatePromptTemplateResponseBody interface {
 }
 
 type CreatePromptTemplateResponseBody struct {
-	// Prompt template ID.
+	// The prompt template ID.
 	//
 	// example:
 	//
 	// 6e49109bfeb94a39bb268f4e483ccxxx
 	PromptTemplateId *string `json:"promptTemplateId,omitempty" xml:"promptTemplateId,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

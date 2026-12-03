@@ -16,13 +16,13 @@ type iCreateMemoryNodeResponseBody interface {
 }
 
 type CreateMemoryNodeResponseBody struct {
-	// The memory node ID.
+	// The ID of the memory snippet.
 	//
 	// example:
 	//
 	// 68de06c95368463a8be4a84efcxxxxxx
 	MemoryNodeId *string `json:"memoryNodeId,omitempty" xml:"memoryNodeId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

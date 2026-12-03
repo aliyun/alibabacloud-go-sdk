@@ -68,7 +68,7 @@ type GetAlipayUrlResponseBodyData struct {
 	//
 	// xxsdfasfw
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The generated tipping URL.
+	// The generated tipping link.
 	//
 	// example:
 	//

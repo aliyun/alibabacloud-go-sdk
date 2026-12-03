@@ -22,11 +22,11 @@ type iGetMemoryNodeResponseBody interface {
 }
 
 type GetMemoryNodeResponseBody struct {
-	// The content of the memory fragment.
+	// The memory fragment content.
 	//
 	// example:
 	//
-	// 用户喜欢吃西红柿炒鸡蛋
+	// The user likes scrambled eggs with tomatoes
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The long-term memory ID.
 	//

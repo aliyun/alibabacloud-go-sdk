@@ -30,7 +30,7 @@ type DeleteIndexDocumentResponseBody struct {
 	//
 	// Index.InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data field returned by the operation.
+	// The business data field.
 	Data *DeleteIndexDocumentResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -50,11 +50,11 @@ type DeleteIndexDocumentResponseBody struct {
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: The call was successful.
 	//
-	// - false: The operation failed.
+	// - false: The call failed.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *DeleteIndexDocumentResponseBody) Validate() error {
 }
 
 type DeleteIndexDocumentResponseBodyData struct {
-	// The list of successfully deleted file IDs.
+	// The list of IDs of the files that were successfully deleted.
 	DeletedDocument []*string `json:"DeletedDocument,omitempty" xml:"DeletedDocument,omitempty" type:"Repeated"`
 }
 

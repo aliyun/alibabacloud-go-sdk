@@ -22,13 +22,13 @@ type iListMemoryNodesResponseBody interface {
 }
 
 type ListMemoryNodesResponseBody struct {
-	// The maximum number of results returned.
+	// The maximum number of results requested.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The array of memory nodes.
+	// The array of memory fragments.
 	MemoryNodes []*ListMemoryNodesResponseBodyMemoryNodes `json:"memoryNodes,omitempty" xml:"memoryNodes,omitempty" type:"Repeated"`
 	// The token used for token-based pagination.
 	//
@@ -42,7 +42,7 @@ type ListMemoryNodesResponseBody struct {
 	//
 	// 6a71f2d9-f1c9-913b-818b-114029103cad
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of memory nodes.
+	// The total number of memory fragments.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ func (s *ListMemoryNodesResponseBody) Validate() error {
 }
 
 type ListMemoryNodesResponseBodyMemoryNodes struct {
-	// The content of the memory node.
+	// The content of the memory fragment.
 	//
 	// example:
 	//
-	// 用户喜欢吃西红柿炒鸡蛋
+	// The user likes scrambled eggs with tomatoes
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The memory node ID.
+	// The memory fragment ID.
 	//
 	// example:
 	//

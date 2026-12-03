@@ -24,13 +24,13 @@ type iRetrieveResponseBody interface {
 }
 
 type RetrieveResponseBody struct {
-	// The error code.
+	// The error status code.
 	//
 	// example:
 	//
 	// Index.InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data field returned by the operation.
+	// The business data field of the operation.
 	Data *RetrieveResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -44,17 +44,17 @@ type RetrieveResponseBody struct {
 	//
 	// 17204B98-7734-4F9A-8464-2446A84821CA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code returned.
+	// The status code returned by the operation.
 	//
 	// example:
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation call was successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: Successful.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -173,22 +173,22 @@ type RetrieveResponseBodyDataNodes struct {
 	//
 	// The metadata map of the text chunk.
 	//
-	// > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
+	// > The `file_path` field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
 	//
-	// > When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.
+	// > When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the `image_url` field in the metadata map, along with an expiration time.
 	//
-	// > When you retrieve an audio and video search knowledge base, if a chunk contains audio, the audio is returned in the audio_url field of the metadata map, along with an expiration time.
+	// > When retrieving an audio and video search knowledge base, if a chunk contains audio, the audio is exposed through the `audio_url` field in the metadata map, along with an expiration time.
 	//
-	// > When you retrieve an audio and video search knowledge base, if a chunk contains a video, the video is returned in the video_url field of the metadata map, along with an expiration time.
+	// > When retrieving an audio and video search knowledge base, if a chunk contains a video, the video is exposed through the `video_url` field in the metadata map, along with an expiration time.
 	//
 	//
 	// <props="intl">
 	//
 	// The metadata map of the text chunk.
 	//
-	// > The file_path field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
+	// > The `file_path` field in the metadata map of a document search knowledge base is meaningless. Do not use it in your business code.
 	//
-	// > When you retrieve a document search knowledge base, if a chunk contains an image, the image is returned in the image_url field of the metadata map, along with an expiration time.
+	// > When retrieving a document search knowledge base, if a chunk contains an image, the image is exposed through the `image_url` field in the metadata map, along with an expiration time.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ type RetrieveResponseBodyDataNodes struct {
 	//
 	//   "doc_id": "doc_***",
 	//
-	//   "content": "Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.",
+	//   "content": "Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications.",
 	//
 	//   "workspace_id": "ws_***",
 	//
@@ -234,7 +234,7 @@ type RetrieveResponseBodyDataNodes struct {
 	//
 	// example:
 	//
-	// Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installed with rich capability plugins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications
+	// Alibaba Cloud Model Studio is a one-stop large model development platform based on Tongyi large models, industry large models, and third-party large models. It provides enterprise customers and individual developers with a complete set of model service tools and full-link application development kits, pre-installs rich capability plug-ins, and offers convenient integration methods such as APIs and SDKs to efficiently build large model applications
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 

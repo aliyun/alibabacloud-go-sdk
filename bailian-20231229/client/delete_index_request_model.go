@@ -14,7 +14,7 @@ type iDeleteIndexRequest interface {
 }
 
 type DeleteIndexRequest struct {
-	// The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex*	- operation.
+	// The knowledge base ID, which is the Data.Id returned by the **CreateIndex*	- operation.
 	//
 	// This parameter is required.
 	//

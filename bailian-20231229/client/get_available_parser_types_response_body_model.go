@@ -30,7 +30,7 @@ type GetAvailableParserTypesResponseBody struct {
 	//
 	// DataCenter.Throttling
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data returned upon a successful request.
+	// The business data returned when the request succeeds.
 	Data *GetAvailableParserTypesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -140,7 +140,7 @@ type GetAvailableParserTypesResponseBodyData struct {
 	//
 	// pdf
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The list of parsers supported for the specified file type.
+	// The list of parsers supported by the current file type.
 	ParserList []*GetAvailableParserTypesResponseBodyDataParserList `json:"ParserList,omitempty" xml:"ParserList,omitempty" type:"Repeated"`
 }
 
@@ -188,17 +188,17 @@ type GetAvailableParserTypesResponseBodyDataParserList struct {
 	//
 	// example:
 	//
-	// Intelligent Document Parsing
+	// Intelligent document parsing
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The parser code. Valid values:
 	//
-	// - DOCMIND: Intelligent Document Parsing.
+	// - DOCMIND: Intelligent document parsing.
 	//
-	// - DOCMIND_DIGITAL: Electronic Document Parsing.
+	// - DOCMIND_DIGITAL: Electronic document parsing.
 	//
-	// - DOCMIND_LLM_VERSION: LLM-based Document Parsing.
+	// - DOCMIND_LLM_VERSION: LLM-based document parsing.
 	//
-	// - DASH_QWEN_VL_PARSER: Qwen-VL Parsing.
+	// - DASH_QWEN_VL_PARSER: Qwen-VL parsing.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type GetMemoryResponseBody struct {
 	//
 	// example:
 	//
-	// 我的大模型应用$APP_ID关于A用户的长期记忆体
+	// Long-term memory for User A in my large language model application $APP_ID
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The ID of the long-term memory.
 	//
@@ -32,7 +32,7 @@ type GetMemoryResponseBody struct {
 	//
 	// 6bff4f317a14442fbc9f73d29dbdxxxx
 	MemoryId *string `json:"memoryId,omitempty" xml:"memoryId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

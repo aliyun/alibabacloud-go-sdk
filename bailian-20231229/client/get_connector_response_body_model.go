@@ -24,13 +24,13 @@ type iGetConnectorResponseBody interface {
 }
 
 type GetConnectorResponseBody struct {
-	// The result code.
+	// The error code.
 	//
 	// example:
 	//
 	// success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The business data field.
 	Data *GetConnectorResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -38,23 +38,23 @@ type GetConnectorResponseBody struct {
 	//
 	// Requests throttling triggered.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
 	// 7BA8ADD9-53D6-53F0-918F-A1E776AD230E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code of the response.
+	// The status code returned by the operation.
 	//
 	// example:
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful. The valid values are:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - `true`: The call was successful.
+	// - true: Successful.
 	//
-	// - `false`: The call failed.
+	// - false: Failed.
 	//
 	// example:
 	//

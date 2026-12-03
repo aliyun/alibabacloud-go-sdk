@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("bailian")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -160,21 +168,21 @@ func (client *Client) AddCategory(WorkspaceId *string, request *AddCategoryReque
 
 // Summary:
 //
-// Adds chunks to a document search (document), data query (table), or image Q&A (image) knowledge base.
+// Adds chunks to a document search, data query, or image question answering knowledge base.
 //
 // Description:
 //
-// - This operation adds chunk content to a specified knowledge base of the document search (document), data query (table), or image Q&A (image) type. Related operations on multimedia search (multimedia) knowledge bases are not supported. For data query and image Q&A knowledge bases, this operation takes effect only when the data source is a spreadsheet connector (excel).
+// - For document search (document), data query (table), and image question answering (image) knowledge bases, this operation adds chunk content to a specified knowledge base. Related operations on audio and video search (multimedia) knowledge bases are not supported. Operations on data query and image question answering knowledge bases take effect only when the data source is an Excel connector.
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:ChunkList permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest [Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the `AliyunBailianDataFullAccess` policy, which includes the `sfm:ChunkList` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. We recommend that you invoke this operation by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) or [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before invoking this operation, make sure that your knowledge base is created and not deleted. Specifically, the knowledge base ID `IndexId` must be valid.
 //
 // - This operation has idempotence.
 //
-// **Throttling:**
+// **Throttling rules:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param tmpReq - AddChunkRequest
 //
@@ -235,21 +243,21 @@ func (client *Client) AddChunkWithOptions(WorkspaceId *string, tmpReq *AddChunkR
 
 // Summary:
 //
-// Adds chunks to a document search (document), data query (table), or image Q&A (image) knowledge base.
+// Adds chunks to a document search, data query, or image question answering knowledge base.
 //
 // Description:
 //
-// - This operation adds chunk content to a specified knowledge base of the document search (document), data query (table), or image Q&A (image) type. Related operations on multimedia search (multimedia) knowledge bases are not supported. For data query and image Q&A knowledge bases, this operation takes effect only when the data source is a spreadsheet connector (excel).
+// - For document search (document), data query (table), and image question answering (image) knowledge bases, this operation adds chunk content to a specified knowledge base. Related operations on audio and video search (multimedia) knowledge bases are not supported. Operations on data query and image question answering knowledge bases take effect only when the data source is an Excel connector.
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:ChunkList permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest [Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the `AliyunBailianDataFullAccess` policy, which includes the `sfm:ChunkList` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. We recommend that you invoke this operation by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) or [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before invoking this operation, make sure that your knowledge base is created and not deleted. Specifically, the knowledge base ID `IndexId` must be valid.
 //
 // - This operation has idempotence.
 //
-// **Throttling:**
+// **Throttling rules:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param request - AddChunkRequest
 //
@@ -830,11 +838,13 @@ func (client *Client) ApplyFileUploadLease(CategoryId *string, WorkspaceId *stri
 
 // Summary:
 //
-// This interface is intended for pro-code deployment only; other scenarios are currently not supported. It is used to apply for a temporary file upload lease. After obtaining the lease, you must upload the file manually.
+// Grants permission to upload a temporary file for high-code deployment. This operation is not supported in other scenarios. After obtaining the permission, you must complete the file upload.
 //
 // Description:
 //
-// 1\\. This interface is intended for pro-code deployment only; other scenarios are currently not supported. 2. After obtaining the temporary file upload lease via this interface, upload the file manually.
+// 1. This API operation is used for high-code deployment and is not supported in other scenarios.
+//
+// 2. After obtaining temporary file upload permission through this API operation, you must complete the file upload.
 //
 // @param request - ApplyTempStorageLeaseRequest
 //
@@ -885,11 +895,13 @@ func (client *Client) ApplyTempStorageLeaseWithOptions(WorkspaceId *string, requ
 
 // Summary:
 //
-// This interface is intended for pro-code deployment only; other scenarios are currently not supported. It is used to apply for a temporary file upload lease. After obtaining the lease, you must upload the file manually.
+// Grants permission to upload a temporary file for high-code deployment. This operation is not supported in other scenarios. After obtaining the permission, you must complete the file upload.
 //
 // Description:
 //
-// 1\\. This interface is intended for pro-code deployment only; other scenarios are currently not supported. 2. After obtaining the temporary file upload lease via this interface, upload the file manually.
+// 1. This API operation is used for high-code deployment and is not supported in other scenarios.
+//
+// 2. After obtaining temporary file upload permission through this API operation, you must complete the file upload.
 //
 // @param request - ApplyTempStorageLeaseRequest
 //
@@ -1526,7 +1538,7 @@ func (client *Client) CreateMemory(workspaceId *string, request *CreateMemoryReq
 
 // Summary:
 //
-// Creates a memory node.
+// Creates a memory snippet.
 //
 // @param request - CreateMemoryNodeRequest
 //
@@ -1573,7 +1585,7 @@ func (client *Client) CreateMemoryNodeWithOptions(workspaceId *string, memoryId 
 
 // Summary:
 //
-// Creates a memory node.
+// Creates a memory snippet.
 //
 // @param request - CreateMemoryNodeRequest
 //
@@ -1592,11 +1604,11 @@ func (client *Client) CreateMemoryNode(workspaceId *string, memoryId *string, re
 
 // Summary:
 //
-// Create a prompt template.
+// Creates a prompt template.
 //
 // Description:
 //
-// This API does not currently support the creation of text-to-image prompt templates.
+// This operation does not currently support creating text-to-image prompt templates.
 //
 // @param request - CreatePromptTemplateRequest
 //
@@ -1647,11 +1659,11 @@ func (client *Client) CreatePromptTemplateWithOptions(workspaceId *string, reque
 
 // Summary:
 //
-// Create a prompt template.
+// Creates a prompt template.
 //
 // Description:
 //
-// This API does not currently support the creation of text-to-image prompt templates.
+// This operation does not currently support creating text-to-image prompt templates.
 //
 // @param request - CreatePromptTemplateRequest
 //
@@ -1814,23 +1826,25 @@ func (client *Client) DeleteCategory(CategoryId *string, WorkspaceId *string, re
 //
 // Description:
 //
-// <warning>  Deleted text chunks cannot be recovered (hard delete). Proceed with caution.
+// <warning> Deleted text chunks cannot be recovered (hard deletion). Proceed with caution.
+//
+// </warning>
 //
 // - **Permission requirements**:
 //
-//   - **Resource Access Management (RAM) user (sub-account)**: You must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (you can use the `AliyunBailianDataFullAccess` policy, which includes the sfm:DeleteChunk permission required by this operation), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation.
+//   - **Resource Access Management (RAM) user**: You must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (you can use the `AliyunBailianDataFullAccess` policy, which includes the sfm:DeleteChunk permission required by this operation) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before you can invoke this operation.
 //
-//   - **Alibaba Cloud account (main account)**: Has permissions by default and can invoke this operation directly.
+//   - **Alibaba Cloud account**: By default, an Alibaba Cloud account has the required permissions and can directly invoke this operation.
 //
-// - **Calling method**: Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29). The SDK encapsulates the complex signature calculation logic as an encapsulation of the signing procedure, simplifying your invocation process.
+// - **Invocation method**: Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation. The SDK provides encapsulation of the complex signature calculation logic and simplifies your invocation procedure.
 //
-// - **Effective delay**: Updates typically take effect immediately. During peak periods, a slight delay (in seconds) may occur.
+// - **Effective delay**: Updates usually take effect immediately. During peak hours, there may be a slight delay of a few seconds.
 //
-// - **Idempotence**: This operation is idempotent. If you repeat the operation on a text chunk that has already been successfully deleted, the operation returns a success response.
+// - **Idempotence**: This operation is idempotent. If you repeatedly invoke this operation on a successfully deleted text chunk, the operation returns a success response.
 //
-// **Rate limiting:**
+// **Throttling:**
 //
-// Frequent calls to this operation may be throttled. Do not exceed 10 calls per second. If throttled, retry after a short wait.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param tmpReq - DeleteChunkRequest
 //
@@ -1891,23 +1905,25 @@ func (client *Client) DeleteChunkWithOptions(WorkspaceId *string, tmpReq *Delete
 //
 // Description:
 //
-// <warning>  Deleted text chunks cannot be recovered (hard delete). Proceed with caution.
+// <warning> Deleted text chunks cannot be recovered (hard deletion). Proceed with caution.
+//
+// </warning>
 //
 // - **Permission requirements**:
 //
-//   - **Resource Access Management (RAM) user (sub-account)**: You must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (you can use the `AliyunBailianDataFullAccess` policy, which includes the sfm:DeleteChunk permission required by this operation), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation.
+//   - **Resource Access Management (RAM) user**: You must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (you can use the `AliyunBailianDataFullAccess` policy, which includes the sfm:DeleteChunk permission required by this operation) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before you can invoke this operation.
 //
-//   - **Alibaba Cloud account (main account)**: Has permissions by default and can invoke this operation directly.
+//   - **Alibaba Cloud account**: By default, an Alibaba Cloud account has the required permissions and can directly invoke this operation.
 //
-// - **Calling method**: Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29). The SDK encapsulates the complex signature calculation logic as an encapsulation of the signing procedure, simplifying your invocation process.
+// - **Invocation method**: Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation. The SDK provides encapsulation of the complex signature calculation logic and simplifies your invocation procedure.
 //
-// - **Effective delay**: Updates typically take effect immediately. During peak periods, a slight delay (in seconds) may occur.
+// - **Effective delay**: Updates usually take effect immediately. During peak hours, there may be a slight delay of a few seconds.
 //
-// - **Idempotence**: This operation is idempotent. If you repeat the operation on a text chunk that has already been successfully deleted, the operation returns a success response.
+// - **Idempotence**: This operation is idempotent. If you repeatedly invoke this operation on a successfully deleted text chunk, the operation returns a success response.
 //
-// **Rate limiting:**
+// **Throttling:**
 //
-// Frequent calls to this operation may be throttled. Do not exceed 10 calls per second. If throttled, retry after a short wait.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param request - DeleteChunkRequest
 //
@@ -1930,13 +1946,13 @@ func (client *Client) DeleteChunk(WorkspaceId *string, request *DeleteChunkReque
 //
 // Description:
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:DeleteConnector permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+// - A Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the `sfm:DeleteConnector` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. An Alibaba Cloud account can call this operation directly without authorization. Use the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) or [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
 // - This operation is not idempotent.
 //
-// **Throttling:**
+// **Rate limit:**
 //
-// This operation is throttled if called too frequently. Do not exceed 5 calls per second. If throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 5 calls per second. If the request is throttled, retry later.
 //
 // @param request - DeleteConnectorRequest
 //
@@ -1981,13 +1997,13 @@ func (client *Client) DeleteConnectorWithOptions(ConnectorId *string, WorkspaceI
 //
 // Description:
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:DeleteConnector permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+// - A Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (requires `AliyunBailianDataFullAccess`, which includes the `sfm:DeleteConnector` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. An Alibaba Cloud account can call this operation directly without authorization. Use the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) or [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
 // - This operation is not idempotent.
 //
-// **Throttling:**
+// **Rate limit:**
 //
-// This operation is throttled if called too frequently. Do not exceed 5 calls per second. If throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 5 calls per second. If the request is throttled, retry later.
 //
 // @param request - DeleteConnectorRequest
 //
@@ -2206,21 +2222,21 @@ func (client *Client) DeleteFiles(WorkspaceId *string, request *DeleteFilesReque
 //
 // Description:
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:DeleteIndex permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (the `AliyunBailianDataFullAccess` policy is required, which includes the `sfm:DeleteIndex` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest version of the <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before calling this operation, ensure that the knowledge base is created and not deleted, which means the knowledge base ID IndexId is valid.
 //
-// - If the knowledge base is associated with an application, you must first dissociate it from the application before deleting it. This can currently only be done through the console. For more information, see [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
+// - If the knowledge base is used by an application, you must dissociate the application before you can delete the knowledge base. This operation can currently only be performed in the console. For more information, see [Knowledge bases](https://help.aliyun.com/document_detail/2807740.html).
 //
-// - Deletion is irreversible. A deleted knowledge base cannot be recovered. Proceed with caution.
+// - The deletion operation is irreversible and a deleted knowledge base cannot be recovered. Proceed with caution.
 //
-// - Invoking this operation does not delete files that have been imported into <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
+// - Calling this operation does not delete imported files in <props="china">[application data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[application data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
 //
-// - This operation has idempotence.
+// - This operation is idempotent.
 //
-// **Rate limit:**
+// **Throttling:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If the operation is throttled, retry later.
 //
 // @param request - DeleteIndexRequest
 //
@@ -2271,21 +2287,21 @@ func (client *Client) DeleteIndexWithOptions(WorkspaceId *string, request *Delet
 //
 // Description:
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:DeleteIndex permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (the `AliyunBailianDataFullAccess` policy is required, which includes the `sfm:DeleteIndex` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest version of the <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before calling this operation, ensure that the knowledge base is created and not deleted, which means the knowledge base ID IndexId is valid.
 //
-// - If the knowledge base is associated with an application, you must first dissociate it from the application before deleting it. This can currently only be done through the console. For more information, see [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
+// - If the knowledge base is used by an application, you must dissociate the application before you can delete the knowledge base. This operation can currently only be performed in the console. For more information, see [Knowledge bases](https://help.aliyun.com/document_detail/2807740.html).
 //
-// - Deletion is irreversible. A deleted knowledge base cannot be recovered. Proceed with caution.
+// - The deletion operation is irreversible and a deleted knowledge base cannot be recovered. Proceed with caution.
 //
-// - Invoking this operation does not delete files that have been imported into <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
+// - Calling this operation does not delete imported files in <props="china">[application data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[application data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
 //
-// - This operation has idempotence.
+// - This operation is idempotent.
 //
-// **Rate limit:**
+// **Throttling:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If the operation is throttled, retry later.
 //
 // @param request - DeleteIndexRequest
 //
@@ -2308,23 +2324,23 @@ func (client *Client) DeleteIndex(WorkspaceId *string, request *DeleteIndexReque
 //
 // Description:
 //
-// - This operation does not support deleting data from data query or image Q&A knowledge bases. Use the Model Studio console instead.
+// - This operation does not support deleting data from knowledge bases used for data querying or image Q&A. Perform these operations in the Alibaba Cloud Model Studio console.
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:DeleteIndexDocument permission), before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (specifically the AliyunBailianDataFullAccess policy, which includes the sfm:DeleteIndexDocument permission) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
-// - Before calling this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before calling this operation, make sure that your knowledge base is created and not deleted. This means the knowledge base ID IndexId must be valid.
 //
-// - You can only delete files whose status is import failed (INSERT_ERROR) or import succeeded (FINISH) in the knowledge base. To query the file status in a specified knowledge base, call the **ListIndexDocuments*	- operation.
+// - You can only delete files whose status is import failed (INSERT_ERROR) or import succeeded (FINISH) in the knowledge base. To query the status of files in a specified knowledge base, call the ListIndexDocuments operation.
 //
-// - Deletion is irreversible. The content of deleted files cannot be recovered, and the **Retrieve*	- operation can no longer retrieve related information. Proceed with caution.
+// - The deletion operation is irreversible. Deleted file content cannot be recovered, and the Retrieve operation can no longer obtain related information. Proceed with caution.
 //
-// - Calling this operation does not delete documents that have been imported into <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
+// - Calling this operation does not delete documents that are already imported in <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
 //
 // - This operation is idempotent.
 //
-// **Throttling:**
+// **Throttling rules:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param tmpReq - DeleteIndexDocumentRequest
 //
@@ -2385,23 +2401,23 @@ func (client *Client) DeleteIndexDocumentWithOptions(WorkspaceId *string, tmpReq
 //
 // Description:
 //
-// - This operation does not support deleting data from data query or image Q&A knowledge bases. Use the Model Studio console instead.
+// - This operation does not support deleting data from knowledge bases used for data querying or image Q&A. Perform these operations in the Alibaba Cloud Model Studio console.
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:DeleteIndexDocument permission), before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (specifically the AliyunBailianDataFullAccess policy, which includes the sfm:DeleteIndexDocument permission) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. Use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
-// - Before calling this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before calling this operation, make sure that your knowledge base is created and not deleted. This means the knowledge base ID IndexId must be valid.
 //
-// - You can only delete files whose status is import failed (INSERT_ERROR) or import succeeded (FINISH) in the knowledge base. To query the file status in a specified knowledge base, call the **ListIndexDocuments*	- operation.
+// - You can only delete files whose status is import failed (INSERT_ERROR) or import succeeded (FINISH) in the knowledge base. To query the status of files in a specified knowledge base, call the ListIndexDocuments operation.
 //
-// - Deletion is irreversible. The content of deleted files cannot be recovered, and the **Retrieve*	- operation can no longer retrieve related information. Proceed with caution.
+// - The deletion operation is irreversible. Deleted file content cannot be recovered, and the Retrieve operation can no longer obtain related information. Proceed with caution.
 //
-// - Calling this operation does not delete documents that have been imported into <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
+// - Calling this operation does not delete documents that are already imported in <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
 //
 // - This operation is idempotent.
 //
-// **Throttling:**
+// **Throttling rules:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param request - DeleteIndexDocumentRequest
 //
@@ -2420,17 +2436,17 @@ func (client *Client) DeleteIndexDocument(WorkspaceId *string, request *DeleteIn
 
 // Summary:
 //
-// Permanently deletes a specified long-term memory.
+// Permanently deletes the specified long-term memory.
 //
 // Description:
 //
-// - Before calling this operation, make sure that your long-term memory has been created and has not been deleted (that is, the memoryId is valid).
+// - Before calling this operation, ensure that the long-term memory has been created and is not deleted (that is, the `memoryId` is valid).
 //
-// - The delete operation is irreversible. The deleted long-term memory, including all of its long-term memory nodes, cannot be recovered. The [GetMemory](https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-getmemory) operation will no longer be able to retrieve its information. Proceed with caution.
+// - The deletion is irreversible. The deleted long-term memory and all its long-term memory nodes cannot be recovered, and the [GetMemory](https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-getmemory) operation can no longer retrieve its related information. Proceed with caution.
 //
 // - This operation is idempotent.
 //
-// **Rate limit:*	- Make sure that the interval between two requests is at least 1 second. Otherwise, throttling may be triggered. If throttling occurs, retry later.
+// **Rate limit:*	- Ensure an interval of at least 1 second between two requests to avoid triggering system rate limiting. If rate limiting is triggered, retry later.
 //
 // @param request - DeleteMemoryRequest
 //
@@ -2471,17 +2487,17 @@ func (client *Client) DeleteMemoryWithOptions(workspaceId *string, memoryId *str
 
 // Summary:
 //
-// Permanently deletes a specified long-term memory.
+// Permanently deletes the specified long-term memory.
 //
 // Description:
 //
-// - Before calling this operation, make sure that your long-term memory has been created and has not been deleted (that is, the memoryId is valid).
+// - Before calling this operation, ensure that the long-term memory has been created and is not deleted (that is, the `memoryId` is valid).
 //
-// - The delete operation is irreversible. The deleted long-term memory, including all of its long-term memory nodes, cannot be recovered. The [GetMemory](https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-getmemory) operation will no longer be able to retrieve its information. Proceed with caution.
+// - The deletion is irreversible. The deleted long-term memory and all its long-term memory nodes cannot be recovered, and the [GetMemory](https://www.alibabacloud.com/help/en/model-studio/developer-reference/api-bailian-2023-12-29-getmemory) operation can no longer retrieve its related information. Proceed with caution.
 //
 // - This operation is idempotent.
 //
-// **Rate limit:*	- Make sure that the interval between two requests is at least 1 second. Otherwise, throttling may be triggered. If throttling occurs, retry later.
+// **Rate limit:*	- Ensure an interval of at least 1 second between two requests to avoid triggering system rate limiting. If rate limiting is triggered, retry later.
 //
 // @param request - DeleteMemoryRequest
 //
@@ -2700,7 +2716,7 @@ func (client *Client) DescribeFile(WorkspaceId *string, FileId *string, request 
 
 // Summary:
 //
-// Queries the tipping status of the Alipay wallet bound to an application.
+// Queries the tipping status of the Alipay wallet bound to the application.
 //
 // @param request - GetAlipayTransferStatusRequest
 //
@@ -2751,7 +2767,7 @@ func (client *Client) GetAlipayTransferStatusWithOptions(request *GetAlipayTrans
 
 // Summary:
 //
-// Queries the tipping status of the Alipay wallet bound to an application.
+// Queries the tipping status of the Alipay wallet bound to the application.
 //
 // @param request - GetAlipayTransferStatusRequest
 //
@@ -2770,7 +2786,7 @@ func (client *Client) GetAlipayTransferStatus(request *GetAlipayTransferStatusRe
 
 // Summary:
 //
-// Retrieves the Alipay tipping URL for an application.
+// Retrieves the Alipay tipping link for an application.
 //
 // @param request - GetAlipayUrlRequest
 //
@@ -2821,7 +2837,7 @@ func (client *Client) GetAlipayUrlWithOptions(request *GetAlipayUrlRequest, head
 
 // Summary:
 //
-// Retrieves the Alipay tipping URL for an application.
+// Retrieves the Alipay tipping link for an application.
 //
 // @param request - GetAlipayUrlRequest
 //
@@ -2840,17 +2856,17 @@ func (client *Client) GetAlipayUrl(request *GetAlipayUrlRequest) (_result *GetAl
 
 // Summary:
 //
-// Retrieves the list of all supported parser types based on the specified file type (file name extension).
+// Retrieves a list of all supported parser types based on the input file type (file name extension).
 //
 // Description:
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (`AliyunBailianDataFullAccess` or `AliyunBailianDataReadOnlyAccess`, both of which include the sfm:GetAvailableParserTypes permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - To call this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (`AliyunBailianDataFullAccess` or `AliyunBailianDataReadOnlyAccess`, both of which include the `sfm:GetAvailableParserTypes` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can call this operation directly without authorization. We recommend that you use the latest version of the <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
 // - This operation is idempotent.
 //
-// **Throttling:**
+// **Throttling rules:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If the request is throttled, retry later.
 //
 // @param request - GetAvailableParserTypesRequest
 //
@@ -2897,17 +2913,17 @@ func (client *Client) GetAvailableParserTypesWithOptions(WorkspaceId *string, re
 
 // Summary:
 //
-// Retrieves the list of all supported parser types based on the specified file type (file name extension).
+// Retrieves a list of all supported parser types based on the input file type (file name extension).
 //
 // Description:
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (`AliyunBailianDataFullAccess` or `AliyunBailianDataReadOnlyAccess`, both of which include the sfm:GetAvailableParserTypes permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - To call this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (`AliyunBailianDataFullAccess` or `AliyunBailianDataReadOnlyAccess`, both of which include the `sfm:GetAvailableParserTypes` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can call this operation directly without authorization. We recommend that you use the latest version of the <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
 // - This operation is idempotent.
 //
-// **Throttling:**
+// **Throttling rules:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If the request is throttled, retry later.
 //
 // @param request - GetAvailableParserTypesRequest
 //
@@ -2926,17 +2942,17 @@ func (client *Client) GetAvailableParserTypes(WorkspaceId *string, request *GetA
 
 // Summary:
 //
-// Retrieves details about a connector. This operation currently supports only file connectors.
+// Retrieves connector information. Currently, this operation supports retrieving only file connector information.
 //
 // Description:
 //
-// - To call this operation, a RAM user (sub-account) must have the required [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio and must [join a business space](https://help.aliyun.com/document_detail/2851098.html). This requires the `AliyunBailianDataFullAccess` policy, which includes the sfm:GetConnector permission. An Alibaba Cloud account (primary account) can call this operation directly. We recommend using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+// - To call this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the `AliyunBailianDataFullAccess` policy is required, which includes the `sfm:GetConnector` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can call this operation directly without authorization. We recommend that you call this operation by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) or [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
 //
 // - This operation is idempotent.
 //
-// **Throttling:**
+// **Rate limits:**
 //
-// This operation is subject to throttling. Do not exceed a frequency of 5 calls per second. If a request is throttled, try again later.
+// Frequent calls to this operation are throttled. Do not exceed 5 calls per second. If the operation is throttled, retry later.
 //
 // @param request - GetConnectorRequest
 //
@@ -2987,17 +3003,17 @@ func (client *Client) GetConnectorWithOptions(WorkspaceId *string, request *GetC
 
 // Summary:
 //
-// Retrieves details about a connector. This operation currently supports only file connectors.
+// Retrieves connector information. Currently, this operation supports retrieving only file connector information.
 //
 // Description:
 //
-// - To call this operation, a RAM user (sub-account) must have the required [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio and must [join a business space](https://help.aliyun.com/document_detail/2851098.html). This requires the `AliyunBailianDataFullAccess` policy, which includes the sfm:GetConnector permission. An Alibaba Cloud account (primary account) can call this operation directly. We recommend using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
+// - To call this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the `AliyunBailianDataFullAccess` policy is required, which includes the `sfm:GetConnector` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can call this operation directly without authorization. We recommend that you call this operation by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) or [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
 //
 // - This operation is idempotent.
 //
-// **Throttling:**
+// **Rate limits:**
 //
-// This operation is subject to throttling. Do not exceed a frequency of 5 calls per second. If a request is throttled, try again later.
+// Frequent calls to this operation are throttled. Do not exceed 5 calls per second. If the operation is throttled, retry later.
 //
 // @param request - GetConnectorRequest
 //
@@ -3114,17 +3130,21 @@ func (client *Client) GetIndexJobStatus(WorkspaceId *string, request *GetIndexJo
 
 // Summary:
 //
-// You can call the GetIndexMonitor operation to query monitoring data for a specified knowledge base within a specific time range. This data is crucial for App Performance Analytics, capacity planning, and cost management. The monitoring data includes two main dimensions: storage and retrieval. Storage monitoring retrieves the index storage limit and current usage of the knowledge base. Retrieval monitoring retrieves performance metrics for the query period, such as peak queries per second (QPS), total requests, and average QPS. The metrics are provided as totals and are also broken down by time window. The requests are categorized as successful, failed, and rate-limited.
+// Invokes the GetIndexMonitor operation to query the monitoring data of a specified knowledge base within a specific time range. This data is essential for performance analysis, capacity planning, and cost management. The monitoring data includes two main dimensions: Storage monitoring: Retrieves the index storage quota and current usage of the knowledge base. Retrieve (QPS) monitoring: Retrieves the overall and time window-based retrieve performance metrics within the query period, including peak QPS, total requests, and average QPS. These metrics are further categorized into successful, failed, and throttled requests.
 //
 // Description:
 //
-// <props="intl">
+// <props="intl">This operation is not supported on the international site.
 //
-// This operation is not available on the Alibaba Cloud International Website (www\\.alibabacloud.com).
+// <props="china">- To invoke this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requires `AliyunBailianDataFullAccess`) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can invoke this operation directly without authorization. Use the latest [Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
 //
-// <props="china">
+// Before invoking this operation, ensure that your knowledge base is created and not deleted. This means the knowledge base ID `IndexId` must be valid.
 //
-// - Before you call this operation, a RAM user must obtain the required [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (which requires the `AliyunBailianDataFullAccess` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). Alibaba Cloud accounts can call this operation directly without authorization. You can call this operation using the latest version of the [Alibaba Cloud Model Studio software development kit (SDK)](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29). Before you call this operation, make sure that the specified knowledge base has been created and has not been deleted. This means that the knowledge base ID (`IndexId`) must be valid. This operation is idempotent. The maximum query time range (EndTimestamp - StartTimestamp) is 30 days. The granularity of the time window in the returned data is dynamically adjusted based on the query time range.
+// This operation supports idempotence.
+//
+// The maximum query time range (EndTimestamp - StartTimestamp) is 30 days.
+//
+// The time window granularity in the response is dynamically adjusted based on your query time range.
 //
 // @param request - GetIndexMonitorRequest
 //
@@ -3179,17 +3199,21 @@ func (client *Client) GetIndexMonitorWithOptions(WorkspaceId *string, request *G
 
 // Summary:
 //
-// You can call the GetIndexMonitor operation to query monitoring data for a specified knowledge base within a specific time range. This data is crucial for App Performance Analytics, capacity planning, and cost management. The monitoring data includes two main dimensions: storage and retrieval. Storage monitoring retrieves the index storage limit and current usage of the knowledge base. Retrieval monitoring retrieves performance metrics for the query period, such as peak queries per second (QPS), total requests, and average QPS. The metrics are provided as totals and are also broken down by time window. The requests are categorized as successful, failed, and rate-limited.
+// Invokes the GetIndexMonitor operation to query the monitoring data of a specified knowledge base within a specific time range. This data is essential for performance analysis, capacity planning, and cost management. The monitoring data includes two main dimensions: Storage monitoring: Retrieves the index storage quota and current usage of the knowledge base. Retrieve (QPS) monitoring: Retrieves the overall and time window-based retrieve performance metrics within the query period, including peak QPS, total requests, and average QPS. These metrics are further categorized into successful, failed, and throttled requests.
 //
 // Description:
 //
-// <props="intl">
+// <props="intl">This operation is not supported on the international site.
 //
-// This operation is not available on the Alibaba Cloud International Website (www\\.alibabacloud.com).
+// <props="china">- To invoke this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requires `AliyunBailianDataFullAccess`) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can invoke this operation directly without authorization. Use the latest [Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
 //
-// <props="china">
+// Before invoking this operation, ensure that your knowledge base is created and not deleted. This means the knowledge base ID `IndexId` must be valid.
 //
-// - Before you call this operation, a RAM user must obtain the required [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (which requires the `AliyunBailianDataFullAccess` permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). Alibaba Cloud accounts can call this operation directly without authorization. You can call this operation using the latest version of the [Alibaba Cloud Model Studio software development kit (SDK)](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29). Before you call this operation, make sure that the specified knowledge base has been created and has not been deleted. This means that the knowledge base ID (`IndexId`) must be valid. This operation is idempotent. The maximum query time range (EndTimestamp - StartTimestamp) is 30 days. The granularity of the time window in the returned data is dynamically adjusted based on the query time range.
+// This operation supports idempotence.
+//
+// The maximum query time range (EndTimestamp - StartTimestamp) is 30 days.
+//
+// The time window granularity in the response is dynamically adjusted based on your query time range.
 //
 // @param request - GetIndexMonitorRequest
 //
@@ -3214,7 +3238,7 @@ func (client *Client) GetIndexMonitor(WorkspaceId *string, request *GetIndexMoni
 //
 // - This operation is idempotent.
 //
-// **Rate limit:*	- Ensure that the interval between two consecutive requests is at least 1 second. Otherwise, throttling may be triggered. If throttling occurs, retry later.
+// **Throttling:*	- Ensure an interval of at least 1 second between two requests to avoid triggering system throttling. If throttling occurs, retry later.
 //
 // @param request - GetMemoryRequest
 //
@@ -3261,7 +3285,7 @@ func (client *Client) GetMemoryWithOptions(workspaceId *string, memoryId *string
 //
 // - This operation is idempotent.
 //
-// **Rate limit:*	- Ensure that the interval between two consecutive requests is at least 1 second. Otherwise, throttling may be triggered. If throttling occurs, retry later.
+// **Throttling:*	- Ensure an interval of at least 1 second between two requests to avoid triggering system throttling. If throttling occurs, retry later.
 //
 // @param request - GetMemoryRequest
 //
@@ -3746,21 +3770,21 @@ func (client *Client) ListCategory(WorkspaceId *string, request *ListCategoryReq
 
 // Summary:
 //
-// Queries the list and information of text chunks.
+// Queries a list of text chunks and their details.
 //
 // Description:
 //
-// - For document search<props="china"> or audio/video search knowledge bases, this operation queries all chunks of a specified file. For data query or image Q&A knowledge bases, this operation retrieves information about all text chunks.
+// - For document search <props="china">or audio/video search knowledge bases, this operation queries all chunk content of a specified file. For data query or image Q&A knowledge bases, it retrieves the information of all text chunks.
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:ChunkList permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the AliyunBailianDataFullAccess policy is required, which includes the sfm:ChunkList permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. We recommend that you call this operation by using the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before calling this operation, make sure that your knowledge base is created and not deleted. Specifically, the knowledge base ID IndexId must be valid.
 //
-// - This operation has idempotence.
+// - This operation is idempotent.
 //
-// **Rate limit:**
+// **Throttling:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param request - ListChunksRequest
 //
@@ -3827,21 +3851,21 @@ func (client *Client) ListChunksWithOptions(WorkspaceId *string, request *ListCh
 
 // Summary:
 //
-// Queries the list and information of text chunks.
+// Queries a list of text chunks and their details.
 //
 // Description:
 //
-// - For document search<props="china"> or audio/video search knowledge bases, this operation queries all chunks of a specified file. For data query or image Q&A knowledge bases, this operation retrieves information about all text chunks.
+// - For document search <props="china">or audio/video search knowledge bases, this operation queries all chunk content of a specified file. For data query or image Q&A knowledge bases, it retrieves the information of all text chunks.
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requires `AliyunBailianDataFullAccess`, which includes the sfm:ChunkList permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - Resource Access Management (RAM) users must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the AliyunBailianDataFullAccess policy is required, which includes the sfm:ChunkList permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before calling this operation. Alibaba Cloud accounts can call this operation directly without authorization. We recommend that you call this operation by using the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29).
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before calling this operation, make sure that your knowledge base is created and not deleted. Specifically, the knowledge base ID IndexId must be valid.
 //
-// - This operation has idempotence.
+// - This operation is idempotent.
 //
-// **Rate limit:**
+// **Throttling:**
 //
-// This operation is throttled if called too frequently. Do not exceed 10 calls per second. If you are throttled, retry later.
+// Frequent calls to this operation are throttled. Do not exceed 10 calls per second. If throttling occurs, retry later.
 //
 // @param request - ListChunksRequest
 //
@@ -3851,6 +3875,76 @@ func (client *Client) ListChunks(WorkspaceId *string, request *ListChunksRequest
 	headers := make(map[string]*string)
 	_result = &ListChunksResponse{}
 	_body, _err := client.ListChunksWithOptions(WorkspaceId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a list of Model Studio connector instances.
+//
+// @param request - ListConnector2InstanceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListConnector2InstanceResponse
+func (client *Client) ListConnector2InstanceWithOptions(workspaceId *string, request *ListConnector2InstanceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListConnector2InstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListConnector2Instance"),
+		Version:     dara.String("2023-12-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/connector2/instance"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListConnector2InstanceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a list of Model Studio connector instances.
+//
+// @param request - ListConnector2InstanceRequest
+//
+// @return ListConnector2InstanceResponse
+func (client *Client) ListConnector2Instance(workspaceId *string, request *ListConnector2InstanceRequest) (_result *ListConnector2InstanceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListConnector2InstanceResponse{}
+	_body, _err := client.ListConnector2InstanceWithOptions(workspaceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4364,7 +4458,7 @@ func (client *Client) ListMemories(workspaceId *string, request *ListMemoriesReq
 
 // Summary:
 //
-// Retrieves a list of memory nodes.
+// Retrieves a list of memory fragments.
 //
 // @param request - ListMemoryNodesRequest
 //
@@ -4415,7 +4509,7 @@ func (client *Client) ListMemoryNodesWithOptions(workspaceId *string, memoryId *
 
 // Summary:
 //
-// Retrieves a list of memory nodes.
+// Retrieves a list of memory fragments.
 //
 // @param request - ListMemoryNodesRequest
 //
@@ -4592,13 +4686,13 @@ func (client *Client) ListPublishedAgent(workspaceId *string, request *ListPubli
 
 // Summary:
 //
-// Retrieves information from a specified knowledge base.
+// Retrieves information in a specified knowledge base.
 //
 // Description:
 //
 // <props="china">
 //
-// - **Invocation method**: You can retrieve the knowledge base by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) (with an Alibaba Cloud [AccessKey](https://help.aliyun.com/document_detail/116401.html)) or [Spring AI Alibaba](https://help.aliyun.com/document_detail/2990886.html) (with an Alibaba Cloud Model Studio [API key](https://help.aliyun.com/document_detail/2712195.html)). Both methods provide encapsulation of complex signature calculation logic to simplify the invocation procedure.
+// - **Invoke method**: You can retrieve the knowledge base by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) (with an Alibaba Cloud [AccessKey](https://help.aliyun.com/document_detail/116401.html)) or [Spring AI Alibaba](https://help.aliyun.com/document_detail/2990886.html) (with an Alibaba Cloud Model Studio [API key](https://help.aliyun.com/document_detail/2712195.html)). Both SDKs provide encapsulation for the complex signature calculation logic to simplify the invocation procedure.
 //
 // - **Permission requirements**:
 //
@@ -4606,13 +4700,13 @@ func (client *Client) ListPublishedAgent(workspaceId *string, request *ListPubli
 //
 //   - **Alibaba Cloud account**: By default, an Alibaba Cloud account has the required permissions and can directly invoke this operation.
 //
-// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Configure appropriate timeout and retry settings for your requests.
+// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Set appropriate timeout and retry settings for your requests.
 //
 // - **Idempotence**: This operation is idempotent.
 //
 // <props="intl">
 //
-// - **Invocation method**: Use the latest [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29). The SDK provides encapsulation of complex signature calculation logic to simplify the invocation procedure.
+// - **Invoke method**: Use the latest [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29). The SDK provides encapsulation for the complex signature calculation logic to simplify the invocation procedure.
 //
 // - **Permission requirements**:
 //
@@ -4620,7 +4714,7 @@ func (client *Client) ListPublishedAgent(workspaceId *string, request *ListPubli
 //
 //   - **Alibaba Cloud account**: By default, an Alibaba Cloud account has the required permissions and can directly invoke this operation.
 //
-// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Configure appropriate timeout and retry settings for your requests.
+// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Set appropriate timeout and retry settings for your requests.
 //
 // - **Idempotence**: This operation is idempotent.
 //
@@ -4751,13 +4845,13 @@ func (client *Client) RetrieveWithOptions(WorkspaceId *string, tmpReq *RetrieveR
 
 // Summary:
 //
-// Retrieves information from a specified knowledge base.
+// Retrieves information in a specified knowledge base.
 //
 // Description:
 //
 // <props="china">
 //
-// - **Invocation method**: You can retrieve the knowledge base by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) (with an Alibaba Cloud [AccessKey](https://help.aliyun.com/document_detail/116401.html)) or [Spring AI Alibaba](https://help.aliyun.com/document_detail/2990886.html) (with an Alibaba Cloud Model Studio [API key](https://help.aliyun.com/document_detail/2712195.html)). Both methods provide encapsulation of complex signature calculation logic to simplify the invocation procedure.
+// - **Invoke method**: You can retrieve the knowledge base by using the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) (with an Alibaba Cloud [AccessKey](https://help.aliyun.com/document_detail/116401.html)) or [Spring AI Alibaba](https://help.aliyun.com/document_detail/2990886.html) (with an Alibaba Cloud Model Studio [API key](https://help.aliyun.com/document_detail/2712195.html)). Both SDKs provide encapsulation for the complex signature calculation logic to simplify the invocation procedure.
 //
 // - **Permission requirements**:
 //
@@ -4765,13 +4859,13 @@ func (client *Client) RetrieveWithOptions(WorkspaceId *string, tmpReq *RetrieveR
 //
 //   - **Alibaba Cloud account**: By default, an Alibaba Cloud account has the required permissions and can directly invoke this operation.
 //
-// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Configure appropriate timeout and retry settings for your requests.
+// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Set appropriate timeout and retry settings for your requests.
 //
 // - **Idempotence**: This operation is idempotent.
 //
 // <props="intl">
 //
-// - **Invocation method**: Use the latest [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29). The SDK provides encapsulation of complex signature calculation logic to simplify the invocation procedure.
+// - **Invoke method**: Use the latest [Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29). The SDK provides encapsulation for the complex signature calculation logic to simplify the invocation procedure.
 //
 // - **Permission requirements**:
 //
@@ -4779,7 +4873,7 @@ func (client *Client) RetrieveWithOptions(WorkspaceId *string, tmpReq *RetrieveR
 //
 //   - **Alibaba Cloud account**: By default, an Alibaba Cloud account has the required permissions and can directly invoke this operation.
 //
-// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Configure appropriate timeout and retry settings for your requests.
+// - **Response latency**: Because the operation involves complex retrieval and matching, the response time may be long. Set appropriate timeout and retry settings for your requests.
 //
 // - **Idempotence**: This operation is idempotent.
 //
@@ -4806,25 +4900,25 @@ func (client *Client) Retrieve(WorkspaceId *string, request *RetrieveRequest) (_
 //
 // <props="china">
 //
-// - This operation does not support data query or image Q&A knowledge bases. For information about how to update data query or image Q&A knowledge bases, see the knowledge base update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
+// - This operation does not support knowledge bases for data query or image Q&A. For information about how to update knowledge bases for data query or image Q&A, see the update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
 //
 // <props="intl">
 //
-// - This operation does not support data query or image Q&A knowledge bases. For information about how to update data query or image Q&A knowledge bases, see the knowledge base update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
+// - This operation does not support knowledge bases for data query or image Q&A. For information about how to update knowledge bases for data query or image Q&A, see the update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:SubmitIndexAddDocumentsJob permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - To call this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the AliyunBailianDataFullAccess policy, which includes the sfm:SubmitIndexAddDocumentsJob permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can call this operation directly without authorization. We recommend that you use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before you call this operation, make sure that your knowledge base is created and not deleted. That is, the knowledge base ID IndexId is valid.
 //
-// - Before invoking this operation, invoke the **AddFile*	- operation to upload the files you want to append to Model Studio.
+// - Before you call this operation, call the **AddFile*	- operation to upload the files that you want to append to Alibaba Cloud Model Studio.
 //
-// - After invoking this operation, the node requires time to execute and may take several hours during peak periods. Do not submit duplicate requests before the node is complete. To query the node execution status, invoke the **GetIndexJobStatus*	- operation. The `Documents` file list returned by this operation contains all files in this append job (uniquely identified by the `job_id` you provide), and you can check whether each file was imported (parsed) successfully. Note that invoking GetIndexJobStatus too frequently will trigger rate limiting. Do not exceed a frequency of 20 times per minute.
+// - After you call this operation, the task takes some time to execute and may take several hours during peak hours. Do not send repeated requests before the task is completed. To query the execution status of the task, call the **GetIndexJobStatus*	- operation. The Documents file list returned by this operation contains all the files that you appended in this request (uniquely identified by the job_id that you provided). You can check whether each file is imported and parsed successfully. Note that frequent calls to the GetIndexJobStatus operation are throttled. Do not call the operation more than 20 times per minute.
 //
-// - After this operation is invoked successfully, it takes some time to execute. Do not submit duplicate requests before the response is returned. This operation does not have idempotence.
+// - After this operation is called, it takes some time to execute. Do not send repeated requests before the response is returned. This operation is not idempotent.
 //
-// **Rate limit:**
+// **Throttling:**
 //
-// Frequent calls to this operation will be throttled. Do not exceed 10 calls per second. If throttled, retry later.
+// Frequent calls to this operation are throttled. Do not call this operation more than 10 times per second. If the operation is throttled, try again later.
 //
 // @param tmpReq - SubmitIndexAddDocumentsJobRequest
 //
@@ -4927,25 +5021,25 @@ func (client *Client) SubmitIndexAddDocumentsJobWithOptions(WorkspaceId *string,
 //
 // <props="china">
 //
-// - This operation does not support data query or image Q&A knowledge bases. For information about how to update data query or image Q&A knowledge bases, see the knowledge base update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
+// - This operation does not support knowledge bases for data query or image Q&A. For information about how to update knowledge bases for data query or image Q&A, see the update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
 //
 // <props="intl">
 //
-// - This operation does not support data query or image Q&A knowledge bases. For information about how to update data query or image Q&A knowledge bases, see the knowledge base update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
+// - This operation does not support knowledge bases for data query or image Q&A. For information about how to update knowledge bases for data query or image Q&A, see the update instructions in [Knowledge base](https://help.aliyun.com/document_detail/2807740.html).
 //
-// - Resource Access Management (RAM) users must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requiring `AliyunBailianDataFullAccess`, which includes the sfm:SubmitIndexAddDocumentsJob permission), and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. Alibaba Cloud accounts can invoke this operation directly without authorization. Use the latest <props="china">[Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// - To call this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (the AliyunBailianDataFullAccess policy, which includes the sfm:SubmitIndexAddDocumentsJob permission) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can call this operation directly without authorization. We recommend that you use the latest version of the <props="china">[Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29)<props="intl">[Alibaba Cloud Model Studio SDK](https://api.alibabacloud.com/api-tools/sdk/bailian?version=2023-12-29) to call this operation.
 //
-// - Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// - Before you call this operation, make sure that your knowledge base is created and not deleted. That is, the knowledge base ID IndexId is valid.
 //
-// - Before invoking this operation, invoke the **AddFile*	- operation to upload the files you want to append to Model Studio.
+// - Before you call this operation, call the **AddFile*	- operation to upload the files that you want to append to Alibaba Cloud Model Studio.
 //
-// - After invoking this operation, the node requires time to execute and may take several hours during peak periods. Do not submit duplicate requests before the node is complete. To query the node execution status, invoke the **GetIndexJobStatus*	- operation. The `Documents` file list returned by this operation contains all files in this append job (uniquely identified by the `job_id` you provide), and you can check whether each file was imported (parsed) successfully. Note that invoking GetIndexJobStatus too frequently will trigger rate limiting. Do not exceed a frequency of 20 times per minute.
+// - After you call this operation, the task takes some time to execute and may take several hours during peak hours. Do not send repeated requests before the task is completed. To query the execution status of the task, call the **GetIndexJobStatus*	- operation. The Documents file list returned by this operation contains all the files that you appended in this request (uniquely identified by the job_id that you provided). You can check whether each file is imported and parsed successfully. Note that frequent calls to the GetIndexJobStatus operation are throttled. Do not call the operation more than 20 times per minute.
 //
-// - After this operation is invoked successfully, it takes some time to execute. Do not submit duplicate requests before the response is returned. This operation does not have idempotence.
+// - After this operation is called, it takes some time to execute. Do not send repeated requests before the response is returned. This operation is not idempotent.
 //
-// **Rate limit:**
+// **Throttling:**
 //
-// Frequent calls to this operation will be throttled. Do not exceed 10 calls per second. If throttled, retry later.
+// Frequent calls to this operation are throttled. Do not call this operation more than 10 times per second. If the operation is throttled, try again later.
 //
 // @param request - SubmitIndexAddDocumentsJobRequest
 //
@@ -5550,13 +5644,13 @@ func (client *Client) UpdateFileTag(WorkspaceId *string, FileId *string, request
 //
 // Description:
 //
-// <props="intl">This operation is not supported on the Chinese site.
+// <props="intl">This operation is not supported on the international site.
 //
 // <props="china">
 //
-// A Resource Access Management (RAM) user must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (`AliyunBailianDataFullAccess` is required) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. An Alibaba Cloud account can invoke this operation directly without authorization. Use the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// To invoke this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requires `AliyunBailianDataFullAccess`) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can invoke this operation directly without authorization. Use the latest version of the [Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
 //
-// Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// Before you invoke this operation, make sure that your knowledge base has been created and is not deleted. That is, the knowledge base ID `IndexId` is valid.
 //
 // This operation supports idempotence.
 //
@@ -5637,13 +5731,13 @@ func (client *Client) UpdateIndexWithOptions(WorkspaceId *string, request *Updat
 //
 // Description:
 //
-// <props="intl">This operation is not supported on the Chinese site.
+// <props="intl">This operation is not supported on the international site.
 //
 // <props="china">
 //
-// A Resource Access Management (RAM) user must first obtain [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Alibaba Cloud Model Studio (`AliyunBailianDataFullAccess` is required) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html) before invoking this operation. An Alibaba Cloud account can invoke this operation directly without authorization. Use the latest [Alibaba Cloud Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
+// To invoke this operation, a Resource Access Management (RAM) user must first obtain the [API permissions](https://help.aliyun.com/document_detail/2848578.html) for Model Studio (requires `AliyunBailianDataFullAccess`) and [join a workspace](https://help.aliyun.com/document_detail/2851098.html). An Alibaba Cloud account can invoke this operation directly without authorization. Use the latest version of the [Model Studio SDK](https://api.aliyun.com/api-tools/sdk/bailian?version=2023-12-29) to invoke this operation.
 //
-// Before invoking this operation, make sure that your knowledge base has been created and has not been deleted (that is, the knowledge base ID `IndexId` is valid).
+// Before you invoke this operation, make sure that your knowledge base has been created and is not deleted. That is, the knowledge base ID `IndexId` is valid.
 //
 // This operation supports idempotence.
 //
@@ -5664,13 +5758,13 @@ func (client *Client) UpdateIndex(WorkspaceId *string, request *UpdateIndexReque
 
 // Summary:
 //
-// Updates the description of a specified long-term memory.
+// Updates the description of the specified long-term memory.
 //
 // Description:
 //
 // - This operation is idempotent.
 //
-// **Rate limit:*	- Ensure that the interval between two requests is at least 1 second. Otherwise, throttling may be triggered. If throttling occurs, retry later.
+// **Rate limit:*	- Ensure an interval of at least 1 second between two requests. Otherwise, system throttling may be triggered. If throttled, retry later.
 //
 // @param request - UpdateMemoryRequest
 //
@@ -5717,13 +5811,13 @@ func (client *Client) UpdateMemoryWithOptions(workspaceId *string, memoryId *str
 
 // Summary:
 //
-// Updates the description of a specified long-term memory.
+// Updates the description of the specified long-term memory.
 //
 // Description:
 //
 // - This operation is idempotent.
 //
-// **Rate limit:*	- Ensure that the interval between two requests is at least 1 second. Otherwise, throttling may be triggered. If throttling occurs, retry later.
+// **Rate limit:*	- Ensure an interval of at least 1 second between two requests. Otherwise, system throttling may be triggered. If throttled, retry later.
 //
 // @param request - UpdateMemoryRequest
 //
@@ -5742,7 +5836,7 @@ func (client *Client) UpdateMemory(workspaceId *string, memoryId *string, reques
 
 // Summary:
 //
-// Updates a memory fragment.
+// Updates a memory snippet.
 //
 // @param request - UpdateMemoryNodeRequest
 //
@@ -5789,7 +5883,7 @@ func (client *Client) UpdateMemoryNodeWithOptions(workspaceId *string, memoryId 
 
 // Summary:
 //
-// Updates a memory fragment.
+// Updates a memory snippet.
 //
 // @param request - UpdateMemoryNodeRequest
 //

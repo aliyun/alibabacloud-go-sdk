@@ -30,7 +30,7 @@ type AddChunkResponseBody struct {
 	//
 	// Index.InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data returned upon a successful request.
+	// The business data returned when the request is successful.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type AddChunkResponseBody struct {
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the operation was successful.
+	// Indicates whether the operation is successful.
 	//
 	// example:
 	//

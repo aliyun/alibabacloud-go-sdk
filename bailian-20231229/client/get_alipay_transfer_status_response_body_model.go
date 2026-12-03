@@ -62,55 +62,55 @@ func (s *GetAlipayTransferStatusResponseBody) Validate() error {
 }
 
 type GetAlipayTransferStatusResponseBodyData struct {
-	// The sub-account ID (ignored by the API).
+	// The ID of the sub-account. This field is ignored by the API.
 	//
 	// example:
 	//
 	// 1348393307144609
 	AccountId *string `json:"accountId,omitempty" xml:"accountId,omitempty"`
-	// The payment details (ignored by the API).
+	// The payment details. This field is ignored by the API.
 	//
 	// example:
 	//
 	// {}
 	AlipayOrderDetail *string `json:"alipayOrderDetail,omitempty" xml:"alipayOrderDetail,omitempty"`
-	// The Alipay order ID.
+	// The ID of the Alipay order.
 	//
 	// example:
 	//
 	// 1234234
 	AlipayOrderId *string `json:"alipayOrderId,omitempty" xml:"alipayOrderId,omitempty"`
-	// The code associated with the tipping.
+	// The code corresponding to the tipping.
 	//
 	// example:
 	//
 	// 0
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The creator (ignored by the API).
+	// The creator. This field is ignored by the API.
 	//
 	// example:
 	//
 	// 234234
 	Creator *string `json:"creator,omitempty" xml:"creator,omitempty"`
-	// The primary account ID (ignored by the API).
+	// The ID of the primary account. This field is ignored by the API.
 	//
 	// example:
 	//
 	// 1007576424487905
 	MainAccountId *string `json:"mainAccountId,omitempty" xml:"mainAccountId,omitempty"`
-	// The modifier (ignored by the API).
+	// The modifier. This field is ignored by the API.
 	//
 	// example:
 	//
 	// 234234
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
-	// The tipping link (ignored by the API).
+	// The tipping link. This field is ignored by the API.
 	//
 	// example:
 	//
 	// https://xxx.aliyun.com
 	QrURL *string `json:"qrURL,omitempty" xml:"qrURL,omitempty"`
-	// The ownership status of the tipping application.
+	// The ownership status of the tipped application.
 	//
 	// example:
 	//
@@ -118,11 +118,11 @@ type GetAlipayTransferStatusResponseBodyData struct {
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
 	// The tipping status. Valid values:
 	//
-	// - 1: Succeeded.
+	// - 1: Success.
 	//
 	// - 0: Deleted.
 	//
-	// - 2: Pending tipping.
+	// - 2: Pending.
 	//
 	// - 3: Canceled.
 	//
@@ -138,19 +138,19 @@ type GetAlipayTransferStatusResponseBodyData struct {
 	//
 	// 1
 	Status *int64 `json:"status,omitempty" xml:"status,omitempty"`
-	// The transfer title.
+	// The title of the transfer.
 	//
 	// example:
 	//
 	// test
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The total order amount. Unit: CNY.
+	// The total amount of the order, in CNY.
 	//
 	// example:
 	//
 	// 0.22
 	TransAmount *string `json:"transAmount,omitempty" xml:"transAmount,omitempty"`
-	// The Alipay product wallet code.
+	// The code of the Alipay commodity wallet.
 	//
 	// example:
 	//

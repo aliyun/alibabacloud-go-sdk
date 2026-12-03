@@ -20,7 +20,7 @@ type DeleteIndexDocumentRequest struct {
 	//
 	// This parameter is required.
 	DocumentIds []*string `json:"DocumentIds,omitempty" xml:"DocumentIds,omitempty" type:"Repeated"`
-	// The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex*	- operation.
+	// The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.
 	//
 	// This parameter is required.
 	//

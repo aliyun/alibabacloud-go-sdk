@@ -20,7 +20,7 @@ type DeleteIndexDocumentShrinkRequest struct {
 	//
 	// This parameter is required.
 	DocumentIdsShrink *string `json:"DocumentIds,omitempty" xml:"DocumentIds,omitempty"`
-	// The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex*	- operation.
+	// The knowledge base ID, which is the Data.Id value returned by the CreateIndex operation.
 	//
 	// This parameter is required.
 	//

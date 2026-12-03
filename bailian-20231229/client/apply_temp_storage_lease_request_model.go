@@ -16,7 +16,7 @@ type iApplyTempStorageLeaseRequest interface {
 }
 
 type ApplyTempStorageLeaseRequest struct {
-	// The file name, including the file extension.
+	// The name of the file, which must include the file name extension.
 	//
 	// This parameter is required.
 	//
