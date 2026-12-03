@@ -19,6 +19,8 @@ type iWebSearchRequest interface {
 	GetRegionId() *string
 	SetReserved(v map[string]interface{}) *WebSearchRequest
 	GetReserved() map[string]interface{}
+	SetSearchEngine(v string) *WebSearchRequest
+	GetSearchEngine() *string
 	SetUrlScopeDomains(v string) *WebSearchRequest
 	GetUrlScopeDomains() *string
 	SetUrlScopeMode(v string) *WebSearchRequest
@@ -54,19 +56,25 @@ type WebSearchRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// This parameter is reserved and does not need to be specified.
+	// Reserved for the system. You do not need to specify this parameter.
 	//
 	// example:
 	//
 	// {}
 	Reserved map[string]interface{} `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
+	// The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+	//
+	// example:
+	//
+	// baidu
+	SearchEngine *string `json:"SearchEngine,omitempty" xml:"SearchEngine,omitempty"`
 	// A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
 	//
 	// example:
 	//
 	// spring.io,docs.spring.io
 	UrlScopeDomains *string `json:"UrlScopeDomains,omitempty" xml:"UrlScopeDomains,omitempty"`
-	// The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
+	// The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
 	//
 	// example:
 	//
@@ -102,6 +110,10 @@ func (s *WebSearchRequest) GetReserved() map[string]interface{} {
 	return s.Reserved
 }
 
+func (s *WebSearchRequest) GetSearchEngine() *string {
+	return s.SearchEngine
+}
+
 func (s *WebSearchRequest) GetUrlScopeDomains() *string {
 	return s.UrlScopeDomains
 }
@@ -132,6 +144,11 @@ func (s *WebSearchRequest) SetRegionId(v string) *WebSearchRequest {
 
 func (s *WebSearchRequest) SetReserved(v map[string]interface{}) *WebSearchRequest {
 	s.Reserved = v
+	return s
+}
+
+func (s *WebSearchRequest) SetSearchEngine(v string) *WebSearchRequest {
+	s.SearchEngine = &v
 	return s
 }
 

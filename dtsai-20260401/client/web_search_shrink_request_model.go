@@ -19,6 +19,8 @@ type iWebSearchShrinkRequest interface {
 	GetRegionId() *string
 	SetReservedShrink(v string) *WebSearchShrinkRequest
 	GetReservedShrink() *string
+	SetSearchEngine(v string) *WebSearchShrinkRequest
+	GetSearchEngine() *string
 	SetUrlScopeDomains(v string) *WebSearchShrinkRequest
 	GetUrlScopeDomains() *string
 	SetUrlScopeMode(v string) *WebSearchShrinkRequest
@@ -54,19 +56,25 @@ type WebSearchShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// This parameter is reserved and does not need to be specified.
+	// Reserved for the system. You do not need to specify this parameter.
 	//
 	// example:
 	//
 	// {}
 	ReservedShrink *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
+	// The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+	//
+	// example:
+	//
+	// baidu
+	SearchEngine *string `json:"SearchEngine,omitempty" xml:"SearchEngine,omitempty"`
 	// A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
 	//
 	// example:
 	//
 	// spring.io,docs.spring.io
 	UrlScopeDomains *string `json:"UrlScopeDomains,omitempty" xml:"UrlScopeDomains,omitempty"`
-	// The domain name scope mode. Valid values: allowOnly and deny. You must specify both this parameter and UrlScopeDomains or omit both.
+	// The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
 	//
 	// example:
 	//
@@ -102,6 +110,10 @@ func (s *WebSearchShrinkRequest) GetReservedShrink() *string {
 	return s.ReservedShrink
 }
 
+func (s *WebSearchShrinkRequest) GetSearchEngine() *string {
+	return s.SearchEngine
+}
+
 func (s *WebSearchShrinkRequest) GetUrlScopeDomains() *string {
 	return s.UrlScopeDomains
 }
@@ -132,6 +144,11 @@ func (s *WebSearchShrinkRequest) SetRegionId(v string) *WebSearchShrinkRequest {
 
 func (s *WebSearchShrinkRequest) SetReservedShrink(v string) *WebSearchShrinkRequest {
 	s.ReservedShrink = &v
+	return s
+}
+
+func (s *WebSearchShrinkRequest) SetSearchEngine(v string) *WebSearchShrinkRequest {
+	s.SearchEngine = &v
 	return s
 }
 
