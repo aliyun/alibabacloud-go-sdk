@@ -7427,6 +7427,10 @@ func (client *Client) SendRCSWithOptions(request *SendRCSRequest, runtime *dara.
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.FallbackStrategy) {
+		query["FallbackStrategy"] = request.FallbackStrategy
+	}
+
 	if !dara.IsNil(request.OutId) {
 		query["OutId"] = request.OutId
 	}

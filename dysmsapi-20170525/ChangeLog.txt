@@ -1,6 +1,5 @@
-2026-12-03 Version: v6.0.0
-- Update API SendRCS: delete request parameters FallbackStrategy.
-
+2026-12-03 Version: v5.5.3
+- Generated golang 2017-05-25 for Dysmsapi.
 
 2026-07-01 Version: v5.6.0
 - Support API AddRcsSignMenu.

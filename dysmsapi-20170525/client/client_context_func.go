@@ -5320,6 +5320,10 @@ func (client *Client) SendRCSWithContext(ctx context.Context, request *SendRCSRe
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.FallbackStrategy) {
+		query["FallbackStrategy"] = request.FallbackStrategy
+	}
+
 	if !dara.IsNil(request.OutId) {
 		query["OutId"] = request.OutId
 	}
