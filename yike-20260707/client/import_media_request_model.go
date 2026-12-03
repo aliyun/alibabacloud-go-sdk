@@ -44,6 +44,9 @@ type iImportMediaRequest interface {
 }
 
 type ImportMediaRequest struct {
+	// example:
+	//
+	// {"UrlType":"raw"}
 	BizConfig *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
 	// The category ID.
 	//
@@ -115,7 +118,7 @@ type ImportMediaRequest struct {
 	//
 	// example:
 	//
-	// {\\"SearchLibName\\":\\"AiSaasLib_34140718_MA\\"}
+	// {\"SearchLibName\":\"AiSaasLib_34140718_MA\"}
 	RegisterConfig *string `json:"RegisterConfig,omitempty" xml:"RegisterConfig,omitempty"`
 	// The title.
 	//

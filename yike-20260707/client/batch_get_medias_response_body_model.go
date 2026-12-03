@@ -349,7 +349,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList struct 
 	//
 	// example:
 	//
-	// {\\"ApiKey\\":\\"c0358c6e51c1013b446fdeb21a3a5d1c\\",\\"AppId\\":\\"5b347bfb\\",\\"ApiSecret\\":\\"a9872e2342952e248727798f642936b6\\"}
+	// {\"ApiKey\":\"c0358c6e51c1013b446fdeb21a3a5d1c\",\"AppId\":\"5b347bfb\",\"ApiSecret\":\"a9872e2342952e248727798f642936b6\"}
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
 	// The sample format of the audio stream.
 	//
@@ -1009,7 +1009,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList struct 
 	//
 	// example:
 	//
-	// {\\"ApiKey\\":\\"c0358c6e51c1013b446fdeb21a3a5d1c\\",\\"AppId\\":\\"5b347bfb\\",\\"ApiSecret\\":\\"a9872e2342952e248727798f642936b6\\"}
+	// {\"ApiKey\":\"c0358c6e51c1013b446fdeb21a3a5d1c\",\"AppId\":\"5b347bfb\",\"ApiSecret\":\"a9872e2342952e248727798f642936b6\"}
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
 	// The rotation.
 	//
@@ -1272,6 +1272,9 @@ func (s *BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList) Va
 }
 
 type BatchGetMediasResponseBodyMediaInfosMediaBasicInfo struct {
+	// example:
+	//
+	// 814
 	CategoryId   *int64  `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
 	// The URL of the cover image.

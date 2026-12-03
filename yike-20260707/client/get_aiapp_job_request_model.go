@@ -24,7 +24,7 @@ type GetAIAppJobRequest struct {
 	//
 	// 68ca759e798b40b4903b255*******
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// Specifies whether to return only the task results. If you set this parameter to true, the response does not include the results of each node.
+	// Specifies whether to return only task results. If you set this parameter to true, the response does not include the results of each node.
 	//
 	// example:
 	//

@@ -25,8 +25,11 @@ type BatchGetMediasRequest struct {
 	// example:
 	//
 	// 3600
-	AuthTimeout *int64  `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
-	BizConfig   *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
+	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
+	// example:
+	//
+	// {"test":"codex"}
+	BizConfig *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
 	// The IDs of the media assets to be queried, separated by commas.
 	//
 	// example:

@@ -11,6 +11,8 @@ type iSubmitAIAppJobRequest interface {
 	GoString() string
 	SetAppId(v string) *SubmitAIAppJobRequest
 	GetAppId() *string
+	SetAppVersion(v string) *SubmitAIAppJobRequest
+	GetAppVersion() *string
 	SetClientToken(v string) *SubmitAIAppJobRequest
 	GetClientToken() *string
 	SetInputs(v string) *SubmitAIAppJobRequest
@@ -26,13 +28,19 @@ type SubmitAIAppJobRequest struct {
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+	// The application version.
+	//
+	// example:
+	//
+	// 6414082205852633601002
+	AppVersion *string `json:"AppVersion,omitempty" xml:"AppVersion,omitempty"`
+	// Ensures the idempotence of the request. You can generate the value on the client side and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
 	// ******20b48fb04***
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The task inputs.
+	// The task input.
 	//
 	// example:
 	//
@@ -46,7 +54,7 @@ type SubmitAIAppJobRequest struct {
 	//
 	// example:
 	//
-	// {\\"Key\\":\\"Value\\"}
+	// {\"Key\":\"Value\"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 }
 
@@ -60,6 +68,10 @@ func (s SubmitAIAppJobRequest) GoString() string {
 
 func (s *SubmitAIAppJobRequest) GetAppId() *string {
 	return s.AppId
+}
+
+func (s *SubmitAIAppJobRequest) GetAppVersion() *string {
+	return s.AppVersion
 }
 
 func (s *SubmitAIAppJobRequest) GetClientToken() *string {
@@ -76,6 +88,11 @@ func (s *SubmitAIAppJobRequest) GetUserData() *string {
 
 func (s *SubmitAIAppJobRequest) SetAppId(v string) *SubmitAIAppJobRequest {
 	s.AppId = &v
+	return s
+}
+
+func (s *SubmitAIAppJobRequest) SetAppVersion(v string) *SubmitAIAppJobRequest {
+	s.AppVersion = &v
 	return s
 }
 

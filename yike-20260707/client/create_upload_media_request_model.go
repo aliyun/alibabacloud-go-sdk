@@ -66,7 +66,7 @@ type CreateUploadMediaRequest struct {
 	//
 	// example:
 	//
-	// {"Title":"demo","Description":"test","Tags":"test,demo","BusinessType":"general","DynamicMetaData":"{\\"ProductionId\\":\\"pd_123456\\"}"}
+	// {"Title":"demo","Description":"test","Tags":"test,demo","BusinessType":"general","DynamicMetaData":"{\"ProductionId\":\"pd_123456\"}"}
 	MediaMetaData *string `json:"MediaMetaData,omitempty" xml:"MediaMetaData,omitempty"`
 	// Specifies whether to overwrite the existing media asset. Default value: false. If this parameter is set to true, you must specify MediaId. The original media asset is reset (old files, snapshots, and analysis artifacts are cleared, and the status is set to uploading), and a new credential is issued as if it were the first upload.
 	//

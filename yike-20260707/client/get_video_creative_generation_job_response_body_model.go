@@ -28,7 +28,7 @@ type iGetVideoCreativeGenerationJobResponseBody interface {
 }
 
 type GetVideoCreativeGenerationJobResponseBody struct {
-	// The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\" format.
+	// The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
 	//
 	// example:
 	//

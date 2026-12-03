@@ -46,7 +46,7 @@ type SubmitVideoCreativeGenerationJobRequest struct {
 	//
 	// example:
 	//
-	// {\\"AvatarPortrait\\":\\"xxxxxxx\\",\\"AvatarVoice\\":\\"https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\\"}
+	// {\"AvatarPortrait\":\"xxxxxxx\",\"AvatarVoice\":\"https://ice-ai-saas.oss-cn-shanghai.aliyuncs.com/ice-ai-saas-prd/xxxxxxx\"}
 	AvatarData *string `json:"AvatarData,omitempty" xml:"AvatarData,omitempty"`
 	// The job parameters. The value is a JSON string. This parameter includes the following fields:
 	//
@@ -70,13 +70,13 @@ type SubmitVideoCreativeGenerationJobRequest struct {
 	//
 	// example:
 	//
-	// {"TextType":2,"TextContent":"Today, Beijing held a press conference to announce plans to further optimize the city\\"s transportation network, including adding three new subway lines within the next three years....","SceneImage":{"Prompt":"Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition","BackgroundMediaId":"<media asset ID>","BackgroundMediaUrl":"https://example.com/bg.jpg"}}
+	// {"TextType":2,"TextContent":"Today, Beijing held a press conference to announce plans to further optimize the city\"s transportation network, including adding three new subway lines within the next three years....","SceneImage":{"Prompt":"Real shot of a modern minimalist home kitchen, built-in steam oven and under-counter water purifier, warm white soft lighting, light gray marble countertop with white cabinets, clean and transparent picture with a real life atmosphere, vertical screen composition","BackgroundMediaId":"<media asset ID>","BackgroundMediaUrl":"https://example.com/bg.jpg"}}
 	JobParams *string `json:"JobParams,omitempty" xml:"JobParams,omitempty"`
 	// The output language. The value is a JSON array string. Valid values: CN, EN, and YUE. The `avatar-broadcast` and `creator-sales` scenes only support Chinese.
 	//
 	// example:
 	//
-	// [\\"CN\\",\\"EN\\",\\"YUE\\"]
+	// [\"CN\",\"EN\",\"YUE\"]
 	OutputLanguages *string `json:"OutputLanguages,omitempty" xml:"OutputLanguages,omitempty"`
 	// The resolution. Valid values:
 	//
@@ -126,7 +126,7 @@ type SubmitVideoCreativeGenerationJobRequest struct {
 	//
 	// example:
 	//
-	// [{\\"Type\\":\\"video\\",\\"MediaId\\":\\"xxxxxxxx\\",\\"Action\\":\\"match\\"}]
+	// [{\"Type\":\"video\",\"MediaId\":\"xxxxxxxx\",\"Action\":\"match\"}]
 	UserMaterials *string `json:"UserMaterials,omitempty" xml:"UserMaterials,omitempty"`
 	// Specifies whether to include subtitles. Default value: true.
 	//

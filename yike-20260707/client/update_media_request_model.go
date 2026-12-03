@@ -35,8 +35,11 @@ type iUpdateMediaRequest interface {
 
 type UpdateMediaRequest struct {
 	// Specifies whether to update the Tags field in append mode.
-	AppendTags *bool   `json:"AppendTags,omitempty" xml:"AppendTags,omitempty"`
-	BizConfig  *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
+	AppendTags *bool `json:"AppendTags,omitempty" xml:"AppendTags,omitempty"`
+	// example:
+	//
+	// {"UrlType":"raw"}
+	BizConfig *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
 	// The category ID.
 	//
 	// example:

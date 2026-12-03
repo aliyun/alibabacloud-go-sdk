@@ -217,7 +217,7 @@ type GetMediaComprehensionJobResponseBodyMediaComprehensionJob struct {
 	//
 	// example:
 	//
-	// "{\\"source_video_url\\":\\"http://xxx.mp4\\",\\"narrative_overview\\":{******}}"
+	// "{\"source_video_url\":\"http://xxx.mp4\",\"narrative_overview\":{******}}"
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
 	// The job status. Valid values:
 	//

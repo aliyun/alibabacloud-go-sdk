@@ -44,7 +44,7 @@ type GenerateYikeLoginTokenRequest struct {
 	//
 	// - Format check: The maximum length is 50 characters.
 	//
-	// - Special format check: Chinese and English characters, digits, and _ \\ / () ] [.
+	// - Special format check: Chinese and English characters, digits, and _ \ / () ] [.
 	//
 	// example:
 	//

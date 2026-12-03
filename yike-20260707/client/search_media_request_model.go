@@ -48,7 +48,7 @@ type SearchMediaRequest struct {
 	//
 	// example:
 	//
-	// title = \\"China\\" and utcCreate = [\\"1693367158561\\",\\"1693367158562\\"]
+	// title = \"China\" and utcCreate = [\"1693367158561\",\"1693367158562\"]
 	Match *string `json:"Match,omitempty" xml:"Match,omitempty"`
 	// The page number. Default value: 1.
 	//

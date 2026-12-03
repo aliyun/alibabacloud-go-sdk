@@ -126,7 +126,7 @@ type GetVideoGenerationJobResponseBodyVideoGenerationJob struct {
 	//
 	// example:
 	//
-	// {\\"Medias\\":[{\\"MediaId\\":\\"*****470732171f1bfcaf7f6d44*****\\",\\"OutputUrl\\":\\"https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&OSSAccessKeyId=xxx&Signature=xxxx\\"}]}
+	// {\"Medias\":[{\"MediaId\":\"*****470732171f1bfcaf7f6d44*****\",\"OutputUrl\":\"https://xxxxxxx/.../xxxxx.mp4?Expires=xxxx&OSSAccessKeyId=xxx&Signature=xxxx\"}]}
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
 	// The resolution.
 	//

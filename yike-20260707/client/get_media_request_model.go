@@ -25,8 +25,11 @@ type GetMediaRequest struct {
 	// example:
 	//
 	// 3600
-	AuthTimeout *int64  `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
-	BizConfig   *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
+	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
+	// example:
+	//
+	// {"UrlType":"raw"}
+	BizConfig *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
 	// This parameter is currently unavailable.
 	//
 	// example:

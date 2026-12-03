@@ -822,7 +822,7 @@ type SearchMediaResponseBodyMediaInfoListMediaDynamicInfoDynamicMetaData struct 
 	//
 	// example:
 	//
-	// "{\\"ThirdPartyAssetStatus\\":\\"Success\\"}"
+	// "{\"ThirdPartyAssetStatus\":\"Success\"}"
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The entity ID.
 	//

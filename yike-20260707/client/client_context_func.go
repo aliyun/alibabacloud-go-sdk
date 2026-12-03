@@ -455,6 +455,90 @@ func (client *Client) CreateProjectWithContext(ctx context.Context, request *Cre
 
 // Summary:
 //
+// Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+//
+// @param request - CreateStoryboardRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateStoryboardResponse
+func (client *Client) CreateStoryboardWithContext(ctx context.Context, request *CreateStoryboardRequest, runtime *dara.RuntimeOptions) (_result *CreateStoryboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AspectRatio) {
+		query["AspectRatio"] = request.AspectRatio
+	}
+
+	if !dara.IsNil(request.CustomParams) {
+		query["CustomParams"] = request.CustomParams
+	}
+
+	if !dara.IsNil(request.Language) {
+		query["Language"] = request.Language
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.Resolution) {
+		query["Resolution"] = request.Resolution
+	}
+
+	if !dara.IsNil(request.ScriptType) {
+		query["ScriptType"] = request.ScriptType
+	}
+
+	if !dara.IsNil(request.ScriptUrl) {
+		query["ScriptUrl"] = request.ScriptUrl
+	}
+
+	if !dara.IsNil(request.StoryboardType) {
+		query["StoryboardType"] = request.StoryboardType
+	}
+
+	if !dara.IsNil(request.Style) {
+		query["Style"] = request.Style
+	}
+
+	if !dara.IsNil(request.UserData) {
+		query["UserData"] = request.UserData
+	}
+
+	if !dara.IsNil(request.VideoModel) {
+		query["VideoModel"] = request.VideoModel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateStoryboard"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateStoryboardResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates or overwrites a media asset for upload and obtains upload credentials.
 //
 // Description:
@@ -875,7 +959,7 @@ func (client *Client) GenerateYikeLoginTokenWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves an intelligent workflow task.
+// Retrieves an AI workflow task.
 //
 // @param request - GetAIAppJobRequest
 //
@@ -1265,14 +1349,14 @@ func (client *Client) GetProjectWithContext(ctx context.Context, request *GetPro
 
 // Summary:
 //
-// Queries a creative script generation task.
+// Queries the status of storyboard generation tasks.
 //
-// @param request - GetRemakeScriptJobRequest
+// @param request - GetStoryboardTaskStatusRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
-// @return GetRemakeScriptJobResponse
-func (client *Client) GetRemakeScriptJobWithContext(ctx context.Context, request *GetRemakeScriptJobRequest, runtime *dara.RuntimeOptions) (_result *GetRemakeScriptJobResponse, _err error) {
+// @return GetStoryboardTaskStatusResponse
+func (client *Client) GetStoryboardTaskStatusWithContext(ctx context.Context, request *GetStoryboardTaskStatusRequest, runtime *dara.RuntimeOptions) (_result *GetStoryboardTaskStatusResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
 		_err = request.Validate()
 		if _err != nil {
@@ -1288,7 +1372,7 @@ func (client *Client) GetRemakeScriptJobWithContext(ctx context.Context, request
 		Query: openapiutil.Query(query),
 	}
 	params := &openapiutil.Params{
-		Action:      dara.String("GetRemakeScriptJob"),
+		Action:      dara.String("GetStoryboardTaskStatus"),
 		Version:     dara.String("2026-07-07"),
 		Protocol:    dara.String("HTTPS"),
 		Pathname:    dara.String("/"),
@@ -1298,7 +1382,7 @@ func (client *Client) GetRemakeScriptJobWithContext(ctx context.Context, request
 		ReqBodyType: dara.String("formData"),
 		BodyType:    dara.String("json"),
 	}
-	_result = &GetRemakeScriptJobResponse{}
+	_result = &GetStoryboardTaskStatusResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1499,18 +1583,18 @@ func (client *Client) GetVideoGenerationJobWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries a content understanding and creative script generation task.
+// Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
 //
 // Description:
 //
-// Queries the task status based on the JobId returned by SubmitVideoRemakeJob. Upon completion, returns the download URLs of the JSON files for the video content understanding results and the creative script. If the task fails, returns ErrorCode and ErrorMessage.
+// Queries a viral video remake job by using the job ID returned by SubmitVideoRemakeRenderJob, and returns the job status, current stage, content comprehension result, creative script, and rendered video.
 //
-// @param request - GetVideoRemakeJobRequest
+// @param request - GetVideoRemakeRenderJobRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
-// @return GetVideoRemakeJobResponse
-func (client *Client) GetVideoRemakeJobWithContext(ctx context.Context, request *GetVideoRemakeJobRequest, runtime *dara.RuntimeOptions) (_result *GetVideoRemakeJobResponse, _err error) {
+// @return GetVideoRemakeRenderJobResponse
+func (client *Client) GetVideoRemakeRenderJobWithContext(ctx context.Context, request *GetVideoRemakeRenderJobRequest, runtime *dara.RuntimeOptions) (_result *GetVideoRemakeRenderJobResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
 		_err = request.Validate()
 		if _err != nil {
@@ -1526,7 +1610,7 @@ func (client *Client) GetVideoRemakeJobWithContext(ctx context.Context, request 
 		Query: openapiutil.Query(query),
 	}
 	params := &openapiutil.Params{
-		Action:      dara.String("GetVideoRemakeJob"),
+		Action:      dara.String("GetVideoRemakeRenderJob"),
 		Version:     dara.String("2026-07-07"),
 		Protocol:    dara.String("HTTPS"),
 		Pathname:    dara.String("/"),
@@ -1536,51 +1620,7 @@ func (client *Client) GetVideoRemakeJobWithContext(ctx context.Context, request 
 		ReqBodyType: dara.String("formData"),
 		BodyType:    dara.String("json"),
 	}
-	_result = &GetVideoRemakeJobResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Submits a video rendering and compositing job.
-//
-// @param request - GetVideoRenderJobRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetVideoRenderJobResponse
-func (client *Client) GetVideoRenderJobWithContext(ctx context.Context, request *GetVideoRenderJobRequest, runtime *dara.RuntimeOptions) (_result *GetVideoRenderJobResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.JobId) {
-		query["JobId"] = request.JobId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Query: openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetVideoRenderJob"),
-		Version:     dara.String("2026-07-07"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &GetVideoRenderJobResponse{}
+	_result = &GetVideoRemakeRenderJobResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2246,7 +2286,7 @@ func (client *Client) SearchMediaWithContext(ctx context.Context, request *Searc
 
 // Summary:
 //
-// Starts an intelligent workflow.
+// Starts an AI application task.
 //
 // @param request - SubmitAIAppJobRequest
 //
@@ -2263,6 +2303,10 @@ func (client *Client) SubmitAIAppJobWithContext(ctx context.Context, request *Su
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AppId) {
 		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.AppVersion) {
+		query["AppVersion"] = request.AppVersion
 	}
 
 	if !dara.IsNil(request.ClientToken) {
@@ -2510,18 +2554,14 @@ func (client *Client) SubmitMediaComprehensionJobWithContext(ctx context.Context
 
 // Summary:
 //
-// Submits a creative script generation task.
+// Submits a storyboard shot script generation task.
 //
-// Description:
-//
-// This API generates a new voiceover script based on content understanding results and new product or avatar information. It also supports passing custom parameters through the UserData field, which are returned as-is in the callback.
-//
-// @param request - SubmitRemakeScriptJobRequest
+// @param request - SubmitStoryboardScriptGenerateRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
-// @return SubmitRemakeScriptJobResponse
-func (client *Client) SubmitRemakeScriptJobWithContext(ctx context.Context, request *SubmitRemakeScriptJobRequest, runtime *dara.RuntimeOptions) (_result *SubmitRemakeScriptJobResponse, _err error) {
+// @return SubmitStoryboardScriptGenerateResponse
+func (client *Client) SubmitStoryboardScriptGenerateWithContext(ctx context.Context, request *SubmitStoryboardScriptGenerateRequest, runtime *dara.RuntimeOptions) (_result *SubmitStoryboardScriptGenerateResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
 		_err = request.Validate()
 		if _err != nil {
@@ -2529,23 +2569,51 @@ func (client *Client) SubmitRemakeScriptJobWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
-	if !dara.IsNil(request.RemakeParams) {
-		query["RemakeParams"] = request.RemakeParams
+	if !dara.IsNil(request.AvatarPortrait) {
+		query["AvatarPortrait"] = request.AvatarPortrait
 	}
 
-	if !dara.IsNil(request.RemakeType) {
-		query["RemakeType"] = request.RemakeType
+	if !dara.IsNil(request.DurationTargetSeconds) {
+		query["DurationTargetSeconds"] = request.DurationTargetSeconds
 	}
 
-	if !dara.IsNil(request.UserData) {
-		query["UserData"] = request.UserData
+	if !dara.IsNil(request.EnableAvatar) {
+		query["EnableAvatar"] = request.EnableAvatar
+	}
+
+	if !dara.IsNil(request.OverwriteShots) {
+		query["OverwriteShots"] = request.OverwriteShots
+	}
+
+	if !dara.IsNil(request.ScriptParams) {
+		query["ScriptParams"] = request.ScriptParams
+	}
+
+	if !dara.IsNil(request.ScriptType) {
+		query["ScriptType"] = request.ScriptType
+	}
+
+	if !dara.IsNil(request.StoryboardId) {
+		query["StoryboardId"] = request.StoryboardId
+	}
+
+	if !dara.IsNil(request.TextContent) {
+		query["TextContent"] = request.TextContent
+	}
+
+	if !dara.IsNil(request.TextType) {
+		query["TextType"] = request.TextType
+	}
+
+	if !dara.IsNil(request.UserMaterials) {
+		query["UserMaterials"] = request.UserMaterials
 	}
 
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
 	params := &openapiutil.Params{
-		Action:      dara.String("SubmitRemakeScriptJob"),
+		Action:      dara.String("SubmitStoryboardScriptGenerate"),
 		Version:     dara.String("2026-07-07"),
 		Protocol:    dara.String("HTTPS"),
 		Pathname:    dara.String("/"),
@@ -2555,7 +2623,7 @@ func (client *Client) SubmitRemakeScriptJobWithContext(ctx context.Context, requ
 		ReqBodyType: dara.String("formData"),
 		BodyType:    dara.String("json"),
 	}
-	_result = &SubmitRemakeScriptJobResponse{}
+	_result = &SubmitStoryboardScriptGenerateResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2856,18 +2924,18 @@ func (client *Client) SubmitVideoGenerationJobWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Submits a content understanding and creative script generation task.
+// Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
 //
 // Description:
 //
-// Submits the original video and remake information such as new products and characters to asynchronously complete video content understanding and creative script generation. Uses the returned JobId to call GetVideoRemakeJob to query the progress and outputs. Video rendering requires a separate call to SubmitVideoRenderJob.
+// Submits the original video, product information, optional avatar materials, and rendering parameters in a single request to asynchronously perform content understanding, creative script generation, and video rendering, and uses the returned JobId to call GetVideoRemakeRenderJob to query the progress and the final video.
 //
-// @param request - SubmitVideoRemakeJobRequest
+// @param request - SubmitVideoRemakeRenderJobRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
-// @return SubmitVideoRemakeJobResponse
-func (client *Client) SubmitVideoRemakeJobWithContext(ctx context.Context, request *SubmitVideoRemakeJobRequest, runtime *dara.RuntimeOptions) (_result *SubmitVideoRemakeJobResponse, _err error) {
+// @return SubmitVideoRemakeRenderJobResponse
+func (client *Client) SubmitVideoRemakeRenderJobWithContext(ctx context.Context, request *SubmitVideoRemakeRenderJobRequest, runtime *dara.RuntimeOptions) (_result *SubmitVideoRemakeRenderJobResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
 		_err = request.Validate()
 		if _err != nil {
@@ -2883,56 +2951,12 @@ func (client *Client) SubmitVideoRemakeJobWithContext(ctx context.Context, reque
 		query["RemakeParams"] = request.RemakeParams
 	}
 
-	if !dara.IsNil(request.UserData) {
-		query["UserData"] = request.UserData
+	if !dara.IsNil(request.RemakeType) {
+		query["RemakeType"] = request.RemakeType
 	}
 
-	req := &openapiutil.OpenApiRequest{
-		Query: openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("SubmitVideoRemakeJob"),
-		Version:     dara.String("2026-07-07"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &SubmitVideoRemakeJobResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Submits a video rendering and compositing task.
-//
-// @param request - SubmitVideoRenderJobRequest
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return SubmitVideoRenderJobResponse
-func (client *Client) SubmitVideoRenderJobWithContext(ctx context.Context, request *SubmitVideoRenderJobRequest, runtime *dara.RuntimeOptions) (_result *SubmitVideoRenderJobResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.Script) {
-		query["Script"] = request.Script
-	}
-
-	if !dara.IsNil(request.Settings) {
-		query["Settings"] = request.Settings
+	if !dara.IsNil(request.RenderParams) {
+		query["RenderParams"] = request.RenderParams
 	}
 
 	if !dara.IsNil(request.UserData) {
@@ -2943,7 +2967,7 @@ func (client *Client) SubmitVideoRenderJobWithContext(ctx context.Context, reque
 		Query: openapiutil.Query(query),
 	}
 	params := &openapiutil.Params{
-		Action:      dara.String("SubmitVideoRenderJob"),
+		Action:      dara.String("SubmitVideoRemakeRenderJob"),
 		Version:     dara.String("2026-07-07"),
 		Protocol:    dara.String("HTTPS"),
 		Pathname:    dara.String("/"),
@@ -2953,7 +2977,7 @@ func (client *Client) SubmitVideoRenderJobWithContext(ctx context.Context, reque
 		ReqBodyType: dara.String("formData"),
 		BodyType:    dara.String("json"),
 	}
-	_result = &SubmitVideoRenderJobResponse{}
+	_result = &SubmitVideoRemakeRenderJobResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2964,11 +2988,11 @@ func (client *Client) SubmitVideoRenderJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle removal, and on-screen text translation.
+// Submits an asynchronous video translation task that supports subtitle translation, voice translation, primary subtitle erasure, and on-screen text translation.
 //
 // Description:
 //
-// Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to be enabled.
+// Submits an asynchronous video translation task. The input supports a media URL or a Yike media asset ID. The task parameters are used to select the source language, target language, and the translation capabilities to enable.
 //
 // @param request - SubmitVideoTranslationJobRequest
 //

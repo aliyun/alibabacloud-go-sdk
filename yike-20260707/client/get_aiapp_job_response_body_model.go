@@ -20,7 +20,7 @@ type iGetAIAppJobResponseBody interface {
 type GetAIAppJobResponseBody struct {
 	// The task information.
 	AIAppJob *GetAIAppJobResponseBodyAIAppJob `json:"AIAppJob,omitempty" xml:"AIAppJob,omitempty" type:"Struct"`
-	// The output assets.
+	// The output artifacts.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ type GetAIAppJobResponseBodyAIAppJob struct {
 	//
 	// example:
 	//
-	// {\\"Key\\":\\"Value\\"}
+	// {\"Key\":\"Value\"}
 	NodeResults *string `json:"NodeResults,omitempty" xml:"NodeResults,omitempty"`
 	// The task outputs.
 	//
 	// example:
 	//
-	// {\\"Status\\":\\"Success\\"}
+	// {\"Status\":\"Success\"}
 	Outputs *string `json:"Outputs,omitempty" xml:"Outputs,omitempty"`
 	// The task status. Valid values:
 	//
@@ -160,11 +160,17 @@ type GetAIAppJobResponseBodyAIAppJob struct {
 	//
 	// succeeded
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The custom information.
+	// The token consumption of the LLM nodes in the workflow.
 	//
 	// example:
 	//
-	// {\\"Key\\":\\"Value\\"}
+	// {\"total_token\":\"123\"}
+	Usage *string `json:"Usage,omitempty" xml:"Usage,omitempty"`
+	// The custom data.
+	//
+	// example:
+	//
+	// {\"Key\":\"Value\"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 	// The application version.
 	//
@@ -206,6 +212,10 @@ func (s *GetAIAppJobResponseBodyAIAppJob) GetStatus() *string {
 	return s.Status
 }
 
+func (s *GetAIAppJobResponseBodyAIAppJob) GetUsage() *string {
+	return s.Usage
+}
+
 func (s *GetAIAppJobResponseBodyAIAppJob) GetUserData() *string {
 	return s.UserData
 }
@@ -244,6 +254,11 @@ func (s *GetAIAppJobResponseBodyAIAppJob) SetStatus(v string) *GetAIAppJobRespon
 	return s
 }
 
+func (s *GetAIAppJobResponseBodyAIAppJob) SetUsage(v string) *GetAIAppJobResponseBodyAIAppJob {
+	s.Usage = &v
+	return s
+}
+
 func (s *GetAIAppJobResponseBodyAIAppJob) SetUserData(v string) *GetAIAppJobResponseBodyAIAppJob {
 	s.UserData = &v
 	return s
@@ -259,19 +274,19 @@ func (s *GetAIAppJobResponseBodyAIAppJob) Validate() error {
 }
 
 type GetAIAppJobResponseBodyArtifacts struct {
-	// The asset ID, which is the media asset ID obtained after registration.
+	// The artifact ID, which is the media asset ID obtained after registration.
 	//
 	// example:
 	//
 	// xxxx77i16crgqtn96ip914bmixxxx
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The asset name.
+	// The name of the artifact.
 	//
 	// example:
 	//
 	// test_00x
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The asset status.
+	// The status of the artifact.
 	//
 	// example:
 	//
@@ -283,7 +298,7 @@ type GetAIAppJobResponseBodyArtifacts struct {
 	//
 	// image
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The asset URL.
+	// The URL of the artifact.
 	//
 	// example:
 	//

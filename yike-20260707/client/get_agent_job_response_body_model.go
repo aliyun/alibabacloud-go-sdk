@@ -72,7 +72,7 @@ type GetAgentJobResponseBodyJob struct {
 	//
 	// example:
 	//
-	// {\\"OssUri\\":\\"oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/\\"}
+	// {\"OssUri\":\"oss://ice-ai-saas/ice-ai-saas-prd/1123668546389636/210606863/generate/ag_3a506706a33f44008aec6274d2e38d58/\"}
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
 	// The job status. Valid values: Created, Queuing, Executing, Finished, and Failed.
 	//
