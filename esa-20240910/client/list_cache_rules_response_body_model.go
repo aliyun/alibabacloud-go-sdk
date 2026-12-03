@@ -194,7 +194,7 @@ type ListCacheRulesResponseBodyConfigs struct {
 	CacheReserveEligibility *string `json:"CacheReserveEligibility,omitempty" xml:"CacheReserveEligibility,omitempty"`
 	// Specifies whether to check the presence of specified cookies when generating a cache key. If a specified cookie exists, its name is added to the cache key. Cookie names are not case-sensitive. You can specify multiple cookie names separated by spaces. Cookie names support the following characters:
 	//
-	// - Symbols: ! # $ % & \\" 	- + - . ^ _ ` | ~
+	// - Symbols: ! # $ % & \" 	- + - . ^ _ ` | ~
 	//
 	// - Digits: 0-9
 	//
@@ -206,7 +206,7 @@ type ListCacheRulesResponseBodyConfigs struct {
 	CheckPresenceCookie *string `json:"CheckPresenceCookie,omitempty" xml:"CheckPresenceCookie,omitempty"`
 	// Specifies whether to check the presence of specified headers when generating a cache key. If a specified header exists, its name is added to the cache key. Header names are not case-sensitive. You can specify multiple header names separated by spaces. Header names support the following characters:
 	//
-	// - Symbols: ! # $ % & \\" 	- + - . ^ _ ` | ~
+	// - Symbols: ! # $ % & \" 	- + - . ^ _ ` | ~
 	//
 	// - Digits: 0-9
 	//
@@ -268,7 +268,7 @@ type ListCacheRulesResponseBodyConfigs struct {
 	EdgeStatusCodeCacheTtl *string `json:"EdgeStatusCodeCacheTtl,omitempty" xml:"EdgeStatusCodeCacheTtl,omitempty"`
 	// The cookie names and their values to be included when generating a cache key. Cookie names are not case-sensitive. Separate multiple values with spaces. Cookie names support the following characters:
 	//
-	// - Symbols: ! # $ % & \\" 	- + - . ^ _ ` | ~
+	// - Symbols: ! # $ % & \" 	- + - . ^ _ ` | ~
 	//
 	// - Digits: 0-9
 	//
@@ -280,7 +280,7 @@ type ListCacheRulesResponseBodyConfigs struct {
 	IncludeCookie *string `json:"IncludeCookie,omitempty" xml:"IncludeCookie,omitempty"`
 	// The header names and their values to be included when generating a cache key. Header names are not case-sensitive. You can specify multiple values separated by spaces. Header names support the following characters:
 	//
-	// - Symbols: ! # $ % & \\" 	- + - . ^ _ ` | ~
+	// - Symbols: ! # $ % & \" 	- + - . ^ _ ` | ~
 	//
 	// - Digits: 0-9
 	//
@@ -340,7 +340,7 @@ type ListCacheRulesResponseBodyConfigs struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. You do not need to specify this parameter when adding a global configuration. Valid values:
 	//

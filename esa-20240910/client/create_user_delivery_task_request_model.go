@@ -301,7 +301,7 @@ type CreateUserDeliveryTaskRequestHttpDelivery struct {
 	//
 	// example:
 	//
-	// \\n
+	// \n
 	LastLogSplit *bool `json:"LastLogSplit,omitempty" xml:"LastLogSplit,omitempty"`
 	// The prefix of the log delivery package.
 	//
@@ -325,7 +325,7 @@ type CreateUserDeliveryTaskRequestHttpDelivery struct {
 	//
 	// example:
 	//
-	// \\n
+	// \n
 	LogSplitWords *string `json:"LogSplitWords,omitempty" xml:"LogSplitWords,omitempty"`
 	// The maximum size of a single delivery batch. Unit: MB.
 	//

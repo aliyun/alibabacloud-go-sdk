@@ -66,13 +66,13 @@ func (s *ListEnvironmentsResponseBody) Validate() error {
 }
 
 type ListEnvironmentsResponseBodyEnvironmentList struct {
-	// The time when the environment was created. The time follows the ISO 8601 standard and is in UTC. Example: 2024-08-15T08:15:30Z.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2024-08-15T08:15:30Z.
 	//
 	// example:
 	//
 	// 2024-08-15T08:15:30Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The name of the environment.
+	// The environment name.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type ListEnvironmentsResponseBodyEnvironmentList struct {
 	//
 	// ("ip" eq "1.1.1.1")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
-	// The version number of the site.
+	// The site version number.
 	//
 	// example:
 	//
 	// 8
 	SiteVersion *int32 `json:"SiteVersion,omitempty" xml:"SiteVersion,omitempty"`
-	// The time when the environment was updated. The time follows the ISO 8601 standard and is in UTC. Example: 2023-09-15T08:16:04Z.
+	// The update time. The time is displayed in UTC and follows the ISO 8601 standard. Example: 2023-09-15T08:16:04Z.
 	//
 	// example:
 	//

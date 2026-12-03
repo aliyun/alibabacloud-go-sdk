@@ -20,7 +20,7 @@ type iGetApiSchemaUsageResponseBody interface {
 }
 
 type GetApiSchemaUsageResponseBody struct {
-	// The plan\\"s instance ID.
+	// The plan\"s instance ID.
 	//
 	// example:
 	//

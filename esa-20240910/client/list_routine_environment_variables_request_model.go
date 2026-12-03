@@ -22,13 +22,13 @@ type iListRoutineEnvironmentVariablesRequest interface {
 }
 
 type ListRoutineEnvironmentVariablesRequest struct {
-	// The environment name.
+	// The name of the environment.
 	//
 	// Valid values:
 	//
-	// - `production`: production environment
+	// - `production`: Production environment.
 	//
-	// - `staging`: staging environment
+	// - `staging`: Staging environment.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type ListRoutineEnvironmentVariablesRequest struct {
 	//
 	// production
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
-	// The keyword used to perform a case-insensitive fuzzy search on environment variable keys.
+	// The keyword used to perform a case-insensitive fuzzy search for environment variable keys and values.
 	//
 	// example:
 	//
 	// LOG
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
-	// The function name.
+	// The name of the function.
 	//
 	// This parameter is required.
 	//

@@ -16,7 +16,7 @@ type iModifyInstanceFeaturesShrinkRequest interface {
 }
 
 type ModifyInstanceFeaturesShrinkRequest struct {
-	// The plan instance ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
+	// Instance ID of the plan instance. You can obtain instance ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ModifyInstanceFeaturesShrinkRequest struct {
 	//
 	// esa-site-b6ga97vfo64g
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The list of site feature configurations.
+	// The list of site features.
 	//
 	// This parameter is required.
 	SiteFeaturesShrink *string `json:"SiteFeatures,omitempty" xml:"SiteFeatures,omitempty"`

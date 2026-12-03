@@ -16,7 +16,7 @@ type iGetPageShieldRequest interface {
 }
 
 type GetPageShieldRequest struct {
-	// The site ID. You can obtain the ID by calling [ListSites](~~ListSites~~).
+	// The ID of the site. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetPageShieldRequest struct {
 	//
 	// 123456****
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.
+	// The version number of the site. For a site with version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.
 	//
 	// example:
 	//

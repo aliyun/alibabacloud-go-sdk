@@ -24,7 +24,7 @@ type PublishRoutineCodeVersionRequest struct {
 	//
 	// 1710120201067203242
 	CodeVersion *string `json:"CodeVersion,omitempty" xml:"CodeVersion,omitempty"`
-	// The environment name.
+	// The name of the environment.
 	//
 	// This parameter is required.
 	//

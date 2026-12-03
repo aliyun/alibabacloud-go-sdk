@@ -24,13 +24,13 @@ type UpdateOriginPoolShrinkRequest struct {
 	//
 	// - true: Enabled.
 	//
-	// - false: Not enabled.
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The origin address pool ID. You can call the [ListOriginPools](~~ListOriginPools~~) operation to obtain the ID.
+	// The ID of the origin address pool. You can obtain the ID by calling the [ListOriginPools](~~ListOriginPools~~) operation.
 	//
 	// This parameter is required.
 	//
@@ -38,9 +38,9 @@ type UpdateOriginPoolShrinkRequest struct {
 	//
 	// 1038520525196928
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The origin server information added to the origin address pool. Use an array to pass multiple origin servers.
+	// The information about the origin servers added to the origin address pool. Pass multiple origin servers as an array.
 	OriginsShrink *string `json:"Origins,omitempty" xml:"Origins,omitempty"`
-	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the ID.
+	// The ID of the site. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
 	//
 	// This parameter is required.
 	//

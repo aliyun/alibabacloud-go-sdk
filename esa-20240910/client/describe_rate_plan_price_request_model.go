@@ -24,13 +24,13 @@ type DescribeRatePlanPriceRequest struct {
 	//
 	// 1
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// The purchase duration, in months.
+	// The subscription period, in months.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The plan name.
+	// The name of the plan.
 	//
 	// example:
 	//

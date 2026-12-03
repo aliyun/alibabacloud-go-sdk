@@ -58,11 +58,11 @@ type AddUserBusinessFormRequest struct {
 	//
 	// Manager
 	Position *string `json:"Position,omitempty" xml:"Position,omitempty"`
-	// Additional remarks.
+	// The additional remarks.
 	//
 	// example:
 	//
-	// Please contact us as soon as possible
+	// Contact us as soon as possible
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	// The username.
 	//

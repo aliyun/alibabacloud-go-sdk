@@ -14,7 +14,7 @@ type iDescribeBotPriceRequest interface {
 }
 
 type DescribeBotPriceRequest struct {
-	// The bot instance type.
+	// The bot instance specifications.
 	//
 	// This parameter is required.
 	//

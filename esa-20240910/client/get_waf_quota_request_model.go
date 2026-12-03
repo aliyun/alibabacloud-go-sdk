@@ -14,7 +14,7 @@ type iGetWafQuotaRequest interface {
 }
 
 type GetWafQuotaRequest struct {
-	// The paths of WAF quotas. Valid values:
+	// The paths of WAF quotas. Examples:
 	//
 	// 	- managed_rules_group: the quota for WAF managed rule groups.
 	//
@@ -22,7 +22,9 @@ type GetWafQuotaRequest struct {
 	//
 	// 	- page: the quota for custom response pages.
 	//
-	// 	- scene_policy: the quota for scenario-specific protection rules.
+	// 	- scene_policy: the quota for scenario-specific protection.
+	//
+	// > When you call this operation, Paths is a required parameter. If this parameter is not provided, the API returns InvalidParameter (400), which indicates that the input parameter validation failed.
 	//
 	// example:
 	//

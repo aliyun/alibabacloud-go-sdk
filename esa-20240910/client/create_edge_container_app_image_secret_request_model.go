@@ -20,7 +20,7 @@ type iCreateEdgeContainerAppImageSecretRequest interface {
 }
 
 type CreateEdgeContainerAppImageSecretRequest struct {
-	// The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to retrieve the application ID.
+	// The application ID. You can call the [ListEdgeContainerApps](~~ListEdgeContainerApps~~) operation to obtain the application ID.
 	//
 	// This parameter is required.
 	//
@@ -34,9 +34,9 @@ type CreateEdgeContainerAppImageSecretRequest struct {
 	//
 	// example:
 	//
-	// ***
+	// password***
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The address of the image registry.
+	// The image registry address.
 	//
 	// This parameter is required.
 	//

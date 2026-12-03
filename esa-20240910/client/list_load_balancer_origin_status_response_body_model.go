@@ -16,9 +16,9 @@ type iListLoadBalancerOriginStatusResponseBody interface {
 }
 
 type ListLoadBalancerOriginStatusResponseBody struct {
-	// List of origin statuses under the load balancer.
+	// The list of origin server statuses under the load balancing instance.
 	OriginStatus []*ListLoadBalancerOriginStatusResponseBodyOriginStatus `json:"OriginStatus,omitempty" xml:"OriginStatus,omitempty" type:"Repeated"`
-	// Request ID, used for tracking the request.
+	// The request ID, which is used to track the request.
 	//
 	// example:
 	//
@@ -66,45 +66,45 @@ func (s *ListLoadBalancerOriginStatusResponseBody) Validate() error {
 }
 
 type ListLoadBalancerOriginStatusResponseBodyOriginStatus struct {
-	// ID of the load balancer.
+	// The ID of the load balancing instance.
 	//
 	// example:
 	//
 	// 99874066052****
 	LoadBalancerId *int64 `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// ID of the origin.
+	// The origin server ID.
 	//
 	// example:
 	//
 	// 99750209487****
 	OriginId *int64 `json:"OriginId,omitempty" xml:"OriginId,omitempty"`
-	// ID of the source address pool.
+	// The origin address pool ID.
 	//
 	// example:
 	//
 	// 99750209487****
 	PoolId *int64 `json:"PoolId,omitempty" xml:"PoolId,omitempty"`
-	// The origin pool to which the source belongs, under this load balancer. Only \\"default_pool\\" (default address pool) will be displayed; other types will return an empty string.
+	// The type of the origin IPAM pool to which the origin server belongs under the load balancing instance. Only default_pool (default IPAM pool) is displayed. For other types, an empty string is returned.
 	//
 	// example:
 	//
 	// default_pool
 	PoolType *string `json:"PoolType,omitempty" xml:"PoolType,omitempty"`
-	// Reason for the probe failure.
+	// The reason for the probe failure.
 	//
 	// example:
 	//
 	// TCP connection error
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// Status of the origin:
+	// The origin server status. Valid values:
 	//
-	// - Healthy(healthy): The probe result is available.
+	// - healthy: The probe result indicates that the origin server is active.
 	//
-	// - Unhealthy(unhealthy): The probe result is unavailable.
+	// - unhealthy: The probe result indicates that the origin server is unavailable.
 	//
-	// - Unknown(unknown): Unknown, the monitor has not yet probed.
+	// - unknown: The status is unknown because the monitor has not probed the origin server yet.
 	//
-	// - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+	// - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iGetFailFileResponseBody interface {
 }
 
 type GetFailFileResponseBody struct {
-	// The download link for the failed task file.
+	// The download link for the files of the failed task.
 	//
 	// example:
 	//

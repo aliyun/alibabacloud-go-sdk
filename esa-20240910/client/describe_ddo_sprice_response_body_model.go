@@ -16,7 +16,7 @@ type iDescribeDDoSPriceResponseBody interface {
 }
 
 type DescribeDDoSPriceResponseBody struct {
-	// The price information.
+	// The pricing information.
 	PriceModel *DescribeDDoSPriceResponseBodyPriceModel `json:"PriceModel,omitempty" xml:"PriceModel,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -64,11 +64,11 @@ func (s *DescribeDDoSPriceResponseBody) Validate() error {
 type DescribeDDoSPriceResponseBodyPriceModel struct {
 	// The currency. Valid values:
 	//
-	// - JPY: Japanese Yen.
+	// - JPY: Japanese yen.
 	//
-	// - USD: US Dollar.
+	// - USD: US dollar.
 	//
-	// - CNY: Chinese Yuan.
+	// - CNY: Chinese yuan.
 	//
 	// example:
 	//
@@ -87,7 +87,7 @@ type DescribeDDoSPriceResponseBodyPriceModel struct {
 	// 60
 	Price *float32                                     `json:"Price,omitempty" xml:"Price,omitempty"`
 	Rule  *DescribeDDoSPriceResponseBodyPriceModelRule `json:"Rule,omitempty" xml:"Rule,omitempty" type:"Struct"`
-	// The original price of the order. Original price = actual transaction price + discount amount.
+	// The original price of the order, which equals the actual transaction price plus the discount amount.
 	//
 	// example:
 	//

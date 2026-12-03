@@ -14,7 +14,7 @@ type iStopSiteResponseBody interface {
 }
 
 type StopSiteResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

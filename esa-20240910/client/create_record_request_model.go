@@ -40,13 +40,13 @@ type iCreateRecordRequest interface {
 type CreateRecordRequest struct {
 	// The origin server authentication information for a CNAME record.
 	AuthConf *CreateRecordRequestAuthConf `json:"AuthConf,omitempty" xml:"AuthConf,omitempty" type:"Struct"`
-	// The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record. That is, the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled. That is, the Proxied parameter is set to false. Valid values:
+	// The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record, which means the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled, which means the Proxied parameter is set to false. Valid values:
 	//
-	// - **image_video**: Images and videos.
+	// - **image_video**: video and image
 	//
-	// - **api**: API operations.
+	// - **api**: API
 	//
-	// - **web**: Web pages.
+	// - **web**: web page
 	//
 	// example:
 	//
@@ -60,9 +60,7 @@ type CreateRecordRequest struct {
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The DNS information of the record. The required content for this field varies based on the record type. For more information, see
 	//
-	// <props="china">[Documentation](https://help.aliyun.com/document_detail/2708761.html)<props="intl">[Documentation](https://www.alibabacloud.com/help/doc-detail/2708761.html)
-	//
-	// .
+	// <props="china">[Documentation](https://help.aliyun.com/document_detail/2708761.html)<props="intl">[Documentation](https://www.alibabacloud.com/help/doc-detail/2708761.html).
 	//
 	// This parameter is required.
 	//
@@ -74,11 +72,11 @@ type CreateRecordRequest struct {
 	//
 	// }
 	Data *CreateRecordRequestData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The back-to-origin host policy. This parameter takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests. Two patterns are available:
+	// The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host header included in back-to-origin requests. There are two patterns:
 	//
-	// - **follow_hostname**: Follows the request host.
+	// - **follow_hostname**: follows the host header of the request.
 	//
-	// - **follow_origin_domain**: Follows the Origin Domain Name.
+	// - **follow_origin_domain**: follows the Origin Domain Name.
 	//
 	// example:
 	//
@@ -96,7 +94,7 @@ type CreateRecordRequest struct {
 	//
 	// 443,2053,2083,2087,2096,8443
 	HttpsPorts *string `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty"`
-	// Specifies whether to enable proxy acceleration for the record. Proxy acceleration can be enabled only for CNAME, A, or AAAA records. That is, the Type parameter is set to CNAME, A, or AAAA. Valid values:
+	// Specifies whether to enable proxy acceleration for the record. You can enable proxy acceleration only for CNAME, A, or AAAA records. This means the Type parameter must be set to CNAME, A, or AAAA. Valid values:
 	//
 	// - **true**: Enables proxy acceleration.
 	//
@@ -106,7 +104,7 @@ type CreateRecordRequest struct {
 	//
 	// true
 	Proxied *bool `json:"Proxied,omitempty" xml:"Proxied,omitempty"`
-	// The record name.
+	// The name of the record.
 	//
 	// This parameter is required.
 	//
@@ -122,25 +120,27 @@ type CreateRecordRequest struct {
 	//
 	// 1234567890123
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The origin server type for a CNAME record. This parameter is required when you add a CNAME record. That is, the Type parameter is set to CNAME. Valid values:
+	// The origin server type for a CNAME record. This parameter is required when you add a CNAME record, which means the Type parameter is set to CNAME. Valid values:
 	//
-	// - **OSS**: OSS origin server.
+	// - **OSS**: OSS origin server
 	//
-	// - **S3**: S3 origin server.
+	// - **S3**: S3 origin server
 	//
-	// - **LB**: Load balancing origin server.
+	// - **LB**: load balancing origin server
 	//
-	// - **OP**: IPAM pool origin server.
+	// - **OP**: source IPAM pool origin server
 	//
-	// - **Domain**: Common domain name origin server.
+	// - **Domain**: regular domain name origin server
 	//
-	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
+	// - **tunnel_route**: tunnel routing origin server. In this case, the Type parameter must be set to CNAME, the Proxied parameter must be set to true, and you must specify an existing tunnel routing by using the Data.TunnelRouteId parameter.
+	//
+	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.
 	//
 	// example:
 	//
 	// OSS
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.
+	// The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
 	//
 	// This parameter is required.
 	//
@@ -304,15 +304,15 @@ type CreateRecordRequestAuthConf struct {
 	//
 	// u0Nkg5gBK*******QF5wvKMM504JUHt
 	AccessKey *string `json:"AccessKey,omitempty" xml:"AccessKey,omitempty"`
-	// The origin server authentication type. Different origin server types support different authentication types. The origin server type is specified by the SourceType parameter. This parameter is required when the origin server type is OSS or S3. Valid values:
+	// The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:
 	//
-	// - **public**: Public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.
+	// - **public**: public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.
 	//
-	// - **private**: Private read. Select this value when the origin server type is S3 and the origin server allows private read access.
+	// - **private**: private read. Select this value when the origin server type is S3 and the origin server allows private read access.
 	//
-	// - **private_same_account**: Private read within the same account. Select this value when the origin server type is OSS, the origin server belongs to the same Alibaba Cloud account, and the origin server allows private read access.
+	// - **private_same_account**: private read within the same account. Select this value when the origin server type is OSS, the origin server belongs to the same Alibaba Cloud account, and the origin server allows private read access.
 	//
-	// - **private_cross_account**: Private read across accounts. Select this value when the origin server type is OSS, the origin server belongs to a different Alibaba Cloud account, and the origin server allows private read access.
+	// - **private_cross_account**: private read across accounts. Select this value when the origin server type is OSS, the origin server belongs to a different Alibaba Cloud account, and the origin server allows private read access.
 	//
 	// example:
 	//
@@ -426,13 +426,13 @@ type CreateRecordRequestData struct {
 	//
 	// 128
 	Flag *int32 `json:"Flag,omitempty" xml:"Flag,omitempty"`
-	// The public key tag of the record. Valid values: **0*	- to **65535**. This parameter is required when you add a CERT record.
+	// The key tag of the record. Valid values: **0*	- to **65535**. This parameter is required when you add a CERT record.
 	//
 	// example:
 	//
 	// 0
 	KeyTag *int32 `json:"KeyTag,omitempty" xml:"KeyTag,omitempty"`
-	// The algorithm policy used by the record to match or verify the certificate. Valid values: **0*	- to **255**. This parameter is required when you add an SMIMEA or TLSA record.
+	// The algorithm policy used to match or verify the certificate for the record. Valid values: **0*	- to **255**. This parameter is required when you add an SMIMEA or TLSA record.
 	//
 	// example:
 	//
@@ -458,16 +458,22 @@ type CreateRecordRequestData struct {
 	Selector *int32 `json:"Selector,omitempty" xml:"Selector,omitempty"`
 	// The tag of the record. For a CAA record, the tag indicates its specific type and purpose. This parameter is required when you add a CAA record. Valid values:
 	//
-	// - **issue**: Authorizes a specific CA to issue certificates for the domain name. This is typically followed by the domain name of the CA.
+	// - **issue**: authorizes a specific CA to issue certificates for the domain name. This is typically followed by the domain name of the CA.
 	//
-	// - **issuewild**: Authorizes a specific CA to issue wildcard certificates for the domain name, such as *.example.com.
+	// - **issuewild**: authorizes a specific CA to issue wildcard certificates for the domain name, such as *.example.com.
 	//
-	// - **iodef**: Specifies a URI to receive reports about CAA record violations.
+	// - **iodef**: specifies a URI to receive reports about CAA record violations.
 	//
 	// example:
 	//
 	// issue
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
+	// The ID of the referenced tunnel route. This parameter is required when the SourceType parameter is set to tunnel_route. In this case, the Type parameter must be set to CNAME and the Proxied parameter must be set to true.
+	//
+	// example:
+	//
+	// 1234567891
+	TunnelRouteId *int64 `json:"TunnelRouteId,omitempty" xml:"TunnelRouteId,omitempty"`
 	// The certificate type for a CERT record, or the public key type for an SSHFP record. This parameter is required when you add a CERT or SSHFP record.
 	//
 	// example:
@@ -480,23 +486,25 @@ type CreateRecordRequestData struct {
 	//
 	// 1
 	Usage *int32 `json:"Usage,omitempty" xml:"Usage,omitempty"`
-	// The record value or partial content. This parameter is required when the record type is A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI. This parameter has different meanings for different record types:
+	// The value or partial content of the record. This parameter is required when the record type is A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, or URI. This parameter has different meanings for different record types:
 	//
-	// - **A/AAAA**: The destination IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.
+	// - **A/AAAA**: the destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
 	//
-	// - **CNAME**: The destination domain name.
+	// - **CNAME**: the destination domain name.
 	//
-	// - **NS**: The name server of the domain name.
+	// - **NS**: the name server of the specified domain name.
 	//
-	// - **MX**: The domain name of the destination mail server.
+	// - **MX**: the valid domain name of the destination mail server.
 	//
-	// - **TXT**: A valid text string.
+	// - **TXT**: a valid text string.
 	//
-	// - **CAA**: The domain name of the certification authority (CA).
+	// - **CAA**: the valid domain name of the certification authority (CA).
 	//
-	// - **SRV**: The domain name of the destination host.
+	// - **SRV**: the valid domain name of the destination host.
 	//
-	// - **URI**: A valid URI string.
+	// - **URI**: a valid URI string.
+	//
+	// This parameter is not required when the SourceType parameter is set to tunnel_route. The server automatically populates this parameter with the CNAME of the referenced VPC tunnel.
 	//
 	// example:
 	//
@@ -556,6 +564,10 @@ func (s *CreateRecordRequestData) GetSelector() *int32 {
 
 func (s *CreateRecordRequestData) GetTag() *string {
 	return s.Tag
+}
+
+func (s *CreateRecordRequestData) GetTunnelRouteId() *int64 {
+	return s.TunnelRouteId
 }
 
 func (s *CreateRecordRequestData) GetType() *int32 {
@@ -621,6 +633,11 @@ func (s *CreateRecordRequestData) SetSelector(v int32) *CreateRecordRequestData 
 
 func (s *CreateRecordRequestData) SetTag(v string) *CreateRecordRequestData {
 	s.Tag = &v
+	return s
+}
+
+func (s *CreateRecordRequestData) SetTunnelRouteId(v int64) *CreateRecordRequestData {
+	s.TunnelRouteId = &v
 	return s
 }
 

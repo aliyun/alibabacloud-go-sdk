@@ -14,13 +14,13 @@ type iGetWaitingRoomPreviewPageRequest interface {
 }
 
 type GetWaitingRoomPreviewPageRequest struct {
-	// The custom waiting room page content. This parameter is required when the waiting room type is custom. The content must be URL-encoded.
+	// The custom content of the waiting room page. This parameter is required when the waiting room type is custom. The content must use Base64 encoding.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Hello%20world!
+	// SGVsbG8gd29ybGQ=
 	CustomPageHtml *string `json:"CustomPageHtml,omitempty" xml:"CustomPageHtml,omitempty"`
 }
 

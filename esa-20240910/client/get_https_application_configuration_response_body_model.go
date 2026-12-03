@@ -206,7 +206,7 @@ type GetHttpsApplicationConfigurationResponseBody struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. This parameter is not required for a global configuration. Valid values:
 	//

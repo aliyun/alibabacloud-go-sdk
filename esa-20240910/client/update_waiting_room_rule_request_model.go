@@ -26,7 +26,7 @@ type UpdateWaitingRoomRuleRequest struct {
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
-	// - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+	// - Match specific requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
 	//
 	// For the complete syntax of rule expressions, refer to
 	//
@@ -38,7 +38,7 @@ type UpdateWaitingRoomRuleRequest struct {
 	//
 	// example:
 	//
-	// (http.request.uri.path.file_name eq \\"jpg\\")
+	// (http.request.uri.path.file_name eq \"jpg\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. You do not need to specify this parameter when adding a global configuration. Valid values:
 	//

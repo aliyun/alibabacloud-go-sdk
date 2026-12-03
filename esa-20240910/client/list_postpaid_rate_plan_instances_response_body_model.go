@@ -44,7 +44,7 @@ type ListPostpaidRatePlanInstancesResponseBody struct {
 	//
 	// 15C66C7B-671A-4297-9187-2C4477247A123425345
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ func (s *ListPostpaidRatePlanInstancesResponseBody) Validate() error {
 type ListPostpaidRatePlanInstancesResponseBodyInstanceInfo struct {
 	// The billing method. Valid values:
 	//
-	// - dps_month95: Monthly 95th percentile billing.
+	// - dps_month95: Monthly 95th Percentile.
 	//
 	// example:
 	//
@@ -144,13 +144,13 @@ type ListPostpaidRatePlanInstancesResponseBodyInstanceInfo struct {
 	BillingMethod *string `json:"BillingMethod,omitempty" xml:"BillingMethod,omitempty"`
 	// The billing mode. Valid values:
 	//
-	// - POSTPAY: Pay-as-you-go.
+	// 	- POSTPAY: Pay-as-you-go.
 	//
 	// example:
 	//
 	// POSTPAY
 	BillingMode *string `json:"BillingMode,omitempty" xml:"BillingMode,omitempty"`
-	// The acceleration regions for sites that can be bound to the instance. Multiple values are separated by commas (,). Valid values:
+	// The acceleration regions for sites that can be bound to the instance. Separate multiple values with commas (,). Valid values:
 	//
 	// - domestic: The Chinese mainland.
 	//
@@ -162,13 +162,13 @@ type ListPostpaidRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// domestic
 	Coverages *string `json:"Coverages,omitempty" xml:"Coverages,omitempty"`
-	// The time when the instance was created. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+	// The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-04-19T11:15:20Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The scheduled time for the specification change. The time is displayed in UTC and formatted as yyyy-MM-ddTHH:mm:ssZ in accordance with the ISO 8601 standard.
+	// The scheduled time for specification changes. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -180,6 +180,8 @@ type ListPostpaidRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// sp-xcdn-96wblslz****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The resource ownership owner ID.
+	//
 	// example:
 	//
 	// 1234567890123456
@@ -196,9 +198,9 @@ type ListPostpaidRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// test-plan
 	PlanNameCn *string `json:"PlanNameCn,omitempty" xml:"PlanNameCn,omitempty"`
-	// The plan type of the instance. Valid values:
+	// The plan type corresponding to the plan instance. Valid values:
 	//
-	// - normal: Standard plan.
+	// - normal: Fixed plan.
 	//
 	// - enterprise: Enterprise plan.
 	//
@@ -206,6 +208,14 @@ type ListPostpaidRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// normal
 	PlanType *string `json:"PlanType,omitempty" xml:"PlanType,omitempty"`
+	// The sharing type. Valid values:
+	//
+	// - sharing: The current account has shared the plan instance with other accounts.
+	//
+	// - shared: Another account has shared the plan instance with the current account.
+	//
+	// - Empty: No sharing relationship.
+	//
 	// example:
 	//
 	// sharing
@@ -394,7 +404,7 @@ type ListPostpaidRatePlanInstancesResponseBodyInstanceInfoSites struct {
 	//
 	// - offline: The site is offline.
 	//
-	// - moved: The site is replaced.
+	// - moved: The site has been replaced.
 	//
 	// example:
 	//

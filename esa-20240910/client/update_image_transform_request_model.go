@@ -64,11 +64,11 @@ type UpdateImageTransformRequest struct {
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
-	// - Match specified requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+	// - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
 	//
 	// example:
 	//
-	// (http.request.uri.path.file_name eq \\"jpg\\")
+	// (http.request.uri.path.file_name eq \"jpg\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
 	//

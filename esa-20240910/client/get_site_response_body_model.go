@@ -180,7 +180,7 @@ type GetSiteResponseBodySiteModel struct {
 	//
 	// 2023-12-24T02:01:11Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// Each key is a custom name server, and its value is a comma-separated list of the server\\"s IP addresses.
+	// Each key is a custom name server, and its value is a comma-separated list of the server\"s IP addresses.
 	VanityNSList map[string]*string `json:"VanityNSList,omitempty" xml:"VanityNSList,omitempty"`
 	// For sites onboarded via CNAME, you must configure this code as a TXT record.
 	//

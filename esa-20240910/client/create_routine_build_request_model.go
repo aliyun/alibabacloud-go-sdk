@@ -18,19 +18,19 @@ type iCreateRoutineBuildRequest interface {
 }
 
 type CreateRoutineBuildRequest struct {
-	// The OSS object URL. This parameter is required in upload mode but is not required in git mode.
+	// The URL of the OSS object. This parameter is required in upload mode and not required in Git mode.
 	//
 	// example:
 	//
 	// https://bucket.oss-.aliyuncs.com/key
 	ArtifactUrl *string `json:"ArtifactUrl,omitempty" xml:"ArtifactUrl,omitempty"`
-	// The name of the branch to build. This parameter is not required in upload mode but is required in git mode.
+	// The name of the branch to build. This parameter is required in Git mode and not required in upload mode.
 	//
 	// example:
 	//
 	// main
 	Branch *string `json:"Branch,omitempty" xml:"Branch,omitempty"`
-	// The ER name.
+	// The name of the ER.
 	//
 	// This parameter is required.
 	//

@@ -16,13 +16,13 @@ type iDescribeTraceDiagnoseReportRequest interface {
 }
 
 type DescribeTraceDiagnoseReportRequest struct {
-	// The diagnostic task ID. You must specify at least one of TraceId and TaskId. If neither is specified, the API returns an error.
+	// The ID of the diagnostic task. You must specify at least one of TraceId and TaskId. If both are missing, the API returns an error.
 	//
 	// example:
 	//
 	// xxxxxxxxx-x-x-xxxxxxxxxxxxxxx
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The diagnostic trace ID. You must specify at least one of TraceId and TaskId. If neither is specified, the API returns an error.
+	// The ID of the diagnostic trace. You must specify at least one of TraceId and TaskId. If both are missing, the API returns an error.
 	//
 	// example:
 	//

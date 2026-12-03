@@ -139,7 +139,7 @@ type DescribeHttpDDoSAttackRulesResponseBodyRuleInfos struct {
 	//
 	// example:
 	//
-	// The HTTP request\\"s Accept header contains invalid features#1
+	// The HTTP request\"s Accept header contains invalid features#1
 	RuleDesc *string `json:"RuleDesc,omitempty" xml:"RuleDesc,omitempty"`
 	// The HTTP DDoS rule ID.
 	//

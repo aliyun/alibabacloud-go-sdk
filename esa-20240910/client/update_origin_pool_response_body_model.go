@@ -16,7 +16,7 @@ type iUpdateOriginPoolResponseBody interface {
 }
 
 type UpdateOriginPoolResponseBody struct {
-	// The origin address pool ID.
+	// The ID of the origin address pool.
 	//
 	// example:
 	//

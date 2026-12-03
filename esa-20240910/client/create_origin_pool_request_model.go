@@ -20,11 +20,11 @@ type iCreateOriginPoolRequest interface {
 }
 
 type CreateOriginPoolRequest struct {
-	// Specifies whether the origin pool is enabled.
+	// Specifies whether the origin pool is enabled. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type CreateOriginPoolRequest struct {
 	//
 	// pool1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of origins to add to the origin pool. Use an array to specify multiple origins.
+	// The origin servers added to the origin pool. Specify multiple origin servers as an array.
 	Origins []*CreateOriginPoolRequestOrigins `json:"Origins,omitempty" xml:"Origins,omitempty" type:"Repeated"`
-	// The site ID. To obtain this ID, call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	// The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the site ID.
 	//
 	// This parameter is required.
 	//
@@ -108,25 +108,25 @@ func (s *CreateOriginPoolRequest) Validate() error {
 }
 
 type CreateOriginPoolRequestOrigins struct {
-	// The address of the origin. For example, www\\.example.com.
+	// The addresses of the origin server, such as www.example.com. If Type is set to tunnel_route, enter the decimal character string of an existing tunnel routing ID.
 	//
 	// example:
 	//
 	// www.example.com
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The authentication configuration for the origin. Required if the origin is an OSS or AWS S3 bucket that requires authentication.
+	// The authentication information. If the origin server is an OSS or S3 origin server that requires authentication, you must specify the authentication configuration.
 	AuthConf *CreateOriginPoolRequestOriginsAuthConf `json:"AuthConf,omitempty" xml:"AuthConf,omitempty" type:"Struct"`
-	// Specifies whether the origin is enabled.
+	// Specifies whether the origin server is enabled. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The request header to include in back-to-origin requests. Only the `Host` header is supported.
+	// The request header included in back-to-origin requests. Only the Host header is supported.
 	//
 	// example:
 	//
@@ -140,39 +140,41 @@ type CreateOriginPoolRequestOrigins struct {
 	//
 	//       }
 	Header interface{} `json:"Header,omitempty" xml:"Header,omitempty"`
-	// The IP protocol version for back-to-origin requests. Valid values:
+	// The IP protocol version used for back-to-origin requests. Valid values:
 	//
-	// - `round_robin`: Default. Randomly selects an IPv4 or IPv6 origin.
+	// - round_robin: the default policy. Randomly polls IPv4 or IPv6 origin servers.
 	//
-	// - `ipv4_first`: Prioritizes IPv4 origins.
+	// - ipv4_first: prioritizes IPv4 origin servers.
 	//
-	// - `ipv6_first`: Prioritizes IPv6 origins.
+	// - ipv6_first: prioritizes IPv6 origin servers.
 	//
-	// - `follow`: Uses the same IP protocol version as the client\\"s request.
+	// - follow: prioritizes the IP version used by the client.
 	//
 	// example:
 	//
 	// round_robin
 	IpVersionPolicy *string `json:"IpVersionPolicy,omitempty" xml:"IpVersionPolicy,omitempty"`
-	// The name of the origin. The name must be unique within the origin pool.
+	// The name of the origin server. The name must be unique within an origin pool.
 	//
 	// example:
 	//
 	// origin1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type of the origin. Valid values:
+	// The type of the origin server. Valid values:
 	//
-	// - `ip_domain`: An IP address or a domain name.
+	// - ip_domain: an origin server specified by an IP address or a domain name.
 	//
-	// - `OSS`: An Alibaba Cloud OSS bucket.
+	// - OSS: an OSS origin server.
 	//
-	// - `S3`: An AWS S3 bucket.
+	// - S3: an AWS S3 origin server.
+	//
+	// - tunnel_route: a tunnel route origin server. Set Address to an existing tunnel route ID. You do not need to specify InnerType and SourceInfo.
 	//
 	// example:
 	//
 	// ip_domain
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The weight of the origin. The value must be an integer from 0 to 100.
+	// The weight of the origin server. Valid values: integers from 0 to 100.
 	//
 	// example:
 	//
@@ -278,19 +280,19 @@ type CreateOriginPoolRequestOriginsAuthConf struct {
 	AccessKey *string `json:"AccessKey,omitempty" xml:"AccessKey,omitempty"`
 	// The authentication type. Valid values:
 	//
-	// - `public`: Public read/write. Use this for public OSS or AWS S3 buckets.
+	// - public: public read/write. Used when the origin server is an OSS or S3 origin server with public read/write access.
 	//
-	// - `private_same_account`: Private authentication for an OSS bucket in the same Alibaba Cloud account.
+	// - private_same_account: private access within the same account. Used when the origin server is an OSS origin server and the authentication type is private access within the same account.
 	//
-	// - `private_cross_account`: Private authentication for an OSS bucket in a different Alibaba Cloud account.
+	// - private_cross_account: private access across accounts. Used when the origin server is an OSS origin server and the authentication type is private access across accounts.
 	//
-	// - `private`: Private authentication for an AWS S3 bucket.
+	// - private: private access. Used when the origin server is an S3 origin server and the authentication type is private access.
 	//
 	// example:
 	//
 	// public
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The region of the origin. Required for AWS S3 origins.
+	// The origin server region required when the origin server is AWS S3.
 	//
 	// example:
 	//
@@ -302,7 +304,7 @@ type CreateOriginPoolRequestOriginsAuthConf struct {
 	//
 	// yourAccessKeySecret
 	SecretKey *string `json:"SecretKey,omitempty" xml:"SecretKey,omitempty"`
-	// The signature version. Required for AWS S3 origins.
+	// The signature version required when the origin server is AWS S3.
 	//
 	// example:
 	//

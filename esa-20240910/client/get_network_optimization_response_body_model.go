@@ -84,11 +84,11 @@ type GetNetworkOptimizationResponseBody struct {
 	//
 	// - Match all incoming requests: Set the value to true
 	//
-	// - Match specific requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+	// - Match specific requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Rule switch. This parameter is not required when adding a global configuration. Value range:
 	//

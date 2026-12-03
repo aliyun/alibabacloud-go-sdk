@@ -30,13 +30,13 @@ type ListPostpaidSitePlansResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.
+	// The number of entries per page. Default value: 20. Maximum value: 500. Valid values: any integer from 1 to 500.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The pay-as-you-go plan details.
+	// The details of the pay-as-you-go plan.
 	PlanInfo []*ListPostpaidSitePlansResponseBodyPlanInfo `json:"PlanInfo,omitempty" xml:"PlanInfo,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -136,7 +136,7 @@ func (s *ListPostpaidSitePlansResponseBody) Validate() error {
 type ListPostpaidSitePlansResponseBodyPlanInfo struct {
 	// The billable methods of the plan. Valid values:
 	//
-	// - dps_month95: monthly 95th percentile billing method.
+	// - dps_month95: Monthly 95th percentile billing.
 	//
 	// example:
 	//
@@ -144,59 +144,59 @@ type ListPostpaidSitePlansResponseBodyPlanInfo struct {
 	BillingMethod *string `json:"BillingMethod,omitempty" xml:"BillingMethod,omitempty"`
 	// The payment type. Valid values:
 	//
-	// - PREPAY: subscription.
+	// - PREPAY: Subscription.
 	//
-	// - POSTPAY: pay-as-you-go.
+	// - POSTPAY: Pay-as-you-go.
 	//
 	// example:
 	//
 	// PREPAY
 	BillingMode *string `json:"BillingMode,omitempty" xml:"BillingMode,omitempty"`
-	// The acceleration regions to which sites can be added under the plan. Multiple values are separated by commas (,). Valid values:
+	// The acceleration regions for sites that can be added to the plan. Separate multiple values with commas (,). Valid values:
 	//
-	// - domestic: the Chinese mainland.
+	// - domestic: The Chinese mainland.
 	//
-	// - overseas: global (excluding the Chinese mainland).
+	// - overseas: Global (excluding the Chinese mainland).
 	//
-	// - global: global (including the Chinese mainland).
+	// - global: Global (including the Chinese mainland).
 	//
 	// example:
 	//
 	// domestic
 	Coverages *string `json:"Coverages,omitempty" xml:"Coverages,omitempty"`
-	// The name of the plan, which serves as a unique identifier in English.
+	// The name of the plan, which is uniquely identified in English.
 	//
 	// example:
 	//
 	// basic
 	PlanName *string `json:"PlanName,omitempty" xml:"PlanName,omitempty"`
-	// The plan description.
+	// The description of the plan.
 	//
 	// example:
 	//
-	// 测试版套餐
+	// Beta plan
 	PlanNameCn *string `json:"PlanNameCn,omitempty" xml:"PlanNameCn,omitempty"`
 	// The plan type of the plan instance. Valid values:
 	//
-	// - normal: fixed edition plan.
+	// - normal: Fixed plan.
 	//
-	// - enterprise: enterprise edition plan.
+	// - enterprise: Enterprise plan.
 	//
 	// example:
 	//
 	// normal
 	PlanType *string `json:"PlanType,omitempty" xml:"PlanType,omitempty"`
-	// The sale status of the plan. Valid values for enterprise edition plans:
+	// The sales status of the plan. For Enterprise plans, valid values are:
 	//
-	// - saled: sold.
+	// - saled: Sold.
 	//
-	// - upgrading: specification change in progress.
+	// - upgrading: Upgrading or downgrading.
 	//
 	// example:
 	//
 	// saled
 	SaleStatus *string `json:"SaleStatus,omitempty" xml:"SaleStatus,omitempty"`
-	// The site quantity quota.
+	// The quota for the number of sites.
 	//
 	// example:
 	//

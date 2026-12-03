@@ -56,7 +56,7 @@ type GetRoutineBuildConfigurationResponseBody struct {
 	//
 	// /root/usr
 	AssetsDirectory *string `json:"AssetsDirectory,omitempty" xml:"AssetsDirectory,omitempty"`
-	// The branches that trigger builds. A value of 	- indicates all branches. Multiple specific branches are separated by commas.
+	// The branches that trigger the build. An asterisk (*) indicates all branches. Multiple specific branches are separated by commas.
 	//
 	// example:
 	//
@@ -68,13 +68,17 @@ type GetRoutineBuildConfigurationResponseBody struct {
 	//
 	// npm run build
 	BuildCommand *string `json:"BuildCommand,omitempty" xml:"BuildCommand,omitempty"`
-	// The creation time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-03-11T01:23:21Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The environment variables.
+	//
+	// example:
+	//
+	// {"NODE_ENV":"development"}
 	EnvironmentVariables map[string]*string `json:"EnvironmentVariables,omitempty" xml:"EnvironmentVariables,omitempty"`
 	// The Git account ID.
 	//
@@ -84,9 +88,9 @@ type GetRoutineBuildConfigurationResponseBody struct {
 	GitAccountId *int64 `json:"GitAccountId,omitempty" xml:"GitAccountId,omitempty"`
 	// The Git account type. Valid values:
 	//
-	// - User: individual account.
+	// - User: Individual account.
 	//
-	// - Organization: organization account.
+	// - Organization: Organization account.
 	//
 	// example:
 	//
@@ -144,13 +148,13 @@ type GetRoutineBuildConfigurationResponseBody struct {
 	//
 	// /root/admin
 	RootDirectory *string `json:"RootDirectory,omitempty" xml:"RootDirectory,omitempty"`
-	// The ER build configuration ID.
+	// The ID of the ER build configuration.
 	//
 	// example:
 	//
 	// 3472165674357056
 	RoutineBuildConfigurationId *int64 `json:"RoutineBuildConfigurationId,omitempty" xml:"RoutineBuildConfigurationId,omitempty"`
-	// The ER entry file path.
+	// The path to the ER entry file.
 	//
 	// example:
 	//
@@ -162,7 +166,7 @@ type GetRoutineBuildConfigurationResponseBody struct {
 	//
 	// test-routine
 	RoutineName *string `json:"RoutineName,omitempty" xml:"RoutineName,omitempty"`
-	// The modification time, in ISO 8601 format using UTC time. Format: yyyy-MM-ddTHH:mm:ssZ.
+	// The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//

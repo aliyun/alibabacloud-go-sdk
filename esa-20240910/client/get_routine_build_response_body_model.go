@@ -23,6 +23,8 @@ type iGetRoutineBuildResponseBody interface {
 	GetCreateTime() *string
 	SetEnvironmentVariables(v map[string]*string) *GetRoutineBuildResponseBody
 	GetEnvironmentVariables() map[string]*string
+	SetFileName(v string) *GetRoutineBuildResponseBody
+	GetFileName() *string
 	SetGitAccountId(v int64) *GetRoutineBuildResponseBody
 	GetGitAccountId() *int64
 	SetId(v int64) *GetRoutineBuildResponseBody
@@ -58,13 +60,13 @@ type iGetRoutineBuildResponseBody interface {
 }
 
 type GetRoutineBuildResponseBody struct {
-	// The static resource directory.
+	// The static assets directory.
 	//
 	// example:
 	//
 	// /root/user
 	AssetsDirectory *string `json:"AssetsDirectory,omitempty" xml:"AssetsDirectory,omitempty"`
-	// The branch used for the build.
+	// The build branch.
 	//
 	// example:
 	//
@@ -76,7 +78,7 @@ type GetRoutineBuildResponseBody struct {
 	//
 	// npm run build
 	BuildCommand *string `json:"BuildCommand,omitempty" xml:"BuildCommand,omitempty"`
-	// The commit ID.
+	// The ID of the commit.
 	//
 	// example:
 	//
@@ -86,16 +88,26 @@ type GetRoutineBuildResponseBody struct {
 	//
 	// example:
 	//
-	// Add configuration file.
+	// Add a configuration file
 	CommitMessage *string `json:"CommitMessage,omitempty" xml:"CommitMessage,omitempty"`
-	// The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-02-28T09:03:42Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The environment variables.
+	//
+	// example:
+	//
+	// {"NODE_ENV":"development"}
 	EnvironmentVariables map[string]*string `json:"EnvironmentVariables,omitempty" xml:"EnvironmentVariables,omitempty"`
+	// The name of the file uploaded for the build task.
+	//
+	// example:
+	//
+	// index.html
+	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The Git account ID.
 	//
 	// example:
@@ -114,35 +126,35 @@ type GetRoutineBuildResponseBody struct {
 	//
 	// npm install
 	InstallCommand *string `json:"InstallCommand,omitempty" xml:"InstallCommand,omitempty"`
-	// Indicates whether the repository is private. Valid values:
+	// Specifies whether the repository is private. Valid values:
 	//
-	// - true: The repository is private.
+	// - true: Yes.
 	//
-	// - false: The repository is not private.
+	// - false: No.
 	//
 	// example:
 	//
 	// false
 	IsPrivate *bool `json:"IsPrivate,omitempty" xml:"IsPrivate,omitempty"`
-	// The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, `12.x`.
+	// The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, and `12.x`.
 	//
 	// example:
 	//
 	// 22.x
 	NodeVersion *string `json:"NodeVersion,omitempty" xml:"NodeVersion,omitempty"`
-	// The pipeline ID in Yunxiao.
+	// The ID of the Yunxiao pipeline.
 	//
 	// example:
 	//
 	// 4371588
 	PipelineId *int64 `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The build task ID in Yunxiao.
+	// The ID of the Yunxiao build task.
 	//
 	// example:
 	//
 	// 70
 	PipelineRunId *int64 `json:"PipelineRunId,omitempty" xml:"PipelineRunId,omitempty"`
-	// The production branch name.
+	// The name of the production branch.
 	//
 	// example:
 	//
@@ -166,13 +178,13 @@ type GetRoutineBuildResponseBody struct {
 	//
 	// /root/admin
 	RootDirectory *string `json:"RootDirectory,omitempty" xml:"RootDirectory,omitempty"`
-	// The ER entry file path.
+	// The path to the ER entry file.
 	//
 	// example:
 	//
 	// /home
 	RoutineEntry *string `json:"RoutineEntry,omitempty" xml:"RoutineEntry,omitempty"`
-	// The ER name.
+	// The name of the ER.
 	//
 	// example:
 	//
@@ -180,17 +192,17 @@ type GetRoutineBuildResponseBody struct {
 	RoutineName *string `json:"RoutineName,omitempty" xml:"RoutineName,omitempty"`
 	// The status of the build task. Valid values:
 	//
-	// - int: init
+	// - int: Initialized.
 	//
-	// - pending: preparing
+	// - pending: Preparing.
 	//
-	// - building: building
+	// - building: Building.
 	//
-	// - succeed: build succeeded
+	// - succeed: Succeeded.
 	//
-	// - failed: build failed
+	// - failed: Failed.
 	//
-	// - canceled: canceled
+	// - canceled: Canceled.
 	//
 	// example:
 	//
@@ -202,7 +214,7 @@ type GetRoutineBuildResponseBody struct {
 	//
 	// test
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The modification time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The update time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -244,6 +256,10 @@ func (s *GetRoutineBuildResponseBody) GetCreateTime() *string {
 
 func (s *GetRoutineBuildResponseBody) GetEnvironmentVariables() map[string]*string {
 	return s.EnvironmentVariables
+}
+
+func (s *GetRoutineBuildResponseBody) GetFileName() *string {
+	return s.FileName
 }
 
 func (s *GetRoutineBuildResponseBody) GetGitAccountId() *int64 {
@@ -342,6 +358,11 @@ func (s *GetRoutineBuildResponseBody) SetCreateTime(v string) *GetRoutineBuildRe
 
 func (s *GetRoutineBuildResponseBody) SetEnvironmentVariables(v map[string]*string) *GetRoutineBuildResponseBody {
 	s.EnvironmentVariables = v
+	return s
+}
+
+func (s *GetRoutineBuildResponseBody) SetFileName(v string) *GetRoutineBuildResponseBody {
+	s.FileName = &v
 	return s
 }
 

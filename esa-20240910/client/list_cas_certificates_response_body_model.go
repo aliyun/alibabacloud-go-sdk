@@ -22,7 +22,7 @@ type iListCasCertificatesResponseBody interface {
 }
 
 type ListCasCertificatesResponseBody struct {
-	// The certificate list.
+	// The list of certificates.
 	Certificates []*ListCasCertificatesResponseBodyCertificates `json:"Certificates,omitempty" xml:"Certificates,omitempty" type:"Repeated"`
 	// The page number. Default value: 1.
 	//
@@ -30,7 +30,7 @@ type ListCasCertificatesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListCasCertificatesResponseBody struct {
 	//
 	// F61CDR30-E83C-4FDA-BF73-9A94CDD44229
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type ListCasCertificatesResponseBodyCertificates struct {
 	//
 	// 1708423200000
 	NotAfter *string `json:"NotAfter,omitempty" xml:"NotAfter,omitempty"`
-	// The region where the certificate resides. Supported values: **cn-hangzhou*	- and **ap-southeast-1**.
+	// The region where the certificate is located. Valid values: **cn-hangzhou*	- and **ap-southeast-1**.
 	//
 	// example:
 	//

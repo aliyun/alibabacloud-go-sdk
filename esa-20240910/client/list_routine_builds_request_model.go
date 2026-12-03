@@ -24,19 +24,19 @@ type iListRoutineBuildsRequest interface {
 }
 
 type ListRoutineBuildsRequest struct {
-	// The page number Settings for paging in a paged query. The value must be greater than or equal to 1.
+	// The page number Settings for paging. Minimum value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The number of entries per page for paging in a paged query. Valid values: 1 to 500.
+	// The number of entries to return on each page for paging. Valid values: 1 to 500.
 	//
 	// example:
 	//
 	// 500
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the Edge Routine (ER).
+	// The name of the ER.
 	//
 	// example:
 	//

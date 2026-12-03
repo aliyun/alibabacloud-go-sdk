@@ -15,6 +15,8 @@ type iReDoRoutineBuildResponseBody interface {
 	GetRequestId() *string
 	SetRoutineBuildId(v int64) *ReDoRoutineBuildResponseBody
 	GetRoutineBuildId() *int64
+	SetStatus(v string) *ReDoRoutineBuildResponseBody
+	GetStatus() *string
 }
 
 type ReDoRoutineBuildResponseBody struct {
@@ -36,6 +38,12 @@ type ReDoRoutineBuildResponseBody struct {
 	//
 	// 156773519472872
 	RoutineBuildId *int64 `json:"RoutineBuildId,omitempty" xml:"RoutineBuildId,omitempty"`
+	// The status of the build task.
+	//
+	// example:
+	//
+	// pending
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s ReDoRoutineBuildResponseBody) String() string {
@@ -58,6 +66,10 @@ func (s *ReDoRoutineBuildResponseBody) GetRoutineBuildId() *int64 {
 	return s.RoutineBuildId
 }
 
+func (s *ReDoRoutineBuildResponseBody) GetStatus() *string {
+	return s.Status
+}
+
 func (s *ReDoRoutineBuildResponseBody) SetPipeLineRunId(v int64) *ReDoRoutineBuildResponseBody {
 	s.PipeLineRunId = &v
 	return s
@@ -70,6 +82,11 @@ func (s *ReDoRoutineBuildResponseBody) SetRequestId(v string) *ReDoRoutineBuildR
 
 func (s *ReDoRoutineBuildResponseBody) SetRoutineBuildId(v int64) *ReDoRoutineBuildResponseBody {
 	s.RoutineBuildId = &v
+	return s
+}
+
+func (s *ReDoRoutineBuildResponseBody) SetStatus(v string) *ReDoRoutineBuildResponseBody {
+	s.Status = &v
 	return s
 }
 

@@ -66,7 +66,7 @@ func (s *DescribeConditionIPBInfoResponseBody) Validate() error {
 }
 
 type DescribeConditionIPBInfoResponseBodyDatas struct {
-	// The returned data details, including the name of the country, ISP, or region, and its corresponding identifier.
+	// The returned data details, including the name of the country, ISP, or region, and its corresponding identifier code.
 	//
 	// example:
 	//

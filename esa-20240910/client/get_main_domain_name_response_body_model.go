@@ -20,7 +20,7 @@ type iGetMainDomainNameResponseBody interface {
 }
 
 type GetMainDomainNameResponseBody struct {
-	// The level of the input domain name.
+	// The level of the specified domain name.
 	//
 	// example:
 	//

@@ -70,11 +70,11 @@ type ListWaitingRoomRulesResponseBodyWaitingRoomRules struct {
 	//
 	// - Match all incoming requests: set the value to true
 	//
-	// - Match specific requests: set the value to a custom expression, e.g., (http.host eq \\"video.example.com\\")
+	// - Match specific requests: set the value to a custom expression, e.g., (http.host eq \"video.example.com\")
 	//
 	// example:
 	//
-	// (http.request.uri.path.file_name eq \\"jpg\\")
+	// (http.request.uri.path.file_name eq \"jpg\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Rule switch. This parameter does not need to be set when adding global configuration. Value range:
 	//

@@ -32,7 +32,7 @@ type TraceSiteRequest struct {
 	//
 	// {"PlainText":"bc58c54211db"}
 	Body *TraceSiteRequestBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The environment context. This parameter is optional.
+	// The context information. This parameter is optional.
 	Context *TraceSiteRequestContext `json:"Context,omitempty" xml:"Context,omitempty" type:"Struct"`
 	// The cookie parameters.
 	//
@@ -58,7 +58,7 @@ type TraceSiteRequest struct {
 	//
 	// HTTP/1.1
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The URL of the request.
+	// The request URL.
 	//
 	// This parameter is required.
 	//
@@ -172,7 +172,7 @@ func (s *TraceSiteRequest) Validate() error {
 }
 
 type TraceSiteRequestBody struct {
-	// The content in JSON format. If both JSON format content and plain text content are specified, the JSON format content takes precedence.
+	// The JSON-formatted content. If both JSON-formatted content and plain text content are specified, the JSON-formatted content takes precedence.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ func (s *TraceSiteRequestBody) Validate() error {
 }
 
 type TraceSiteRequestContext struct {
-	// The simulated geolocation information.
+	// The simulated geographic location information.
 	GeoLocation *TraceSiteRequestContextGeoLocation `json:"GeoLocation,omitempty" xml:"GeoLocation,omitempty" type:"Struct"`
 	// Specifies whether to skip the security challenge test.
 	//
@@ -263,19 +263,19 @@ func (s *TraceSiteRequestContext) Validate() error {
 }
 
 type TraceSiteRequestContextGeoLocation struct {
-	// The country/region code.
+	// The country or region code.
 	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// The Internet service provider (ISP) code. This parameter is valid only when the country or region is the Chinese mainland.
+	// The ISP code. Valid only when the country or region is the Chinese mainland.
 	//
 	// example:
 	//
 	// 100025
 	IspCode *string `json:"IspCode,omitempty" xml:"IspCode,omitempty"`
-	// The region or province code. This parameter is valid only when the country or region is the Chinese mainland.
+	// The region or province code. Valid only when the country or region is the Chinese mainland.
 	//
 	// example:
 	//
@@ -323,13 +323,13 @@ func (s *TraceSiteRequestContextGeoLocation) Validate() error {
 }
 
 type TraceSiteRequestCookies struct {
-	// The cookie name.
+	// The name of the cookie.
 	//
 	// example:
 	//
 	// sessionId
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The cookie value.
+	// The value of the cookie.
 	//
 	// example:
 	//
@@ -368,13 +368,13 @@ func (s *TraceSiteRequestCookies) Validate() error {
 }
 
 type TraceSiteRequestHeaders struct {
-	// The HTTP request header name.
+	// The name of the HTTP request header.
 	//
 	// example:
 	//
 	// User-Agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The HTTP request header value.
+	// The value of the HTTP request header.
 	//
 	// example:
 	//

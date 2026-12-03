@@ -26,7 +26,7 @@ type ModifySiteFeaturesRequest struct {
 	//
 	// esa-site-bl39ryjtineo
 	NewInstanceId *string `json:"NewInstanceId,omitempty" xml:"NewInstanceId,omitempty"`
-	// The site feature information to be cleared.
+	// The information about the site features to be cleared.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ModifySiteFeaturesRequest struct {
 	//
 	// network_optimization|smart_routing,loadbalance
 	SiteFeatures *string `json:"SiteFeatures,omitempty" xml:"SiteFeatures,omitempty"`
-	// The site ID. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	// The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
 	//
 	// This parameter is required.
 	//

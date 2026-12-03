@@ -52,7 +52,7 @@ type UpdateSliderCaptchaPageShrinkRequest struct {
 	//
 	// example
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of bound site IDs.
+	// The IDs of the bound sites.
 	SiteIdsShrink *string `json:"SiteIds,omitempty" xml:"SiteIds,omitempty"`
 }
 

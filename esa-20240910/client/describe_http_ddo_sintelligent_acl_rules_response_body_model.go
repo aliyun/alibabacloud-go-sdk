@@ -117,43 +117,43 @@ func (s *DescribeHttpDDoSIntelligentAclRulesResponseBody) Validate() error {
 }
 
 type DescribeHttpDDoSIntelligentAclRulesResponseBodyRuleInfos struct {
-	// The mitigation action.
+	// The protection action.
 	//
 	// example:
 	//
 	// deny
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The trigger condition of the rule.
+	// The rule trigger condition.
 	//
 	// example:
 	//
 	// {"$and":[{"key":"URI","opValue":"prefix-match","values":"/"}]}
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
-	// The ID of the mitigation rule used for log records.
+	// The protection rule ID used for log records.
 	//
 	// example:
 	//
 	// 1000030
 	LogRuleId *int64 `json:"LogRuleId,omitempty" xml:"LogRuleId,omitempty"`
-	// The punishment duration. Unit: seconds.
+	// The block duration. Unit: seconds.
 	//
 	// example:
 	//
 	// 1800
 	PunishTime *int64 `json:"PunishTime,omitempty" xml:"PunishTime,omitempty"`
-	// The name of the record.
+	// The record name.
 	//
 	// example:
 	//
 	// test.example.com
 	RecordName *string `json:"RecordName,omitempty" xml:"RecordName,omitempty"`
-	// The ID of the rule.
+	// The rule ID.
 	//
 	// example:
 	//
 	// 20569929
 	RuleId *int64 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The name of the rule.
+	// The rule name.
 	//
 	// example:
 	//

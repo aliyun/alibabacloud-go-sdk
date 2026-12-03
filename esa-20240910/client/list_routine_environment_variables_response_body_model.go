@@ -30,7 +30,7 @@ type ListRoutineEnvironmentVariablesResponseBody struct {
 	//
 	// 10
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The environment variable dictionary.
+	// The dictionary of environment variables.
 	EnvironmentVariables map[string]*EnvironmentVariablesValue `json:"EnvironmentVariables,omitempty" xml:"EnvironmentVariables,omitempty"`
 	// The page number.
 	//
@@ -38,7 +38,7 @@ type ListRoutineEnvironmentVariablesResponseBody struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//

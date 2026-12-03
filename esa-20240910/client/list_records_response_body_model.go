@@ -22,7 +22,7 @@ type iListRecordsResponseBody interface {
 }
 
 type ListRecordsResponseBody struct {
-	// The current page number. The value is the same as the PageNumber request parameter.
+	// The current page number, which is the same as the PageNumber request parameter.
 	//
 	// example:
 	//
@@ -121,33 +121,33 @@ type ListRecordsResponseBodyRecords struct {
 	AuthConf *ListRecordsResponseBodyRecordsAuthConf `json:"AuthConf,omitempty" xml:"AuthConf,omitempty" type:"Struct"`
 	// The business scenario for record acceleration. Valid values:
 	//
-	// - **image_video**: images and videos
+	// - **image_video**: video and image
 	//
-	// - **api**: APIs
+	// - **api**: API
 	//
-	// - **web**: web pages
+	// - **web**: web page
 	//
 	// example:
 	//
 	// web
 	BizName *string `json:"BizName,omitempty" xml:"BizName,omitempty"`
-	// The description of the record.
+	// The comment of the record.
 	//
 	// example:
 	//
 	// this is a remark.
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The creation time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The time when the record was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2023-12-24T02:01:11Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Specifies whether a custom port is enabled for the record. Valid values:
+	// Specifies whether custom ports are enabled for the record. Valid values:
 	//
-	// - on: enabled
+	// - **on**: Custom ports are enabled.
 	//
-	// - off: disabled
+	// - **off**: Custom ports are disabled.
 	//
 	// example:
 	//
@@ -159,11 +159,11 @@ type ListRecordsResponseBodyRecords struct {
 	//
 	// {"value":"1.1.1.1"}
 	Data *ListRecordsResponseBodyRecordsData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests include two patterns:
+	// The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the Settings for the host header in back-to-origin requests. Valid pattern values:
 	//
-	// - **follow_hostname**: follow the request host
+	// - **follow_hostname**: Follow the request host.
 	//
-	// - **follow_origin_domain**: follow the Origin Domain Name
+	// - **follow_origin_domain**: Follow the Origin Domain Name.
 	//
 	// example:
 	//
@@ -191,7 +191,7 @@ type ListRecordsResponseBodyRecords struct {
 	//
 	// true
 	Proxied *bool `json:"Proxied,omitempty" xml:"Proxied,omitempty"`
-	// The CNAME of the record. If the site is onboarded by using CNAME access, you must configure this CNAME value for the record.
+	// The CNAME of the record. When the site is accessed by using CNAME access, you must configure the CNAME value for the record.
 	//
 	// example:
 	//
@@ -217,17 +217,19 @@ type ListRecordsResponseBodyRecords struct {
 	//
 	// - **LB**: load balancing origin server
 	//
-	// - **OP**: IPAM pool origin server
+	// - **OP**: origin IPAM pool
 	//
-	// - **Domain**: regular domain name origin server
+	// - **Domain**: common domain name origin server
 	//
-	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.
+	// - **tunnel_route**: tunnel routing origin server
+	//
+	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
 	//
 	// example:
 	//
 	// OSS
 	RecordSourceType *string `json:"RecordSourceType,omitempty" xml:"RecordSourceType,omitempty"`
-	// The DNS type of the record, such as **A/AAAA**, **CNAME**, or **TXT**.
+	// The DNS type of the record, such as **A**, **AAAA**, **CNAME**, or **TXT**.
 	//
 	// example:
 	//
@@ -251,7 +253,7 @@ type ListRecordsResponseBodyRecords struct {
 	//
 	// 30
 	Ttl *int64 `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
-	// The update time of the record. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The time when the record was updated. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -453,7 +455,7 @@ func (s *ListRecordsResponseBodyRecords) Validate() error {
 }
 
 type ListRecordsResponseBodyRecordsAuthConf struct {
-	// The AccessKey ID of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.
+	// The AccessKey of the account to which the origin server belongs. This parameter is returned when the origin server type is OSS and the origin server authentication type is private read across accounts, or when the origin server type is S3 and the origin server authentication type is private read.
 	//
 	// example:
 	//
@@ -465,15 +467,15 @@ type ListRecordsResponseBodyRecordsAuthConf struct {
 	//
 	// - **private**: Private read. This value is used when the origin server type is S3 and the origin server allows private read access.
 	//
-	// - **private_same_account**: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current service are within the same Alibaba Cloud account, and the origin server allows private read access.
+	// - **private_same_account**: Private read within the same account. This value is used when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
 	//
-	// - **private_cross_account**: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current service are within different Alibaba Cloud accounts, and the origin server allows private read access.
+	// - **private_cross_account**: Private read across accounts. This value is used when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.
 	//
 	// example:
 	//
 	// private
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region information from the official website of S3.
+	// The region to which the origin server belongs. This parameter is returned when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
 	//
 	// example:
 	//
@@ -557,61 +559,67 @@ func (s *ListRecordsResponseBodyRecordsAuthConf) Validate() error {
 }
 
 type ListRecordsResponseBodyRecordsData struct {
-	// The encryption algorithm used by the record. Valid values: **0*	- to **255**. This parameter is exclusive to CERT and SSHFP records.
+	// The encryption algorithm used by the record. Valid values: **0*	- to **255**. This parameter is specific to CERT and SSHFP records.
 	//
 	// example:
 	//
 	// 0
 	Algorithm *int32 `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The public key certificate information of the record. This parameter is exclusive to CERT, SMIMEA, and TLSA records.
+	// The public key certificate information of the record. This parameter is specific to CERT, SMIMEA, and TLSA records.
 	//
 	// example:
 	//
 	// dGVzdGFkYWxrcw==
 	Certificate *string `json:"Certificate,omitempty" xml:"Certificate,omitempty"`
-	// The public key fingerprint value of the record. This parameter is exclusive to SSHFP records.
+	// The cloud resource identifier of the referenced tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// i-bp1xxxxxxxx
+	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
+	// The public key fingerprint value of the record. This parameter is specific to SSHFP records.
 	//
 	// example:
 	//
 	// abcdef1234567890
 	Fingerprint *string `json:"Fingerprint,omitempty" xml:"Fingerprint,omitempty"`
-	// The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: **0*	- to **255**. This parameter is exclusive to CAA records.
+	// The flag of the record. For CAA records, the flag indicates the priority and processing method. Valid values: **0*	- to **255**. This parameter is specific to CAA records.
 	//
 	// example:
 	//
 	// 128
 	Flag *int32 `json:"Flag,omitempty" xml:"Flag,omitempty"`
-	// The public key tag of the record. Valid values: **0*	- to **65535**. This parameter is exclusive to CERT records.
+	// The public key tag of the record. Valid values: **0*	- to **65535**. This parameter is specific to CERT records.
 	//
 	// example:
 	//
 	// 0
 	KeyTag *int32 `json:"KeyTag,omitempty" xml:"KeyTag,omitempty"`
-	// The algorithm policy used by the record to match or verify the certificate. Valid values: **0*	- to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+	// The algorithm policy used by the record to match or verify the certificate. Valid values: **0*	- to **255**. This parameter is specific to SMIMEA and TLSA records.
 	//
 	// example:
 	//
 	// 0
 	MatchingType *int32 `json:"MatchingType,omitempty" xml:"MatchingType,omitempty"`
-	// The port of the record. Valid values: **0*	- to **65535**. This parameter is exclusive to SRV records.
+	// The port of the record. Valid values: **0*	- to **65535**. This parameter is specific to SRV records.
 	//
 	// example:
 	//
 	// 80
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The priority of the record. Valid values: **0*	- to **65535**. A smaller value indicates a higher priority. This parameter is exclusive to MX, SRV, and URI records.
+	// The priority of the record. Valid values: **0*	- to **65535**. A smaller value indicates a higher priority. This parameter is specific to MX, SRV, and URI records.
 	//
 	// example:
 	//
 	// 0
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The type of the certificate or public key used by the record. Valid values: **0*	- to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+	// The type of the certificate or public key used by the record. Valid values: **0*	- to **255**. This parameter is specific to SMIMEA and TLSA records.
 	//
 	// example:
 	//
 	// 0
 	Selector *int32 `json:"Selector,omitempty" xml:"Selector,omitempty"`
-	// The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is exclusive to CAA records.
+	// The tag of the record. For CAA records, the tag indicates the specific type and usage. This parameter is specific to CAA records.
 	//
 	// example:
 	//
@@ -621,27 +629,33 @@ type ListRecordsResponseBodyRecordsData struct {
 	//
 	// example:
 	//
-	// {\\"Name\\":\\"PARAMETER\\"}
+	// {"Name":"PARAMETER"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
+	// The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567891
+	TunnelRouteId *int64 `json:"TunnelRouteId,omitempty" xml:"TunnelRouteId,omitempty"`
 	// The certificate type of the record in CERT records, or the public key type in SSHFP records.
 	//
 	// example:
 	//
 	// 0
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The usage identifier of the record. Valid values: **0*	- to **255**. This parameter is exclusive to SMIMEA and TLSA records.
+	// The usage identifier of the record. Valid values: **0*	- to **255**. This parameter is specific to SMIMEA and TLSA records.
 	//
 	// example:
 	//
 	// 0
 	Usage *int32 `json:"Usage,omitempty" xml:"Usage,omitempty"`
-	// The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different types of records:
+	// The record value or partial content. This parameter is included in A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different types of records:
 	//
 	// - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
 	//
 	// - **CNAME**: The destination domain name.
 	//
-	// - **NS**: The name server of the specified domain name.
+	// - **NS**: The name server of the domain name.
 	//
 	// - **MX**: The valid destination mail server domain name.
 	//
@@ -657,7 +671,13 @@ type ListRecordsResponseBodyRecordsData struct {
 	//
 	// CNAME
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
-	// The weight of the record. Valid values: **0*	- to **65535**. This parameter is exclusive to SRV and URI records.
+	// The parent VPC tunnel ID of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567890
+	VpcTunnelId *int64 `json:"VpcTunnelId,omitempty" xml:"VpcTunnelId,omitempty"`
+	// The weight of the record. Valid values: **0*	- to **65535**. This parameter is specific to SRV and URI records.
 	//
 	// example:
 	//
@@ -679,6 +699,10 @@ func (s *ListRecordsResponseBodyRecordsData) GetAlgorithm() *int32 {
 
 func (s *ListRecordsResponseBodyRecordsData) GetCertificate() *string {
 	return s.Certificate
+}
+
+func (s *ListRecordsResponseBodyRecordsData) GetEndpoint() *string {
+	return s.Endpoint
 }
 
 func (s *ListRecordsResponseBodyRecordsData) GetFingerprint() *string {
@@ -717,6 +741,10 @@ func (s *ListRecordsResponseBodyRecordsData) GetTags() map[string]interface{} {
 	return s.Tags
 }
 
+func (s *ListRecordsResponseBodyRecordsData) GetTunnelRouteId() *int64 {
+	return s.TunnelRouteId
+}
+
 func (s *ListRecordsResponseBodyRecordsData) GetType() *int32 {
 	return s.Type
 }
@@ -727,6 +755,10 @@ func (s *ListRecordsResponseBodyRecordsData) GetUsage() *int32 {
 
 func (s *ListRecordsResponseBodyRecordsData) GetValue() *string {
 	return s.Value
+}
+
+func (s *ListRecordsResponseBodyRecordsData) GetVpcTunnelId() *int64 {
+	return s.VpcTunnelId
 }
 
 func (s *ListRecordsResponseBodyRecordsData) GetWeight() *int32 {
@@ -740,6 +772,11 @@ func (s *ListRecordsResponseBodyRecordsData) SetAlgorithm(v int32) *ListRecordsR
 
 func (s *ListRecordsResponseBodyRecordsData) SetCertificate(v string) *ListRecordsResponseBodyRecordsData {
 	s.Certificate = &v
+	return s
+}
+
+func (s *ListRecordsResponseBodyRecordsData) SetEndpoint(v string) *ListRecordsResponseBodyRecordsData {
+	s.Endpoint = &v
 	return s
 }
 
@@ -788,6 +825,11 @@ func (s *ListRecordsResponseBodyRecordsData) SetTags(v map[string]interface{}) *
 	return s
 }
 
+func (s *ListRecordsResponseBodyRecordsData) SetTunnelRouteId(v int64) *ListRecordsResponseBodyRecordsData {
+	s.TunnelRouteId = &v
+	return s
+}
+
 func (s *ListRecordsResponseBodyRecordsData) SetType(v int32) *ListRecordsResponseBodyRecordsData {
 	s.Type = &v
 	return s
@@ -800,6 +842,11 @@ func (s *ListRecordsResponseBodyRecordsData) SetUsage(v int32) *ListRecordsRespo
 
 func (s *ListRecordsResponseBodyRecordsData) SetValue(v string) *ListRecordsResponseBodyRecordsData {
 	s.Value = &v
+	return s
+}
+
+func (s *ListRecordsResponseBodyRecordsData) SetVpcTunnelId(v int64) *ListRecordsResponseBodyRecordsData {
+	s.VpcTunnelId = &v
 	return s
 }
 

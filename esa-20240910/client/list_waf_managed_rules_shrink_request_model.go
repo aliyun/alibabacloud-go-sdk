@@ -36,15 +36,15 @@ type ListWafManagedRulesShrinkRequest struct {
 	//
 	// - SQL injection
 	//
-	// - Cross-site scripting (XSS)
+	// - cross-site scripting (XSS)
 	//
-	// - Code execute
+	// - code execute
 	//
 	// - CRLF
 	//
-	// - Local file inclusion (LFI)
+	// - local file inclusion (LFI)
 	//
-	// - Remote file inclusion (RFI)
+	// - remote file inclusion (RFI)
 	//
 	// - webshell
 	//
@@ -66,13 +66,13 @@ type ListWafManagedRulesShrinkRequest struct {
 	//
 	// 10000001
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The WAF instance ID.
+	// The ID of the WAF instance.
 	//
 	// example:
 	//
 	// esa-site-awmmx25y2igw
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language type. The response is returned in the specified language. Valid values:
+	// The language type. The response is returned in this language. Valid values:
 	//
 	// - **en**: English.
 	//
@@ -82,7 +82,9 @@ type ListWafManagedRulesShrinkRequest struct {
 	//
 	// zh
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The managed rule set configuration in JSON string format. This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. If ProtectionLevel is set to -1 (custom mode), you must specify the status and action for each rule in the ManagedRules array.
+	// The configuration of the managed rule set, in JSON string format.
+	//
+	// This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. When ProtectionLevel is set to -1 (custom mode), you must specify the status and action of each rule by using the ManagedRules array.
 	ManagedRulesetShrink *string `json:"ManagedRuleset,omitempty" xml:"ManagedRuleset,omitempty"`
 	// The page number.
 	//
@@ -90,25 +92,27 @@ type ListWafManagedRulesShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The currently saved protection level, which represents the existing configuration status in the database. Valid values:
+	// The currently saved protection level, which represents the existing configuration state in the database.
 	//
-	// - -1: custom mode.
+	// Valid values:
 	//
-	// - 1: loose.
+	// - -1: Custom mode.
 	//
-	// - 2: medium.
+	// - 1: Loose.
 	//
-	// - 3: strict.
+	// - 2: Medium.
 	//
-	// - 4: super strict.
+	// - 3: Strict.
 	//
-	// Difference from ManagedRuleset.ProtectionLevel: This field indicates the currently effective configuration, whereas ManagedRuleset.ProtectionLevel indicates the target value passed in the request.
+	// - 4: Super strict.
+	//
+	// Difference from ManagedRuleset.ProtectionLevel: This field represents the currently effective configuration, whereas ManagedRuleset.ProtectionLevel represents the target value passed in the request.
 	//
 	// example:
 	//
@@ -118,9 +122,11 @@ type ListWafManagedRulesShrinkRequest struct {
 	//
 	// example:
 	//
-	// {\\"Status\\":\\"\\",\\"ProtectionLevels\\":[2,1],\\"Action\\":\\"\\",\\"IdNameLike\\":\\"\\"}
+	// {"Status":"on"}
 	QueryArgsShrink *string `json:"QueryArgs,omitempty" xml:"QueryArgs,omitempty"`
 	// The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	//
+	// > You must specify SiteId when you call this operation. If you do not specify this parameter, the operation returns a 400 InvalidParameter error.
 	//
 	// example:
 	//

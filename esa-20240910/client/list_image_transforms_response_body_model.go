@@ -176,11 +176,11 @@ type ListImageTransformsResponseBodyConfigs struct {
 	//
 	// - Match all incoming requests: set the value to true.
 	//
-	// - Match specified requests: set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+	// - Match specified requests: set the value to a custom expression, such as (http.host eq \"video.example.com\").
 	//
 	// example:
 	//
-	// (http.request.uri.path.file_name eq \\"jpg\\")
+	// (http.request.uri.path.file_name eq \"jpg\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. This parameter is not required when you add a global configuration. Valid values:
 	//

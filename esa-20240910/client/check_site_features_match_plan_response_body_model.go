@@ -24,13 +24,13 @@ type CheckSiteFeaturesMatchPlanResponseBody struct {
 	//
 	// true
 	IsPassed *bool `json:"IsPassed,omitempty" xml:"IsPassed,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 65705631-908C-5D24-997C-17E0397721C8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about site quotas that do not meet the requirements.
+	// The site quota information for incompatible quotas.
 	UnPassedSiteQuotas []*CheckSiteFeaturesMatchPlanResponseBodyUnPassedSiteQuotas `json:"UnPassedSiteQuotas,omitempty" xml:"UnPassedSiteQuotas,omitempty" type:"Repeated"`
 }
 

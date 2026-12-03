@@ -54,14 +54,25 @@ type ListUserRatePlanInstancesRequest struct {
 	//
 	// sp-xcdn-96wblslz****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	IsShared   *bool   `json:"IsShared,omitempty" xml:"IsShared,omitempty"`
-	// The page number Settings for paging in a paged query. Default value: **1**. Valid values: **1*	- to **100000**.
+	// Specifies whether to filter site plan instances by sharing status. Valid values:
+	//
+	// - `true`: Queries only shared site plan instances.
+	//
+	// - `false`: Queries only site plan instances owned by the current account.
+	//
+	// - If this parameter is not specified, all site plan instances are queried.
+	//
+	// example:
+	//
+	// true
+	IsShared *bool `json:"IsShared,omitempty" xml:"IsShared,omitempty"`
+	// The page number for a paged query. Default value: **1**. Valid values: **1*	- to **100000**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging in a paged query. Valid values: 1 to 500.
+	// The number of entries per page for a paged query. Valid values: 1 to 500.
 	//
 	// example:
 	//
@@ -83,24 +94,29 @@ type ListUserRatePlanInstancesRequest struct {
 	//
 	// enterprise
 	PlanType *string `json:"PlanType,omitempty" xml:"PlanType,omitempty"`
-	// Queries plan instances whose remaining validity period is within the specified number of days. The value must be a positive integer. Unit: days.
+	// The specified number of days to filter plan instances by their remaining validity period. Only positive integers are supported. Unit: days.
 	//
 	// example:
 	//
 	// 30
 	RemainingExpireDays *int32 `json:"RemainingExpireDays,omitempty" xml:"RemainingExpireDays,omitempty"`
-	ResourceOwner       *int64 `json:"ResourceOwner,omitempty" xml:"ResourceOwner,omitempty"`
-	// The sort field. By default, the instances are sorted by creation time. Valid values:
+	// The UID of the owner of the site plan. By default, this parameter is not required. It is required only when a site plan is shared across accounts.
 	//
-	// - **CreateTime**: The creation time.
+	// example:
 	//
-	// - **ExpireTime**: The expiration time.
+	// 122********801267
+	ResourceOwner *int64 `json:"ResourceOwner,omitempty" xml:"ResourceOwner,omitempty"`
+	// The field by which to sort the results. By default, the results are sorted by creation time. Valid values:
+	//
+	// - **CreateTime**: Creation time.
+	//
+	// - **ExpireTime**: Expiration time.
 	//
 	// example:
 	//
 	// CreateTime
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The sort order. By default, the instances are sorted in descending order. Valid values:
+	// The sort order. By default, the results are sorted in descending order. Valid values:
 	//
 	// - **asc**: Ascending order.
 	//
@@ -110,15 +126,15 @@ type ListUserRatePlanInstancesRequest struct {
 	//
 	// asc
 	SortOrder *string `json:"SortOrder,omitempty" xml:"SortOrder,omitempty"`
-	// The instance status of the plan. Valid values:
+	// The instance status. Valid values:
 	//
-	// - **online**: The normal service status.
+	// - **online**: The instance is in normal service.
 	//
-	// - **offline**: The instance has expired but not overdue, and is in an inactive state.
+	// - **offline**: The instance is expired but not overdue and is inactive.
 	//
-	// - **disable**: The released status.
+	// - **disable**: The instance is released.
 	//
-	// - **overdue**: The overdue payment status.
+	// - **overdue**: The instance has an overdue payment.
 	//
 	// if can be null:
 	// false
@@ -129,17 +145,17 @@ type ListUserRatePlanInstancesRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The subscription type of the plan. Valid values:
 	//
-	// - entranceplan: Free Edition (Chinese mainland).
+	// - entranceplan: Free Edition (Chinese mainland)
 	//
-	// - entranceplan_intl: Free Edition (International).
+	// - entranceplan_intl: Free Edition (International)
 	//
-	// - basicplan: Basic Edition.
+	// - basicplan: Basic Edition
 	//
-	// - standardplan: Standard Edition.
+	// - standardplan: Standard Edition
 	//
-	// - advancedplan: Advanced Edition.
+	// - advancedplan: Advanced Edition
 	//
-	// - enterpriseplan: Enterprise Edition.
+	// - enterpriseplan: Enterprise Edition
 	//
 	// example:
 	//

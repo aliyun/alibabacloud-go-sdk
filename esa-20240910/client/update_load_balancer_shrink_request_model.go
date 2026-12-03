@@ -42,17 +42,25 @@ type iUpdateLoadBalancerShrinkRequest interface {
 }
 
 type UpdateLoadBalancerShrinkRequest struct {
-	// The cross-pool back-to-origin configuration.
-	AdaptiveRoutingShrink *string `json:"AdaptiveRouting,omitempty" xml:"AdaptiveRouting,omitempty"`
-	// The list of default pool IDs.
-	DefaultPoolsShrink *string `json:"DefaultPools,omitempty" xml:"DefaultPools,omitempty"`
-	// The detailed description of the load balancing instance. This description facilitates management and identification.
+	// The back-to-origin configuration across origin address pools.
 	//
 	// example:
 	//
-	// Load balancer description
+	// {\"FailoverAcrossPools\":false,\"OriginLevelRetry\":false}
+	AdaptiveRoutingShrink *string `json:"AdaptiveRouting,omitempty" xml:"AdaptiveRouting,omitempty"`
+	// The list of default address pool IDs.
+	//
+	// example:
+	//
+	// [3663464047454144,3663468184021312]
+	DefaultPoolsShrink *string `json:"DefaultPools,omitempty" xml:"DefaultPools,omitempty"`
+	// The detailed description of the load balancer, which facilitates management and identification.
+	//
+	// example:
+	//
+	// Load Balancer Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether the load balancing instance is enabled.
+	// Specifies whether the load balancer is enabled. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -62,13 +70,13 @@ type UpdateLoadBalancerShrinkRequest struct {
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.
+	// The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.
 	//
 	// example:
 	//
 	// 96228666776****
 	FallbackPool *int64 `json:"FallbackPool,omitempty" xml:"FallbackPool,omitempty"`
-	// The load balancing instance ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancing instance ID.
+	// The load balancer ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancer ID.
 	//
 	// This parameter is required.
 	//
@@ -76,11 +84,15 @@ type UpdateLoadBalancerShrinkRequest struct {
 	//
 	// 95913670174****
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The monitor configuration for health checks.
+	// The monitor configuration, which is used for health checks.
 	MonitorShrink *string `json:"Monitor,omitempty" xml:"Monitor,omitempty"`
-	// The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.
+	// The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.
+	//
+	// example:
+	//
+	// {\"PoolWeights\":{},\"DefaultWeight\":50}
 	RandomSteeringShrink *string `json:"RandomSteering,omitempty" xml:"RandomSteering,omitempty"`
-	// The pools that correspond to the primary regions.
+	// The address pools corresponding to the primary regions.
 	//
 	// example:
 	//
@@ -102,18 +114,20 @@ type UpdateLoadBalancerShrinkRequest struct {
 	//
 	// }
 	RegionPools interface{} `json:"RegionPools,omitempty" xml:"RegionPools,omitempty"`
-	// The list of rule configurations. This list is used to define behavior overrides under specific conditions.
+	// The list of rule configurations, which is used to define behavior overrides under specific conditions.
 	//
 	// if can be null:
 	// false
 	RulesShrink *string `json:"Rules,omitempty" xml:"Rules,omitempty"`
-	// The session persistence policy. Valid values:
+	// The session persistence configuration. Valid values:
 	//
 	// - off: Disabled.
 	//
 	// - ip: Session persistence based on IP address.
 	//
 	// - cookie: Session persistence based on cookie.
+	//
+	// - http_header: Session persistence based on HTTP header.
 	//
 	// example:
 	//
@@ -127,13 +141,19 @@ type UpdateLoadBalancerShrinkRequest struct {
 	//
 	// 1159101787****
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The load balancing policy.
+	// The load balancing policy. Valid values:
+	//
+	// - geo: Geographic routing policy.
+	//
+	// - random: Weighted round-robin policy.
+	//
+	// - order: Active/standby policy.
 	//
 	// example:
 	//
 	// order
 	SteeringPolicy *string `json:"SteeringPolicy,omitempty" xml:"SteeringPolicy,omitempty"`
-	// The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.
+	// The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.
 	//
 	// example:
 	//

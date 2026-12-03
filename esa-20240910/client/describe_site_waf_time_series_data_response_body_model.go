@@ -28,15 +28,15 @@ type iDescribeSiteWafTimeSeriesDataResponseBody interface {
 type DescribeSiteWafTimeSeriesDataResponseBody struct {
 	// The returned data.
 	Data []*DescribeSiteWafTimeSeriesDataResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The end of the time range for the returned data.
+	// The end time of the data to retrieve.
 	//
-	// The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2023-04-09T16:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The data granularity. Unit: seconds.
+	// The data granularity, in seconds.
 	//
 	// example:
 	//
@@ -48,21 +48,21 @@ type DescribeSiteWafTimeSeriesDataResponseBody struct {
 	//
 	// 93652946-2687-5428-8254-533B1E6A***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sampling rate. Unit: %.
+	// The sampling rate, in percentage.
 	//
 	// example:
 	//
 	// 100
 	SamplingRate *float32 `json:"SamplingRate,omitempty" xml:"SamplingRate,omitempty"`
-	// The beginning of the time range to query.
+	// The start time of the data to retrieve.
 	//
-	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2023-04-08T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The summarized data.
+	// The queried summary data.
 	SummarizedData []*DescribeSiteWafTimeSeriesDataResponseBodySummarizedData `json:"SummarizedData,omitempty" xml:"SummarizedData,omitempty" type:"Repeated"`
 }
 
@@ -162,19 +162,19 @@ func (s *DescribeSiteWafTimeSeriesDataResponseBody) Validate() error {
 type DescribeSiteWafTimeSeriesDataResponseBodyData struct {
 	// The returned data.
 	DetailData []*DescribeSiteWafTimeSeriesDataResponseBodyDataDetailData `json:"DetailData,omitempty" xml:"DetailData,omitempty" type:"Repeated"`
-	// The query dimensions.
+	// The query dimension.
 	//
 	// example:
 	//
 	// ALL
 	DimensionName *string `json:"DimensionName,omitempty" xml:"DimensionName,omitempty"`
-	// The dimension value.
+	// The value of the query dimension.
 	//
 	// example:
 	//
 	// ALL
 	DimensionValue *string `json:"DimensionValue,omitempty" xml:"DimensionValue,omitempty"`
-	// The metric name.
+	// The value of the query metric.
 	//
 	// example:
 	//
@@ -242,7 +242,7 @@ func (s *DescribeSiteWafTimeSeriesDataResponseBodyData) Validate() error {
 type DescribeSiteWafTimeSeriesDataResponseBodyDataDetailData struct {
 	// The start time of the time slice.
 	//
-	// The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -293,19 +293,19 @@ type DescribeSiteWafTimeSeriesDataResponseBodySummarizedData struct {
 	//
 	// sum
 	AggMethod *string `json:"AggMethod,omitempty" xml:"AggMethod,omitempty"`
-	// The summarized dimension name.
+	// The queried summary dimension.
 	//
 	// example:
 	//
 	// ALL
 	DimensionName *string `json:"DimensionName,omitempty" xml:"DimensionName,omitempty"`
-	// The summarized dimension value.
+	// The value of the queried summary dimension.
 	//
 	// example:
 	//
 	// ALL
 	DimensionValue *string `json:"DimensionValue,omitempty" xml:"DimensionValue,omitempty"`
-	// The summarized metric name.
+	// The value of the queried summary metric.
 	//
 	// example:
 	//

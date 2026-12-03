@@ -20,7 +20,7 @@ type iDeleteRoutineEnvironmentVariablesRequest interface {
 type DeleteRoutineEnvironmentVariablesRequest struct {
 	// The environment name. Valid values:
 	//
-	// - `staging`: the staging environment.
+	// - `staging`: the test environment.
 	//
 	// - `production`: the production environment.
 	//
@@ -30,7 +30,7 @@ type DeleteRoutineEnvironmentVariablesRequest struct {
 	//
 	// production
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
-	// The keys of the environment variables to delete.
+	// The list of environment variable keys to delete.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DeleteRoutineEnvironmentVariablesRequest struct {
 	//
 	// ["LOG_LEVEL"]
 	EnvironmentVariableKeys []*string `json:"EnvironmentVariableKeys,omitempty" xml:"EnvironmentVariableKeys,omitempty" type:"Repeated"`
-	// The name of the routine.
+	// The name of the routine function.
 	//
 	// This parameter is required.
 	//

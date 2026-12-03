@@ -42,13 +42,13 @@ type iCreateRoutineBuildConfigurationShrinkRequest interface {
 }
 
 type CreateRoutineBuildConfigurationShrinkRequest struct {
-	// The static resource directory.
+	// The static asset directory.
 	//
 	// example:
 	//
 	// /root/user
 	AssetsDirectory *string `json:"AssetsDirectory,omitempty" xml:"AssetsDirectory,omitempty"`
-	// The branches that trigger a build. Set this parameter to 	- for all branches. To specify multiple branches, separate branch names with commas.
+	// The branches that trigger a build. Specify an asterisk (*) to include all branches, or separate multiple specific branch names with commas.
 	//
 	// example:
 	//
@@ -61,8 +61,12 @@ type CreateRoutineBuildConfigurationShrinkRequest struct {
 	// npm run build
 	BuildCommand *string `json:"BuildCommand,omitempty" xml:"BuildCommand,omitempty"`
 	// The environment variables.
+	//
+	// example:
+	//
+	// {"NODE_ENV":"development"}
 	EnvironmentVariablesShrink *string `json:"EnvironmentVariables,omitempty" xml:"EnvironmentVariables,omitempty"`
-	// The Git account ID.
+	// The ID of the Git account.
 	//
 	// example:
 	//
@@ -74,7 +78,7 @@ type CreateRoutineBuildConfigurationShrinkRequest struct {
 	//
 	// github
 	GitPlatform *string `json:"GitPlatform,omitempty" xml:"GitPlatform,omitempty"`
-	// The install command.
+	// The installation command.
 	//
 	// example:
 	//
@@ -82,15 +86,15 @@ type CreateRoutineBuildConfigurationShrinkRequest struct {
 	InstallCommand *string `json:"InstallCommand,omitempty" xml:"InstallCommand,omitempty"`
 	// Specifies whether the repository is private. Valid values:
 	//
-	// - true: The repository is private.
+	// - true: Yes.
 	//
-	// - false: The repository is not private.
+	// - false: No.
 	//
 	// example:
 	//
 	// false
 	IsPrivate *bool `json:"IsPrivate,omitempty" xml:"IsPrivate,omitempty"`
-	// The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, `12.x`.
+	// The Node.js version. Valid values: `22.x`, `20.x`, `18.x`, `16.x`, `14.x`, and `12.x`.
 	//
 	// This parameter is required.
 	//
@@ -98,13 +102,13 @@ type CreateRoutineBuildConfigurationShrinkRequest struct {
 	//
 	// 22.x
 	NodeVersion *string `json:"NodeVersion,omitempty" xml:"NodeVersion,omitempty"`
-	// The production branch name.
+	// The name of the production branch.
 	//
 	// example:
 	//
 	// main
 	ProductionBranch *string `json:"ProductionBranch,omitempty" xml:"ProductionBranch,omitempty"`
-	// The repository name.
+	// The name of the repository.
 	//
 	// example:
 	//
@@ -116,13 +120,13 @@ type CreateRoutineBuildConfigurationShrinkRequest struct {
 	//
 	// /root/admin
 	RootDirectory *string `json:"RootDirectory,omitempty" xml:"RootDirectory,omitempty"`
-	// The ER entry file path.
+	// The path to the Edge Routine entry file.
 	//
 	// example:
 	//
 	// /home
 	RoutineEntry *string `json:"RoutineEntry,omitempty" xml:"RoutineEntry,omitempty"`
-	// The ER name.
+	// The name of the Edge Routine.
 	//
 	// This parameter is required.
 	//
@@ -130,7 +134,7 @@ type CreateRoutineBuildConfigurationShrinkRequest struct {
 	//
 	// rwa-test
 	RoutineName *string `json:"RoutineName,omitempty" xml:"RoutineName,omitempty"`
-	// The build template name.
+	// The name of the build template.
 	//
 	// example:
 	//

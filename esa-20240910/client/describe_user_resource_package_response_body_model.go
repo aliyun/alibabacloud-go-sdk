@@ -125,27 +125,27 @@ type DescribeUserResourcePackageResponseBodyResourcePackageInfos struct {
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
 	// The current remaining capacity of the instance.
 	//
-	// - Unit for traffic plans: Byte.
+	// - Unit for data transfer plans: bytes.
 	//
-	// - Unit for request plans: count.
+	// - Unit for request plans: requests.
 	//
 	// example:
 	//
 	// 53661095687
 	CurrCapacity *string `json:"CurrCapacity,omitempty" xml:"CurrCapacity,omitempty"`
-	// The base unit of the current remaining capacity of the instance.
+	// The unit of the current remaining capacity of the instance.
 	//
 	// example:
 	//
 	// Byte
 	CurrCapacityBaseUnit *string `json:"CurrCapacityBaseUnit,omitempty" xml:"CurrCapacityBaseUnit,omitempty"`
-	// The display unit of the current remaining capacity of the instance.
+	// The unit of the current displayed remaining capacity of the instance.
 	//
 	// example:
 	//
 	// GB
 	CurrCapacityShowUnit *string `json:"CurrCapacityShowUnit,omitempty" xml:"CurrCapacityShowUnit,omitempty"`
-	// The display value of the current remaining capacity of the instance.
+	// The current displayed remaining capacity of the instance.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type DescribeUserResourcePackageResponseBodyResourcePackageInfos struct {
 	//
 	// Data Transfer Plan in Asia Pacific 1
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The expiration time in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
+	// The expiration time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -165,27 +165,27 @@ type DescribeUserResourcePackageResponseBodyResourcePackageInfos struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The total capacity of the resource plan.
 	//
-	// - Unit for traffic plans: Byte.
+	// - Unit for data transfer plans: bytes.
 	//
-	// - Unit for request plans: count.
+	// - Unit for request plans: requests.
 	//
 	// example:
 	//
 	// 107374182400
 	InitCapacity *string `json:"InitCapacity,omitempty" xml:"InitCapacity,omitempty"`
-	// The base unit of the total capacity of the resource plan.
+	// The unit of the total capacity of the resource plan.
 	//
 	// example:
 	//
 	// Byte
 	InitCapacityBaseUnit *string `json:"InitCapacityBaseUnit,omitempty" xml:"InitCapacityBaseUnit,omitempty"`
-	// The display unit of the total capacity of the resource plan.
+	// The unit of the displayed total capacity of the resource plan.
 	//
 	// example:
 	//
 	// GB
 	InitCapacityShowUnit *string `json:"InitCapacityShowUnit,omitempty" xml:"InitCapacityShowUnit,omitempty"`
-	// The display value of the total capacity of the resource plan.
+	// The displayed total capacity of the resource plan.
 	//
 	// example:
 	//
@@ -215,7 +215,7 @@ type DescribeUserResourcePackageResponseBodyResourcePackageInfos struct {
 	//
 	// valid
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//

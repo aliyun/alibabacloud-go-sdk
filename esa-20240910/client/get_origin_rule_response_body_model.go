@@ -226,7 +226,7 @@ type GetOriginRuleResponseBody struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configuration. Valid values:
 	//

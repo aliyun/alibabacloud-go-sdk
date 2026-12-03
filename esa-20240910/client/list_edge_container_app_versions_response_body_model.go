@@ -303,7 +303,7 @@ type ListEdgeContainerAppVersionsResponseBodyVersionsContainers struct {
 	//
 	// example:
 	//
-	// openresty -g \\"daemon off;\\"
+	// openresty -g \"daemon off;\"
 	Command *string `json:"Command,omitempty" xml:"Command,omitempty"`
 	// The container environment variables.
 	//
@@ -481,7 +481,7 @@ type ListEdgeContainerAppVersionsResponseBodyVersionsContainersProbeContent stru
 	//
 	// example:
 	//
-	// {\\"Content-Type\\":\\"application/json\\"}
+	// {\"Content-Type\":\"application/json\"}
 	HttpHeaders *string `json:"HttpHeaders,omitempty" xml:"HttpHeaders,omitempty"`
 	// The initial delay time of the container probe. Unit: seconds. For example, 5 indicates that this parameter is set to five seconds.
 	//

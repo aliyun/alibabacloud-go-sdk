@@ -16,7 +16,7 @@ type iModifyInstanceFeaturesRequest interface {
 }
 
 type ModifyInstanceFeaturesRequest struct {
-	// The plan instance ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
+	// Instance ID of the plan instance. You can obtain instance ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ModifyInstanceFeaturesRequest struct {
 	//
 	// esa-site-b6ga97vfo64g
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The list of site feature configurations.
+	// The list of site features.
 	//
 	// This parameter is required.
 	SiteFeatures []*ModifyInstanceFeaturesRequestSiteFeatures `json:"SiteFeatures,omitempty" xml:"SiteFeatures,omitempty" type:"Repeated"`
@@ -70,13 +70,15 @@ func (s *ModifyInstanceFeaturesRequest) Validate() error {
 }
 
 type ModifyInstanceFeaturesRequestSiteFeatures struct {
-	// The site feature configurations to modify.
+	// The site features to modify.
 	//
 	// example:
 	//
 	// network_optimization|smart_routing,loadbalance
 	Features *string `json:"Features,omitempty" xml:"Features,omitempty"`
-	// The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
+	// The ID of the site. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	//
+	// > You must specify SiteId when you call this operation. If you do not specify SiteId, the operation returns a 404 SiteNotFound error.
 	//
 	// example:
 	//

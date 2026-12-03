@@ -62,7 +62,7 @@ func (s *BatchCreateRecordsResponseBody) Validate() error {
 }
 
 type BatchCreateRecordsResponseBodyRecordResultList struct {
-	// The list of failed records.
+	// The list of records that failed to be created. If the validation of the tunnel route origin server fails, the Description element returns VpcTunnel.FeatureNotEnabled, Record.TunnelRouteNotFound, Record.TunnelRouteStatusInvalid, or Record.TunnelRouteRegionUnmapped.
 	Failed []*BatchCreateRecordsResponseBodyRecordResultListFailed `json:"Failed,omitempty" xml:"Failed,omitempty" type:"Repeated"`
 	// The list of successful records.
 	Success []*BatchCreateRecordsResponseBodyRecordResultListSuccess `json:"Success,omitempty" xml:"Success,omitempty" type:"Repeated"`
@@ -134,7 +134,7 @@ func (s *BatchCreateRecordsResponseBodyRecordResultList) Validate() error {
 type BatchCreateRecordsResponseBodyRecordResultListFailed struct {
 	// The business scenario for record acceleration. Valid values:
 	//
-	// - **image_video**: images and videos.
+	// - **image_video**: videos and images.
 	//
 	// - **api**: API operations.
 	//
@@ -170,9 +170,9 @@ type BatchCreateRecordsResponseBodyRecordResultListFailed struct {
 	HttpsPorts *string `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty"`
 	// Specifies whether proxy acceleration is enabled for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: Proxy acceleration is enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: Proxy acceleration is disabled.
 	//
 	// example:
 	//
@@ -184,13 +184,13 @@ type BatchCreateRecordsResponseBodyRecordResultListFailed struct {
 	//
 	// 1234567890123
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The record name.
+	// The name of the record.
 	//
 	// example:
 	//
 	// a.example.com
 	RecordName *string `json:"RecordName,omitempty" xml:"RecordName,omitempty"`
-	// The DNS record type, such as **A/AAAA**, **CNAME**, or **TXT**.
+	// The DNS record type, such as **A/AAAA, CNAME, or TXT**.
 	//
 	// example:
 	//
@@ -207,6 +207,8 @@ type BatchCreateRecordsResponseBodyRecordResultListFailed struct {
 	// - **OP**: Source IPAM pool origin server.
 	//
 	// - **Domain**: Common domain name origin server.
+	//
+	// - **tunnel_route**: Tunnel routing origin server.
 	//
 	// example:
 	//
@@ -355,7 +357,7 @@ type BatchCreateRecordsResponseBodyRecordResultListFailedData struct {
 	//
 	// abcdef1234567890
 	Fingerprint *string `json:"Fingerprint,omitempty" xml:"Fingerprint,omitempty"`
-	// The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.
+	// The flag of the record. It indicates the priority and processing method, and applies to CAA records.
 	//
 	// example:
 	//
@@ -367,19 +369,19 @@ type BatchCreateRecordsResponseBodyRecordResultListFailedData struct {
 	//
 	// 0
 	KeyTag *int32 `json:"KeyTag,omitempty" xml:"KeyTag,omitempty"`
-	// The algorithm policy used by the record to match or verify the certificate. Valid values: **0*	- to **255**. This parameter applies to SMIMEA and TLSA records.
+	// The algorithm policy used by the record to match or verify certificates. Valid values: **0*	- to **255**. This parameter applies to SMIMEA and TLSA records.
 	//
 	// example:
 	//
 	// 0
 	MatchingType *int32 `json:"MatchingType,omitempty" xml:"MatchingType,omitempty"`
-	// The port number of the record. This parameter is associated with SRV records and applies only to SRV records.
+	// The port number of the record, which is associated with SRV records. This parameter applies only to SRV records.
 	//
 	// example:
 	//
 	// 0
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The priority of the record. Valid values: **0*	- to **65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
+	// The priority of the record. Valid values: **0 to 65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
 	//
 	// example:
 	//
@@ -391,13 +393,19 @@ type BatchCreateRecordsResponseBodyRecordResultListFailedData struct {
 	//
 	// 0
 	Selector *int32 `json:"Selector,omitempty" xml:"Selector,omitempty"`
-	// The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.
+	// The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.
 	//
 	// example:
 	//
 	// issue
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The certificate type for CERT records or the public key type for SSHFP records.
+	// The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567891
+	TunnelRouteId *int64 `json:"TunnelRouteId,omitempty" xml:"TunnelRouteId,omitempty"`
+	// The certificate type for a CERT record or the public key type for an SSHFP record.
 	//
 	// example:
 	//
@@ -409,21 +417,21 @@ type BatchCreateRecordsResponseBodyRecordResultListFailedData struct {
 	//
 	// 0
 	Usage *int32 `json:"Usage,omitempty" xml:"Usage,omitempty"`
-	// The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:
+	// The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:
 	//
-	// - **A/AAAA**: The target IP address. Separate multiple IP addresses with half-width commas (,). At least one IPv4 address is required.
+	// - **A/AAAA**: The target IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
 	//
 	// - **CNAME**: The target domain name.
 	//
 	// - **NS**: The name server of the specified domain name.
 	//
-	// - **MX**: The valid domain name of the target mail server.
+	// - **MX**: The domain name of the valid target mail server.
 	//
 	// - **TXT**: The valid text character string.
 	//
-	// - **CAA**: The valid domain name of the certificate issuing authority.
+	// - **CAA**: The domain name of the valid certificate issuing authority.
 	//
-	// - **SRV**: The valid domain name of the target host.
+	// - **SRV**: The domain name of the valid target host.
 	//
 	// - **URI**: The valid URI string.
 	//
@@ -431,6 +439,12 @@ type BatchCreateRecordsResponseBodyRecordResultListFailedData struct {
 	//
 	// example.com
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+	// The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567890
+	VpcTunnelId *int64 `json:"VpcTunnelId,omitempty" xml:"VpcTunnelId,omitempty"`
 	// The weight of the record. This parameter applies to SRV and URI records.
 	//
 	// example:
@@ -487,6 +501,10 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) GetTag() *str
 	return s.Tag
 }
 
+func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) GetTunnelRouteId() *int64 {
+	return s.TunnelRouteId
+}
+
 func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) GetType() *int32 {
 	return s.Type
 }
@@ -497,6 +515,10 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) GetUsage() *i
 
 func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) GetValue() *string {
 	return s.Value
+}
+
+func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) GetVpcTunnelId() *int64 {
+	return s.VpcTunnelId
 }
 
 func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) GetWeight() *int32 {
@@ -553,6 +575,11 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) SetTag(v stri
 	return s
 }
 
+func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) SetTunnelRouteId(v int64) *BatchCreateRecordsResponseBodyRecordResultListFailedData {
+	s.TunnelRouteId = &v
+	return s
+}
+
 func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) SetType(v int32) *BatchCreateRecordsResponseBodyRecordResultListFailedData {
 	s.Type = &v
 	return s
@@ -568,6 +595,11 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) SetValue(v st
 	return s
 }
 
+func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) SetVpcTunnelId(v int64) *BatchCreateRecordsResponseBodyRecordResultListFailedData {
+	s.VpcTunnelId = &v
+	return s
+}
+
 func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) SetWeight(v int32) *BatchCreateRecordsResponseBodyRecordResultListFailedData {
 	s.Weight = &v
 	return s
@@ -580,7 +612,7 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListFailedData) Validate() er
 type BatchCreateRecordsResponseBodyRecordResultListSuccess struct {
 	// The business scenario for record acceleration. Valid values:
 	//
-	// - **image_video**: images and videos.
+	// - **image_video**: videos and images.
 	//
 	// - **api**: API operations.
 	//
@@ -614,7 +646,7 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccess struct {
 	//
 	// 443,8443
 	HttpsPorts *string `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty"`
-	// Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:
+	// Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
 	//
 	// - **true**: enables proxy acceleration.
 	//
@@ -630,13 +662,13 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccess struct {
 	//
 	// 1234567890123
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The record name.
+	// The name of the record.
 	//
 	// example:
 	//
 	// www.example.com
 	RecordName *string `json:"RecordName,omitempty" xml:"RecordName,omitempty"`
-	// The DNS record type, such as **A/AAAA**, **CNAME**, or **TXT**.
+	// The DNS record type, such as **A/AAAA, CNAME, or TXT**.
 	//
 	// example:
 	//
@@ -653,6 +685,8 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccess struct {
 	// - **OP**: Source IPAM pool origin server.
 	//
 	// - **Domain**: Common domain name origin server.
+	//
+	// - **tunnel_route**: Tunnel routing origin server.
 	//
 	// example:
 	//
@@ -801,7 +835,7 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccessData struct {
 	//
 	// abcdef1234567890
 	Fingerprint *string `json:"Fingerprint,omitempty" xml:"Fingerprint,omitempty"`
-	// The flag of the record. Indicates the priority and processing method. This parameter applies to CAA records.
+	// The flag of the record. It indicates the priority and processing method, and applies to CAA records.
 	//
 	// example:
 	//
@@ -813,7 +847,7 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccessData struct {
 	//
 	// 0
 	KeyTag *int32 `json:"KeyTag,omitempty" xml:"KeyTag,omitempty"`
-	// The algorithm policy used by the record to match or verify the certificate. Valid values: **0*	- to **255**. This parameter applies to SMIMEA and TLSA records.
+	// The algorithm policy used by the record to match or verify certificates. Valid values: **0*	- to **255**. This parameter applies to SMIMEA and TLSA records.
 	//
 	// example:
 	//
@@ -825,7 +859,7 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccessData struct {
 	//
 	// 0
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The priority of the record. Valid values: **0*	- to **65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
+	// The priority of the record. Valid values: **0 to 65535**. A smaller value indicates a higher priority. This parameter applies to MX, SRV, and URI records.
 	//
 	// example:
 	//
@@ -837,13 +871,19 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccessData struct {
 	//
 	// 0
 	Selector *int32 `json:"Selector,omitempty" xml:"Selector,omitempty"`
-	// The tag of the CAA record. Indicates the specific type and purpose, such as issue, issuewild, or iodef.
+	// The tag of the CAA record, which indicates its specific type and purpose, such as issue, issuewild, or iodef.
 	//
 	// example:
 	//
 	// issue
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The certificate type for CERT records or the public key type for SSHFP records.
+	// The ID of the referenced tunnel route. This parameter is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567891
+	TunnelRouteId *int64 `json:"TunnelRouteId,omitempty" xml:"TunnelRouteId,omitempty"`
+	// The certificate type for a CERT record or the public key type for an SSHFP record.
 	//
 	// example:
 	//
@@ -855,21 +895,21 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccessData struct {
 	//
 	// 0
 	Usage *int32 `json:"Usage,omitempty" xml:"Usage,omitempty"`
-	// The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It indicates different meanings in different record types:
+	// The record value or partial content. This parameter is included in A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI records. It has different meanings in different record types:
 	//
-	// - **A/AAAA**: The IP address. Separate multiple IP addresses with commas (,). At least one IPv4 address is required.
+	// - **A/AAAA**: The IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
 	//
 	// - **CNAME**: The target domain name.
 	//
 	// - **NS**: The name server of the specified domain name.
 	//
-	// - **MX**: The valid domain name of the target mail server.
+	// - **MX**: The domain name of the valid target mail server.
 	//
 	// - **TXT**: The valid text character string.
 	//
-	// - **CAA**: The valid domain name of the certificate issuing authority.
+	// - **CAA**: The domain name of the valid certificate issuing authority.
 	//
-	// - **SRV**: The valid domain name of the target host.
+	// - **SRV**: The domain name of the valid target host.
 	//
 	// - **URI**: The valid URI string.
 	//
@@ -877,6 +917,12 @@ type BatchCreateRecordsResponseBodyRecordResultListSuccessData struct {
 	//
 	// example.com
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+	// The ID of the parent VPC tunnel for the referenced tunnel route. This parameter is populated by the server and returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567890
+	VpcTunnelId *int64 `json:"VpcTunnelId,omitempty" xml:"VpcTunnelId,omitempty"`
 	// The weight of the record. Valid values: **0*	- to **65535**. This parameter applies to SRV and URI records.
 	//
 	// example:
@@ -933,6 +979,10 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) GetTag() *st
 	return s.Tag
 }
 
+func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) GetTunnelRouteId() *int64 {
+	return s.TunnelRouteId
+}
+
 func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) GetType() *int32 {
 	return s.Type
 }
@@ -943,6 +993,10 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) GetUsage() *
 
 func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) GetValue() *string {
 	return s.Value
+}
+
+func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) GetVpcTunnelId() *int64 {
+	return s.VpcTunnelId
 }
 
 func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) GetWeight() *int32 {
@@ -999,6 +1053,11 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) SetTag(v str
 	return s
 }
 
+func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) SetTunnelRouteId(v int64) *BatchCreateRecordsResponseBodyRecordResultListSuccessData {
+	s.TunnelRouteId = &v
+	return s
+}
+
 func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) SetType(v int32) *BatchCreateRecordsResponseBodyRecordResultListSuccessData {
 	s.Type = &v
 	return s
@@ -1011,6 +1070,11 @@ func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) SetUsage(v i
 
 func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) SetValue(v string) *BatchCreateRecordsResponseBodyRecordResultListSuccessData {
 	s.Value = &v
+	return s
+}
+
+func (s *BatchCreateRecordsResponseBodyRecordResultListSuccessData) SetVpcTunnelId(v int64) *BatchCreateRecordsResponseBodyRecordResultListSuccessData {
+	s.VpcTunnelId = &v
 	return s
 }
 

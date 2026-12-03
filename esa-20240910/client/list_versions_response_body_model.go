@@ -22,7 +22,7 @@ type ListVersionsResponseBody struct {
 	//
 	// 7EBEC214-805D-5FE9-AEED-258FE0F8850F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of versions for the site.
+	// The list of site versions.
 	SiteVersionList []*ListVersionsResponseBodySiteVersionList `json:"SiteVersionList,omitempty" xml:"SiteVersionList,omitempty" type:"Repeated"`
 }
 
@@ -66,7 +66,7 @@ func (s *ListVersionsResponseBody) Validate() error {
 }
 
 type ListVersionsResponseBodySiteVersionList struct {
-	// The creation time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.
+	// The creation time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListVersionsResponseBodySiteVersionList struct {
 	//
 	// Site A uses multiple environments
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of environments for the site version. No environment is configured, or one or more environments are configured, such as the default environment and Environment 2.
+	// The list of environments for the site version. The list can be empty or contain one or more environments, such as the default environment and Environment 2.
 	EnvironmentNameList []*string `json:"EnvironmentNameList,omitempty" xml:"EnvironmentNameList,omitempty" type:"Repeated"`
 	// The parent version of the site version.
 	//
@@ -110,7 +110,7 @@ type ListVersionsResponseBodySiteVersionList struct {
 	//
 	// online
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The update time. The time follows the ISO 8601 standard and includes a time zone offset. Example: 2024-06-15T17:41:27+08:00.
+	// The update time in ISO 8601 format, including the time zone offset. Example: 2024-06-15T17:41:27+08:00.
 	//
 	// example:
 	//

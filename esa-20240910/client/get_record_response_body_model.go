@@ -88,11 +88,11 @@ type GetRecordResponseBodyRecordModel struct {
 	//
 	// 2023-03-10T13:30:39Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether a custom port is enabled for the record. Valid values:
+	// Specifies whether a custom port is enabled for the record. Valid values:
 	//
-	// - **on**: Enabled.
+	// - on: Enabled.
 	//
-	// - **off**: Disabled.
+	// - off: Disabled.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetRecordResponseBodyRecordModel struct {
 	//
 	// 443,2053,2083,2087,2096,8443
 	HttpsPorts *string `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty"`
-	// Indicates whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
+	// Specifies whether proxy acceleration is enabled for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
 	//
 	// - **true**: Proxy acceleration is enabled.
 	//
@@ -142,13 +142,13 @@ type GetRecordResponseBodyRecordModel struct {
 	//
 	// a.example.com.cnamezone.com
 	RecordCname *string `json:"RecordCname,omitempty" xml:"RecordCname,omitempty"`
-	// The ID of the record.
+	// The record ID.
 	//
 	// example:
 	//
 	// 1234567890123
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The name of the record.
+	// The record name.
 	//
 	// example:
 	//
@@ -156,17 +156,19 @@ type GetRecordResponseBodyRecordModel struct {
 	RecordName *string `json:"RecordName,omitempty" xml:"RecordName,omitempty"`
 	// The origin server type of the CNAME record. Valid values:
 	//
-	// - **OSS**: An OSS origin server.
+	// - **OSS**: OSS origin server.
 	//
-	// - **S3**: An S3 origin server.
+	// - **S3**: S3 origin server.
 	//
-	// - **LB**: A load balancing origin server.
+	// - **LB**: Load balancing origin server.
 	//
-	// - **OP**: An IPAM pool origin server.
+	// - **OP**: IPAM pool origin server.
 	//
-	// - **Domain**: A common domain name origin server.
+	// - **Domain**: Common domain name origin server.
 	//
-	// If this parameter is not specified or is left empty, the default value is **Domain**, which indicates a common domain name origin server.
+	// - **tunnel_route**: Tunnel routing origin server.
+	//
+	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
 	//
 	// example:
 	//
@@ -178,19 +180,19 @@ type GetRecordResponseBodyRecordModel struct {
 	//
 	// A/AAAA
 	RecordType *string `json:"RecordType,omitempty" xml:"RecordType,omitempty"`
-	// The ID of the site.
+	// The site ID.
 	//
 	// example:
 	//
 	// 1234567890123
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The name of the site.
+	// The site name.
 	//
 	// example:
 	//
 	// example.com
 	SiteName *string `json:"SiteName,omitempty" xml:"SiteName,omitempty"`
-	// The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
+	// The TTL of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.
 	//
 	// example:
 	//
@@ -398,7 +400,7 @@ func (s *GetRecordResponseBodyRecordModel) Validate() error {
 }
 
 type GetRecordResponseBodyRecordModelAuthConf struct {
-	// The AccessKey of the account to which the origin server belongs.
+	// The AccessKey of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.
 	//
 	// example:
 	//
@@ -424,7 +426,7 @@ type GetRecordResponseBodyRecordModelAuthConf struct {
 	//
 	// us-east-1
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The AccessKey of the account to which the origin server belongs.
+	// The secret key of the account to which the origin server belongs. You must configure this parameter when the origin server type is OSS or S3 and the origin server authentication type is private.
 	//
 	// example:
 	//
@@ -436,7 +438,7 @@ type GetRecordResponseBodyRecordModelAuthConf struct {
 	//
 	// - **v4**
 	//
-	// If this parameter is not specified, the default value is **v4**.
+	// If this parameter is not specified, the default value is v4.
 	//
 	// example:
 	//
@@ -514,6 +516,12 @@ type GetRecordResponseBodyRecordModelData struct {
 	//
 	// dGVzdGFkYWxrcw==
 	Certificate *string `json:"Certificate,omitempty" xml:"Certificate,omitempty"`
+	// The identifier of the cloud resource referenced by the tunnel route, such as the instance ID, bucket name, IP address, or domain name. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// i-bp1xxxxxxxx
+	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
 	// The public key fingerprint of the record.
 	//
 	// example:
@@ -566,8 +574,14 @@ type GetRecordResponseBodyRecordModelData struct {
 	//
 	// example:
 	//
-	// {\\"test\\": \\"test val1\\"}
+	// {"test":"test val1"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
+	// The ID of the referenced tunnel route. This field is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567891
+	TunnelRouteId *int64 `json:"TunnelRouteId,omitempty" xml:"TunnelRouteId,omitempty"`
 	// The certificate type for a CERT record, or the public key type for an SSHFP record.
 	//
 	// example:
@@ -580,28 +594,34 @@ type GetRecordResponseBodyRecordModelData struct {
 	//
 	// 0
 	Usage *int32 `json:"Usage,omitempty" xml:"Usage,omitempty"`
-	// The record value or partial content. This field indicates different meanings for different record types:
+	// The record value or partial content. This field has different meanings for different record types:
 	//
-	// - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with commas (,). At least one IPv4 address is required.
+	// - **A/AAAA**: The destination IP address. If multiple IP addresses are specified, separate them with the comma character (,). At least one IPv4 address is required.
 	//
 	// - **CNAME**: The destination domain name.
 	//
 	// - **NS**: The name server of the domain name.
 	//
-	// - **MX**: The domain name of the destination mail server.
+	// - **MX**: The domain name of a valid destination mail server.
 	//
-	// - **TXT**: The text string.
+	// - **TXT**: A valid text character string.
 	//
-	// - **CAA**: The domain name of the certification authority (CA).
+	// - **CAA**: The domain name of a valid certification authority that issues certificates.
 	//
-	// - **SRV**: The domain name of the destination host.
+	// - **SRV**: The domain name of a valid destination host.
 	//
-	// - **URI**: The URI string.
+	// - **URI**: A valid URI character string.
 	//
 	// example:
 	//
 	// example.com
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+	// The ID of the parent VPC tunnel of the referenced tunnel route. This field is populated by the server and is returned only for records whose origin server type is tunnel_route.
+	//
+	// example:
+	//
+	// 1234567890
+	VpcTunnelId *int64 `json:"VpcTunnelId,omitempty" xml:"VpcTunnelId,omitempty"`
 	// The weight of the record. Valid values: **0*	- to **65535**.
 	//
 	// example:
@@ -624,6 +644,10 @@ func (s *GetRecordResponseBodyRecordModelData) GetAlgorithm() *int32 {
 
 func (s *GetRecordResponseBodyRecordModelData) GetCertificate() *string {
 	return s.Certificate
+}
+
+func (s *GetRecordResponseBodyRecordModelData) GetEndpoint() *string {
+	return s.Endpoint
 }
 
 func (s *GetRecordResponseBodyRecordModelData) GetFingerprint() *string {
@@ -662,6 +686,10 @@ func (s *GetRecordResponseBodyRecordModelData) GetTags() map[string]interface{} 
 	return s.Tags
 }
 
+func (s *GetRecordResponseBodyRecordModelData) GetTunnelRouteId() *int64 {
+	return s.TunnelRouteId
+}
+
 func (s *GetRecordResponseBodyRecordModelData) GetType() *int32 {
 	return s.Type
 }
@@ -672,6 +700,10 @@ func (s *GetRecordResponseBodyRecordModelData) GetUsage() *int32 {
 
 func (s *GetRecordResponseBodyRecordModelData) GetValue() *string {
 	return s.Value
+}
+
+func (s *GetRecordResponseBodyRecordModelData) GetVpcTunnelId() *int64 {
+	return s.VpcTunnelId
 }
 
 func (s *GetRecordResponseBodyRecordModelData) GetWeight() *int32 {
@@ -685,6 +717,11 @@ func (s *GetRecordResponseBodyRecordModelData) SetAlgorithm(v int32) *GetRecordR
 
 func (s *GetRecordResponseBodyRecordModelData) SetCertificate(v string) *GetRecordResponseBodyRecordModelData {
 	s.Certificate = &v
+	return s
+}
+
+func (s *GetRecordResponseBodyRecordModelData) SetEndpoint(v string) *GetRecordResponseBodyRecordModelData {
+	s.Endpoint = &v
 	return s
 }
 
@@ -733,6 +770,11 @@ func (s *GetRecordResponseBodyRecordModelData) SetTags(v map[string]interface{})
 	return s
 }
 
+func (s *GetRecordResponseBodyRecordModelData) SetTunnelRouteId(v int64) *GetRecordResponseBodyRecordModelData {
+	s.TunnelRouteId = &v
+	return s
+}
+
 func (s *GetRecordResponseBodyRecordModelData) SetType(v int32) *GetRecordResponseBodyRecordModelData {
 	s.Type = &v
 	return s
@@ -745,6 +787,11 @@ func (s *GetRecordResponseBodyRecordModelData) SetUsage(v int32) *GetRecordRespo
 
 func (s *GetRecordResponseBodyRecordModelData) SetValue(v string) *GetRecordResponseBodyRecordModelData {
 	s.Value = &v
+	return s
+}
+
+func (s *GetRecordResponseBodyRecordModelData) SetVpcTunnelId(v int64) *GetRecordResponseBodyRecordModelData {
+	s.VpcTunnelId = &v
 	return s
 }
 

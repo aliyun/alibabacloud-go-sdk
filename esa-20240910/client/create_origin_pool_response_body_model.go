@@ -16,7 +16,7 @@ type iCreateOriginPoolResponseBody interface {
 }
 
 type CreateOriginPoolResponseBody struct {
-	// The origin pool ID.
+	// The ID of the newly created origin pool.
 	//
 	// example:
 	//

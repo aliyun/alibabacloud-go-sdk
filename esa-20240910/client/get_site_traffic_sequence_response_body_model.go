@@ -66,15 +66,15 @@ func (s *GetSiteTrafficSequenceResponseBody) Validate() error {
 }
 
 type GetSiteTrafficSequenceResponseBodyTrafficSequences struct {
-	// The list of site features associated with the traffic sequence.
+	// The list of site features corresponding to the traffic sequence.
 	FunctionList []*GetSiteTrafficSequenceResponseBodyTrafficSequencesFunctionList `json:"FunctionList,omitempty" xml:"FunctionList,omitempty" type:"Repeated"`
-	// The order of the current sequence in the entire traffic sequence.
+	// The order of the current sequence among all traffic sequences.
 	//
 	// example:
 	//
 	// 1
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The traffic sequence routing.
+	// The route of the traffic sequence.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetSiteTrafficSequenceResponseBodyTrafficSequences struct {
 	//
 	// ddos
 	SequenceCode *string `json:"SequenceCode,omitempty" xml:"SequenceCode,omitempty"`
-	// The sequence name.
+	// The name of the sequence.
 	//
 	// example:
 	//
@@ -161,24 +161,24 @@ func (s *GetSiteTrafficSequenceResponseBodyTrafficSequences) Validate() error {
 }
 
 type GetSiteTrafficSequenceResponseBodyTrafficSequencesFunctionList struct {
-	// The list of configurations for the site feature associated with the traffic sequence.
+	// The list of configurations for the site feature corresponding to the traffic sequence.
 	//
 	// This parameter is required.
 	//
 	// if can be null:
 	// true
 	Configs []*GetSiteTrafficSequenceResponseBodyTrafficSequencesFunctionListConfigs `json:"Configs,omitempty" xml:"Configs,omitempty" type:"Repeated"`
-	// The feature name.
+	// The name of the feature.
 	//
 	// example:
 	//
 	// redirect_rules
 	FunctionName *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
-	// Indicates whether the site has a corresponding configuration. Valid values:
+	// Specifies whether the site has the corresponding configuration. Valid values:
 	//
-	// - true: The site has a corresponding configuration.
+	// - true: The site has the corresponding configuration.
 	//
-	// - false: The site does not have a corresponding configuration.
+	// - false: The site does not have the corresponding configuration.
 	//
 	// example:
 	//
@@ -243,9 +243,9 @@ type GetSiteTrafficSequenceResponseBodyTrafficSequencesFunctionListConfigs struc
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// The configuration type. Valid values:
 	//
-	// - global: global configuration.
+	// - global: global configuration
 	//
-	// - rule: rule configuration.
+	// - rule: rule configuration
 	//
 	// example:
 	//

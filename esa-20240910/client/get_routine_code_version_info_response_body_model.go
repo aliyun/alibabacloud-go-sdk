@@ -30,7 +30,7 @@ type iGetRoutineCodeVersionInfoResponseBody interface {
 }
 
 type GetRoutineCodeVersionInfoResponseBody struct {
-	// The build ID of the code.
+	// The ID of the code build.
 	//
 	// example:
 	//
@@ -50,25 +50,25 @@ type GetRoutineCodeVersionInfoResponseBody struct {
 	CodeVersion *string `json:"CodeVersion,omitempty" xml:"CodeVersion,omitempty"`
 	// The list of configuration items for the code version.
 	ConfOptions *GetRoutineCodeVersionInfoResponseBodyConfOptions `json:"ConfOptions,omitempty" xml:"ConfOptions,omitempty" type:"Struct"`
-	// The time when the code version was created. The time follows the RFC 3339 standard in the UTC time zone.
+	// The creation time of the code version. The time follows the RFC 3339 standard and is displayed in UTC.
 	//
 	// example:
 	//
 	// 2025-08-04T01:54:19Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The extra information of the code version. The value is in JSON string format.
+	// The additional information about the code version. The value is a JSON string.
 	//
 	// example:
 	//
 	// {}
 	ExtraInfo *string `json:"ExtraInfo,omitempty" xml:"ExtraInfo,omitempty"`
-	// Indicates whether the code version contains Assets files.
+	// Indicates whether the code version contains asset files.
 	//
 	// example:
 	//
 	// true
 	HasAssets *bool `json:"HasAssets,omitempty" xml:"HasAssets,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

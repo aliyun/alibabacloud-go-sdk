@@ -38,7 +38,7 @@ type DescribeUserResourcePackageRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Default value: 20.
+	// The number of entries to return on each page. Default value: 20.
 	//
 	// example:
 	//
@@ -47,21 +47,21 @@ type DescribeUserResourcePackageRequest struct {
 	SecurityToken *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
 	// The sorting field. Valid values:
 	//
-	// - startTime: the effective period of the instance.
+	// - startTime: the effective period of the instance
 	//
-	// - endTime: the expiration time of the instance.
+	// - endTime: the expiration time of the instance
 	//
-	// - StartTime: the effective period of the instance.
+	// - StartTime: the effective period of the instance
 	//
-	// - EndTime: the expiration time of the instance.
+	// - EndTime: the expiration time of the instance
 	//
-	// - default: no sorting field.
+	// - default: no sorting field
 	//
 	// example:
 	//
 	// startTime
 	SortField *string `json:"SortField,omitempty" xml:"SortField,omitempty"`
-	// The sorting rule. Default value: desc. Valid values:
+	// The sorting collation. Default value: desc. Valid values:
 	//
 	// - asc
 	//

@@ -44,7 +44,7 @@ type CreateNetworkOptimizationRequest struct {
 	//
 	// on
 	Grpc *string `json:"Grpc,omitempty" xml:"Grpc,omitempty"`
-	// Specifies whether to enable HTTP/2 back-to-origin. Default value: off. Valid values:
+	// Specifies whether to enable HTTP/2 back-to-origin routing. Default value: off. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -54,17 +54,17 @@ type CreateNetworkOptimizationRequest struct {
 	//
 	// on
 	Http2Origin *string `json:"Http2Origin,omitempty" xml:"Http2Origin,omitempty"`
-	// The content of the rule. It uses a conditional expression to match user requests. You do not need to specify this parameter when you add a global configuration. Two scenarios are supported:
+	// The content of the rule, which uses a conditional expression to match user requests. You do not need to set this parameter when you add a global configuration. Two scenarios are supported:
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
-	// - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
+	// - Match specified requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
-	// Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:
+	// Specifies whether to enable the rule. You do not need to set this parameter when you add a global configuration. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -74,7 +74,9 @@ type CreateNetworkOptimizationRequest struct {
 	//
 	// on
 	RuleEnable *string `json:"RuleEnable,omitempty" xml:"RuleEnable,omitempty"`
-	// The name of the rule. You do not need to specify this parameter when you add a global configuration.
+	// The name of the rule. You do not need to set this parameter when you add a global configuration.
+	//
+	// > When you create a rule configuration, you must provide the RuleName, Rule, and RuleEnable parameters at the same time. When you create a global configuration, you do not need to provide these three parameters.
 	//
 	// example:
 	//
@@ -86,7 +88,7 @@ type CreateNetworkOptimizationRequest struct {
 	//
 	// 1
 	Sequence *int32 `json:"Sequence,omitempty" xml:"Sequence,omitempty"`
-	// The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+	// The ID of the site. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
 	//
 	// This parameter is required.
 	//

@@ -24,9 +24,9 @@ type iDescribeSiteWafTopDataResponseBody interface {
 type DescribeSiteWafTopDataResponseBody struct {
 	// The returned data.
 	Data []*DescribeSiteWafTopDataResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The end of the time range for the returned data.
+	// The end time of the retrieved data.
 	//
-	// The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC+0.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -38,15 +38,15 @@ type DescribeSiteWafTopDataResponseBody struct {
 	//
 	// 64041D4F-B615-5DEB-AC94-F01EE433****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The sampling rate. Unit: %.
+	// The sampling rate, in percentage.
 	//
 	// example:
 	//
 	// 100
 	SamplingRate *float32 `json:"SamplingRate,omitempty" xml:"SamplingRate,omitempty"`
-	// The beginning of the time range to query.
+	// The start time of the data to retrieve.
 	//
-	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type DescribeSiteWafTopDataResponseBodyData struct {
 	//
 	// ALL
 	DimensionName *string `json:"DimensionName,omitempty" xml:"DimensionName,omitempty"`
-	// The query metric value.
+	// The name of the query metric.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ func (s *DescribeSiteWafTopDataResponseBodyData) Validate() error {
 }
 
 type DescribeSiteWafTopDataResponseBodyDataDetailData struct {
-	// The query dimension value.
+	// The value of the query dimension.
 	//
 	// example:
 	//

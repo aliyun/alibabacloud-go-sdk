@@ -16,7 +16,7 @@ type iDescribeCacheReservePriceResponseBody interface {
 }
 
 type DescribeCacheReservePriceResponseBody struct {
-	// The price information.
+	// The pricing information.
 	PriceModel *DescribeCacheReservePriceResponseBodyPriceModel `json:"PriceModel,omitempty" xml:"PriceModel,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -64,17 +64,17 @@ func (s *DescribeCacheReservePriceResponseBody) Validate() error {
 type DescribeCacheReservePriceResponseBodyPriceModel struct {
 	// The currency. Valid values:
 	//
-	// - JPY: Japanese Yen.
+	// - JPY: Japanese yen
 	//
-	// - USD: US Dollar.
+	// - USD: US dollar
 	//
-	// - CNY: Chinese Yuan.
+	// - CNY: Chinese yuan
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The discount amount of the order.
+	// The order discount amount.
 	//
 	// example:
 	//
@@ -87,7 +87,7 @@ type DescribeCacheReservePriceResponseBodyPriceModel struct {
 	// 1
 	Price *float32                                             `json:"Price,omitempty" xml:"Price,omitempty"`
 	Rule  *DescribeCacheReservePriceResponseBodyPriceModelRule `json:"Rule,omitempty" xml:"Rule,omitempty" type:"Struct"`
-	// The original order price. Original order price = actual transaction price + discount amount.
+	// The original order price, which equals the actual transaction price plus the discount amount.
 	//
 	// example:
 	//

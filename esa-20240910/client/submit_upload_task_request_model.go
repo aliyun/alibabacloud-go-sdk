@@ -18,11 +18,11 @@ type iSubmitUploadTaskRequest interface {
 }
 
 type SubmitUploadTaskRequest struct {
-	// Specifies whether to purge resources in the corresponding directory when the back-to-origin content is inconsistent with the origin server resources. Default value: false. This parameter is valid only for purge tasks.
+	// Specifies whether to refresh the resources in the corresponding directory when the back-to-origin content is inconsistent with the origin server resources. Default value: false. This parameter is valid only for refresh tasks. Valid values:
 	//
-	// - **true**: Purges all resources in the corresponding directory.
+	// - **true**: Refreshes all resources in the corresponding directory.
 	//
-	// - **false**: Purges only the changed resources in the corresponding directory.
+	// - **false**: Refreshes only the changed resources in the corresponding directory.
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
 	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
 	//
@@ -30,7 +30,7 @@ type SubmitUploadTaskRequest struct {
 	//
 	// 123456789****
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The file upload task ID, which is generated when you call the [UploadTask](~~UploadTask~~) operation.
+	// The file upload task ID. This ID is generated when you call the [UploadFile](~~UploadFile~~) operation.
 	//
 	// example:
 	//

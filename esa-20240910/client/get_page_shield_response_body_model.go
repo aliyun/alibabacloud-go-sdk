@@ -20,7 +20,7 @@ type iGetPageShieldResponseBody interface {
 }
 
 type GetPageShieldResponseBody struct {
-	// The switch status. Valid values:
+	// Indicates whether the feature is enabled. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -42,7 +42,7 @@ type GetPageShieldResponseBody struct {
 	//
 	// F32C57AA-7BF8-49AE-A2CC-9F42390F5A19
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The version number of the site. For sites with version management enabled, you can use this parameter to specify the site version on which the configuration takes effect. The default value is 0.
+	// The version number of the site. For a site with version management enabled, you can use this parameter to specify the site version to which the configuration applies. Default value: 0.
 	//
 	// example:
 	//

@@ -52,7 +52,7 @@ type UpdateSliderCaptchaPageRequest struct {
 	//
 	// example
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of bound site IDs.
+	// The IDs of the bound sites.
 	SiteIds []*int64 `json:"SiteIds,omitempty" xml:"SiteIds,omitempty" type:"Repeated"`
 }
 
@@ -191,7 +191,7 @@ type UpdateSliderCaptchaPageRequestConfigsEn struct {
 	//
 	// true
 	ShowRequestId *bool `json:"ShowRequestId,omitempty" xml:"ShowRequestId,omitempty"`
-	// The color of the slider.
+	// The slider color.
 	//
 	// This parameter is required.
 	//
@@ -274,7 +274,7 @@ type UpdateSliderCaptchaPageRequestConfigsZh struct {
 	//
 	// false
 	ShowRequestId *bool `json:"ShowRequestId,omitempty" xml:"ShowRequestId,omitempty"`
-	// The color of the slider.
+	// The slider color.
 	//
 	// This parameter is required.
 	//

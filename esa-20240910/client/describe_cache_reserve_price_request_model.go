@@ -18,23 +18,23 @@ type iDescribeCacheReservePriceRequest interface {
 }
 
 type DescribeCacheReservePriceRequest struct {
-	// The cache reserve region.
+	// The cache reservation region. Valid values:
 	//
 	// - HK: Hong Kong (China)
 	//
-	// - CN: the Chinese mainland.
+	// - CN: the Chinese mainland
 	//
 	// example:
 	//
 	// HK
 	CrRegion *string `json:"CrRegion,omitempty" xml:"CrRegion,omitempty"`
-	// The purchase period. Unit: months.
+	// The subscription period. Unit: months.
 	//
 	// example:
 	//
 	// 2
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The cache reserve specification. Unit: GB.
+	// The cache reservation capacity. Unit: GB.
 	//
 	// example:
 	//

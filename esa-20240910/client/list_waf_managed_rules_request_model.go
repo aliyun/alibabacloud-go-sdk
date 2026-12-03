@@ -36,15 +36,15 @@ type ListWafManagedRulesRequest struct {
 	//
 	// - SQL injection
 	//
-	// - Cross-site scripting (XSS)
+	// - cross-site scripting (XSS)
 	//
-	// - Code execute
+	// - code execute
 	//
 	// - CRLF
 	//
-	// - Local file inclusion (LFI)
+	// - local file inclusion (LFI)
 	//
-	// - Remote file inclusion (RFI)
+	// - remote file inclusion (RFI)
 	//
 	// - webshell
 	//
@@ -66,13 +66,13 @@ type ListWafManagedRulesRequest struct {
 	//
 	// 10000001
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The WAF instance ID.
+	// The ID of the WAF instance.
 	//
 	// example:
 	//
 	// esa-site-awmmx25y2igw
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language type. The response is returned in the specified language. Valid values:
+	// The language type. The response is returned in this language. Valid values:
 	//
 	// - **en**: English.
 	//
@@ -82,7 +82,9 @@ type ListWafManagedRulesRequest struct {
 	//
 	// zh
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The managed rule set configuration in JSON string format. This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. If ProtectionLevel is set to -1 (custom mode), you must specify the status and action for each rule in the ManagedRules array.
+	// The configuration of the managed rule set, in JSON string format.
+	//
+	// This parameter includes the AttackType, ProtectionLevel, Action, and ManagedRules sub-fields. When ProtectionLevel is set to -1 (custom mode), you must specify the status and action of each rule by using the ManagedRules array.
 	ManagedRuleset *ListWafManagedRulesRequestManagedRuleset `json:"ManagedRuleset,omitempty" xml:"ManagedRuleset,omitempty" type:"Struct"`
 	// The page number.
 	//
@@ -90,25 +92,27 @@ type ListWafManagedRulesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The currently saved protection level, which represents the existing configuration status in the database. Valid values:
+	// The currently saved protection level, which represents the existing configuration state in the database.
 	//
-	// - -1: custom mode.
+	// Valid values:
 	//
-	// - 1: loose.
+	// - -1: Custom mode.
 	//
-	// - 2: medium.
+	// - 1: Loose.
 	//
-	// - 3: strict.
+	// - 2: Medium.
 	//
-	// - 4: super strict.
+	// - 3: Strict.
 	//
-	// Difference from ManagedRuleset.ProtectionLevel: This field indicates the currently effective configuration, whereas ManagedRuleset.ProtectionLevel indicates the target value passed in the request.
+	// - 4: Super strict.
+	//
+	// Difference from ManagedRuleset.ProtectionLevel: This field represents the currently effective configuration, whereas ManagedRuleset.ProtectionLevel represents the target value passed in the request.
 	//
 	// example:
 	//
@@ -118,9 +122,11 @@ type ListWafManagedRulesRequest struct {
 	//
 	// example:
 	//
-	// {\\"Status\\":\\"\\",\\"ProtectionLevels\\":[2,1],\\"Action\\":\\"\\",\\"IdNameLike\\":\\"\\"}
+	// {"Status":"on"}
 	QueryArgs *ListWafManagedRulesRequestQueryArgs `json:"QueryArgs,omitempty" xml:"QueryArgs,omitempty" type:"Struct"`
 	// The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	//
+	// > You must specify SiteId when you call this operation. If you do not specify this parameter, the operation returns a 400 InvalidParameter error.
 	//
 	// example:
 	//
@@ -241,33 +247,41 @@ func (s *ListWafManagedRulesRequest) Validate() error {
 }
 
 type ListWafManagedRulesRequestManagedRuleset struct {
-	// The unified action to take when ProtectionLevel is greater than 0. This parameter cannot be empty when ProtectionLevel is greater than 0. Common valid values include monitor, deny, js, and captcha. The actual valid values depend on the instance quota.
+	// The unified action to take when ProtectionLevel is greater than 0. This parameter cannot be empty in this case.
+	//
+	// Common valid values include monitor, deny, js, and captcha. The actual valid values depend on the instance quota.
 	//
 	// example:
 	//
 	// monitor
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The attack type encoding. The value cannot be 0. Example values: 11 (SQL injection), 12 (cross-site scripting), 13 (code execute), 14 (CRLF), 15 (local file inclusion (LFI)), 16 (remote file inclusion (RFI)), 17 (WebShell), 22 (command injection), 26 (server-side request forgery), 27 (path traversal), 28 (protocol violation), and 31 (scanner behavior).
+	// The attack type encoding. The value cannot be 0.
+	//
+	// Example values: 11 (SQL injection), 12 (XSS), 13 (code execute), 14 (CRLF), 15 (local file inclusion (LFI)), 16 (remote file inclusion (RFI)), 17 (WebShell), 22 (command injection), 26 (SSRF), 27 (path traversal), 28 (protocol violation), and 31 (scanner behavior).
 	//
 	// example:
 	//
 	// 11
 	AttackType *int32 `json:"AttackType,omitempty" xml:"AttackType,omitempty"`
-	// The list of rule configurations in custom mode. This parameter is used only when ProtectionLevel is set to -1. Each element includes Id, Status, and Action, which are used to specify the enabled status and action for each managed rule.
+	// The list of rule configurations in custom mode. This parameter is used only when ProtectionLevel is set to -1.
+	//
+	// Each element includes Id, Status, and Action, which are used to specify the enabled status and action of each managed rule.
 	ManagedRules []*ListWafManagedRulesRequestManagedRulesetManagedRules `json:"ManagedRules,omitempty" xml:"ManagedRules,omitempty" type:"Repeated"`
-	// The protection level of the rule set. Valid values:
+	// The protection level within the rule set.
 	//
-	// - -1: custom mode. Specify rules one by one by using ManagedRules.
+	// Valid values:
 	//
-	// - 1: loose.
+	// - -1: Custom mode. Specify rules one by one by using ManagedRules.
 	//
-	// - 2: medium.
+	// - 1: Loose.
 	//
-	// - 3: strict.
+	// - 2: Medium.
 	//
-	// - 4: super strict.
+	// - 3: Strict.
 	//
-	// If the value is -1, ManagedRules cannot be empty. If the value is greater than 0, Action cannot be empty.
+	// - 4: Super strict.
+	//
+	// When the value is -1, ManagedRules cannot be empty. When the value is greater than 0, Action cannot be empty.
 	//
 	// example:
 	//
@@ -333,7 +347,9 @@ func (s *ListWafManagedRulesRequestManagedRuleset) Validate() error {
 }
 
 type ListWafManagedRulesRequestManagedRulesetManagedRules struct {
-	// The action to take for a single rule. This parameter takes effect only in custom mode (ProtectionLevel = -1). Common valid values include monitor, deny, js, and captcha. The actual valid values depend on the instance quota.
+	// The action to take for a single rule. This parameter takes effect only in custom mode (ProtectionLevel = -1).
+	//
+	// Common valid values include monitor, deny, js, and captcha. The actual valid values depend on the instance quota.
 	//
 	// example:
 	//
@@ -345,11 +361,13 @@ type ListWafManagedRulesRequestManagedRulesetManagedRules struct {
 	//
 	// 20611349
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The enabled status of the rule. Valid values:
+	// The enabled status of the rule.
 	//
-	// - on: enabled.
+	// Valid values:
 	//
-	// - off: disabled.
+	// - on: Enabled.
+	//
+	// - off: Disabled.
 	//
 	// example:
 	//
@@ -403,7 +421,7 @@ type ListWafManagedRulesRequestQueryArgs struct {
 	//
 	// deny
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The keyword for fuzzy query of the rule ID or rule name.
+	// The rule ID or rule name for a fuzzy query.
 	//
 	// example:
 	//

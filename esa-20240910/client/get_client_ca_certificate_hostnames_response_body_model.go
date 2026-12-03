@@ -24,7 +24,7 @@ type iGetClientCaCertificateHostnamesResponseBody interface {
 type GetClientCaCertificateHostnamesResponseBody struct {
 	// The domain names.
 	Hostnames []*string `json:"Hostnames,omitempty" xml:"Hostnames,omitempty" type:"Repeated"`
-	// The client CA certificate ID.
+	// The ID of the client CA certificate.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type GetClientCaCertificateHostnamesResponseBody struct {
 	//
 	// 3558df77-8a7a-4060-a900-2d7949403836
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+	// The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
 	//
 	// example:
 	//
 	// 1234567890123
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The site name.
+	// The name of the site.
 	//
 	// example:
 	//

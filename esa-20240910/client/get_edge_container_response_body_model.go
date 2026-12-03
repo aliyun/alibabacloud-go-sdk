@@ -20,13 +20,13 @@ type iGetEdgeContainerResponseBody interface {
 }
 
 type GetEdgeContainerResponseBody struct {
-	// The billing mode.
+	// The billing method.
 	//
 	// example:
 	//
 	// container_95
 	BillingMode *string `json:"BillingMode,omitempty" xml:"BillingMode,omitempty"`
-	// The plan instance ID.
+	// The ID of the plan instance.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetEdgeContainerResponseBody struct {
 	//
 	// 9BEB8659-9CDE-5F2C-83E9-50F55277E844
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The plan instance status.
+	// The instance status.
 	//
 	// example:
 	//

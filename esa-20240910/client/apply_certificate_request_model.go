@@ -42,13 +42,7 @@ type ApplyCertificateRequest struct {
 	//
 	// 1234567890123
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The certificate type. Valid values:
-	//
-	// - lets_encrypt: Let\\"s Encrypt certificate
-	//
-	// - digicert_single: DigiCert single-domain certificate
-	//
-	// - digicert_wildcard: DigiCert wildcard certificate
+	// The certificate type. Valid values: lets_encrypt: Let\"s Encrypt certificate. digicert_single: DigiCert single-domain certificate. digicert_wildcard: DigiCert wildcard certificate.
 	//
 	// example:
 	//

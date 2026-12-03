@@ -130,7 +130,7 @@ type CreateCacheRuleRequest struct {
 	CacheReserveEligibility *string `json:"CacheReserveEligibility,omitempty" xml:"CacheReserveEligibility,omitempty"`
 	// Specifies the cookies to check for presence when generating a cache key. If a specified cookie is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple cookies, separate their names with spaces. The cookie names can contain the following characters:
 	//
-	// - Symbols: ! # $ % & \\" \\	- + - . ^ _ | \\~
+	// - Symbols: ! # $ % & \" \	- + - . ^ _ | \~
 	//
 	// - Digits: 0-9
 	//
@@ -142,7 +142,7 @@ type CreateCacheRuleRequest struct {
 	CheckPresenceCookie *string `json:"CheckPresenceCookie,omitempty" xml:"CheckPresenceCookie,omitempty"`
 	// Specifies the headers to check for presence when generating a cache key. If a specified header is present in the request, its name (case-insensitive) is included in the cache key. To specify multiple headers, separate their names with spaces. The header names can contain the following characters:
 	//
-	// - Symbols: ! # $ % & \\" \\	- + - . ^ _ | \\~
+	// - Symbols: ! # $ % & \" \	- + - . ^ _ | \~
 	//
 	// - Digits: 0-9
 	//
@@ -188,7 +188,7 @@ type CreateCacheRuleRequest struct {
 	EdgeStatusCodeCacheTtl *string `json:"EdgeStatusCodeCacheTtl,omitempty" xml:"EdgeStatusCodeCacheTtl,omitempty"`
 	// The cookies to include in the cache key. Both the cookie names (case-insensitive) and their values are included. Separate multiple cookie names with spaces. The cookie names can contain the following characters:
 	//
-	// - Symbols: ! # $ % & \\" \\	- + - . ^ _ | \\~
+	// - Symbols: ! # $ % & \" \	- + - . ^ _ | \~
 	//
 	// - Digits: 0-9
 	//
@@ -200,7 +200,7 @@ type CreateCacheRuleRequest struct {
 	IncludeCookie *string `json:"IncludeCookie,omitempty" xml:"IncludeCookie,omitempty"`
 	// The headers to include in the cache key. Both the header names (case-insensitive) and their values are included. Separate multiple header names with spaces. The header names can contain the following characters:
 	//
-	// - Symbols: ! # $ % & \\" \\	- + - . ^ _ | \\~
+	// - Symbols: ! # $ % & \" \	- + - . ^ _ | \~
 	//
 	// - Digits: 0-9
 	//
@@ -260,7 +260,7 @@ type CreateCacheRuleRequest struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. This parameter is not required for a global configuration. Valid values:
 	//
@@ -328,7 +328,7 @@ type CreateCacheRuleRequest struct {
 	//
 	// on
 	UserDeviceType *string `json:"UserDeviceType,omitempty" xml:"UserDeviceType,omitempty"`
-	// Specifies whether to include the client\\"s geographic location in the cache key. Valid values:
+	// Specifies whether to include the client\"s geographic location in the cache key. Valid values:
 	//
 	// - `on`: Includes the geographic location.
 	//
@@ -338,7 +338,7 @@ type CreateCacheRuleRequest struct {
 	//
 	// on
 	UserGeo *string `json:"UserGeo,omitempty" xml:"UserGeo,omitempty"`
-	// Specifies whether to include the client\\"s language in the cache key. Valid values:
+	// Specifies whether to include the client\"s language in the cache key. Valid values:
 	//
 	// - `on`: Includes the language.
 	//

@@ -24,9 +24,9 @@ type UpdateVersionDescRequest struct {
 	//
 	// example:
 	//
-	// 更新版本。
+	// Update version
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+	// The ID of the site. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
 	//
 	// This parameter is required.
 	//

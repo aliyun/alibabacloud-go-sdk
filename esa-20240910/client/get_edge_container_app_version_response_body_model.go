@@ -68,15 +68,15 @@ type GetEdgeContainerAppVersionResponseBodyVersion struct {
 	//
 	// app-88068867578379****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The list of images to be deployed for this version.
+	// The list of images to be deployed for the version.
 	Containers []*GetEdgeContainerAppVersionResponseBodyVersionContainers `json:"Containers,omitempty" xml:"Containers,omitempty" type:"Repeated"`
-	// The creation time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-07-01T09:32:33Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The last publish time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The last release time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type GetEdgeContainerAppVersionResponseBodyVersion struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The publish time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The release time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -102,17 +102,17 @@ type GetEdgeContainerAppVersionResponseBodyVersion struct {
 	Remarks *string `json:"Remarks,omitempty" xml:"Remarks,omitempty"`
 	// The status of the current version. Valid values:
 	//
-	// - **created**: Created.
+	// - **created**: The version is created.
 	//
-	// - **failed**: Creation failed.
+	// - **failed**: The version fails to be created.
 	//
-	// - **creating**: Being created.
+	// - **creating**: The version is being created.
 	//
 	// example:
 	//
 	// created
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The last modification time of the version. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The last modification time of the version. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -240,7 +240,7 @@ func (s *GetEdgeContainerAppVersionResponseBodyVersion) Validate() error {
 type GetEdgeContainerAppVersionResponseBodyVersionContainers struct {
 	// The ACR image information.
 	ACRImageInfo *GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo `json:"ACRImageInfo,omitempty" xml:"ACRImageInfo,omitempty" type:"Struct"`
-	// The startup arguments.
+	// The startup parameters.
 	//
 	// example:
 	//
@@ -264,7 +264,7 @@ type GetEdgeContainerAppVersionResponseBodyVersionContainers struct {
 	//
 	// nginx:1.14.0
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// Indicates whether the image is an ACR image.
+	// Specifies whether the image is an ACR image.
 	//
 	// example:
 	//
@@ -302,11 +302,11 @@ type GetEdgeContainerAppVersionResponseBodyVersionContainers struct {
 	//
 	// 1C2G
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
-	// The container storage specifications.
+	// The storage specifications of the container.
 	//
 	// example:
 	//
-	// 0.5G, 标识存储空间，取值范围（0.5G | 10G | 20G | 30G）
+	// 0.5G, indicating the storage space. Valid values: 0.5G, 10G, 20G, and 30G
 	Storage *string `json:"Storage,omitempty" xml:"Storage,omitempty"`
 }
 
@@ -450,19 +450,19 @@ func (s *GetEdgeContainerAppVersionResponseBodyVersionContainers) Validate() err
 }
 
 type GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo struct {
-	// The ACR image domain name.
+	// The domain name of the ACR image.
 	//
 	// example:
 	//
 	// *.mooc.seewo.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The ACR site instance ID.
+	// The instance ID of the ACR site.
 	//
 	// example:
 	//
 	// xcdn-9ak2thl14z5s
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Indicates whether the image is an enterprise-level image.
+	// Specifies whether the image is an enterprise-level image.
 	//
 	// example:
 	//
@@ -474,7 +474,7 @@ type GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo struct 
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The image repository ID.
+	// The ID of the image repository.
 	//
 	// example:
 	//
@@ -498,7 +498,7 @@ type GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo struct 
 	//
 	// test-healthy-100-soa-1710987653
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The ACR image tag URL.
+	// The URL of the ACR image tag.
 	//
 	// example:
 	//
@@ -600,7 +600,7 @@ func (s *GetEdgeContainerAppVersionResponseBodyVersionContainersACRImageInfo) Va
 }
 
 type GetEdgeContainerAppVersionResponseBodyVersionContainersProbeContent struct {
-	// The probe execution command.
+	// The command to run the probe.
 	//
 	// example:
 	//
@@ -622,7 +622,7 @@ type GetEdgeContainerAppVersionResponseBodyVersionContainersProbeContent struct 
 	//
 	// example:
 	//
-	// [{\\"Content-Type\\":\\"application/json
+	// [{\"Content-Type\":\"application/json
 	HttpHeaders *string `json:"HttpHeaders,omitempty" xml:"HttpHeaders,omitempty"`
 	// The initial delay time for the container probe. Unit: seconds. For example, 5 indicates an initial delay of 5 seconds.
 	//
@@ -660,7 +660,7 @@ type GetEdgeContainerAppVersionResponseBodyVersionContainersProbeContent struct 
 	//
 	// 1
 	SuccessThreshold *int32 `json:"SuccessThreshold,omitempty" xml:"SuccessThreshold,omitempty"`
-	// The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout of 5 seconds.
+	// The timeout period for the container health check. Unit: seconds. For example, 5 indicates a timeout period of 5 seconds.
 	//
 	// example:
 	//

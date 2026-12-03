@@ -68,7 +68,7 @@ type CreateRewriteUrlRuleRequest struct {
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
-	// - Match specified requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\").
+	// - Match specified requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\").
 	//
 	// example:
 	//

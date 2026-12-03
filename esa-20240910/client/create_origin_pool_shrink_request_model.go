@@ -20,11 +20,11 @@ type iCreateOriginPoolShrinkRequest interface {
 }
 
 type CreateOriginPoolShrinkRequest struct {
-	// Specifies whether the origin pool is enabled.
+	// Specifies whether the origin pool is enabled. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type CreateOriginPoolShrinkRequest struct {
 	//
 	// pool1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of origins to add to the origin pool. Use an array to specify multiple origins.
+	// The origin servers added to the origin pool. Specify multiple origin servers as an array.
 	OriginsShrink *string `json:"Origins,omitempty" xml:"Origins,omitempty"`
-	// The site ID. To obtain this ID, call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	// The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the site ID.
 	//
 	// This parameter is required.
 	//

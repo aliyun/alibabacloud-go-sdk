@@ -88,7 +88,7 @@ type GetRewriteUrlRuleResponseBody struct {
 	//
 	// - Match all incoming requests: Set the value to true
 	//
-	// - Match specific requests: Set the value to a custom expression, e.g., (http.host eq \\"video.example.com\\")
+	// - Match specific requests: Set the value to a custom expression, e.g., (http.host eq \"video.example.com\")
 	//
 	// example:
 	//

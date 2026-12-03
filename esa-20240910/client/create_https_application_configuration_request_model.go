@@ -180,7 +180,7 @@ type CreateHttpsApplicationConfigurationRequest struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. This parameter is optional when adding a Global Configuration. Valid values:
 	//
@@ -212,7 +212,7 @@ type CreateHttpsApplicationConfigurationRequest struct {
 	//
 	// 123456****
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The Site\\"s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.
+	// The Site\"s configuration Version. For Sites with version management enabled, this parameter specifies the Version to which the configuration applies. The default is 0.
 	//
 	// example:
 	//

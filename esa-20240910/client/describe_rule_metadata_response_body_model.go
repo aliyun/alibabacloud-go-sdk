@@ -72,7 +72,7 @@ type DescribeRuleMetadataResponseBodyDatas struct {
 	//
 	// example:
 	//
-	// 中国
+	// China
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 	// The value.
 	//
@@ -135,7 +135,7 @@ type DescribeRuleMetadataResponseBodyDatasChildren struct {
 	//
 	// example:
 	//
-	// 北京市
+	// Beijing
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 	// The value.
 	//

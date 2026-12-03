@@ -43,18 +43,10 @@ type iCreateLoadBalancerRequest interface {
 
 type CreateLoadBalancerRequest struct {
 	// The back-to-origin configuration across origin address pools.
-	//
-	// example:
-	//
-	// true
 	AdaptiveRouting *CreateLoadBalancerRequestAdaptiveRouting `json:"AdaptiveRouting,omitempty" xml:"AdaptiveRouting,omitempty" type:"Struct"`
 	// The list of default address pools.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 123
 	DefaultPools []*int64 `json:"DefaultPools,omitempty" xml:"DefaultPools,omitempty" type:"Repeated"`
 	// The detailed description of the load balancer for easy management and identification.
 	//
@@ -83,10 +75,6 @@ type CreateLoadBalancerRequest struct {
 	// The monitor configuration for health checks.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// order
 	Monitor *CreateLoadBalancerRequestMonitor `json:"Monitor,omitempty" xml:"Monitor,omitempty" type:"Struct"`
 	// The name of the load balancer. The name must pass the domain name format validation and be a subdomain of the site.
 	//
@@ -97,10 +85,6 @@ type CreateLoadBalancerRequest struct {
 	// lb.example.com
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The weighted round-robin configuration used to control the traffic distribution weights of different address pools.
-	//
-	// example:
-	//
-	// 123
 	RandomSteering *CreateLoadBalancerRequestRandomSteering `json:"RandomSteering,omitempty" xml:"RandomSteering,omitempty" type:"Struct"`
 	// The address pools corresponding to primary regions.
 	//
@@ -125,26 +109,6 @@ type CreateLoadBalancerRequest struct {
 	// }
 	RegionPools interface{} `json:"RegionPools,omitempty" xml:"RegionPools,omitempty"`
 	// The rule information.
-	//
-	// example:
-	//
-	// {
-	//
-	//   "ENAM": [
-	//
-	//     12345678****
-	//
-	//   ],
-	//
-	//   "WNAM": [
-	//
-	//     23456789****,
-	//
-	//     23456789****
-	//
-	//   ]
-	//
-	// }
 	Rules []*CreateLoadBalancerRequestRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
 	// The session persistence configuration. Valid values:
 	//

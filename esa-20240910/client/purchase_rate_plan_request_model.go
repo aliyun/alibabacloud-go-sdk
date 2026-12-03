@@ -42,7 +42,7 @@ type PurchaseRatePlanRequest struct {
 	//
 	// 1
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// Specifies whether to enable automatic payment. Set this parameter to true when you directly call this operation.
+	// Specifies whether to enable automatic payment. Set this parameter to true when you directly call the operation.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type PurchaseRatePlanRequest struct {
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// Specifies whether to enable auto-renewal. Valid values:
 	//
-	// - true: Auto-renewal is enabled.
+	// - true: Enables auto-renewal.
 	//
-	// - false: Auto-renewal is disabled.
+	// - false: Disables auto-renewal.
 	//
 	// example:
 	//
@@ -66,11 +66,11 @@ type PurchaseRatePlanRequest struct {
 	Channel *string `json:"Channel,omitempty" xml:"Channel,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - PREPAY: subscription.
+	// - PREPAY: Subscription.
 	//
-	// - POSTPAY: pay-as-you-go.
+	// - POSTPAY: Pay-as-you-go.
 	//
-	// Set this parameter to PREPAY when you directly call this operation.
+	// Set this parameter to PREPAY when you directly call the operation.
 	//
 	// example:
 	//
@@ -78,11 +78,11 @@ type PurchaseRatePlanRequest struct {
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
 	// The acceleration region. Valid values:
 	//
-	// - domestic: the Chinese mainland only.
+	// - domestic: The Chinese mainland only.
 	//
-	// - global: global.
+	// - global: Global.
 	//
-	// - overseas: global (excluding the Chinese mainland).
+	// - overseas: Global, excluding the Chinese mainland.
 	//
 	// example:
 	//
@@ -94,23 +94,23 @@ type PurchaseRatePlanRequest struct {
 	//
 	// limit_speed
 	OveragePolicy *string `json:"OveragePolicy,omitempty" xml:"OveragePolicy,omitempty"`
-	// The purchase period, in months. This parameter is required when you directly call this operation.
+	// The subscription period. Unit: months. This parameter is required when you directly call the operation.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The plan code.
+	// The code of the plan.
 	//
 	// China site
 	//
 	// - Free Edition: entranceplan
 	//
-	// - Basic: basicplan
+	// - Basic Edition: basicplan
 	//
-	// - Standard: standardplan
+	// - Standard Edition: standardplan
 	//
-	// - Advanced: advancedplan
+	// - Advanced Edition: advancedplan
 	//
 	// International site
 	//
@@ -124,17 +124,17 @@ type PurchaseRatePlanRequest struct {
 	//
 	// basicplan
 	PlanCode *string `json:"PlanCode,omitempty" xml:"PlanCode,omitempty"`
-	// The plan name.
+	// The name of the plan.
 	//
 	// China site
 	//
 	// - Free Edition: entranceplan
 	//
-	// - Basic: basic
+	// - Basic Edition: basic
 	//
-	// - Standard: medium
+	// - Standard Edition: medium
 	//
-	// - Advanced: high
+	// - Advanced Edition: high
 	//
 	// International site
 	//
@@ -144,13 +144,13 @@ type PurchaseRatePlanRequest struct {
 	//
 	// - Premium: vipplan_intl
 	//
-	// Note: For Enterprise Edition plans, the plan name is provided after backend configuration.
+	// Note: For Enterprise Edition plans, the plan name must be configured in the backend and then provided to the customer.
 	//
 	// example:
 	//
 	// basic
 	PlanName *string `json:"PlanName,omitempty" xml:"PlanName,omitempty"`
-	// The site name.
+	// The name of the site.
 	//
 	// example:
 	//

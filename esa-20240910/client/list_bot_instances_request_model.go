@@ -24,7 +24,7 @@ type iListBotInstancesRequest interface {
 }
 
 type ListBotInstancesRequest struct {
-	// The instance ID. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	// The instance ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the instance ID.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListBotInstancesRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The sort field. By default, instances are sorted by creation time. Valid values:
+	// The field used for sorting. By default, instances are sorted by creation time. Valid values:
 	//
 	// - **CreateTime**: creation time.
 	//

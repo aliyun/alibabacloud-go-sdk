@@ -22,7 +22,7 @@ type DescribeCacheReservePriceGapRequest struct {
 	//
 	// esa-cr-9tuv*********
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The requested cache size. Unit: GB.
+	// The requested cache size in GB.
 	//
 	// example:
 	//

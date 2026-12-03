@@ -130,7 +130,7 @@ func (s *ListSiteFunctionsResponseBody) Validate() error {
 }
 
 type ListSiteFunctionsResponseBodyConfigs struct {
-	// The cache reserve configuration.
+	// The cache reserve.
 	CacheReserve []*ListSiteFunctionsResponseBodyConfigsCacheReserve `json:"CacheReserve,omitempty" xml:"CacheReserve,omitempty" type:"Repeated"`
 	// The cache rules.
 	CacheRules []*ListSiteFunctionsResponseBodyConfigsCacheRules `json:"CacheRules,omitempty" xml:"CacheRules,omitempty" type:"Repeated"`
@@ -146,7 +146,7 @@ type ListSiteFunctionsResponseBodyConfigs struct {
 	CustomResponseCode []*ListSiteFunctionsResponseBodyConfigsCustomResponseCode `json:"CustomResponseCode,omitempty" xml:"CustomResponseCode,omitempty" type:"Repeated"`
 	// The development mode configuration.
 	DevelopmentMode []*ListSiteFunctionsResponseBodyConfigsDevelopmentMode `json:"DevelopmentMode,omitempty" xml:"DevelopmentMode,omitempty" type:"Repeated"`
-	// The error code redirect rules.
+	// The error code redirection rules.
 	ErrorPagesRedirects []*ListSiteFunctionsResponseBodyConfigsErrorPagesRedirects `json:"ErrorPagesRedirects,omitempty" xml:"ErrorPagesRedirects,omitempty" type:"Repeated"`
 	// The HTTP incoming request header modification rules.
 	HttpIncomingRequestHeaderModificationRules []*ListSiteFunctionsResponseBodyConfigsHttpIncomingRequestHeaderModificationRules `json:"HttpIncomingRequestHeaderModificationRules,omitempty" xml:"HttpIncomingRequestHeaderModificationRules,omitempty" type:"Repeated"`
@@ -166,7 +166,7 @@ type ListSiteFunctionsResponseBodyConfigs struct {
 	Ipv6 []*ListSiteFunctionsResponseBodyConfigsIpv6 `json:"Ipv6,omitempty" xml:"Ipv6,omitempty" type:"Repeated"`
 	// The managed transforms.
 	ManagedTransforms []*ListSiteFunctionsResponseBodyConfigsManagedTransforms `json:"ManagedTransforms,omitempty" xml:"ManagedTransforms,omitempty" type:"Repeated"`
-	// The list of Markdown for Agent feature configurations.
+	// The Markdown for Agent feature configurations.
 	MarkdownForAgent []*ListSiteFunctionsResponseBodyConfigsMarkdownForAgent `json:"MarkdownForAgent,omitempty" xml:"MarkdownForAgent,omitempty" type:"Repeated"`
 	// The network optimization configuration.
 	NetworkOptimization []*ListSiteFunctionsResponseBodyConfigsNetworkOptimization `json:"NetworkOptimization,omitempty" xml:"NetworkOptimization,omitempty" type:"Repeated"`
@@ -176,14 +176,15 @@ type ListSiteFunctionsResponseBodyConfigs struct {
 	RedirectRules []*ListSiteFunctionsResponseBodyConfigsRedirectRules `json:"RedirectRules,omitempty" xml:"RedirectRules,omitempty" type:"Repeated"`
 	// The URL rewrite rules.
 	RewriteUrlRules []*ListSiteFunctionsResponseBodyConfigsRewriteUrlRules `json:"RewriteUrlRules,omitempty" xml:"RewriteUrlRules,omitempty" type:"Repeated"`
-	// The search engine (index and DPI engine) crawler bypass configuration.
+	// The search engine crawler bypass configuration.
 	SeoBypass []*ListSiteFunctionsResponseBodyConfigsSeoBypass `json:"SeoBypass,omitempty" xml:"SeoBypass,omitempty" type:"Repeated"`
-	// The site name exclusivity configuration. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.
+	// The exclusive site name configuration. After this feature is enabled, other accounts can no longer create sites or subsites with the same name as the current site.
 	SiteNameExclusive []*ListSiteFunctionsResponseBodyConfigsSiteNameExclusive `json:"SiteNameExclusive,omitempty" xml:"SiteNameExclusive,omitempty" type:"Repeated"`
-	// The site pause configuration. It temporarily pauses the proxy acceleration feature for the entire site. After this feature is enabled, all DNS records directly return record values to clients.
+	// The site pause configuration. It is used to temporarily pause the proxy acceleration feature for the entire site. After it is enabled, all DNS records directly return record values to clients.
 	SitePause []*ListSiteFunctionsResponseBodyConfigsSitePause `json:"SitePause,omitempty" xml:"SitePause,omitempty" type:"Repeated"`
-	// The tiered cache configuration.
-	TieredCache []*ListSiteFunctionsResponseBodyConfigsTieredCache `json:"TieredCache,omitempty" xml:"TieredCache,omitempty" type:"Repeated"`
+	// The tiered cache.
+	TieredCache  []*ListSiteFunctionsResponseBodyConfigsTieredCache  `json:"TieredCache,omitempty" xml:"TieredCache,omitempty" type:"Repeated"`
+	URLAuthRules []*ListSiteFunctionsResponseBodyConfigsURLAuthRules `json:"URLAuthRules,omitempty" xml:"URLAuthRules,omitempty" type:"Repeated"`
 	// The video processing configurations.
 	VideoProcessing []*ListSiteFunctionsResponseBodyConfigsVideoProcessing `json:"VideoProcessing,omitempty" xml:"VideoProcessing,omitempty" type:"Repeated"`
 }
@@ -302,6 +303,10 @@ func (s *ListSiteFunctionsResponseBodyConfigs) GetSitePause() []*ListSiteFunctio
 
 func (s *ListSiteFunctionsResponseBodyConfigs) GetTieredCache() []*ListSiteFunctionsResponseBodyConfigsTieredCache {
 	return s.TieredCache
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigs) GetURLAuthRules() []*ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	return s.URLAuthRules
 }
 
 func (s *ListSiteFunctionsResponseBodyConfigs) GetVideoProcessing() []*ListSiteFunctionsResponseBodyConfigsVideoProcessing {
@@ -440,6 +445,11 @@ func (s *ListSiteFunctionsResponseBodyConfigs) SetSitePause(v []*ListSiteFunctio
 
 func (s *ListSiteFunctionsResponseBodyConfigs) SetTieredCache(v []*ListSiteFunctionsResponseBodyConfigsTieredCache) *ListSiteFunctionsResponseBodyConfigs {
 	s.TieredCache = v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigs) SetURLAuthRules(v []*ListSiteFunctionsResponseBodyConfigsURLAuthRules) *ListSiteFunctionsResponseBodyConfigs {
+	s.URLAuthRules = v
 	return s
 }
 
@@ -692,6 +702,15 @@ func (s *ListSiteFunctionsResponseBodyConfigs) Validate() error {
 			}
 		}
 	}
+	if s.URLAuthRules != nil {
+		for _, item := range s.URLAuthRules {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.VideoProcessing != nil {
 		for _, item := range s.VideoProcessing {
 			if item != nil {
@@ -769,7 +788,7 @@ func (s *ListSiteFunctionsResponseBodyConfigsCacheReserve) Validate() error {
 }
 
 type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
-	// The additional ports on which caching is enabled. Valid values: 8880, 2052, 2082, 2086, 2095, 2053, 2083, 2087, and 2096.
+	// The specified ports on which the caching feature is enabled. Valid values: 8880, 2052, 2082, 2086, 2095, 2053, 2083, 2087, and 2096.
 	//
 	// example:
 	//
@@ -779,9 +798,9 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// - no_cache: No caching.
 	//
-	// - follow_origin: Follow the origin server cache policy.
+	// - follow_origin: Follows the origin server cache policy.
 	//
-	// - override_origin: Override the origin server cache policy.
+	// - override_origin: Overrides the origin server cache policy.
 	//
 	// example:
 	//
@@ -793,7 +812,7 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// 300
 	BrowserCacheTtl *string `json:"BrowserCacheTtl,omitempty" xml:"BrowserCacheTtl,omitempty"`
-	// Specifies the bypass cache mode. Valid values:
+	// The bypass cache mode. Valid values:
 	//
 	// - cache_all: All requests are cached.
 	//
@@ -813,7 +832,7 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// on
 	CacheDeceptionArmor *string `json:"CacheDeceptionArmor,omitempty" xml:"CacheDeceptionArmor,omitempty"`
-	// The cache reserve eligibility. This parameter controls whether user requests bypass the cache reserve node when being routed to the origin server. Valid values:
+	// The cache reserve eligibility. This parameter controls whether user requests bypass cache reserve nodes when rerouted to the origin server. Valid values:
 	//
 	// - bypass_cache_reserve: Requests bypass cache reserve.
 	//
@@ -823,13 +842,13 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// bypass_cache_reserve
 	CacheReserveEligibility *string `json:"CacheReserveEligibility,omitempty" xml:"CacheReserveEligibility,omitempty"`
-	// The cookies to check for presence when generating a cache key. If a cookie exists, its name is added to the cache key. Cookie names are case-insensitive. You can specify multiple cookie names separated by spaces.
+	// The cookie names to check for presence when generating cache keys. If a cookie exists, its name is added to the cache key. Cookie names are case-insensitive. You can specify multiple cookie names separated by spaces.
 	//
 	// example:
 	//
 	// cookiename
 	CheckPresenceCookie *string `json:"CheckPresenceCookie,omitempty" xml:"CheckPresenceCookie,omitempty"`
-	// The headers to check for presence when generating a cache key. If a header exists, its name is added to the cache key. Header names are case-insensitive. You can specify multiple header names separated by spaces.
+	// The header names to check for presence when generating cache keys. If a header exists, its name is added to the cache key. Header names are case-insensitive. You can specify multiple header names separated by spaces.
 	//
 	// example:
 	//
@@ -843,13 +862,13 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// The edge node cache mode. Valid values:
 	//
-	// - follow_origin: Follow the origin server cache policy if it exists. Otherwise, use the default cache policy.
+	// - follow_origin: Follows the origin server cache policy if it exists. Otherwise, the default cache policy is used.
 	//
 	// - no_cache: No caching.
 	//
-	// - override_origin: Override the origin server cache policy.
+	// - override_origin: Overrides the origin server cache policy.
 	//
-	// - follow_origin_bypass: Follow the origin server cache policy if it exists. Otherwise, do not cache.
+	// - follow_origin_bypass: Follows the origin server cache policy if it exists. Otherwise, no caching is performed.
 	//
 	// example:
 	//
@@ -867,25 +886,25 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// 300
 	EdgeStatusCodeCacheTtl *string `json:"EdgeStatusCodeCacheTtl,omitempty" xml:"EdgeStatusCodeCacheTtl,omitempty"`
-	// The cookies and their values to be included when generating a cache key. You can specify multiple values separated by spaces.
+	// The specified cookie names and their values to be included when generating cache keys. You can specify multiple values separated by spaces.
 	//
 	// example:
 	//
 	// cookie_exapmle
 	IncludeCookie *string `json:"IncludeCookie,omitempty" xml:"IncludeCookie,omitempty"`
-	// The headers and their values to be included when generating a cache key. You can specify multiple values separated by spaces.
+	// The specified header names and their values to be included when generating cache keys. You can specify multiple values separated by spaces.
 	//
 	// example:
 	//
 	// example
 	IncludeHeader *string `json:"IncludeHeader,omitempty" xml:"IncludeHeader,omitempty"`
-	// The cache key processing mode.
+	// The processing mode for cache keys.
 	//
 	// example:
 	//
 	// ignore
 	PostBodyCacheKey *string `json:"PostBodyCacheKey,omitempty" xml:"PostBodyCacheKey,omitempty"`
-	// The request body size limit, in KB. The value must be a number. Supported body sizes range from 1 KB to 8 KB. If this parameter is left empty, the default value of 8 KB is used.
+	// The body size limit, in KB. Valid values are 1 to 8. If this parameter is left empty, the default value 8 is used.
 	//
 	// example:
 	//
@@ -897,21 +916,21 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// on
 	PostCache *string `json:"PostCache,omitempty" xml:"PostCache,omitempty"`
-	// The query strings to be retained or excluded. You can specify multiple values separated by spaces.
+	// The query strings to be reserved or excluded. You can specify multiple values separated by spaces.
 	//
 	// example:
 	//
 	// example
 	QueryString *string `json:"QueryString,omitempty" xml:"QueryString,omitempty"`
-	// The query string processing mode when generating a cache key. Valid values:
+	// The processing mode for query strings when generating cache keys. Valid values:
 	//
-	// - ignore_all: Ignore all query strings.
+	// - ignore_all: Ignores all query strings.
 	//
-	// - exclude_query_string: Exclude specified query strings.
+	// - exclude_query_string: Excludes specified query strings.
 	//
-	// - reserve_all: Reserve all query strings. This is the default value.
+	// - reserve_all: Reserves all query strings. This is the default value.
 	//
-	// - include_query_string: Include specified query strings.
+	// - include_query_string: Includes specified query strings.
 	//
 	// example:
 	//
@@ -921,7 +940,7 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -945,7 +964,7 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// 1
 	Sequence *string `json:"Sequence,omitempty" xml:"Sequence,omitempty"`
-	// Specifies whether to serve stale content. When enabled, edge nodes can respond to user requests with stale cached files if the origin server is unavailable. Valid values:
+	// Specifies whether to serve stale cache. When enabled, edge nodes can use cached stale files to respond to user requests if the origin server is unavailable. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -965,7 +984,7 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// on
 	SortQueryStringForCache *string `json:"SortQueryStringForCache,omitempty" xml:"SortQueryStringForCache,omitempty"`
-	// Specifies whether to include the type of the client when generating a cache key. Valid values:
+	// Specifies whether to include the type of the client when generating cache keys. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -975,7 +994,7 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// on
 	UserDeviceType *string `json:"UserDeviceType,omitempty" xml:"UserDeviceType,omitempty"`
-	// Specifies whether to include the client geographic location when generating a cache key. Valid values:
+	// Specifies whether to include the client geographic location when generating cache keys. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -985,7 +1004,7 @@ type ListSiteFunctionsResponseBodyConfigsCacheRules struct {
 	//
 	// on
 	UserGeo *string `json:"UserGeo,omitempty" xml:"UserGeo,omitempty"`
-	// Specifies whether to include the client language type when generating a cache key. Valid values:
+	// Specifies whether to include the client language type when generating cache keys. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -1435,7 +1454,7 @@ type ListSiteFunctionsResponseBodyConfigsCompressionRules struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -1638,7 +1657,7 @@ type ListSiteFunctionsResponseBodyConfigsCustomResponseCode struct {
 	//
 	// 200
 	ReturnCode *string `json:"ReturnCode,omitempty" xml:"ReturnCode,omitempty"`
-	// The content of the rule, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+	// The content of the rule. A conditional expression is used to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to the following scenarios:
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
@@ -1648,7 +1667,7 @@ type ListSiteFunctionsResponseBodyConfigsCustomResponseCode struct {
 	//
 	// (http.host eq "video.example.com")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
-	// Specifies whether to enable the rule. This parameter is not required when you add a global configuration. Valid values:
+	// Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -1658,7 +1677,7 @@ type ListSiteFunctionsResponseBodyConfigsCustomResponseCode struct {
 	//
 	// on
 	RuleEnable *string `json:"RuleEnable,omitempty" xml:"RuleEnable,omitempty"`
-	// The name of the rule. This parameter is not required when you add a global configuration.
+	// The name of the rule. You do not need to specify this parameter when you add a global configuration.
 	//
 	// example:
 	//
@@ -1818,9 +1837,9 @@ type ListSiteFunctionsResponseBodyConfigsErrorPagesRedirects struct {
 	//
 	// 473117342636032
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The error code redirect configurations.
+	// The error code redirection configurations.
 	ErrorPagesRedirect []*ListSiteFunctionsResponseBodyConfigsErrorPagesRedirectsErrorPagesRedirect `json:"ErrorPagesRedirect,omitempty" xml:"ErrorPagesRedirect,omitempty" type:"Repeated"`
-	// The content of the rule, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+	// The content of the rule. A conditional expression is used to match user requests. You do not need to specify this parameter when you add a global configuration. This parameter applies to the following scenarios:
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
@@ -1830,7 +1849,7 @@ type ListSiteFunctionsResponseBodyConfigsErrorPagesRedirects struct {
 	//
 	// (http.host eq "video.example.com")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
-	// Specifies whether to enable the rule. This parameter is not required when you add a global configuration. Valid values:
+	// Specifies whether to enable the rule. You do not need to specify this parameter when you add a global configuration. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -1840,7 +1859,7 @@ type ListSiteFunctionsResponseBodyConfigsErrorPagesRedirects struct {
 	//
 	// on
 	RuleEnable *string `json:"RuleEnable,omitempty" xml:"RuleEnable,omitempty"`
-	// The name of the rule. This parameter is not required when you add a global configuration.
+	// The name of the rule. You do not need to specify this parameter when you add a global configuration.
 	//
 	// example:
 	//
@@ -1930,7 +1949,7 @@ func (s *ListSiteFunctionsResponseBodyConfigsErrorPagesRedirects) Validate() err
 }
 
 type ListSiteFunctionsResponseBodyConfigsErrorPagesRedirectsErrorPagesRedirect struct {
-	// The HTTP status code used by the edge node to respond to the client with a redirect address. Valid values:
+	// The HTTP status code used by the edge node to respond to the client with a redirect URL. Valid values:
 	//
 	// - 400
 	//
@@ -1958,7 +1977,7 @@ type ListSiteFunctionsResponseBodyConfigsErrorPagesRedirectsErrorPagesRedirect s
 	//
 	// 400
 	StatusCode *string `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// The destination URL after the redirect.
+	// The destination URL after redirection.
 	//
 	// example:
 	//
@@ -2119,11 +2138,11 @@ type ListSiteFunctionsResponseBodyConfigsHttpIncomingRequestHeaderModificationRu
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The operation type. Valid values:
 	//
-	// - add: Add.
+	// - add: Adds a header.
 	//
-	// - del: Delete.
+	// - del: Deletes a header.
 	//
-	// - modify: Modify.
+	// - modify: Modifies a header.
 	//
 	// example:
 	//
@@ -2299,11 +2318,11 @@ type ListSiteFunctionsResponseBodyConfigsHttpIncomingResponseHeaderModificationR
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The operation type. Valid values:
 	//
-	// - add: Add.
+	// - add: Adds a header.
 	//
-	// - del: Delete.
+	// - del: Deletes a header.
 	//
-	// - modify: Modify.
+	// - modify: Modifies a header.
 	//
 	// example:
 	//
@@ -2373,7 +2392,7 @@ type ListSiteFunctionsResponseBodyConfigsHttpRequestHeaderModificationRules stru
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -2483,11 +2502,11 @@ type ListSiteFunctionsResponseBodyConfigsHttpRequestHeaderModificationRulesReque
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The operation type. Valid values:
 	//
-	// - add: Add.
+	// - add: Adds a header.
 	//
-	// - del: Delete.
+	// - del: Deletes a header.
 	//
-	// - modify: Modify.
+	// - modify: Modifies a header.
 	//
 	// example:
 	//
@@ -2557,7 +2576,7 @@ type ListSiteFunctionsResponseBodyConfigsHttpResponseHeaderModificationRules str
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -2667,11 +2686,11 @@ type ListSiteFunctionsResponseBodyConfigsHttpResponseHeaderModificationRulesResp
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The operation type. Valid values:
 	//
-	// - add: Add.
+	// - add: Adds a header.
 	//
-	// - del: Delete.
+	// - del: Deletes a header.
 	//
-	// - modify: Modify.
+	// - modify: Modifies a header.
 	//
 	// example:
 	//
@@ -2831,7 +2850,7 @@ type ListSiteFunctionsResponseBodyConfigsHttpsApplicationConfiguration struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. Valid values:
 	//
@@ -3073,7 +3092,7 @@ type ListSiteFunctionsResponseBodyConfigsHttpsBasicConfiguration struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -3504,7 +3523,7 @@ type ListSiteFunctionsResponseBodyConfigsManagedTransforms struct {
 	//
 	// on
 	AddClientGeolocationHeaders *string `json:"AddClientGeolocationHeaders,omitempty" xml:"AddClientGeolocationHeaders,omitempty"`
-	// Specifies whether to add the "ali-real-client-ip" header that contains the real client IP address. Valid values:
+	// Specifies whether to add the "ali-real-client-ip" header that contains the originating IP address of the client. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -3583,19 +3602,19 @@ type ListSiteFunctionsResponseBodyConfigsMarkdownForAgent struct {
 	//
 	// 352816096987136
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// Specifies whether to enable the feature. Valid values: on (enabled) and off (disabled).
+	// Specifies whether to enable the feature. Valid values: on and off.
 	//
 	// example:
 	//
 	// on
 	Enable *string `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The content of the rule, which uses a conditional expression to match requests.
+	// The content of the rule. A conditional expression is used to match requests.
 	//
 	// example:
 	//
 	// (http.host eq "video.example.com")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
-	// Specifies whether to enable the rule. Valid values: on (enabled) and off (disabled).
+	// Specifies whether to enable the rule. Valid values: on and off.
 	//
 	// example:
 	//
@@ -3712,7 +3731,7 @@ type ListSiteFunctionsResponseBodyConfigsNetworkOptimization struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. Valid values:
 	//
@@ -3873,13 +3892,13 @@ type ListSiteFunctionsResponseBodyConfigsOriginRules struct {
 	//
 	// 352816096987136
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The DNS record rewritten for the back-to-origin request.
+	// The DNS record rewritten for back-to-origin requests.
 	//
 	// example:
 	//
 	// test.example.com
 	DnsRecord *string `json:"DnsRecord,omitempty" xml:"DnsRecord,omitempty"`
-	// The Host header carried in the back-to-origin request.
+	// The Host header in the back-to-origin request.
 	//
 	// example:
 	//
@@ -3897,7 +3916,7 @@ type ListSiteFunctionsResponseBodyConfigsOriginRules struct {
 	//
 	// 4433
 	OriginHttpsPort *string `json:"OriginHttpsPort,omitempty" xml:"OriginHttpsPort,omitempty"`
-	// Specifies whether to enable mTLS for back-to-origin requests. Valid values:
+	// Specifies whether to enable mutual TLS (mTLS) for back-to-origin requests. Valid values:
 	//
 	// - on: Enabled.
 	//
@@ -3907,7 +3926,7 @@ type ListSiteFunctionsResponseBodyConfigsOriginRules struct {
 	//
 	// on
 	OriginMtls *string `json:"OriginMtls,omitempty" xml:"OriginMtls,omitempty"`
-	// The origin read timeout, in seconds.
+	// The origin read timeout in seconds.
 	//
 	// example:
 	//
@@ -3925,7 +3944,7 @@ type ListSiteFunctionsResponseBodyConfigsOriginRules struct {
 	//
 	// http
 	OriginScheme *string `json:"OriginScheme,omitempty" xml:"OriginScheme,omitempty"`
-	// The SNI carried in the back-to-origin request.
+	// The Server Name Indication (SNI) carried in the back-to-origin request.
 	//
 	// example:
 	//
@@ -3971,7 +3990,7 @@ type ListSiteFunctionsResponseBodyConfigsOriginRules struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -4174,7 +4193,7 @@ type ListSiteFunctionsResponseBodyConfigsRedirectRules struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -4214,7 +4233,7 @@ type ListSiteFunctionsResponseBodyConfigsRedirectRules struct {
 	//
 	// 301
 	StatusCode *string `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// The target URL for the redirect.
+	// The target URL after redirection.
 	//
 	// example:
 	//
@@ -4356,7 +4375,7 @@ type ListSiteFunctionsResponseBodyConfigsRewriteUrlRules struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether the rule is enabled. Valid values:
 	//
@@ -4616,11 +4635,11 @@ type ListSiteFunctionsResponseBodyConfigsSitePause struct {
 	//
 	// 302426190190592
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// Specifies whether the proxy acceleration feature for the entire site is temporarily paused. When this feature is enabled, all DNS records directly return record values to clients. Valid values:
+	// Specifies whether to temporarily pause the proxy acceleration feature for the entire site. After this feature is enabled, all DNS records directly return record values to clients. Valid values:
 	//
-	// - true: The site acceleration is paused.
+	// - true: Site acceleration is paused.
 	//
-	// - false: The site acceleration is running normally.
+	// - false: Site acceleration is running normally.
 	//
 	// example:
 	//
@@ -4741,6 +4760,177 @@ func (s *ListSiteFunctionsResponseBodyConfigsTieredCache) Validate() error {
 	return dara.Validate(s)
 }
 
+type ListSiteFunctionsResponseBodyConfigsURLAuthRules struct {
+	// example:
+	//
+	// type_f
+	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
+	// example:
+	//
+	// example
+	BackupKey *string `json:"BackupKey,omitempty" xml:"BackupKey,omitempty"`
+	// example:
+	//
+	// 5678
+	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
+	// example:
+	//
+	// 60
+	ExpirationTime *string `json:"ExpirationTime,omitempty" xml:"ExpirationTime,omitempty"`
+	// example:
+	//
+	// example
+	MainKey *string `json:"MainKey,omitempty" xml:"MainKey,omitempty"`
+	// example:
+	//
+	// (http.host eq "video.example.com")
+	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
+	// example:
+	//
+	// on
+	RuleEnable *string `json:"RuleEnable,omitempty" xml:"RuleEnable,omitempty"`
+	// example:
+	//
+	// rule_example
+	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
+	// example:
+	//
+	// 1
+	Sequence *string `json:"Sequence,omitempty" xml:"Sequence,omitempty"`
+	// example:
+	//
+	// dec
+	TimestampFormat *string `json:"TimestampFormat,omitempty" xml:"TimestampFormat,omitempty"`
+	// example:
+	//
+	// timestamp
+	TimestampName *string `json:"TimestampName,omitempty" xml:"TimestampName,omitempty"`
+	// example:
+	//
+	// token
+	TokenName *string `json:"TokenName,omitempty" xml:"TokenName,omitempty"`
+}
+
+func (s ListSiteFunctionsResponseBodyConfigsURLAuthRules) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListSiteFunctionsResponseBodyConfigsURLAuthRules) GoString() string {
+	return s.String()
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetAuthType() *string {
+	return s.AuthType
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetBackupKey() *string {
+	return s.BackupKey
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetConfigId() *int64 {
+	return s.ConfigId
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetExpirationTime() *string {
+	return s.ExpirationTime
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetMainKey() *string {
+	return s.MainKey
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetRule() *string {
+	return s.Rule
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetRuleEnable() *string {
+	return s.RuleEnable
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetRuleName() *string {
+	return s.RuleName
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetSequence() *string {
+	return s.Sequence
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetTimestampFormat() *string {
+	return s.TimestampFormat
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetTimestampName() *string {
+	return s.TimestampName
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) GetTokenName() *string {
+	return s.TokenName
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetAuthType(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.AuthType = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetBackupKey(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.BackupKey = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetConfigId(v int64) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.ConfigId = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetExpirationTime(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.ExpirationTime = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetMainKey(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.MainKey = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetRule(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.Rule = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetRuleEnable(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.RuleEnable = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetRuleName(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.RuleName = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetSequence(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.Sequence = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetTimestampFormat(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.TimestampFormat = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetTimestampName(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.TimestampName = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) SetTokenName(v string) *ListSiteFunctionsResponseBodyConfigsURLAuthRules {
+	s.TokenName = &v
+	return s
+}
+
+func (s *ListSiteFunctionsResponseBodyConfigsURLAuthRules) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListSiteFunctionsResponseBodyConfigsVideoProcessing struct {
 	// The configuration ID.
 	//
@@ -4762,9 +4952,9 @@ type ListSiteFunctionsResponseBodyConfigsVideoProcessing struct {
 	FlvSeekStart *string `json:"FlvSeekStart,omitempty" xml:"FlvSeekStart,omitempty"`
 	// The FLV video seeking mode. Valid values:
 	//
-	// - by_byte: Seeks by byte.
+	// - by_byte: Seek by byte.
 	//
-	// - by_time: Seeks by time.
+	// - by_time: Seek by time.
 	//
 	// example:
 	//

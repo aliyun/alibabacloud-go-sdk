@@ -38,7 +38,7 @@ type GetOriginClientCertificateResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The certificate information.
 	Result *GetOriginClientCertificateResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type GetOriginClientCertificateResponseBodyResult struct {
 	//
 	// www.example.com
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The creation time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The creation time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type GetOriginClientCertificateResponseBodyResult struct {
 	//
 	// 1dc5fc9af4eead2570c70d94b416130baeb6d4429b51fd3557379588456a****
 	FingerprintSha256 *string `json:"FingerprintSha256,omitempty" xml:"FingerprintSha256,omitempty"`
-	// The list of associated domain names.
+	// The list of bound domain names.
 	Hostnames []*string `json:"Hostnames,omitempty" xml:"Hostnames,omitempty" type:"Repeated"`
 	// The certificate ID.
 	//
@@ -156,7 +156,7 @@ type GetOriginClientCertificateResponseBodyResult struct {
 	//
 	// babaabcd****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The certificate issue authority.
+	// The certificate issuer.
 	//
 	// example:
 	//
@@ -168,13 +168,13 @@ type GetOriginClientCertificateResponseBodyResult struct {
 	//
 	// yourCertName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The end time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The end time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
 	//
 	// example:
 	//
 	// 2024-03-31 02:08:00
 	NotAfter *string `json:"NotAfter,omitempty" xml:"NotAfter,omitempty"`
-	// The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The start time of the certificate validity period. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type GetOriginClientCertificateResponseBodyResult struct {
 	//
 	// RSA
 	PubkeyAlgorithm *string `json:"PubkeyAlgorithm,omitempty" xml:"PubkeyAlgorithm,omitempty"`
-	// The Subject Alternative Name (SAN) of the certificate.
+	// The subject alternative name (SAN) of the certificate.
 	//
 	// example:
 	//
@@ -216,7 +216,7 @@ type GetOriginClientCertificateResponseBodyResult struct {
 	//
 	// upload
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The update time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The update time. The time is in the YYYY-MM-DD HH:MM:SS format and in the UTC/GMT time zone.
 	//
 	// example:
 	//

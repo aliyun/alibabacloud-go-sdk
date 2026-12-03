@@ -16,7 +16,7 @@ type iUpdateBotSpecRequest interface {
 }
 
 type UpdateBotSpecRequest struct {
-	// The bot instance specifications.
+	// The specifications of the bot instance.
 	//
 	// This parameter is required.
 	//

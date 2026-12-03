@@ -188,7 +188,7 @@ type UpdateHttpsApplicationConfigurationRequest struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. This parameter is not required when you add a global configuration. Valid values:
 	//

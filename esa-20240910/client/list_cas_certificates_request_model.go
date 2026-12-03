@@ -26,13 +26,13 @@ type ListCasCertificatesRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size. Valid values: any integer from 1 to 1000.
+	// The number of entries per page. Valid values: an integer from 1 to 1000.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The certificate name for fuzzy match.
+	// The keyword used to perform a fuzzy match on certificate names.
 	//
 	// example:
 	//

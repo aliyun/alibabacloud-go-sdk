@@ -188,7 +188,7 @@ type ListVideoProcessingsResponseBodyConfigs struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. Valid values:
 	//

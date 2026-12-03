@@ -40,26 +40,31 @@ type ListPostpaidRatePlanInstancesRequest struct {
 	//
 	// true
 	CheckRemainingSiteQuota *string `json:"CheckRemainingSiteQuota,omitempty" xml:"CheckRemainingSiteQuota,omitempty"`
-	// The instance ID, which is used to precisely query a single instance.
+	// The instance ID, used to precisely query a single instance.
 	//
 	// example:
 	//
 	// sp-dps-xxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The page number for paging. The value must be greater than or equal to 1.
+	// The page number for a paged query. The value must be greater than or equal to 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size for paging. Valid values: 1 to 500.
+	// The number of entries per page for a paged query. Valid values: 1 to 500.
 	//
 	// example:
 	//
 	// 12
-	PageSize      *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The UID of the site plan owner. This parameter is not required by default and is only required when a cross-account shared site plan is used.
+	//
+	// example:
+	//
+	// 122********801267
 	ResourceOwner *int64 `json:"ResourceOwner,omitempty" xml:"ResourceOwner,omitempty"`
-	// The field by which to sort the results. Valid values:
+	// Specifies the field by which to sort the results. Valid values:
 	//
 	// - CreateTime: Sorts by creation time.
 	//
@@ -69,9 +74,9 @@ type ListPostpaidRatePlanInstancesRequest struct {
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
 	// The sort order. Valid values:
 	//
-	// - asc: Ascending order.
+	// 	- asc: Ascending order.
 	//
-	// - desc: Descending order.
+	// 	- desc: Descending order.
 	//
 	// example:
 	//
@@ -79,17 +84,17 @@ type ListPostpaidRatePlanInstancesRequest struct {
 	SortOrder *string `json:"SortOrder,omitempty" xml:"SortOrder,omitempty"`
 	// The instance status. Valid values:
 	//
-	// - online: Normal.
+	// 	- online: Normal.
 	//
-	// - overdue: Overdue payment.
+	// 	- overdue: Overdue payment.
 	//
-	// - disable: Released.
+	// 	- disable: Released.
 	//
 	// example:
 	//
 	// online
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Specifies whether the instance has the Bot Management or Anti-DDoS add-on.
+	// Specifies whether Bot or DDoS protection is added to the instance.
 	//
 	// example:
 	//

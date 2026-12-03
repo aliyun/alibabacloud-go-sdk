@@ -16,9 +16,9 @@ type iQuotaListItemsValue interface {
 }
 
 type QuotaListItemsValue struct {
-	// Indicates whether the corresponding custom list item type is enabled.
+	// The switch for the corresponding custom list item type.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The format restriction for the corresponding item type in custom lists.
+	// The format limits for the corresponding custom list item type.
 	Value *WafQuotaString `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

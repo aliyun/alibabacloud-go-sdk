@@ -24,7 +24,7 @@ type iListUserRatePlanInstancesResponseBody interface {
 }
 
 type ListUserRatePlanInstancesResponseBody struct {
-	// The plan instances that meet the conditions under the user.
+	// The plan instances that meet the query conditions under the user.
 	InstanceInfo []*ListUserRatePlanInstancesResponseBodyInstanceInfo `json:"InstanceInfo,omitempty" xml:"InstanceInfo,omitempty" type:"Repeated"`
 	// The current page number, which is the same as the PageNumber request parameter.
 	//
@@ -144,7 +144,7 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// PREPAY
 	BillingMode *string `json:"BillingMode,omitempty" xml:"BillingMode,omitempty"`
-	// If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
+	// The level of the bot protection instance. If this parameter is empty, no bot protection instance is purchased for the plan. If a value is returned, a bot protection instance is purchased for the plan. Valid values:
 	//
 	// - enterprise_bot: Web edition.
 	//
@@ -154,25 +154,25 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// enterprise_bot
 	BotInstanceLevel *string `json:"BotInstanceLevel,omitempty" xml:"BotInstanceLevel,omitempty"`
-	// The prepaid number of bot requests in the plan. Unit: 10,000 requests.
+	// The prepaid bot requests in the plan. Unit: 10,000 requests.
 	//
 	// example:
 	//
 	// 100
 	BotRequest *string `json:"BotRequest,omitempty" xml:"BotRequest,omitempty"`
-	// The acceleration regions where the site can be bound. Multiple regions are separated by commas (,). Valid values:
+	// The acceleration areas where sites can be attached to this plan instance. Multiple areas are separated by commas (,). Valid values:
 	//
-	// - **domestic**: The Chinese mainland.
+	// - **domestic**: China or the Chinese mainland.
 	//
-	// - **overseas**: Global (excluding the Chinese mainland).
+	// - **overseas**: Global (excluding China or the Chinese mainland).
 	//
-	// - **global**: Global (including the Chinese mainland).
+	// - **global**: Global (including China or the Chinese mainland).
 	//
 	// example:
 	//
 	// domestic,overseas
 	Coverages *string `json:"Coverages,omitempty" xml:"Coverages,omitempty"`
-	// The creation time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The creation time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -184,19 +184,19 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// 100
 	CrossborderTraffic *string `json:"CrossborderTraffic,omitempty" xml:"CrossborderTraffic,omitempty"`
-	// The specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
+	// The burstable protection specifications of the Anti-DDoS instance in the Chinese mainland for the plan.
 	//
 	// example:
 	//
 	// cn_300
 	DdosBurstableDomesticProtection *string `json:"DdosBurstableDomesticProtection,omitempty" xml:"DdosBurstableDomesticProtection,omitempty"`
-	// The specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
+	// The burstable protection specifications of the Anti-DDoS instance outside the Chinese mainland for the plan.
 	//
 	// example:
 	//
 	// overseas_300
 	DdosBurstableOverseasProtection *string `json:"DdosBurstableOverseasProtection,omitempty" xml:"DdosBurstableOverseasProtection,omitempty"`
-	// If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
+	// The level of the Anti-DDoS instance. If this parameter is empty, no Anti-DDoS instance is purchased for the plan. If a value is returned, an Anti-DDoS instance is purchased for the plan, and the value is `esa_ddos_instance`.
 	//
 	// example:
 	//
@@ -208,25 +208,25 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// 3
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The prepaid number of Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
+	// The prepaid Edge Routine (ER) requests in the plan. Unit: 10,000 requests.
 	//
 	// example:
 	//
 	// 100
 	EdgeRoutineRquest *string `json:"EdgeRoutineRquest,omitempty" xml:"EdgeRoutineRquest,omitempty"`
-	// The prepaid number of WAF requests in the plan. Unit: 10,000 requests.
+	// The prepaid WAF requests in the plan. Unit: 10,000 requests.
 	//
 	// example:
 	//
 	// 100
 	EdgeWafRequest *string `json:"EdgeWafRequest,omitempty" xml:"EdgeWafRequest,omitempty"`
-	// The expiration time of the plan instance. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The expiration time of the plan instance. The time is displayed in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2026-04-19T11:15:20Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The instance ID of the plan.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -244,6 +244,8 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// 100
 	Layer4TrafficIntl *string `json:"Layer4TrafficIntl,omitempty" xml:"Layer4TrafficIntl,omitempty"`
+	// The ID of the resource ownership.
+	//
 	// example:
 	//
 	// 1234567890123456
@@ -288,9 +290,25 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	//
 	// nomal
 	RenewalStatus *string `json:"RenewalStatus,omitempty" xml:"RenewalStatus,omitempty"`
-	ResourceOwner *int64  `json:"ResourceOwner,omitempty" xml:"ResourceOwner,omitempty"`
-	ShareType     *string `json:"ShareType,omitempty" xml:"ShareType,omitempty"`
-	// The site quota under the plan instance.
+	// The account ID of the owner of the site plan. If the plan instance is shared by another account to the current account, the account ID of the sharing party is returned. Otherwise, this parameter is empty.
+	//
+	// example:
+	//
+	// 122********801267
+	ResourceOwner *int64 `json:"ResourceOwner,omitempty" xml:"ResourceOwner,omitempty"`
+	// The sharing type. Valid values:
+	//
+	// - `sharing`: The current account has shared the plan instance with other accounts.
+	//
+	// - `shared`: Another account has shared the plan instance with the current account.
+	//
+	// - Empty: No sharing relationship.
+	//
+	// example:
+	//
+	// sharing
+	ShareType *string `json:"ShareType,omitempty" xml:"ShareType,omitempty"`
+	// The site quota of the plan instance.
 	//
 	// example:
 	//
@@ -298,25 +316,25 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	SiteQuota *string `json:"SiteQuota,omitempty" xml:"SiteQuota,omitempty"`
 	// The list of sites bound to the current plan instance.
 	Sites []*ListUserRatePlanInstancesResponseBodyInstanceInfoSites `json:"Sites,omitempty" xml:"Sites,omitempty" type:"Repeated"`
-	// The prepaid number of smart routing requests in the plan. Unit: 10,000 requests.
+	// The prepaid smart routing requests in the plan. Unit: 10,000 requests.
 	//
 	// example:
 	//
 	// 100
 	SmartRoutingRequest *string `json:"SmartRoutingRequest,omitempty" xml:"SmartRoutingRequest,omitempty"`
-	// The prepaid number of HTTP requests in the plan. Unit: 10,000 requests.
+	// The prepaid HTTP requests in the plan. Unit: 10,000 requests.
 	//
 	// example:
 	//
 	// 100
 	StaticRequest *string `json:"StaticRequest,omitempty" xml:"StaticRequest,omitempty"`
-	// The instance status of the plan. Valid values:
+	// The instance status. Valid values:
 	//
-	// - **online**: The normal service status.
+	// - **online**: The instance is in normal service.
 	//
-	// - **offline**: The instance has expired but not overdue, and is in an inactive state.
+	// - **offline**: The instance is expired but not overdue and is inactive.
 	//
-	// - **disable**: The released status.
+	// - **disable**: The instance is released.
 	//
 	// example:
 	//
@@ -324,17 +342,17 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfo struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The subscription type of the plan. Valid values:
 	//
-	// - entranceplan: Free Edition (Chinese mainland).
+	// - entranceplan: Free Edition (Chinese mainland)
 	//
-	// - entranceplan_intl: Free Edition (International).
+	// - entranceplan_intl: Free Edition (International)
 	//
-	// - basicplan: Basic Edition.
+	// - basicplan: Basic Edition
 	//
-	// - standardplan: Standard Edition.
+	// - standardplan: Standard Edition
 	//
-	// - advancedplan: Advanced Edition.
+	// - advancedplan: Advanced Edition
 	//
-	// - enterpriseplan: Enterprise Edition.
+	// - enterpriseplan: Enterprise Edition
 	//
 	// example:
 	//
@@ -654,7 +672,7 @@ type ListUserRatePlanInstancesResponseBodyInstanceInfoSites struct {
 	//
 	// - **offline**: The site is offline.
 	//
-	// - **moved**: The site has been replaced.
+	// - **moved**: The site is replaced.
 	//
 	// example:
 	//

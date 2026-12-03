@@ -36,7 +36,7 @@ type GetUserMaxPlanQuotaResponseBody struct {
 	//
 	// - Standard Edition: medium
 	//
-	// - Advanced Edition: high
+	// - Pro Edition: high
 	//
 	//
 	// <props="intl">

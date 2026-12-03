@@ -70,7 +70,7 @@ type UpdateNetworkOptimizationRequest struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Controls whether the rule is enabled. This parameter is optional for global configurations. Valid values:
 	//

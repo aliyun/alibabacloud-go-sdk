@@ -56,13 +56,13 @@ type DescribeTraceDiagnoseReportResponseBody struct {
 	ClientAddr *string `json:"ClientAddr,omitempty" xml:"ClientAddr,omitempty"`
 	// The client information.
 	ClientInfo *DescribeTraceDiagnoseReportResponseBodyClientInfo `json:"ClientInfo,omitempty" xml:"ClientInfo,omitempty" type:"Struct"`
-	// The client IP address.
+	// The IP address of the client.
 	//
 	// example:
 	//
 	// 33.7.98.136
 	ClientIp *string `json:"ClientIp,omitempty" xml:"ClientIp,omitempty"`
-	// The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: UTC+8.
+	// The creation time. Format: yyyy-MM-dd HH:mm:ss. Time zone: +08:00.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DescribeTraceDiagnoseReportResponseBody struct {
 	//
 	// vpndgn-hn316ixao7ut50ybl5qui
 	DiagnoseId *string `json:"DiagnoseId,omitempty" xml:"DiagnoseId,omitempty"`
-	// The diagnostic report link.
+	// The link to the diagnostic report.
 	//
 	// example:
 	//
@@ -92,19 +92,19 @@ type DescribeTraceDiagnoseReportResponseBody struct {
 	//
 	// www.pecmnr.cn
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The expiration time. The value is a UNIX timestamp. Unit: seconds.
+	// The expiration time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1678701915
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The remaining number of available diagnostic attempts.
+	// The number of remaining available diagnoses.
 	//
 	// example:
 	//
 	// 10
 	RemainDiagnoseTimes *int64 `json:"RemainDiagnoseTimes,omitempty" xml:"RemainDiagnoseTimes,omitempty"`
-	// The diagnostic report details.
+	// The details of the diagnostic report.
 	Report *DescribeTraceDiagnoseReportResponseBodyReport `json:"Report,omitempty" xml:"Report,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -112,27 +112,27 @@ type DescribeTraceDiagnoseReportResponseBody struct {
 	//
 	// 15C66C7B-671A-4297-9187-2C4477247A74
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The report generation status.
+	// The report generation status. Valid values:
 	//
-	// 0: succeeded.
+	// - 0: Succeeded.
 	//
-	// 1: failed.
+	// - 1: Failed.
 	//
-	// 2: timed out.
+	// - 2: Timed out.
 	//
-	// 3: running.
+	// - 3: Running.
 	//
-	// 4: waiting.
+	// - 4: Pending.
 	//
 	// example:
 	//
 	// ok
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The status of the diagnostic link.
+	// The status of the diagnostic link. Valid values:
 	//
-	// 1: active.
+	// - 1: Active.
 	//
-	// 0: expired.
+	// - 0: Expired.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type DescribeTraceDiagnoseReportResponseBody struct {
 	//
 	// xxxxxxx-xxxxx-xxxxx-xxxxxxxxxxx
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The time consumed to generate the report. Unit: seconds.
+	// The time consumed to generate the report, in seconds.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type DescribeTraceDiagnoseReportResponseBody struct {
 	//
 	// https://tracing-sk.alibaba-inc.com/trace/xxxxxxxxxxxxxx
 	TraceDisplayLink *string `json:"TraceDisplayLink,omitempty" xml:"TraceDisplayLink,omitempty"`
-	// The diagnostic trace ID.
+	// The ID of the diagnostic trace.
 	//
 	// example:
 	//
@@ -355,7 +355,7 @@ type DescribeTraceDiagnoseReportResponseBodyClientInfo struct {
 	//
 	// Chrome
 	BrowserInfo *string `json:"BrowserInfo,omitempty" xml:"BrowserInfo,omitempty"`
-	// The operating system name.
+	// The name of the operating system.
 	//
 	// example:
 	//

@@ -16,19 +16,17 @@ type iEnvironmentVariablesValue interface {
 }
 
 type EnvironmentVariablesValue struct {
-  // The environment variable type.
+  // The type of the environment variable. Valid values:
   // 
-  // Valid values:
+  // - `plain_text`: Plain text.
   // 
-  // - `plain_text`: plain text
-  // 
-  // - `secret_text`: encrypted text
+  // - `secret_text`: Encrypted text.
   // 
   // example:
   // 
   // plain_text
   Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-  // The environment variable value.
+  // The value of the environment variable.
   // 
   // example:
   // 

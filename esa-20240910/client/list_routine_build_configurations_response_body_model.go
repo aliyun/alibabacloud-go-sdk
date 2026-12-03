@@ -66,7 +66,7 @@ func (s *ListRoutineBuildConfigurationsResponseBody) Validate() error {
 }
 
 type ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurations struct {
-	// The latest ER build task information.
+	// The ER build task information.
 	LatestRoutineBuildTask *ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsLatestRoutineBuildTask `json:"LatestRoutineBuildTask,omitempty" xml:"LatestRoutineBuildTask,omitempty" type:"Struct"`
 	// The ER build configuration information.
 	RoutineBuildConfiguration *ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsRoutineBuildConfiguration `json:"RoutineBuildConfiguration,omitempty" xml:"RoutineBuildConfiguration,omitempty" type:"Struct"`
@@ -113,13 +113,13 @@ func (s *ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurations) V
 }
 
 type ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsLatestRoutineBuildTask struct {
-	// The creation time, in ISO 8601 format (UTC), formatted as yyyy-MM-ddTHH:mm:ssZ.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-03-10T02:18:55Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ER routine name.
+	// The ER name.
 	//
 	// example:
 	//
@@ -127,17 +127,17 @@ type ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsLatestR
 	RoutineName *string `json:"RoutineName,omitempty" xml:"RoutineName,omitempty"`
 	// The status of the build task. Valid values:
 	//
-	// - int: Init.
+	// - int: initialized
 	//
-	// - pending: Pending.
+	// - pending: preparing
 	//
-	// - building: Building.
+	// - building: building
 	//
-	// - succeed: Succeeded.
+	// - succeed: succeeded
 	//
-	// - failed: Failed.
+	// - failed: failed
 	//
-	// - canceled: Canceled.
+	// - canceled: canceled
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ type ListRoutineBuildConfigurationsResponseBodyRoutineBuildConfigurationsRoutine
 	//
 	// example-test
 	Repository *string `json:"Repository,omitempty" xml:"Repository,omitempty"`
-	// The ER routine name.
+	// The ER name.
 	//
 	// example:
 	//

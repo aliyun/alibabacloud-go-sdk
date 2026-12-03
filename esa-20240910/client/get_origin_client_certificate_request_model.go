@@ -16,7 +16,7 @@ type iGetOriginClientCertificateRequest interface {
 }
 
 type GetOriginClientCertificateRequest struct {
-	// The certificate ID.
+	// The certificate ID. You can call the UploadOriginClientCertificate operation to upload an origin client certificate and obtain the certificate ID from the response.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetOriginClientCertificateRequest struct {
 	//
 	// babaabcd****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
 	//
 	// This parameter is required.
 	//

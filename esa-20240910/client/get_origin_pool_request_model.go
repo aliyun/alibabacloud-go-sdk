@@ -16,7 +16,7 @@ type iGetOriginPoolRequest interface {
 }
 
 type GetOriginPoolRequest struct {
-	// The origin pool ID. To get it, call [ListOriginPools](https://help.aliyun.com/document_detail/2863947.html).
+	// The origin address pool ID. You can call the [ListOriginPools](https://help.aliyun.com/document_detail/2863947.html) operation to obtain the ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetOriginPoolRequest struct {
 	//
 	// 1038520525196928
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The site ID. To get it, call [ListSites](https://help.aliyun.com/document_detail/2850189.html).
+	// The site ID. You can call the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation to obtain the ID.
 	//
 	// This parameter is required.
 	//

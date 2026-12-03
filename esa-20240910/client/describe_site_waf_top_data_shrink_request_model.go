@@ -24,9 +24,9 @@ type iDescribeSiteWafTopDataShrinkRequest interface {
 }
 
 type DescribeSiteWafTopDataShrinkRequest struct {
-	// The end of the time range to query.
+	// The end time of the data to retrieve.
 	//
-	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// > The end time must be later than the start time.
 	//
@@ -38,7 +38,7 @@ type DescribeSiteWafTopDataShrinkRequest struct {
 	//
 	// This parameter is required.
 	FieldsShrink *string `json:"Fields,omitempty" xml:"Fields,omitempty"`
-	// The time granularity for querying data. Unit: seconds.
+	// The time granularity of the queried data, in seconds.
 	//
 	// example:
 	//
@@ -52,15 +52,15 @@ type DescribeSiteWafTopDataShrinkRequest struct {
 	Limit *string `json:"Limit,omitempty" xml:"Limit,omitempty"`
 	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
 	//
-	// If this parameter is left empty, user-level data is queried.
+	// If this parameter is empty, user-level data is queried.
 	//
 	// example:
 	//
 	// 1150376036*****
 	SiteId *string `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The beginning of the time range to query.
+	// The start time of the data to retrieve.
 	//
-	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//

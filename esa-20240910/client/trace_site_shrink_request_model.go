@@ -32,7 +32,7 @@ type TraceSiteShrinkRequest struct {
 	//
 	// {"PlainText":"bc58c54211db"}
 	BodyShrink *string `json:"Body,omitempty" xml:"Body,omitempty"`
-	// The environment context. This parameter is optional.
+	// The context information. This parameter is optional.
 	ContextShrink *string `json:"Context,omitempty" xml:"Context,omitempty"`
 	// The cookie parameters.
 	//
@@ -58,7 +58,7 @@ type TraceSiteShrinkRequest struct {
 	//
 	// HTTP/1.1
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The URL of the request.
+	// The request URL.
 	//
 	// This parameter is required.
 	//

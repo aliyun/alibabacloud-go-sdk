@@ -152,7 +152,7 @@ type GetUserDeliveryTaskResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"Project\\": \\"er-online-hjy-pro\\", \\"Logstore\\": \\"er-online-hjy-log\\", \\"Region\\": \\"cn-hangzhou\\", \\"Endpoint\\": \\"cn-hangzhou.log.aliyuncs.com\\", \\"Aliuid\\": \\"1077912128805410\\"}
+	// {\"Project\": \"er-online-hjy-pro\", \"Logstore\": \"er-online-hjy-log\", \"Region\": \"cn-hangzhou\", \"Endpoint\": \"cn-hangzhou.log.aliyuncs.com\", \"Aliuid\": \"1077912128805410\"}
 	SinkConfig interface{} `json:"SinkConfig,omitempty" xml:"SinkConfig,omitempty"`
 	// The task status.
 	//

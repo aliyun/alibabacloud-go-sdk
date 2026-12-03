@@ -134,13 +134,13 @@ func (s *ListRoutineBuildsResponseBody) Validate() error {
 }
 
 type ListRoutineBuildsResponseBodyData struct {
-	// The directory of static resources.
+	// The static resource directory.
 	//
 	// example:
 	//
 	// /root/usr
 	AssetsDirectory *string `json:"AssetsDirectory,omitempty" xml:"AssetsDirectory,omitempty"`
-	// The branch used for the build.
+	// The build branch.
 	//
 	// example:
 	//
@@ -171,20 +171,30 @@ type ListRoutineBuildsResponseBodyData struct {
 	// 2026-03-26T02:19:34Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The environment variables.
+	//
+	// example:
+	//
+	// {"NODE_ENV":"development"}
 	EnvironmentVariables map[string]*string `json:"EnvironmentVariables,omitempty" xml:"EnvironmentVariables,omitempty"`
-	// The ID of the Git account.
+	// The name of the file uploaded for the build task.
+	//
+	// example:
+	//
+	// index.html
+	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
+	// The Git account ID.
 	//
 	// example:
 	//
 	// 162124764031208
 	GitAccountId *int64 `json:"GitAccountId,omitempty" xml:"GitAccountId,omitempty"`
-	// The name of the Git account.
+	// The Git account name.
 	//
 	// example:
 	//
 	// rwa
 	GitAccountName *string `json:"GitAccountName,omitempty" xml:"GitAccountName,omitempty"`
-	// The installation command.
+	// The install command.
 	//
 	// example:
 	//
@@ -284,7 +294,7 @@ type ListRoutineBuildsResponseBodyData struct {
 	//
 	// 2026-06-20T00:44:23Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The ID of the user.
+	// The user ID.
 	//
 	// example:
 	//
@@ -326,6 +336,10 @@ func (s *ListRoutineBuildsResponseBodyData) GetCreateTime() *string {
 
 func (s *ListRoutineBuildsResponseBodyData) GetEnvironmentVariables() map[string]*string {
 	return s.EnvironmentVariables
+}
+
+func (s *ListRoutineBuildsResponseBodyData) GetFileName() *string {
+	return s.FileName
 }
 
 func (s *ListRoutineBuildsResponseBodyData) GetGitAccountId() *int64 {
@@ -428,6 +442,11 @@ func (s *ListRoutineBuildsResponseBodyData) SetCreateTime(v string) *ListRoutine
 
 func (s *ListRoutineBuildsResponseBodyData) SetEnvironmentVariables(v map[string]*string) *ListRoutineBuildsResponseBodyData {
 	s.EnvironmentVariables = v
+	return s
+}
+
+func (s *ListRoutineBuildsResponseBodyData) SetFileName(v string) *ListRoutineBuildsResponseBodyData {
+	s.FileName = &v
 	return s
 }
 

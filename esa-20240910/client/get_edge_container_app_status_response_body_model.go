@@ -98,7 +98,7 @@ type GetEdgeContainerAppStatusResponseBodyAppStatus struct {
 	//
 	// example:
 	//
-	// 50%
+	// 50
 	ExpectPercentage *int32 `json:"ExpectPercentage,omitempty" xml:"ExpectPercentage,omitempty"`
 	// Indicates whether the application is fully released. This field takes effect only when PublishType is set to region.
 	//
@@ -120,7 +120,7 @@ type GetEdgeContainerAppStatusResponseBodyAppStatus struct {
 	//
 	// example:
 	//
-	// 50%
+	// 50
 	PublishPercentage *int32 `json:"PublishPercentage,omitempty" xml:"PublishPercentage,omitempty"`
 	// The publishing status of the application. Valid values:
 	//

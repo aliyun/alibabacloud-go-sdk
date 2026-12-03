@@ -200,7 +200,7 @@ type CreateOriginRuleRequest struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Specifies whether to enable the rule. Not required when creating a Global Configuration. Valid values:
 	//

@@ -16,13 +16,13 @@ type iGetClientCaCertificateHostnamesRequest interface {
 }
 
 type GetClientCaCertificateHostnamesRequest struct {
-	// The client CA certificate ID.
+	// The ID of the client CA certificate.
 	//
 	// example:
 	//
 	// babaded901474b9693acf530e0fb****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The site ID, which can be obtained by calling the [ListSites](~~ListSites~~) operation.
+	// The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
 	//
 	// This parameter is required.
 	//

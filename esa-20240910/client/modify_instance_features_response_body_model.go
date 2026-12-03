@@ -16,7 +16,7 @@ type iModifyInstanceFeaturesResponseBody interface {
 }
 
 type ModifyInstanceFeaturesResponseBody struct {
-	// The site feature configurations that failed to be modified.
+	// The site features that failed to be modified.
 	//
 	// example:
 	//

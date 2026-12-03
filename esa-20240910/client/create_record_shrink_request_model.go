@@ -40,13 +40,13 @@ type iCreateRecordShrinkRequest interface {
 type CreateRecordShrinkRequest struct {
 	// The origin server authentication information for a CNAME record.
 	AuthConfShrink *string `json:"AuthConf,omitempty" xml:"AuthConf,omitempty"`
-	// The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record. That is, the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled. That is, the Proxied parameter is set to false. Valid values:
+	// The business scenario used to tag the DNS record. This parameter is required when proxy acceleration is enabled for the DNS record, which means the Proxied parameter is set to true. This parameter is not required when proxy acceleration is disabled, which means the Proxied parameter is set to false. Valid values:
 	//
-	// - **image_video**: Images and videos.
+	// - **image_video**: video and image
 	//
-	// - **api**: API operations.
+	// - **api**: API
 	//
-	// - **web**: Web pages.
+	// - **web**: web page
 	//
 	// example:
 	//
@@ -60,9 +60,7 @@ type CreateRecordShrinkRequest struct {
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The DNS information of the record. The required content for this field varies based on the record type. For more information, see
 	//
-	// <props="china">[Documentation](https://help.aliyun.com/document_detail/2708761.html)<props="intl">[Documentation](https://www.alibabacloud.com/help/doc-detail/2708761.html)
-	//
-	// .
+	// <props="china">[Documentation](https://help.aliyun.com/document_detail/2708761.html)<props="intl">[Documentation](https://www.alibabacloud.com/help/doc-detail/2708761.html).
 	//
 	// This parameter is required.
 	//
@@ -74,11 +72,11 @@ type CreateRecordShrinkRequest struct {
 	//
 	// }
 	DataShrink *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The back-to-origin host policy. This parameter takes effect when the record type is CNAME. Settings for the host policy in back-to-origin requests. Two patterns are available:
+	// The back-to-origin host policy. This policy takes effect when the record type is CNAME. Settings for the host header included in back-to-origin requests. There are two patterns:
 	//
-	// - **follow_hostname**: Follows the request host.
+	// - **follow_hostname**: follows the host header of the request.
 	//
-	// - **follow_origin_domain**: Follows the Origin Domain Name.
+	// - **follow_origin_domain**: follows the Origin Domain Name.
 	//
 	// example:
 	//
@@ -96,7 +94,7 @@ type CreateRecordShrinkRequest struct {
 	//
 	// 443,2053,2083,2087,2096,8443
 	HttpsPorts *string `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty"`
-	// Specifies whether to enable proxy acceleration for the record. Proxy acceleration can be enabled only for CNAME, A, or AAAA records. That is, the Type parameter is set to CNAME, A, or AAAA. Valid values:
+	// Specifies whether to enable proxy acceleration for the record. You can enable proxy acceleration only for CNAME, A, or AAAA records. This means the Type parameter must be set to CNAME, A, or AAAA. Valid values:
 	//
 	// - **true**: Enables proxy acceleration.
 	//
@@ -106,7 +104,7 @@ type CreateRecordShrinkRequest struct {
 	//
 	// true
 	Proxied *bool `json:"Proxied,omitempty" xml:"Proxied,omitempty"`
-	// The record name.
+	// The name of the record.
 	//
 	// This parameter is required.
 	//
@@ -122,25 +120,27 @@ type CreateRecordShrinkRequest struct {
 	//
 	// 1234567890123
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The origin server type for a CNAME record. This parameter is required when you add a CNAME record. That is, the Type parameter is set to CNAME. Valid values:
+	// The origin server type for a CNAME record. This parameter is required when you add a CNAME record, which means the Type parameter is set to CNAME. Valid values:
 	//
-	// - **OSS**: OSS origin server.
+	// - **OSS**: OSS origin server
 	//
-	// - **S3**: S3 origin server.
+	// - **S3**: S3 origin server
 	//
-	// - **LB**: Load balancing origin server.
+	// - **LB**: load balancing origin server
 	//
-	// - **OP**: IPAM pool origin server.
+	// - **OP**: source IPAM pool origin server
 	//
-	// - **Domain**: Common domain name origin server.
+	// - **Domain**: regular domain name origin server
 	//
-	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
+	// - **tunnel_route**: tunnel routing origin server. In this case, the Type parameter must be set to CNAME, the Proxied parameter must be set to true, and you must specify an existing tunnel routing by using the Data.TunnelRouteId parameter.
+	//
+	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a regular domain name origin server.
 	//
 	// example:
 	//
 	// OSS
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatically determined.
+	// The time-to-live (TTL) of the record, in seconds. A value of 1 indicates that the TTL is automatic.
 	//
 	// This parameter is required.
 	//

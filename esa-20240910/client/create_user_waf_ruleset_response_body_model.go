@@ -22,7 +22,7 @@ type CreateUserWafRulesetResponseBody struct {
 	//
 	// example:
 	//
-	// 665d3af3621bccf3fe29e1a4
+	// 13778504
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The request ID.
 	//

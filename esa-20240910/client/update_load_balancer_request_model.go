@@ -42,17 +42,25 @@ type iUpdateLoadBalancerRequest interface {
 }
 
 type UpdateLoadBalancerRequest struct {
-	// The cross-pool back-to-origin configuration.
-	AdaptiveRouting *UpdateLoadBalancerRequestAdaptiveRouting `json:"AdaptiveRouting,omitempty" xml:"AdaptiveRouting,omitempty" type:"Struct"`
-	// The list of default pool IDs.
-	DefaultPools []*int64 `json:"DefaultPools,omitempty" xml:"DefaultPools,omitempty" type:"Repeated"`
-	// The detailed description of the load balancing instance. This description facilitates management and identification.
+	// The back-to-origin configuration across origin address pools.
 	//
 	// example:
 	//
-	// Load balancer description
+	// {\"FailoverAcrossPools\":false,\"OriginLevelRetry\":false}
+	AdaptiveRouting *UpdateLoadBalancerRequestAdaptiveRouting `json:"AdaptiveRouting,omitempty" xml:"AdaptiveRouting,omitempty" type:"Struct"`
+	// The list of default address pool IDs.
+	//
+	// example:
+	//
+	// [3663464047454144,3663468184021312]
+	DefaultPools []*int64 `json:"DefaultPools,omitempty" xml:"DefaultPools,omitempty" type:"Repeated"`
+	// The detailed description of the load balancer, which facilitates management and identification.
+	//
+	// example:
+	//
+	// Load Balancer Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether the load balancing instance is enabled.
+	// Specifies whether the load balancer is enabled. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -62,13 +70,13 @@ type UpdateLoadBalancerRequest struct {
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The fallback pool ID. Traffic is routed to this pool when all other pools are unavailable.
+	// The fallback address pool ID. Traffic is routed to this pool when all other pools are unavailable.
 	//
 	// example:
 	//
 	// 96228666776****
 	FallbackPool *int64 `json:"FallbackPool,omitempty" xml:"FallbackPool,omitempty"`
-	// The load balancing instance ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancing instance ID.
+	// The load balancer ID. You can invoke the [ListLoadBalancers](https://help.aliyun.com/document_detail/2868897.html) operation to obtain the load balancer ID.
 	//
 	// This parameter is required.
 	//
@@ -76,11 +84,15 @@ type UpdateLoadBalancerRequest struct {
 	//
 	// 95913670174****
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The monitor configuration for health checks.
+	// The monitor configuration, which is used for health checks.
 	Monitor *UpdateLoadBalancerRequestMonitor `json:"Monitor,omitempty" xml:"Monitor,omitempty" type:"Struct"`
-	// The weighted round-robin configuration. This configuration controls the traffic distribution weights for different pools.
+	// The weighted round-robin configuration, which is used to control the traffic distribution weights of different address pools.
+	//
+	// example:
+	//
+	// {\"PoolWeights\":{},\"DefaultWeight\":50}
 	RandomSteering *UpdateLoadBalancerRequestRandomSteering `json:"RandomSteering,omitempty" xml:"RandomSteering,omitempty" type:"Struct"`
-	// The pools that correspond to the primary regions.
+	// The address pools corresponding to the primary regions.
 	//
 	// example:
 	//
@@ -102,18 +114,20 @@ type UpdateLoadBalancerRequest struct {
 	//
 	// }
 	RegionPools interface{} `json:"RegionPools,omitempty" xml:"RegionPools,omitempty"`
-	// The list of rule configurations. This list is used to define behavior overrides under specific conditions.
+	// The list of rule configurations, which is used to define behavior overrides under specific conditions.
 	//
 	// if can be null:
 	// false
 	Rules []*UpdateLoadBalancerRequestRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The session persistence policy. Valid values:
+	// The session persistence configuration. Valid values:
 	//
 	// - off: Disabled.
 	//
 	// - ip: Session persistence based on IP address.
 	//
 	// - cookie: Session persistence based on cookie.
+	//
+	// - http_header: Session persistence based on HTTP header.
 	//
 	// example:
 	//
@@ -127,13 +141,19 @@ type UpdateLoadBalancerRequest struct {
 	//
 	// 1159101787****
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The load balancing policy.
+	// The load balancing policy. Valid values:
+	//
+	// - geo: Geographic routing policy.
+	//
+	// - random: Weighted round-robin policy.
+	//
+	// - order: Active/standby policy.
 	//
 	// example:
 	//
 	// order
 	SteeringPolicy *string `json:"SteeringPolicy,omitempty" xml:"SteeringPolicy,omitempty"`
-	// The pools that correspond to the secondary regions. When multiple secondary regions share the same set of pools, you can concatenate multiple secondary regions with commas (,) to use as the key.
+	// The address pools corresponding to the secondary regions. When multiple secondary regions share the same set of address pools, you can concatenate multiple secondary regions with commas to use as the key.
 	//
 	// example:
 	//
@@ -319,7 +339,7 @@ func (s *UpdateLoadBalancerRequest) Validate() error {
 }
 
 type UpdateLoadBalancerRequestAdaptiveRouting struct {
-	// Specifies whether to enable cross-pool back-to-origin routing.
+	// Specifies whether to route back-to-origin traffic across origin pools. Valid values:
 	//
 	// - true: Yes.
 	//
@@ -329,7 +349,12 @@ type UpdateLoadBalancerRequestAdaptiveRouting struct {
 	//
 	// false
 	FailoverAcrossPools *bool `json:"FailoverAcrossPools,omitempty" xml:"FailoverAcrossPools,omitempty"`
-	OriginLevelRetry    *bool `json:"OriginLevelRetry,omitempty" xml:"OriginLevelRetry,omitempty"`
+	// Specifies whether to retry the next IP address if a back-to-origin request fails, the origin server is a domain name, and the domain name resolves to multiple IP addresses.
+	//
+	// example:
+	//
+	// false
+	OriginLevelRetry *bool `json:"OriginLevelRetry,omitempty" xml:"OriginLevelRetry,omitempty"`
 }
 
 func (s UpdateLoadBalancerRequestAdaptiveRouting) String() string {
@@ -363,25 +388,25 @@ func (s *UpdateLoadBalancerRequestAdaptiveRouting) Validate() error {
 }
 
 type UpdateLoadBalancerRequestMonitor struct {
-	// The number of consecutive failed probes required to consider the target unhealthy, such as 5.
+	// The number of consecutive failed probes required to determine a failed health check, such as 5.
 	//
 	// example:
 	//
 	// 5
 	ConsecutiveDown *int32 `json:"ConsecutiveDown,omitempty" xml:"ConsecutiveDown,omitempty"`
-	// The number of consecutive successful probes required to consider the target healthy, such as 3.
+	// The number of consecutive successful probes required to determine a successful health check, such as 3.
 	//
 	// example:
 	//
 	// 3
 	ConsecutiveUp *int32 `json:"ConsecutiveUp,omitempty" xml:"ConsecutiveUp,omitempty"`
-	// The expected status codes for a successful HTTP response, such as 200 and 202.
+	// The expected status codes, such as 200 and 202, which indicate successful HTTP responses.
 	//
 	// example:
 	//
 	// 200,202
 	ExpectedCodes *string `json:"ExpectedCodes,omitempty" xml:"ExpectedCodes,omitempty"`
-	// Specifies whether to follow redirects.
+	// Specifies whether to follow redirects. Valid values:
 	//
 	// - true: Yes.
 	//
@@ -407,13 +432,13 @@ type UpdateLoadBalancerRequestMonitor struct {
 	//
 	//     }
 	Header interface{} `json:"Header,omitempty" xml:"Header,omitempty"`
-	// The monitor interval, such as 60 seconds. This parameter specifies the check frequency.
+	// The monitor interval, such as 60 seconds, which specifies the check frequency.
 	//
 	// example:
 	//
 	// 100
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The monitor request method, such as GET in the HTTP protocol.
+	// The monitor request method, such as GET, which is an HTTP method.
 	//
 	// example:
 	//
@@ -431,7 +456,7 @@ type UpdateLoadBalancerRequestMonitor struct {
 	//
 	// Global
 	MonitoringRegion *string `json:"MonitoringRegion,omitempty" xml:"MonitoringRegion,omitempty"`
-	// The health check path of the monitor, such as /healthcheck, which is the URI of the request.
+	// The monitor health check path, such as /healthcheck, which is the URI of the request.
 	//
 	// example:
 	//
@@ -449,7 +474,21 @@ type UpdateLoadBalancerRequestMonitor struct {
 	//
 	// 5
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The monitor protocol type for health checks, such as HTTP. A value of off indicates that health checks are disabled.
+	// The monitor protocol type, such as HTTP, which is used for health checks. A value of off indicates that health checks are disabled. Valid values:
+	//
+	// - TCP
+	//
+	// - UDP
+	//
+	// - SMTP
+	//
+	// - HTTPS
+	//
+	// - HTTP
+	//
+	// - ICMP Ping
+	//
+	// - off
 	//
 	// example:
 	//
@@ -578,7 +617,7 @@ func (s *UpdateLoadBalancerRequestMonitor) Validate() error {
 }
 
 type UpdateLoadBalancerRequestRandomSteering struct {
-	// The default round-robin weight for all pools that do not have a specific weight configured. Valid values: integers from 0 to 100.
+	// The default round-robin weight for all address pools that do not have a separately specified weight. Valid values: integers from 0 to 100.
 	//
 	// example:
 	//
@@ -619,9 +658,9 @@ func (s *UpdateLoadBalancerRequestRandomSteering) Validate() error {
 }
 
 type UpdateLoadBalancerRequestRules struct {
-	// The specified content to return in the response after a rule is matched.
+	// The specified content to be returned in the response after a rule is matched.
 	FixedResponse *UpdateLoadBalancerRequestRulesFixedResponse `json:"FixedResponse,omitempty" xml:"FixedResponse,omitempty" type:"Struct"`
-	// The load balancing configuration to modify for request rewriting after a rule is matched. The configured fields overwrite the corresponding fields in the load balancing instance configuration.
+	// The load balancing configuration modified for the corresponding request rewrite after a rule is matched. The configured fields override the corresponding fields in the load balancer configuration.
 	//
 	// example:
 	//
@@ -709,11 +748,11 @@ type UpdateLoadBalancerRequestRules struct {
 	//
 	//         }
 	Overrides interface{} `json:"Overrides,omitempty" xml:"Overrides,omitempty"`
-	// The rule content. This parameter uses conditional expressions to match user requests. This parameter is not required when you add a global configuration. Two scenarios are supported:
+	// The rule content, which uses a conditional expression to match user requests. This parameter is not required when you add a global configuration. This parameter applies to the following two scenarios:
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
-	// - Match specific requests: Set the value to a custom expression, such as (http.host eq \\"video.example.com\\").
+	// - Match specific requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
 	//
 	// example:
 	//
@@ -735,13 +774,13 @@ type UpdateLoadBalancerRequestRules struct {
 	//
 	// rule_1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they appear in the list. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
+	// The rule execution sequence. This parameter is optional. If you do not specify this parameter, rules are executed in the order they are listed. If you specify this parameter, the value must be an integer greater than 0. A larger value indicates a higher execution priority.
 	//
 	// example:
 	//
 	// 1
 	Sequence *int32 `json:"Sequence,omitempty" xml:"Sequence,omitempty"`
-	// Specifies whether to stop executing subsequent rules.
+	// Specifies whether to stop executing subsequent rules. Valid values:
 	//
 	// - true: Yes.
 	//

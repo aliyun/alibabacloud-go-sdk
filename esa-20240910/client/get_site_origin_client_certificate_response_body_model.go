@@ -136,7 +136,7 @@ type GetSiteOriginClientCertificateResponseBodyResult struct {
 	//
 	// www.example.com
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The creation time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The creation time. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type GetSiteOriginClientCertificateResponseBodyResult struct {
 	//
 	// babaabcd****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The certification authority that issued the certificate.
+	// The certification authority of the certificate.
 	//
 	// example:
 	//
@@ -166,13 +166,13 @@ type GetSiteOriginClientCertificateResponseBodyResult struct {
 	//
 	// yourCertName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The end time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The expiration time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
 	//
 	// example:
 	//
 	// 2024-03-31 02:08:00
 	NotAfter *string `json:"NotAfter,omitempty" xml:"NotAfter,omitempty"`
-	// The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The start time of the certificate validity period. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type GetSiteOriginClientCertificateResponseBodyResult struct {
 	//
 	// RSA
 	PubkeyAlgorithm *string `json:"PubkeyAlgorithm,omitempty" xml:"PubkeyAlgorithm,omitempty"`
-	// The Subject Alternative Name (SAN) of the certificate.
+	// The subject alternative name of the certificate.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type GetSiteOriginClientCertificateResponseBodyResult struct {
 	//
 	// upload
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The update time. Format: YYYY-MM-DD HH:MM:SS, in the UTC/GMT time zone.
+	// The update time. Format: YYYY-MM-DD HH:MM:SS. The time is in the UTC/GMT time zone.
 	//
 	// example:
 	//

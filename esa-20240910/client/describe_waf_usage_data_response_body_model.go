@@ -20,19 +20,19 @@ type iDescribeWafUsageDataResponseBody interface {
 }
 
 type DescribeWafUsageDataResponseBody struct {
-	// The end of the time range for the returned data. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+	// The end time of the retrieved data. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
 	//
 	// example:
 	//
 	// 2022-08-10T23:59:59Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// C370DAF1-C838-4288-A1A0-9A87633D2***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+	// The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *DescribeWafUsageDataResponseBody) Validate() error {
 }
 
 type DescribeWafUsageDataResponseBodyUsageData struct {
-	// The number of requests with normal access.
+	// The number of normal access requests.
 	//
 	// example:
 	//
@@ -118,15 +118,15 @@ type DescribeWafUsageDataResponseBodyUsageData struct {
 	//
 	// 123
 	ObserveCount *int64 `json:"ObserveCount,omitempty" xml:"ObserveCount,omitempty"`
-	// The domain record name.
+	// The name of the domain name record.
 	//
 	// example:
 	//
 	// test.example.com
 	RecordName *string `json:"RecordName,omitempty" xml:"RecordName,omitempty"`
-	// The beginning of the time interval.
+	// The start time of the time slice.
 	//
-	// The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+	// The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
 	//
 	// example:
 	//

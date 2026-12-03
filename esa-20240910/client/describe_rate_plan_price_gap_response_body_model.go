@@ -16,7 +16,7 @@ type iDescribeRatePlanPriceGapResponseBody interface {
 }
 
 type DescribeRatePlanPriceGapResponseBody struct {
-	// The price information.
+	// The pricing information.
 	PriceModel *DescribeRatePlanPriceGapResponseBodyPriceModel `json:"PriceModel,omitempty" xml:"PriceModel,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -64,11 +64,11 @@ func (s *DescribeRatePlanPriceGapResponseBody) Validate() error {
 type DescribeRatePlanPriceGapResponseBodyPriceModel struct {
 	// The currency. Valid values:
 	//
-	// - JPY: Japanese Yen.
+	// - JPY: Japanese yen.
 	//
-	// - USD: US Dollar.
+	// - USD: US dollar.
 	//
-	// - CNY: Chinese Yuan.
+	// - CNY: Chinese yuan.
 	//
 	// example:
 	//
@@ -86,20 +86,20 @@ type DescribeRatePlanPriceGapResponseBodyPriceModel struct {
 	//
 	// xcdn-91fknmb80f0g
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The final order price, which is the actual transaction price.
+	// The final price of the order, which is the actual transaction price.
 	//
 	// example:
 	//
 	// 1
 	Price *float32                                            `json:"Price,omitempty" xml:"Price,omitempty"`
 	Rule  *DescribeRatePlanPriceGapResponseBodyPriceModelRule `json:"Rule,omitempty" xml:"Rule,omitempty" type:"Struct"`
-	// The target plan code.
+	// The code of the target plan.
 	//
 	// example:
 	//
 	// entranceplan
 	TargetPlanCode *string `json:"TargetPlanCode,omitempty" xml:"TargetPlanCode,omitempty"`
-	// The original order price. Original order price = actual transaction price + discount amount.
+	// The original price of the order, which is the sum of the actual transaction price and the discount amount.
 	//
 	// example:
 	//

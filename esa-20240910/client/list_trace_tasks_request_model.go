@@ -36,7 +36,7 @@ type ListTraceTasksRequest struct {
 	//
 	// 60.xx.xxx.38
 	ClientIp *string `json:"ClientIp,omitempty" xml:"ClientIp,omitempty"`
-	// The diagnose ID.
+	// The diagnostic ID.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListTraceTasksRequest struct {
 	//
 	// 2
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: any integer from 1 to 1000.
+	// The number of entries per page. Valid values: an integer from 1 to 1000.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListTraceTasksRequest struct {
 	//
 	// xxxxxxxxxx-x-x-xxxxxxxxxxxxxxxxx
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The trace ID of the diagnostic task.
+	// The diagnostic trace ID.
 	//
 	// example:
 	//

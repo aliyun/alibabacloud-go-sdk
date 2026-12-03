@@ -34,21 +34,21 @@ type iListRecordsRequest interface {
 type ListRecordsRequest struct {
 	// The business scenario for record acceleration. This parameter is used as a filter condition for the query. Valid values:
 	//
-	// - **image_video**: images and videos
+	// - **image_video**: video and image
 	//
-	// - **api**: APIs
+	// - **api**: API
 	//
-	// - **web**: web pages
+	// - **web**: web page
 	//
 	// example:
 	//
 	// web
 	BizName *string `json:"BizName,omitempty" xml:"BizName,omitempty"`
-	// Specifies whether a custom port is enabled for the record. Valid values:
+	// Specifies whether custom ports are enabled for the record. Valid values:
 	//
-	// - on: enabled
+	// - **on**: Custom ports are enabled.
 	//
-	// - off: disabled
+	// - **off**: Custom ports are disabled.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListRecordsRequest struct {
 	//
 	// true
 	Proxied *bool `json:"Proxied,omitempty" xml:"Proxied,omitempty"`
-	// The search match mode for the record name. Default value: exact. Valid values:
+	// The search match mode for the record name. Default value: **exact**. Valid values:
 	//
 	// - **prefix**: prefix match
 	//
@@ -112,9 +112,11 @@ type ListRecordsRequest struct {
 	//
 	// - **LB**: load balancing origin server
 	//
-	// - **OP**: IPAM pool origin server
+	// - **OP**: origin IPAM pool
 	//
-	// - **Domain**: regular domain name origin server
+	// - **Domain**: common domain name origin server
+	//
+	// - **tunnel_route**: tunnel routing origin server
 	//
 	// example:
 	//

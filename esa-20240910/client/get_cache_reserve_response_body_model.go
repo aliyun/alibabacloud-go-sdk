@@ -24,7 +24,7 @@ type GetCacheReserveResponseBody struct {
 	//
 	// cr_hk_123456789
 	CacheReserveInstanceId *string `json:"CacheReserveInstanceId,omitempty" xml:"CacheReserveInstanceId,omitempty"`
-	// The switch status. Valid values:
+	// Specifies whether the cache reserve feature is enabled. Valid values:
 	//
 	// - **on**: Enabled.
 	//

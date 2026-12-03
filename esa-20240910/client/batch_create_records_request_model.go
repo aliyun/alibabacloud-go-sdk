@@ -70,11 +70,11 @@ func (s *BatchCreateRecordsRequest) Validate() error {
 }
 
 type BatchCreateRecordsRequestRecordList struct {
-	// The origin server authentication information for the CNAME record.
+	// The origin server authentication information for a CNAME record.
 	AuthConf *BatchCreateRecordsRequestRecordListAuthConf `json:"AuthConf,omitempty" xml:"AuthConf,omitempty" type:"Struct"`
 	// The business scenario for record acceleration. Valid values:
 	//
-	// - **image_video**: images and videos.
+	// - **image_video**: videos and images.
 	//
 	// - **api**: API operations.
 	//
@@ -108,19 +108,17 @@ type BatchCreateRecordsRequestRecordList struct {
 	//
 	// 443,2053,2083,2087,2096,8443
 	HttpsPorts *string `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty"`
-	// Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records can enable proxy acceleration. Valid values:
+	// Specifies whether to enable proxy acceleration for the record. Only CNAME and A/AAAA records support proxy acceleration. Valid values:
 	//
 	// - **true**: enables proxy acceleration.
 	//
 	// - **false**: disables proxy acceleration.
 	//
-	// This parameter is required.
-	//
 	// example:
 	//
 	// true
 	Proxied *bool `json:"Proxied,omitempty" xml:"Proxied,omitempty"`
-	// The record name.
+	// The name of the record.
 	//
 	// This parameter is required.
 	//
@@ -128,7 +126,7 @@ type BatchCreateRecordsRequestRecordList struct {
 	//
 	// www.example.com
 	RecordName *string `json:"RecordName,omitempty" xml:"RecordName,omitempty"`
-	// The origin server type for the CNAME record. This parameter is required when you add a CNAME record. Valid values:
+	// The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:
 	//
 	// - **OSS**: an OSS origin server.
 	//
@@ -136,11 +134,13 @@ type BatchCreateRecordsRequestRecordList struct {
 	//
 	// - **LB**: a load balancing origin server.
 	//
-	// - **OP**: an IPAM pool origin server.
+	// - **OP**: an origin IPAM pool origin server.
 	//
 	// - **Domain**: a common domain name origin server.
 	//
-	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server type.
+	// - **tunnel_route**: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.
+	//
+	// If this parameter is not specified or is left empty, the default value is Domain, which indicates a common domain name origin server.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type BatchCreateRecordsRequestRecordList struct {
 	//
 	// 60
 	Ttl *int32 `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
-	// The DNS record type.
+	// The DNS type of the record.
 	//
 	// This parameter is required.
 	//
@@ -283,21 +283,21 @@ type BatchCreateRecordsRequestRecordListAuthConf struct {
 	//
 	// u0Nkg5gBK*******QF5wvKMM504JUHt
 	AccessKey *string `json:"AccessKey,omitempty" xml:"AccessKey,omitempty"`
-	// The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. When the origin server type is OSS or S3, this parameter is required. Valid values:
+	// The origin server authentication type. Different origin server types support different authentication types. The origin server type refers to the SourceType parameter in this operation. This parameter is required when the origin server type is OSS or S3. Valid values:
 	//
-	// - **public**: public read. Select this value when the origin server type is OSS or S3 and the origin server is publicly readable.
+	// - **public**: public read. Select this value when the origin server type is OSS or S3 and the origin server allows public read access.
 	//
-	// - **private**: private read. Select this value when the origin server type is S3 and the origin server is privately readable.
+	// - **private**: private read. Select this value when the origin server type is S3 and the origin server allows private read access.
 	//
-	// - **private_same_account**: private same-account read. Select this value when the origin server type is OSS, the origin server is under the same Alibaba Cloud account, and the origin server is privately readable.
+	// - **private_same_account**: private read within the same account. Select this value when the origin server type is OSS, the origin server and the current resource belong to the same Alibaba Cloud account, and the origin server allows private read access.
 	//
-	// - **private_cross_account**: private cross-account read. Select this value when the origin server type is OSS, the origin server is under a different Alibaba Cloud account, and the origin server is privately readable.
+	// - **private_cross_account**: private read across accounts. Select this value when the origin server type is OSS, the origin server and the current resource belong to different Alibaba Cloud accounts, and the origin server allows private read access.
 	//
 	// example:
 	//
 	// private
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region of the origin server from the official website of S3.
+	// The region to which the origin server belongs. This parameter is required when the origin server type is S3. You can obtain the region from the official website of S3.
 	//
 	// example:
 	//
@@ -309,7 +309,7 @@ type BatchCreateRecordsRequestRecordListAuthConf struct {
 	//
 	// VIxuvJSA2S03f******kp208dy5w7
 	SecretKey *string `json:"SecretKey,omitempty" xml:"SecretKey,omitempty"`
-	// The signature algorithm version. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:
+	// The version of the signature algorithm. This parameter is available when the origin server type is S3 and the origin server authentication type is private read. Valid values:
 	//
 	// - **v2**
 	//
@@ -399,7 +399,7 @@ type BatchCreateRecordsRequestRecordListData struct {
 	//
 	// abcdef1234567890
 	Fingerprint *string `json:"Fingerprint,omitempty" xml:"Fingerprint,omitempty"`
-	// The flag of the CAA record, which indicates its priority and processing method. Valid values: **0*	- to **255**.
+	// The flag of a CAA record, which indicates its priority and processing method. Valid values: **0*	- to **255**.
 	//
 	// example:
 	//
@@ -411,7 +411,7 @@ type BatchCreateRecordsRequestRecordListData struct {
 	//
 	// 0
 	KeyTag *int32 `json:"KeyTag,omitempty" xml:"KeyTag,omitempty"`
-	// The algorithm policy used by the record to match or verify the certificate. Valid values: **0*	- to **255**. This parameter applies to SMIMEA and TLSA records.
+	// The algorithm policy used by the record to match or verify certificates. Valid values: **0*	- to **255**. This parameter applies to SMIMEA and TLSA records.
 	//
 	// example:
 	//
@@ -435,13 +435,19 @@ type BatchCreateRecordsRequestRecordListData struct {
 	//
 	// 0
 	Selector *int32 `json:"Selector,omitempty" xml:"Selector,omitempty"`
-	// The tag of the CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.
+	// The tag of a CAA record, which indicates its specific type and usage, such as issue, issuewild, and iodef.
 	//
 	// example:
 	//
 	// issue
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The certificate type for CERT records or the public key type for SSHFP records.
+	// The ID of the referenced tunnel route. This parameter is required when SourceType is set to tunnel_route. In this case, Type must be set to CNAME and Proxied must be set to true.
+	//
+	// example:
+	//
+	// 1234567891
+	TunnelRouteId *int64 `json:"TunnelRouteId,omitempty" xml:"TunnelRouteId,omitempty"`
+	// The certificate type for a CERT record or the public key type for an SSHFP record.
 	//
 	// example:
 	//
@@ -455,19 +461,21 @@ type BatchCreateRecordsRequestRecordListData struct {
 	Usage *int32 `json:"Usage,omitempty" xml:"Usage,omitempty"`
 	// The record value or partial content.
 	//
-	// - **A/AAAA**: the IP address.
+	// - **A/AAAA**: an IP address.
 	//
 	// - **CNAME**: the target domain name.
 	//
-	// - **MX**: the valid target mail server domain name.
+	// - **MX**: a valid target mail server domain name.
 	//
-	// - **TXT**: the valid character string.
+	// - **TXT**: a valid text character string.
 	//
-	// - **CAA**: the valid domain name of the certification authority to issue certificates.
+	// - **CAA**: a valid certification authority domain name to issue certificates.
 	//
-	// - **SRV**: the valid target host domain name.
+	// - **SRV**: a valid target host domain name.
 	//
-	// - **URI**: the valid URI string.
+	// - **URI**: a valid URI string.
+	//
+	// This parameter is not required when SourceType is set to tunnel_route. The server uses the CNAME of the referenced VPC tunnel for padding.
 	//
 	// example:
 	//
@@ -527,6 +535,10 @@ func (s *BatchCreateRecordsRequestRecordListData) GetSelector() *int32 {
 
 func (s *BatchCreateRecordsRequestRecordListData) GetTag() *string {
 	return s.Tag
+}
+
+func (s *BatchCreateRecordsRequestRecordListData) GetTunnelRouteId() *int64 {
+	return s.TunnelRouteId
 }
 
 func (s *BatchCreateRecordsRequestRecordListData) GetType() *int32 {
@@ -592,6 +604,11 @@ func (s *BatchCreateRecordsRequestRecordListData) SetSelector(v int32) *BatchCre
 
 func (s *BatchCreateRecordsRequestRecordListData) SetTag(v string) *BatchCreateRecordsRequestRecordListData {
 	s.Tag = &v
+	return s
+}
+
+func (s *BatchCreateRecordsRequestRecordListData) SetTunnelRouteId(v int64) *BatchCreateRecordsRequestRecordListData {
+	s.TunnelRouteId = &v
 	return s
 }
 

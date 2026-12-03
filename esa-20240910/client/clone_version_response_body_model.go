@@ -24,7 +24,7 @@ type CloneVersionResponseBody struct {
 	//
 	// 1
 	CloneVersion *int32 `json:"CloneVersion,omitempty" xml:"CloneVersion,omitempty"`
-	// The version number that was cloned.
+	// The version number of the source version.
 	//
 	// example:
 	//

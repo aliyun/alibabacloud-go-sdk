@@ -20,7 +20,7 @@ type iDeleteRoutineEnvironmentVariablesShrinkRequest interface {
 type DeleteRoutineEnvironmentVariablesShrinkRequest struct {
 	// The environment name. Valid values:
 	//
-	// - `staging`: the staging environment.
+	// - `staging`: the test environment.
 	//
 	// - `production`: the production environment.
 	//
@@ -30,7 +30,7 @@ type DeleteRoutineEnvironmentVariablesShrinkRequest struct {
 	//
 	// production
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
-	// The keys of the environment variables to delete.
+	// The list of environment variable keys to delete.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DeleteRoutineEnvironmentVariablesShrinkRequest struct {
 	//
 	// ["LOG_LEVEL"]
 	EnvironmentVariableKeysShrink *string `json:"EnvironmentVariableKeys,omitempty" xml:"EnvironmentVariableKeys,omitempty"`
-	// The name of the routine.
+	// The name of the routine function.
 	//
 	// This parameter is required.
 	//

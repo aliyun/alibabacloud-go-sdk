@@ -16,15 +16,15 @@ type iRollbackEnvironmentVersionRequest interface {
 }
 
 type RollbackEnvironmentVersionRequest struct {
-	// The environment name.
+	// The name of the environment.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 默认环境
+	// Default environment
 	EnvironmentName *string `json:"EnvironmentName,omitempty" xml:"EnvironmentName,omitempty"`
-	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+	// The site ID. You can call the [ListSites](~~ListSites~~) operation to query the site ID.
 	//
 	// This parameter is required.
 	//

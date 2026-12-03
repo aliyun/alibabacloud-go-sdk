@@ -16,15 +16,15 @@ type iUpgradeEnvironmentVersionRequest interface {
 }
 
 type UpgradeEnvironmentVersionRequest struct {
-	// The environment name. The version of this environment is upgraded and deployed to the environment with the next priority level.
+	// The name of the environment. The version of this environment is upgraded and deployed to the environment at the next priority level.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 默认环境
+	// Default environment
 	EnvironmentName *string `json:"EnvironmentName,omitempty" xml:"EnvironmentName,omitempty"`
-	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+	// The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
 	//
 	// This parameter is required.
 	//

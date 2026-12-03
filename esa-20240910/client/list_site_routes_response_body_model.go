@@ -206,7 +206,7 @@ type ListSiteRoutesResponseBodyConfigs struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The execution order of the rule.
 	//

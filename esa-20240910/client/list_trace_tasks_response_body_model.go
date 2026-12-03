@@ -22,7 +22,7 @@ type iListTraceTasksResponseBody interface {
 }
 
 type ListTraceTasksResponseBody struct {
-	// The number of pages.
+	// The total number of pages.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListTraceTasksResponseBody struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: any integer from 1 to 1000.
+	// The number of entries per page. Valid values: an integer from 1 to 1000.
 	//
 	// example:
 	//
@@ -135,19 +135,19 @@ type ListTraceTasksResponseBodyList struct {
 	//
 	// xx.xx.xx.xx
 	ClientIp *string `json:"ClientIp,omitempty" xml:"ClientIp,omitempty"`
-	// The time when the report was created. Format: yyyy-MM-dd HH:mm:ss. Time zone: UTC+8.
+	// The time when the report was created. Format: yyyy-MM-dd HH:mm:ss. Time zone: +08:00.
 	//
 	// example:
 	//
 	// 2022-12-10 15:11:47
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The diagnose ID.
+	// The diagnostic ID.
 	//
 	// example:
 	//
 	// f2a18ad5
 	DiagnoseId *string `json:"DiagnoseId,omitempty" xml:"DiagnoseId,omitempty"`
-	// The diagnose URL.
+	// The diagnostic URL.
 	//
 	// example:
 	//
@@ -159,13 +159,13 @@ type ListTraceTasksResponseBodyList struct {
 	//
 	// http://www.example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The expiration time. The value is a UNIX timestamp. Unit: seconds.
+	// The expiration time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1669285111
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The remaining number of available diagnostic attempts.
+	// The remaining diagnostic quota.
 	//
 	// example:
 	//
@@ -181,17 +181,17 @@ type ListTraceTasksResponseBodyList struct {
 	//
 	// - 3: Running.
 	//
-	// - 4: Waiting.
+	// - 4: Pending.
 	//
 	// example:
 	//
 	// 0
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The status of the diagnose URL. Valid values:
+	// The status of the diagnostic URL. Valid values:
 	//
 	// - 1: Active.
 	//
-	// - 0: Expired.
+	// - 0: Invalid.
 	//
 	// example:
 	//
@@ -203,13 +203,13 @@ type ListTraceTasksResponseBodyList struct {
 	//
 	// 000000xxxxxxxxxxxxxxxxxxxxxxxxxxxx475e
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The time consumed to generate the report.
+	// The report generation duration.
 	//
 	// example:
 	//
 	// 1
 	TimeConsuming *int64 `json:"TimeConsuming,omitempty" xml:"TimeConsuming,omitempty"`
-	// The trace ID of the diagnostic task.
+	// The diagnostic trace ID.
 	//
 	// example:
 	//

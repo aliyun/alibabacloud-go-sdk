@@ -16,7 +16,7 @@ type iGetSiteOriginClientCertificateRequest interface {
 }
 
 type GetSiteOriginClientCertificateRequest struct {
-	// The certificate ID.
+	// The certificate ID. You can call the UploadSiteOriginClientCertificate operation to upload an origin client certificate and obtain the ID from the response.
 	//
 	// This parameter is required.
 	//

@@ -208,7 +208,7 @@ type UpdateOriginRuleRequest struct {
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// Indicates whether the rule is enabled. This parameter is not required when you add a global configuration. Valid values:
 	//

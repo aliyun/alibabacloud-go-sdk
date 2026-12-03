@@ -14,7 +14,7 @@ type iDeleteOriginPoolResponseBody interface {
 }
 
 type DeleteOriginPoolResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

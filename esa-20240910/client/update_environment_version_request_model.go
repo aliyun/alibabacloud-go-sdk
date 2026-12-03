@@ -24,9 +24,9 @@ type UpdateEnvironmentVersionRequest struct {
 	//
 	// example:
 	//
-	// 默认环境
+	// Default environment
 	EnvironmentName *string `json:"EnvironmentName,omitempty" xml:"EnvironmentName,omitempty"`
-	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+	// The site ID. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type UpdateEnvironmentVersionRequest struct {
 	//
 	// 33970510651****
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The new site version number.
+	// The updated site version number.
 	//
 	// This parameter is required.
 	//

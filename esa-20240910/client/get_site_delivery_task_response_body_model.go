@@ -148,7 +148,7 @@ type GetSiteDeliveryTaskResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"Region\\": \\"cn-hangzhou\\", \\"Endpoint\\": \\"https://***.oss-cn-hangzhou.aliyuncs.com\\", \\"BucketPath\\": \\"hjy-test002/online-logs\\"}
+	// {\"Region\": \"cn-hangzhou\", \"Endpoint\": \"https://***.oss-cn-hangzhou.aliyuncs.com\", \"BucketPath\": \"hjy-test002/online-logs\"}
 	SinkConfig interface{} `json:"SinkConfig,omitempty" xml:"SinkConfig,omitempty"`
 	// The site ID.
 	//

@@ -14,7 +14,7 @@ type iGetMainDomainNameRequest interface {
 }
 
 type GetMainDomainNameRequest struct {
-	// The site name.
+	// The name of the site. Set the value to the name of a site that is added to Edge Security Acceleration (ESA) within the current account. You can call the [ListSites](~~ListSites~~) operation to query site names. If the site does not exist, the operation returns a 404 SiteNotFound error.
 	//
 	// This parameter is required.
 	//

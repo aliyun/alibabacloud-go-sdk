@@ -18,7 +18,7 @@ type iSetClientCaCertificateHostnamesRequest interface {
 }
 
 type SetClientCaCertificateHostnamesRequest struct {
-	// A list of hostnames.
+	// The domain names.
 	//
 	// This parameter is required.
 	Hostnames []*string `json:"Hostnames,omitempty" xml:"Hostnames,omitempty" type:"Repeated"`

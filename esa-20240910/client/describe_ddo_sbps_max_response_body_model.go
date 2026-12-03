@@ -22,7 +22,7 @@ type iDescribeDDoSBpsMaxResponseBody interface {
 }
 
 type DescribeDDoSBpsMaxResponseBody struct {
-	// The end of the time range that was queried. The time is in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC+0.
+	// The end time of the retrieved data. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type DescribeDDoSBpsMaxResponseBody struct {
 	//
 	// 10000000000
 	MaxAtkBps *int64 `json:"MaxAtkBps,omitempty" xml:"MaxAtkBps,omitempty"`
-	// The peak attack PPS. Unit: pps.
+	// The peak attack packet rate. Unit: pps.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeDDoSBpsMaxResponseBody struct {
 	//
 	// A3790430-3A06-535F-A424-0998BD9A6C9F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The beginning of the time range to query. Specify the time in ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0.
+	// The start time of the data to retrieve. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//

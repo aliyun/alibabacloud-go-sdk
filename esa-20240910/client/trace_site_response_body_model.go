@@ -32,7 +32,7 @@ type TraceSiteResponseBody struct {
 	//
 	// 200
 	StatusCode *int32 `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *TraceSiteResponseBody) Validate() error {
 }
 
 type TraceSiteResponseBodyTrace struct {
-	// Indicates whether the module is matched. Valid values: true and false.
+	// Indicates whether the module is matched.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type TraceSiteResponseBodyTrace struct {
 	//
 	// SecRules
 	StepModuleName *string `json:"StepModuleName,omitempty" xml:"StepModuleName,omitempty"`
-	// The matching results of rules in the feature module.
+	// The matching result of rules in the feature module.
 	Trace []*TraceSiteResponseBodyTraceTrace `json:"Trace,omitempty" xml:"Trace,omitempty" type:"Repeated"`
 }
 
@@ -165,7 +165,7 @@ func (s *TraceSiteResponseBodyTrace) Validate() error {
 }
 
 type TraceSiteResponseBodyTraceTrace struct {
-	// The action to perform.
+	// The action performed.
 	//
 	// example:
 	//
@@ -177,13 +177,13 @@ type TraceSiteResponseBodyTraceTrace struct {
 	//
 	// rule
 	ConfigType *string `json:"ConfigType,omitempty" xml:"ConfigType,omitempty"`
-	// The mitigation capability (China).
+	// The mitigation capability in the Chinese mainland.
 	//
 	// example:
 	//
 	// cn300
 	DdosLevelDomestic *string `json:"DdosLevelDomestic,omitempty" xml:"DdosLevelDomestic,omitempty"`
-	// The mitigation capability (global, excluding China).
+	// The mitigation capability outside the Chinese mainland.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type TraceSiteResponseBodyTraceTrace struct {
 	//
 	// example:
 	//
-	// (ip.geoip.country eq \\"CN\\")
+	// (ip.geoip.country eq \"CN\")
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The mitigation capability.
 	//
@@ -243,13 +243,13 @@ type TraceSiteResponseBodyTraceTrace struct {
 	//
 	// 0
 	SiteVersion *int32 `json:"SiteVersion,omitempty" xml:"SiteVersion,omitempty"`
-	// The security-related rule type.
+	// The type of the security-related rule.
 	//
 	// example:
 	//
 	// l4_ddos
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The value specified in the IP access rule.
+	// The value configured for the IP access rule.
 	//
 	// example:
 	//

@@ -34,9 +34,9 @@ type ListErrorPagesRedirectRulesRequest struct {
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// The configuration type. You can use this parameter to query global or rule configurations. Valid values:
 	//
-	// - global: Global configurations.
+	// - global: Queries global configurations.
 	//
-	// - rule: Rule configurations.
+	// - rule: Queries rule configurations.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListErrorPagesRedirectRulesRequest struct {
 	//
 	// rule_example
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+	// The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
 	//
 	// This parameter is required.
 	//

@@ -20,7 +20,7 @@ type ListESAIPInfoResponseBody struct {
 	Content []*ListESAIPInfoResponseBodyContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
 	// The request ID.
 	//
-	// Example D03F9502-6653-127C-8A5F-0647197\\*\\*\\*\\*\\*
+	// Example D03F9502-6653-127C-8A5F-0647197\*\*\*\*\*
 	//
 	// example:
 	//

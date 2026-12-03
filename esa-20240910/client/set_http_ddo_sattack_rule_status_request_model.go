@@ -18,9 +18,9 @@ type iSetHttpDDoSAttackRuleStatusRequest interface {
 }
 
 type SetHttpDDoSAttackRuleStatusRequest struct {
-	// The list of rule IDs to be operated on. Separate multiple IDs with commas (,).
+	// The IDs of the rules to be managed. Separate multiple IDs with commas (,).
 	//
-	// > You can obtain this parameter by calling the [DescribeHttpDDoSAttackRules](~~DescribeHttpDDoSAttackRules~~) operation.
+	// > You can call the [DescribeHttpDDoSAttackRules](~~DescribeHttpDDoSAttackRules~~) operation to obtain the rule IDs.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,9 @@ type SetHttpDDoSAttackRuleStatusRequest struct {
 	//
 	// 87570
 	RuleIds *string `json:"RuleIds,omitempty" xml:"RuleIds,omitempty"`
-	// The site ID. You can obtain the site ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	// The ID of the site. You can obtain the ID by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) operation.
+	//
+	// > The site must use the Enterprise Edition plan and pass the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
 	//
 	// This parameter is required.
 	//
@@ -36,7 +38,7 @@ type SetHttpDDoSAttackRuleStatusRequest struct {
 	//
 	// 123456****
 	SiteId *int64 `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The rule status. Valid values:
+	// The status of the rule. Valid values:
 	//
 	// - **on**: Enabled.
 	//

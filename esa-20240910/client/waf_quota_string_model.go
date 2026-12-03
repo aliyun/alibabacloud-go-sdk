@@ -18,7 +18,7 @@ type WafQuotaString struct {
 	//
 	// example:
 	//
-	// ^\\d+$
+	// ^\d+$
 	Regexp *string `json:"Regexp,omitempty" xml:"Regexp,omitempty"`
 }
 

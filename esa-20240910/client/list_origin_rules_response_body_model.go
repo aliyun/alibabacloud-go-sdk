@@ -282,11 +282,11 @@ type ListOriginRulesResponseBodyConfigs struct {
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
-	// - Match specified requests: Set the value to a custom expression, for example: (http.host eq \\"video.example.com\\")
+	// - Match specified requests: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
 	//

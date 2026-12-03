@@ -18,7 +18,7 @@ type iSetClientCaCertificateHostnamesShrinkRequest interface {
 }
 
 type SetClientCaCertificateHostnamesShrinkRequest struct {
-	// A list of hostnames.
+	// The domain names.
 	//
 	// This parameter is required.
 	HostnamesShrink *string `json:"Hostnames,omitempty" xml:"Hostnames,omitempty"`

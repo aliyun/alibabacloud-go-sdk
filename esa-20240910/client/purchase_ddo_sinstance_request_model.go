@@ -36,7 +36,7 @@ type PurchaseDDoSInstanceRequest struct {
 	//
 	// cn_300
 	DDoSBurstableDomesticProtection *string `json:"DDoSBurstableDomesticProtection,omitempty" xml:"DDoSBurstableDomesticProtection,omitempty"`
-	// The instance specifications for outside China.
+	// The instance specifications for regions outside China.
 	//
 	// This parameter is required.
 	//

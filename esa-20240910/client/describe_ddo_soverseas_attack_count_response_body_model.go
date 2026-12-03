@@ -30,7 +30,7 @@ type DescribeDDoSOverseasAttackCountResponseBody struct {
 	//
 	// 2
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The number of attacks that have been used.
+	// The number of attacks used.
 	//
 	// example:
 	//

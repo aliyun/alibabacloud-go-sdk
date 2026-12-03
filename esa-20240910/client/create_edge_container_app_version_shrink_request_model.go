@@ -52,7 +52,7 @@ type CreateEdgeContainerAppVersionShrinkRequest struct {
 	//
 	//             "ProbeType": "tcpSocket",
 	//
-	//             "ProbeContent": "{\\"Port\\":8080}"
+	//             "ProbeContent": "{\"Port\":8080}"
 	//
 	//       },
 	//
@@ -66,7 +66,7 @@ type CreateEdgeContainerAppVersionShrinkRequest struct {
 	//
 	//             "ProbeType": "httpGet",
 	//
-	//             "ProbeContent": "{\\"Path\\":\\"/\\",\\"Port\\":80,\\"InitialDelaySeconds\\":10}"
+	//             "ProbeContent": "{\"Path\":\"/\",\"Port\":80,\"InitialDelaySeconds\":10}"
 	//
 	//       }
 	//

@@ -16,9 +16,9 @@ type iQuotaPageContentTypesValue interface {
 }
 
 type QuotaPageContentTypesValue struct {
-	// Indicates whether the corresponding Content-Type for custom response pages is enabled.
+	// The switch for the corresponding custom response page Content-Type.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The content length quota for the corresponding Content-Type in custom response pages.
+	// The content length quota for the corresponding custom response page Content-Type.
 	ContentLength *WafQuotaInteger `json:"ContentLength,omitempty" xml:"ContentLength,omitempty"`
 }
 

@@ -40,13 +40,13 @@ type ListSiteFunctionsRequest struct {
 	//
 	// - rule: Queries rule configurations.
 	//
-	// This parameter is optional. If you do not specify this parameter, global and rule configurations are not distinguished. This parameter takes effect only when the FunctionName parameter is specified.
+	// This parameter is optional. If you do not specify this parameter, the system does not distinguish between global and rule configurations. This parameter takes effect only when the FunctionName parameter is specified.
 	//
 	// example:
 	//
 	// rule
 	ConfigType *string `json:"ConfigType,omitempty" xml:"ConfigType,omitempty"`
-	// The name of the feature function.
+	// The name of the function.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListSiteFunctionsRequest struct {
 	//
 	// test
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The site ID. You can obtain the site ID by calling the [ListSites](~~ListSites~~) operation.
+	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
 	//
 	// This parameter is required.
 	//

@@ -157,7 +157,7 @@ type ListRoutineCodeVersionsResponseBodyCodeVersions struct {
 	//
 	// example:
 	//
-	// {\\"approver\\":[\\"348678\\",\\"111133\\",\\"411544\\"]}
+	// {\"approver\":[\"348678\",\"111133\",\"411544\"]}
 	ExtraInfo *string `json:"ExtraInfo,omitempty" xml:"ExtraInfo,omitempty"`
 	// Indicates whether environment variables exist.
 	HasEnvVars *bool `json:"HasEnvVars,omitempty" xml:"HasEnvVars,omitempty"`

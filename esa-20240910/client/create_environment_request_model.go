@@ -34,7 +34,7 @@ type CreateEnvironmentRequest struct {
 	//
 	// example:
 	//
-	// 默认环境
+	// Default environment
 	NextEnvironmentName *string `json:"NextEnvironmentName,omitempty" xml:"NextEnvironmentName,omitempty"`
 	// The environment rule.
 	//
@@ -42,9 +42,9 @@ type CreateEnvironmentRequest struct {
 	//
 	// example:
 	//
-	// ("ip" eq "1.1.1.1")
+	// (http.host eq "video.example.com")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
-	// The site ID. You can call the [ListSites](~~ListSites~~) operation to obtain the site ID.
+	// The site ID. You can obtain the ID by calling the [ListSites](~~ListSites~~) operation.
 	//
 	// This parameter is required.
 	//

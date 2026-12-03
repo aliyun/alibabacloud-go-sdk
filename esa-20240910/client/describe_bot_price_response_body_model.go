@@ -16,7 +16,7 @@ type iDescribeBotPriceResponseBody interface {
 }
 
 type DescribeBotPriceResponseBody struct {
-	// The price information.
+	// The pricing information.
 	PriceModel *DescribeBotPriceResponseBodyPriceModel `json:"PriceModel,omitempty" xml:"PriceModel,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -64,30 +64,30 @@ func (s *DescribeBotPriceResponseBody) Validate() error {
 type DescribeBotPriceResponseBodyPriceModel struct {
 	// The currency. Valid values:
 	//
-	// - JPY: Japanese Yen.
+	// - JPY: Japanese yen.
 	//
-	// - USD: US Dollar.
+	// - USD: US dollar.
 	//
-	// - CNY: Chinese Yuan.
+	// - CNY: Chinese yuan.
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The discount amount of the order.
+	// The discount amount for the order.
 	//
 	// example:
 	//
 	// 50
 	DiscountPrice *float32 `json:"DiscountPrice,omitempty" xml:"DiscountPrice,omitempty"`
-	// The final price of the order, which is the actual transaction price.
+	// The final order price, which is the actual transaction price.
 	//
 	// example:
 	//
 	// 100
 	Price *float32                                    `json:"Price,omitempty" xml:"Price,omitempty"`
 	Rule  *DescribeBotPriceResponseBodyPriceModelRule `json:"Rule,omitempty" xml:"Rule,omitempty" type:"Struct"`
-	// The original price of the order. Original price = actual transaction price + discount amount.
+	// The original order price, which equals the actual transaction price plus the discount amount.
 	//
 	// example:
 	//

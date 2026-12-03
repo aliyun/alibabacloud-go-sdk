@@ -14,7 +14,7 @@ type iUpdateCacheReserveResponseBody interface {
 }
 
 type UpdateCacheReserveResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

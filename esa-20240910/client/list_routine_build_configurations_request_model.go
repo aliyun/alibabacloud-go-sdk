@@ -14,7 +14,7 @@ type iListRoutineBuildConfigurationsRequest interface {
 }
 
 type ListRoutineBuildConfigurationsRequest struct {
-	// The list of ER routine names, separated by commas.
+	// The list of ER names, separated by commas.
 	//
 	// This parameter is required.
 	//

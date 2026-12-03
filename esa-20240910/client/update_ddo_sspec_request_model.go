@@ -28,7 +28,7 @@ type UpdateDDoSSpecRequest struct {
 	//
 	// CleanTraffic
 	DDoSBillingMode *string `json:"DDoSBillingMode,omitempty" xml:"DDoSBillingMode,omitempty"`
-	// The instance specification for Chinese mainland.
+	// The instance specifications in the Chinese mainland.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type UpdateDDoSSpecRequest struct {
 	//
 	// cn_300
 	DDoSBurstableDomesticProtection *string `json:"DDoSBurstableDomesticProtection,omitempty" xml:"DDoSBurstableDomesticProtection,omitempty"`
-	// The instance specification for regions outside Chinese mainland.
+	// The instance specifications outside the Chinese mainland.
 	//
 	// This parameter is required.
 	//

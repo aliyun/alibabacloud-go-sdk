@@ -16,7 +16,7 @@ type iGetWaitingRoomPreviewPageResponseBody interface {
 }
 
 type GetWaitingRoomPreviewPageResponseBody struct {
-	// The waiting room preview page URL.
+	// The URL of the waiting room preview page.
 	//
 	// example:
 	//

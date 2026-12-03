@@ -94,7 +94,7 @@ type GetImageTransformResponseBody struct {
 	//
 	// example:
 	//
-	// (http.request.uri.path.file_name eq \\"jpg\\")
+	// (http.request.uri.path.file_name eq \"jpg\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
 	//

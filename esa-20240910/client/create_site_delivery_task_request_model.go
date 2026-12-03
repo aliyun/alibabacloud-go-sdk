@@ -333,7 +333,7 @@ type CreateSiteDeliveryTaskRequestHttpDelivery struct {
 	//
 	// example:
 	//
-	// \\n
+	// \n
 	LogSplitWords *string `json:"LogSplitWords,omitempty" xml:"LogSplitWords,omitempty"`
 	// The maximum size per delivery. Unit: MB.
 	//

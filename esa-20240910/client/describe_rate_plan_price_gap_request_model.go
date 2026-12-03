@@ -20,17 +20,17 @@ type iDescribeRatePlanPriceGapRequest interface {
 }
 
 type DescribeRatePlanPriceGapRequest struct {
-	// The target plan name. You can obtain this value from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+	// The name of the target plan. You can obtain it by calling the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
 	//
 	// example:
 	//
 	// entranceplan
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The specification change type. Valid values:
+	// The type of the specification change. Valid values:
 	//
-	// - DOWNGRADE: downgrade.
+	// - DOWNGRADE: Downgrade.
 	//
-	// - UPGRADE: upgrade.
+	// - UPGRADE: Upgrade.
 	//
 	// example:
 	//

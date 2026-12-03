@@ -43,18 +43,10 @@ type iCreateLoadBalancerShrinkRequest interface {
 
 type CreateLoadBalancerShrinkRequest struct {
 	// The back-to-origin configuration across origin address pools.
-	//
-	// example:
-	//
-	// true
 	AdaptiveRoutingShrink *string `json:"AdaptiveRouting,omitempty" xml:"AdaptiveRouting,omitempty"`
 	// The list of default address pools.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 123
 	DefaultPoolsShrink *string `json:"DefaultPools,omitempty" xml:"DefaultPools,omitempty"`
 	// The detailed description of the load balancer for easy management and identification.
 	//
@@ -83,10 +75,6 @@ type CreateLoadBalancerShrinkRequest struct {
 	// The monitor configuration for health checks.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// order
 	MonitorShrink *string `json:"Monitor,omitempty" xml:"Monitor,omitempty"`
 	// The name of the load balancer. The name must pass the domain name format validation and be a subdomain of the site.
 	//
@@ -97,10 +85,6 @@ type CreateLoadBalancerShrinkRequest struct {
 	// lb.example.com
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The weighted round-robin configuration used to control the traffic distribution weights of different address pools.
-	//
-	// example:
-	//
-	// 123
 	RandomSteeringShrink *string `json:"RandomSteering,omitempty" xml:"RandomSteering,omitempty"`
 	// The address pools corresponding to primary regions.
 	//
@@ -125,26 +109,6 @@ type CreateLoadBalancerShrinkRequest struct {
 	// }
 	RegionPools interface{} `json:"RegionPools,omitempty" xml:"RegionPools,omitempty"`
 	// The rule information.
-	//
-	// example:
-	//
-	// {
-	//
-	//   "ENAM": [
-	//
-	//     12345678****
-	//
-	//   ],
-	//
-	//   "WNAM": [
-	//
-	//     23456789****,
-	//
-	//     23456789****
-	//
-	//   ]
-	//
-	// }
 	RulesShrink *string `json:"Rules,omitempty" xml:"Rules,omitempty"`
 	// The session persistence configuration. Valid values:
 	//

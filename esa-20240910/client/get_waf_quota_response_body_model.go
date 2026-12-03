@@ -70,7 +70,7 @@ type GetWafQuotaResponseBodyQuota struct {
 	ManagedRulesGroup *GetWafQuotaResponseBodyQuotaManagedRulesGroup `json:"ManagedRulesGroup,omitempty" xml:"ManagedRulesGroup,omitempty" type:"Struct"`
 	// The quota information for custom response pages.
 	Page *GetWafQuotaResponseBodyQuotaPage `json:"Page,omitempty" xml:"Page,omitempty" type:"Struct"`
-	// The quota information for scenario-specific protection rules.
+	// The quota information for scenario-specific protection.
 	ScenePolicy *GetWafQuotaResponseBodyQuotaScenePolicy `json:"ScenePolicy,omitempty" xml:"ScenePolicy,omitempty" type:"Struct"`
 	// The quota information for slider CAPTCHA pages.
 	SliderCaptchaPage *GetWafQuotaResponseBodyQuotaSliderCaptchaPage `json:"SliderCaptchaPage,omitempty" xml:"SliderCaptchaPage,omitempty" type:"Struct"`
@@ -175,7 +175,7 @@ func (s *GetWafQuotaResponseBodyQuota) Validate() error {
 type GetWafQuotaResponseBodyQuotaCaptcha struct {
 	// Indicates whether CAPTCHA rules are enabled.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The total quantity quota for CAPTCHA rules.
+	// The total quantity quota of allowed CAPTCHA rules.
 	NumberTotal *WafQuotaInteger `json:"NumberTotal,omitempty" xml:"NumberTotal,omitempty"`
 }
 
@@ -217,13 +217,13 @@ func (s *GetWafQuotaResponseBodyQuotaCaptcha) Validate() error {
 type GetWafQuotaResponseBodyQuotaList struct {
 	// Indicates whether custom lists are enabled.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The object that contains quota information for each item type in custom lists.
+	// The object that contains the quota information for each item type in custom lists.
 	Items map[string]*QuotaListItemsValue `json:"Items,omitempty" xml:"Items,omitempty"`
-	// The quantity quota for items in each custom list.
+	// The quantity quota of allowed items in each custom list.
 	NumberItemsPerList *WafQuotaInteger `json:"NumberItemsPerList,omitempty" xml:"NumberItemsPerList,omitempty"`
-	// The total quantity quota for items across all custom lists.
+	// The total quantity quota of allowed items across all custom lists.
 	NumberItemsTotal *WafQuotaInteger `json:"NumberItemsTotal,omitempty" xml:"NumberItemsTotal,omitempty"`
-	// The total quantity quota for custom lists.
+	// The total quantity quota of allowed custom lists.
 	NumberTotal *WafQuotaInteger `json:"NumberTotal,omitempty" xml:"NumberTotal,omitempty"`
 }
 
@@ -302,7 +302,7 @@ func (s *GetWafQuotaResponseBodyQuotaList) Validate() error {
 type GetWafQuotaResponseBodyQuotaManagedRulesGroup struct {
 	// Indicates whether WAF managed rule groups are enabled.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The total quantity quota for WAF managed rule groups.
+	// The total quantity quota of allowed WAF managed rule groups.
 	NumberTotal *WafQuotaInteger `json:"NumberTotal,omitempty" xml:"NumberTotal,omitempty"`
 }
 
@@ -342,11 +342,11 @@ func (s *GetWafQuotaResponseBodyQuotaManagedRulesGroup) Validate() error {
 }
 
 type GetWafQuotaResponseBodyQuotaPage struct {
-	// The object that contains quota information for each Content-Type in custom response pages.
+	// The object that contains the quota information for each Content-Type in custom response pages.
 	ContentTypes map[string]*QuotaPageContentTypesValue `json:"ContentTypes,omitempty" xml:"ContentTypes,omitempty"`
 	// Indicates whether custom response pages are enabled.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The total quantity quota for custom response pages.
+	// The total quantity quota of allowed custom response pages.
 	NumberTotal *WafQuotaInteger `json:"NumberTotal,omitempty" xml:"NumberTotal,omitempty"`
 }
 
@@ -397,7 +397,7 @@ func (s *GetWafQuotaResponseBodyQuotaPage) Validate() error {
 type GetWafQuotaResponseBodyQuotaScenePolicy struct {
 	// Indicates whether the scenario-specific protection feature is enabled.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The total quantity quota for scenario-specific protection rules.
+	// The total quantity quota of allowed scenario-specific protection rules.
 	NumberTotal *WafQuotaInteger `json:"NumberTotal,omitempty" xml:"NumberTotal,omitempty"`
 }
 
@@ -437,7 +437,7 @@ func (s *GetWafQuotaResponseBodyQuotaScenePolicy) Validate() error {
 }
 
 type GetWafQuotaResponseBodyQuotaSliderCaptchaPage struct {
-	// Indicates whether slider CAPTCHA pages are enabled.
+	// The switch for slider CAPTCHA pages.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	// The quantity quota for slider CAPTCHA pages.
 	NumberTotal *WafQuotaInteger `json:"NumberTotal,omitempty" xml:"NumberTotal,omitempty"`

@@ -1,3 +1,6 @@
+2026-12-03 Version: v3.14.3
+- Generated golang 2024-09-10 for ESA.
+
 2026-11-12 Version: v3.14.2
 - Generated golang 2024-09-10 for ESA.
 

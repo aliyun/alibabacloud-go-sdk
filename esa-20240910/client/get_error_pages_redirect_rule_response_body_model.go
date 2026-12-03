@@ -56,15 +56,15 @@ type GetErrorPagesRedirectRuleResponseBody struct {
 	//
 	// CB1A380B-09F0-41BB-280B-72F8FD6DA2FE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The rule content, which uses a conditional expression to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are supported:
+	// The rule content. A conditional expression is used to match user requests. You do not need to set this parameter when adding a global configuration. Two scenarios are available:
 	//
 	// - Match all incoming requests: Set the value to true.
 	//
-	// - Match specified requests: Set the value to a custom expression, such as (http.host eq "video.example.com").
+	// - Match specified requests: Set the value to a custom expression, such as (http.host eq \"video.example.com\").
 	//
 	// example:
 	//
-	// (http.host eq \\"video.example.com\\")
+	// (http.host eq \"video.example.com\")
 	Rule *string `json:"Rule,omitempty" xml:"Rule,omitempty"`
 	// The rule switch. You do not need to set this parameter when adding a global configuration. Valid values:
 	//
@@ -227,7 +227,7 @@ type GetErrorPagesRedirectRuleResponseBodyErrorPagesRedirect struct {
 	//
 	// 400
 	StatusCode *string `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// The target URL after redirection.
+	// The target URL address after redirection.
 	//
 	// example:
 	//

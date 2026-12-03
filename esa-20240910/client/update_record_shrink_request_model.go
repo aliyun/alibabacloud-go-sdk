@@ -36,15 +36,15 @@ type iUpdateRecordShrinkRequest interface {
 }
 
 type UpdateRecordShrinkRequest struct {
-	// The origin server authentication information for a CNAME record.
+	// The origin authentication information of the CNAME record.
 	AuthConfShrink *string `json:"AuthConf,omitempty" xml:"AuthConf,omitempty"`
-	// The business scenario when record acceleration is enabled. This parameter is not required for records without acceleration enabled. Valid values:
+	// The business scenario when record acceleration is enabled. This parameter is not required for records that do not have acceleration enabled. Valid values:
 	//
-	// - **video_image**: Video and image.
+	// - **video_image**: videos and images.
 	//
-	// - **api**: API.
+	// - **api**: API operations.
 	//
-	// - **web**: Web page.
+	// - **web**: web pages.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type UpdateRecordShrinkRequest struct {
 	//
 	// }
 	DataShrink *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The back-to-origin host policy. This parameter takes effect when the record type is CNAME and specifies the host header policy for back-to-origin requests. Valid values:
+	// The back-to-origin host policy. This parameter takes effect when the record type is CNAME. It specifies the host policy for back-to-origin requests. Valid values:
 	//
-	// - **follow_hostname**: Follows the host record.
+	// - **follow_hostname**: follows the host record.
 	//
-	// - **follow_origin_domain**: Follows the origin domain name.
+	// - **follow_origin_domain**: follows the origin domain name.
 	//
 	// example:
 	//
@@ -92,9 +92,9 @@ type UpdateRecordShrinkRequest struct {
 	HttpsPorts *string `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty"`
 	// Specifies whether to enable proxy acceleration for the record. Only CNAME, A, and AAAA records support proxy acceleration. Valid values:
 	//
-	// - **true**: Enables proxy acceleration.
+	// - **true**: enables proxy acceleration.
 	//
-	// - **false**: Disables proxy acceleration.
+	// - **false**: disables proxy acceleration.
 	//
 	// example:
 	//
@@ -108,31 +108,33 @@ type UpdateRecordShrinkRequest struct {
 	//
 	// 1234567890123
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The origin server type for a CNAME record. This parameter is required when you add a CNAME record. Valid values:
+	// The origin server type of the CNAME record. This parameter is required when you add a CNAME record. Valid values:
 	//
-	// - **OSS**: OSS origin server.
+	// - **OSS**: an OSS origin server.
 	//
-	// - **S3**: S3 origin server.
+	// - **S3**: an S3 origin server.
 	//
-	// - **LB**: Load balancer origin server.
+	// - **LB**: a load balancing origin server.
 	//
-	// - **OP**: Origin address pool origin server.
+	// - **OP**: an IPAM pool origin server.
 	//
-	// - **Domain**: Common domain name origin server.
+	// - **Domain**: a regular domain name origin server.
 	//
-	// If this parameter is not specified or is left empty, the default value is **Domain**, which indicates a common domain name origin server.
+	// - **tunnel_route**: a tunnel routing origin server. In this case, Type must be set to CNAME, Proxied must be set to true, and an existing tunnel routing must be specified by using Data.TunnelRouteId.
+	//
+	// If this parameter is not passed or is left empty, the default value is Domain, which indicates a regular domain name origin server.
 	//
 	// example:
 	//
 	// OSS
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The time-to-live (TTL) of the record, in seconds. Valid values: **30*	- to **86400**, or **1**. A value of 1 indicates that the TTL is automatic.
+	// The time-to-live (TTL) of the record, in seconds. Valid values: **30*	- to **86400**, or **1**. A value of 1 indicates that the TTL is automatically determined.
 	//
 	// example:
 	//
 	// 30
 	Ttl *int32 `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
-	// The DNS record type. Examples include A, AAAA, CNAME, and TXT.
+	// The DNS record type. Examples: A, AAAA, CNAME, and TXT.
 	//
 	// example:
 	//

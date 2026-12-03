@@ -52,7 +52,7 @@ type CreateEdgeContainerAppVersionRequest struct {
 	//
 	//             "ProbeType": "tcpSocket",
 	//
-	//             "ProbeContent": "{\\"Port\\":8080}"
+	//             "ProbeContent": "{\"Port\":8080}"
 	//
 	//       },
 	//
@@ -66,7 +66,7 @@ type CreateEdgeContainerAppVersionRequest struct {
 	//
 	//             "ProbeType": "httpGet",
 	//
-	//             "ProbeContent": "{\\"Path\\":\\"/\\",\\"Port\\":80,\\"InitialDelaySeconds\\":10}"
+	//             "ProbeContent": "{\"Path\":\"/\",\"Port\":80,\"InitialDelaySeconds\":10}"
 	//
 	//       }
 	//
@@ -550,7 +550,7 @@ type CreateEdgeContainerAppVersionRequestContainersProbeContent struct {
 	//
 	// example:
 	//
-	// [{\\"Content-Type\\":\\"application/json\\"}]
+	// [{\"Content-Type\":\"application/json\"}]
 	HttpHeaders *string `json:"HttpHeaders,omitempty" xml:"HttpHeaders,omitempty"`
 	// The initial delay time for the container probe. Unit: seconds. For example, a value of 5 indicates that the initial delay time is set to 5 seconds.
 	//

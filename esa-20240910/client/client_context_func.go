@@ -99,7 +99,7 @@ func (client *Client) ActivateVersionManagementWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Creates a user opportunity ticket.
+// Creates a user business opportunity ticket.
 //
 // @param request - AddUserBusinessFormRequest
 //
@@ -225,6 +225,12 @@ func (client *Client) ApplyCertificateWithContext(ctx context.Context, request *
 //
 // Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
 //
+// Description:
+//
+// Reapplies for a free certificate for a SaaS domain name.
+//
+// Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+//
 // @param request - ApplyCustomHostnameCertificateRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -267,13 +273,11 @@ func (client *Client) ApplyCustomHostnameCertificateWithContext(ctx context.Cont
 
 // Summary:
 //
-// Adds DNS records in batches and supports multiple record types.
+// Creates multiple DNS records in batches and supports various record types.
 //
 // Description:
 //
-// This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-//
-// Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+// This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
 //
 // @param tmpReq - BatchCreateRecordsRequest
 //
@@ -1923,7 +1927,13 @@ func (client *Client) CreateEdgeContainerAppImageSecretWithContext(ctx context.C
 
 // Summary:
 //
-// Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+// Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+//
+// Description:
+//
+// Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+//
+// Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
 //
 // @param request - CreateEdgeContainerAppRecordRequest
 //
@@ -2045,7 +2055,13 @@ func (client *Client) CreateEdgeContainerAppVersionWithContext(ctx context.Conte
 
 // Summary:
 //
-// Creates a site environment.
+// Creates a new site environment.
+//
+// Description:
+//
+// Creates a new site environment.
+//
+// Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
 //
 // @param request - CreateEnvironmentRequest
 //
@@ -2101,7 +2117,7 @@ func (client *Client) CreateEnvironmentWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Creates an error code redirect rule.
+// Creates an error code redirection rule.
 //
 // @param tmpReq - CreateErrorPagesRedirectRuleRequest
 //
@@ -2587,11 +2603,11 @@ func (client *Client) CreateHttpsApplicationConfigurationWithContext(ctx context
 
 // Summary:
 //
-// Create HTTPS basic configuration for a site.
+// Creates the basic HTTPS configuration for a site.
 //
 // Description:
 //
-// A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+// A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
 //
 // @param request - CreateHttpsBasicConfigurationRequest
 //
@@ -3009,7 +3025,9 @@ func (client *Client) CreateLoadBalancerWithContext(ctx context.Context, tmpReq 
 //
 // Description:
 //
-// The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+// The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+//
+// Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
 //
 // @param request - CreateNetworkOptimizationRequest
 //
@@ -3093,11 +3111,11 @@ func (client *Client) CreateNetworkOptimizationWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+// Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
 //
 // Description:
 //
-// You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+// You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
 //
 // @param tmpReq - CreateOriginPoolRequest
 //
@@ -3401,7 +3419,11 @@ func (client *Client) CreatePageWithContext(ctx context.Context, tmpReq *CreateP
 
 // Summary:
 //
-// Creates a DNS record under a site.
+// Creates a DNS record for a site.
+//
+// Description:
+//
+// Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
 //
 // @param tmpReq - CreateRecordRequest
 //
@@ -3767,7 +3789,7 @@ func (client *Client) CreateRoutineBuildWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Creates an Edge Routine (ER) build configuration.
+// Creates an Edge Routine build configuration.
 //
 // @param tmpReq - CreateRoutineBuildConfigurationRequest
 //
@@ -4261,11 +4283,11 @@ func (client *Client) CreateScheduledPreloadJobWithContext(ctx context.Context, 
 //
 // Description:
 //
-// - Before you create a site, you must have an available plan instance.
+// - You must have an available plan instance before you create a site.
 //
-// - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
+// - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
 //
-// - Each user can call this API operation up to 100 times per hour.
+// - You can call this operation up to 100 times per hour.
 //
 // @param request - CreateSiteRequest
 //
@@ -4677,6 +4699,84 @@ func (client *Client) CreateTransportLayerApplicationWithContext(ctx context.Con
 
 // Summary:
 //
+// Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+//
+// Description:
+//
+// Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+//
+// @param tmpReq - CreateTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateTunnelRouteResponse
+func (client *Client) CreateTunnelRouteWithContext(ctx context.Context, tmpReq *CreateTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *CreateTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateTunnelRouteShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.VSwitchIds) {
+		request.VSwitchIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.VSwitchIds, dara.String("VSwitchIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Endpoint) {
+		query["Endpoint"] = request.Endpoint
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	if !dara.IsNil(request.VSwitchIdsShrink) {
+		query["VSwitchIds"] = request.VSwitchIdsShrink
+	}
+
+	if !dara.IsNil(request.VpcId) {
+		query["VpcId"] = request.VpcId
+	}
+
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateTunnelRouteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a web monitoring configuration.
 //
 // @param request - CreateUrlObservationRequest
@@ -5045,6 +5145,68 @@ func (client *Client) CreateVideoProcessingWithContext(ctx context.Context, requ
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateVideoProcessingResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+//
+// Description:
+//
+// A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+//
+// @param tmpReq - CreateVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateVpcTunnelResponse
+func (client *Client) CreateVpcTunnelWithContext(ctx context.Context, tmpReq *CreateVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *CreateVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateVpcTunnelShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Routes) {
+		request.RoutesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Routes, dara.String("Routes"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.RoutesShrink) {
+		query["Routes"] = request.RoutesShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateVpcTunnelResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -6921,7 +7083,7 @@ func (client *Client) DeleteOriginClientCertificateWithContext(ctx context.Conte
 
 // Summary:
 //
-// # Delete Origin Address Pool
+// Deletes a specified origin pool.
 //
 // @param request - DeleteOriginPoolRequest
 //
@@ -7105,7 +7267,7 @@ func (client *Client) DeletePageWithContext(ctx context.Context, request *Delete
 
 // Summary:
 //
-// Deletes a DNS record based on its RecordId.
+// Deletes a single DNS record for a site based on the record ID.
 //
 // @param request - DeleteRecordRequest
 //
@@ -7391,9 +7553,9 @@ func (client *Client) DeleteRoutineCodeVersionWithContext(ctx context.Context, r
 //
 // ## Request description
 //
-// - When you create a deployment for a routine code version, the `Env` parameter only supports `staging` for the staging environment and `production` for the production environment.
+// - When you deploy a routine code version, the `Env` parameter only supports the test environment `staging` or the production environment `production`.
 //
-// - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic ratios for these versions must equal 100%.
+// - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.
 //
 // @param tmpReq - DeleteRoutineEnvironmentVariablesRequest
 //
@@ -7873,6 +8035,54 @@ func (client *Client) DeleteTransportLayerApplicationWithContext(ctx context.Con
 
 // Summary:
 //
+// Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+//
+// Description:
+//
+// Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+//
+// @param request - DeleteTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteTunnelRouteResponse
+func (client *Client) DeleteTunnelRouteWithContext(ctx context.Context, request *DeleteTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *DeleteTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TunnelRouteId) {
+		query["TunnelRouteId"] = request.TunnelRouteId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteTunnelRouteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes page monitoring configurations.
 //
 // @param request - DeleteUrlObservationRequest
@@ -8033,7 +8243,7 @@ func (client *Client) DeleteUserWafRulesetWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Deletes a version of a site. Version 0 cannot be deleted.
+// Deletes a site version. Version 0 cannot be deleted.
 //
 // @param request - DeleteVersionRequest
 //
@@ -8119,6 +8329,54 @@ func (client *Client) DeleteVideoProcessingWithContext(ctx context.Context, requ
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteVideoProcessingResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+//
+// Description:
+//
+// Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+//
+// @param request - DeleteVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteVpcTunnelResponse
+func (client *Client) DeleteVpcTunnelWithContext(ctx context.Context, request *DeleteVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *DeleteVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteVpcTunnelResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -8381,7 +8639,7 @@ func (client *Client) DeleteWaitingRoomRuleWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the price of a bot instance.
+// Queries the pricing of a bot instance.
 //
 // @param request - DescribeBotPriceRequest
 //
@@ -8425,7 +8683,7 @@ func (client *Client) DescribeBotPriceWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Invokes DescribeCacheReservePrice to query the price of a query cache reserve instance.
+// Invokes DescribeCacheReservePrice to query the price of a query cache reservation instance.
 //
 // @param request - DescribeCacheReservePriceRequest
 //
@@ -8477,7 +8735,7 @@ func (client *Client) DescribeCacheReservePriceWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the price for a cache-retained specification change.
+// Queries the price for a cache retention specification change.
 //
 // @param request - DescribeCacheReservePriceGapRequest
 //
@@ -8721,7 +8979,7 @@ func (client *Client) DescribeDDoSBpsListWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the peak BPS and PPS data of DDoS network-layer attacks.
+// Queries the peak BPS and PPS data for network-layer DDoS attacks.
 //
 // @param request - DescribeDDoSBpsMaxRequest
 //
@@ -8761,7 +9019,7 @@ func (client *Client) DescribeDDoSBpsMaxWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the peak values of DDoS attack events within a specified time range.
+// Queries the peak data of DDoS attack events within a specified time range.
 //
 // @param request - DescribeDDoSEventMaxRequest
 //
@@ -8873,7 +9131,7 @@ func (client *Client) DescribeDDoSL7QpsListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the number of DDoS attacks outside China.
+// Queries the number of DDoS attacks from outside China.
 //
 // @param request - DescribeDDoSOverseasAttackCountRequest
 //
@@ -8913,7 +9171,7 @@ func (client *Client) DescribeDDoSOverseasAttackCountWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries the price of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Queries the pricing of a DDoS instance.
 //
 // @param request - DescribeDDoSPriceRequest
 //
@@ -9185,7 +9443,7 @@ func (client *Client) DescribeHttpDDoSAttackRulesWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the accurate access control rules delivered by deep learning and mitigation.
+// Queries the accurate access control rules delivered by deep learning and protection.
 //
 // @param request - DescribeHttpDDoSIntelligentAclRulesRequest
 //
@@ -9429,11 +9687,11 @@ func (client *Client) DescribeRatePlanInstanceStatusWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the price of a plan, including its type and status.
+// Queries the pricing of plans, including information such as the plan type and plan status.
 //
 // Description:
 //
-// The purchase period is measured in months.
+// The subscription period is measured in months.
 //
 // @param request - DescribeRatePlanPriceRequest
 //
@@ -9485,11 +9743,11 @@ func (client *Client) DescribeRatePlanPriceWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the price difference for a plan specification change by calling DescribeRatePlanPriceGap.
+// Queries the price difference for a plan specification change.
 //
 // Description:
 //
-// The plan name and plan code can be obtained from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+// You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
 //
 // @param request - DescribeRatePlanPriceGapRequest
 //
@@ -9545,7 +9803,7 @@ func (client *Client) DescribeRatePlanPriceGapWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves metadata related to the rules engine.
+// Retrieves metadata related to the rule engine.
 //
 // @param request - DescribeRuleMetadataRequest
 //
@@ -9815,25 +10073,25 @@ func (client *Client) DescribeSiteTopDataWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Retrieves time series data for WAF event analysis of a site.
+// Retrieves the time series data for WAF event analysis of a site.
 //
 // Description:
 //
-// - If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+// - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
 //
-// - The time granularity of the returned data varies based on the time span between StartTime and EndTime.
+// - Returns data with different time granularities based on the time span between StartTime and EndTime.
 //
-//   - Less than or equal to 3 hours: returns data at 1-minute granularity.
+//   - If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.
 //
-//   - Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.
+//   - If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.
 //
-//   - Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.
+//   - If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.
 //
-//   - Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.
+//   - If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.
 //
-//   - Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.
+//   - If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.
 //
-// - Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.
+// - Because the number of accesses in the queried time range is large, data analytics may involve sampling.
 //
 // @param tmpReq - DescribeSiteWafTimeSeriesDataRequest
 //
@@ -9899,13 +10157,13 @@ func (client *Client) DescribeSiteWafTimeSeriesDataWithContext(ctx context.Conte
 
 // Summary:
 //
-// Retrieves the top data from WAF event analysis for a website.
+// Retrieves the top WAF event analysis data for a site.
 //
 // Description:
 //
-// - If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+// - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
 //
-// - Because of the high number of access requests during the query time range, data analytics may involve sampling.
+// - Due to the high volume of access requests in the queried time range, data analytics may involve sampling.
 //
 // @param tmpReq - DescribeSiteWafTopDataRequest
 //
@@ -9975,11 +10233,48 @@ func (client *Client) DescribeSiteWafTopDataWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+// Queries the pricing of a static IP instance.
+//
+// @param request - DescribeStaticIPPriceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeStaticIPPriceResponse
+func (client *Client) DescribeStaticIPPriceWithContext(ctx context.Context, request *DescribeStaticIPPriceRequest, runtime *dara.RuntimeOptions) (_result *DescribeStaticIPPriceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeStaticIPPrice"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeStaticIPPriceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
 //
 // Description:
 //
-//	Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+//	Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
 //
 // @param request - DescribeTraceDiagnoseReportRequest
 //
@@ -10095,7 +10390,7 @@ func (client *Client) DescribeUrlObservationDataWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the resource plan information of the current user.
+// Queries the current resource plan information of a user.
 //
 // @param request - DescribeUserResourcePackageRequest
 //
@@ -10163,17 +10458,17 @@ func (client *Client) DescribeUserResourcePackageWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the usage data of WAF by calling DescribeWafUsageData.
+// Queries the usage data of WAF.
 //
 // Description:
 //
-// Maximum storage duration: 93 days.
+// Maximum data storage duration: 93 days
 //
-//   - Maximum query time range: 31 days.
+//   - Maximum allowed query time span: 31 days
 //
-//   - Default time range: 24 hours.
+//   - Default time span: 24 hours
 //
-// All times are expressed in UTC+0.
+// All times are expressed in UTC.
 //
 // @param request - DescribeWafUsageDataRequest
 //
@@ -10385,7 +10680,7 @@ func (client *Client) EnableCustomScenePolicyWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Exports the CNAME values of all records for the current site. When you switch the site access mode to CNAME access, you can call this operation to retrieve pre-configured CNAME values and prevent service interruptions.
+// Exports the CNAME values of all records for the current site. When you switch the site onboarding method to CNAME onboarding, you can call this operation to retrieve pre-configured CNAME records to prevent service interruptions.
 //
 // @param request - ExportRecordCnamesRequest
 //
@@ -10857,7 +11152,7 @@ func (client *Client) GetClientCaCertificateWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the domain name bindinglist for a specified client CA certificate. If no certificate is specified, the domain name binding list for the ESA CA certificate is returned.
+// Retrieves the list of domain names bound to a specified client CA certificate. If no certificate is specified, retrieves the list of domain names bound to the ESA CA certificate.
 //
 // @param request - GetClientCaCertificateHostnamesRequest
 //
@@ -11589,7 +11884,7 @@ func (client *Client) GetEdgeContainerAppStatusWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Retrieves the version information of an edge container application. You can use the version information to select a specific version for publishing.
+// Retrieves the version information of an edge container application to select a version for release.
 //
 // @param request - GetEdgeContainerAppVersionRequest
 //
@@ -11881,7 +12176,7 @@ func (client *Client) GetErrorPagesRedirectRuleWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Downloads the failed file for a specified upload task.
+// Retrieves the download link for failed files.
 //
 // @param request - GetFailFileRequest
 //
@@ -12585,11 +12880,13 @@ func (client *Client) GetManagedTransformWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves the information of the longest-matching active site for a given record name under the current user. For example, if the input record name is www.test.example.com and the user has two active sites (test.example.com and example.com), the API returns the longest-matching active site test.example.com. If no matching active site is found, an error is returned.
+// Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
 //
 // Description:
 //
 // Used with the Edge Routine (ER) feature to automatically match an active site.
+//
+// This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
 //
 // @param request - GetMatchSiteRequest
 //
@@ -12709,7 +13006,7 @@ func (client *Client) GetOriginCaCertificateWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the back-to-origin client certificate information at the domain name granularity.
+// Retrieves the origin client certificate information at the domain name level.
 //
 // @param request - GetOriginClientCertificateRequest
 //
@@ -12789,7 +13086,11 @@ func (client *Client) GetOriginClientCertificateHostnamesWithContext(ctx context
 
 // Summary:
 //
-// Retrieves a specific source address pool by its source address pool ID.
+// Retrieves the information of a single origin address pool by origin address pool ID.
+//
+// Description:
+//
+// Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
 //
 // @param request - GetOriginPoolRequest
 //
@@ -13134,6 +13435,10 @@ func (client *Client) GetRealtimeDeliveryFieldWithContext(ctx context.Context, r
 // Summary:
 //
 // Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
+//
+// Description:
+//
+// Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
 //
 // @param request - GetRecordRequest
 //
@@ -13521,13 +13826,13 @@ func (client *Client) GetRoutineCodeVersionWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the status and other information of a specific code version of a specified Routine.
+// Queries the status and other information of a specific code version of a specified routine.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.
+// Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.
 //
 // @param request - GetRoutineCodeVersionInfoRequest
 //
@@ -14019,7 +14324,7 @@ func (client *Client) GetSiteNameExclusiveWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves the back-to-origin client certificate information at the site level.
+// Retrieves the site-level origin client certificate information.
 //
 // @param request - GetSiteOriginClientCertificateRequest
 //
@@ -14319,6 +14624,54 @@ func (client *Client) GetTransportLayerApplicationWithContext(ctx context.Contex
 
 // Summary:
 //
+// Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+//
+// Description:
+//
+// Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+//
+// @param request - GetTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTunnelRouteResponse
+func (client *Client) GetTunnelRouteWithContext(ctx context.Context, request *GetTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *GetTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TunnelRouteId) {
+		query["TunnelRouteId"] = request.TunnelRouteId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTunnelRouteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the execution status and runtime information of a file upload task by task ID.
 //
 // @param request - GetUploadTaskRequest
@@ -14449,7 +14802,7 @@ func (client *Client) GetUserLogDeliveryQuotaWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the maximum value of a numeric quota across all plans under a user.
+// Queries the maximum value of a numeric quota across all plans of the user.
 //
 // Description:
 //
@@ -14599,6 +14952,54 @@ func (client *Client) GetVideoProcessingWithContext(ctx context.Context, request
 
 // Summary:
 //
+// Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+//
+// Description:
+//
+// Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+//
+// @param request - GetVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetVpcTunnelResponse
+func (client *Client) GetVpcTunnelWithContext(ctx context.Context, request *GetVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *GetVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetVpcTunnelResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the match engine information for a specified site at a specific WAF phase. This information defines how WAF detects and processes different types of network requests.
 //
 // @param request - GetWafFilterRequest
@@ -14655,7 +15056,7 @@ func (client *Client) GetWafFilterWithContext(ctx context.Context, request *GetW
 
 // Summary:
 //
-// Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+// Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
 //
 // @param request - GetWafQuotaRequest
 //
@@ -14799,7 +15200,7 @@ func (client *Client) GetWafRulesetWithContext(ctx context.Context, request *Get
 
 // Summary:
 //
-// Queries the preview page URL of a waiting room.
+// Queries the preview page URL for a waiting room.
 //
 // @param request - GetWaitingRoomPreviewPageRequest
 //
@@ -14919,7 +15320,7 @@ func (client *Client) ListAsyncTasksWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Queries bot security instances.
+// Queries Bot security instances.
 //
 // @param request - ListBotInstancesRequest
 //
@@ -15063,7 +15464,7 @@ func (client *Client) ListCacheRulesWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Queries the list of China Shield certificates.
+// Queries the list of SSL certificates.
 //
 // @param request - ListCasCertificatesRequest
 //
@@ -16587,19 +16988,21 @@ func (client *Client) ListListsWithContext(ctx context.Context, tmpReq *ListList
 
 // Summary:
 //
-// # Query the status of origins in load balancers
+// Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
 //
 // Description:
 //
-// Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
+// Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
 //
-// - Healthy(healthy): The probe result is available.
+// - healthy: The probe result indicates that the origin server is active.
 //
-// - Unhealthy(unhealthy): The probe result is unavailable.
+// - unhealthy: The probe result indicates that the origin server is unavailable.
 //
-// - Unknown(unknown): Unknown, the monitor has not yet probed.
+// - unknown: The status is unknown because the monitor has not probed the origin server yet.
 //
-// - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+// - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+//
+// > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
 //
 // @param request - ListLoadBalancerOriginStatusRequest
 //
@@ -16891,7 +17294,11 @@ func (client *Client) ListOriginClientCertificatesWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+// Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+//
+// Description:
+//
+// Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
 //
 // @param request - ListOriginPoolsRequest
 //
@@ -17029,11 +17436,11 @@ func (client *Client) ListPagesWithContext(ctx context.Context, tmpReq *ListPage
 
 // Summary:
 //
-// Queries the pay-as-you-go plan instances.
+// Queries a list of pay-as-you-go plan instances.
 //
 // Description:
 //
-// Queries the pay-as-you-go plan instances under your account. You can filter and sort the instances based on various conditions.
+// This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
 //
 // @param request - ListPostpaidRatePlanInstancesRequest
 //
@@ -17073,11 +17480,11 @@ func (client *Client) ListPostpaidRatePlanInstancesWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the list of pay-as-you-go site plans available for purchase by a user.
+// Queries the pay-as-you-go site plans available for purchase.
 //
 // Description:
 //
-// By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.
+// This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.
 //
 // @param request - ListPostpaidSitePlansRequest
 //
@@ -17114,7 +17521,7 @@ func (client *Client) ListPostpaidSitePlansWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the minimum required plan version for site plan quotas, indicating the lowest plan version to which you must upgrade to use a quota.
+// Queries the minimum plan version required for a site plan quota to take effect.
 //
 // @param request - ListQuotasMinEffectPlanRequest
 //
@@ -17158,7 +17565,7 @@ func (client *Client) ListQuotasMinEffectPlanWithContext(ctx context.Context, re
 //
 // Description:
 //
-// DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+// DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
 //
 // @param request - ListRecordsRequest
 //
@@ -17278,7 +17685,7 @@ func (client *Client) ListRewriteUrlRulesWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Lists the build configurations for multiple routines by name.
+// Queries the build configurations of one or more routines.
 //
 // @param request - ListRoutineBuildConfigurationsRequest
 //
@@ -17322,7 +17729,7 @@ func (client *Client) ListRoutineBuildConfigurationsWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the list of Edge Routine (ER) build tasks.
+// Retrieves a list of ER build tasks.
 //
 // @param request - ListRoutineBuildsRequest
 //
@@ -17448,11 +17855,11 @@ func (client *Client) ListRoutineCodeVersionsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the environment variables of a Routine.
+// Queries the environment variables of an Edge Routine.
 //
 // Description:
 //
-// This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Routine names.
+// This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Edge Routine names.
 //
 // @param request - ListRoutineEnvironmentVariablesRequest
 //
@@ -18176,6 +18583,82 @@ func (client *Client) ListTransportLayerApplicationsWithContext(ctx context.Cont
 
 // Summary:
 //
+// Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+//
+// Description:
+//
+// Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+//
+// @param request - ListTunnelRoutesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTunnelRoutesResponse
+func (client *Client) ListTunnelRoutesWithContext(ctx context.Context, request *ListTunnelRoutesRequest, runtime *dara.RuntimeOptions) (_result *ListTunnelRoutesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTunnelRoutes"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTunnelRoutesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Lists the execution status and runtime information of file upload tasks by time and type.
 //
 // @param request - ListUploadTasksRequest
@@ -18312,7 +18795,7 @@ func (client *Client) ListUserDeliveryTasksWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the details of the plan instances purchased by the user.
+// Queries the plan instances purchased by the user and their details.
 //
 // @param request - ListUserRatePlanInstancesRequest
 //
@@ -18596,7 +19079,75 @@ func (client *Client) ListVideoProcessingsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+// Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+//
+// Description:
+//
+// Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+//
+// @param request - ListVpcTunnelsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListVpcTunnelsResponse
+func (client *Client) ListVpcTunnelsWithContext(ctx context.Context, request *ListVpcTunnelsRequest, runtime *dara.RuntimeOptions) (_result *ListVpcTunnelsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListVpcTunnels"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListVpcTunnelsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
 //
 // @param tmpReq - ListWafManagedRulesRequest
 //
@@ -19178,7 +19729,7 @@ func (client *Client) ModifyInstanceFeaturesWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Disables plan-related configurations with one click when changing the plan for a site.
+// Disables plan-related configurations when a site changes its plan.
 //
 // @param request - ModifySiteFeaturesRequest
 //
@@ -19230,7 +19781,7 @@ func (client *Client) ModifySiteFeaturesWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Activates the edge container service.
+// Activates Edge Container Service.
 //
 // @param request - OpenEdgeContainerRequest
 //
@@ -19468,7 +20019,7 @@ func (client *Client) PublishEdgeContainerAppVersionWithContext(ctx context.Cont
 
 // Summary:
 //
-// Publishes a specific version of Edge Routine code to a staging or production environment. When publishing to the production environment, you can perform a canary release to specific regions.
+// Publishes a specific version of Edge Routine code to a test or production environment. For production environments, you can perform a canary release to specific regions.
 //
 // @param request - PublishRoutineCodeVersionRequest
 //
@@ -19520,7 +20071,7 @@ func (client *Client) PublishRoutineCodeVersionWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Purchases a new bot instance.
+// Purchases a bot instance.
 //
 // @param request - PurchaseBotInstanceRequest
 //
@@ -19632,7 +20183,7 @@ func (client *Client) PurchaseCacheReserveWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Purchases a new Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Purchases a DDoS instance.
 //
 // @param request - PurchaseDDoSInstanceRequest
 //
@@ -19688,13 +20239,13 @@ func (client *Client) PurchaseDDoSInstanceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Calls the PurchaseRatePlan operation to purchase a plan.
+// Purchases a plan.
 //
 // Description:
 //
-// 1. You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
+// 1. Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
 //
-// 2. If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.
+// 2. If the acceleration region is not overseas, the site must have a valid ICP filing.
 //
 // @param request - PurchaseRatePlanRequest
 //
@@ -19772,6 +20323,50 @@ func (client *Client) PurchaseRatePlanWithContext(ctx context.Context, request *
 		BodyType:    dara.String("json"),
 	}
 	_result = &PurchaseRatePlanResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Purchases a static IP instance.
+//
+// @param request - PurchaseStaticIPInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PurchaseStaticIPInstanceResponse
+func (client *Client) PurchaseStaticIPInstanceWithContext(ctx context.Context, request *PurchaseStaticIPInstanceRequest, runtime *dara.RuntimeOptions) (_result *PurchaseStaticIPInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SiteInstanceId) {
+		query["SiteInstanceId"] = request.SiteInstanceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PurchaseStaticIPInstance"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PurchaseStaticIPInstanceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -20042,7 +20637,7 @@ func (client *Client) PutKvWithHighCapacityWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retries a routine replication task.
+// Retries task replication.
 //
 // @param request - ReDoRoutineBuildRequest
 //
@@ -20130,7 +20725,7 @@ func (client *Client) RebuildEdgeContainerAppStagingEnvWithContext(ctx context.C
 
 // Summary:
 //
-// Restores the status of a site that has been deactivated.
+// Restores a disabled site.
 //
 // @param request - RecoverSiteRequest
 //
@@ -20366,6 +20961,12 @@ func (client *Client) RollbackEdgeContainerAppVersionWithContext(ctx context.Con
 //
 // Rolls back the deployment version of an environment.
 //
+// Description:
+//
+// 回滚环境的部署版本。
+//
+// 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
+//
 // @param request - RollbackEnvironmentVersionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -20554,7 +21155,7 @@ func (client *Client) SetCertificateWithContext(ctx context.Context, request *Se
 
 // Summary:
 //
-// Binds hostnames to a specified client CA certificate. If you do not specify a certificate, the hostnames are bound to the ESA CA certificate.
+// Binds a domain name to a specified client CA certificate. If no certificate is specified, the domain name is bound to the ESA CA certificate.
 //
 // @param tmpReq - SetClientCaCertificateHostnamesRequest
 //
@@ -20724,6 +21325,12 @@ func (client *Client) SetDdosMaxBurstGbpsWithContext(ctx context.Context, reques
 //
 // Configures HTTP DDoS deep learning and protection settings.
 //
+// Description:
+//
+// 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+//
+// 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
+//
 // @param request - SetHttpDDoSAttackIntelligentProtectionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -20874,7 +21481,11 @@ func (client *Client) SetHttpDDoSAttackRuleActionWithContext(ctx context.Context
 
 // Summary:
 //
-// Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+// Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+//
+// Description:
+//
+// Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
 //
 // @param request - SetHttpDDoSAttackRuleStatusRequest
 //
@@ -21312,7 +21923,7 @@ func (client *Client) StopSiteWithContext(ctx context.Context, request *StopSite
 
 // Summary:
 //
-// Starts a cache purge or prefetch task after the file is uploaded successfully.
+// Starts a refresh or prefetch task after the refresh or prefetch file is successfully uploaded.
 //
 // @param request - SubmitUploadTaskRequest
 //
@@ -21416,11 +22027,11 @@ func (client *Client) TagResourcesWithContext(ctx context.Context, request *TagR
 
 // Summary:
 //
-// Performs Tracing Analysis. You can use this operation to construct and initiate an impersonation HTTP/HTTPS request to the ESA platform, displaying the site configuration matching and effective settings on the ESA platform for the request.
+// Performs Tracing Analysis. You can use this operation to construct and perform impersonation of an HTTP or HTTPS request to the Edge Security Acceleration (ESA) platform to display the matched and effective configurations for the requested site.
 //
 // Description:
 //
-//	Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.
+// <notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice>
 //
 // @param tmpReq - TraceSiteRequest
 //
@@ -21618,7 +22229,7 @@ func (client *Client) UpdateBotSpecWithContext(ctx context.Context, request *Upd
 
 // Summary:
 //
-// Modifies the cache reserve configuration of a site.
+// Modifies the cache reserve configuration for a site.
 //
 // @param request - UpdateCacheReserveRequest
 //
@@ -22066,7 +22677,7 @@ func (client *Client) UpdateCompressionRuleWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// You can only modify the priority of a rule configuration. You cannot modify global configurations.
+// You can only modify the priority of a rule configuration, not global configurations.
 //
 // @param request - UpdateConfigSequenceRequest
 //
@@ -22386,15 +22997,15 @@ func (client *Client) UpdateCustomScenePolicyWithContext(ctx context.Context, re
 //
 // Description:
 //
-// - Call `PurchaseDDoSInstance` to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.
+// - Use `PurchaseDDoSInstance` to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.
 //
-// - Call `ListDDoSInstances` to query the list of DDoS instances.
+// - Use `ListDDoSInstances` to query the list of DDoS instances.
 //
-// - Specification changes are not allowed within 31 days of purchase.
+// - You cannot modify the specifications within 31 days of the initial purchase.
 //
-// - You can change specifications once per calendar month (from the 1st to the 31st of each month).
+// - You can modify the specifications once per calendar month (from the 1st to the 31st).
 //
-// - After a successful specification change, billing starts immediately on the same day based on the new instance specifications.
+// - After the specifications are modified, billing is based on the new instance specifications starting from the same day.
 //
 // @param request - UpdateDDoSSpecRequest
 //
@@ -22680,7 +23291,7 @@ func (client *Client) UpdateEnvironmentWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Modifies the deployment version of an environment.
+// Updates the deployment version of an environment.
 //
 // @param request - UpdateEnvironmentVersionRequest
 //
@@ -23512,11 +24123,15 @@ func (client *Client) UpdateListWithContext(ctx context.Context, tmpReq *UpdateL
 
 // Summary:
 //
-// Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+// Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
 //
 // Description:
 //
-// This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.	Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+// This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.	Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+//
+// If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+//
+// Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
 //
 // @param tmpReq - UpdateLoadBalancerRequest
 //
@@ -23782,7 +24397,11 @@ func (client *Client) UpdateNetworkOptimizationWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Modifies a single origin address pool specified by the origin address pool ID.
+// Modifies a single origin address pool by specifying the origin address pool ID.
+//
+// Description:
+//
+// Modifies the enabled status and the list of origin servers for an origin address pool.
 //
 // @param tmpReq - UpdateOriginPoolRequest
 //
@@ -24250,11 +24869,11 @@ func (client *Client) UpdateRatePlanSpecWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Updates a DNS record and supports multiple record types and origin server authentication configurations.
+// Updates a DNS record, supporting multiple record types and origin authentication configurations.
 //
 // Description:
 //
-// This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+// This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
 //
 // ### Precautions
 //
@@ -25142,7 +25761,7 @@ func (client *Client) UpdateSiteDeliveryTaskStatusWithContext(ctx context.Contex
 
 // Summary:
 //
-// Replaces the plan instance for a site.
+// Changes the plan instance for a site.
 //
 // @param request - UpdateSiteInstanceRequest
 //
@@ -25294,11 +25913,11 @@ func (client *Client) UpdateSitePauseWithContext(ctx context.Context, request *U
 
 // Summary:
 //
-// Modifies the custom NS names for a single site.
+// Modifies the custom name server names for a single site.
 //
 // Description:
 //
-// The custom NS feature is available only for sites on the Enterprise edition plan.
+// The custom name server feature is available only for sites on the Enterprise plan.
 //
 // @param request - UpdateSiteVanityNSRequest
 //
@@ -25552,6 +26171,58 @@ func (client *Client) UpdateTransportLayerApplicationWithContext(ctx context.Con
 
 // Summary:
 //
+// Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+//
+// Description:
+//
+// Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+//
+// @param request - UpdateTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTunnelRouteResponse
+func (client *Client) UpdateTunnelRouteWithContext(ctx context.Context, request *UpdateTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *UpdateTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.TunnelRouteId) {
+		query["TunnelRouteId"] = request.TunnelRouteId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTunnelRouteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the URL observation configuration.
 //
 // @param request - UpdateUrlObservationRequest
@@ -25676,7 +26347,9 @@ func (client *Client) UpdateUserDeliveryTaskWithContext(ctx context.Context, req
 //
 // Description:
 //
-// This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+// This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+//
+// > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
 //
 // @param request - UpdateUserDeliveryTaskStatusRequest
 //
@@ -25944,6 +26617,58 @@ func (client *Client) UpdateVideoProcessingWithContext(ctx context.Context, requ
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateVideoProcessingResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+//
+// Description:
+//
+// Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+//
+// @param request - UpdateVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateVpcTunnelResponse
+func (client *Client) UpdateVpcTunnelWithContext(ctx context.Context, request *UpdateVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *UpdateVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateVpcTunnelResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -26388,6 +27113,12 @@ func (client *Client) UpdateWaitingRoomRuleWithContext(ctx context.Context, requ
 //
 // Upgrades the deployment version of an environment.
 //
+// Description:
+//
+// Upgrades the deployment version of an environment.
+//
+// Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
+//
 // @param request - UpgradeEnvironmentVersionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -26488,7 +27219,7 @@ func (client *Client) UploadClientCaCertificateWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Uploads a refresh or prefetch file to improve access speed.
+// Uploads a file for refresh or prefetching to improve access speed.
 //
 // Description:
 //

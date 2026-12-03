@@ -15,10 +15,12 @@ type iCreateRoutineBuildResponseBody interface {
 	GetRequestId() *string
 	SetRoutineBuildId(v int64) *CreateRoutineBuildResponseBody
 	GetRoutineBuildId() *int64
+	SetStatus(v string) *CreateRoutineBuildResponseBody
+	GetStatus() *string
 }
 
 type CreateRoutineBuildResponseBody struct {
-	// The build ID in Apsara Devops.
+	// The build ID in Yunxiao.
 	//
 	// example:
 	//
@@ -30,12 +32,18 @@ type CreateRoutineBuildResponseBody struct {
 	//
 	// 0AEDAF20-4DDF-4165-8750-47FF9C1929C9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ER build task ID.
+	// The ID of the ER build task.
 	//
 	// example:
 	//
 	// 159782040838348
 	RoutineBuildId *int64 `json:"RoutineBuildId,omitempty" xml:"RoutineBuildId,omitempty"`
+	// The status of the build task.
+	//
+	// example:
+	//
+	// pending
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s CreateRoutineBuildResponseBody) String() string {
@@ -58,6 +66,10 @@ func (s *CreateRoutineBuildResponseBody) GetRoutineBuildId() *int64 {
 	return s.RoutineBuildId
 }
 
+func (s *CreateRoutineBuildResponseBody) GetStatus() *string {
+	return s.Status
+}
+
 func (s *CreateRoutineBuildResponseBody) SetPipeLineRunId(v int64) *CreateRoutineBuildResponseBody {
 	s.PipeLineRunId = &v
 	return s
@@ -70,6 +82,11 @@ func (s *CreateRoutineBuildResponseBody) SetRequestId(v string) *CreateRoutineBu
 
 func (s *CreateRoutineBuildResponseBody) SetRoutineBuildId(v int64) *CreateRoutineBuildResponseBody {
 	s.RoutineBuildId = &v
+	return s
+}
+
+func (s *CreateRoutineBuildResponseBody) SetStatus(v string) *CreateRoutineBuildResponseBody {
+	s.Status = &v
 	return s
 }
 

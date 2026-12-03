@@ -14,7 +14,7 @@ type iUpdateListResponseBody interface {
 }
 
 type UpdateListResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
