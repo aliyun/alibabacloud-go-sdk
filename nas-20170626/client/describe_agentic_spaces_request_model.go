@@ -38,7 +38,7 @@ type DescribeAgenticSpacesRequest struct {
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The query token. Set the value to the NextToken value returned from the previous call.
+	// The query token. Set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iCreateFilesetResponseBody interface {
 }
 
 type CreateFilesetResponseBody struct {
-	// Fileset ID。
+	// The Fileset ID.
 	//
 	// example:
 	//

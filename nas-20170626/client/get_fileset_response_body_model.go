@@ -18,7 +18,7 @@ type iGetFilesetResponseBody interface {
 type GetFilesetResponseBody struct {
 	// The data details.
 	Data *GetFilesetResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type GetFilesetResponseBodyData struct {
 	//
 	// 2025-11-21 12:49:25
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The release protection property of the instance. Specifies whether the instance can be released from the console or by calling the [DeleteFileset](https://help.aliyun.com/document_detail/2402263.html) operation.
+	// The release protection property of the instance, which specifies whether the instance can be released from the console or by calling the [DeleteFileset](https://help.aliyun.com/document_detail/2402263.html) operation.
 	//
 	// -   true: Release protection is enabled.
 	//
 	// -   false (default): Release protection is disabled.
 	//
-	// > This property applies only to manual release operations and does not apply to system-initiated release operations.
+	// > This property only restricts manual release operations and does not take effect on system release operations.
 	//
 	// example:
 	//
@@ -88,19 +88,19 @@ type GetFilesetResponseBodyData struct {
 	//
 	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The file count usage.
+	// The number of used files.
 	//
-	// > Only CPFS for Lingjun 2.7.0 and later support this parameter.
+	// > This parameter is supported only by CPFS for Lingjun 2.7.0 and later.
 	//
 	// example:
 	//
 	// 1024
 	FileCountUsage *int64 `json:"FileCountUsage,omitempty" xml:"FileCountUsage,omitempty"`
-	// The file system ID.
+	// The ID of the file system.
 	//
-	// - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\\*\\*\\*\\*.
+	// - CPFS: The ID must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
 	//
-	// - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\\*\\*\\*\\*.
+	// - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\*\*\*\*.
 	//
 	// example:
 	//
@@ -112,9 +112,9 @@ type GetFilesetResponseBodyData struct {
 	//
 	// pathtoroot/fset/
 	FileSystemPath *string `json:"FileSystemPath,omitempty" xml:"FileSystemPath,omitempty"`
-	// The Fileset ID.
+	// The ID of the Fileset.
 	//
-	// > This parameter is required if the file system type is CPFS.
+	// > This parameter is required when the file system type is CPFS.
 	//
 	// example:
 	//
@@ -122,11 +122,11 @@ type GetFilesetResponseBodyData struct {
 	FsetId *string `json:"FsetId,omitempty" xml:"FsetId,omitempty"`
 	// The quota information.
 	//
-	// > Only CPFS for Lingjun 2.7.0 and later support this parameter.
+	// > This parameter is supported only by CPFS for Lingjun 2.7.0 and later.
 	Quota *GetFilesetResponseBodyDataQuota `json:"Quota,omitempty" xml:"Quota,omitempty" type:"Struct"`
-	// The capacity usage. Unit: bytes.
+	// The used storage capacity. Unit: bytes.
 	//
-	// > Only CPFS for Lingjun 2.7.0 and later support this parameter.
+	// > This parameter is supported only by CPFS for Lingjun 2.7.0 and later.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type GetFilesetResponseBodyData struct {
 	//
 	// - CREATING: The Fileset is being created.
 	//
-	// - CREATED: The Fileset is created and running as expected.
+	// - CREATED: The Fileset is created and running normally.
 	//
 	// - RELEASING: The Fileset is being released.
 	//
@@ -273,7 +273,7 @@ func (s *GetFilesetResponseBodyData) Validate() error {
 }
 
 type GetFilesetResponseBodyDataQuota struct {
-	// The file count limit of the quota. Value range:
+	// The file count limit of the quota. Valid values:
 	//
 	// - Minimum value: 10,000.
 	//
@@ -285,15 +285,15 @@ type GetFilesetResponseBodyDataQuota struct {
 	FileCountLimit *int64 `json:"FileCountLimit,omitempty" xml:"FileCountLimit,omitempty"`
 	// The total capacity limit of the quota. Unit: bytes.
 	//
-	// Value range:
+	// Valid values:
 	//
 	// - Minimum value: 10,737,418,240 (10 GiB).
 	//
-	// - Increment: 1,073,741,824 (1 GiB).
+	// - Step size: 1,073,741,824 (1 GiB).
 	//
 	// example:
 	//
-	// 10,737,418,240
+	// 10737418240
 	SizeLimit *int64 `json:"SizeLimit,omitempty" xml:"SizeLimit,omitempty"`
 }
 

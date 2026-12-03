@@ -1,3 +1,6 @@
+2026-12-03 Version: v4.7.6
+- Generated golang 2017-06-26 for NAS.
+
 2026-10-21 Version: v4.7.5
 - Update API CreateFileSystem: add request parameters HpnZone.
 

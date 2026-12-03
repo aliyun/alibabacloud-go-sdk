@@ -22,7 +22,7 @@ type iDescribeDirQuotasResponseBody interface {
 }
 
 type DescribeDirQuotasResponseBody struct {
-	// The collection of quota information for each directory.
+	// The quota information for each directory.
 	DirQuotaInfos []*DescribeDirQuotasResponseBodyDirQuotaInfos `json:"DirQuotaInfos,omitempty" xml:"DirQuotaInfos,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -30,13 +30,13 @@ type DescribeDirQuotasResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of directories on each page.
+	// The number of directories per page.
 	//
 	// example:
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -129,13 +129,17 @@ type DescribeDirQuotasResponseBodyDirQuotaInfos struct {
 	//
 	// /data/sub1
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The statistical status of the directory. The value is Initializing during initialization and Normal when the status is normal.
+	// The statistical status of the directory. Valid values:
+	//
+	// - Initializing: The directory is being initialized.
+	//
+	// - Normal: The directory is in a normal state.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The collection of quota information for each user.
+	// The quota information for each user.
 	UserQuotaInfos []*DescribeDirQuotasResponseBodyDirQuotaInfosUserQuotaInfos `json:"UserQuotaInfos,omitempty" xml:"UserQuotaInfos,omitempty" type:"Repeated"`
 }
 
@@ -197,53 +201,59 @@ func (s *DescribeDirQuotasResponseBodyDirQuotaInfos) Validate() error {
 }
 
 type DescribeDirQuotasResponseBodyDirQuotaInfosUserQuotaInfos struct {
-	// The maximum number of files that the user can create in the directory.
+	// The limit on the number of files for the user in the directory.
 	//
 	// example:
 	//
 	// 10000
 	FileCountLimit *int64 `json:"FileCountLimit,omitempty" xml:"FileCountLimit,omitempty"`
-	// The actual number of files owned by the user in the directory.
+	// The actual number of files for the user in the directory.
 	//
 	// example:
 	//
 	// 5100
 	FileCountReal *int64 `json:"FileCountReal,omitempty" xml:"FileCountReal,omitempty"`
-	// The quota type. Valid values: Accounting (statistical quota) and Enforcement (restrictive quota).
+	// The quota type. Valid values:
+	//
+	// - Accounting: statistical quota.
+	//
+	// - Enforcement: restriction quota.
 	//
 	// example:
 	//
 	// Accounting
 	QuotaType *string `json:"QuotaType,omitempty" xml:"QuotaType,omitempty"`
-	// The maximum total size of files that the user can store in the directory. Unit: GiB.
+	// The limit on the total size of files for the user in the directory. Unit: GiB.
 	//
 	// example:
 	//
 	// 1024
 	SizeLimit *int64 `json:"SizeLimit,omitempty" xml:"SizeLimit,omitempty"`
-	// The actual total size of files owned by the user in the directory. Unit: GiB.
+	// The actual total size of files for the user in the directory. Unit: GiB.
 	//
 	// example:
 	//
 	// 800
 	SizeReal *int64 `json:"SizeReal,omitempty" xml:"SizeReal,omitempty"`
-	// The actual total size of files owned by the user in the directory. Unit: bytes.
+	// The actual total size of files for the user in the directory. Unit: bytes.
 	//
 	// example:
 	//
 	// 858995833870
 	SizeRealInByte *int64 `json:"SizeRealInByte,omitempty" xml:"SizeRealInByte,omitempty"`
-	// The UID or GID to be restricted, depending on the value of UserType.
+	// The UID or GID to which the quota applies. The value depends on the UserType parameter.
 	//
 	// example:
 	//
 	// 500
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The type of the UserId. Valid values: Uid, Gid, and AllUsers.
+	// The type of the user ID. Valid values:
 	//
-	// - If the value is Uid or Gid, UserId has a return value.
+	// - Uid: The user ID is a UID. If this value is returned, the UserId parameter has a value.
 	//
-	// - If the value is AllUsers, UserId is empty.
+	// - Gid: The user ID is a GID. If this value is returned, the UserId parameter has a value.
+	//
+	// - AllUsers: The quota applies to all users. If this value is returned, the UserId parameter is empty.
 	//
 	// example:
 	//

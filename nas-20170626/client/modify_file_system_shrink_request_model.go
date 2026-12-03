@@ -20,7 +20,7 @@ type iModifyFileSystemShrinkRequest interface {
 }
 
 type ModifyFileSystemShrinkRequest struct {
-	// The auto-scaling configuration.
+	// The automatic expansion configuration.
 	AutoUpgradeConfigShrink *string `json:"AutoUpgradeConfig,omitempty" xml:"AutoUpgradeConfig,omitempty"`
 	// The description of the file system.
 	//
@@ -28,21 +28,21 @@ type ModifyFileSystemShrinkRequest struct {
 	//
 	// - The description must be 2 to 128 characters in length.
 	//
-	// - The description must start with a letter or Chinese character and cannot start with `http://` or `https://`.
+	// - It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
 	//
-	// - The description can contain digits, colons (:), underscores (_), or hyphens (-).
+	// - It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
 	// NAS-test-1
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The file system ID.
+	// The ID of the file system.
 	//
 	// - General-purpose NAS: `31a8e4****`.
 	//
-	// - Extreme NAS: The ID must start with `extreme-`, for example, `extreme-0015****`.
+	// - Extreme NAS: must start with `extreme-`, such as `extreme-0015****`.
 	//
-	// - Cloud Parallel File Storage (CPFS): The ID must start with `cpfs-`, for example, `cpfs-125487****`.
+	// - CPFS: must start with `cpfs-`, such as `cpfs-125487****`.
 	//
 	// This parameter is required.
 	//

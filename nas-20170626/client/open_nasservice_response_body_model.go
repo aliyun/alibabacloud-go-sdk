@@ -18,7 +18,7 @@ type iOpenNASServiceResponseBody interface {
 }
 
 type OpenNASServiceResponseBody struct {
-	// The details of the permission verification failure.
+	// The details of the permission check failure.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type OpenNASServiceResponseBody struct {
 	//
 	//   }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The order ID for activating the service.
+	// The order ID for the service activation.
 	//
 	// example:
 	//

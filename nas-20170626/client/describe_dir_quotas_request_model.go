@@ -20,7 +20,7 @@ type iDescribeDirQuotasRequest interface {
 }
 
 type DescribeDirQuotasRequest struct {
-	// The file system ID.
+	// The ID of the file system.
 	//
 	// This parameter is required.
 	//
@@ -30,13 +30,13 @@ type DescribeDirQuotasRequest struct {
 	FileSystemId *string `json:"FileSystemId,omitempty" xml:"FileSystemId,omitempty"`
 	// The page number.
 	//
-	// Start value (default value): 1.
+	// Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of directories on each page. Default value: 10.
+	// The number of directories per page. Default value: 10.
 	//
 	// Valid values: 1 to 100.
 	//
@@ -46,7 +46,7 @@ type DescribeDirQuotasRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The absolute path of the directory in the file system.
 	//
-	// If this parameter is left empty, all directories that have quotas configured in the file system are returned.
+	// If this parameter is left empty, all directories for which quotas are configured in the file system are returned.
 	//
 	// example:
 	//

@@ -36,9 +36,9 @@ type ListTagResourcesRequest struct {
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	// The resource type. Valid values:
 	//
-	// - filesystem: file system.
+	// - filesystem: file system
 	//
-	// - accesspoint: access point.
+	// - accesspoint: access point
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ListTagResourcesRequest struct {
 	//
 	// filesystem
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags. Array length: 1 to 20. If the array contains multiple tag objects, the tag key (Key) must be unique.
+	// The array of tags. Array length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.
 	Tag []*ListTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -112,13 +112,13 @@ type ListTagResourcesRequestTag struct {
 	//
 	// Limits:
 	//
-	// - Cannot be empty or an empty string.
+	// - It cannot be empty or an empty string.
 	//
-	// - Can be up to 128 characters in length.
+	// - It can be up to 128 characters in length.
 	//
-	// - Cannot start with `aliyun` or `acs:`.
+	// - It cannot start with `aliyun` or `acs:`.
 	//
-	// - Cannot contain `http://` or `https://`.
+	// - It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -128,9 +128,10 @@ type ListTagResourcesRequestTag struct {
 	//
 	// Limits:
 	//
-	// - Can be up to 128 characters in length.
 	//
-	// - Cannot contain `http://` or `https://`.
+	// - It can be up to 128 characters in length.
+	//
+	// - It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

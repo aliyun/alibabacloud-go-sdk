@@ -14,7 +14,7 @@ type iDescribeNfsAclRequest interface {
 }
 
 type DescribeNfsAclRequest struct {
-	// The file system ID.
+	// The ID of the file system.
 	//
 	// This parameter is required.
 	//

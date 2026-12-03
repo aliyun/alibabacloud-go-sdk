@@ -24,9 +24,9 @@ type CreateMountTargetResponseBody struct {
 	//
 	// 174494b666-x****.cn-hangzhou.nas.aliyuncs.com
 	MountTargetDomain *string `json:"MountTargetDomain,omitempty" xml:"MountTargetDomain,omitempty"`
-	// The mount target information.
+	// The collection of mount target information.
 	MountTargetExtra *CreateMountTargetResponseBodyMountTargetExtra `json:"MountTargetExtra,omitempty" xml:"MountTargetExtra,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ func (s *CreateMountTargetResponseBody) Validate() error {
 }
 
 type CreateMountTargetResponseBodyMountTargetExtra struct {
-	// The IPv4 and IPv6 dual-stack mount target.
+	// The dual-stack mount target that supports both IPv4 and IPv6.
 	//
 	// example:
 	//

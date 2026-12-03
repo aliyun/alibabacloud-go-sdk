@@ -99,7 +99,7 @@ type DescribeProtocolMountTargetResponseBodyProtocolMountTargets struct {
 	//
 	// example:
 	//
-	// Description of this protocol service export directory
+	// The description of the protocol service export directory.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the protocol service export directory.
 	//
@@ -113,7 +113,7 @@ type DescribeProtocolMountTargetResponseBodyProtocolMountTargets struct {
 	//
 	// fset-1902718ea0ae****
 	FsetId *string `json:"FsetId,omitempty" xml:"FsetId,omitempty"`
-	// The export directory of the protocol service.
+	// The exported directory of the protocol service.
 	//
 	// example:
 	//

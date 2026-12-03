@@ -28,15 +28,17 @@ type DescribeRegionsRequest struct {
 	//
 	// - extreme: Extreme NAS
 	//
-	// - cpfs: Cloud Parallel File Storage
+	// - cpfs: CPFS
+	//
+	// - bmcpfs: CPFS for Lingjun
 	//
 	// example:
 	//
 	// standard
 	FileSystemType *string `json:"FileSystemType,omitempty" xml:"FileSystemType,omitempty"`
-	// The page number.
+	// The page number of the list.
 	//
-	// Default value: 1.
+	// Starting value (default value): 1.
 	//
 	// example:
 	//

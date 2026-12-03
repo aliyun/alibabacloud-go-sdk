@@ -16,7 +16,9 @@ type iDescribeZonesRequest interface {
 }
 
 type DescribeZonesRequest struct {
-	// The file system type. Valid values:
+	// The file system type.
+	//
+	// Valid values:
 	//
 	// - standard: General-purpose NAS. This is the default value.
 	//
@@ -28,7 +30,9 @@ type DescribeZonesRequest struct {
 	//
 	// standard
 	FileSystemType *string `json:"FileSystemType,omitempty" xml:"FileSystemType,omitempty"`
-	// The ID of the region to which the zone belongs. You can call the DescribeRegions operation to query the latest region list.
+	// The region ID of the zone.
+	//
+	// You can call the DescribeRegions operation to query the latest region list.
 	//
 	// This parameter is required.
 	//

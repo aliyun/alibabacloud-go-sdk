@@ -19,13 +19,13 @@ type iDescribeAgenticSpacesResponseBody interface {
 
 type DescribeAgenticSpacesResponseBody struct {
 	AgenticSpaces *DescribeAgenticSpacesResponseBodyAgenticSpaces `json:"AgenticSpaces,omitempty" xml:"AgenticSpaces,omitempty" type:"Struct"`
-	// The query token. Set the value to the NextToken value returned from the previous call.
+	// The query token. Set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
 	// MTc2NTg1MTUyMzA1OTczNTc1OCM0NjQxMzQ****=
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

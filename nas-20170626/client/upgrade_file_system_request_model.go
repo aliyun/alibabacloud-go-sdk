@@ -56,9 +56,9 @@ type UpgradeFileSystemRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The file system ID.
 	//
-	// - Extreme NAS: The ID must start with `extreme-`, for example, extreme-0015\\*\\*\\*\\*.
+	// - Extreme NAS: The ID must start with `extreme-`, for example, extreme-0015\*\*\*\*.
 	//
-	// - CPFS: The ID must start with `cpfs-`, for example, cpfs-125487\\*\\*\\*\\*.
+	// - CPFS: The ID must start with `cpfs-`, for example, cpfs-125487\*\*\*\*.
 	//
 	// This parameter is required.
 	//

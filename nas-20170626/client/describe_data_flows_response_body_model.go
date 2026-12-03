@@ -19,13 +19,13 @@ type iDescribeDataFlowsResponseBody interface {
 
 type DescribeDataFlowsResponseBody struct {
 	DataFlowInfo *DescribeDataFlowsResponseBodyDataFlowInfo `json:"DataFlowInfo,omitempty" xml:"DataFlowInfo,omitempty" type:"Struct"`
-	// When the returned results of a request are truncated, you can use NextToken to initiate another request and obtain the remaining results.
+	// The pagination token. If the returned results are truncated, you can use NextToken to initiate another request to retrieve the remaining results.
 	//
 	// example:
 	//
 	// TGlzdFJlc291cmNlU****mVzJjE1MTI2NjY4NzY5MTAzOTEmMiZORnI4NDhVeEtrUT0=
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

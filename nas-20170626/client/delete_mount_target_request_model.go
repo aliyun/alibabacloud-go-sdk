@@ -9,6 +9,8 @@ type iDeleteMountTargetRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDryRun(v bool) *DeleteMountTargetRequest
+	GetDryRun() *bool
 	SetFileSystemId(v string) *DeleteMountTargetRequest
 	GetFileSystemId() *string
 	SetMountTargetDomain(v string) *DeleteMountTargetRequest
@@ -16,13 +18,15 @@ type iDeleteMountTargetRequest interface {
 }
 
 type DeleteMountTargetRequest struct {
-	// The file system ID.
+	// Specifies whether to perform a dry run on the request.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The ID of the file system.
 	//
-	// - General-purpose NAS: 31a8e4\\*\\*\\*\\*.
+	// - General-purpose NAS: 31a8e4\*\*\*\*.
 	//
-	// - Extreme NAS: must start with `extreme-`, for example, extreme-0015\\*\\*\\*\\*.
+	// - Extreme NAS: must start with `extreme-`, such as extreme-0015\*\*\*\*.
 	//
-	// - Cloud Parallel File Storage (CPFS): must start with `cpfs-`, for example, cpfs-125487\\*\\*\\*\\*.
+	// - CPFS: must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
 	//
 	// This parameter is required.
 	//
@@ -48,12 +52,21 @@ func (s DeleteMountTargetRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteMountTargetRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *DeleteMountTargetRequest) GetFileSystemId() *string {
 	return s.FileSystemId
 }
 
 func (s *DeleteMountTargetRequest) GetMountTargetDomain() *string {
 	return s.MountTargetDomain
+}
+
+func (s *DeleteMountTargetRequest) SetDryRun(v bool) *DeleteMountTargetRequest {
+	s.DryRun = &v
+	return s
 }
 
 func (s *DeleteMountTargetRequest) SetFileSystemId(v string) *DeleteMountTargetRequest {

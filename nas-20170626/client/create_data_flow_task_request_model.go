@@ -202,9 +202,9 @@ type CreateDataFlowTaskRequest struct {
 	EntryList *string `json:"EntryList,omitempty" xml:"EntryList,omitempty"`
 	// The ID of the file system.
 	//
-	// - General-purpose CPFS: The ID must start with `cpfs-`, such as cpfs-125487\\*\\*\\*\\*.
+	// - General-purpose CPFS: The ID must start with `cpfs-`, such as cpfs-125487\*\*\*\*.
 	//
-	// - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\\*\\*\\*\\*.
+	// - CPFS for Lingjun: The ID must start with `bmcpfs-`, such as bmcpfs-0015\*\*\*\*.
 	//
 	// This parameter is required.
 	//

@@ -28,7 +28,7 @@ type iUpdateLifecyclePolicyRequest interface {
 }
 
 type UpdateLifecyclePolicyRequest struct {
-	// The expiration and deletion rules for file data.
+	// The file data expiration and deletion rules.
 	DeleteRules []*UpdateLifecyclePolicyRequestDeleteRules `json:"DeleteRules,omitempty" xml:"DeleteRules,omitempty" type:"Repeated"`
 	// The description of the lifecycle policy.
 	//
@@ -36,15 +36,15 @@ type UpdateLifecyclePolicyRequest struct {
 	//
 	// The description must be 3 to 64 characters in length. It must start with a letter and can contain letters, digits, underscores (_), and hyphens (-).
 	//
-	// > Supported only for CPFS for Lingjun.
+	// > Supported only by CPFS for Lingjun.
 	//
 	// example:
 	//
 	// Lifecycle policy description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the file system. The ID starts with bmcpfs-, such as bmcpfs-290w65p03ok64ya****. To use CPFS for Lingjun, you must first submit a ticket to apply for the service whitelist and then create the file system in the NAS console.
+	// The ID of the file system. The ID starts with bmcpfs-, such as bmcpfs-290w65p03ok64ya****. To use CPFS for Lingjun, you must first submit a ticket to apply for the service whitelist and then create a file system in the NAS console.
 	//
-	// > Supported only when LifecyclePolicyType is set to OnDemand in the lifecycle management policy of a CPFS for Lingjun file system.
+	// > This parameter is supported only when LifecyclePolicyType is set to OnDemand in the lifecycle management policy of a CPFS for Lingjun file system.
 	//
 	// This parameter is required.
 	//
@@ -64,13 +64,13 @@ type UpdateLifecyclePolicyRequest struct {
 	LifecyclePolicyId *string `json:"LifecyclePolicyId,omitempty" xml:"LifecyclePolicyId,omitempty"`
 	// The absolute path of the directory associated with the lifecycle management policy. This parameter is required when FileSystemId starts with bmcpfs-.
 	Paths []*string `json:"Paths,omitempty" xml:"Paths,omitempty" type:"Repeated"`
-	// The data retrieval rules for files. You can configure up to one rule.
+	// The file data retrieval rules. You can configure up to one rule.
 	//
-	// > Supported only for CPFS for Lingjun file systems.
+	// > Supported only by CPFS for Lingjun file systems.
 	RetrieveRules []*UpdateLifecyclePolicyRequestRetrieveRules `json:"RetrieveRules,omitempty" xml:"RetrieveRules,omitempty" type:"Repeated"`
 	// The tiered storage type. Valid values:
 	//
-	// - InfrequentAccess: IA storage class. This is the default value.
+	// - InfrequentAccess: IA storage class (default).
 	//
 	// - Archive: Archive storage class.
 	//
@@ -78,9 +78,9 @@ type UpdateLifecyclePolicyRequest struct {
 	//
 	// InfrequentAccess
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The data transition rules for files. You can configure up to one rule.
+	// The file data dump rules. You can configure up to one rule.
 	//
-	// > Supported only when LifecyclePolicyType is set to Auto for a CPFS for Lingjun file system.
+	// > Supported only when LifecyclePolicyType is set to Auto for CPFS for Lingjun file systems.
 	TransitRules []*UpdateLifecyclePolicyRequestTransitRules `json:"TransitRules,omitempty" xml:"TransitRules,omitempty" type:"Repeated"`
 }
 
@@ -200,7 +200,7 @@ type UpdateLifecyclePolicyRequestDeleteRules struct {
 	//
 	// Valid values:
 	//
-	// - Atime: the last access time of the file.
+	// - Atime: the access time of the file.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ type UpdateLifecyclePolicyRequestDeleteRules struct {
 	//
 	// Valid values:
 	//
-	// - If Attribute is set to Atime, the value indicates the number of days that a file has not been accessed. Valid values: 1 to 365.
+	// - When Attribute is set to Atime, the value indicates the number of days a file has not been accessed. Valid values: 1 to 365.
 	//
 	// example:
 	//
@@ -257,11 +257,13 @@ type UpdateLifecyclePolicyRequestRetrieveRules struct {
 	//
 	// RetrieveType
 	Attribute *string `json:"Attribute,omitempty" xml:"Attribute,omitempty"`
-	// The threshold of the rule. Valid values for RetrieveType:
+	// The threshold of the rule. Valid values:
 	//
-	// - AfterVisit: supported when LifecyclePolicyType is set to Auto. This value indicates best-effort recall on visit.
+	// - RetrieveType
 	//
-	// - All: supported when LifecyclePolicyType is set to OnDemand. This value indicates that all data is retrieved.
+	//     - AfterVisit: Supported when LifecyclePolicyType is set to Auto. This value indicates best-effort recall on visit.
+	//
+	//     - All: Supported when LifecyclePolicyType is set to OnDemand. This value indicates that all data is retrieved.
 	//
 	// example:
 	//
@@ -304,7 +306,7 @@ type UpdateLifecyclePolicyRequestTransitRules struct {
 	//
 	// Valid values:
 	//
-	// - Atime: the last access time of the file.
+	// - Atime: the access time of the file.
 	//
 	// example:
 	//
@@ -314,7 +316,7 @@ type UpdateLifecyclePolicyRequestTransitRules struct {
 	//
 	// Valid values:
 	//
-	// - If Attribute is set to Atime, the value indicates the number of days that a file has not been accessed. Valid values: 1 to 365.
+	// - When Attribute is set to Atime, the value indicates the number of days a file has not been accessed. Valid values: 1 to 365.
 	//
 	// example:
 	//

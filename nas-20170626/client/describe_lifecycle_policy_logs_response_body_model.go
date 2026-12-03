@@ -32,7 +32,7 @@ type DescribeLifecyclePolicyLogsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of log entries returned on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -44,9 +44,7 @@ type DescribeLifecyclePolicyLogsResponseBody struct {
 	//
 	// BC7C825C-5F65-4B56-BEF6-98C56C7C****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
-	//
-	// Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - true: The request is successful.
 	//
@@ -56,7 +54,7 @@ type DescribeLifecyclePolicyLogsResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of log entries.
+	// The total number of logs.
 	//
 	// example:
 	//
@@ -150,19 +148,19 @@ type DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogs struct {
 	DeleteRules []*DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsDeleteRules `json:"DeleteRules,omitempty" xml:"DeleteRules,omitempty" type:"Repeated"`
 	// The execution paths specified for the retrieval task.
 	Paths []*string `json:"Paths,omitempty" xml:"Paths,omitempty" type:"Repeated"`
-	// The file data retrieval rules.
+	// The data retrieval rules for files.
 	RetrieveRules []*DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsRetrieveRules `json:"RetrieveRules,omitempty" xml:"RetrieveRules,omitempty" type:"Repeated"`
 	// The status of the data retrieval task. Valid values:
 	//
-	// - PENDING: The task is being created.
+	// - PENDING: Creating
 	//
-	// - RUNNING: The task is running.
+	// - RUNNING: Running
 	//
-	// - STOPPED: The task is stopped.
+	// - STOPPED: Stopped
 	//
-	// - FINISHED: The task is completed.
+	// - FINISHED: Finished
 	//
-	// - FAILED: The task fails.
+	// - FAILED: Failed
 	//
 	// example:
 	//
@@ -170,7 +168,7 @@ type DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogs struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The tiered storage type. Valid values:
 	//
-	// - InfrequentAccess: IA storage class. This is the default value.
+	// - InfrequentAccess: IA storage class (default).
 	//
 	// - Archive: Archive storage class.
 	//
@@ -184,7 +182,7 @@ type DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogs struct {
 	//
 	// Total tasks: 100000, success tasks: 100000
 	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
-	// The file data transition rules.
+	// The data transition rules for files.
 	TransitRules []*DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsTransitRules `json:"TransitRules,omitempty" xml:"TransitRules,omitempty" type:"Repeated"`
 }
 
@@ -300,21 +298,17 @@ func (s *DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogs) Validate() 
 }
 
 type DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsDeleteRules struct {
-	// The attribute of the rule.
+	// The attribute of the rule. Valid values:
 	//
-	// Valid values:
-	//
-	// - Atime: The last access time of the file.
+	// - Atime: the last access time of the file.
 	//
 	// example:
 	//
 	// Atime
 	Attribute *string `json:"Attribute,omitempty" xml:"Attribute,omitempty"`
-	// The threshold of the rule.
+	// The threshold of the rule. Valid values:
 	//
-	// Valid values:
-	//
-	// - If Attribute is set to Atime, the value indicates the number of days a file has not been accessed. Valid values: 1 to 365.
+	// - If Attribute is set to Atime, the value indicates the number of days that a file has not been accessed. Valid values: 1 to 365.
 	//
 	// example:
 	//
@@ -355,7 +349,7 @@ func (s *DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsDeleteRules) 
 type DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsRetrieveRules struct {
 	// The attribute of the rule. Valid values:
 	//
-	// - RetrieveType: The retrieval method.
+	// - RetrieveType: the retrieval method.
 	//
 	// example:
 	//
@@ -406,21 +400,17 @@ func (s *DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsRetrieveRules
 }
 
 type DescribeLifecyclePolicyLogsResponseBodyLifecyclePolicyLogsTransitRules struct {
-	// The attribute of the rule.
+	// The attribute of the rule. Valid values:
 	//
-	// Valid values:
-	//
-	// - Atime: The last access time of the file.
+	// - Atime: the last access time of the file.
 	//
 	// example:
 	//
 	// Atime
 	Attribute *string `json:"Attribute,omitempty" xml:"Attribute,omitempty"`
-	// The threshold of the rule.
+	// The threshold of the rule. Valid values:
 	//
-	// Valid values:
-	//
-	// - If Attribute is set to Atime, the value indicates the number of days a file has not been accessed. Valid values: 1 to 365.
+	// - If Attribute is set to Atime, the value indicates the number of days that a file has not been accessed. Valid values: 1 to 365.
 	//
 	// example:
 	//

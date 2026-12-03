@@ -158,7 +158,7 @@ func (s *DescribeFilesystemsVscAttachInfoRequestResourceIds) Validate() error {
 }
 
 type DescribeFilesystemsVscAttachInfoRequestRoleChain struct {
-	// The UID of the Alibaba Cloud account (the primary account UID). This parameter specifies the Alibaba Cloud account for which the service assumes the role.
+	// The UID of the Alibaba Cloud account (the UID of the primary account), which specifies the Alibaba Cloud account for which the service assumes the role.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type DescribeFilesystemsVscAttachInfoRequestRoleChain struct {
 	//
 	// acs:ram::123472233814****:role/aliyunnasclientvsc****
 	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
-	// The role type. Valid values: service and user.
+	// The type of the role. Valid values: service and user.
 	//
 	// example:
 	//

@@ -18,15 +18,15 @@ type iDescribeProtocolServiceResponseBody interface {
 }
 
 type DescribeProtocolServiceResponseBody struct {
-	// The marker used to retrieve the remaining protocol services.
+	// The pagination token that is used to query the remaining protocol services.
 	//
 	// example:
 	//
 	// aBcdeg==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The list of protocol service information.
+	// The list of protocol services.
 	ProtocolServices []*DescribeProtocolServiceResponseBodyProtocolServices `json:"ProtocolServices,omitempty" xml:"ProtocolServices,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *DescribeProtocolServiceResponseBody) Validate() error {
 }
 
 type DescribeProtocolServiceResponseBodyProtocolServices struct {
-	// The time when the protocol service was created, in UTC.
+	// The time when the protocol service was created. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -97,13 +97,13 @@ type DescribeProtocolServiceResponseBodyProtocolServices struct {
 	//
 	// - The description must start with a letter and cannot start with `http://` or `https://`.
 	//
-	// - The description can contain digits, colons (:), underscores (_), or hyphens (-).
+	// - The description can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
-	// Description of this protocol service
+	// The description of this protocol service
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The file system ID.
+	// The ID of the file system.
 	//
 	// example:
 	//
@@ -127,29 +127,29 @@ type DescribeProtocolServiceResponseBodyProtocolServices struct {
 	//
 	// 0
 	InstanceRAM *int32 `json:"InstanceRAM,omitempty" xml:"InstanceRAM,omitempty"`
-	// The time when the protocol service was last modified, in UTC.
+	// The time when the protocol service was modified. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2018-12-12T07:28:38Z
 	ModifyTime *string `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The total number of CPFS directories and filesets exported in this protocol service.
+	// The total number of exported CPFS directories and filesets in the protocol service.
 	//
 	// example:
 	//
 	// 5
 	MountTargetCount *int32 `json:"MountTargetCount,omitempty" xml:"MountTargetCount,omitempty"`
-	// The protocol service ID.
+	// The ID of the protocol service.
 	//
 	// example:
 	//
 	// ptc-197ed6a00f2b****
 	ProtocolServiceId *string `json:"ProtocolServiceId,omitempty" xml:"ProtocolServiceId,omitempty"`
-	// The specification of the protocol service cluster.
+	// The specifications of the protocol cluster.
 	//
-	// - Valid values: General
+	// - Valid values: General.
 	//
-	// - Default value: General
+	// - Default value: General.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type DescribeProtocolServiceResponseBodyProtocolServices struct {
 	//
 	// Valid values:
 	//
-	//  - NFS: The protocol service supports NFS protocol access.
+	//  - NFS: The protocol service supports access over the NFS protocol.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type DescribeProtocolServiceResponseBodyProtocolServices struct {
 	//
 	// - Creating: The protocol service is being created.
 	//
-	// - Starting: The protocol service is being started.
+	// - Starting: The protocol service is starting.
 	//
 	// - Running: The protocol service is available.
 	//
@@ -185,7 +185,7 @@ type DescribeProtocolServiceResponseBodyProtocolServices struct {
 	//
 	// - Deleting: The protocol service is being deleted.
 	//
-	// - Stopping: The protocol service is being stopped.
+	// - Stopping: The protocol service is stopping.
 	//
 	// - Stopped: The protocol service is stopped.
 	//
@@ -193,13 +193,13 @@ type DescribeProtocolServiceResponseBodyProtocolServices struct {
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The vSwitch ID associated with the protocol service.
+	// The ID of the vSwitch associated with the protocol service.
 	//
 	// example:
 	//
 	// vsw-123xxx
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The VPC ID associated with the protocol service.
+	// The ID of the VPC associated with the protocol service.
 	//
 	// example:
 	//

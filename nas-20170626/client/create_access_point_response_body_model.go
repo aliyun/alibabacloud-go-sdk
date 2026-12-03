@@ -18,7 +18,7 @@ type iCreateAccessPointResponseBody interface {
 type CreateAccessPointResponseBody struct {
 	// The access point.
 	AccessPoint *CreateAccessPointResponseBodyAccessPoint `json:"AccessPoint,omitempty" xml:"AccessPoint,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

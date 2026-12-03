@@ -18,7 +18,7 @@ type iDescribeNfsAclResponseBody interface {
 type DescribeNfsAclResponseBody struct {
 	// The ACL information.
 	Acl *DescribeNfsAclResponseBodyAcl `json:"Acl,omitempty" xml:"Acl,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

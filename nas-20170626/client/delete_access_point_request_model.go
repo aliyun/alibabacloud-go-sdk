@@ -16,7 +16,7 @@ type iDeleteAccessPointRequest interface {
 }
 
 type DeleteAccessPointRequest struct {
-	// The access point ID.
+	// The ID of the access point.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteAccessPointRequest struct {
 	//
 	// ap-ie15yd****
 	AccessPointId *string `json:"AccessPointId,omitempty" xml:"AccessPointId,omitempty"`
-	// The file system ID.
+	// The ID of the file system.
 	//
 	// This parameter is required.
 	//
