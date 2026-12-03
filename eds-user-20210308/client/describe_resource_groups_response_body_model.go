@@ -18,7 +18,7 @@ type iDescribeResourceGroupsResponseBody interface {
 }
 
 type DescribeResourceGroupsResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -89,7 +89,7 @@ type DescribeResourceGroupsResponseBodyResourceGroup struct {
 	//
 	// JVSClaw
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
-	// The ID of the Alibaba Cloud resource group.
+	// The Alibaba Cloud resource group ID.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type DescribeResourceGroupsResponseBodyResourceGroup struct {
 	//
 	// Department A resource group
 	ResourceGroupDescription *string `json:"ResourceGroupDescription,omitempty" xml:"ResourceGroupDescription,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -139,7 +139,7 @@ type DescribeResourceGroupsResponseBodyResourceGroup struct {
 	//
 	// Test resource group
 	ResourceGroupName *string `json:"ResourceGroupName,omitempty" xml:"ResourceGroupName,omitempty"`
-	// > The scheduled tasks associated with the resource group.
+	// > The associated scheduled tasks.
 	//
 	// > - The associated scheduled tasks take effect on the cloud computers in the resource group. If a cloud computer in the resource group is already associated with another scheduled task, the task associated with the resource group takes precedence.
 	Timers []*DescribeResourceGroupsResponseBodyResourceGroupTimers `json:"Timers,omitempty" xml:"Timers,omitempty" type:"Repeated"`
@@ -284,19 +284,19 @@ func (s *DescribeResourceGroupsResponseBodyResourceGroup) Validate() error {
 }
 
 type DescribeResourceGroupsResponseBodyResourceGroupAppRules struct {
-	// The ID of the application rule.
+	// The application rule ID.
 	//
 	// example:
 	//
 	// ruleId1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the application rule.
+	// The application rule name.
 	//
 	// example:
 	//
 	// ruleName1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type of the application rule.
+	// The application rule type.
 	//
 	// example:
 	//
@@ -344,13 +344,13 @@ func (s *DescribeResourceGroupsResponseBodyResourceGroupAppRules) Validate() err
 }
 
 type DescribeResourceGroupsResponseBodyResourceGroupPolicies struct {
-	// The ID of the policy.
+	// The policy ID.
 	//
 	// example:
 	//
 	// pl-a8jnatl8kjasb***
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Specifies whether the policy is the default policy.
+	// Indicates whether the policy is the default policy.
 	//
 	// example:
 	//
@@ -404,19 +404,19 @@ func (s *DescribeResourceGroupsResponseBodyResourceGroupPolicies) Validate() err
 }
 
 type DescribeResourceGroupsResponseBodyResourceGroupTimers struct {
-	// The association status between the scheduled task and the resource group.
+	// The binding status of the scheduled task and the resource group.
 	//
 	// example:
 	//
 	// BIND
 	BindStatus *string `json:"BindStatus,omitempty" xml:"BindStatus,omitempty"`
-	// The ID of the scheduled task.
+	// The scheduled task ID.
 	//
 	// example:
 	//
 	// t-asdzx0mbjhg***
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the scheduled task.
+	// The scheduled task name.
 	//
 	// example:
 	//
@@ -428,7 +428,7 @@ type DescribeResourceGroupsResponseBodyResourceGroupTimers struct {
 	//
 	// AVAILABLE
 	TimerStatus *string `json:"TimerStatus,omitempty" xml:"TimerStatus,omitempty"`
-	// The type of the scheduled task.
+	// The scheduled task type.
 	//
 	// example:
 	//

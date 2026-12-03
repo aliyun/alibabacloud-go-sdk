@@ -38,7 +38,7 @@ type DescribeResourceGroupsRequest struct {
 	//
 	// JVSClaw
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
-	// The IDs of the cloud platform resource groups.
+	// The cloud platform resource group IDs.
 	AliyunResourceGroupIds []*string `json:"AliyunResourceGroupIds,omitempty" xml:"AliyunResourceGroupIds,omitempty" type:"Repeated"`
 	// The channel tag.
 	//
@@ -46,7 +46,7 @@ type DescribeResourceGroupsRequest struct {
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// > This parameter is not publicly available.
+	// > This parameter is not available for public use.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type DescribeResourceGroupsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// > Fixed value: AliyunConsole.
 	//
-	// > - For Wuying Enterprise Edition, set this parameter to AliyunConsole. Other platforms are not publicly available.
+	// > - For Wuying Workspace Enterprise Edition, always pass AliyunConsole. Other platforms are not currently available for public use.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type DescribeResourceGroupsRequest struct {
 	//
 	// Default
 	ResourceClassification *string `json:"ResourceClassification,omitempty" xml:"ResourceClassification,omitempty"`
-	// The IDs of the resource groups.
+	// The list of resource group IDs.
 	ResourceGroupIds []*string `json:"ResourceGroupIds,omitempty" xml:"ResourceGroupIds,omitempty" type:"Repeated"`
 	// The name of the resource group.
 	//

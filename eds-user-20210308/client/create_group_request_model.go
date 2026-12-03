@@ -46,7 +46,7 @@ type CreateGroupRequest struct {
 	//
 	// example:
 	//
-	// Development Group
+	// Development group
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	// > This parameter is not publicly available.
 	//

@@ -63,6 +63,10 @@ type DescribeOrgsRequest struct {
 	// org-11fs****
 	ParentOrgId *string `json:"ParentOrgId,omitempty" xml:"ParentOrgId,omitempty"`
 	// The switch mapping for additional response information. This parameter controls whether to return organization paths and resource policy information.
+	//
+	// example:
+	//
+	// {"OrgPath":true}
 	ShowExtras map[string]interface{} `json:"ShowExtras,omitempty" xml:"ShowExtras,omitempty"`
 }
 

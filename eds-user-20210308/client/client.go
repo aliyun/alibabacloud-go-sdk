@@ -66,6 +66,131 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// Associates the specified user groups with the specified logon policy.
+//
+// @param request - AttachUserLoginPolicyUserGroupsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AttachUserLoginPolicyUserGroupsResponse
+func (client *Client) AttachUserLoginPolicyUserGroupsWithOptions(request *AttachUserLoginPolicyUserGroupsRequest, runtime *dara.RuntimeOptions) (_result *AttachUserLoginPolicyUserGroupsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.PolicyId) {
+		query["PolicyId"] = request.PolicyId
+	}
+
+	if !dara.IsNil(request.UserGroupIds) {
+		query["UserGroupIds"] = request.UserGroupIds
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AttachUserLoginPolicyUserGroups"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AttachUserLoginPolicyUserGroupsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Associates the specified user groups with the specified logon policy.
+//
+// @param request - AttachUserLoginPolicyUserGroupsRequest
+//
+// @return AttachUserLoginPolicyUserGroupsResponse
+func (client *Client) AttachUserLoginPolicyUserGroups(request *AttachUserLoginPolicyUserGroupsRequest) (_result *AttachUserLoginPolicyUserGroupsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &AttachUserLoginPolicyUserGroupsResponse{}
+	_body, _err := client.AttachUserLoginPolicyUserGroupsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants SASE service authorization.
+//
+// @param request - AuthorizeSaseRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AuthorizeSaseResponse
+func (client *Client) AuthorizeSaseWithOptions(request *AuthorizeSaseRequest, runtime *dara.RuntimeOptions) (_result *AuthorizeSaseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("AuthorizeSase"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AuthorizeSaseResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants SASE service authorization.
+//
+// @param request - AuthorizeSaseRequest
+//
+// @return AuthorizeSaseResponse
+func (client *Client) AuthorizeSase(request *AuthorizeSaseRequest) (_result *AuthorizeSaseResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &AuthorizeSaseResponse{}
+	_body, _err := client.AuthorizeSaseWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Grants or revokes local administrator permissions on a cloud desktop for a convenience account.
 //
 // Description:
@@ -205,6 +330,61 @@ func (client *Client) ChangeUserPassword(request *ChangeUserPasswordRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &ChangeUserPasswordResponse{}
 	_body, _err := client.ChangeUserPasswordWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries whether the current caller has SASE service authorization.
+//
+// @param request - CheckSasePermissionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CheckSasePermissionResponse
+func (client *Client) CheckSasePermissionWithOptions(request *CheckSasePermissionRequest, runtime *dara.RuntimeOptions) (_result *CheckSasePermissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("CheckSasePermission"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CheckSasePermissionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries whether the current caller has SASE service authorization.
+//
+// @param request - CheckSasePermissionRequest
+//
+// @return CheckSasePermissionResponse
+func (client *Client) CheckSasePermission(request *CheckSasePermissionRequest) (_result *CheckSasePermissionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CheckSasePermissionResponse{}
+	_body, _err := client.CheckSasePermissionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -848,6 +1028,72 @@ func (client *Client) DeleteResourceGroup(request *DeleteResourceGroupRequest) (
 
 // Summary:
 //
+// 初始化TenantAlias
+//
+// @param request - DeleteSamlIdpMetadataRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSamlIdpMetadataResponse
+func (client *Client) DeleteSamlIdpMetadataWithOptions(request *DeleteSamlIdpMetadataRequest, runtime *dara.RuntimeOptions) (_result *DeleteSamlIdpMetadataResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		body["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.IdpId) {
+		body["IdpId"] = request.IdpId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteSamlIdpMetadata"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteSamlIdpMetadataResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 初始化TenantAlias
+//
+// @param request - DeleteSamlIdpMetadataRequest
+//
+// @return DeleteSamlIdpMetadataResponse
+func (client *Client) DeleteSamlIdpMetadata(request *DeleteSamlIdpMetadataRequest) (_result *DeleteSamlIdpMetadataResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteSamlIdpMetadataResponse{}
+	_body, _err := client.DeleteSamlIdpMetadataWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Dissociates a user from a user property.
 //
 // @param request - DeleteUserPropertyValueRequest
@@ -913,6 +1159,68 @@ func (client *Client) DeleteUserPropertyValue(request *DeleteUserPropertyValueRe
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteUserPropertyValueResponse{}
 	_body, _err := client.DeleteUserPropertyValueWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of bound RAM user IDs.
+//
+// @param request - DescribeBoundRamUsersRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeBoundRamUsersResponse
+func (client *Client) DescribeBoundRamUsersWithOptions(request *DescribeBoundRamUsersRequest, runtime *dara.RuntimeOptions) (_result *DescribeBoundRamUsersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeBoundRamUsers"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeBoundRamUsersResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of bound RAM user IDs.
+//
+// @param request - DescribeBoundRamUsersRequest
+//
+// @return DescribeBoundRamUsersResponse
+func (client *Client) DescribeBoundRamUsers(request *DescribeBoundRamUsersRequest) (_result *DescribeBoundRamUsersResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeBoundRamUsersResponse{}
+	_body, _err := client.DescribeBoundRamUsersWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1468,6 +1776,84 @@ func (client *Client) DescribeResourceGroups(request *DescribeResourceGroupsRequ
 
 // Summary:
 //
+// Queries applications.
+//
+// @param request - DescribeThirdAppsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeThirdAppsResponse
+func (client *Client) DescribeThirdAppsWithOptions(request *DescribeThirdAppsRequest, runtime *dara.RuntimeOptions) (_result *DescribeThirdAppsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppKeys) {
+		query["AppKeys"] = request.AppKeys
+	}
+
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeThirdApps"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeThirdAppsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries applications.
+//
+// @param request - DescribeThirdAppsRequest
+//
+// @return DescribeThirdAppsResponse
+func (client *Client) DescribeThirdApps(request *DescribeThirdAppsRequest) (_result *DescribeThirdAppsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeThirdAppsResponse{}
+	_body, _err := client.DescribeThirdAppsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the basic information of a user.
 //
 // @param request - DescribeUserRequest
@@ -1754,7 +2140,73 @@ func (client *Client) DescribeUsers(request *DescribeUsersRequest) (_result *Des
 
 // Summary:
 //
-// Queries convenience account information by filtering based on user property.
+// Dissociates the specified user groups from the logon policy.
+//
+// @param request - DetachUserLoginPolicyUserGroupsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DetachUserLoginPolicyUserGroupsResponse
+func (client *Client) DetachUserLoginPolicyUserGroupsWithOptions(request *DetachUserLoginPolicyUserGroupsRequest, runtime *dara.RuntimeOptions) (_result *DetachUserLoginPolicyUserGroupsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.UserGroupIds) {
+		query["UserGroupIds"] = request.UserGroupIds
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DetachUserLoginPolicyUserGroups"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DetachUserLoginPolicyUserGroupsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Dissociates the specified user groups from the logon policy.
+//
+// @param request - DetachUserLoginPolicyUserGroupsRequest
+//
+// @return DetachUserLoginPolicyUserGroupsResponse
+func (client *Client) DetachUserLoginPolicyUserGroups(request *DetachUserLoginPolicyUserGroupsRequest) (_result *DetachUserLoginPolicyUserGroupsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DetachUserLoginPolicyUserGroupsResponse{}
+	_body, _err := client.DetachUserLoginPolicyUserGroupsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries convenience account information filtered by user property.
 //
 // @param tmpReq - FilterUsersRequest
 //
@@ -1880,7 +2332,7 @@ func (client *Client) FilterUsersWithOptions(tmpReq *FilterUsersRequest, runtime
 
 // Summary:
 //
-// Queries convenience account information by filtering based on user property.
+// Queries convenience account information filtered by user property.
 //
 // @param request - FilterUsersRequest
 //
@@ -1904,7 +2356,7 @@ func (client *Client) FilterUsers(request *FilterUsersRequest) (_result *FilterU
 //
 // For security purposes, you can lock convenience accounts. Locked convenience users cannot log on to Wuying terminals and therefore cannot access any Wuying cloud resources.
 //
-// > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the `Status` value in the returned data is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
+// > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the returned `Status` value is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
 //
 // @param request - GetAdUsersCountRequest
 //
@@ -1964,7 +2416,7 @@ func (client *Client) GetAdUsersCountWithOptions(request *GetAdUsersCountRequest
 //
 // For security purposes, you can lock convenience accounts. Locked convenience users cannot log on to Wuying terminals and therefore cannot access any Wuying cloud resources.
 //
-// > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the `Status` value in the returned data is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
+// > You can call [DescribeUsers](https://help.aliyun.com/document_detail/283609.html) to query convenience account information. If the returned `Status` value is 0, the convenience account is not locked. If the `Status` value is 9, the convenience account is locked.
 //
 // @param request - GetAdUsersCountRequest
 //
@@ -1982,7 +2434,7 @@ func (client *Client) GetAdUsersCount(request *GetAdUsersCountRequest) (_result 
 
 // Summary:
 //
-// Retrieves the information about the currently logged-on administrator based on the authorization code.
+// Retrieves the information of the currently logged-on administrator based on the authorization code.
 //
 // @param request - GetManagerInfoByAuthCodeRequest
 //
@@ -2026,7 +2478,7 @@ func (client *Client) GetManagerInfoByAuthCodeWithOptions(request *GetManagerInf
 
 // Summary:
 //
-// Retrieves the information about the currently logged-on administrator based on the authorization code.
+// Retrieves the information of the currently logged-on administrator based on the authorization code.
 //
 // @param request - GetManagerInfoByAuthCodeRequest
 //
@@ -2035,6 +2487,68 @@ func (client *Client) GetManagerInfoByAuthCode(request *GetManagerInfoByAuthCode
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetManagerInfoByAuthCodeResponse{}
 	_body, _err := client.GetManagerInfoByAuthCodeWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the password configuration of a tenant.
+//
+// @param request - GetTenantPasswordStrategyRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTenantPasswordStrategyResponse
+func (client *Client) GetTenantPasswordStrategyWithOptions(request *GetTenantPasswordStrategyRequest, runtime *dara.RuntimeOptions) (_result *GetTenantPasswordStrategyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTenantPasswordStrategy"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTenantPasswordStrategyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the password configuration of a tenant.
+//
+// @param request - GetTenantPasswordStrategyRequest
+//
+// @return GetTenantPasswordStrategyResponse
+func (client *Client) GetTenantPasswordStrategy(request *GetTenantPasswordStrategyRequest) (_result *GetTenantPasswordStrategyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetTenantPasswordStrategyResponse{}
+	_body, _err := client.GetTenantPasswordStrategyWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2480,7 +2994,7 @@ func (client *Client) LockUsers(request *LockUsersRequest) (_result *LockUsersRe
 
 // Summary:
 //
-// Modifies the name and description of a user group.
+// Updates the name and description of a user group.
 //
 // @param request - ModifyGroupRequest
 //
@@ -2536,7 +3050,7 @@ func (client *Client) ModifyGroupWithOptions(request *ModifyGroupRequest, runtim
 
 // Summary:
 //
-// Modifies the name and description of a user group.
+// Updates the name and description of a user group.
 //
 // @param request - ModifyGroupRequest
 //
@@ -2545,6 +3059,146 @@ func (client *Client) ModifyGroup(request *ModifyGroupRequest) (_result *ModifyG
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyGroupResponse{}
 	_body, _err := client.ModifyGroupWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the status of an identity source.
+//
+// @param request - ModifyIdpStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyIdpStatusResponse
+func (client *Client) ModifyIdpStatusWithOptions(request *ModifyIdpStatusRequest, runtime *dara.RuntimeOptions) (_result *ModifyIdpStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.IdpId) {
+		query["IdpId"] = request.IdpId
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyIdpStatus"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyIdpStatusResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the status of an identity source.
+//
+// @param request - ModifyIdpStatusRequest
+//
+// @return ModifyIdpStatusResponse
+func (client *Client) ModifyIdpStatus(request *ModifyIdpStatusRequest) (_result *ModifyIdpStatusResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyIdpStatusResponse{}
+	_body, _err := client.ModifyIdpStatusWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables or disables the logon method associated with a specified identity source.
+//
+// @param request - ModifyLoginMethodStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyLoginMethodStatusResponse
+func (client *Client) ModifyLoginMethodStatusWithOptions(request *ModifyLoginMethodStatusRequest, runtime *dara.RuntimeOptions) (_result *ModifyLoginMethodStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.Enable) {
+		query["Enable"] = request.Enable
+	}
+
+	if !dara.IsNil(request.IdpId) {
+		query["IdpId"] = request.IdpId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyLoginMethodStatus"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyLoginMethodStatusResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables or disables the logon method associated with a specified identity source.
+//
+// @param request - ModifyLoginMethodStatusRequest
+//
+// @return ModifyLoginMethodStatusResponse
+func (client *Client) ModifyLoginMethodStatus(request *ModifyLoginMethodStatusRequest) (_result *ModifyLoginMethodStatusResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyLoginMethodStatusResponse{}
+	_body, _err := client.ModifyLoginMethodStatusWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2689,6 +3343,154 @@ func (client *Client) ModifyUser(request *ModifyUserRequest) (_result *ModifyUse
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyUserResponse{}
 	_body, _err := client.ModifyUserWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the basic information of a user.
+//
+// @param request - ModifyUserBasicInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyUserBasicInfoResponse
+func (client *Client) ModifyUserBasicInfoWithOptions(request *ModifyUserBasicInfoRequest, runtime *dara.RuntimeOptions) (_result *ModifyUserBasicInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.Email) {
+		query["Email"] = request.Email
+	}
+
+	if !dara.IsNil(request.EndUserId) {
+		query["EndUserId"] = request.EndUserId
+	}
+
+	if !dara.IsNil(request.Phone) {
+		query["Phone"] = request.Phone
+	}
+
+	if !dara.IsNil(request.RealNickName) {
+		query["RealNickName"] = request.RealNickName
+	}
+
+	if !dara.IsNil(request.Remark) {
+		query["Remark"] = request.Remark
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyUserBasicInfo"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyUserBasicInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the basic information of a user.
+//
+// @param request - ModifyUserBasicInfoRequest
+//
+// @return ModifyUserBasicInfoResponse
+func (client *Client) ModifyUserBasicInfo(request *ModifyUserBasicInfoRequest) (_result *ModifyUserBasicInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyUserBasicInfoResponse{}
+	_body, _err := client.ModifyUserBasicInfoWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+//
+// @param request - ModifyUserLoginPolicyOrderRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyUserLoginPolicyOrderResponse
+func (client *Client) ModifyUserLoginPolicyOrderWithOptions(request *ModifyUserLoginPolicyOrderRequest, runtime *dara.RuntimeOptions) (_result *ModifyUserLoginPolicyOrderResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.PolicyIds) {
+		query["PolicyIds"] = request.PolicyIds
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyUserLoginPolicyOrder"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyUserLoginPolicyOrderResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the order of logon policies. The request parameters provide policy IDs in the desired order.
+//
+// @param request - ModifyUserLoginPolicyOrderRequest
+//
+// @return ModifyUserLoginPolicyOrderResponse
+func (client *Client) ModifyUserLoginPolicyOrder(request *ModifyUserLoginPolicyOrderRequest) (_result *ModifyUserLoginPolicyOrderResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyUserLoginPolicyOrderResponse{}
+	_body, _err := client.ModifyUserLoginPolicyOrderWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3184,6 +3986,72 @@ func (client *Client) RemoveOrg(request *RemoveOrgRequest) (_result *RemoveOrgRe
 
 // Summary:
 //
+// Removes an organization and its child organizations.
+//
+// @param request - RemoveOrgChildrenRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveOrgChildrenResponse
+func (client *Client) RemoveOrgChildrenWithOptions(request *RemoveOrgChildrenRequest, runtime *dara.RuntimeOptions) (_result *RemoveOrgChildrenResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		body["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.OrgId) {
+		body["OrgId"] = request.OrgId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveOrgChildren"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveOrgChildrenResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes an organization and its child organizations.
+//
+// @param request - RemoveOrgChildrenRequest
+//
+// @return RemoveOrgChildrenResponse
+func (client *Client) RemoveOrgChildren(request *RemoveOrgChildrenRequest) (_result *RemoveOrgChildrenResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &RemoveOrgChildrenResponse{}
+	_body, _err := client.RemoveOrgChildrenWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a set of user properties.
 //
 // @param request - RemovePropertyRequest
@@ -3243,6 +4111,72 @@ func (client *Client) RemoveProperty(request *RemovePropertyRequest) (_result *R
 	runtime := &dara.RuntimeOptions{}
 	_result = &RemovePropertyResponse{}
 	_body, _err := client.RemovePropertyWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an application.
+//
+// @param request - RemoveThirdAppsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveThirdAppsResponse
+func (client *Client) RemoveThirdAppsWithOptions(request *RemoveThirdAppsRequest, runtime *dara.RuntimeOptions) (_result *RemoveThirdAppsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppKeys) {
+		query["AppKeys"] = request.AppKeys
+	}
+
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveThirdApps"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveThirdAppsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an application.
+//
+// @param request - RemoveThirdAppsRequest
+//
+// @return RemoveThirdAppsResponse
+func (client *Client) RemoveThirdApps(request *RemoveThirdAppsRequest) (_result *RemoveThirdAppsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &RemoveThirdAppsResponse{}
+	_body, _err := client.RemoveThirdAppsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3390,6 +4324,76 @@ func (client *Client) RemoveUsers(request *RemoveUsersRequest) (_result *RemoveU
 
 // Summary:
 //
+// Deletes an administrator.
+//
+// @param request - RemoveWaIdsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveWaIdsResponse
+func (client *Client) RemoveWaIdsWithOptions(request *RemoveWaIdsRequest, runtime *dara.RuntimeOptions) (_result *RemoveWaIdsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.Platform) {
+		query["Platform"] = request.Platform
+	}
+
+	if !dara.IsNil(request.WaIds) {
+		query["WaIds"] = request.WaIds
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveWaIds"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveWaIdsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an administrator.
+//
+// @param request - RemoveWaIdsRequest
+//
+// @return RemoveWaIdsResponse
+func (client *Client) RemoveWaIds(request *RemoveWaIdsRequest) (_result *RemoveWaIdsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &RemoveWaIdsResponse{}
+	_body, _err := client.RemoveWaIdsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Resets the password of a convenience user, including generating a password reset token and sending a password reset email to the email address of the convenience user.
 //
 // @param request - ResetUserPasswordRequest
@@ -3451,6 +4455,76 @@ func (client *Client) ResetUserPassword(request *ResetUserPasswordRequest) (_res
 	runtime := &dara.RuntimeOptions{}
 	_result = &ResetUserPasswordResponse{}
 	_body, _err := client.ResetUserPasswordWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the tenant administrator status for a specified convenience account.
+//
+// @param request - SetManagerUserRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetManagerUserResponse
+func (client *Client) SetManagerUserWithOptions(request *SetManagerUserRequest, runtime *dara.RuntimeOptions) (_result *SetManagerUserResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.EndUserId) {
+		query["EndUserId"] = request.EndUserId
+	}
+
+	if !dara.IsNil(request.IsTenantManager) {
+		query["IsTenantManager"] = request.IsTenantManager
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetManagerUser"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetManagerUserResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the tenant administrator status for a specified convenience account.
+//
+// @param request - SetManagerUserRequest
+//
+// @return SetManagerUserResponse
+func (client *Client) SetManagerUser(request *SetManagerUserRequest) (_result *SetManagerUserResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &SetManagerUserResponse{}
+	_body, _err := client.SetManagerUserWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3529,6 +4603,72 @@ func (client *Client) SetUserPropertyValue(request *SetUserPropertyValueRequest)
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetUserPropertyValueResponse{}
 	_body, _err := client.SetUserPropertyValueWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables or disables the workspace logon feature.
+//
+// @param request - SwitchOfficeSiteLoginRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SwitchOfficeSiteLoginResponse
+func (client *Client) SwitchOfficeSiteLoginWithOptions(request *SwitchOfficeSiteLoginRequest, runtime *dara.RuntimeOptions) (_result *SwitchOfficeSiteLoginResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		query["Enabled"] = request.Enabled
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SwitchOfficeSiteLogin"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SwitchOfficeSiteLoginResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables or disables the workspace logon feature.
+//
+// @param request - SwitchOfficeSiteLoginRequest
+//
+// @return SwitchOfficeSiteLoginResponse
+func (client *Client) SwitchOfficeSiteLogin(request *SwitchOfficeSiteLoginRequest) (_result *SwitchOfficeSiteLoginResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &SwitchOfficeSiteLoginResponse{}
+	_body, _err := client.SwitchOfficeSiteLoginWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4108,6 +5248,72 @@ func (client *Client) UserBatchQuitGroup(request *UserBatchQuitGroupRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &UserBatchQuitGroupResponse{}
 	_body, _err := client.UserBatchQuitGroupWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether the resource ownership in a resource group is unique.
+//
+// @param request - VerifyResourceOwnershipUniqueRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return VerifyResourceOwnershipUniqueResponse
+func (client *Client) VerifyResourceOwnershipUniqueWithOptions(request *VerifyResourceOwnershipUniqueRequest, runtime *dara.RuntimeOptions) (_result *VerifyResourceOwnershipUniqueResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		query["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.ResourceGroupIds) {
+		query["ResourceGroupIds"] = request.ResourceGroupIds
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("VerifyResourceOwnershipUnique"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &VerifyResourceOwnershipUniqueResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether the resource ownership in a resource group is unique.
+//
+// @param request - VerifyResourceOwnershipUniqueRequest
+//
+// @return VerifyResourceOwnershipUniqueResponse
+func (client *Client) VerifyResourceOwnershipUnique(request *VerifyResourceOwnershipUniqueRequest) (_result *VerifyResourceOwnershipUniqueResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &VerifyResourceOwnershipUniqueResponse{}
+	_body, _err := client.VerifyResourceOwnershipUniqueWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -18,7 +18,7 @@ type iFilterUsersResponseBody interface {
 }
 
 type FilterUsersResponseBody struct {
-	// The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in a subsequent query to continue the query.
+	// The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue querying.
 	//
 	// example:
 	//
@@ -89,13 +89,13 @@ type FilterUsersResponseBodyUsers struct {
 	//
 	// 2023-03-03
 	AutoLockTime *string `json:"AutoLockTime,omitempty" xml:"AutoLockTime,omitempty"`
-	// The number of cloud computers assigned to the user.
+	// The number of cloud desktops assigned to the user.
 	//
 	// example:
 	//
 	// 1
 	DesktopCount *int64 `json:"DesktopCount,omitempty" xml:"DesktopCount,omitempty"`
-	// The number of cloud computer pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
+	// The number of cloud desktop pools authorized for the user. This value is returned when `IncludeDesktopGroupCount` is set to `true`.
 	//
 	// example:
 	//
@@ -145,7 +145,7 @@ type FilterUsersResponseBodyUsers struct {
 	OwnerType *string `json:"OwnerType,omitempty" xml:"OwnerType,omitempty"`
 	// The password of the user account is valid permanently by default. You can use this parameter to set a password validity period of 30 to 365 days. After the password expires, the end user must change the password before logging on again.
 	//
-	// > This feature is currently in invitational preview. To use this feature, submit a ticket.
+	// > This feature is in invitational preview. To use this feature, submit a ticket to apply for activation.
 	//
 	// example:
 	//
@@ -167,9 +167,9 @@ type FilterUsersResponseBodyUsers struct {
 	//
 	// example:
 	//
-	// Xiaoming
+	// John
 	RealNickName *string `json:"RealNickName,omitempty" xml:"RealNickName,omitempty"`
-	// The user remarks.
+	// The remarks for the user.
 	//
 	// example:
 	//
@@ -183,11 +183,11 @@ type FilterUsersResponseBodyUsers struct {
 	//
 	// 0
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The supported logon identity sources.
+	// The supported identity sources for logon.
 	SupportLoginIdps []*FilterUsersResponseBodyUsersSupportLoginIdps `json:"SupportLoginIdps,omitempty" xml:"SupportLoginIdps,omitempty" type:"Repeated"`
 	// The collection of user properties.
 	UserSetPropertiesModels []*FilterUsersResponseBodyUsersUserSetPropertiesModels `json:"UserSetPropertiesModels,omitempty" xml:"UserSetPropertiesModels,omitempty" type:"Repeated"`
-	// 用户来源的企业身份源类型，由后端根据企业身份源自定义列的显隐配置决定是否查询。取值：DINGDING（钉钉）、FEISHU（飞书）、WECHAT（企业微信）、ENTRA_ID（Microsoft Entra ID）。列隐藏、未配置或无企业身份源关联时为空。
+	// The enterprise identity source type for the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty when the column is hidden, not configured, or not associated with an enterprise identity source.
 	//
 	// example:
 	//
@@ -456,13 +456,13 @@ func (s *FilterUsersResponseBodyUsers) Validate() error {
 }
 
 type FilterUsersResponseBodyUsersExternalInfo struct {
-	// The name of the external account associated with the user.
+	// The name of the account associated with the user.
 	//
 	// example:
 	//
 	// account
 	ExternalName *string `json:"ExternalName,omitempty" xml:"ExternalName,omitempty"`
-	// The external account, student ID, or employee ID associated with the user.
+	// The account, student ID, or employee ID associated with the user.
 	//
 	// example:
 	//
@@ -607,8 +607,16 @@ func (s *FilterUsersResponseBodyUsersOrgList) Validate() error {
 
 type FilterUsersResponseBodyUsersResourcePolicyList struct {
 	// The resource policy ID.
+	//
+	// example:
+	//
+	// policy-example
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
 	// The resource policy name.
+	//
+	// example:
+	//
+	// 示例资源策略
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 }
 

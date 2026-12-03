@@ -50,13 +50,13 @@ type DescribeGroupUserRequest struct {
 	//
 	// ug-12341234****
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The number of entries to return per page for paging in a paged query.
+	// The number of entries to return per page in a paging query.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. You can obtain the token from the response parameters of the previous call to this operation.
+	// The pagination token for the next query. You can obtain this token from the response parameters of the previous call to this operation.
 	//
 	// example:
 	//

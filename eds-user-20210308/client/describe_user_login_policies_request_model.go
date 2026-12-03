@@ -30,7 +30,7 @@ type DescribeUserLoginPoliciesRequest struct {
 	//
 	// Security audit
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of policy IDs. This is a filter condition for the query.
+	// The list of policy IDs used as a filter condition for the query.
 	PolicyIds []*string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty" type:"Repeated"`
 }
 

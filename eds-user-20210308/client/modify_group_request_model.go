@@ -32,7 +32,7 @@ type ModifyGroupRequest struct {
 	//
 	// TestGroup
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the user group.
+	// The user group ID.
 	//
 	// This parameter is required.
 	//

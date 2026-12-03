@@ -16,7 +16,7 @@ type iGetAdUsersCountResponseBody interface {
 }
 
 type GetAdUsersCountResponseBody struct {
-	// The number of Active Directory (AD) users.
+	// The number of Active Directory users.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iInitTenantAliasRequest interface {
 }
 
 type InitTenantAliasRequest struct {
-	// The channel.
+	// The business channel.
 	//
 	// example:
 	//

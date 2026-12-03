@@ -22,7 +22,7 @@ type iDescribeGroupUserResponseBody interface {
 type DescribeGroupUserResponseBody struct {
 	// > **[Deprecated]*	- This field is deprecated.
 	Groups []*DescribeGroupUserResponseBodyGroups `json:"Groups,omitempty" xml:"Groups,omitempty" type:"Repeated"`
-	// The token for the next query. If NextToken is empty, all results have been returned.
+	// The pagination token for the next query. An empty NextToken indicates that all results have been retrieved.
 	//
 	// example:
 	//
@@ -115,7 +115,7 @@ type DescribeGroupUserResponseBodyGroups struct {
 	//
 	// example:
 	//
-	// Development team
+	// Development group
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	// The number of members.
 	//
@@ -189,7 +189,7 @@ type DescribeGroupUserResponseBodyUsers struct {
 	//
 	// alex****
 	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
-	// The time when the user was created.
+	// The creation time.
 	//
 	// example:
 	//
@@ -213,7 +213,7 @@ type DescribeGroupUserResponseBodyUsers struct {
 	//
 	// alex
 	NickName *string `json:"NickName,omitempty" xml:"NickName,omitempty"`
-	// The mobile phone number.
+	// The phone number.
 	//
 	// example:
 	//

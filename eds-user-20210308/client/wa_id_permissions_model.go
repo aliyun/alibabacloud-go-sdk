@@ -23,14 +23,26 @@ type iWaIdPermissions interface {
 
 type WaIdPermissions struct {
 	// code
+	//
+	// example:
+	//
+	// DESKTOP_LIST
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// basic
 	IsBasicChild *bool `json:"IsBasicChild,omitempty" xml:"IsBasicChild,omitempty"`
 	// name
+	//
+	// example:
+	//
+	// Cloud computer list
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// subPermissions
 	SubPermissions []*WaIdPermissions `json:"SubPermissions,omitempty" xml:"SubPermissions,omitempty" type:"Repeated"`
 	// type
+	//
+	// example:
+	//
+	// ConsoleAction
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

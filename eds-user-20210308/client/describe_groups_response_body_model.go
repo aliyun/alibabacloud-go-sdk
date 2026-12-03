@@ -26,7 +26,7 @@ type DescribeGroupsResponseBody struct {
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The list of user groups.
 	Groups []*DescribeGroupsResponseBodyGroups `json:"Groups,omitempty" xml:"Groups,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -86,8 +86,12 @@ type DescribeGroupsResponseBodyGroups struct {
 	// The logon policy associated with the user group.
 	AttachedLoginPolicy *DescribeGroupsResponseBodyGroupsAttachedLoginPolicy `json:"AttachedLoginPolicy,omitempty" xml:"AttachedLoginPolicy,omitempty" type:"Struct"`
 	// The list of allocated resources.
+	//
+	// example:
+	//
+	// {}
 	AuthedResources map[string]*string `json:"AuthedResources,omitempty" xml:"AuthedResources,omitempty"`
-	// The creation time in the ISO 8601 standard in the UTC+08:00 time zone.
+	// The creation time in the ISO 8601 format in the UTC+08:00 time zone.
 	//
 	// example:
 	//
@@ -99,7 +103,7 @@ type DescribeGroupsResponseBodyGroups struct {
 	//
 	// A test group.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether approval is required for downloads.
+	// Specifies whether approval is required for downloads.
 	DownloadNeedApproval *bool `json:"DownloadNeedApproval,omitempty" xml:"DownloadNeedApproval,omitempty"`
 	// The ID of the user group.
 	//
@@ -119,7 +123,7 @@ type DescribeGroupsResponseBodyGroups struct {
 	//
 	// false
 	TransferFileNeedApproval *bool `json:"TransferFileNeedApproval,omitempty" xml:"TransferFileNeedApproval,omitempty"`
-	// Indicates whether approval is required for uploads.
+	// Specifies whether approval is required for uploads.
 	UploadNeedApproval *bool `json:"UploadNeedApproval,omitempty" xml:"UploadNeedApproval,omitempty"`
 	// The number of members in the user group.
 	//
@@ -238,8 +242,16 @@ func (s *DescribeGroupsResponseBodyGroups) Validate() error {
 
 type DescribeGroupsResponseBodyGroupsAttachedLoginPolicy struct {
 	// The Policy Name of the logon policy.
+	//
+	// example:
+	//
+	// 示例登录策略
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The ID of the logon policy.
+	//
+	// example:
+	//
+	// up-example123456****
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
 }
 

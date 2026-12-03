@@ -194,8 +194,16 @@ func (s *DescribeOrgsResponseBodyOrgs) Validate() error {
 
 type DescribeOrgsResponseBodyOrgsResourcePolicyList struct {
 	// The resource policy ID.
+	//
+	// example:
+	//
+	// policy-example
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
 	// The Policy Name.
+	//
+	// example:
+	//
+	// 示例资源策略
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 }
 

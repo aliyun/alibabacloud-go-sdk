@@ -97,7 +97,7 @@ type InitTenantAliasResponseBodyAliasInfo struct {
 	//
 	// Customized
 	AliasSourceType *string `json:"AliasSourceType,omitempty" xml:"AliasSourceType,omitempty"`
-	// The time when editing is allowed, in the YYYY-MM-DD HH:mm:ss format.
+	// The time when editing is allowed. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

@@ -77,6 +77,10 @@ type DescribeUserResponseBodyUser struct {
 	// The associated external user information.
 	ExternalInfo *DescribeUserResponseBodyUserExternalInfo `json:"ExternalInfo,omitempty" xml:"ExternalInfo,omitempty" type:"Struct"`
 	// The extended information.
+	//
+	// example:
+	//
+	// {}
 	Extras map[string]*string `json:"Extras,omitempty" xml:"Extras,omitempty"`
 	// The creation time.
 	//
@@ -84,7 +88,7 @@ type DescribeUserResponseBodyUser struct {
 	//
 	// 2025-01-01 12:00:00
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The display nickname of the convenience user.
+	// The display nickname of the convenience account.
 	//
 	// example:
 	//
@@ -94,7 +98,7 @@ type DescribeUserResponseBodyUser struct {
 	OrgIds []*string `json:"OrgIds,omitempty" xml:"OrgIds,omitempty" type:"Repeated"`
 	// The list of organizations.
 	OrgPaths []*string `json:"OrgPaths,omitempty" xml:"OrgPaths,omitempty" type:"Repeated"`
-	// The mobile phone number.
+	// The phone number.
 	//
 	// example:
 	//

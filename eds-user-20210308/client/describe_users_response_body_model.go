@@ -106,7 +106,7 @@ type DescribeUsersResponseBodyUsers struct {
 	//
 	// Hangzhou***
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The URL of the profile picture.
+	// The URL of the user profile picture.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type DescribeUsersResponseBodyUsers struct {
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Specifies whether to enable administrator access permissions.
+	// Indicates whether administrator access permissions are enabled.
 	EnableAdminAccess *bool `json:"EnableAdminAccess,omitempty" xml:"EnableAdminAccess,omitempty"`
 	// The username.
 	//
@@ -126,9 +126,7 @@ type DescribeUsersResponseBodyUsers struct {
 	//
 	// alice
 	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
-	// The name of the externally imported user.
-	//
-	// > This field is not publicly available.
+	// The name of the externally imported user. This field is not publicly available.
 	//
 	// example:
 	//
@@ -138,13 +136,13 @@ type DescribeUsersResponseBodyUsers struct {
 	Extras *DescribeUsersResponseBodyUsersExtras `json:"Extras,omitempty" xml:"Extras,omitempty" type:"Struct"`
 	// The collection of user groups to which the convenience user belongs.
 	Groups []*DescribeUsersResponseBodyUsersGroups `json:"Groups,omitempty" xml:"Groups,omitempty" type:"Repeated"`
-	// The ID of the convenience user.
+	// The convenience user ID.
 	//
 	// example:
 	//
 	// 4205**
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the user is a tenant administrator. If the convenience user to be created uses the administrator activation type, you must specify a tenant administrator. Notifications such as password resets initiated by end users through the client are sent to the email address or mobile phone number of the tenant administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
+	// Indicates whether the user is a tenant administrator. If the convenience user is activated by an administrator, you must specify a tenant administrator. Notifications, such as password reset requests from end users through the client, are sent to the email address or mobile phone number of the tenant administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
 	//
 	// example:
 	//
@@ -168,9 +166,7 @@ type DescribeUsersResponseBodyUsers struct {
 	//
 	// Li**
 	NickName *string `json:"NickName,omitempty" xml:"NickName,omitempty"`
-	// The ID of the department to which the convenience user belongs.
-	//
-	// > **[Deprecated]*	- This parameter will be deprecated soon.
+	// **[Deprecated]*	- The ID of the department to which the convenience user belongs.
 	//
 	// example:
 	//
@@ -180,15 +176,15 @@ type DescribeUsersResponseBodyUsers struct {
 	Orgs []*DescribeUsersResponseBodyUsersOrgs `json:"Orgs,omitempty" xml:"Orgs,omitempty" type:"Repeated"`
 	// The convenience user type. Valid values:
 	//
-	// - CreateFromManager: administrator-activated. The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.
+	// - Administrator-activated: The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.
 	//
-	// - Normal: user-activated. The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as cloud desktop activation notifications (including the initial password) are sent to the email address or mobile phone number of the user.
+	// - User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as the cloud computer activation notification that contains the initial password are sent to the email address or mobile phone number of the user.
 	//
 	// example:
 	//
 	// Normal
 	OwnerType *string `json:"OwnerType,omitempty" xml:"OwnerType,omitempty"`
-	// The password validity period, in days. Valid values: 30 to 365. By default, the password never expires.
+	// The password validity period, in days. Valid values: 30 to 365. By default, the password is permanently valid.
 	//
 	// example:
 	//
@@ -214,7 +210,7 @@ type DescribeUsersResponseBodyUsers struct {
 	//
 	// Li**
 	RealNickName *string `json:"RealNickName,omitempty" xml:"RealNickName,omitempty"`
-	// The remarks for the convenience user.
+	// The remark of the convenience user.
 	//
 	// example:
 	//
@@ -226,7 +222,7 @@ type DescribeUsersResponseBodyUsers struct {
 	//
 	// 0
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// 用户来源的企业身份源类型，由后端根据企业身份源自定义列的显隐配置决定是否查询。取值：DINGDING（钉钉）、FEISHU（飞书）、WECHAT（企业微信）、ENTRA_ID（Microsoft Entra ID）。列隐藏、未配置或无企业身份源关联时为空。
+	// The enterprise identity source type of the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty if the column is hidden, not configured, or not associated with an enterprise identity source.
 	//
 	// example:
 	//
@@ -502,6 +498,10 @@ func (s *DescribeUsersResponseBodyUsers) Validate() error {
 
 type DescribeUsersResponseBodyUsersExtras struct {
 	// The number of allocated cloud resources.
+	//
+	// example:
+	//
+	// {"Desktop":3}
 	AssignedResourceCount map[string]interface{} `json:"AssignedResourceCount,omitempty" xml:"AssignedResourceCount,omitempty"`
 	// The list of resource policies associated with the user.
 	ResourcePolicyList []*DescribeUsersResponseBodyUsersExtrasResourcePolicyList `json:"ResourcePolicyList,omitempty" xml:"ResourcePolicyList,omitempty" type:"Repeated"`
@@ -547,9 +547,17 @@ func (s *DescribeUsersResponseBodyUsersExtras) Validate() error {
 }
 
 type DescribeUsersResponseBodyUsersExtrasResourcePolicyList struct {
-	// The ID of the resource policy.
+	// The resource policy ID.
+	//
+	// example:
+	//
+	// policy-example
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The Policy Name of the resource policy.
+	// The resource policy name.
+	//
+	// example:
+	//
+	// 示例资源策略
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 }
 
@@ -584,13 +592,13 @@ func (s *DescribeUsersResponseBodyUsersExtrasResourcePolicyList) Validate() erro
 }
 
 type DescribeUsersResponseBodyUsersGroups struct {
-	// The ID of the user group.
+	// The user group ID.
 	//
 	// example:
 	//
 	// ug-12341234****
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The name of the user group.
+	// The user group name.
 	//
 	// example:
 	//
@@ -629,13 +637,13 @@ func (s *DescribeUsersResponseBodyUsersGroups) Validate() error {
 }
 
 type DescribeUsersResponseBodyUsersOrgs struct {
-	// The ID of the department.
+	// The department ID.
 	//
 	// example:
 	//
 	// org-4mdgc1cocc59z****
 	OrgId *string `json:"OrgId,omitempty" xml:"OrgId,omitempty"`
-	// The name of the department.
+	// The department name.
 	//
 	// example:
 	//

@@ -40,13 +40,13 @@ type DescribeGroupsRequest struct {
 	//
 	// ENTERPRISE
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The business channel.
+	// The channel.
 	//
 	// example:
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// Specifies whether to exclude user groups that are associated with logon policies.
+	// Specifies whether to exclude user groups that are associated with a logon policy.
 	ExcludeAttachedLoginPolicyGroups *bool `json:"ExcludeAttachedLoginPolicyGroups,omitempty" xml:"ExcludeAttachedLoginPolicyGroups,omitempty"`
 	// The ID of the user group.
 	//
@@ -60,21 +60,25 @@ type DescribeGroupsRequest struct {
 	//
 	// TestGroup
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// Filters user groups by the identity provider ID.
+	// The ID of the identity provider used to filter user groups.
 	//
 	// example:
 	//
 	// idp-hlyexfvwert9m8****
 	IdpId *string `json:"IdpId,omitempty" xml:"IdpId,omitempty"`
-	// Specifies the ID of the associated logon policy for filtering.
+	// The ID of the logon policy used to filter user groups.
+	//
+	// example:
+	//
+	// up-example123456****
 	LoginPolicyId *string `json:"LoginPolicyId,omitempty" xml:"LoginPolicyId,omitempty"`
-	// The page number for paging in the paged query.
+	// The page number for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging in the paged query Settings. Maximum value: 100. Default value: 10.
+	// The page size Settings for paging in a paged query. Maximum value: 100. Default value: 10.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iGetUsersCountRequest interface {
 }
 
 type GetUsersCountRequest struct {
-	// > This parameter is not available.
+	// > This parameter is not available for public use.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetUsersCountRequest struct {
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// > This parameter is currently not available.
+	// > This parameter is currently not available for public use.
 	//
 	// example:
 	//

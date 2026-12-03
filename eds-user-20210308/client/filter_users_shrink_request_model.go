@@ -58,21 +58,25 @@ type FilterUsersShrinkRequest struct {
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
 	// The list of usernames (EndUserIds) to exclude by exact match.
 	ExcludeEndUserIds []*string `json:"ExcludeEndUserIds,omitempty" xml:"ExcludeEndUserIds,omitempty" type:"Repeated"`
-	// The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (*) are supported. For example, if you set this parameter to a*m, all results where the username or email address starts with a and ends with m are returned.
+	// The fuzzy search string. This parameter supports matching the username (EndUserId) and email address (Email). Wildcards (\*) are supported. For example, if you set this parameter to a*m, all results where the username or email address starts with a and ends with m are returned.
 	//
 	// example:
 	//
 	// a*m
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// The fuzzy match condition mapping for user information. This parameter supports fields such as the username, remarks, phone number, email address, nickname, and employee ID.
+	// The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.
+	//
+	// example:
+	//
+	// {"nameFilter":"alice"}
 	FilterMapShrink *string `json:"FilterMap,omitempty" xml:"FilterMap,omitempty"`
-	// Specifies whether to return the number of cloud computers assigned to the user.
+	// Specifies whether to return the number of cloud desktops assigned to the user.
 	//
 	// example:
 	//
 	// true
 	IncludeDesktopCount *bool `json:"IncludeDesktopCount,omitempty" xml:"IncludeDesktopCount,omitempty"`
-	// Specifies whether to return the number of cloud computer pools assigned to the user.
+	// Specifies whether to return the number of cloud desktop pools assigned to the user.
 	//
 	// example:
 	//
@@ -86,13 +90,13 @@ type FilterUsersShrinkRequest struct {
 	IncludeSupportIdps *bool `json:"IncludeSupportIdps,omitempty" xml:"IncludeSupportIdps,omitempty"`
 	// Specifies whether to query all sub-organizations.
 	IsQueryAllSubOrgs *bool `json:"IsQueryAllSubOrgs,omitempty" xml:"IsQueryAllSubOrgs,omitempty"`
-	// The number of entries per page in a paged query. If the value exceeds 100, it is automatically reset to 100.
+	// The number of entries to return per page. If the value is greater than 100, it is automatically reset to 100.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. You do not need to specify this parameter when you call this operation for the first time. If the response does not contain all results, a non-empty NextToken is returned. You can use the returned NextToken in subsequent queries to obtain the remaining results.
+	// The token for the next query. You do not need to specify this parameter for the first call. If the response does not contain all results, the returned NextToken is not empty. You can use the returned NextToken in subsequent queries to retrieve the remaining results.
 	//
 	// example:
 	//
@@ -112,13 +116,17 @@ type FilterUsersShrinkRequest struct {
 	//
 	// Normal
 	OwnerType *string `json:"OwnerType,omitempty" xml:"OwnerType,omitempty"`
-	// The list of user attributes for fuzzy queries.
+	// The list of user attributes to use for fuzzy search.
 	PropertyFilterParam []*FilterUsersShrinkRequestPropertyFilterParam `json:"PropertyFilterParam,omitempty" xml:"PropertyFilterParam,omitempty" type:"Repeated"`
 	// The list of attribute names and attribute values.
 	PropertyKeyValueFilterParam []*FilterUsersShrinkRequestPropertyKeyValueFilterParam `json:"PropertyKeyValueFilterParam,omitempty" xml:"PropertyKeyValueFilterParam,omitempty" type:"Repeated"`
-	// The switch mapping for additional response information. This parameter controls whether to include desktop policy information.
+	// The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.
+	//
+	// example:
+	//
+	// {"resourcePolicy":"true"}
 	ShowExtras map[string]*string `json:"ShowExtras,omitempty" xml:"ShowExtras,omitempty"`
-	// The user status used to filter results.
+	// The status used to filter users.
 	//
 	// example:
 	//

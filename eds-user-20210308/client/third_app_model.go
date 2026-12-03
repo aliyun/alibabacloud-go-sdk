@@ -21,8 +21,16 @@ type iThirdApp interface {
 
 type ThirdApp struct {
 	// The application ID.
+	//
+	// example:
+	//
+	// app-example
 	AppKey *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
 	// The application name.
+	//
+	// example:
+	//
+	// 示例业务应用
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The OIDC configuration.
 	OidcSsoConfig *ThirdAppOidcSsoConfig `json:"OidcSsoConfig,omitempty" xml:"OidcSsoConfig,omitempty" type:"Struct"`
@@ -94,8 +102,16 @@ func (s *ThirdApp) Validate() error {
 
 type ThirdAppOidcSsoConfig struct {
 	// 1
+	//
+	// example:
+	//
+	// 1200
 	AccessTokenEffectiveTime *int32 `json:"AccessTokenEffectiveTime,omitempty" xml:"AccessTokenEffectiveTime,omitempty"`
 	// 1
+	//
+	// example:
+	//
+	// 300
 	CodeEffectiveTime *int32 `json:"CodeEffectiveTime,omitempty" xml:"CodeEffectiveTime,omitempty"`
 	// Specifies whether to enable authorized logon.
 	EnableAuthLogin *bool `json:"EnableAuthLogin,omitempty" xml:"EnableAuthLogin,omitempty"`
@@ -106,12 +122,24 @@ type ThirdAppOidcSsoConfig struct {
 	// The grant types.
 	GrantTypes []*string `json:"GrantTypes,omitempty" xml:"GrantTypes,omitempty" type:"Repeated"`
 	// The signature type.
+	//
+	// example:
+	//
+	// RSA-SHA256
 	IdTokenAlgorithmType *string `json:"IdTokenAlgorithmType,omitempty" xml:"IdTokenAlgorithmType,omitempty"`
 	// 1
+	//
+	// example:
+	//
+	// 300
 	IdTokenEffectiveTime *int32 `json:"IdTokenEffectiveTime,omitempty" xml:"IdTokenEffectiveTime,omitempty"`
 	// The URI whitelist.
 	RedirectUris []*string `json:"RedirectUris,omitempty" xml:"RedirectUris,omitempty" type:"Repeated"`
 	// 1
+	//
+	// example:
+	//
+	// 86400
 	RefreshTokenEffective *int32 `json:"RefreshTokenEffective,omitempty" xml:"RefreshTokenEffective,omitempty"`
 }
 
@@ -224,22 +252,50 @@ func (s *ThirdAppOidcSsoConfig) Validate() error {
 
 type ThirdAppOidcSsoConfigEndpoints struct {
 	// The authorization endpoint.
+	//
+	// example:
+	//
+	// https://eds-local.wuying.aliyuncs.com/login
 	AuthorizationEndpoint *string `json:"AuthorizationEndpoint,omitempty" xml:"AuthorizationEndpoint,omitempty"`
 	// The discovery endpoint.
+	//
+	// example:
+	//
+	// https://example.com/app/app-example/oidc/.well-known/openid-configuration
 	DiscoveryEndpoint *string `json:"DiscoveryEndpoint,omitempty" xml:"DiscoveryEndpoint,omitempty"`
 	// The guest authorization endpoint.
+	//
+	// example:
+	//
+	// https://eds-local.wuying.aliyuncs.com/authorize_native
 	GuestAuthorizationEndpoint *string `json:"GuestAuthorizationEndpoint,omitempty" xml:"GuestAuthorizationEndpoint,omitempty"`
 	// Issuer
+	//
+	// example:
+	//
+	// https://example.com/app/login/app-example/oidc
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
 	// The signature public key endpoint.
+	//
+	// example:
+	//
+	// https://example.com/app/login/app-example/oidc/jwks
 	JwksEndpoint *string `json:"JwksEndpoint,omitempty" xml:"JwksEndpoint,omitempty"`
 	// The logout endpoint.
 	LogoutEndpoint *string `json:"LogoutEndpoint,omitempty" xml:"LogoutEndpoint,omitempty"`
 	// The revocation endpoint.
 	RevokeEndpoint *string `json:"RevokeEndpoint,omitempty" xml:"RevokeEndpoint,omitempty"`
 	// The token endpoint.
+	//
+	// example:
+	//
+	// https://example.com/app/login/app-example/oidc/token
 	TokenEndpoint *string `json:"TokenEndpoint,omitempty" xml:"TokenEndpoint,omitempty"`
 	// The user information endpoint.
+	//
+	// example:
+	//
+	// https://example.com/app/login/app-example/oidc/userinfo
 	UserinfoEndpoint *string `json:"UserinfoEndpoint,omitempty" xml:"UserinfoEndpoint,omitempty"`
 }
 
@@ -340,6 +396,10 @@ type ThirdAppSecrets struct {
 	// Specifies whether it is enabled.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	// The ciphertext.
+	//
+	// example:
+	//
+	// A1b2C3d4E5f6G7****j0K1l2M3n4O5p6
 	Secret *string `json:"Secret,omitempty" xml:"Secret,omitempty"`
 }
 

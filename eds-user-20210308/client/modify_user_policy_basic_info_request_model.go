@@ -18,7 +18,7 @@ type iModifyUserPolicyBasicInfoRequest interface {
 }
 
 type ModifyUserPolicyBasicInfoRequest struct {
-	// The channel.
+	// The business channel.
 	//
 	// example:
 	//
