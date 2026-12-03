@@ -20,17 +20,17 @@ type iModifyBlockStatusRequest interface {
 }
 
 type ModifyBlockStatusRequest struct {
-	// The blocking period. Valid values: **15*	- to **43200**. Unit: minutes.
+	// The blocking duration. Valid values: **15*	- to **43200**. Unit: minutes.
 	//
-	// > If you set **Status*	- to **do**, you must also specify this parameter.
+	// > This parameter is required when **Status*	- is set to **do**, which indicates that near-origin traffic diversion is enabled.
 	//
 	// example:
 	//
 	// 60
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The ID of the Anti-DDoS Proxy (Chinese Mainland) instance to manage.
+	// The ID of the Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
 	//
-	// >  You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Proxy instances.
+	// > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
 	//
@@ -38,19 +38,15 @@ type ModifyBlockStatusRequest struct {
 	//
 	// ddoscoo-cn-mp91j1ao****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// An array consisting of the Internet service provider (ISP) lines from which traffic is blocked.
+	// The list of lines to block.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// ct
 	Lines []*string `json:"Lines,omitempty" xml:"Lines,omitempty" type:"Repeated"`
-	// Specifies the status of the Diversion from Origin Server policy. Valid values:
+	// Specifies the status of near-origin traffic diversion. Valid values:
 	//
-	// 	- **do**: enables the policy.
+	// - **do**: enables near-origin traffic diversion.
 	//
-	// 	- **undo**: disables the policy.
+	// - **undo**: disables near-origin traffic diversion.
 	//
 	// This parameter is required.
 	//

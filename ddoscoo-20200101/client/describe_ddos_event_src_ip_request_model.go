@@ -38,7 +38,7 @@ type DescribeDDosEventSrcIpRequest struct {
 	//
 	// example:
 	//
-	// 203.***.***.199
+	// 203.XX.XX.199
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
 	// The number of attack source IP addresses to return. The IP addresses are sorted by attack traffic in descending order. Default value: **5**.
 	//

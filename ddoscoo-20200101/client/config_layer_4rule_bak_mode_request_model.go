@@ -46,7 +46,7 @@ type ConfigLayer4RuleBakModeRequest struct {
 	//
 	// example:
 	//
-	// [{\\"InstanceId\\":\\"ddosDip-sg-4hr2b3l****\\",\\"FrontendPort\\":2020,\\"Protocol\\":\\"udp\\"}]
+	// [{\"InstanceId\":\"ddosDip-sg-4hr2b3l****\",\"FrontendPort\":2020,\"Protocol\":\"udp\"}]
 	Listeners *string `json:"Listeners,omitempty" xml:"Listeners,omitempty"`
 }
 

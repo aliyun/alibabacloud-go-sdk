@@ -16,7 +16,7 @@ type iDescribeWebAccessModeResponseBody interface {
 }
 
 type DescribeWebAccessModeResponseBody struct {
-	// The access mode information of website businesses.
+	// The access mode information of the website services.
 	DomainModes []*DescribeWebAccessModeResponseBodyDomainModes `json:"DomainModes,omitempty" xml:"DomainModes,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -68,11 +68,11 @@ func (s *DescribeWebAccessModeResponseBody) Validate() error {
 type DescribeWebAccessModeResponseBodyDomainModes struct {
 	// The access mode. Valid values:
 	//
-	// - **0**: A record access
+	// - **0**: A record
 	//
-	// - **1**: Anti-DDoS Proxy mode
+	// - **1**: Anti-DDoS mode
 	//
-	// - **2**: Back-to-origin mode
+	// - **2**: back-to-origin mode
 	//
 	// example:
 	//

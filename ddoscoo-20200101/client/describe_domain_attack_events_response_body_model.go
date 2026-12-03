@@ -18,7 +18,7 @@ type iDescribeDomainAttackEventsResponseBody interface {
 }
 
 type DescribeDomainAttackEventsResponseBody struct {
-	// An array that consists of the details of the DDoS attack event.
+	// The information about DDoS attack events against website services.
 	DomainAttackEvents []*DescribeDomainAttackEventsResponseBodyDomainAttackEvents `json:"DomainAttackEvents,omitempty" xml:"DomainAttackEvents,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -26,7 +26,7 @@ type DescribeDomainAttackEventsResponseBody struct {
 	//
 	// C33EB3D5-AF96-43CA-9C7E-37A81BC06A1E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of returned DDoS attack events.
+	// The total number of attack events.
 	//
 	// example:
 	//
@@ -89,19 +89,19 @@ type DescribeDomainAttackEventsResponseBodyDomainAttackEvents struct {
 	//
 	// www.aliyun.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The time when the DDoS attack stopped. The value is a UNIX timestamp. Unit: seconds.
+	// The end time of the attack. Specify a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1560320160
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The peak attack QPS.
+	// The Peak Attack Throughput in queries per second (QPS).
 	//
 	// example:
 	//
 	// 1000
 	MaxQps *int64 `json:"MaxQps,omitempty" xml:"MaxQps,omitempty"`
-	// The time when the DDoS attack started. The value is a UNIX timestamp. Unit: seconds.
+	// The start time of the attack. Specify a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//

@@ -14,15 +14,11 @@ type iDescribeInstanceStatisticsRequest interface {
 }
 
 type DescribeInstanceStatisticsRequest struct {
-	// The ID of the instance that you want to query.
+	// The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.
 	//
-	// > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all instances.
+	// > You can call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// ddoscoo-cn-mp91j1ao****
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 }
 

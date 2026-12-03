@@ -18,16 +18,21 @@ type iDescribeAttackAnalysisMaxQpsRequest interface {
 }
 
 type DescribeAttackAnalysisMaxQpsRequest struct {
-	// The end time of the query. Use the UNIX timestamp format. Unit: seconds.
+	// The end time of the query. The value is a UNIX timestamp. Unit: seconds.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1619798400
-	EndTime *int64  `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	Ip      *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The start time of the query. Use the UNIX timestamp format. Unit: seconds.
+	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The IP address of the Anti-DDoS Proxy instance to query.
+	//
+	// example:
+	//
+	// 203.107.XX.XX
+	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The start time of the query. The value is a UNIX timestamp. Unit: seconds.
 	//
 	// This parameter is required.
 	//

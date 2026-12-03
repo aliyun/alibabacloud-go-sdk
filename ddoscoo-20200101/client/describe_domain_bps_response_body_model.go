@@ -16,9 +16,9 @@ type iDescribeDomainBpsResponseBody interface {
 }
 
 type DescribeDomainBpsResponseBody struct {
-	// The bandwidths.
+	// The list of queried bandwidth data.
 	DomainBps []*DescribeDomainBpsResponseBodyDomainBps `json:"DomainBps,omitempty" xml:"DomainBps,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

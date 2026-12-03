@@ -16,7 +16,7 @@ type iConfigL7GlobalRuleRequest interface {
 }
 
 type ConfigL7GlobalRuleRequest struct {
-	// The domain name of the website service to configure.
+	// The domain name of the website service.
 	//
 	// This parameter is required.
 	//
@@ -24,11 +24,11 @@ type ConfigL7GlobalRuleRequest struct {
 	//
 	// example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The action and switch settings for global template rules. The value is a string converted from a JSON struct array. The JSON struct contains the following fields:
+	// Configures the actions and enabling status of global template rules. The value is a string converted from a JSON struct array. The JSON struct contains the following fields:
 	//
 	//  - **RuleId**: String | Required | The rule ID.
 	//
-	//  - **Action**: String | Required | The rule action. Valid values:
+	//  - **Action**: String | Required | The action of the rule. Valid values:
 	//
 	//     - **block**: Block.
 	//
@@ -36,7 +36,7 @@ type ConfigL7GlobalRuleRequest struct {
 	//
 	//     - **challenge**: JavaScript Challenge.
 	//
-	//  - **Enabled**: Integer | Required | The rule switch. Valid values:
+	//  - **Enabled**: Integer | Required | Specifies whether the rule is enabled. Valid values:
 	//
 	//     - **1**: enables the rule.
 	//
@@ -46,7 +46,7 @@ type ConfigL7GlobalRuleRequest struct {
 	//
 	// example:
 	//
-	// [{\\"RuleId\\":\\"global_01\\",\\"Action\\":\\"block\\",\\"Enabled\\":0}]
+	// [{\"RuleId\":\"global_01\",\"Action\":\"block\",\"Enabled\":0}]
 	RuleAttr *string `json:"RuleAttr,omitempty" xml:"RuleAttr,omitempty"`
 }
 

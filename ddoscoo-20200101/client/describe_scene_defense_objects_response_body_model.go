@@ -18,7 +18,7 @@ type iDescribeSceneDefenseObjectsResponseBody interface {
 }
 
 type DescribeSceneDefenseObjectsResponseBody struct {
-	// The information about the protected assets.
+	// The information about the protected objects of the scenario-specific policy.
 	Objects []*DescribeSceneDefenseObjectsResponseBodyObjects `json:"Objects,omitempty" xml:"Objects,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -26,11 +26,11 @@ type DescribeSceneDefenseObjectsResponseBody struct {
 	//
 	// FE07E73F-F19E-4A51-B62F-AC59E3B962D8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**: yes
+	// - **true**: The request is successful.
 	//
-	// 	- **false**: no
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -87,19 +87,19 @@ func (s *DescribeSceneDefenseObjectsResponseBody) Validate() error {
 }
 
 type DescribeSceneDefenseObjectsResponseBodyObjects struct {
-	// The domain name that is protected by the policy.
+	// The domain name protected by the policy.
 	//
 	// example:
 	//
 	// www.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The ID of the policy.
+	// The ID of the scenario-specific policy.
 	//
 	// example:
 	//
 	// 47e07ebd-0ba5-4afc-957b-59d15b90****
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance that is protected by the policy.
+	// The IP address of the Anti-DDoS Pro or Anti-DDoS Premium instance protected by the policy.
 	//
 	// example:
 	//

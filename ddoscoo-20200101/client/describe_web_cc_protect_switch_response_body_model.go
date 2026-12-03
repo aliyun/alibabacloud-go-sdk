@@ -16,9 +16,9 @@ type iDescribeWebCcProtectSwitchResponseBody interface {
 }
 
 type DescribeWebCcProtectSwitchResponseBody struct {
-	// The status of protection features for website services.
+	// The enabling status of each protection feature for the website services.
 	ProtectSwitchList []*DescribeWebCcProtectSwitchResponseBodyProtectSwitchList `json:"ProtectSwitchList,omitempty" xml:"ProtectSwitchList,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,78 +66,87 @@ func (s *DescribeWebCcProtectSwitchResponseBody) Validate() error {
 }
 
 type DescribeWebCcProtectSwitchResponseBodyProtectSwitchList struct {
-	// The mode of AI-based intelligent analysis. Valid values:
+	// The mode of the AI intelligent protection feature. Valid values:
 	//
-	// - **watch**: Warning mode
+	// - **watch**: Warning mode.
 	//
-	// - **defense**: Defense mode
+	// - **defense**: Defense mode.
 	//
 	// example:
 	//
 	// defense
 	AiMode *string `json:"AiMode,omitempty" xml:"AiMode,omitempty"`
-	// The status of the AI-based intelligent analysis feature. Valid values:
+	// The enabling status of the AI intelligent protection feature. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 1
 	AiRuleEnable *int32 `json:"AiRuleEnable,omitempty" xml:"AiRuleEnable,omitempty"`
-	// The level of AI-based intelligent analysis. Valid values:
+	// The level of the AI intelligent protection feature. Valid values:
 	//
-	// - **level30**: Loose
+	// - **level30**: Loose.
 	//
-	// - **level60**: Normal
+	// - **level60**: Normal.
 	//
-	// - **level90**: Strict
+	// - **level90**: Strict.
 	//
 	// example:
 	//
 	// level60
 	AiTemplate *string `json:"AiTemplate,omitempty" xml:"AiTemplate,omitempty"`
-	// The status of the blacklists and whitelists feature for the domain name. Valid values:
+	// The enabling status of the blacklists and whitelists feature for the domain name. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 1
 	BlackWhiteListEnable *int32 `json:"BlackWhiteListEnable,omitempty" xml:"BlackWhiteListEnable,omitempty"`
-	// The status of the custom frequency control (HTTP flood mitigation) feature. Valid values:
+	// The enabling status of the custom Frequency Control feature. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 0
 	CcCustomRuleEnable *int32 `json:"CcCustomRuleEnable,omitempty" xml:"CcCustomRuleEnable,omitempty"`
-	// The status of the frequency control (HTTP flood mitigation) feature. Valid values:
+	// The enabling status of the Frequency Control feature. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 1
-	CcEnable       *int32  `json:"CcEnable,omitempty" xml:"CcEnable,omitempty"`
+	CcEnable *int32 `json:"CcEnable,omitempty" xml:"CcEnable,omitempty"`
+	// The enabling status of the custom and accurate HTTP flood mitigation features. Valid values:
+	//
+	// - **open**: Enabled.
+	//
+	// - **close**: Disabled.
+	//
+	// example:
+	//
+	// close
 	CcGlobalSwitch *string `json:"CcGlobalSwitch,omitempty" xml:"CcGlobalSwitch,omitempty"`
-	// The mode of frequency control (HTTP flood mitigation). Valid values:
+	// The mode of the Frequency Control feature. Valid values:
 	//
-	// - **default**: Normal
+	// - **default**: Normal.
 	//
-	// - **gf_under_attack**: Emergency
+	// - **gf_under_attack**: Emergency.
 	//
-	// - **gf_sos_verify**: Strict
+	// - **gf_sos_verify**: Strict.
 	//
-	// - **gf_sos_enhance**: Super Strict
+	// - **gf_sos_enhance**: Extremely Strict.
 	//
 	// example:
 	//
@@ -149,21 +158,21 @@ type DescribeWebCcProtectSwitchResponseBodyProtectSwitchList struct {
 	//
 	// www.aliyun.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The status of the accurate access control feature. Valid values:
+	// The enabling status of the Accurate Access Control feature. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 0
 	PreciseRuleEnable *int32 `json:"PreciseRuleEnable,omitempty" xml:"PreciseRuleEnable,omitempty"`
-	// The status of the location blacklist feature for the domain name. Valid values:
+	// The enabling status of the Location Blacklist feature for the domain name. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//

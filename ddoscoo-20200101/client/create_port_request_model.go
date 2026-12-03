@@ -32,7 +32,7 @@ type CreatePortRequest struct {
 	//
 	// 55
 	BackendPort *string `json:"BackendPort,omitempty" xml:"BackendPort,omitempty"`
-	// The forward port. Valid values: **0*	- to **65535**.
+	// The redirection port. Valid values: **0*	- to **65535**.
 	//
 	// This parameter is required.
 	//
@@ -42,9 +42,9 @@ type CreatePortRequest struct {
 	FrontendPort *string `json:"FrontendPort,omitempty" xml:"FrontendPort,omitempty"`
 	// The forwarding protocol type. Valid values:
 	//
-	// - **tcp**: TCP protocol.
+	// - **tcp**: TCP
 	//
-	// - **udp**: UDP protocol.
+	// - **udp**: UDP
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type CreatePortRequest struct {
 	FrontendProtocol *string `json:"FrontendProtocol,omitempty" xml:"FrontendProtocol,omitempty"`
 	// The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to which the port forwarding rule belongs.
 	//
-	// > You can call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+	// > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
 	//
@@ -62,18 +62,27 @@ type CreatePortRequest struct {
 	//
 	// ddoscoo-cn-st21zbyq****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	IpMode     *string `json:"IpMode,omitempty" xml:"IpMode,omitempty"`
-	// The traffic redirection switch. Valid values:
+	// The IP forwarding mode. Valid values:
 	//
-	// - **0**: disabled.
+	// - **v6tov4**: The IP versions of the origin server and the client are the same. IPv4 client requests are forwarded to an IPv4 origin server, and IPv6 client requests are forwarded to an IPv6 origin server.
 	//
-	// - **1**: enabled.
+	// - **fnat**: IPv6 client requests are forwarded to an IPv4 origin server.
+	//
+	// example:
+	//
+	// fnat
+	IpMode *string `json:"IpMode,omitempty" xml:"IpMode,omitempty"`
+	// Specifies whether to enable traffic redirection. Valid values:
+	//
+	// - **0**: disabled
+	//
+	// - **1**: enabled
 	//
 	// example:
 	//
 	// 0
 	ProxyEnable *int64 `json:"ProxyEnable,omitempty" xml:"ProxyEnable,omitempty"`
-	// The list of origin server IP addresses.
+	// The list of origin IP addresses.
 	//
 	// This parameter is required.
 	RealServers []*string `json:"RealServers,omitempty" xml:"RealServers,omitempty" type:"Repeated"`

@@ -118,7 +118,7 @@ type DescribeDDosEventSrcIpResponseBodyIps struct {
 	//
 	// example:
 	//
-	// 218.***.***.24
+	// 218.XX.XX.24
 	SrcIp *string `json:"SrcIp,omitempty" xml:"SrcIp,omitempty"`
 }
 

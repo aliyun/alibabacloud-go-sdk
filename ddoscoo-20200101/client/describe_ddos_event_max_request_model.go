@@ -18,16 +18,21 @@ type iDescribeDDosEventMaxRequest interface {
 }
 
 type DescribeDDosEventMaxRequest struct {
-	// The end of the time range to query. This value is a UNIX timestamp. Unit: seconds.
+	// The end timestamp of the query. Unit: seconds.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1604073600
-	EndTime *int64  `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	Ip      *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The start of the time range to query. This value is a UNIX timestamp. Unit: seconds.
+	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The IP address of the Anti-DDoS Proxy instance that is under attack.
+	//
+	// example:
+	//
+	// 203.XX.XX.199
+	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The start timestamp of the query. Unit: seconds.
 	//
 	// This parameter is required.
 	//

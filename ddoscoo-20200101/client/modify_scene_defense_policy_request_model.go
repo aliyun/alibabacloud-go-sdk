@@ -22,7 +22,7 @@ type iModifySceneDefensePolicyRequest interface {
 }
 
 type ModifySceneDefensePolicyRequest struct {
-	// The end time of the policy. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the policy stops taking effect. Specify the time as a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ModifySceneDefensePolicyRequest struct {
 	//
 	// 1586016000000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The name of the policy.
+	// The policy name.
 	//
 	// This parameter is required.
 	//
@@ -38,9 +38,9 @@ type ModifySceneDefensePolicyRequest struct {
 	//
 	// testpolicy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the policy that you want to modify.
+	// The ID of the policy to be modified.
 	//
-	// > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query the IDs of all policies.
+	// > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query all policy IDs.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type ModifySceneDefensePolicyRequest struct {
 	//
 	// 321a-fd31-df51-****
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The start time of the policy. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the policy starts to take effect. Specify the time as a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -56,11 +56,7 @@ type ModifySceneDefensePolicyRequest struct {
 	//
 	// 1585670400000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The template of the policy. Valid values:
-	//
-	// 	- **promotion**: important activity.
-	//
-	// 	- **bypass**: all traffic forwarded.
+	// The policy templatetype. Set the value to **promotion**, which indicates an important activity.
 	//
 	// This parameter is required.
 	//

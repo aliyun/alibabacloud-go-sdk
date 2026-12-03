@@ -16,13 +16,13 @@ type iDescribeDomainCcProtectSwitchRequest interface {
 }
 
 type DescribeDomainCcProtectSwitchRequest struct {
-	// The domain names of the websites. You can specify up to five domain names.
+	// The domain names of the website services. You can query up to five domain names at a time.
 	//
-	// > A website forwarding rule must be configured for the domain name. Call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain names must be configured with forwarding rules for website services. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// This parameter is required.
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
-	// The ID of the resource group to which the Anti-DDoS Pro instance belongs in Resource Management. If you do not specify this parameter, the instance belongs to the default resource group.
+	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.
 	//
 	// example:
 	//

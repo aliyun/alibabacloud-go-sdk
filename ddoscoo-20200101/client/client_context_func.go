@@ -9,13 +9,13 @@ import (
 
 // Summary:
 //
-// Adds IP addresses to the blacklist for an Anti-DDoS Pro instance.
+// Adds an IP address to the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
 //
 // Description:
 //
-// ### QPS limit
+// ### QPS limits
 //
-// If you exceed the limit, your API calls are throttled, which may impact your business. To avoid throttling, call this operation at a reasonable rate.
+// The QPS limit per user for this API operation is 6 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
 //
 // @param request - AddAutoCcBlacklistRequest
 //
@@ -67,17 +67,17 @@ func (client *Client) AddAutoCcBlacklistWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Adds whitelist IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
 //
 // Description:
 //
-// This operation adds whitelist IP addresses for a single Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP addresses.
+// This operation adds an IP address to the whitelist of an Anti-DDoS Pro or Anti-DDoS Premium instance so that the instance directly allows request traffic from the specified IP address.
 //
-// After whitelist IP addresses are added, they are permanently valid by default. If you no longer need the whitelist IP addresses, invoke [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) to clear the whitelist IP address list.
+// By default, a whitelisted IP address remains valid permanently. If you no longer need the whitelisted IP address, you can call the [EmptyAutoCcWhitelist](https://help.aliyun.com/document_detail/157505.html) operation to clear the whitelist.
 //
 // ### QPS limit
 //
-// You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+// The QPS limit for this operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
 //
 // @param request - AddAutoCcWhitelistRequest
 //
@@ -249,7 +249,7 @@ func (client *Client) AttachSceneDefenseObjectWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Configures the switch and level of the Anti-DDoS Global Mitigation Policy mitigation policies.
+// Configures the enabling status and protection level of the Anti-DDoS Global Mitigation Policy.
 //
 // @param request - ConfigDomainSecurityProfileRequest
 //
@@ -301,7 +301,7 @@ func (client *Client) ConfigDomainSecurityProfileWithContext(ctx context.Context
 
 // Summary:
 //
-// Configures an Anti-DDoS Global Mitigation Policy.
+// Configures the Anti-DDoS Global Mitigation Policy.
 //
 // @param request - ConfigL7GlobalRuleRequest
 //
@@ -409,7 +409,7 @@ func (client *Client) ConfigL7RsPolicyWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Configures the persistent connection settings for back-to-origin requests of a domain name.
+// Configures the back-to-origin keep-alive settings for a domain name.
 //
 // @param request - ConfigL7UsKeepaliveRequest
 //
@@ -797,7 +797,7 @@ func (client *Client) ConfigUdpReflectWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Creates or modifies a custom rule for frequency control (HTTP flood mitigation) of website services.
+// Creates or modifies a custom rule for Frequency Control (CC protection) of website services.
 //
 // @param request - ConfigWebCCRuleV2Request
 //
@@ -901,7 +901,7 @@ func (client *Client) ConfigWebCCTemplateWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Configures the IP blacklist and whitelist for a website.
+// Configures IP address blacklists and whitelists for website services.
 //
 // @param request - ConfigWebIpSetRequest
 //
@@ -1249,7 +1249,7 @@ func (client *Client) CreateSceneDefensePolicyWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Creates a Sec-Traffic Manager rule.
+// Creates a scheduling rule for Sec-Traffic Manager.
 //
 // @param request - CreateSchedulerRuleRequest
 //
@@ -1455,7 +1455,7 @@ func (client *Client) CreateWebCCRuleWithContext(ctx context.Context, request *C
 
 // Summary:
 //
-// Creates a forwarding rule for a website.
+// Creates a forwarding rule for website services.
 //
 // @param request - CreateWebRuleRequest
 //
@@ -1571,7 +1571,7 @@ func (client *Client) DeleteAsyncTaskWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Removes IP addresses from the blacklist of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Deletes blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
 //
 // @param request - DeleteAutoCcBlacklistRequest
 //
@@ -1623,7 +1623,7 @@ func (client *Client) DeleteAutoCcBlacklistWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Deletes whitelist IPs for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Deletes the whitelisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
 //
 // @param request - DeleteAutoCcWhitelistRequest
 //
@@ -1825,7 +1825,7 @@ func (client *Client) DeletePortWithContext(ctx context.Context, request *Delete
 
 // Summary:
 //
-// Deletes a scenario-specific custom policy.
+// Deletes a scenario-specific policy.
 //
 // @param request - DeleteSceneDefensePolicyRequest
 //
@@ -1869,7 +1869,7 @@ func (client *Client) DeleteSceneDefensePolicyWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Deletes a scheduling rule of Sec-Traffic Manager.
+// Deletes a Sec-Traffic Manager scheduling rule.
 //
 // @param request - DeleteSchedulerRuleRequest
 //
@@ -2045,7 +2045,7 @@ func (client *Client) DeleteWebCCRuleWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Deletes custom frequency control rules of a website.
+// Deletes custom Frequency Control (CC protection) rules for website services.
 //
 // @param request - DeleteWebCCRuleV2Request
 //
@@ -2097,15 +2097,15 @@ func (client *Client) DeleteWebCCRuleV2WithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Deletes the custom rules of the Static Page Caching policy for a website.
+// Deletes custom rules for the static page caching feature of websites.
 //
 // Description:
 //
-// You can call the DeleteWebCacheCustomRule operation to delete the custom rules of the Static Page Caching policy for a website.
+// This operation deletes custom rules for the static page caching feature of websites in batches.
 //
-// ### Limits
+// ### QPS limit
 //
-// You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - DeleteWebCacheCustomRuleRequest
 //
@@ -2157,7 +2157,7 @@ func (client *Client) DeleteWebCacheCustomRuleWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Deletes the accurate access control rules that are created for a website.
+// Deletes accurate access control rules for website services.
 //
 // @param request - DeleteWebPreciseAccessRuleRequest
 //
@@ -2317,7 +2317,7 @@ func (client *Client) DescribeAsyncTasksWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the peak value (QPS) of DDoS attacks within a specified time period.
+// Queries the peak QPS of DDoS attacks within a specified time period.
 //
 // @param request - DescribeAttackAnalysisMaxQpsRequest
 //
@@ -2369,7 +2369,7 @@ func (client *Client) DescribeAttackAnalysisMaxQpsWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the blacklisted IP addresses for an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Queries the blacklisted IP addresses for Anti-DDoS Pro or Anti-DDoS Premium instances.
 //
 // @param request - DescribeAutoCcBlacklistRequest
 //
@@ -2585,7 +2585,7 @@ func (client *Client) DescribeBackSourceCidrWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the blackhole filtering status of an Anti-DDoS Proxy instance.
+// Queries the blackhole filtering status of Anti-DDoS Pro or Anti-DDoS Premium instances.
 //
 // @param request - DescribeBlackholeStatusRequest
 //
@@ -2629,17 +2629,17 @@ func (client *Client) DescribeBlackholeStatusWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+// Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
 //
 // Description:
 //
-// This operation is used to query the near-origin traffic diversion configurations of an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
+// Queries the near-origin traffic diversion configurations of Anti-DDoS Pro and Anti-DDoS Premium instances in the Chinese mainland.
 //
-// > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium (Chinese Mainland).
+// > This operation is applicable only to Anti-DDoS Pro and Anti-DDoS Premium in the Chinese mainland.
 //
 // ### QPS limit
 //
-// You can invoke this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+// The QPS limit on this operation is 10 requests per second per account. If the limit is exceeded, API requests are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - DescribeBlockStatusRequest
 //
@@ -2687,7 +2687,7 @@ func (client *Client) DescribeBlockStatusWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Describes the CDN interaction rule configurations for a specified domain name.
+// Queries the CDN interaction rule configurations for a specified domain name.
 //
 // @param request - DescribeCdnLinkageRulesRequest
 //
@@ -2797,11 +2797,11 @@ func (client *Client) DescribeCertsWithContext(ctx context.Context, request *Des
 
 // Summary:
 //
-// Queries the CNAME reuse information about websites.
+// Queries the CNAME reuse information for website services.
 //
 // Description:
 //
-// This operation is applicable only to Anti-DDoS Proxy (Outside Chinese Mainland).
+// This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium services outside the Chinese mainland.
 //
 // @param request - DescribeCnameReusesRequest
 //
@@ -3161,7 +3161,7 @@ func (client *Client) DescribeDDosEventIspWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the peak attack throughput of volumetric attacks (bps), connection flood attacks (cps), and web resource exhaustion attacks (qps).
+// Queries the peak attack throughput of volumetric attacks (bit/s), connection flood attacks (CPS), and web resource exhaustion attacks (QPS).
 //
 // @param request - DescribeDDosEventMaxRequest
 //
@@ -3273,17 +3273,17 @@ func (client *Client) DescribeDDosEventSrcIpWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the statistics on advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance.
+// Queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
 //
 // Description:
 //
-// You can call the DescribeDefenseCountStatistics operation to query the information about advanced mitigation sessions of an Anti-DDoS Proxy (Outside Chinese Mainland) instance. For example, you can query the number of advanced mitigation sessions that are used within the current calendar month and the number of remaining advanced mitigation sessions.
+// This operation queries the statistics on advanced mitigation sessions for Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland), such as the number of advanced mitigation sessions used in the current calendar month and the number of remaining advanced mitigation sessions in the global advanced mitigation session.
 //
-// >  This operation is suitable only for Anti-DDoS Proxy (Outside Chinese Mainland).
+//	Notice:  This operation applies only to Anti-DDoS Pro and Anti-DDoS Premium (outside the Chinese mainland).
 //
-// ### [](#qps-)QPS limits
+// ### Rate limit
 //
-// You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable rate.
 //
 // @param request - DescribeDefenseCountStatisticsRequest
 //
@@ -3395,7 +3395,7 @@ func (client *Client) DescribeDefenseRecordsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the number of request packets received by the destination ports of the attacked IP address that is protected by Anti-DDoS Proxy.
+// Queries the packet count information of destination ports for attacked IP addresses in Anti-DDoS Pro and Anti-DDoS Premium.
 //
 // @param request - DescribeDestinationPortEventRequest
 //
@@ -3455,7 +3455,7 @@ func (client *Client) DescribeDestinationPortEventWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the attack events launched against a website.
+// Queries attack events against website services.
 //
 // @param request - DescribeDomainAttackEventsRequest
 //
@@ -3519,7 +3519,7 @@ func (client *Client) DescribeDomainAttackEventsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the bandwidths of a website.
+// Queries the bandwidth and traffic of a website.
 //
 // @param request - DescribeDomainBpsRequest
 //
@@ -3579,7 +3579,7 @@ func (client *Client) DescribeDomainBpsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the status of the CC protection feature for the specified domain names.
+// Queries the enabling status of the HTTP flood protection feature for specified domain names.
 //
 // @param request - DescribeDomainCcProtectSwitchRequest
 //
@@ -3743,7 +3743,7 @@ func (client *Client) DescribeDomainOverviewWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the statistics on the queries per second (QPS) of a website.
+// Queries the QPS statistics for website services.
 //
 // @param request - DescribeDomainQPSListRequest
 //
@@ -3803,17 +3803,17 @@ func (client *Client) DescribeDomainQPSListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Describes the forwarding rule configuration for a web service.
+// Queries the configurations of forwarding rules for website services.
 //
 // Description:
 //
-// This API returns a paginated list of detailed configurations for your website forwarding rules, such as website domain name, protocol, HTTPS settings, and CC attack protection configuration.
+// This operation queries the detailed configurations of the forwarding rules for website services that you have created by paging, such as the website domain name, protocol configurations, HTTPS configurations, and HTTP flood protection settings.
 //
-// This API integrates with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+// This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
 //
 // ### QPS limit
 //
-// The per-user QPS limit for this API is 50 calls per second. If you exceed this limit, API calls are throttled, which may affect your business. Plan your API calls accordingly.
+// The QPS limit on this operation is 50 calls per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
 //
 // @param request - DescribeDomainResourceRequest
 //
@@ -4093,7 +4093,7 @@ func (client *Client) DescribeDomainTopAttackListWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the top N client fingerprints for a website.
+// Queries the top N client fingerprints for websites.
 //
 // @param request - DescribeDomainTopFingerprintRequest
 //
@@ -4161,7 +4161,7 @@ func (client *Client) DescribeDomainTopFingerprintWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the top N HTTP methods for a website.
+// Queries the top N HTTP methods for websites.
 //
 // @param request - DescribeDomainTopHttpMethodRequest
 //
@@ -4225,7 +4225,7 @@ func (client *Client) DescribeDomainTopHttpMethodWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the top N referers of a website.
+// Queries the top N referers for a website.
 //
 // @param request - DescribeDomainTopRefererRequest
 //
@@ -4289,7 +4289,7 @@ func (client *Client) DescribeDomainTopRefererWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the top User-Agents for a website.
+// Queries the top user agents for a website.
 //
 // @param request - DescribeDomainTopUserAgentRequest
 //
@@ -4589,7 +4589,7 @@ func (client *Client) DescribeDomainViewTopUrlWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries domain names for which forwarding rules are created.
+// Queries the domain names for which website service forwarding rules are configured.
 //
 // @param request - DescribeDomainsRequest
 //
@@ -4797,7 +4797,7 @@ func (client *Client) DescribeElasticQpsRecordWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the custom headers for a domain name.
+// Queries the custom headers of a domain name.
 //
 // @param request - DescribeHeadersRequest
 //
@@ -5037,15 +5037,15 @@ func (client *Client) DescribeInstanceExtWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the IDs, editions, remarks, and IP types of Anti-DDoS Pro or Anti-DDoS Premium instances.
+// Queries the IDs, editions, remarks, and IP address types of Anti-DDoS Pro or Anti-DDoS Premium instances.
 //
 // Description:
 //
-// This operation queries the IDs, editions, remarks, and IP types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+// Queries the IDs, editions, remarks, and IP address types of all Anti-DDoS Pro or Anti-DDoS Premium instances.
 //
-// ### QPS limit
+// ### Rate limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate.
+// The rate limit for this operation is 10 queries per second (QPS) per user. If you exceed the limit, API invocations are throttled, which may affect your services. Invoke the operation at a reasonable frequency.
 //
 // @param request - DescribeInstanceIdsRequest
 //
@@ -5149,7 +5149,7 @@ func (client *Client) DescribeInstanceSpecsWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the statistics on one or more Anti-DDoS Proxy instances, such as the numbers of protected domain names and ports.
+// Queries the statistics of Anti-DDoS Pro or Anti-DDoS Premium instances, such as the number of protected domain names and ports.
 //
 // @param request - DescribeInstanceStatisticsRequest
 //
@@ -5385,7 +5385,7 @@ func (client *Client) DescribeL7GlobalRuleWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the back-to-origin policies for the forwarding rule of a website.
+// Queries the back-to-origin policies of forwarding rules for website services.
 //
 // @param request - DescribeL7RsPolicyRequest
 //
@@ -5437,7 +5437,7 @@ func (client *Client) DescribeL7RsPolicyWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the persistent connection settings for back-to-origin requests of a domain name.
+// Queries the back-to-origin keep-alive connection settings for a domain name.
 //
 // @param request - DescribeL7UsKeepaliveRequest
 //
@@ -5795,7 +5795,7 @@ func (client *Client) DescribeOpEntitiesWithContext(ctx context.Context, request
 //
 // Description:
 //
-// This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform?](https://help.aliyun.com/document_detail/95820.html).
+// This operation supports integration with Terraform. For more information about Terraform, see [What is Terraform](https://help.aliyun.com/document_detail/95820.html).
 //
 // @param request - DescribePortRequest
 //
@@ -5919,7 +5919,7 @@ func (client *Client) DescribePortAttackMaxFlowWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the configurations of the Intelligent Protection policy for non-website services.
+// Queries the configuration information of AI-based intelligent protection for non-website services.
 //
 // @param request - DescribePortAutoCcStatusRequest
 //
@@ -6433,17 +6433,17 @@ func (client *Client) DescribePortViewSourceProvincesWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries the protected objects of a scenario-specific custom policy.
+// Queries the protected objects of a scenario-specific policy.
 //
 // Description:
 //
-// You can call the DescribeSceneDefenseObjects operation to query the protected objects of a scenario-specific custom policy.
+// This operation queries the protected objects of a scenario-specific policy.
 //
-// Before you call this operation, make sure that you have created a scenario-specific custom policy by calling the [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) operation.
+// Before you call this operation, you must call [CreateSceneDefensePolicy](https://help.aliyun.com/document_detail/159779.html) to create a scenario-specific policy.
 //
-// ### Limits
+// ### QPS limit
 //
-// You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call API operations at a reasonable rate.
 //
 // @param request - DescribeSceneDefenseObjectsRequest
 //
@@ -6499,7 +6499,7 @@ func (client *Client) DescribeSceneDefenseObjectsWithContext(ctx context.Context
 //
 // ### QPS limit
 //
-// You can call this operation up to 10 times per second per user. If the number of calls exceeds the limit, throttling is triggered. This may affect your business. Call this operation within the limit.
+// The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
 //
 // @param request - DescribeSceneDefensePoliciesRequest
 //
@@ -6551,7 +6551,7 @@ func (client *Client) DescribeSceneDefensePoliciesWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the scheduling rules of Sec-Traffic Manager.
+// Queries the scheduling rules of a traffic scheduler.
 //
 // @param request - DescribeSchedulerRulesRequest
 //
@@ -7425,7 +7425,7 @@ func (client *Client) DescribeWebAccessLogStatusWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the access mode of website businesses.
+// Queries the access modes for website services.
 //
 // @param request - DescribeWebAccessModeRequest
 //
@@ -7469,7 +7469,7 @@ func (client *Client) DescribeWebAccessModeWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the configuration information of the Location Blacklist feature (for domain names) in website services.
+// Queries the Location Blacklist configurations for website services by domain name.
 //
 // @param request - DescribeWebAreaBlockConfigsRequest
 //
@@ -7575,7 +7575,7 @@ func (client *Client) DescribeWebCCRulesWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the custom rules of frequency control (HTTP flood mitigation) for website services.
+// Queries the custom rules for Frequency Control (CC) protection for website services.
 //
 // @param request - DescribeWebCCRulesV2Request
 //
@@ -7631,15 +7631,15 @@ func (client *Client) DescribeWebCCRulesV2WithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the Static Page Caching configuration of websites.
+// Queries the configurations of the static page caching feature for website services.
 //
 // Description:
 //
-// You can call the DescribeWebCacheConfigs operation to query the Static Page Caching configurations of websites. The configurations include cache modes and custom caching rules.
+// This operation queries the configurations of the static page caching feature for website services, such as the cache mode and custom cache rules.
 //
-// ### Limits
+// ### QPS limits
 //
-// You can call this operation up to 10 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
 //
 // @param request - DescribeWebCacheConfigsRequest
 //
@@ -7687,7 +7687,7 @@ func (client *Client) DescribeWebCacheConfigsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the status of protection features for website services.
+// Queries the enabling status of each protection feature for website services.
 //
 // @param request - DescribeWebCcProtectSwitchRequest
 //
@@ -7827,7 +7827,7 @@ func (client *Client) DescribeWebInstanceRelationsWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the precise access control rules configured for a website.
+// Queries the accurate access control rules for website services.
 //
 // @param request - DescribeWebPreciseAccessRuleRequest
 //
@@ -7947,13 +7947,13 @@ func (client *Client) DescribeWebReportTopIpWithContext(ctx context.Context, req
 //
 // Description:
 //
-// This operation is used to query the configurations of website forwarding rules that you have created by using paging. For example, you can query the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
+// This operation is used to perform a paging query on the configurations of forwarding rules for website services that you have created, such as the forwarding protocol type, origin server address, HTTPS configuration, and IP blacklist configuration.
 //
-// Before you invoke this operation, you must have invoked [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create website forwarding rules.
+// Before you invoke this operation, you must invoke [CreateWebRule](https://help.aliyun.com/document_detail/157463.html) to create a forwarding rule for a website service.
 //
 // ### QPS limit
 //
-// You can invoke this operation up to 50 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Invoke this operation within the limit.
+// The queries per second (QPS) limit for a single user is 50. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
 //
 // @param request - DescribeWebRulesRequest
 //
@@ -8073,7 +8073,7 @@ func (client *Client) DetachSceneDefenseObjectWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Disables a scenario-specific policy.
+// Disables scenario-specific policies.
 //
 // @param request - DisableSceneDefensePolicyRequest
 //
@@ -8393,7 +8393,7 @@ func (client *Client) EmptySlsLogstoreWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Enables a scenario-specific custom policy.
+// Enables scenario-specific policies.
 //
 // @param request - EnableSceneDefensePolicyRequest
 //
@@ -8677,11 +8677,11 @@ func (client *Client) ModifyBlackholeStatusWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Modifies the Diversion from Origin Server configuration of an Anti-DDoS Proxy (Chinese Mainland) instance.
+// Configures the near-origin traffic diversion settings for an Anti-DDoS Pro and Anti-DDoS Premium instance in the Chinese mainland.
 //
 // Description:
 //
-// >  This operation is suitable only for Anti-DDoS Proxy (Chinese Mainland).
+// > This operation is applicable only to the Anti-DDoS Pro and Anti-DDoS Premium service in the Chinese mainland.
 //
 // @param request - ModifyBlockStatusRequest
 //
@@ -9237,7 +9237,7 @@ func (client *Client) ModifyHttp2EnableWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Modifies the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Upgrades or downgrades the specifications of an Anti-DDoS Pro or Anti-DDoS Premium instance.
 //
 // @param request - ModifyInstanceRequest
 //
@@ -9665,7 +9665,7 @@ func (client *Client) ModifyQpsModeWithContext(ctx context.Context, request *Mod
 
 // Summary:
 //
-// Modifies a scenario-specific custom policy.
+// Modifies a scenario-specific policy.
 //
 // @param request - ModifySceneDefensePolicyRequest
 //
@@ -9989,7 +9989,7 @@ func (client *Client) ModifyWebAccessModeWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Sets the blocked regions for Location Blacklist (domain-specific) of website services.
+// Configures the blocked regions for the Location Blacklist (for domain names) for website services.
 //
 // @param request - ModifyWebAreaBlockRequest
 //
@@ -10551,7 +10551,7 @@ func (client *Client) ModifyWebPreciseAccessSwitchWithContext(ctx context.Contex
 
 // Summary:
 //
-// Modifies an existing website forwarding rule.
+// Modifies the forwarding rules for an existing website service.
 //
 // @param request - ModifyWebRuleRequest
 //

@@ -16,7 +16,7 @@ type iDescribePortAutoCcStatusResponseBody interface {
 }
 
 type DescribePortAutoCcStatusResponseBody struct {
-	// An array that consists of the configurations of the Intelligent Protection policy.
+	// The configuration information of AI-based intelligent protection for non-website services.
 	PortAutoCcStatus []*DescribePortAutoCcStatusResponseBodyPortAutoCcStatus `json:"PortAutoCcStatus,omitempty" xml:"PortAutoCcStatus,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -66,45 +66,45 @@ func (s *DescribePortAutoCcStatusResponseBody) Validate() error {
 }
 
 type DescribePortAutoCcStatusResponseBodyPortAutoCcStatus struct {
-	// The mode of the Intelligent Protection policy. Valid values:
+	// The mode of AI-based intelligent protection. Valid values:
 	//
-	// 	- **normal**
+	// - **normal**: Normal.
 	//
-	// 	- **loose**
+	// - **loose**: Loose.
 	//
-	// 	- **strict**
+	// - **strict**: Strict.
 	//
 	// example:
 	//
 	// normal
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The status of the Intelligent Protection policy. Valid values:
+	// The status of the AI-based intelligent protection switch. Valid values:
 	//
-	// 	- **on**: enabled
+	// - **on**: Enabled.
 	//
-	// 	- **off**: disabled
+	// - **off**: Disabled.
 	//
 	// example:
 	//
 	// on
 	Switch *string `json:"Switch,omitempty" xml:"Switch,omitempty"`
-	// The protection mode for ports 80 and 443. Valid values:
+	// The protection pattern for ports 80 and 443. Valid values:
 	//
-	// 	- **normal**
+	// - **normal**: Normal.
 	//
-	// 	- **loose**
+	// - **loose**: Loose.
 	//
-	// 	- **strict**
+	// - **strict**: Strict.
 	//
 	// example:
 	//
 	// normal
 	WebMode *string `json:"WebMode,omitempty" xml:"WebMode,omitempty"`
-	// The status of the Intelligent Protection policy for ports 80 and 443. Valid values:
+	// The status of the protection switch for ports 80 and 443. Valid values:
 	//
-	// 	- **on**: enabled
+	// - **on**: Enabled.
 	//
-	// 	- **off**: disabled
+	// - **off**: Disabled.
 	//
 	// example:
 	//

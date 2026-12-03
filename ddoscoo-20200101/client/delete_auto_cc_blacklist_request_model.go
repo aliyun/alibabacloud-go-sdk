@@ -18,9 +18,9 @@ type iDeleteAutoCcBlacklistRequest interface {
 }
 
 type DeleteAutoCcBlacklistRequest struct {
-	// A JSON string that contains the IP addresses to remove from the blacklist. The string has the following structure:
+	// The details of the blacklisted IP addresses. The details are expressed as a JSON string in the following structure:
 	//
-	// - **src**: The IP address to remove. This is a required string.
+	// - **src**: String. Required. The blacklisted IP address.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type DeleteAutoCcBlacklistRequest struct {
 	Blacklist *string `json:"Blacklist,omitempty" xml:"Blacklist,omitempty"`
 	// The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
 	//
-	// > Call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.
+	// > You can call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,12 @@ type DeleteAutoCcBlacklistRequest struct {
 	//
 	// ddoscoo-cn-mp91j1ao****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	QueryType  *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
+	// The query type.
+	//
+	// example:
+	//
+	// manual
+	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
 }
 
 func (s DeleteAutoCcBlacklistRequest) String() string {

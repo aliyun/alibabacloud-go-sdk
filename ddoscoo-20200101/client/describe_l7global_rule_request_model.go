@@ -16,7 +16,7 @@ type iDescribeL7GlobalRuleRequest interface {
 }
 
 type DescribeL7GlobalRuleRequest struct {
-	// The domain name of the website service to operate on.
+	// The domain name of the website service.
 	//
 	// This parameter is required.
 	//
@@ -24,11 +24,11 @@ type DescribeL7GlobalRuleRequest struct {
 	//
 	// example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The language type for the request and response messages. Valid values:
+	// The language of the request and response. Valid values:
 	//
-	// - zh: Chinese.
+	// - zh: Chinese
 	//
-	// - en: English.
+	// - en: English
 	//
 	// example:
 	//

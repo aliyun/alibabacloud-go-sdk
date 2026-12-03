@@ -14,7 +14,7 @@ type iAddAutoCcWhitelistResponseBody interface {
 }
 
 type AddAutoCcWhitelistResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

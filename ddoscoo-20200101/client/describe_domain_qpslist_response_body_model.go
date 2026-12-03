@@ -16,7 +16,7 @@ type iDescribeDomainQPSListResponseBody interface {
 }
 
 type DescribeDomainQPSListResponseBody struct {
-	// An array that consists of the statistics on the QPS of the website.
+	// The QPS statistics for website services.
 	DomainQPSList []*DescribeDomainQPSListResponseBodyDomainQPSList `json:"DomainQPSList,omitempty" xml:"DomainQPSList,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -66,7 +66,7 @@ func (s *DescribeDomainQPSListResponseBody) Validate() error {
 }
 
 type DescribeDomainQPSListResponseBodyDomainQPSList struct {
-	// The attack QPS.
+	// The QPS of attacks.
 	//
 	// example:
 	//
@@ -84,25 +84,25 @@ type DescribeDomainQPSListResponseBodyDomainQPSList struct {
 	//
 	// 0
 	Index *int64 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The peak attack QPS.
+	// The peak QPS of attacks.
 	//
 	// example:
 	//
 	// 37
 	MaxAttackQps *int64 `json:"MaxAttackQps,omitempty" xml:"MaxAttackQps,omitempty"`
-	// The peak of normal QPS.
+	// The peak normal QPS.
 	//
 	// example:
 	//
 	// 93
 	MaxNormalQps *int64 `json:"MaxNormalQps,omitempty" xml:"MaxNormalQps,omitempty"`
-	// The peak of total QPS.
+	// The peak total QPS.
 	//
 	// example:
 	//
 	// 130
 	MaxQps *int64 `json:"MaxQps,omitempty" xml:"MaxQps,omitempty"`
-	// The time when the data was collected. The value is a UNIX timestamp. Unit: seconds.
+	// The statistical time. The time is in the UNIX timestamp format. Unit: seconds.
 	//
 	// example:
 	//

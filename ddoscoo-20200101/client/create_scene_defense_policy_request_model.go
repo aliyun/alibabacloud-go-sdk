@@ -20,7 +20,7 @@ type iCreateSceneDefensePolicyRequest interface {
 }
 
 type CreateSceneDefensePolicyRequest struct {
-	// The end time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the policy stops taking effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type CreateSceneDefensePolicyRequest struct {
 	//
 	// testpolicy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The start time when the policy takes effect. This value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the policy takes effect. Specify the time in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -44,11 +44,7 @@ type CreateSceneDefensePolicyRequest struct {
 	//
 	// 1585670400000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The policy template. Valid values:
-	//
-	// - **promotion**: Important Activity template.
-	//
-	// - **bypass**: full forwarding.
+	// The policy template type. Set the value to **promotion**, which indicates an important activity.
 	//
 	// This parameter is required.
 	//

@@ -66,7 +66,7 @@ func (s *DescribeCnameReusesResponseBody) Validate() error {
 }
 
 type DescribeCnameReusesResponseBodyCnameReuses struct {
-	// The reused canonical name value.
+	// The reused CNAME value.
 	//
 	// example:
 	//
@@ -80,9 +80,9 @@ type DescribeCnameReusesResponseBodyCnameReuses struct {
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
 	// Indicates whether CNAME reuse is enabled. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//

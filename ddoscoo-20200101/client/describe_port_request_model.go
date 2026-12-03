@@ -22,17 +22,17 @@ type iDescribePortRequest interface {
 }
 
 type DescribePortRequest struct {
-	// The forward port to query. Valid values: **0*	- to **65535**.
+	// The forwarding port to query. Valid values: **0*	- to **65535**.
 	//
 	// example:
 	//
 	// 55
 	FrontendPort *int32 `json:"FrontendPort,omitempty" xml:"FrontendPort,omitempty"`
-	// The Forwarding Protocol type to query. Valid values:
+	// The forwarding protocol type to query. Valid values:
 	//
-	// - **tcp**: TCP protocol.
+	// - **tcp**: TCP.
 	//
-	// - **udp**: UDP protocol.
+	// - **udp**: UDP.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DescribePortRequest struct {
 	FrontendProtocol *string `json:"FrontendProtocol,omitempty" xml:"FrontendProtocol,omitempty"`
 	// The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to query.
 	//
-	// > You can invoke [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+	// > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
 	//
@@ -48,13 +48,13 @@ type DescribePortRequest struct {
 	//
 	// ddoscoo-cn-7e225i41****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The page number to return in a paged query. For example, set this parameter to **1*	- to return the first page of results.
+	// The page number to return in a paged query. For example, to query the first page of results, set the value to **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records on each page in a paged query.
+	// The number of records to return on each page.
 	//
 	// example:
 	//

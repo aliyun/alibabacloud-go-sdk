@@ -16,7 +16,7 @@ type iDescribeDomainsResponseBody interface {
 }
 
 type DescribeDomainsResponseBody struct {
-	// An array consisting of details of the domain name for which the forwarding rules are configured.
+	// The domain names for which website service forwarding rules are configured.
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//

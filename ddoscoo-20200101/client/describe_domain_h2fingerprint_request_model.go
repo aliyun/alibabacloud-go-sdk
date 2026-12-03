@@ -22,17 +22,17 @@ type iDescribeDomainH2FingerprintRequest interface {
 }
 
 type DescribeDomainH2FingerprintRequest struct {
-	// The domain name of the website.
+	// The domain name of the website service.
 	//
-	// > You can invoke [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query the domain names of all websites that are protected by Anti-DDoS Pro and Anti-DDoS Premium.
+	// > You can invoke [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query the domain names of all website services that are added to Anti-DDoS Pro and Anti-DDoS Premium.
 	//
 	// example:
 	//
 	// example.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.
+	// The end time of the query. The value is a UNIX timestamp. Unit: seconds.
 	//
-	// > The value must be on the hour or half hour.
+	// > The time must be specified in whole minutes.
 	//
 	// example:
 	//
@@ -45,11 +45,20 @@ type DescribeDomainH2FingerprintRequest struct {
 	// example:
 	//
 	// 20
-	Limit     *int64  `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
-	// The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.
+	Limit *int64 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The source of the queried data. Valid values:
 	//
-	// > The value must be on the hour or half hour.
+	// - **block**: statistics on blocked access sources.
+	//
+	// - **visit**: statistics on normal access sources.
+	//
+	// example:
+	//
+	// block
+	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
+	// The start time of the query. The value is a UNIX timestamp. Unit: seconds.
+	//
+	// > The time must be specified in whole minutes.
 	//
 	// This parameter is required.
 	//

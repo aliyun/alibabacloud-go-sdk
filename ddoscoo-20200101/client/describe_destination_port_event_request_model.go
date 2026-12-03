@@ -22,11 +22,11 @@ type iDescribeDestinationPortEventRequest interface {
 }
 
 type DescribeDestinationPortEventRequest struct {
-	// The type of the attack event that you want to query. Valid values:
+	// The attack event type to query. Valid values:
 	//
-	// - **defense**: attack events that trigger traffic scrubbing.
+	// - **defense**: traffic scrubbing events for volumetric attacks.
 	//
-	// - **blackhole**: attack events that trigger blackhole filtering.
+	// - **blackhole**: blackhole filtering events for volumetric attacks.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeDestinationPortEventRequest struct {
 	//
 	// 203.107.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The number of destination ports to return. The ports are sorted in descending order of the number of received request packets. By default, the first **10*	- ports are returned.
+	// The number of destination ports to return. The ports are sorted in descending order based on the number of request packets. By default, the top **10*	- ports are returned.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type DescribeDestinationPortEventRequest struct {
 	//
 	// 2
 	Range *int64 `json:"Range,omitempty" xml:"Range,omitempty"`
-	// The region in which your service is deployed. Valid values:
+	// The service region. Valid values:
 	//
-	// - **cn**: a region in the Chinese mainland.
+	// - **cn**: the Chinese mainland.
 	//
-	// - **cn-hongkong**: a region outside the Chinese mainland.
+	// - **cn-hongkong**: outside the Chinese mainland.
 	//
 	// This parameter is required.
 	//
@@ -62,9 +62,9 @@ type DescribeDestinationPortEventRequest struct {
 	//
 	// cn
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.
+	// The start time of the query. The value is a UNIX timestamp in seconds.
 	//
-	// > This UNIX timestamp must indicate a point in time that is accurate to the minute.
+	// > The time must be on the minute.
 	//
 	// This parameter is required.
 	//

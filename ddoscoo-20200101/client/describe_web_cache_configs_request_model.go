@@ -16,17 +16,13 @@ type iDescribeWebCacheConfigsRequest interface {
 }
 
 type DescribeWebCacheConfigsRequest struct {
-	// An array consisting of domain names for which you want to query the Static Page Caching configurations.
+	// The list of domain names for which you want to query the configurations of the static page caching feature.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// www.aliyun.com
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
-	// The ID of the resource group to which the instance belongs in Resource Management.
+	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
 	//
-	// If you do not configure this parameter, the instance belongs to the default resource group.
+	// If you do not specify this parameter, the default resource group is used.
 	//
 	// example:
 	//

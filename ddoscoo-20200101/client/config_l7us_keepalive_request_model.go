@@ -18,27 +18,27 @@ type iConfigL7UsKeepaliveRequest interface {
 }
 
 type ConfigL7UsKeepaliveRequest struct {
-	// The domain name of the website service.
+	// The domain name of the website.
 	//
-	// > The domain name must have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > A traffic forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// example:
 	//
 	// www.aliyun.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The idle timeout period of the persistent connection between the client and Anti-DDoS Proxy.
+	// The idle timeout period for the keep-alive connection between the client and Anti-DDoS Proxy.
 	//
 	// example:
 	//
 	// 60
 	DownstreamKeepalive *string `json:"DownstreamKeepalive,omitempty" xml:"DownstreamKeepalive,omitempty"`
-	// The persistent connection settings for back-to-origin requests of Anti-DDoS Proxy. The value is a string that represents a JSON struct. The JSON struct contains the following fields:
+	// The back-to-origin keep-alive settings for Anti-DDoS Proxy. The settings are specified as a JSON string. The JSON struct contains the following fields:
 	//
-	// - **enabled**: Boolean | Required | Specifies whether to enable persistent connections for back-to-origin requests.
+	// - **enabled**: Boolean | Required | Specifies whether to enable the back-to-origin keep-alive feature.
 	//
-	// - **keepalive_requests**: Integer | Required | The number of requests that can be sent over a persistent connection.
+	// - **keepalive_requests**: Integer | Required | The number of requests that can be reused over a keep-alive connection.
 	//
-	// - **keepalive_timeout**: Integer | Required | The idle timeout period of a persistent connection.
+	// - **keepalive_timeout**: Integer | Required | The idle timeout period for a keep-alive connection.
 	//
 	// This parameter is required.
 	//

@@ -14,7 +14,7 @@ type iModifyWebRuleResponseBody interface {
 }
 
 type ModifyWebRuleResponseBody struct {
-	// The ID of this request.
+	// The ID of the request.
 	//
 	// example:
 	//

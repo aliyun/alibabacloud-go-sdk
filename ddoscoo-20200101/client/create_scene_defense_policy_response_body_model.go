@@ -16,7 +16,7 @@ type iCreateSceneDefensePolicyResponseBody interface {
 }
 
 type CreateSceneDefensePolicyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -26,7 +26,7 @@ type CreateSceneDefensePolicyResponseBody struct {
 	//
 	// - **true**: The policy is created.
 	//
-	// - **false**: The policy failed to be created.
+	// - **false**: The policy is not created.
 	//
 	// example:
 	//

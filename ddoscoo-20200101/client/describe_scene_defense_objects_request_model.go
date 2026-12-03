@@ -16,9 +16,9 @@ type iDescribeSceneDefenseObjectsRequest interface {
 }
 
 type DescribeSceneDefenseObjectsRequest struct {
-	// The ID of the policy that you want to query.
+	// The ID of the policy to query.
 	//
-	// > You can call the [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) operation to query the IDs of all policies.
+	// > You can call [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) to query all policy IDs.
 	//
 	// This parameter is required.
 	//
@@ -26,9 +26,9 @@ type DescribeSceneDefenseObjectsRequest struct {
 	//
 	// 47e07ebd-0ba5-4afc-957b-59d15b90****
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The ID of the resource group to which the instance belongs in Resource Management.
+	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
 	//
-	// If you do not configure this parameter, the instance belongs to the default resource group.
+	// If you do not specify this parameter, the default resource group is used.
 	//
 	// example:
 	//

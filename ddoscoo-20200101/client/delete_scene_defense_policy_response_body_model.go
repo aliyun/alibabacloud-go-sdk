@@ -16,17 +16,17 @@ type iDeleteSceneDefensePolicyResponseBody interface {
 }
 
 type DeleteSceneDefensePolicyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// F65DF043-E0EB-4796-9467-23DDCDF92C1D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//

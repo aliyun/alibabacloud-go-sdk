@@ -20,13 +20,13 @@ type iDescribeWebCCRulesV2Request interface {
 }
 
 type DescribeWebCCRulesV2Request struct {
-	// The domain name of the website that is added to Anti-DDoS Pro and Anti-DDoS Premium for protection.
+	// The domain name of the website to be protected by Anti-DDoS Pro and Anti-DDoS Premium.
 	//
 	// example:
 	//
 	// example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The start index, which specifies the position from which the results are displayed. Default value: **0**.
+	// The starting index of the entries to return. Default value: **0**.
 	//
 	// example:
 	//
@@ -34,15 +34,15 @@ type DescribeWebCCRulesV2Request struct {
 	Offset *string `json:"Offset,omitempty" xml:"Offset,omitempty"`
 	// The source of the rule. Valid values:
 	//
-	// - **manual*	- (default): manually added.
+	// - **manual*	- (default): Manually added.
 	//
-	// - **clover**: automatically generated.
+	// - **clover**: Automatically generated.
 	//
 	// example:
 	//
 	// manual
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The number of entries per page. Maximum value: **20**. Default value: **20**.
+	// The number of entries to return on each page. Maximum value: **20**. Default value: **20**.
 	//
 	// example:
 	//

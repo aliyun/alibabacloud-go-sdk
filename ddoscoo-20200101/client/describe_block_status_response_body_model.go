@@ -134,9 +134,9 @@ type DescribeBlockStatusResponseBodyStatusListBlockStatusList struct {
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The type of the blocked line. Valid values:
 	//
-	// - **ct**: China Telecom international line.
+	// - **ct**: China Telecom overseas line.
 	//
-	// - **cut**: China Unicom international line.
+	// - **cut**: China Unicom overseas line.
 	//
 	// example:
 	//

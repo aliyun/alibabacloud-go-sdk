@@ -18,15 +18,15 @@ type iDescribeInstanceIdsRequest interface {
 }
 
 type DescribeInstanceIdsRequest struct {
-	// The edition of the Anti-DDoS Pro or Anti-DDoS Premium instance to query. Valid values:
+	// The type of the Anti-DDoS Pro or Anti-DDoS Premium instance to query. Valid values:
 	//
 	// - **0**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Insurance Edition.
 	//
 	// - **1**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Unlimited Edition.
 	//
-	// - **2**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Acceleration Line.
+	// - **2**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) acceleration line.
 	//
-	// - **3**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) Secure Acceleration Line.
+	// - **3**: Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) secure acceleration line.
 	//
 	// - **9**: Anti-DDoS Pro or Anti-DDoS Premium (the Chinese mainland) Professional Edition.
 	//
@@ -35,14 +35,10 @@ type DescribeInstanceIdsRequest struct {
 	// 9
 	Edition *int32 `json:"Edition,omitempty" xml:"Edition,omitempty"`
 	// The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query. Maximum value of N: 200.
-	//
-	// example:
-	//
-	// ddoscoo-cn-mp91j1ao****
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management.
 	//
-	// If you do not specify this parameter, the default resource group is used.
+	// If you do not configure the settings for this parameter, the default resource group is used.
 	//
 	// example:
 	//

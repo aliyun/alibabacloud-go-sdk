@@ -18,11 +18,11 @@ type iAddAutoCcBlacklistRequest interface {
 }
 
 type AddAutoCcBlacklistRequest struct {
-	// The IP addresses to add to the blacklist. This is a JSON array. Each object in the array contains the following field:
+	// The details of the IP addresses to be added to the blacklist. The value is a JSON string in the following format:
 	//
-	// - **src**: String. Required. The IP address to add.
+	// - **src**: String. Required. The IP address to be added to the blacklist.
 	//
-	// > You can add up to 2,000 IP addresses per request.
+	// > You can manually add up to 2,000 IP addresses to the blacklist. Separate multiple IP addresses with spaces or line breaks.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type AddAutoCcBlacklistRequest struct {
 	//
 	// [{"src":"198.51.XX.XX"},{"src":"198.52.XX.XX"}]
 	Blacklist *string `json:"Blacklist,omitempty" xml:"Blacklist,omitempty"`
-	// The expiration time for the blacklist entries, in seconds. Valid values: **300*	- to **604800**.
+	// The expiration time of the blacklist. You can specify a custom value. Valid values: **300*	- to **604800**. Unit: seconds.
 	//
 	// This parameter is required.
 	//
@@ -38,9 +38,9 @@ type AddAutoCcBlacklistRequest struct {
 	//
 	// 300
 	ExpireTime *int32 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The ID of the Anti-DDoS Pro instance.
+	// The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
 	//
-	// > Call the **DescribeInstanceIds*	- operation to query the IDs of all Anti-DDoS Pro instances.
+	// > You can call the **DescribeInstanceIds*	- operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
 	//

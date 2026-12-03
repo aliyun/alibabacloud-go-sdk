@@ -16,7 +16,7 @@ type iDescribeWebAreaBlockConfigsResponseBody interface {
 }
 
 type DescribeWebAreaBlockConfigsResponseBody struct {
-	// The configuration information of the Location Blacklist feature (for domain names).
+	// The Location Blacklist configurations for website services by domain name.
 	AreaBlockConfigs []*DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigs `json:"AreaBlockConfigs,omitempty" xml:"AreaBlockConfigs,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -72,7 +72,7 @@ type DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigs struct {
 	//
 	// www.aliyun.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The information about the blocked regions.
+	// The blocked regions.
 	RegionList []*DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigsRegionList `json:"RegionList,omitempty" xml:"RegionList,omitempty" type:"Repeated"`
 }
 
@@ -118,9 +118,9 @@ func (s *DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigs) Validate() err
 type DescribeWebAreaBlockConfigsResponseBodyAreaBlockConfigsRegionList struct {
 	// The blocking status. Valid values:
 	//
-	// - **0**: not blocked
+	// - **0**: Not blocked.
 	//
-	// - **1**: blocked
+	// - **1**: Blocked.
 	//
 	// example:
 	//

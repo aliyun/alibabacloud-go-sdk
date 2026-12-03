@@ -18,35 +18,35 @@ type iConfigDomainSecurityProfileRequest interface {
 }
 
 type ConfigDomainSecurityProfileRequest struct {
-	// Not in use.
+	// This parameter is not used.
 	//
 	// example:
 	//
 	// default
 	Cluster *string `json:"Cluster,omitempty" xml:"Cluster,omitempty"`
-	// The Anti-DDoS Global Mitigation Policy for Protection for Website Services. The structure is as follows:
+	// The configuration of the Anti-DDoS Global Mitigation Policy for website services. The structure is as follows:
 	//
-	// - **global_rule_mode**: String type. Optional. The protection level of the DDoS global mitigation feature. Valid values:
+	// - **global_rule_mode**: the protection level of the global mitigation policy. Data type: String. This parameter is optional. Valid values:
 	//
-	//     - **weak**: Loose.
+	//     - **weak**: Loose
 	//
-	//     - **default**: Normal.
+	//     - **default**: Normal
 	//
-	//     - **hard**: Strict.
+	//     - **hard**: Strict
 	//
-	// - **global_rule_enable**: Integer type. Optional. The switch of the DDoS global mitigation feature. Valid values:
+	// - **global_rule_enable**: the enabling status of the global mitigation policy. Data type: Integer. This parameter is optional. Valid values:
 	//
-	//     - **0**: Shutdown.
+	//     - **0**: disabled
 	//
-	//     - **1**: Enabled.
+	//     - **1**: enabled
 	//
-	// The Blacklist/Whitelist feature of the custom mitigation policies for Protection for Website Services. The structure is as follows:
+	// The configuration of the custom mitigation policies and blacklist/whitelist protection policies for website services. The structure is as follows:
 	//
-	// - **bwlist_enable**: Integer type. Optional. The switch of the custom mitigation policy blacklist/whitelist. Valid values:
+	// - **bwlist_enable**: the enabling status of the blacklist/whitelist for custom mitigation policies. Data type: Integer. This parameter is optional. Valid values:
 	//
-	//     - **0**: Shutdown.
+	//     - **0**: disabled
 	//
-	//     - **1**: Enabled.
+	//     - **1**: enabled
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type ConfigDomainSecurityProfileRequest struct {
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The domain name of the website service.
 	//
-	// > The domain name must have a website forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain name must be configured with a traffic forwarding rule for website services. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
 	//
 	// This parameter is required.
 	//

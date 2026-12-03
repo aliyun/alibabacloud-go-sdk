@@ -16,7 +16,7 @@ type iDescribeDefenseCountStatisticsResponseBody interface {
 }
 
 type DescribeDefenseCountStatisticsResponseBody struct {
-	// The statistics on the number of advanced mitigation sessions.
+	// The statistics on advanced mitigation sessions.
 	DefenseCountStatistics *DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics `json:"DefenseCountStatistics,omitempty" xml:"DefenseCountStatistics,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -62,25 +62,25 @@ func (s *DescribeDefenseCountStatisticsResponseBody) Validate() error {
 }
 
 type DescribeDefenseCountStatisticsResponseBodyDefenseCountStatistics struct {
-	// The number of advanced mitigation sessions that are used within the current calendar month.
+	// The total number of advanced mitigation sessions used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.
 	//
 	// example:
 	//
 	// 0
 	DefenseCountTotalUsageOfCurrentMonth *int32 `json:"DefenseCountTotalUsageOfCurrentMonth,omitempty" xml:"DefenseCountTotalUsageOfCurrentMonth,omitempty"`
-	// The number of available global advanced mitigation sessions for the Insurance mitigation plan.
+	// The number of remaining advanced mitigation sessions of the Insurance mitigation plan in the global advanced mitigation session.
 	//
 	// example:
 	//
 	// 0
 	FlowPackCountRemain *int32 `json:"FlowPackCountRemain,omitempty" xml:"FlowPackCountRemain,omitempty"`
-	// The maximum number of advanced mitigation sessions available for the current calendar month. The advanced mitigation sessions include the advanced mitigation sessions that are provided free of charge and the global advanced mitigation sessions that you purchase.
+	// The maximum number of advanced mitigation sessions that can be used in the current calendar month, including the advanced mitigation sessions provided by the instance and the global advanced mitigation session.
 	//
 	// example:
 	//
 	// 20
 	MaxUsableDefenseCountCurrentMonth *int32 `json:"MaxUsableDefenseCountCurrentMonth,omitempty" xml:"MaxUsableDefenseCountCurrentMonth,omitempty"`
-	// The number of available global advanced mitigation sessions for the Secure Chinese Mainland Acceleration (Sec-CMA) mitigation plan.
+	// The number of remaining advanced mitigation sessions for secure acceleration in the global advanced mitigation session.
 	//
 	// example:
 	//

@@ -18,9 +18,9 @@ type iModifyWebAreaBlockRequest interface {
 }
 
 type ModifyWebAreaBlockRequest struct {
-	// The domain name for which you want to configure geo-blocking.
+	// The domain name to manage.
 	//
-	// > The domain name must have a website forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain name must have a forwarding rule configured for website services. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// This parameter is required.
 	//
@@ -30,13 +30,9 @@ type ModifyWebAreaBlockRequest struct {
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
 	// The list of regions to block.
 	//
-	// > If you do not set this parameter, the Location Blacklist (domain-specific) feature is shutdown.
-	//
-	// example:
-	//
-	// CN-SHANGHAI
+	// > If you do not specify this parameter, the Location Blacklist (for domain names) feature is disabled.
 	Regions []*string `json:"Regions,omitempty" xml:"Regions,omitempty" type:"Repeated"`
-	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. Default value: empty, which indicates the default resource group.
 	//
 	// For more information about resource groups, see [Create a resource group](https://help.aliyun.com/document_detail/94485.html).
 	//

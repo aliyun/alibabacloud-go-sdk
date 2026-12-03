@@ -18,19 +18,19 @@ type iDescribeDomainResourceResponseBody interface {
 }
 
 type DescribeDomainResourceResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 39499F01-19D9-4EA4-A0E9-C6014BA5CDBE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of web rules returned.
+	// The total number of forwarding rules for website services returned.
 	//
 	// example:
 	//
 	// 1
 	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// An array of web rule configurations.
+	// The configurations of the forwarding rules for website services.
 	WebRules []*DescribeDomainResourceResponseBodyWebRules `json:"WebRules,omitempty" xml:"WebRules,omitempty" type:"Repeated"`
 }
 
@@ -83,211 +83,211 @@ func (s *DescribeDomainResourceResponseBody) Validate() error {
 }
 
 type DescribeDomainResourceResponseBodyWebRules struct {
-	// An array of IP addresses on the blocklist for the domain.
+	// The IP addresses in the blacklist for the domain name.
 	BlackList []*string `json:"BlackList,omitempty" xml:"BlackList,omitempty" type:"Repeated"`
-	// Whether CC protection is enabled. Valid values:
+	// Indicates whether Frequency Control protection is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// true
 	CcEnabled *bool `json:"CcEnabled,omitempty" xml:"CcEnabled,omitempty"`
-	// Whether custom CC protection rules are enabled. Valid values:
+	// Indicates whether custom Frequency Control protection is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// true
 	CcRuleEnabled *bool `json:"CcRuleEnabled,omitempty" xml:"CcRuleEnabled,omitempty"`
-	// The CC protection mode. Valid values:
+	// The mode of Frequency Control protection. Valid values:
 	//
-	// - **default**: normal mode
+	// - **default**: Normal mode.
 	//
-	// - **gf_under_attack**: Emergency mode
+	// - **gf_under_attack**: Emergency mode.
 	//
-	// - **gf_sos_verify**: Strict mode
+	// - **gf_sos_verify**: Strict mode.
 	//
-	// - **gf_sos_enhance**: Super Strict mode
+	// - **gf_sos_enhance**: Super Strict mode.
 	//
 	// example:
 	//
 	// default
 	CcTemplate *string `json:"CcTemplate,omitempty" xml:"CcTemplate,omitempty"`
-	// The name of the SSL certificate used by the domain.
+	// The name of the SSL certificate used by the domain name.
 	//
 	// example:
 	//
 	// 49944XX.pem
 	CertName *string `json:"CertName,omitempty" xml:"CertName,omitempty"`
-	// The CNAME assigned to the domain by Anti-DDoS Pro.
+	// The CNAME record assigned by Anti-DDoS Pro or Anti-DDoS Premium to the domain name.
 	//
 	// example:
 	//
 	// 0ekb69x3j9wvXXXX.aliyunddosXXXX.com
 	Cname *string `json:"Cname,omitempty" xml:"Cname,omitempty"`
-	// An array of custom cipher suites.
+	// The custom cipher suites.
 	CustomCiphers []*string `json:"CustomCiphers,omitempty" xml:"CustomCiphers,omitempty" type:"Repeated"`
-	// The domain name.
+	// The domain name of the website service.
 	//
 	// example:
 	//
 	// www.example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// Whether HTTP/2 is enabled. Valid values:
+	// Indicates whether HTTP/2 is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// false
 	Http2Enable *bool `json:"Http2Enable,omitempty" xml:"Http2Enable,omitempty"`
-	// Whether forced HTTPS redirect is enabled. Valid values:
+	// Indicates whether HTTPS force redirect is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// false
 	Http2HttpsEnable *bool `json:"Http2HttpsEnable,omitempty" xml:"Http2HttpsEnable,omitempty"`
-	// Whether HTTP back-to-source is enabled. Valid values:
+	// Indicates whether HTTP back-to-origin is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// false
 	Https2HttpEnable *bool `json:"Https2HttpEnable,omitempty" xml:"Https2HttpEnable,omitempty"`
-	// The advanced HTTPS settings, formatted as a JSON string. These settings apply only when the domain uses HTTPS (the `ProxyType` value includes `https`). The string contains the following fields:
+	// The advanced HTTPS settings. These settings take effect only when the website protocol type supports HTTPS (the value of **ProxyType*	- includes **https**). The value is a JSON string that contains the following fields:
 	//
-	// - **Http2https**: integer. Specifies whether to enable forced HTTPS redirect. Valid values: **0*	- (disabled) and **1*	- (enabled).
+	// - **Http2https**: Integer type | Indicates whether HTTPS force redirect is enabled. Valid values: **0*	- (disabled) and **1*	- (enabled).
 	//
-	// - **Https2http**: integer. Specifies whether to enable HTTP back-to-source. Valid values: **0*	- (disabled) and **1*	- (enabled).
+	// - **Https2http**: Integer type | Indicates whether HTTP back-to-origin is enabled. Valid values: **0*	- (disabled) and **1*	- (enabled).
 	//
-	// - **Http2**: integer. Specifies whether to enable HTTP/2. Valid values: **0*	- (disabled) and **1*	- (enabled).
+	// - **Http2**: Integer type | Indicates whether HTTP/2 is enabled. Valid values: **0*	- (disabled) and **1*	- (enabled).
 	//
 	// example:
 	//
 	// {"Https2http":0,"Http2":0,"Http2https":0}
 	HttpsExt *string `json:"HttpsExt,omitempty" xml:"HttpsExt,omitempty"`
-	// An array of IDs for the Anti-DDoS Pro instances associated with the domain.
+	// The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances associated with the domain name.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// Whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:
+	// Indicates whether Online Certificate Status Protocol (OCSP) is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// false
 	OcspEnabled *bool `json:"OcspEnabled,omitempty" xml:"OcspEnabled,omitempty"`
-	// The back-to-source load balancing algorithm. This algorithm determines how traffic is distributed to origin servers. Valid values:
+	// The type of the back-to-origin load balancing algorithm. Valid values:
 	//
-	// - **ip_hash**: IP Hash. This algorithm hashes the source IP address and routes all requests from the same IP address to the same origin server.
+	// - **ip_hash**: IP hash algorithm. This algorithm maps requests based on the source IP addresses and directs all requests from the same IP address to the same origin server.
 	//
-	// - **rr**: Round Robin. This algorithm distributes requests across origin servers in turn.
+	// - **rr**: Round-robin algorithm. This algorithm is used to allocate requests to different origin servers in turn.
 	//
-	// - **least_time**: Least Time. This algorithm uses intelligent DNS resolution to minimize end-to-end latency from the protection node to the origin server.
+	// - **least_time**: Least-time algorithm. This algorithm uses intelligent DNS resolution capability to ensure the shortest latency for service traffic across the entire link from the protection node to the origin server when you forward the traffic back.
 	//
 	// example:
 	//
 	// ip_hash
 	PolicyMode *string `json:"PolicyMode,omitempty" xml:"PolicyMode,omitempty"`
-	// Whether Anti-DDoS Pro forwards traffic for the domain. Valid values:
+	// Indicates whether Anti-DDoS Pro or Anti-DDoS Premium forwards traffic for the website service. Valid values:
 	//
-	// - **true**: Forwarding is enabled.
+	// - **true**: Traffic is forwarded.
 	//
-	// - **false**: Forwarding is disabled.
+	// - **false**: Traffic forwarding is stopped.
 	//
 	// example:
 	//
 	// true
 	ProxyEnabled *bool `json:"ProxyEnabled,omitempty" xml:"ProxyEnabled,omitempty"`
-	// An array of proxy configurations for the domain, each specifying a protocol and its associated ports.
+	// The protocol and port configurations of the website.
 	ProxyTypes []*DescribeDomainResourceResponseBodyWebRulesProxyTypes `json:"ProxyTypes,omitempty" xml:"ProxyTypes,omitempty" type:"Repeated"`
-	// The reason the domain is penalized. Valid values:
+	// The reason why the domain name is penalized for violations. Valid values:
 	//
-	// - **1**: The domain does not have an ICP filing.
+	// - **1**: The domain name does not have an ICP filing.
 	//
-	// - **2**: The business hosted on the domain does not meet regulatory requirements.
+	// - **2**: The business operated by the domain name does not meet regulatory requirements.
 	//
-	// If both reasons apply, this parameter returns **2**.
+	// If both reasons **1*	- and **2*	- apply, this parameter returns **2**.
 	//
 	// example:
 	//
 	// 1
 	PunishReason *int32 `json:"PunishReason,omitempty" xml:"PunishReason,omitempty"`
-	// Whether the domain is penalized. Valid values:
+	// Indicates whether the domain name is penalized for violations. Valid values:
 	//
-	// - **true**: The domain is penalized. For more information, see the `PunishReason` parameter.
+	// - **true**: The domain name is penalized. You can check the **PunishReason*	- parameter for the specific reason.
 	//
-	// - **false**: The domain is not penalized.
+	// - **false**: The domain name is not penalized.
 	//
 	// example:
 	//
 	// false
 	PunishStatus *bool `json:"PunishStatus,omitempty" xml:"PunishStatus,omitempty"`
-	// An array of origin server addresses.
+	// The addresses of the origin servers.
 	RealServers []*string `json:"RealServers,omitempty" xml:"RealServers,omitempty" type:"Repeated"`
 	// The address type of the origin server. Valid values:
 	//
-	// - **0**: IP address
+	// - **0**: IP address.
 	//
-	// - **1**: domain
+	// - **1**: domain name.
 	//
 	// example:
 	//
 	// 0
 	RsType *int32 `json:"RsType,omitempty" xml:"RsType,omitempty"`
-	// Whether TLS 1.3 is enabled. Valid values:
+	// Indicates whether TLS 1.3 is enabled. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// false
 	Ssl13Enabled *bool `json:"Ssl13Enabled,omitempty" xml:"Ssl13Enabled,omitempty"`
-	// The cipher suite configuration type. Valid values:
+	// The type of the cipher suite. Valid values:
 	//
-	// - **default**: Custom
+	// - **default**: custom cipher suite.
 	//
-	// - **all**: All
+	// - **all**: all cipher suites.
 	//
-	// - **strong**: Strong
+	// - **strong**: strong cipher suite.
 	//
-	// - **improved**: Improved
+	// - **improved**: enhanced cipher suite.
 	//
 	// example:
 	//
 	// default
 	SslCiphers *string `json:"SslCiphers,omitempty" xml:"SslCiphers,omitempty"`
-	// The minimum TLS protocol version. Valid values:
+	// The TLS version. Valid values:
 	//
-	// - **tls1.0**: TLS 1.0 and later versions.
+	// - **tls1.0**: TLS 1.0 and later.
 	//
-	// - **tls1.1**: TLS 1.1 and later versions.
+	// - **tls1.1**: TLS 1.1 and later.
 	//
-	// - **tls1.2**: TLS 1.2 and later versions.
+	// - **tls1.2**: TLS 1.2 and later.
 	//
 	// example:
 	//
 	// tls1.0
 	SslProtocols *string `json:"SslProtocols,omitempty" xml:"SslProtocols,omitempty"`
-	// An array of IP addresses on the allowlist for the domain.
+	// The IP addresses in the whitelist for the domain name.
 	WhiteList []*string `json:"WhiteList,omitempty" xml:"WhiteList,omitempty" type:"Repeated"`
 }
 
@@ -538,17 +538,17 @@ func (s *DescribeDomainResourceResponseBodyWebRules) Validate() error {
 }
 
 type DescribeDomainResourceResponseBodyWebRulesProxyTypes struct {
-	// The array of ports associated with the protocol.
+	// The ports used by the website to provide external services.
 	ProxyPorts []*string `json:"ProxyPorts,omitempty" xml:"ProxyPorts,omitempty" type:"Repeated"`
-	// The proxy protocol. Valid values:
+	// The protocol type used by the website to provide external services. Valid values:
 	//
-	// - **http**: HTTP
+	// - **http**: HTTP.
 	//
-	// - **https**: HTTPS
+	// - **https**: HTTPS.
 	//
-	// - **websocket**: WebSocket
+	// - **websocket**: WebSocket.
 	//
-	// - **websockets**: WebSockets
+	// - **websockets**: WebSockets.
 	//
 	// example:
 	//

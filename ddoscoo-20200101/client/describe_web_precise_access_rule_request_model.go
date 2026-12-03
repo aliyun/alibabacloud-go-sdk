@@ -18,27 +18,23 @@ type iDescribeWebPreciseAccessRuleRequest interface {
 }
 
 type DescribeWebPreciseAccessRuleRequest struct {
-	// The domain name of the website.
+	// The domain names of the website services.
 	//
-	// > A forwarding rule must be configured for the domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain names must be configured with forwarding rules for website services. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// www.aliyun.com
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
-	// The source of the rule. Valid values:
+	// The source of the rules. Valid values:
 	//
-	// - **manual*	- (default): The rule is manually created.
+	// - **manual**: manually added (default)
 	//
-	// - **clover**: The rule is automatically generated.
+	// - **clover**: automatically generated
 	//
 	// example:
 	//
 	// manual
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The ID of the resource group to which the Anti-DDoS Pro instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. If this parameter is left empty, the instance belongs to the default resource group.
 	//
 	// example:
 	//

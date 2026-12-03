@@ -24,17 +24,17 @@ type iDescribeDomainAttackEventsRequest interface {
 }
 
 type DescribeDomainAttackEventsRequest struct {
-	// The domain name of the website.
+	// The domain name of the website service.
 	//
-	// > A forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+	// > A traffic forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// example:
 	//
 	// www.aliyun.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end of the time range to query. The value is a UNIX timestamp. Unit: seconds.
+	// The end time of the query. Specify a UNIX timestamp. Unit: seconds.
 	//
-	// > This UNIX timestamp must indicate a point in time that is accurate to the minute.
+	// > The time must be an exact minute.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeDomainAttackEventsRequest struct {
 	//
 	// 1583683200
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of the page to return. For example, to query the returned results on the first page, set the value to **1**.
+	// The page number returned for a paged query. For example, to query the first page, set the value to **1**.
 	//
 	// This parameter is required.
 	//
@@ -58,15 +58,15 @@ type DescribeDomainAttackEventsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the resource group to which the instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+	// The ID of the resource group to which the Anti-DDoS Pro and Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is left empty, which indicates the default resource group.
 	//
 	// example:
 	//
 	// default
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The beginning of the time range to query. The value is a UNIX timestamp. Unit: seconds.
+	// The start time of the query. Specify a UNIX timestamp. Unit: seconds.
 	//
-	// > This UNIX timestamp must indicate a point in time that is accurate to the minute.
+	// > The time must be an exact minute.
 	//
 	// This parameter is required.
 	//

@@ -66,7 +66,7 @@ func (s *DescribeCertsResponseBody) Validate() error {
 }
 
 type DescribeCertsResponseBodyCerts struct {
-	// The global certificate ID. The value is a string that consists of the certificate ID and the region ID, separated by a hyphen (-). For example, if the certificate ID is \\`123\\` and the region is \\`cn-hangzhou\\`, the value of \\`CertIdentifier\\` is \\`123-cn-hangzhou\\`.
+	// The global certificate ID. The value is a string that consists of the certificate ID and the region ID, separated by a hyphen (-). For example, if the certificate ID is \`123\` and the region is \`cn-hangzhou\`, the value of \`CertIdentifier\` is \`123-cn-hangzhou\`.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iDisableSceneDefensePolicyRequest interface {
 type DisableSceneDefensePolicyRequest struct {
 	// The ID of the policy to disable.
 	//
-	// > Call [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) to query all policy IDs.
+	// > You can call [DescribeSceneDefensePolicies](https://help.aliyun.com/document_detail/159382.html) to query all policy IDs.
 	//
 	// This parameter is required.
 	//

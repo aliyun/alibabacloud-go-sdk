@@ -16,7 +16,7 @@ type iDescribeWebCacheConfigsResponseBody interface {
 }
 
 type DescribeWebCacheConfigsResponseBody struct {
-	// An array that consists of Static Page Caching configurations.
+	// The configuration information of the static page caching feature.
 	DomainCacheConfigs []*DescribeWebCacheConfigsResponseBodyDomainCacheConfigs `json:"DomainCacheConfigs,omitempty" xml:"DomainCacheConfigs,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -66,7 +66,7 @@ func (s *DescribeWebCacheConfigsResponseBody) Validate() error {
 }
 
 type DescribeWebCacheConfigsResponseBodyDomainCacheConfigs struct {
-	// An array that consists of custom caching rules.
+	// The configurations of custom cache rules.
 	CustomRules []*DescribeWebCacheConfigsResponseBodyDomainCacheConfigsCustomRules `json:"CustomRules,omitempty" xml:"CustomRules,omitempty" type:"Repeated"`
 	// The domain name of the website.
 	//
@@ -74,11 +74,11 @@ type DescribeWebCacheConfigsResponseBodyDomainCacheConfigs struct {
 	//
 	// www.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The status of the Static Page Caching policy. Valid values:
+	// The enabling status. Valid values:
 	//
-	// 	- **1**: enabled
+	// - **1**: Enabled.
 	//
-	// 	- **0**: disabled
+	// - **0**: Disabled.
 	//
 	// example:
 	//
@@ -86,11 +86,11 @@ type DescribeWebCacheConfigsResponseBodyDomainCacheConfigs struct {
 	Enable *int32 `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	// The cache mode. Valid values:
 	//
-	// 	- **standard**: The standard cache mode is used.
+	// - **standard**: Standard mode.
 	//
-	// 	- **aggressive**: The enhanced cache mode is used.
+	// - **aggressive**: Strong Mode.
 	//
-	// 	- **bypass**: No data is cached.
+	// - **bypass**: No caching.
 	//
 	// example:
 	//
@@ -164,11 +164,11 @@ type DescribeWebCacheConfigsResponseBodyDomainCacheConfigsCustomRules struct {
 	CacheTtl *int64 `json:"CacheTtl,omitempty" xml:"CacheTtl,omitempty"`
 	// The cache mode. Valid values:
 	//
-	// 	- **standard**: The standard cache mode is used.
+	// - **standard**: Standard mode.
 	//
-	// 	- **aggressive**: The enhanced cache mode is used.
+	// - **aggressive**: Strong Mode.
 	//
-	// 	- **bypass**: No data is cached.
+	// - **bypass**: No caching.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type DescribeWebCacheConfigsResponseBodyDomainCacheConfigsCustomRules struct {
 	//
 	// c1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The path to the cached page.
+	// The path of the cached page.
 	//
 	// example:
 	//

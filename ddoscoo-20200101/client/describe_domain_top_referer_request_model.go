@@ -26,15 +26,15 @@ type iDescribeDomainTopRefererRequest interface {
 type DescribeDomainTopRefererRequest struct {
 	// The domain name of the website service.
 	//
-	// > The domain name must have a website traffic forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain name must be configured with a traffic forwarding rule for the website service. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// example:
 	//
 	// example.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end time of the query. This value is a UNIX timestamp. Unit: seconds.
+	// The end time of the query. The value is a UNIX timestamp in seconds.
 	//
-	// > The value must be on the hour or half hour.
+	// > The time must be accurate to the minute.
 	//
 	// This parameter is required.
 	//
@@ -42,20 +42,29 @@ type DescribeDomainTopRefererRequest struct {
 	//
 	// 1721561100
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of data entries to return.
+	// The number of entries to return.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10
-	Limit     *int64  `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	Limit *int64 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The source of the queried data. Valid values:
+	//
+	// - **block**: statistics on blocked access sources
+	//
+	// - **visit**: statistics on normal access sources
+	//
+	// example:
+	//
+	// block
 	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
-	// The region of the service. Valid values:
+	// The service region. Valid values:
 	//
-	// - **cn**: the Chinese mainland.
+	// - **cn**: the Chinese mainland
 	//
-	// - **cn-hongkong**: outside the Chinese mainland.
+	// - **cn-hongkong**: outside the Chinese mainland
 	//
 	// This parameter is required.
 	//
@@ -63,9 +72,9 @@ type DescribeDomainTopRefererRequest struct {
 	//
 	// cn
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The start time of the query. This value is a UNIX timestamp. Unit: seconds.
+	// The start time of the query. The value is a UNIX timestamp in seconds.
 	//
-	// > The value must be on the hour or half hour.
+	// > The time must be accurate to the minute.
 	//
 	// This parameter is required.
 	//

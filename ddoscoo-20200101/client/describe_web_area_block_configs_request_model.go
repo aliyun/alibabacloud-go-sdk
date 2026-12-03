@@ -18,15 +18,11 @@ type iDescribeWebAreaBlockConfigsRequest interface {
 type DescribeWebAreaBlockConfigsRequest struct {
 	// The domain names of the website services.
 	//
-	// > The domain names must have forwarding rules configured for website services. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain names must have forwarding rules for website services configured. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// www.aliyun.com
 	Domains []*string `json:"Domains,omitempty" xml:"Domains,omitempty" type:"Repeated"`
-	// The resource group ID of the Anti-DDoS Proxy instance in Resource Management. The default value is empty, which indicates that the instance belongs to the default resource group.
+	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates the default resource group.
 	//
 	// example:
 	//

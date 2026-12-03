@@ -42,7 +42,7 @@ type DescribeDomainViewSourceCountriesRequest struct {
 	//
 	// example:
 	//
-	// default
+	// rg-acfm2pz25js****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The beginning of the time range to query. This value is a UNIX timestamp. Unit: seconds.
 	//

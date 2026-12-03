@@ -18,7 +18,7 @@ type ConfigLayer4RemarkRequest struct {
 	//
 	// example:
 	//
-	// [{\\"InstanceId\\":\\"ddosDip-sg-4hr2b3l****\\",\\"FrontendPort\\":2020,\\"Protocol\\":\\"udp\\",\\"Remark\\":\\"test\\"}]
+	// [{\"InstanceId\":\"ddosDip-sg-4hr2b3l****\",\"FrontendPort\":2020,\"Protocol\":\"udp\",\"Remark\":\"test\"}]
 	Listeners *string `json:"Listeners,omitempty" xml:"Listeners,omitempty"`
 }
 

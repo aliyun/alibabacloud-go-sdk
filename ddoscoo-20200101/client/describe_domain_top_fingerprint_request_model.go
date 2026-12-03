@@ -26,17 +26,17 @@ type iDescribeDomainTopFingerprintRequest interface {
 }
 
 type DescribeDomainTopFingerprintRequest struct {
-	// The domain name of the website.
+	// The domain name of the website service.
 	//
-	// > The domain name must have a website traffic forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain name must have a traffic forwarding rule configured for the website service. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// example:
 	//
 	// example.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end time of the query. Specify a UNIX timestamp. Unit: seconds.
+	// The end time of the query. The time is in the UNIX timestamp format. Unit: seconds.
 	//
-	// > The value must be on the exact minute.
+	// > The time must be an exact minute.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type DescribeDomainTopFingerprintRequest struct {
 	//
 	// 1723552200
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The step size for returned data. Unit: seconds. This specifies the interval between consecutive results.
+	// The step size of the returned data. Unit: seconds. This parameter specifies the interval at which a result is returned.
 	//
 	// This parameter is required.
 	//
@@ -52,16 +52,25 @@ type DescribeDomainTopFingerprintRequest struct {
 	//
 	// 60
 	Interval *int64 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The number of data entries to return.
+	// The number of entries to return.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10
-	Limit     *int64  `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	Limit *int64 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The source of the queried data. Valid values:
+	//
+	// - **block**: statistics on blocked access sources.
+	//
+	// - **visit**: statistics on normal access sources.
+	//
+	// example:
+	//
+	// block
 	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
-	// The region of the service. Valid values:
+	// The service region. Valid values:
 	//
 	// - **cn**: the Chinese mainland.
 	//
@@ -73,9 +82,9 @@ type DescribeDomainTopFingerprintRequest struct {
 	//
 	// cn
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The start time of the query. Specify a UNIX timestamp. Unit: seconds.
+	// The start time of the query. The time is in the UNIX timestamp format. Unit: seconds.
 	//
-	// > The value must be on the exact minute.
+	// > The time must be an exact minute.
 	//
 	// This parameter is required.
 	//

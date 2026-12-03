@@ -14,7 +14,7 @@ type iConfigL7GlobalRuleResponseBody interface {
 }
 
 type ConfigL7GlobalRuleResponseBody struct {
-	// The ID of the request. Alibaba Cloud generates a unique identifier for each request that can be used for troubleshooting.
+	// The ID of the request.
 	//
 	// example:
 	//

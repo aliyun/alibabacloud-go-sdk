@@ -18,9 +18,7 @@ type iDeleteWebCCRuleV2Request interface {
 }
 
 type DeleteWebCCRuleV2Request struct {
-	// The domain name of the website.
-	//
-	// > A forwarding rule must be configured for the domain name. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
+	// The domain name of the website service. The domain name must have a forwarding rule configured for website services. You can call the [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) operation to query all domain names.
 	//
 	// This parameter is required.
 	//
@@ -28,21 +26,21 @@ type DeleteWebCCRuleV2Request struct {
 	//
 	// www.example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The source of the rule. Valid values:
+	// The source of the rules. Valid values:
 	//
-	// - **manual*	- (default): manually created.
+	// - **manual**: Manually added. This is the default value.
 	//
-	// - **clover**: automatically created. Specify this value when you want to delete intelligent protection rules.
+	// - **clover**: Automatically generated. Specify this value to delete intelligent rules.
 	//
 	// example:
 	//
 	// manual
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The names of the rules that you want to delete.
+	// The names of the rules to delete.
 	//
 	// example:
 	//
-	// [\\"trdsss\\"]
+	// [\"trdsss\"]
 	RuleNames *string `json:"RuleNames,omitempty" xml:"RuleNames,omitempty"`
 }
 

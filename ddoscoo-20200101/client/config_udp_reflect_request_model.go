@@ -54,7 +54,7 @@ type ConfigUdpReflectRequest struct {
 	//
 	// example:
 	//
-	// {\\"UdpSports\\":[17,19]}
+	// {\"UdpSports\":[17,19]}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance to manage.
 	//

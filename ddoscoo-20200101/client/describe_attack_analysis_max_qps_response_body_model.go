@@ -16,13 +16,13 @@ type iDescribeAttackAnalysisMaxQpsResponseBody interface {
 }
 
 type DescribeAttackAnalysisMaxQpsResponseBody struct {
-	// The peak value of the DDoS attack. Unit: QPS.
+	// The peak QPS of DDoS attacks. Unit: QPS.
 	//
 	// example:
 	//
 	// 41652
 	Qps *int64 `json:"Qps,omitempty" xml:"Qps,omitempty"`
-	// The ID of this request.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iDescribeWebPreciseAccessRuleResponseBody interface {
 }
 
 type DescribeWebPreciseAccessRuleResponseBody struct {
-	// The precise access control rules for the website.
+	// The accurate access control rules for website services.
 	PreciseAccessConfigList []*DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigList `json:"PreciseAccessConfigList,omitempty" xml:"PreciseAccessConfigList,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -116,27 +116,28 @@ func (s *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigList) Valida
 }
 
 type DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList struct {
-	// The action that is performed on requests that match the rule. Valid values:
+	// The action performed on matched requests. Valid values:
 	//
-	// - **accept**: allows the requests.
+	// - **accept**: allow
 	//
-	// - **block**: blocks the requests.
+	// - **block**: block
 	//
-	// - **challenge**: triggers a JavaScript Challenge for the requests.
+	// - **challenge**: challenge
 	//
 	// example:
 	//
 	// accept
-	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
+	Action          *string `json:"Action,omitempty" xml:"Action,omitempty"`
+	CaseInsensitive *bool   `json:"CaseInsensitive,omitempty" xml:"CaseInsensitive,omitempty"`
 	// The list of match conditions.
 	ConditionList []*DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListConditionList `json:"ConditionList,omitempty" xml:"ConditionList,omitempty" type:"Repeated"`
-	// The validity period of the rule. This value is a UNIX timestamp. Unit: seconds.
+	// The expiration timestamp of the rule. Unit: seconds.
 	//
 	// example:
 	//
 	// 1598889600
 	ExpirePeriod *int64 `json:"ExpirePeriod,omitempty" xml:"ExpirePeriod,omitempty"`
-	// The validity period of the rule. Unit: seconds. This parameter is required only when the **action*	- of the rule is **block**. Requests that match the rule are blocked within the validity period. A value of **0*	- indicates that the rule is permanently valid.
+	// The validity period of the rule. Unit: seconds. This parameter takes effect only when the match action of the rule is block (**action*	- is **block**). Access requests are blocked within the validity period. A value of **0*	- indicates that the rule permanently takes effect.
 	//
 	// example:
 	//
@@ -150,9 +151,9 @@ type DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList str
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The source of the rule. Valid values:
 	//
-	// - **manual*	- (default): The rule is manually created.
+	// - **manual**: manually added (default)
 	//
-	// - **clover**: The rule is automatically generated.
+	// - **clover**: automatically generated
 	//
 	// example:
 	//
@@ -170,6 +171,10 @@ func (s DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList)
 
 func (s *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList) GetAction() *string {
 	return s.Action
+}
+
+func (s *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList) GetCaseInsensitive() *bool {
+	return s.CaseInsensitive
 }
 
 func (s *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList) GetConditionList() []*DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListConditionList {
@@ -194,6 +199,11 @@ func (s *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList
 
 func (s *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList) SetAction(v string) *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList {
 	s.Action = &v
+	return s
+}
+
+func (s *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList) SetCaseInsensitive(v bool) *DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleList {
+	s.CaseInsensitive = &v
 	return s
 }
 
@@ -242,19 +252,21 @@ type DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListCond
 	//
 	// 1.1.1.1
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The match conditions of the rule. The value is a JSON string. The value contains the following fields:
+	// The match conditions of the rule. The structure is as follows:
 	//
-	// > If you specify multiple match conditions, the logical relation between these conditions is AND.
+	//  > If multiple match conditions are configured, the conditions are connected by the AND logical operator.
 	//
-	// - **field**: The match field. This parameter is of the string type.
+	//    - **field**: String. The match field.
 	//
-	// - **match_method**: The match method. This parameter is of the string type.
+	//    - **match_method**: String. The match method.
 	//
-	//   > For more information about the valid values of **field*	- and **match_method**, see the "Additional information about field and match_method" section in this topic.
 	//
-	// - **content**: The match content. This parameter is of the string type.
 	//
-	// - **header_name**: The name of the header field. This parameter is of the string type. This parameter is required only when **field*	- is set to **header**.
+	//         > For more information about the valid values of **field*	- and **match_method**, see the supplementary description below the request parameter table.
+	//
+	//    - **content**: String. The match content.
+	//
+	// - **header_name**: String. The name of the header field. This parameter takes effect only when **field*	- is set to **header**.
 	ContentList []*string `json:"ContentList,omitempty" xml:"ContentList,omitempty" type:"Repeated"`
 	// The match field.
 	//
@@ -264,7 +276,7 @@ type DescribeWebPreciseAccessRuleResponseBodyPreciseAccessConfigListRuleListCond
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
 	// The name of the custom HTTP header field.
 	//
-	// > This parameter is required only when **Field*	- is set to **header**.
+	// > This parameter takes effect only when **Field*	- is set to **header**.
 	//
 	// example:
 	//

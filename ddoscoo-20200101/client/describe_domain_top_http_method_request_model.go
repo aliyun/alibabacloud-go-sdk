@@ -24,17 +24,17 @@ type iDescribeDomainTopHttpMethodRequest interface {
 }
 
 type DescribeDomainTopHttpMethodRequest struct {
-	// The domain name of the website.
+	// The domain name of the website service.
 	//
-	// > The domain name must have a website forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
+	// > The domain name must have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
 	//
 	// example:
 	//
 	// example.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end time of the query. Specify a UNIX timestamp. Unit: seconds.
+	// The end time of the query. The value is a UNIX timestamp in seconds.
 	//
-	// > The value must be on the hour or on the minute.
+	// > The time must be on the minute.
 	//
 	// This parameter is required.
 	//
@@ -49,9 +49,18 @@ type DescribeDomainTopHttpMethodRequest struct {
 	// example:
 	//
 	// 20
-	Limit     *int64  `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	Limit *int64 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The source of the queried data. Valid values:
+	//
+	// - **block**: statistics on blocked access sources.
+	//
+	// - **visit**: statistics on normal access sources.
+	//
+	// example:
+	//
+	// block
 	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
-	// The region of the service. Valid values:
+	// The service region. Valid values:
 	//
 	// - **cn**: the Chinese mainland.
 	//
@@ -63,9 +72,9 @@ type DescribeDomainTopHttpMethodRequest struct {
 	//
 	// cn
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The start time of the query. Specify a UNIX timestamp. Unit: seconds.
+	// The start time of the query. The value is a UNIX timestamp in seconds.
 	//
-	// > The value must be on the hour or on the minute.
+	// > The time must be on the minute.
 	//
 	// This parameter is required.
 	//

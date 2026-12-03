@@ -22,31 +22,31 @@ type iDescribeDomainResourceRequest interface {
 }
 
 type DescribeDomainResourceRequest struct {
-	// The domain name to query.
+	// The domain name of the website to query.
 	//
 	// example:
 	//
 	// www.example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The IDs of the Anti-DDoS Pro instances to query.
+	// The IDs of the Anti-DDoS Pro or Anti-DDoS Premium instances to query.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The number of the page to return. The default value is **1**.
+	// The page number of the page to return in a paged query. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of forwarding rules per page.
+	// The number of forwarding rules to return on each page in a paged query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The matching pattern for the query. Valid values:
+	// The matching mode for the query. Valid values:
 	//
-	// - **fuzzy*	- (default): Specifies a fuzzy search.
+	// - **fuzzy*	- (default): fuzzy match.
 	//
-	// - **exact**: Specifies an exact match.
+	// - **exact**: exact match.
 	//
 	// example:
 	//

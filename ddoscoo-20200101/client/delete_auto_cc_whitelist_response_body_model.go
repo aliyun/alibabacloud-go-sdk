@@ -14,7 +14,7 @@ type iDeleteAutoCcWhitelistResponseBody interface {
 }
 
 type DeleteAutoCcWhitelistResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

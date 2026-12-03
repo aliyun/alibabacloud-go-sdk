@@ -22,25 +22,29 @@ type iCreateSchedulerRuleRequest interface {
 }
 
 type CreateSchedulerRuleRequest struct {
-	// The details of the CDN interaction rule. This parameter is a JSON format character string. The following list describes the structure:
+	// The details of the CDN interaction rule. The value is a character string in JSON format. The structure is as follows:
 	//
-	// - **ParamType**: Required. String type. The type of CDN interaction. Valid values: **cdn**, which indicates CDN interaction.
+	// - **ParamType**: the type of CDN interaction. This parameter is required and must be a character string. Valid values:
 	//
-	// - **ParamData**: Required. Map type. The CDN interaction parameters. The following list describes the structure:
+	//     - **cdn**: CDN interaction
 	//
-	//     - **Domain**: Required. String type. The CDN-accelerated domain name.
+	//     - **dcdn**: DCDN interaction
 	//
-	//     - **Cname**: Required. String type. The CNAME of the accelerated domain name.
+	// - **ParamData**: the parameters for CDN interaction. This parameter is required and must be a map. The structure is as follows:
 	//
-	//     - **AccessQps**: Required. Integer type. The access QPS threshold. If the QPS exceeds this threshold, traffic is switched to Anti-DDoS Pro and Anti-DDoS Premium.
+	//     - **Domain**: the accelerated domain name in CDN. This parameter is required and must be a character string.
 	//
-	//     - **UpstreamQps**: Optional. Integer type. The back-to-origin QPS threshold. If the QPS is lower than this threshold, traffic is switched to CDN.
+	//     - **Cname**: the CNAME of the accelerated domain name. This parameter is required and must be a character string.
+	//
+	//     - **AccessQps**: the threshold for access QPS. This parameter is required and must be an integer. If the QPS exceeds the threshold, traffic is switched to Anti-DDoS Pro and Anti-DDoS Premium.
+	//
+	//     - **UpstreamQps**: the threshold for back-to-origin QPS. This parameter is optional and must be an integer. If the QPS is lower than the threshold, traffic is switched to CDN.
 	//
 	// example:
 	//
 	// {"ParamType":"cdn","ParamData":{"Domain":"example.aliyundoc.com","Cname":"demo.aliyundoc.com","AccessQps":100,"UpstreamQps":100}}
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
-	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. This parameter is empty by default, which indicates that the instance belongs to the default resource group.
+	// The ID of the resource group to which the Anti-DDoS Pro or Anti-DDoS Premium instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.
 	//
 	// example:
 	//
@@ -58,9 +62,9 @@ type CreateSchedulerRuleRequest struct {
 	//
 	// - **2**: tiered protection
 	//
-	// - **3**: acceleration for China-to-global traffic
+	// - **3**: cross-border acceleration
 	//
-	// - **5**: CDN interaction
+	// - **5**: CDN or DCDN interaction
 	//
 	// - **6**: cloud service interaction
 	//
@@ -72,31 +76,31 @@ type CreateSchedulerRuleRequest struct {
 	//
 	// 2
 	RuleType *int32 `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// The details of the general interaction rule. This parameter is a JSON string that consists of the following characters. The following list describes the structure:
+	// The details of the general interaction rule. The value is a character string in JSON format. The structure is as follows:
 	//
-	// - **Type**: String type. Required. The format of the Resource for Interaction address. Valid values:
+	// - **Type**: the address format of the resource for interaction. This parameter is required and must be a character string. Valid values:
 	//
 	//     - **A**: IP address
 	//
 	//     - **CNAME**: domain name
 	//
-	// - **Value**: String type. Required. The address of the Resource for Interaction.
+	// - **Value**: the address of the resource for interaction. This parameter is required and must be a character string.
 	//
-	// - **Priority**: Integer type. Required. The priority of the rule. Valid values: **0*	- to **100**. A larger value indicates a higher priority.
+	// - **Priority**: the priority of the rule. This parameter is required and must be an integer. Valid values: **0*	- to **100**. A larger value indicates a higher priority.
 	//
-	// - **ValueType**: Integer type. Required. The type of the Resource for Interaction. Valid values:
+	// - **ValueType**: the type of the resource for interaction. This parameter is required and must be an integer. Valid values:
 	//
-	//     - **1**: IP Address of Anti-DDoS Proxy instance
+	//     - **1**: IP address of Anti-DDoS Pro and Anti-DDoS Premium
 	//
-	//     - **2**: (Tiered protection) IP addresses of cloud resources
+	//     - **2**: IP addresses of cloud resources (tiered protection)
 	//
-	//     - **3**: (Sec-acceleration for China-to-global traffic) acceleration line IP address
+	//     - **3**: IP address of an acceleration line (cross-border acceleration)
 	//
-	//     - **5**: (CDN interaction) acceleration domain name
+	//     - **5**: accelerated domain name (CDN interaction)
 	//
-	//     - **6**: (Cloud service interaction) IP addresses of cloud resources
+	//     - **6**: IP addresses of cloud resources (cloud service interaction)
 	//
-	// - **RegionId**: String type. Optional (required when **ValueType*	- is **2**). The region ID.
+	// - **RegionId**: the region ID. This parameter is optional and must be a character string. It is required when **ValueType*	- is set to **2**.
 	//
 	// This parameter is required.
 	//

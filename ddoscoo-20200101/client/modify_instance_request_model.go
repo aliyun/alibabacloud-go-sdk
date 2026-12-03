@@ -52,13 +52,13 @@ type ModifyInstanceRequest struct {
 	//
 	// Ipv4
 	AddressType *string `json:"AddressType,omitempty" xml:"AddressType,omitempty"`
-	// The burstable protection bandwidth (the Chinese mainland). Unit: Gbit/s.
+	// The burstable protection bandwidth in the Chinese mainland. Unit: Gbit/s.
 	//
 	// example:
 	//
 	// 30
 	Bandwidth *string `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The basic protection bandwidth (the Chinese mainland). Unit: Gbit/s.
+	// The basic protection bandwidth in the Chinese mainland. Unit: Gbit/s.
 	//
 	// example:
 	//
@@ -70,21 +70,21 @@ type ModifyInstanceRequest struct {
 	//
 	// 50
 	DomainCount *string `json:"DomainCount,omitempty" xml:"DomainCount,omitempty"`
-	// The mitigation plan (the Chinese mainland). Valid values:
+	// The mitigation plan in the Chinese mainland. Valid values:
 	//
-	// - **coop**: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).
+	// - **coop**: indicates the Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.
 	//
-	// - **advance**: Professional Edition of Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).
+	// - **advance**: indicates the Premium Edition of Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.
 	//
 	// example:
 	//
 	// coop
 	EditionSale *string `json:"EditionSale,omitempty" xml:"EditionSale,omitempty"`
-	// The function version. Valid values:
+	// The feature edition. Valid values:
 	//
-	// - **0**: standard features.
+	// - **0**: Standard features.
 	//
-	// - **1**: enhanced features.
+	// - **1**: Enhanced features.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ModifyInstanceRequest struct {
 	FunctionVersion *string `json:"FunctionVersion,omitempty" xml:"FunctionVersion,omitempty"`
 	// The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
 	//
-	// > You can invoke [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+	// > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
 	//
@@ -110,9 +110,9 @@ type ModifyInstanceRequest struct {
 	//
 	// example:
 	//
-	// Upgrade
+	// UPGRADE
 	ModifyType *string `json:"ModifyType,omitempty" xml:"ModifyType,omitempty"`
-	// The clean bandwidth (outside the Chinese mainland). Unit: Mbit/s.
+	// The clean bandwidth outside the Chinese mainland. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -130,29 +130,27 @@ type ModifyInstanceRequest struct {
 	//
 	// 50
 	PortCount *string `json:"PortCount,omitempty" xml:"PortCount,omitempty"`
-	// The mitigation plan (outside the Chinese mainland). Valid values:
+	// The mitigation plan outside the Chinese mainland. Valid values:
 	//
-	// - **0**: Insurance mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
+	// - **0**: indicates the Insurance mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
 	//
-	// - **1**: Unlimited mitigation plan for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
+	// - **1**: indicates the Unlimited mitigation plan of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
 	//
-	// - **2**: acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
+	// - **2**: indicates the acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
 	//
-	// - **3**: secure acceleration line for Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland).
+	// - **3**: indicates the secure acceleration line of Anti-DDoS Pro or Anti-DDoS Premium outside the Chinese mainland.
 	//
 	// example:
 	//
 	// 0
 	ProductPlan *string `json:"ProductPlan,omitempty" xml:"ProductPlan,omitempty"`
-	// The product type.
+	// The product type. Valid values:
 	//
-	// Valid values:
+	// - **ddoscoo**: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the China site.
 	//
-	// - **ddoscoo**: indicates that the China site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.
+	// - **ddoscoo_intl**: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance in the Chinese mainland by using an Alibaba Cloud account on the International site.
 	//
-	// - **ddoscoo_intl**: indicates that the international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland) instance.
-	//
-	// - **ddosDip**: indicates that the China site account or international site account is used for specification changes of an Anti-DDoS Pro or Anti-DDoS Premium (outside the Chinese mainland) instance.
+	// - **ddosDip**: indicates an upgrade or downgrade for an Anti-DDoS Pro or Anti-DDoS Premium instance outside the Chinese mainland by using an Alibaba Cloud account on the China site or International site.
 	//
 	// This parameter is required.
 	//
@@ -160,15 +158,15 @@ type ModifyInstanceRequest struct {
 	//
 	// ddoscoo
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The clean bandwidth (the Chinese mainland). Unit: Mbit/s.
+	// The clean bandwidth in the Chinese mainland. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 300
 	ServiceBandwidth *string `json:"ServiceBandwidth,omitempty" xml:"ServiceBandwidth,omitempty"`
-	// The line resource of the instance (the Chinese mainland). Valid values:
+	// The line resource of the instance in the Chinese mainland. Valid values:
 	//
-	// - **coop-line-001**: eight-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium (Chinese mainland).
+	// - **coop-line-001**: indicates the 8-line BGP line for Anti-DDoS Pro or Anti-DDoS Premium in the Chinese mainland.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iDeleteAutoCcWhitelistRequest interface {
 type DeleteAutoCcWhitelistRequest struct {
 	// The ID of the Anti-DDoS Pro or Anti-DDoS Premium instance.
 	//
-	// > You can call [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) to query the IDs of all Anti-DDoS Pro or Anti-DDoS Premium instances.
+	// > You can call the [DescribeInstanceIds](https://help.aliyun.com/document_detail/157459.html) operation to query the IDs of all Anti-DDoS Pro and Anti-DDoS Premium instances.
 	//
 	// This parameter is required.
 	//
@@ -26,9 +26,9 @@ type DeleteAutoCcWhitelistRequest struct {
 	//
 	// ddoscoo-cn-mp91j1ao****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The details of the whitelist IP, expressed as a JSON string with the following structure.
+	// The details of the whitelisted IP addresses. The value is a JSON string with the following structure:
 	//
-	// - **src: String*	- type, required, the whitelist IP.
+	// - **src**: String. Required. The whitelisted IP address.
 	//
 	// This parameter is required.
 	//
