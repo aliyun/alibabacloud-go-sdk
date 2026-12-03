@@ -25,6 +25,8 @@ type iQuerySendStatisticsRequest interface {
 	GetResourceOwnerId() *int64
 	SetSignName(v string) *QuerySendStatisticsRequest
 	GetSignName() *string
+	SetSkuCode(v string) *QuerySendStatisticsRequest
+	GetSkuCode() *string
 	SetStartDate(v string) *QuerySendStatisticsRequest
 	GetStartDate() *string
 	SetTemplateType(v int32) *QuerySendStatisticsRequest
@@ -32,7 +34,7 @@ type iQuerySendStatisticsRequest interface {
 }
 
 type QuerySendStatisticsRequest struct {
-	// The end date. The format is yyyyMMdd.
+	// The end date. Format: yyyyMMdd.
 	//
 	// This parameter is required.
 	//
@@ -40,11 +42,11 @@ type QuerySendStatisticsRequest struct {
 	//
 	// 20201003
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The destination scope of the messages. Valid values:
+	// The scope of SMS sending. Valid values:
 	//
-	// - **1**: domestic messages.
+	// - **1**: Domestic SMS sending records.
 	//
-	// - **2**: international messages.
+	// - **2**: International/Hong Kong, Macao, and Taiwan SMS sending records.
 	//
 	// This parameter is required.
 	//
@@ -61,7 +63,7 @@ type QuerySendStatisticsRequest struct {
 	//
 	// 1
 	PageIndex *int32 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The page size. Valid values: **1 to 50**.
+	// The number of entries to return on each page. Valid values: **1*	- to **50**.
 	//
 	// This parameter is required.
 	//
@@ -71,13 +73,15 @@ type QuerySendStatisticsRequest struct {
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The signature.
+	// The signature name.
 	//
 	// example:
 	//
-	// 阿里云平台
+	// Alibaba Cloud Platform
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// The start date. The format is yyyyMMdd.
+	// The specification code of Short Message Service.
+	SkuCode *string `json:"SkuCode,omitempty" xml:"SkuCode,omitempty"`
+	// The start date. Format: yyyyMMdd.
 	//
 	// This parameter is required.
 	//
@@ -85,17 +89,17 @@ type QuerySendStatisticsRequest struct {
 	//
 	// 20201002
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The template type. Valid values:
+	// The templatetype. Valid values:
 	//
-	// - **0**: verification code.
+	// - **0**: Authenticate code.
 	//
-	// - **1**: notification message.
+	// - **1**: Notification message.
 	//
-	// - **2**: promotional message. (Enterprise customers only)
+	// - **2**: Promotional message. Supported only for enterprise customers.
 	//
-	// - **3**: international message. (Enterprise customers only)
+	// - **3**: International/Hong Kong, Macao, and Taiwan message. Supported only for enterprise customers.
 	//
-	// - **7**: digital message.
+	// - **7**: Digital message.
 	//
 	// example:
 	//
@@ -143,6 +147,10 @@ func (s *QuerySendStatisticsRequest) GetSignName() *string {
 	return s.SignName
 }
 
+func (s *QuerySendStatisticsRequest) GetSkuCode() *string {
+	return s.SkuCode
+}
+
 func (s *QuerySendStatisticsRequest) GetStartDate() *string {
 	return s.StartDate
 }
@@ -188,6 +196,11 @@ func (s *QuerySendStatisticsRequest) SetResourceOwnerId(v int64) *QuerySendStati
 
 func (s *QuerySendStatisticsRequest) SetSignName(v string) *QuerySendStatisticsRequest {
 	s.SignName = &v
+	return s
+}
+
+func (s *QuerySendStatisticsRequest) SetSkuCode(v string) *QuerySendStatisticsRequest {
+	s.SkuCode = &v
 	return s
 }
 

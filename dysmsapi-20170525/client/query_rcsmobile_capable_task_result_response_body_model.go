@@ -24,20 +24,50 @@ type iQueryRCSMobileCapableTaskResultResponseBody interface {
 }
 
 type QueryRCSMobileCapableTaskResultResponseBody struct {
+	// The detailed information returned when access is denied.
+	//
+	// example:
+	//
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The status code of the request. A value of OK indicates that the request is successful.
+	//
 	// example:
 	//
-	// 示例值
-	Code *string                `json:"Code,omitempty" xml:"Code,omitempty"`
+	// OK
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned data. For more information, see the Data response structure description below.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "Finished": true,
+	//
+	//   "Supported": "MTg4Njg**************jgxMDAwMDM=",
+	//
+	//   "NotSupported": "",
+	//
+	//   "Unknown": "",
+	//
+	//   "Invalid": ""
+	//
+	// }
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
+	// The description of the status code.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// A90E4451-FED7-49D2-87C8-00700A8C4D0D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true

@@ -20,29 +20,29 @@ type iGetOSSInfoForCardTemplateResponseBody interface {
 }
 
 type GetOSSInfoForCardTemplateResponseBody struct {
-	// 请求状态码。
+	// The request status code.
 	//
-	// - OK：代表请求成功。
+	// - OK: The request is successful.
 	//
-	// - 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+	// - For other error codes, refer to [API error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 返回数据。
+	// The response data.
 	Data *GetOSSInfoForCardTemplateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//
 	// A90E4451-FED7-49D2-87C8-00700A8C4D0D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 调用接口是否成功。取值：
+	// Indicates whether the API operation was called successfully. Valid values:
 	//
-	// - **true**：调用成功。
+	// - **true**: The call was successful.
 	//
-	// - **false**：调用失败。
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -104,49 +104,49 @@ func (s *GetOSSInfoForCardTemplateResponseBody) Validate() error {
 }
 
 type GetOSSInfoForCardTemplateResponseBodyData struct {
-	// 签名使用的AccessKey ID。
+	// The AccessKey ID used for signing.
 	//
 	// example:
 	//
 	// LTAI************
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
-	// 阿里云账号ID。
+	// The Alibaba Cloud account ID.
 	//
 	// example:
 	//
 	// 168**********184
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// OSS文件保存桶名称。
+	// The name of the OSS bucket where files are stored.
 	//
 	// example:
 	//
 	// alicom-cardsms-resources
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// 超时时间戳。单位：秒。
+	// The expiration timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1634209418
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// 访问地址。
+	// The access address.
 	//
 	// example:
 	//
 	// http://***.aliyuncs.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// 签名策略。
+	// The signature policy.
 	//
 	// example:
 	//
 	// eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0yNlQwMzo0NDoyMy4xNTlaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0sWyJzdGFydHMtd2l0aCIsIiRrZXkiLCIxNDIwNjM0******************
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// 短信签名。
+	// The text message signature.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	Signature *string `json:"Signature,omitempty" xml:"Signature,omitempty"`
-	// 策略路径。
+	// The start path.
 	//
 	// example:
 	//

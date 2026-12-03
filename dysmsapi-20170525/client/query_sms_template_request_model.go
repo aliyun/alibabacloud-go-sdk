@@ -23,11 +23,11 @@ type QuerySmsTemplateRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The template code.
+	// The SMS template code.
 	//
-	// - The template code is returned in the response of the [AddSmsTemplate](https://help.aliyun.com/document_detail/121208.html) API.
+	// - Obtain the SMS template code from the response parameters of the [AddSmsTemplate](https://help.aliyun.com/document_detail/121208.html) API operation.
 	//
-	// - The template code is available on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
+	// - View the SMS template code on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
 	//
 	// This parameter is required.
 	//

@@ -28,7 +28,7 @@ type GetMediaResourceIdRequest struct {
 	//
 	// example:
 	//
-	// {\\"img_rate\\":\\"oneToOne\\"}
+	// {\"img_rate\":\"oneToOne\"}
 	ExtendInfo *string `json:"ExtendInfo,omitempty" xml:"ExtendInfo,omitempty"`
 	// The file size. Unit: bytes.
 	//
@@ -42,9 +42,9 @@ type GetMediaResourceIdRequest struct {
 	//
 	// example:
 	//
-	// 图片信息
+	// Image information.
 	Memo *string `json:"Memo,omitempty" xml:"Memo,omitempty"`
-	// The address of the resource to retrieve.
+	// The resource address to retrieve.
 	//
 	// This parameter is required.
 	//
@@ -54,17 +54,17 @@ type GetMediaResourceIdRequest struct {
 	OssKey *string `json:"OssKey,omitempty" xml:"OssKey,omitempty"`
 	// The resource type.
 	//
-	// - **1**: Text
+	// - **1**: text.
 	//
-	// - **2**: Image. Small images must not exceed 100 KB. Large images must not exceed 2 MB. Images must be clear. Supported formats: JPG, JPEG, PNG.
+	// - **2**: image. Small images are limited to 100 KB, and large images are limited to 2 MB. Images must be clear. Supported image formats: JPG, JPEG, and PNG.
 	//
-	// - **3**: Audio
+	// - **3**: audio.
 	//
-	// - **4**: Video. Supported format: MP4.
+	// - **4**: video. Supported video format: MP4.
 	//
 	// >
 	//
-	// > - If the resource type is image, **img_rate*	- is required.
+	// > - When the resource type is image, **img_rate*	- is required.
 	//
 	// > - 1:1 ratio: oneToOne
 	//
@@ -72,7 +72,7 @@ type GetMediaResourceIdRequest struct {
 	//
 	// > - 3:1 ratio: threeToOne
 	//
-	// > - 48:65 ratio: fortyEightToSixtyFiv.
+	// > - 48:65 ratio: fortyEightToSixtyFiv
 	//
 	// This parameter is required.
 	//

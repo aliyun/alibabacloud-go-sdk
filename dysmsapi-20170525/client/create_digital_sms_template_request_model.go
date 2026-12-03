@@ -27,13 +27,13 @@ type iCreateDigitalSmsTemplateRequest interface {
 
 type CreateDigitalSmsTemplateRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The application description. Describe your business use case for the template.
+	// The application description for the SMS template. Describe your business scenarios in the description.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ***业务需要
+	// Required for **	- business
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -41,19 +41,19 @@ type CreateDigitalSmsTemplateRequest struct {
 	//
 	// example:
 	//
-	// 签名
+	// Signature
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// An array of objects that define the template content.
+	// The content array of the SMS template.
 	//
 	// This parameter is required.
 	TemplateContents []*CreateDigitalSmsTemplateRequestTemplateContents `json:"TemplateContents,omitempty" xml:"TemplateContents,omitempty" type:"Repeated"`
-	// The template name. The name can contain up to 20 characters.
+	// The name of the template. The name cannot exceed 20 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ****模板
+	// ****Template
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 }
 
@@ -142,25 +142,25 @@ func (s *CreateDigitalSmsTemplateRequest) Validate() error {
 }
 
 type CreateDigitalSmsTemplateRequestTemplateContents struct {
-	// The file content, converted to a Base64 string. The file must be UTF-8 encoded before the Base64 conversion.
+	// The Base64-encoded content of the file. Convert the binary array of the file to Base64 by using the UTF-8 encoding format.
 	//
 	// example:
 	//
-	// 字符
+	// String
 	FileContents *string `json:"FileContents,omitempty" xml:"FileContents,omitempty"`
-	// The file name without the extension.
+	// The name of the file. Do not include the file name extension.
 	//
 	// example:
 	//
 	// file-1
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file size, in bytes.
+	// The size of the file. Unit: bytes.
 	//
 	// example:
 	//
 	// 1840901
 	FileSize *int32 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// The file suffix. Supported formats are `txt` for text; `gif`, `jpg`, and `png` for images; `mp3` for audio; and `mp4` for video. You can upload only one video file per template.
+	// The file name extension. Text content must be in TXT format. Images support GIF, JPG, and PNG formats. Audio files support the MP3 format. Video files support the MP4 format. Only one video file can be uploaded.
 	//
 	// example:
 	//

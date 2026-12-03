@@ -20,17 +20,17 @@ type iDeleteSmsSignResponseBody interface {
 }
 
 type DeleteSmsSignResponseBody struct {
-	// The HTTP status code.
+	// The response code.
 	//
-	// 	- The value OK indicates that the request was successful.
+	// 	- OK indicates that the request was successful.
 	//
-	// 	- For information about other return values, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The description of the status code.
+	// The description of the response code.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DeleteSmsSignResponseBody struct {
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud.
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 

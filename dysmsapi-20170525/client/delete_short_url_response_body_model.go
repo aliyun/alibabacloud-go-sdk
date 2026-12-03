@@ -18,9 +18,9 @@ type iDeleteShortUrlResponseBody interface {
 }
 
 type DeleteShortUrlResponseBody struct {
-	// The status code of the request.
+	// The response code.
 	//
-	// - `OK` indicates the request was successful.
+	// - OK indicates that the request was successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
@@ -28,7 +28,7 @@ type DeleteShortUrlResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The description of the response code.
 	//
 	// example:
 	//

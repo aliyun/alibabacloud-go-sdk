@@ -14,11 +14,13 @@ type iQueryRCSTemplateRequest interface {
 }
 
 type QueryRCSTemplateRequest struct {
+	// The template code. Obtained by calling the [CreateRCSTemplate](~~CreateRCSTemplate~~) operation.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值
+	// RCS_SMS_10001052
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
 }
 

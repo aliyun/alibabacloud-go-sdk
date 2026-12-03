@@ -20,7 +20,7 @@ type iQuerySmsAppIcpRecordShrinkRequest interface {
 }
 
 type QuerySmsAppIcpRecordShrinkRequest struct {
-	// A list of icp record entity IDs.
+	// The list of ICP filing entity IDs.
 	//
 	// This parameter is required.
 	AppIcpRecordIdListShrink *string `json:"AppIcpRecordIdList,omitempty" xml:"AppIcpRecordIdList,omitempty"`

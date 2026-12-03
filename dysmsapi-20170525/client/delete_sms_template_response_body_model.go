@@ -20,29 +20,29 @@ type iDeleteSmsTemplateResponseBody interface {
 }
 
 type DeleteSmsTemplateResponseBody struct {
-	// 请求状态码。
+	// The response code.
 	//
-	// - 返回OK代表请求成功。
+	// - OK indicates that the request was successful.
 	//
-	// - 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+	// - For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 状态码的描述。
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//
 	// CCA2BCFF-2BA7-427C-90EE-AC6994748607
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 已删除的模板Code。
+	// The code of the deleted template.
 	//
 	// example:
 	//

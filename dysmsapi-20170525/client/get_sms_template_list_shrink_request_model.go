@@ -36,58 +36,58 @@ type iGetSmsTemplateListShrinkRequest interface {
 }
 
 type GetSmsTemplateListShrinkRequest struct {
-	// 模板审核状态
+	// The template audit status.
 	//
 	// example:
 	//
-	// 53
+	// 1
 	AuditStatus *int64 `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
 	OwnerId     *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// 页码, 默认1
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
-	// 75
+	// 1
 	PageIndex *int64 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// 每页数量，默认10
+	// The number of entries per page. Default value: 10.
 	//
 	// example:
 	//
-	// 72
+	// 10
 	PageSize             *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// 签名
+	// The signature name.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// SampleSignature
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// 模板code
+	// The template code.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// SMS_1688168
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// 模板名称
+	// The template name.
 	//
 	// example:
 	//
-	// 示例值
+	// TemplateName
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// 模板标签
+	// The template tag.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// [{"TagKey":"test2","TagValue":"test modification,test22"},{"TagKey":"book","TagValue":"sanguo"}]
 	TemplateTag *string `json:"TemplateTag,omitempty" xml:"TemplateTag,omitempty"`
-	// 模板类型
+	// The templatetype.
 	//
 	// example:
 	//
-	// 52
+	// 0
 	TemplateType *int64 `json:"TemplateType,omitempty" xml:"TemplateType,omitempty"`
-	// 模板状态
+	// The template status.
 	UsableStateListShrink *string `json:"UsableStateList,omitempty" xml:"UsableStateList,omitempty"`
 }
 

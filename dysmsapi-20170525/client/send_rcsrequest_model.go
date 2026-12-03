@@ -22,31 +22,41 @@ type iSendRCSRequest interface {
 }
 
 type SendRCSRequest struct {
+	// The external transaction extension field, which is carried in the receipt message.
+	//
 	// example:
 	//
-	// 示例值
+	// 12391244932857
 	OutId *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
+	// The 11-digit mobile phone number.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// 13500001234
 	PhoneNumbers *string `json:"PhoneNumbers,omitempty" xml:"PhoneNumbers,omitempty"`
+	// The name of the SMS signature.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Alibaba Cloud 5G Message
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
+	// The template code.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// RCS_SMS_10001052
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
+	// The template parameters in JSON format, such as {"username":"Li","account":"1001112"}.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// {"username":"Li","account":"1001112"}
 	TemplateParam *string `json:"TemplateParam,omitempty" xml:"TemplateParam,omitempty"`
 }
 

@@ -22,11 +22,11 @@ type iGetCardSmsDetailsResponseBody interface {
 }
 
 type GetCardSmsDetailsResponseBody struct {
-	// The access denied details. This parameter is returned only when the RAM check fails.
+	// The details about the access denial. This field is returned only when a RAM permission verification fails.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The card SMS sending result.
 	CardSendDetailDTO *GetCardSmsDetailsResponseBodyCardSendDetailDTO `json:"CardSendDetailDTO,omitempty" xml:"CardSendDetailDTO,omitempty" type:"Struct"`
@@ -121,13 +121,13 @@ func (s *GetCardSmsDetailsResponseBody) Validate() error {
 }
 
 type GetCardSmsDetailsResponseBodyCardSendDetailDTO struct {
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int64 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page.
+	// The number of records per page.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type GetCardSmsDetailsResponseBodyCardSendDetailDTO struct {
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The list of card SMS sending records.
 	Records []*GetCardSmsDetailsResponseBodyCardSendDetailDTORecords `json:"Records,omitempty" xml:"Records,omitempty" type:"Repeated"`
-	// The total count.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -213,43 +213,43 @@ type GetCardSmsDetailsResponseBodyCardSendDetailDTORecords struct {
 	//
 	// 12345678
 	OutId *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
-	// The phone number that received the SMS.
+	// The phone number that received the SMS message.
 	//
 	// example:
 	//
 	// 156****9080
 	PhoneNumber *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
-	// The receive time.
+	// The time when the message was received. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-09-27 11:26:35
 	ReceiveDate *string `json:"ReceiveDate,omitempty" xml:"ReceiveDate,omitempty"`
-	// The SMS receive type.
+	// The type of the received SMS message.
 	//
 	// example:
 	//
 	// CARD_SMS
 	ReceiveType *string `json:"ReceiveType,omitempty" xml:"ReceiveType,omitempty"`
-	// The render time.
+	// The rendering time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-09-27 12:13:39
 	RenderDate *string `json:"RenderDate,omitempty" xml:"RenderDate,omitempty"`
-	// The parsing status. Valid values:
+	// The rendering status. Valid values:
 	//
-	// - 0: not parsed.
+	// - 0: not rendered.
 	//
-	// - 1: parsed successfully.
+	// - 1: rendered.
 	//
-	// - 3: not parsed.
+	// - 3: not rendered.
 	//
 	// example:
 	//
 	// 1
 	RenderStatus *int64 `json:"RenderStatus,omitempty" xml:"RenderStatus,omitempty"`
-	// The SMS sending time.
+	// The time when the SMS message was sent. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -257,23 +257,23 @@ type GetCardSmsDetailsResponseBodyCardSendDetailDTORecords struct {
 	SendDate *string `json:"SendDate,omitempty" xml:"SendDate,omitempty"`
 	// The sending status. Valid values:
 	//
-	// - 1: sending.
+	// - 1: Sending.
 	//
-	// - 2: sending failed.
+	// - 2: Failed.
 	//
-	// - 3: sending succeeded.
+	// - 3: Sent.
 	//
-	// - 4: addressing failed.
+	// - 4: Addressing failed.
 	//
 	// example:
 	//
 	// 3
 	SendStatus *int64 `json:"SendStatus,omitempty" xml:"SendStatus,omitempty"`
-	// The SMS content. Only text SMS has a value.
+	// The SMS content. This field has a value only for text SMS messages.
 	//
 	// example:
 	//
-	// 您收到一条短信消息
+	// You have received an SMS message
 	SmsContent *string `json:"SmsContent,omitempty" xml:"SmsContent,omitempty"`
 	// The template code.
 	//

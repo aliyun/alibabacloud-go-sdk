@@ -16,17 +16,21 @@ type iAddRcsSignMenuRequest interface {
 }
 
 type AddRcsSignMenuRequest struct {
+	// The menu content in JSON format. For more information about the menu format, see the MenuContent fixed menu syntax description below.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值
+	// {"menu":{"entries":[{"reply":{"displayText":"reply1","postback":{"data":"set_by_chatbot_reply1"}}}]}}
 	MenuContent *string `json:"MenuContent,omitempty" xml:"MenuContent,omitempty"`
+	// The name of the text message signature.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值
+	// Alibaba Cloud
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 

@@ -24,20 +24,42 @@ type iGetSmsTemplateListResponseBody interface {
 }
 
 type GetSmsTemplateListResponseBody struct {
+	// The details about the access denial. This field is returned only when a RAM permission verification fails.
+	//
+	// example:
+	//
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The request status code. Valid values:
+	//
+	// 	- OK: The request was successful.
+	//
+	// 	- For other error codes, refer to the **Error codes*	- section of this topic or [API error codes](https://help.aliyun.com/document_detail/101346.html).
+	//
 	// example:
 	//
-	// 示例值示例值
-	Code *string                             `json:"Code,omitempty" xml:"Code,omitempty"`
+	// SampleValueSampleValue
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned data.
 	Data *GetSmsTemplateListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error message. This field is returned only when an error occurs.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// SampleValueSampleValue
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+	//
 	// example:
 	//
-	// 示例值
+	// SampleValue
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call was successful. Valid values:
+	//
+	// - **true**: The call was successful.
+	//
+	// - **false**: The call failed.
+	//
 	// example:
 	//
 	// true
@@ -116,15 +138,22 @@ func (s *GetSmsTemplateListResponseBody) Validate() error {
 }
 
 type GetSmsTemplateListResponseBodyData struct {
+	// The list of data that meets the filter conditions.
 	List []*GetSmsTemplateListResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
+	// The current page number.
+	//
 	// example:
 	//
 	// 97
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 78
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 64
@@ -189,57 +218,57 @@ func (s *GetSmsTemplateListResponseBodyData) Validate() error {
 }
 
 type GetSmsTemplateListResponseBodyDataList struct {
-	// 模板审核状态
+	// The template audit status.
 	//
 	// example:
 	//
 	// 88
 	AuditStatus *int64 `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// 创建时间
+	// The creation time.
 	//
 	// example:
 	//
-	// 示例值
+	// SampleValue
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// 签名
+	// The signature.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// SampleValueSampleValue
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// 模板code
+	// The template code.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// SampleValueSampleValueSampleValue
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// 模板内容
+	// The template content.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// SampleValueSampleValueSampleValue
 	TemplateContent *string `json:"TemplateContent,omitempty" xml:"TemplateContent,omitempty"`
-	// 模板名称
+	// The template name.
 	//
 	// example:
 	//
-	// 示例值
+	// SampleValue
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// 模板标签
+	// The template tag.
 	TemplateTag []*GetSmsTemplateListResponseBodyDataListTemplateTag `json:"TemplateTag,omitempty" xml:"TemplateTag,omitempty" type:"Repeated"`
-	// 模板类型
+	// The templatetype.
 	//
 	// example:
 	//
 	// 43
 	TemplateType *int64 `json:"TemplateType,omitempty" xml:"TemplateType,omitempty"`
-	// 模板可用状态
+	// The list of template usable statuses.
 	UsableStateList []*string `json:"UsableStateList,omitempty" xml:"UsableStateList,omitempty" type:"Repeated"`
-	// 工单号
+	// The ticket ID.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// SampleValueSampleValue
 	WorkOrderId *string `json:"WorkOrderId,omitempty" xml:"WorkOrderId,omitempty"`
 }
 
@@ -355,13 +384,17 @@ func (s *GetSmsTemplateListResponseBodyDataList) Validate() error {
 }
 
 type GetSmsTemplateListResponseBodyDataListTemplateTag struct {
+	// The tag key.
+	//
 	// example:
 	//
-	// 示例值
+	// SampleValue
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
+	// The tag value.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// SampleValueSampleValue
 	TagValue *string `json:"TagValue,omitempty" xml:"TagValue,omitempty"`
 }
 

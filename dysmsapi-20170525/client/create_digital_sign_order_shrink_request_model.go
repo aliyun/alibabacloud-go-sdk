@@ -38,64 +38,64 @@ type iCreateDigitalSignOrderShrinkRequest interface {
 }
 
 type CreateDigitalSignOrderShrinkRequest struct {
-	// Reserved for future use.
+	// Optional.
 	//
 	// example:
 	//
 	// example
 	ExtendMessage *string `json:"ExtendMessage,omitempty" xml:"ExtendMessage,omitempty"`
-	// The qualification information. This object is required when you create a signature, or when you update a signature\\"s qualification information.
+	// The qualification information. This parameter is required when you create a signature. It is also required when you update a signature and need to change the qualification information.
 	//
-	// - qualificationCompanyName: Company name. The name can be up to 150 characters long. It cannot consist of only digits or contain symbols other than the middle dot (·), Chinese brackets (【】), Chinese parentheses (（）), English parentheses (()), and spaces.
+	// - qualificationCompanyName: the enterprise name. Only the middle dot (·), Chinese brackets ([], ()), English parentheses (()), and spaces are supported. Other symbols or pure numbers are not allowed. The length cannot exceed 150 characters.
 	//
-	// - `qualificationOrganizationCode`: The 18-character Unified Social Credit Identifier (USCI). It must be an 18-digit code or a code that consists of 18 uppercase or lowercase letters and digits.
+	// - qualificationOrganizationCode: the unified social credit code of the enterprise (18 digits). Only the 18-digit code consisting of numbers and uppercase or lowercase English letters is supported.
 	//
-	// - `qualificationAdminName`: The name of the agent or legal representative. The name must be in Chinese.
+	// - qualificationAdminName: the name of the handler (in Chinese) or the legal representative.
 	//
-	// - `qualificationAdminIDCard`: The 18-digit ID card number of the agent. Only PRC ID cards are supported.
+	// - qualificationAdminIDCard: the ID card number of the handler (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).
 	//
-	// - `qualificationLegalPersonName`: The name of the legal representative or agent.
+	// - qualificationLegalPersonName: the name of the legal representative or the handler.
 	//
-	// - `qualificationLegalPersonIDCard`: The 18-digit ID card number of the legal representative. Only PRC ID cards are supported.
+	// - qualificationLegalPersonIDCard: the ID card number (18 digits). Only ID cards are supported. The data validation format is the ID card format (18 digits consisting of numbers and letters).
 	//
 	// example:
 	//
 	// {
 	//
-	//   "qualificationCompanyName": "阿里阿巴",
+	//   "qualificationCompanyName": "Alibaba",
 	//
 	//   "qualificationOrganizationCode": "91330106MA2A0XABCD",
 	//
-	//   "qualificationLegalPersonName": "张三",
+	//   "qualificationLegalPersonName": "Zhang San",
 	//
 	//   "qualificationLegalPersonIDCard": "110105199001011234",
 	//
-	//   "qualificationAdminName": "李四",
+	//   "qualificationAdminName": "Li Si",
 	//
 	//   "qualificationAdminIDCard": "11010519900101****"
 	//
 	// }
 	OrderContextShrink *string `json:"OrderContext,omitempty" xml:"OrderContext,omitempty"`
-	// The operation to perform on the signature. Valid values:
+	// Required. The request type. Specifies the operation to perform on the signature based on the enumerated values. Valid values:
 	//
-	// - `UPDATE_DIGITALSMS_SIGN`: Update a signature.
+	// - UPDATE_DIGITALSMS_SIGN: Updates the signature.
 	//
-	// - `DELETE_DIGITALSMS_SIGN`: Delete a signature.
+	// - DELETE_DIGITALSMS_SIGN: Deletes the signature.
 	//
-	// - `CREATE_DIGITALSMS_SIGN`: Create a signature.
+	// - CREATE_DIGITALSMS_SIGN: Creates the signature.
 	//
 	// example:
 	//
 	// CREATE_DIGITALSMS_SIGN
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
 	OwnerId   *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the qualification.
+	// Optional.
 	//
 	// example:
 	//
 	// 41
 	QualificationId *int64 `json:"QualificationId,omitempty" xml:"QualificationId,omitempty"`
-	// The version of the qualification.
+	// Optional.
 	//
 	// example:
 	//
@@ -103,51 +103,55 @@ type CreateDigitalSignOrderShrinkRequest struct {
 	QualificationVersion *int64  `json:"QualificationVersion,omitempty" xml:"QualificationVersion,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The unique ID of the signature.
+	// The signature ID, which is the unique identifier of the signature in the system.
 	//
 	// example:
 	//
 	// 80
 	SignId *int64 `json:"SignId,omitempty" xml:"SignId,omitempty"`
-	// The industry type. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:
+	// The industry type. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:
 	//
-	// - `0`: General (GENERAL)
+	// - 0: GENERAL.
 	//
-	// - `1`: E-commerce and retail (ECOMMERCE)
+	// - 1: ECOMMERCE.
 	//
 	// example:
 	//
 	// 0
 	SignIndustry *int64 `json:"SignIndustry,omitempty" xml:"SignIndustry,omitempty"`
-	// The signature name. This parameter is required for creating, updating, and deleting signatures.
+	// The signature name. This parameter is required when you create, update, or delete a signature.
 	//
-	// 1. The name must be 2 to 16 characters in length.
+	// 1. Only pure Chinese, Chinese and English, Chinese and numbers, or English and numbers are supported. The length must be 2 to 16 characters.
 	//
-	// 2. The name can contain Chinese characters, letters, and digits.
+	// 2. Input limits:
 	//
-	// - Special characters are not allowed, including $, &, %, #, @, !, ^, \\*, (, ), _, +, -, =, {, }, [, ], |, ;, :, \\", ", <, >, ,, ., /, ?, \\~, and .
+	// - Special characters are not allowed, including but not limited to "$, &, %, #, @, !, ^, *, (, ), _, +, -, =, {, }, [, ], |, , :, \", ", <, >, ,, ., /, ?, ~, semicolon, and `".
 	//
-	// - The name cannot be only letters.
+	// - Pure English letters are not supported.
 	//
-	// - The name cannot be only digits. Spaces are not allowed.
+	// - Pure numbers are not supported. Spaces are strictly prohibited, whether single or multiple consecutive spaces.
 	//
 	// - Emojis are not allowed.
 	//
 	// example:
 	//
-	// 阿里云商城
+	// Alibaba Cloud Mall
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// The signature source. This parameter is required when you create or update a signature. It is optional when you delete a signature. Valid values:
+	// The signature source. This parameter is required when you create or update a signature, and is optional when you delete a signature. Valid values:
 	//
-	// - `0`: Enterprises and public institutions
+	// - 0: enterprise or institution.
 	//
-	// - `2`: App
+	// - 2: app.
+	//
+	// - 4: e-commerce or flagship store.
+	//
+	// - 5: trademark name.
 	//
 	// example:
 	//
 	// 0
 	SignSource *int64 `json:"SignSource,omitempty" xml:"SignSource,omitempty"`
-	// The ID of the user who submits the order.
+	// Optional.
 	//
 	// example:
 	//

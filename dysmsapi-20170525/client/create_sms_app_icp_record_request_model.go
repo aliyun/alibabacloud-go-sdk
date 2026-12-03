@@ -34,7 +34,7 @@ type iCreateSmsAppIcpRecordRequest interface {
 }
 
 type CreateSmsAppIcpRecordRequest struct {
-	// The ICP filing approval date.
+	// The ICP filing approval date. The format is YYYY-MM-DD.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type CreateSmsAppIcpRecordRequest struct {
 	//
 	// 2025-05-22
 	AppApprovalDate *string `json:"AppApprovalDate,omitempty" xml:"AppApprovalDate,omitempty"`
-	// The ICP record/license number. The number must not exceed 15 characters.
+	// The ICP filing/license number. The length cannot exceed 15 characters.
 	//
 	// This parameter is required.
 	//
@@ -50,27 +50,29 @@ type CreateSmsAppIcpRecordRequest struct {
 	//
 	// 浙B2-20080101
 	AppIcpLicenseNumber *string `json:"AppIcpLicenseNumber,omitempty" xml:"AppIcpLicenseNumber,omitempty"`
-	// The fileKey for the screenshot of your app\\"s ICP filing details.
+	// The fileKey of the APP-ICP filing details screenshot.
 	//
-	// 1. To look up your ICP filing, go to the [MIIT service platform](https://beian.miit.gov.cn/#/Integrated/recordQuery), search for your filing, and open its details page.
+	// 1. ICP filing query method:
 	//
-	// 2. The ICP filing screenshot must be uploaded to OSS and meet the following requirements:
+	// Go to the [MIIT Service Platform](https://beian.miit.gov.cn/#/Integrated/recordQuery) to query the ICP filing and go to the details page.
 	//
-	// - The filename cannot contain Chinese characters or special characters.
+	// 2. ICP filing file information uploaded to OSS. File upload requirements:
 	//
-	// - The file must be an image in `jpg`, `png`, `gif`, or `jpeg` format. The file size cannot exceed 5 MB.
+	// - The name of the file to be uploaded cannot contain Chinese characters or special characters.
 	//
-	// - The screenshot must show the full URL.
+	// - Only JPG, PNG, GIF, and JPEG image formats are supported. The image size cannot exceed 5 MB.
 	//
-	// - For **Record Type**, select "APP".
+	// - The screenshot must contain the complete URL.
 	//
-	// - The **principal unit name*	- must be identical to the company or institution name on the qualification documents associated with the signature.
+	// - Select APP for the filing type in the search.
 	//
-	// - The screenshot must clearly show the complete ICP record/license number.
+	// - The name of the sponsoring unit must be exactly the same as the name of the enterprise or institution associated with the signature qualification.
 	//
-	// - The **service name*	- must be identical to the **signature name**.
+	// - The ICP filing/license number must be complete and clear.
 	//
-	// 3. To obtain the fileKey, see [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
+	// - The service name must be exactly the same as the signature name.
+	//
+	// 3. How to obtain the fileKey: [Upload files through OSS](https://help.aliyun.com/document_detail/2833114.html).
 	//
 	// This parameter is required.
 	//
@@ -78,43 +80,45 @@ type CreateSmsAppIcpRecordRequest struct {
 	//
 	// 123456/test1719383196031.jpg
 	AppIcpRecordPic *string `json:"AppIcpRecordPic,omitempty" xml:"AppIcpRecordPic,omitempty"`
-	// The principal unit name from your ICP filing. The name must not exceed 50 characters.
+	// ICP filing: the name of the sponsoring unit. The length cannot exceed 50 characters.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 阿里云计算有限公司
+	// Alibaba Cloud Computing Ltd
 	AppPrincipalUnitName *string `json:"AppPrincipalUnitName,omitempty" xml:"AppPrincipalUnitName,omitempty"`
-	// APP实际运行截图osskey
+	// The OSS key of the APP actual runtime screenshot.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value sample value sample value
 	AppRuntimePic *string `json:"AppRuntimePic,omitempty" xml:"AppRuntimePic,omitempty"`
-	// The service name from your ICP filing. The name must not exceed 15 characters.
+	// ICP filing: the service name. The length cannot exceed 15 characters.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	AppServiceName *string `json:"AppServiceName,omitempty" xml:"AppServiceName,omitempty"`
-	// APP应用商店下载截图osskey
+	// The OSS key of the APP app store download screenshot.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value sample value sample value
 	AppStoreDownloadPic *string `json:"AppStoreDownloadPic,omitempty" xml:"AppStoreDownloadPic,omitempty"`
-	// The app store link.
+	// The APP app store link.
 	//
-	// > - The link must start with `http://` or `https://`.
+	// >
+	//
+	// > - The link must start with http:// or https://.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// https://apps.apple.com/cn/app/阿里云/id981011420
+	// https://apps.apple.com/cn/app/alibaba-cloud/id981011420
 	Domain               *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`

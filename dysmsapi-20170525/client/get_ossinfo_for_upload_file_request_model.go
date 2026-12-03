@@ -22,7 +22,7 @@ type iGetOSSInfoForUploadFileRequest interface {
 type GetOSSInfoForUploadFileRequest struct {
 	// The business type. Default value: **fcMediaSms**.
 	//
-	// When you create a signature or template and upload **More Materials**, the value is **fcMediaSms**.
+	// When you create a signature or template and upload **additional materials**, set this parameter to **fcMediaSms**.
 	//
 	// example:
 	//

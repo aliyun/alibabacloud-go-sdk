@@ -23,17 +23,17 @@ type GetSmsSignRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The signature name. The signature must be applied for by your account.
+	// The name of the signature. The signature must be applied for by using the current account.
 	//
-	// - After you call the [CreateSmsSign](https://help.aliyun.com/document_detail/2807427.html) operation, obtain the signature name from the response.
+	// - Obtain the name from the response parameters after you call the [CreateSmsSign](https://help.aliyun.com/document_detail/2807427.html) operation.
 	//
-	// - View the signature on the [Signatures](https://dysms.console.aliyun.com/domestic/text/sign) page.
+	// - View the signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 

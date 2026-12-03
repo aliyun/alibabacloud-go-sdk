@@ -24,23 +24,23 @@ type iQuerySmsTrademarkResponseBody interface {
 }
 
 type QuerySmsTrademarkResponseBody struct {
-	// The details of the access denial.
+	// The details about the access denial.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code of the request.
+	// The request status code.
 	//
-	// - `OK` indicates that the request was successful.
+	// 	- OK indicates that the request was successful.
 	//
-	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// A list of trademark details.
+	// The list of trademark details.
 	Data []*QuerySmsTrademarkResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The description of the status code.
 	//
@@ -54,11 +54,11 @@ type QuerySmsTrademarkResponseBody struct {
 	//
 	// 569E9DBD-23FF-1785-99AD-E4B23608C104
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -146,27 +146,27 @@ type QuerySmsTrademarkResponseBodyData struct {
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	TrademarkApplicantName *string `json:"TrademarkApplicantName,omitempty" xml:"TrademarkApplicantName,omitempty"`
-	// The validity period of the trademark.
+	// The effective and expiration date of the exclusive right, in the format of YYYY-MM-DD~YYYY-MM-DD.
 	//
 	// example:
 	//
 	// 2025-11-01~2025-12-19
 	TrademarkEffExpDate *string `json:"TrademarkEffExpDate,omitempty" xml:"TrademarkEffExpDate,omitempty"`
-	// The trademark ID.
+	// The trademark material ID.
 	//
 	// example:
 	//
 	// 10000*******
 	TrademarkId *int64 `json:"TrademarkId,omitempty" xml:"TrademarkId,omitempty"`
-	// The name of the trademark.
+	// The trademark name.
 	//
 	// example:
 	//
-	// 示例商标
+	// SampleTrademark
 	TrademarkName *string `json:"TrademarkName,omitempty" xml:"TrademarkName,omitempty"`
-	// The Object Storage Service (OSS) file key for the trademark image.
+	// The image fileKey returned by OSS for the trademark screenshot.
 	//
 	// example:
 	//

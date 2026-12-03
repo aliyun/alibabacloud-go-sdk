@@ -20,7 +20,7 @@ type iQuerySmsAppIcpRecordRequest interface {
 }
 
 type QuerySmsAppIcpRecordRequest struct {
-	// A list of icp record entity IDs.
+	// The list of ICP filing entity IDs.
 	//
 	// This parameter is required.
 	AppIcpRecordIdList   []*int64 `json:"AppIcpRecordIdList,omitempty" xml:"AppIcpRecordIdList,omitempty" type:"Repeated"`

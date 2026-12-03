@@ -40,36 +40,36 @@ type iCreateSmsSignShrinkRequest interface {
 }
 
 type CreateSmsSignShrinkRequest struct {
-	// The APP-ICP filing entity ID.
+	// The ID of the app ICP filing entity.
 	//
-	// > - This parameter is required when SignSource is set to 2.
+	// > - When SignSource is 2, the ICP filing entity ID is required.
 	//
-	// > - You can obtain the filing entity ID by calling the [CreateSmsAppIcpRecord](~~CreateSmsAppIcpRecord~~) operation.
+	// > - You can obtain the ICP filing entity ID by calling the [Create an ICP filing entity](~~CreateSmsAppIcpRecord~~) API operation.
 	//
 	// example:
 	//
 	// 10000****029
 	AppIcpRecordId *int64 `json:"AppIcpRecordId,omitempty" xml:"AppIcpRecordId,omitempty"`
-	// 	Notice:  The signature source of launched apps is no longer supported.
+	// 	Notice: Signatures from launched apps are no longer supported.
 	//
-	// The app store link. If the signature source is a launched app, that is, SignSource is set to 2, specify a link that starts with http:// or https:// and make sure the app is already launched.
+	// The app store link. If the signature source is "Launched App", which means the value of SignSource is 2, enter an app store link starting with http:// or https://, and ensure that the app is launched.
 	//
 	// example:
 	//
 	// http://www.aliyun.com/
 	ApplySceneContent *string `json:"ApplySceneContent,omitempty" xml:"ApplySceneContent,omitempty"`
-	// The ID of the power of attorney. When the signature is for third-party use, this parameter is required. Otherwise, the signature review will not pass. The unified social credit code in the power of attorney must match the unified social credit code in the qualification information bound to the signature. Otherwise, the signature creation fails.
+	// The ID of the letter of authorization. When the signature is for third-party use, the letter of authorization ID cannot be empty, otherwise the signature review will fail. The unified social credit code in the letter of authorization must be consistent with the unified social credit code field in the qualification information bound to the signature, otherwise the signature creation fails.
 	//
 	// example:
 	//
 	// 1000********1234
 	AuthorizationLetterId *int64 `json:"AuthorizationLetterId,omitempty" xml:"AuthorizationLetterId,omitempty"`
-	// The supplementary materials. Upload business proof files or business screenshots to help reviewers understand your business details. See [Signature application materials](~~108076#section-xup-k46-yi4~~) and upload the relevant materials.
+	// Additional materials. Upload supplementary business proof documents or business screenshots to help reviewers understand your business details. For more information, see [Signature application materials](~~108076#section-xup-k46-yi4~~) to upload relevant materials.
 	MoreDataShrink *string `json:"MoreData,omitempty" xml:"MoreData,omitempty"`
 	OwnerId        *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The ID of the approved qualification.
 	//
-	// > - Before applying for an SMS signature, [apply for a qualification](https://help.aliyun.com/document_detail/2539801.html).
+	// > - Before applying for a text message signature, [apply for a qualification](https://help.aliyun.com/document_detail/2539801.html) first.
 	//
 	// > - You can view the qualification ID on the [Qualification Management](https://dysms.console.aliyun.com/domestic/text/qualification) page.
 	//
@@ -79,49 +79,49 @@ type CreateSmsSignShrinkRequest struct {
 	//
 	// 8563**
 	QualificationId *int64 `json:"QualificationId,omitempty" xml:"QualificationId,omitempty"`
-	// The description of the SMS signature scenario. This is one of the reference materials for signature review. The description can be up to 200 characters in length.
+	// The scenario description of the text message signature. This is one of the reference information for signature review. The length cannot exceed 200 characters.
 	//
-	// >  - You can describe the scenarios of your online service and provide links to the actual business website or marketplace download page.
+	// >  - You can provide the usage scenarios of launched services and provide website links or app store download links of the actual services.
 	//
-	// >  - You can provide a complete SMS example that reflects your business scenario.
+	// >  - You can provide a complete text message example to reflect your business scenario.
 	//
-	// >  - You can provide the pass parameter content of variables and describe in detail the business scenario and the reason for selecting the variable property.
+	// >  - You can provide the parameter passing content of variables to describe the business usage scenarios and the reasons for choosing this variable attribute in detail.
 	//
-	// >  - If the signature involves a government or public institution, specify the landline phone number of the institution.
+	// >  - If the signature involves government or enterprise institutions, note the fixed telephone number of the institution.
 	//
-	// A well-documented application description improves the review efficiency for signatures and templates. Failure to follow the specifications or leaving this field empty may affect the approval of your signature.
+	// Complete application descriptions improve the review efficiency of signatures and templates. Failure to fill in or filling in incorrectly according to the specifications may affect the approval of your signature review.
 	//
 	// example:
 	//
-	// 登录场景使用验证码
+	// Use verification codes for logon scenarios
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The signature name. The signature name must comply with the [signature specifications](~~108076#section-0p8-qn8-mmy~~):
+	// The name of the signature. The signature name must comply with the [Signature specifications](~~108076#section-0p8-qn8-mmy~~):
 	//
-	// - The name must be 2 to 12 characters in length and cannot contain words such as "test".
+	// - The length is limited to 2 to 18 characters. Words such as "test" are not supported.
 	//
-	// - The name cannot contain symbols such as 【】, (), or []. Special characters such as commas, periods, and spaces are not supported.
+	// - Symbols such as [], (), and [] are not supported. Special characters such as enumeration commas, commas, periods, and spaces are not supported.
 	//
-	// > - Signature names are case-sensitive. For example, 【Aliyun通信】 and 【aliyun通信】 are treated as two different signatures.
+	// > - The signature name is case-sensitive. For example, [Aliyun Communication] and [aliyun Communication] are considered two different signatures.
 	//
-	// > - If your verification code signature and general-purpose signature have the same name, the system uses the general-purpose signature to send SMS messages by default.
+	// > - If your verification code signature and general signature have the same name, the system uses the general signature to send text messages by default.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 阿里云验证码
+	// Alibaba Cloud Verification Code
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// The signature source. Valid values:
+	// The source of the signature. Valid values:
 	//
-	// -  **0**: full name or abbreviation of an enterprise or public institution. **(Recommended)**
+	// -  **0**: The full name or abbreviation of an enterprise or institution. **(Recommended)**
 	//
-	// -  **5**: full name or abbreviation of a trademark.
+	// -  **5**: The full name or abbreviation of a trademark.
 	//
-	// -  **2**: full name or abbreviation of an app. **(Not recommended)**
+	// -  **2**: The full name or abbreviation of an app. **(Not recommended)**
 	//
-	// For more information about signature sources, see [Signature sources](~~108076#section-fow-bfu-wo9~~).
+	// For detailed descriptions of signature sources, see [Signature sources](~~108076#section-fow-bfu-wo9~~).
 	//
 	// This parameter is required.
 	//
@@ -129,37 +129,37 @@ type CreateSmsSignShrinkRequest struct {
 	//
 	// 0
 	SignSource *int32 `json:"SignSource,omitempty" xml:"SignSource,omitempty"`
-	// The signature type. Valid values:
+	// The type of the signature. Valid values:
 	//
-	// - **0**: verification code.
+	// - **0**: Verification code.
 	//
-	// - **1**: general-purpose (default).
+	// - **1**: General (default).
 	//
-	// We recommend that you use the default value: **general-purpose**.
+	// Use the default value: **General**.
 	//
 	// example:
 	//
 	// 1
 	SignType *int32 `json:"SignType,omitempty" xml:"SignType,omitempty"`
-	// The signature purpose. Valid values:
+	// The purpose of the signature. Valid values:
 	//
-	// - false: for personal use (default). The signature is the enterprise name, website, or product name verified under this account.
+	// - false: Self-use (default). The signature is the enterprise, website, or product name verified under the current account.
 	//
-	// - true: for third-party use. The signature is the enterprise name, website, or product name not verified under this account.
+	// - true: Third-party use. The signature is an enterprise, website, or product name not verified under the current account.
 	//
-	// 	Notice: If the signature is for personal use, select a qualification ID for personal use. If the signature is for third-party use, select a qualification ID for third-party use..
+	// 	Notice: When the signature is for self-use, select a self-use qualification ID. When the signature is for third-party use, select a third-party qualification ID.
 	//
 	// example:
 	//
 	// false
 	ThirdParty *bool `json:"ThirdParty,omitempty" xml:"ThirdParty,omitempty"`
-	// The trademark entity ID.
+	// The ID of the trademark entity.
 	//
-	// > - 1. This parameter is required when SignSource is set to 5.
+	// > - 1. When SignSource is 5, the trademark entity ID is required.
 	//
-	// > - 2. You can obtain the trademark entity ID by calling the [CreateSmsTrademark](~~CreateSmsTrademark~~) operation.
+	// > - 2. You can obtain the trademark entity ID by calling the [Create a trademark entity](~~CreateSmsTrademark~~) API operation.
 	//
-	// > - 3. Based on carrier real-name registration requirements, provide the relevant field information. Otherwise, the probability of review rejection or carrier registration failure increases significantly.
+	// > - 3. According to the real-name registration and reporting regulatory requirements of operators, you must transmit the relevant field information. Otherwise, the probability of review failure or operator reporting failure will significantly increase.
 	//
 	// example:
 	//

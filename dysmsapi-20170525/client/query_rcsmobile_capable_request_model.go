@@ -18,23 +18,29 @@ type iQueryRCSMobileCapableRequest interface {
 }
 
 type QueryRCSMobileCapableRequest struct {
+	// The list of mobile phone numbers to query. Only 11-digit mobile phone numbers without country codes are supported. Separate multiple mobile phone numbers with commas (,). You can specify up to 100 mobile phone numbers.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// 18868100001,18868100002,18868100003
 	PhoneNumbers *string `json:"PhoneNumbers,omitempty" xml:"PhoneNumbers,omitempty"`
+	// The name of the text message signature.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Alibaba Cloud 5G Message
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
+	// The template code.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// RCS_SMS_10001052
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
 }
 

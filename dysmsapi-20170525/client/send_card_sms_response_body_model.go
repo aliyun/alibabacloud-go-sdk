@@ -20,29 +20,29 @@ type iSendCardSmsResponseBody interface {
 }
 
 type SendCardSmsResponseBody struct {
-	// 请求状态码。
+	// The request status code.
 	//
-	// 	- 返回OK代表请求成功。
+	// 	- OK indicates that the request was successful.
 	//
-	// 	- 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 返回数据。
+	// The returned data.
 	Data *SendCardSmsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8D28D0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 调用接口是否成功。取值：
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**：调用成功。
+	// - **true**: The call was successful.
 	//
-	// - **false**：调用失败。
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -104,45 +104,45 @@ func (s *SendCardSmsResponseBody) Validate() error {
 }
 
 type SendCardSmsResponseBodyData struct {
-	// 卡片短信发送ID。
+	// The sending ID of the card short message.
 	//
 	// example:
 	//
 	// 123
 	BizCardId *string `json:"BizCardId,omitempty" xml:"BizCardId,omitempty"`
-	// 数字短信发送ID。
+	// The sending ID of the digital short message.
 	//
 	// example:
 	//
 	// 232
 	BizDigitalId *string `json:"BizDigitalId,omitempty" xml:"BizDigitalId,omitempty"`
-	// 文本短信发送ID。
+	// The sending ID of the text short message.
 	//
 	// example:
 	//
 	// 524
 	BizSmsId *string `json:"BizSmsId,omitempty" xml:"BizSmsId,omitempty"`
-	// 卡片短信模板审核状态。取值：
+	// The review status of the card short message template. Valid values:
 	//
-	// - **0**：审核中。
+	// - **0**: Under review.
 	//
-	// - **1**：审核通过。
+	// - **1**: Approved.
 	//
-	// - **2**：审核不通过。
+	// - **2**: Rejected.
 	//
-	// >  审核不通过的短信可通过**FallbackType**字段设置回落流程。
+	// >  Short messages that fail the review can be configured with a fallback process through the **FallbackType*	- field.
 	//
 	// example:
 	//
 	// 0
 	CardTmpState *int32 `json:"CardTmpState,omitempty" xml:"CardTmpState,omitempty"`
-	// 接收卡片短信的手机号。
+	// The phone numbers that received the card short message.
 	//
 	// example:
 	//
 	// 1390000****
 	MediaMobiles *string `json:"MediaMobiles,omitempty" xml:"MediaMobiles,omitempty"`
-	// 回落的手机号。
+	// The phone numbers that fell back.
 	//
 	// example:
 	//

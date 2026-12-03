@@ -34,20 +34,20 @@ type iQuerySmsQualificationRecordRequest interface {
 }
 
 type QuerySmsQualificationRecordRequest struct {
-	// The company name.
+	// The enterprise name.
 	//
 	// example:
 	//
-	// 阿里云云通信有限公司
+	// Alibaba Cloud Communication Co., Ltd
 	CompanyName *string `json:"CompanyName,omitempty" xml:"CompanyName,omitempty"`
 	// The name of the legal representative.
 	//
 	// example:
 	//
-	// 李华
+	// Li Hua
 	LegalPersonName *string `json:"LegalPersonName,omitempty" xml:"LegalPersonName,omitempty"`
 	OwnerId         *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
@@ -63,7 +63,7 @@ type QuerySmsQualificationRecordRequest struct {
 	//
 	// example:
 	//
-	// 阿里云云通信有限公司李华
+	// Alibaba Cloud Communication Co., Ltd. Li Hua
 	QualificationGroupName *string `json:"QualificationGroupName,omitempty" xml:"QualificationGroupName,omitempty"`
 	ResourceOwnerAccount   *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId        *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -71,11 +71,11 @@ type QuerySmsQualificationRecordRequest struct {
 	//
 	// - INIT: Under review.
 	//
-	// - NOT_PASS: Review rejected.
+	// - NOT_PASS: Review failed.
 	//
-	// - PASS: Review approved.
+	// - PASS: Review passed.
 	//
-	// - NOT_FINISH: Additional information required.
+	// - NOT_FINISH: Information to be supplemented.
 	//
 	// - CANCEL: Withdrawn.
 	//
@@ -85,9 +85,9 @@ type QuerySmsQualificationRecordRequest struct {
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The purpose of the qualification application. Valid values:
 	//
-	// - **true**: For self-use.
+	// - **true**: Self-use.
 	//
-	// - **false**: For use by others.
+	// - **false**: Use by others.
 	//
 	// example:
 	//

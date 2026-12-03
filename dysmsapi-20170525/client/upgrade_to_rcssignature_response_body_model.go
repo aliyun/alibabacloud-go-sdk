@@ -24,23 +24,41 @@ type iUpgradeToRCSSignatureResponseBody interface {
 }
 
 type UpgradeToRCSSignatureResponseBody struct {
+	// The details returned when access is denied.
+	//
+	// example:
+	//
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The request status code. A return value of OK indicates that the request was successful.
+	//
 	// example:
 	//
-	// 示例值
-	Code *string                                `json:"Code,omitempty" xml:"Code,omitempty"`
+	// OK
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned data.
 	Data *UpgradeToRCSSignatureResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The description of the status code.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
-	// 示例值
+	// A90E4451-FED7-49D2-87C8-00700A8C4D0D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the call was successful.
+	//
+	// - **true**: The call was successful.
+	//
+	// - **false**: The call failed.
+	//
 	// example:
 	//
-	// false
+	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -116,13 +134,17 @@ func (s *UpgradeToRCSSignatureResponseBody) Validate() error {
 }
 
 type UpgradeToRCSSignatureResponseBodyData struct {
+	// The unique identifier of the chatbot.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// RCS_CHATBOT_123410123
 	ChatbotCode *string `json:"ChatbotCode,omitempty" xml:"ChatbotCode,omitempty"`
+	// The unique identifier of the signature.
+	//
 	// example:
 	//
-	// 14
+	// 100000
 	SignId *int64 `json:"SignId,omitempty" xml:"SignId,omitempty"`
 }
 

@@ -26,7 +26,7 @@ type iQuerySmsSignListResponseBody interface {
 }
 
 type QuerySmsSignListResponseBody struct {
-	// The HTTP status code. Valid values:
+	// The request status code. Valid values:
 	//
 	//
 	//
@@ -38,7 +38,7 @@ type QuerySmsSignListResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The page number. Default value: **1**.
+	// The current page number. Default value: **1**.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type QuerySmsSignListResponseBody struct {
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The number of signatures to return on each page. Default value: **10**. Valid values: **1 to 50**.
+	// The number of signatures displayed per page. Default value: **10**. Valid values: **1 to 50**.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type QuerySmsSignListResponseBody struct {
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8DE990
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of returned results.
+	// The result list.
 	SmsSignList []*QuerySmsSignListResponseBodySmsSignList `json:"SmsSignList,omitempty" xml:"SmsSignList,omitempty" type:"Repeated"`
 	// The total number of signatures.
 	//
@@ -157,79 +157,79 @@ func (s *QuerySmsSignListResponseBody) Validate() error {
 }
 
 type QuerySmsSignListResponseBodySmsSignList struct {
-	// The APP-ICP filing entity ID.
+	// The ID of the APP-ICP filing entity.
 	//
 	// example:
 	//
 	// 1000001***123
 	AppIcpRecordId *int64 `json:"AppIcpRecordId,omitempty" xml:"AppIcpRecordId,omitempty"`
-	// The audit status of the signature. Valid values:
+	// The signature approval status. Valid values:
 	//
-	// - **AUDIT_STATE_INIT**: under review.
+	// - **AUDIT_STATE_INIT**: Under review.
 	//
-	// - **AUDIT_STATE_PASS**: approved.
+	// - **AUDIT_STATE_PASS**: Approved.
 	//
-	// - **AUDIT_STATE_NOT_PASS**: rejected. You can view the rejection reason in the Reason response parameter.
+	// - **AUDIT_STATE_NOT_PASS**: Rejected. Check the Reason response parameter for the rejection reason.
 	//
-	// - **AUDIT_STATE_CANCEL**: review canceled.
+	// - **AUDIT_STATE_CANCEL**: Review canceled.
 	//
 	// example:
 	//
 	// AUDIT_STATE_NOT_PASS
 	AuditStatus *string `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// The ID of the letter of authorization.
+	// The ID of the authorization letter.
 	//
 	// example:
 	//
 	// 1000********1234
 	AuthorizationLetterId *int64 `json:"AuthorizationLetterId,omitempty" xml:"AuthorizationLetterId,omitempty"`
-	// The scenario type of the signature. Valid values:
+	// The signature scenario type. Valid values:
 	//
-	// - Verification code.
+	// - Verification code type.
 	//
-	// - General-purpose.
+	// - General type.
 	//
 	// example:
 	//
-	// 验证码类型
+	// Verification code type.
 	BusinessType *string `json:"BusinessType,omitempty" xml:"BusinessType,omitempty"`
-	// The time when the SMS signature was created. The format is yyyy-MM-dd HH:mm:ss.
+	// The date and time when the SMS signature was created, in the format of yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2020-06-04 11:42:17
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The order ID.
+	// The ticket number.
 	//
-	// This parameter is used by auditors when querying the audit. You must provide this order ID if you need to expedite the audit.
+	// Reviewers use this parameter when querying reviews. Provide this ticket number if you need to expedite the review.
 	//
 	// example:
 	//
 	// 2005098****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The audit remarks.
+	// The review remarks.
 	//
-	// - If the audit status is **approved*	- or **under review**, the Reason parameter is displayed as "No audit remarks".
+	// - If the review status is **Approved*	- or **Under review**, the Reason parameter displays "No review remarks".
 	//
-	// - If the audit status is **rejected**, the Reason parameter displays the specific reason for the rejection.
+	// - If the review status is **Rejected**, the Reason parameter displays the specific reason for rejection.
 	Reason *QuerySmsSignListResponseBodySmsSignListReason `json:"Reason,omitempty" xml:"Reason,omitempty" type:"Struct"`
 	// The signature name.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud.
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// The trademark entity ID.
+	// The ID of the trademark entity.
 	//
 	// example:
 	//
 	// 1000009081***
 	TrademarkId *int64 `json:"TrademarkId,omitempty" xml:"TrademarkId,omitempty"`
-	// The audit status of the letter of authorization. Valid values:
+	// The review status of the authorization letter. Valid values:
 	//
-	// - true: approved.
+	// - true: Approved.
 	//
-	// - false: not approved (includes all statuses other than approved).
+	// - false: Not approved (includes all statuses other than approved).
 	//
 	// example:
 	//
@@ -345,7 +345,7 @@ func (s *QuerySmsSignListResponseBodySmsSignList) Validate() error {
 }
 
 type QuerySmsSignListResponseBodySmsSignListReason struct {
-	// The time when the signature was rejected. The format is yyyy-MM-dd HH:mm:ss.
+	// The time when the signature was rejected, in the format of yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -355,13 +355,13 @@ type QuerySmsSignListResponseBodySmsSignListReason struct {
 	//
 	// example:
 	//
-	// 文件不能证明信息真实性，请重新上传。
+	// The file cannot prove the authenticity of the information. Upload a new file.
 	RejectInfo *string `json:"RejectInfo,omitempty" xml:"RejectInfo,omitempty"`
 	// The remarks for the rejection.
 	//
 	// example:
 	//
-	// 文件不能证明信息真实性，请重新上传。
+	// The file cannot prove the authenticity of the information. Upload a new file.
 	RejectSubInfo *string `json:"RejectSubInfo,omitempty" xml:"RejectSubInfo,omitempty"`
 }
 

@@ -24,41 +24,41 @@ type iQuerySmsQualificationRecordResponseBody interface {
 }
 
 type QuerySmsQualificationRecordResponseBody struct {
-	// 访问被拒绝详细信息。
+	// The details of the access denial.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// 请求状态码。
+	// The request status code.
 	//
-	// 	- 返回OK代表请求成功。
+	// 	- A return value of OK indicates that the request is successful.
 	//
-	// 	- 其他错误码，请参见本章节的错误码列表或产品[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+	// 	- For other error codes, see the error code list in this topic or the [API error codes](https://help.aliyun.com/document_detail/101346.html) of the service.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 资质审核列表
+	// The qualification verification list.
 	Data *QuerySmsQualificationRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// 状态码的描述。
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//
 	// 25D5AFDE-8EBC-132E-8909-1FDC071DA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 调用接口是否成功。取值：
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**：调用成功。
+	// - **true**: The operation was successful.
 	//
-	// - **false**：调用失败。
+	// - **false**: The operation failed.
 	//
 	// example:
 	//
@@ -138,21 +138,21 @@ func (s *QuerySmsQualificationRecordResponseBody) Validate() error {
 }
 
 type QuerySmsQualificationRecordResponseBodyData struct {
-	// 满足过滤条件的数据列表。
+	// The list of data that meets the filter conditions.
 	List []*QuerySmsQualificationRecordResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// 当前页码。
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// 每页数据条数。
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// 总条数。
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -218,75 +218,75 @@ func (s *QuerySmsQualificationRecordResponseBodyData) Validate() error {
 }
 
 type QuerySmsQualificationRecordResponseBodyDataList struct {
-	// 审核备注。
+	// The review remark.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AuditRemark *string `json:"AuditRemark,omitempty" xml:"AuditRemark,omitempty"`
-	// 审核时间。
+	// The review time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-12-26 17:29:04
 	AuditTime *string `json:"AuditTime,omitempty" xml:"AuditTime,omitempty"`
-	// 企业名称。
+	// The enterprise name.
 	//
 	// example:
 	//
-	// 阿里云云通信有限公司
+	// Alibaba Cloud Communication Co., Ltd
 	CompanyName *string `json:"CompanyName,omitempty" xml:"CompanyName,omitempty"`
-	// 资质创建时间。
+	// The time when the qualification was created. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2025-02-20 11:59:30
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// 资质ID。
+	// The qualification ID.
 	//
 	// example:
 	//
 	// 10000****
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// 法人姓名。
+	// The name of the legal representative.
 	//
 	// example:
 	//
-	// 李华
+	// Li Hua
 	LegalPersonName *string `json:"LegalPersonName,omitempty" xml:"LegalPersonName,omitempty"`
-	// 资质名称。
+	// The qualification name.
 	//
 	// example:
 	//
-	// 阿里云云通信有限公司李华
+	// Alibaba Cloud Communication Co., Ltd. Li Hua
 	QualificationGroupName *string `json:"QualificationGroupName,omitempty" xml:"QualificationGroupName,omitempty"`
-	// 审核状态。取值：
+	// The review status. Valid values:
 	//
-	// - INIT：审核中。
+	// - INIT: Under review.
 	//
-	// - NOT_PASS：审核不通过。
+	// - NOT_PASS: Review failed.
 	//
-	// - PASS：审核通过。
+	// - PASS: Review passed.
 	//
-	// - NOT_FINISH：资料待补充。
+	// - NOT_FINISH: Information to be supplemented.
 	//
-	// - CANCEL：已撤回。
+	// - CANCEL: Withdrawn.
 	//
 	// example:
 	//
 	// INIT
 	StateName *string `json:"StateName,omitempty" xml:"StateName,omitempty"`
-	// 资质申请用途，取值：
+	// The purpose of the qualification application. Valid values:
 	//
-	// - **true**：自用。
+	// - **true**: Self-use.
 	//
-	// - **false**：他用。
+	// - **false**: Use by others.
 	//
 	// example:
 	//
 	// true
 	UseBySelf *string `json:"UseBySelf,omitempty" xml:"UseBySelf,omitempty"`
-	// 审核工单ID。
+	// The review ticket ID.
 	//
 	// example:
 	//

@@ -20,19 +20,19 @@ type iAddShortUrlResponseBody interface {
 }
 
 type AddShortUrlResponseBody struct {
-	// The status code of the request.
+	// The request status code.
 	//
-	// - A value of `OK` indicates that the request was successful.
+	// - OK indicates that the request was successful.
 	//
-	// - For other error codes, see [Error Code List](https://help.aliyun.com/document_detail/101346.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The details of the short URL.
+	// The short URL details.
 	Data *AddShortUrlResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message that describes the status.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -100,21 +100,21 @@ func (s *AddShortUrlResponseBody) Validate() error {
 }
 
 type AddShortUrlResponseBodyData struct {
-	// The expiration time of the short URL.
+	// The expiration time of the short URL service. Format: YYYY-MM-DD HH:mm:ss.
 	//
-	// > The value of **ExpireDate*	- is always on the hour.
+	// > The value of **ExpireDate*	- is a time frame.
 	//
 	// example:
 	//
 	// 2021-09-19 00:00:00
 	ExpireDate *string `json:"ExpireDate,omitempty" xml:"ExpireDate,omitempty"`
-	// The generated short URL.
+	// The generated short URL service address.
 	//
 	// example:
 	//
 	// http://****.cn/6y8uy7
 	ShortUrl *string `json:"ShortUrl,omitempty" xml:"ShortUrl,omitempty"`
-	// The source URL that was shortened.
+	// The original URL.
 	//
 	// example:
 	//

@@ -26,11 +26,11 @@ type iQuerySmsSignResponseBody interface {
 }
 
 type QuerySmsSignResponseBody struct {
-	// The status code of the request.
+	// The request status code.
 	//
-	// - `OK` indicates that the request was successful.
+	// 	- A value of OK indicates that the request is successful.
 	//
-	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+	// 	- For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
@@ -48,15 +48,15 @@ type QuerySmsSignResponseBody struct {
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The review reason.
+	// The review remarks.
 	//
-	// - If the review status is **Approved*	- or **Pending Review**, this parameter is empty.
+	// - If the review status is **Approved*	- or **Under review**, the Reason parameter displays "No review remarks".
 	//
-	// - If the review status is **Rejected**, this parameter provides the reason for the rejection.
+	// - If the review status is **Rejected**, the Reason parameter displays the specific reason for the rejection.
 	//
 	// example:
 	//
-	// 文件不能证明信息真实性，请重新上传
+	// The file cannot prove the authenticity of the information. Upload it again
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The request ID.
 	//
@@ -68,15 +68,15 @@ type QuerySmsSignResponseBody struct {
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// The review status of the SMS signature. Valid values:
+	// The review status of the signature. Valid values:
 	//
-	// - **0**: Pending Review.
+	// - **0**: Under review.
 	//
 	// - **1**: Approved.
 	//
-	// - **2**: Rejected. For details, see the `Reason` parameter.
+	// - **2**: Rejected. Check the Reason response parameter for the reason.
 	//
 	// - **10**: Canceled.
 	//

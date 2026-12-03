@@ -20,17 +20,17 @@ type iQuerySendStatisticsResponseBody interface {
 }
 
 type QuerySendStatisticsResponseBody struct {
-	// The response code. Valid values:
+	// The request status code. Valid values:
 	//
-	// - OK: The request was successful.
+	// - OK: The request is successful.
 	//
-	// - For other values, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+	// - Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
+	// The returned data.
 	Data *QuerySendStatisticsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The description of the status code.
 	//
@@ -100,9 +100,9 @@ func (s *QuerySendStatisticsResponseBody) Validate() error {
 }
 
 type QuerySendStatisticsResponseBodyData struct {
-	// A list of delivery statistics.
+	// The list of returned data.
 	TargetList []*QuerySendStatisticsResponseBodyDataTargetList `json:"TargetList,omitempty" xml:"TargetList,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -150,31 +150,31 @@ func (s *QuerySendStatisticsResponseBodyData) Validate() error {
 }
 
 type QuerySendStatisticsResponseBodyDataTargetList struct {
-	// The number of messages with no delivery receipts.
+	// The number of messages for which no receipts are received.
 	//
 	// example:
 	//
 	// 1
 	NoRespondedCount *int64 `json:"NoRespondedCount,omitempty" xml:"NoRespondedCount,omitempty"`
-	// The number of messages with failed delivery receipts.
+	// The number of messages for which failed receipts are received.
 	//
 	// example:
 	//
 	// 2
 	RespondedFailCount *int64 `json:"RespondedFailCount,omitempty" xml:"RespondedFailCount,omitempty"`
-	// The number of messages with successful delivery receipts.
+	// The number of messages for which successful receipts are received.
 	//
 	// example:
 	//
 	// 17
 	RespondedSuccessCount *int64 `json:"RespondedSuccessCount,omitempty" xml:"RespondedSuccessCount,omitempty"`
-	// The date the messages were sent. Format: yyyyMMdd.
+	// The SMS sending date. Format: yyyyMMdd.
 	//
 	// example:
 	//
 	// 20201010
 	SendDate *string `json:"SendDate,omitempty" xml:"SendDate,omitempty"`
-	// The number of successfully sent messages (billable message count).
+	// The number of successfully sent messages (billable messages).
 	//
 	// example:
 	//

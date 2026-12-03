@@ -22,7 +22,7 @@ type iQueryShortUrlResponseBody interface {
 type QueryShortUrlResponseBody struct {
 	// The request status code.
 	//
-	// - A successful request returns `OK`.
+	// - OK indicates that the request was successful.
 	//
 	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
@@ -30,7 +30,7 @@ type QueryShortUrlResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The details of the short link.
+	// The details of the short URL.
 	Data *QueryShortUrlResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The description of the status code.
 	//
@@ -100,57 +100,57 @@ func (s *QueryShortUrlResponseBody) Validate() error {
 }
 
 type QueryShortUrlResponseBodyData struct {
-	// The creation date and time of the short link.
+	// The time when the short URL was created in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2019-01-08 16:44:13
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The expiration date and time of the short link.
+	// The expiration time of the short URL in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2019-01-22 11:21:11
 	ExpireDate *string `json:"ExpireDate,omitempty" xml:"ExpireDate,omitempty"`
-	// The page view (PV) count for the short link.
+	// The page view (PV) data of the short URL.
 	//
 	// example:
 	//
 	// 300
 	PageViewCount *string `json:"PageViewCount,omitempty" xml:"PageViewCount,omitempty"`
-	// The generated short link.
+	// The short URL.
 	//
 	// example:
 	//
 	// http://****.cn/6y8uy7
 	ShortUrl *string `json:"ShortUrl,omitempty" xml:"ShortUrl,omitempty"`
-	// The name of the service that generated the short link.
+	// The service name of the short URL.
 	//
 	// example:
 	//
-	// 阿里短链测试
+	// Alibaba short URL test
 	ShortUrlName *string `json:"ShortUrlName,omitempty" xml:"ShortUrlName,omitempty"`
-	// The short link status. Valid values:
+	// The status of the short URL. Valid values:
 	//
-	// - **expired**: The short link has expired.
+	// - **expired**: Expired.
 	//
-	// - **effective**: The short link is active.
+	// - **effective**: Active.
 	//
-	// - **audit**: The short link is under review.
+	// - **audit**: Under review.
 	//
-	// - **reject**: The short link was rejected.
+	// - **reject**: Rejected.
 	//
 	// example:
 	//
 	// expired
 	ShortUrlStatus *string `json:"ShortUrlStatus,omitempty" xml:"ShortUrlStatus,omitempty"`
-	// The source URL.
+	// The original URL.
 	//
 	// example:
 	//
 	// https://www.****.com/product/sms
 	SourceUrl *string `json:"SourceUrl,omitempty" xml:"SourceUrl,omitempty"`
-	// The unique visitor (UV) count for the short link.
+	// The unique visitor (UV) data of the short URL.
 	//
 	// example:
 	//

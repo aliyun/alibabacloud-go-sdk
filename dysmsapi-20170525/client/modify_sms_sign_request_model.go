@@ -31,23 +31,23 @@ type ModifySmsSignRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The description of the SMS signature application. The description cannot exceed 200 characters in length.
 	//
-	// The description is used as a reference for signature review. A complete description helps reviewers understand your business scenario and improves review efficiency. Guidelines:
+	// This description provides reference information for the signature review. A comprehensive application description helps reviewers understand your business scenarios and improves review efficiency. Guidelines:
 	//
-	// - Provide the use case of a service that is already online.
+	// - You can provide the usage scenarios of your launched business.
 	//
-	// - Provide an SMS example from a real scenario to illustrate your business scenario.
+	// - You can provide SMS message examples in real scenarios to demonstrate your business scenarios.
 	//
-	// - Provide the values passed for variables, and describe the business scenario in detail and the reason for choosing the variable attributes.
+	// - You can provide the parameter values of variables to describe the business usage scenarios in detail and explain the reasons for choosing the variable attributes.
 	//
-	// - Provide the website URL of the actual service, a filed domain name, or an app store download link.
+	// - You can provide the website URL of your actual business, the filed domain name address, the download URL in the app marketplace, and more.
 	//
-	// - For logon scenarios, provide a test account and password.
+	// - For logon scenarios, you can provide a test account and password.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 当前的短信签名应用于双11大促推广营销
+	// The current SMS signature is used for Double 11 shopping festival promotion and marketing
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -55,29 +55,29 @@ type ModifySmsSignRequest struct {
 	//
 	// This parameter is required.
 	SignFileList []*ModifySmsSignRequestSignFileList `json:"SignFileList,omitempty" xml:"SignFileList,omitempty" type:"Repeated"`
-	// The signature name.
+	// The name of the signature.
 	//
-	// > You can modify a signature that has been approved, but you cannot change its name. The modified signature must be reviewed and approved before it can be used. The original signature cannot be used until the review is complete.
+	// > You can modify approved signatures, but you cannot modify the signature name. A modified signature must pass the review again before it can be used. Before the review of the modified signature is complete, the original signature cannot be used normally.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// The signature source. Valid values:
+	// The source of the signature. Valid values:
 	//
-	// - **0**: full name or abbreviation of an enterprise or public institution.
+	// - **0**: the full name or abbreviation of an enterprise or institution
 	//
-	// - **1**: full name or abbreviation of a website filed with the Ministry of Industry and Information Technology (MIIT).
+	// - **1**: the full name or abbreviation of a website that has an ICP filing from the MIIT
 	//
-	// - **2**: full name or abbreviation of an app.
+	// - **2**: the full name or abbreviation of an app
 	//
-	// - **3**: full name or abbreviation of an official account or mini program.
+	// - **3**: the full name or abbreviation of a WeChat official account or mini program
 	//
-	// - **4**: full name or abbreviation of a store on an e-commerce platform.
+	// - **4**: the full name or abbreviation of an e-commerce platform store name
 	//
-	// - **5**: full name or abbreviation of a trademark.
+	// - **5**: the full name or abbreviation of a trademark name
 	//
 	// This parameter is required.
 	//
@@ -85,11 +85,11 @@ type ModifySmsSignRequest struct {
 	//
 	// 1
 	SignSource *int32 `json:"SignSource,omitempty" xml:"SignSource,omitempty"`
-	// The signature type. Valid values:
+	// The type of the signature. Valid values:
 	//
-	// - **0**: verification code.
+	// - **0**: verification code
 	//
-	// - **1**: general.
+	// - **1**: general
 	//
 	// example:
 	//
@@ -191,9 +191,9 @@ func (s *ModifySmsSignRequest) Validate() error {
 }
 
 type ModifySmsSignRequestSignFileList struct {
-	// 签名的纸质证明文件经base64编码后的字符串。图片不超过2 MB。
+	// The string of character data obtained after Base64 encoding of the plaintext certificate file for the signature. The image size cannot exceed 2 MB.
 	//
-	// 个别场景下，申请签名需要上传证明文件。详细说明，请参见[短信签名规范](https://help.aliyun.com/document_detail/108076.html)。
+	// In some scenarios, you must upload a certificate file when you apply for a signature. For more information, see [SMS signature specifications](https://help.aliyun.com/document_detail/108076.html).
 	//
 	// This parameter is required.
 	//
@@ -201,11 +201,11 @@ type ModifySmsSignRequestSignFileList struct {
 	//
 	// R0lGODlhHAAmAKIHAKqqqsvLy0hISObm5vf394uLiwAA
 	FileContents *string `json:"FileContents,omitempty" xml:"FileContents,omitempty"`
-	// 签名的证明文件格式，支持上传多张图片。当前支持JPG、PNG、GIF或JPEG格式的图片。
+	// The format of the supporting documents for the signature. You can upload multiple images. Supported image formats include JPG, PNG, GIF, and JPEG.
 	//
-	// 个别场景下，申请签名需要上传证明文件。详细说明，请参见[短信签名规范](https://help.aliyun.com/document_detail/108076.html)。
+	// In some scenarios, you must upload supporting documents when applying for a signature. For more information, see [SMS signature specifications](https://help.aliyun.com/document_detail/108076.html).
 	//
-	// > 如果签名用途为他用或个人认证用户的自用签名来源为企事业单位名时，还需上传证明文件和委托授权书，详情请参见[证明文件](https://help.aliyun.com/document_detail/108076.html)和[授权委托书](https://help.aliyun.com/document_detail/56741.html)。
+	// > If the signature is intended for use by third parties, or if the source of a signature for personal use by an individually authenticated user is an enterprise or institution name, you must also upload supporting documents and a letter of authorization. For more information, see [Supporting documents](https://help.aliyun.com/document_detail/108076.html) and [Letter of authorization](https://help.aliyun.com/document_detail/56741.html).
 	//
 	// This parameter is required.
 	//

@@ -23,11 +23,11 @@ type QueryDigitalSignByNameRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The name of the digital SMS signature. The signature must belong to your Alibaba Cloud account.
+	// Required. The name of the signature. It must be a digital SMS signature that has been applied for under the current account.
 	//
 	// example:
 	//
-	// 阿里云数字商城
+	// Alibaba Cloud Digital Mall
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 

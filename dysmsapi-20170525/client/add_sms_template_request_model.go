@@ -27,57 +27,57 @@ type iAddSmsTemplateRequest interface {
 
 type AddSmsTemplateRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The description for the SMS template application. The length must not exceed 100 characters.
+	// The description of the SMS template application. The description can be up to 100 characters in length.
 	//
-	// This is reference information for template review. Providing a complete application description helps reviewers understand your business scenario and improves review efficiency. Guidelines:
+	// The description serves as reference information for template review. A complete description helps reviewers understand your business scenario and improves review efficiency. Guidelines:
 	//
-	// - You can provide the usage scenario of business that has been launched.
+	// - Provide the usage scenario of your launched business.
 	//
-	// - You can provide SMS examples for real scenarios to demonstrate your business scenario.
+	// - Provide real-scenario SMS examples that reflect your business scenario.
 	//
-	// - You can provide the variable parameter content, describing the business usage scenario in detail and the reason for choosing this variable attribute.
+	// - Provide the parameter values of variables and describe the business scenario and the reason for selecting the variable attributes in detail.
 	//
-	// - You can provide website links of actual business, registered domain addresses, app market download links, and so on.
+	// - Provide the website link, ICP-filed domain name, or app marketplace download link of your actual business.
 	//
-	// - For login scenarios, you can provide a test account and password.
+	// - For logon scenarios, provide a test account and password.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 申请验证码短信
+	// Apply for verification code SMS.
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The template content. The length must not exceed 500 characters.
+	// The template content. The content can be up to 500 characters in length.
 	//
-	// The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html); otherwise, the template review will fail. You can also view common template examples on the [Apply for template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using example templates can improve review efficiency and success rate. For variable specifications, see [TemplateContent parameter variable specifications](https://help.aliyun.com/document_detail/2806243.html).
+	// The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template will fail the review. You can also view common template examples on the [Apply for template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using example templates can improve the review efficiency and approval rate. For more information about variable specifications, see [TemplateContent parameter variable specifications](https://help.aliyun.com/document_detail/2806243.html).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 您正在申请手机注册，验证码为：${code}，5分钟内有效！
+	// You are applying for mobile registration. The verification code is ${code}, valid for 5 minutes.
 	TemplateContent *string `json:"TemplateContent,omitempty" xml:"TemplateContent,omitempty"`
-	// The template name. The length must not exceed 30 characters.
+	// The template name. The name can be up to 30 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 验证码
+	// Verification code.
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 	// The SMS type. Valid values:
 	//
-	// - **0**: verification code.
+	// - **0**: authenticate.
 	//
-	// - **1**: notification SMS.
+	// - **1**: SMS notification.
 	//
 	// - **2**: promotional SMS.
 	//
-	// - **3**: international/Hong Kong, Macao, and Taiwan messages.
+	// - **3**: international/Hong Kong, Macao, and Taiwan message.
 	//
-	// > Only enterprise-verified users can apply for promotional SMS and international/Hong Kong, Macao, and Taiwan messages. For details about the differences between individual and enterprise user privileges, see [Usage notes](https://help.aliyun.com/document_detail/55324.html).
+	// > Only users who verify your identity - Enterprise account can apply for promotional SMS messages and international/Hong Kong, Macao, and Taiwan messages. For details about the differences between individual and enterprise user privileges, see [Before you begin](https://help.aliyun.com/document_detail/55324.html).
 	//
 	// This parameter is required.
 	//

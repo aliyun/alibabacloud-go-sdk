@@ -18,11 +18,11 @@ type iQueryMobilesCardSupportShrinkRequest interface {
 }
 
 type QueryMobilesCardSupportShrinkRequest struct {
-	// The encryption method for the phone number. Valid values:
+	// The encryption method for phone numbers. Valid values:
 	//
 	// - SHA1: SHA1 encryption.
 	//
-	// - NORMAL: no encryption. The phone number is transmitted in plaintext.
+	// - NORMAL: No encryption. Phone numbers are transmitted in plaintext.
 	//
 	// if can be null:
 	// true
@@ -35,9 +35,9 @@ type QueryMobilesCardSupportShrinkRequest struct {
 	//
 	// This parameter is required.
 	MobilesShrink *string `json:"Mobiles,omitempty" xml:"Mobiles,omitempty"`
-	// The code of the card SMS template. To view the code, log on to the console and choose **Domestic Messages*	- > [Template Management](https://dysms.console.aliyun.com/domestic/text/template).
+	// The code of the card SMS template. You can view the code on the China Mainland Message > [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page in the console.
 	//
-	// >The template must be added and approved.
+	// >The template must be a card SMS template that has been added and approved.
 	//
 	// This parameter is required.
 	//

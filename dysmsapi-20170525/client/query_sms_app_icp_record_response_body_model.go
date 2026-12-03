@@ -24,23 +24,23 @@ type iQuerySmsAppIcpRecordResponseBody interface {
 }
 
 type QuerySmsAppIcpRecordResponseBody struct {
-	// The access denial details.
+	// The details of the access denial.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code of the request.
+	// The request status code.
 	//
-	// - OK indicates a successful request.
+	// - A value of OK indicates that the request is successful.
 	//
-	// - For other error codes, see the [error code list](https://help.aliyun.com/document_detail/101346.htm).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.htm).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// A list of APP-ICP record entity details.
+	// The list of app ICP filing entity details.
 	Data []*QuerySmsAppIcpRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The description of the status code.
 	//
@@ -54,11 +54,11 @@ type QuerySmsAppIcpRecordResponseBody struct {
 	//
 	// C9955E63-8BFF-101D-80A1-E6998DFEFF1A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the API call was successful. Valid values:
+	// Specifies whether the operation is successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The operation is successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The operation fails.
 	//
 	// example:
 	//
@@ -142,77 +142,77 @@ func (s *QuerySmsAppIcpRecordResponseBody) Validate() error {
 }
 
 type QuerySmsAppIcpRecordResponseBodyData struct {
-	// The approval date.
+	// The approval date in the YYYY-MM-DD format.
 	//
 	// example:
 	//
 	// 2020-01-01
 	AppApprovalDate *string `json:"AppApprovalDate,omitempty" xml:"AppApprovalDate,omitempty"`
-	// The icp filing/license number.
+	// The ICP filing number or license number.
 	//
 	// example:
 	//
 	// 123
 	AppIcpLicenseNumber *string `json:"AppIcpLicenseNumber,omitempty" xml:"AppIcpLicenseNumber,omitempty"`
-	// The ID of the APP-ICP record material.
+	// The app ICP filing material ID.
 	//
 	// example:
 	//
 	// 51
 	AppIcpRecordId *int64 `json:"AppIcpRecordId,omitempty" xml:"AppIcpRecordId,omitempty"`
-	// The OSS fileKey for the APP-ICP record screenshot.
+	// The file key of the app ICP filing screenshot returned by OSS.
 	//
 	// example:
 	//
 	// 10000025*****02/ac181696-****-49c6-90dc-50689267aa00_mhsjd8b8_17*****662348.jpeg
 	AppIcpRecordPic *string `json:"AppIcpRecordPic,omitempty" xml:"AppIcpRecordPic,omitempty"`
-	// The URL of the APP-ICP record screenshot.
+	// The URL of the app ICP filing screenshot.
 	//
 	// example:
 	//
 	// https://alicom-fc-media.oss-cn-zhangjiakou.aliyuncs.com/100000****50802/afde****-496d-46e4-899d-b43758****8_mhk9oz0p_176224****542.png?Expires=1762****6&OSSAccessKeyId=bypFN****73PsLI&Signature=BygI9X****h7%2FXmFIo****FB2c%3D
 	AppIcpRecordPicUrl *string `json:"AppIcpRecordPicUrl,omitempty" xml:"AppIcpRecordPicUrl,omitempty"`
-	// The hosting unit name.
+	// The name of the organizer.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	AppPrincipalUnitName *string `json:"AppPrincipalUnitName,omitempty" xml:"AppPrincipalUnitName,omitempty"`
-	// APP实际运行截图Osskey
+	// The OSS key of the app runtime screenshot.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value
 	AppRuntimePic *string `json:"AppRuntimePic,omitempty" xml:"AppRuntimePic,omitempty"`
-	// APP实际运行截图url地址
+	// The URL of the app runtime screenshot.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value
 	AppRuntimePicUrl *string `json:"AppRuntimePicUrl,omitempty" xml:"AppRuntimePicUrl,omitempty"`
 	// The app service name.
 	//
 	// example:
 	//
-	// 测试
+	// Test
 	AppServiceName *string `json:"AppServiceName,omitempty" xml:"AppServiceName,omitempty"`
-	// APP应用商店下载截图Osskey
+	// The OSS key of the app store download screenshot.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value
 	AppStoreDownloadPic *string `json:"AppStoreDownloadPic,omitempty" xml:"AppStoreDownloadPic,omitempty"`
-	// APP应用商店下载截图url地址
+	// The URL of the app store download screenshot.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value
 	AppStoreDownloadPicUrl *string `json:"AppStoreDownloadPicUrl,omitempty" xml:"AppStoreDownloadPicUrl,omitempty"`
-	// The app store link.
+	// The link to the app in the app store.
 	//
 	// example:
 	//
-	// https://apps.apple.com/cn/app/阿里云/id981011420
+	// https://apps.apple.com/cn/app/%E9%98%BF%E9%87%8C%E4%BA%91/id981011420
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
 }
 

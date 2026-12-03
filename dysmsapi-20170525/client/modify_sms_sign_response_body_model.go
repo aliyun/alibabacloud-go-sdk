@@ -20,33 +20,33 @@ type iModifySmsSignResponseBody interface {
 }
 
 type ModifySmsSignResponseBody struct {
-	// 请求状态码。
+	// The status code of the request.
 	//
-	// 	- 返回OK代表请求成功。
+	// 	- A value of OK indicates that the request is successful.
 	//
-	// 	- 其他错误码，请参见[API错误码](https://help.aliyun.com/document_detail/101346.html)。
+	// 	- For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 状态码的描述。
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// 请求ID。
+	// The ID of the request.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8DE990
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 签名名称。
+	// The name of the signature.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 

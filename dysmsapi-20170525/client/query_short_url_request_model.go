@@ -23,11 +23,9 @@ type QueryShortUrlRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The short link to query. Obtain this URL by calling the [AddShortUrl](https://help.aliyun.com/document_detail/186774.html) API.
+	// The short URL. You can call the [AddShortUrl](https://help.aliyun.com/document_detail/186774.html) operation to obtain the short URL.
 	//
-	// 	Notice:
-	//
-	// This API is not currently supported by Short Message Service.
+	// 	Notice: Short Message Service (SMS) does not support this operation.
 	//
 	// This parameter is required.
 	//

@@ -25,7 +25,7 @@ type GetSmsOcrOssInfoRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The OCR task type. Valid values:
 	//
-	// - ICP_DOMAIN: ICP filing screenshot for domain-type links.
+	// - ICP_DOMAIN: ICP filing screenshot for domain name type links.
 	//
 	// example:
 	//

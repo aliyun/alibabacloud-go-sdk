@@ -14,11 +14,13 @@ type iQueryRCSMobileCapableTaskResultRequest interface {
 }
 
 type QueryRCSMobileCapableTaskResultRequest struct {
+	// The task ID. It is returned when you call the [CreateRCSMobileCapableTask](~~CreateRCSMobileCapableTask~~) operation to create a task.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// RCS_MOBILE_123***123
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 }
 

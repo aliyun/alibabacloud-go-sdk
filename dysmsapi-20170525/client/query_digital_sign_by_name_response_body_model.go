@@ -24,99 +24,53 @@ type iQueryDigitalSignByNameResponseBody interface {
 }
 
 type QueryDigitalSignByNameResponseBody struct {
-	// Details of the access denial. This parameter is returned only if Resource Access Management (RAM) authentication fails.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	//
 	// example:
 	//
-	// 无
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code of the request. A value of `OK` indicates that the request was successful. Other values indicate error codes.
+	// The request status code. A value of OK indicates success, and other values indicate error codes.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// - `gmtModified`: The time when the signature was last modified.
+	// - gmtModified: The last modification time.
 	//
-	// - `creator`: The ID of the user who created the signature.
+	// - creator: The ID of the creator.
 	//
-	// - `signName`: The name of the digital SMS signature.
+	// - signName: The name of the SMS signature.
 	//
-	// - `qualificationId`: The ID of the qualification. You can create qualifications in the console or by calling an API operation.
+	// - qualificationId: The qualification ID, which is the ID of the qualification created by using the API operation or the console.
 	//
-	// - `signIndustry`: The industry type. Valid values: `0` (General) and `1` (E-commerce).
+	// - signIndustry: The industry type. Valid values: 0: General (GENERAL). 1: E-commerce and retail (ECOMMERCE).
 	//
-	// - `signVersion`: The version of the signature. This value is updated for each new version. The current version is 1.
+	// - signVersion: The signature version. The number is updated upon version iteration. The current value is 1.
 	//
-	// - `telecomRegisterStatus`: The filing status with China Telecom. Valid values: `0` (Filing Failed), `3` (Filing Successful), `-1` (Filing in Progress), and `-2` (Not Filed).
+	// - telecomRegisterStatus: The registration status with China Telecom. Valid values: 0: Registration failed. 3: Registration succeeded. -1: Registering. -2: Not registered.
 	//
-	// - `signCode`: The code of the digital SMS signature.
+	// - signCode: The code of the SMS signature.
 	//
-	// - `gmtCreate`: The time when the signature was created.
+	// - gmtCreate: The creation time.
 	//
-	// - `signId`: The ID of the signature. This is a unique identifier.
+	// - signId: The signature ID, which is the unique identifier of the signature in the system.
 	//
-	// - `mobileRegisterStatus`: The filing status with China Mobile.
+	// - mobileRegisterStatus: The registration status with China Mobile.
 	//
-	// - `SignSource`: The source of the signature. Valid values:
+	// - SignSource: The source of the signature. Valid values: 0: The full name or abbreviation of an enterprise or institution. 2: The full name or abbreviation of an app. 5: The full name or abbreviation of a trademark. 7: E-commerce or flagship store (this type can only be created by using the API operation).
 	//
-	// - `mobileAvailableStatus`: The availability status with China Mobile. Valid values: `0` (Unavailable) and `1` (Available). We recommend that you select an available signature when you create a template or send a digital SMS message.
+	// - mobileAvailableStatus: The availability on China Mobile. Valid values: 0: Unavailable. 1: Available. When creating a template or sending a digital SMS message, select an available signature whenever possible.
 	//
-	// - `unicomRegisterStatus`: The filing status with China Unicom. Valid values: `0` (Filing Failed), `3` (Filing Successful), `-1` (Filing in Progress), and `-2` (Not Filed).
+	// - unicomRegisterStatus: The registration status with China Unicom. Valid values: 0: Registration failed. 3: Registration succeeded. -1: Registering. -2: Not registered.
 	//
-	// - `unicomAvailableStatus`: The availability status with China Unicom. Valid values: `0` (Unavailable) and `1` (Available). We recommend that you select an available signature when you create a template or send a digital SMS message.
+	// - unicomAvailableStatus: The availability on China Unicom. Valid values: 0: Unavailable. 1: Available. When creating a template or sending a digital SMS message, select an available signature whenever possible.
 	//
-	// - `telecomAvailableStatus`: The availability status with China Telecom. Valid values: `0` (Unavailable) and `1` (Available). We recommend that you select an available signature when you create a template or send a digital SMS message.
+	// - telecomAvailableStatus: The availability on China Telecom. Valid values: 0: Unavailable. 1: Available. When creating a template or sending a digital SMS message, select an available signature whenever possible.
 	//
 	// example:
 	//
-	// "Data": {
-	//
-	//     "gmtModified": 1770005896000,
-	//
-	//     "creator": "UID:1498275912899720",
-	//
-	//     "signName": "驳回理由",
-	//
-	//     "qualificationId": 2757722,
-	//
-	//     "qualificationVersion": 1768974751432,
-	//
-	//     "signIndustry": 0,
-	//
-	//     "registerStatueReason": {},
-	//
-	//     "signVersion": 1,
-	//
-	//     "remark": "",
-	//
-	//     "telecomRegisterStatus": -1,
-	//
-	//     "signCode": "DIGSIGN_100000168688001_1769050485148_pYZu1",
-	//
-	//     "gmtCreate": 1769050485000,
-	//
-	//     "signId": 22784769,
-	//
-	//     "mobileRegisterStatus": -1,
-	//
-	//     "signSource": 0,
-	//
-	//     "mobileAvailableStatus": 0,
-	//
-	//     "attachmentList": [],
-	//
-	//     "unicomRegisterStatus": 3,
-	//
-	//     "unicomAvailableStatus": 1,
-	//
-	//     "signType": 1,
-	//
-	//     "telecomAvailableStatus": 0,
-	//
-	//     "extendMessage": "{}"
-	//
-	//   },
+	// {"gmtModified":1770005896000,"creator":"UID:1498275912899720","signName":"Rejection reason","qualificationId":2757722,"qualificationVersion":1768974751432,"signIndustry":0,"registerStatueReason":{},"signVersion":1,"remark":"","telecomRegisterStatus":-1,"signCode":"DIGSIGN_100000168688001_1769050485148_pYZu1","gmtCreate":1769050485000,"signId":22784769,"mobileRegisterStatus":-1,"signSource":0,"mobileAvailableStatus":0,"attachmentList":[],"unicomRegisterStatus":3,"unicomAvailableStatus":1,"signType":1,"telecomAvailableStatus":0,"extendMessage":"{}"}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The description of the status code.
 	//
@@ -124,13 +78,13 @@ type QueryDigitalSignByNameResponseBody struct {
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8DE990
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values: true: Successful. false: Failed.
 	//
 	// example:
 	//

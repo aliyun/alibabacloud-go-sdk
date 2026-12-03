@@ -9,10 +9,6 @@ type iUpgradeToRCSSignatureRequest interface {
 	dara.Model
 	String() string
 	GoString() string
-	SetBackgroundImage(v string) *UpgradeToRCSSignatureRequest
-	GetBackgroundImage() *string
-	SetBubbleColor(v string) *UpgradeToRCSSignatureRequest
-	GetBubbleColor() *string
 	SetCategory(v int64) *UpgradeToRCSSignatureRequest
 	GetCategory() *int64
 	SetDescription(v string) *UpgradeToRCSSignatureRequest
@@ -38,83 +34,75 @@ type iUpgradeToRCSSignatureRequest interface {
 }
 
 type UpgradeToRCSSignatureRequest struct {
-	// 背景图片ossKey
+	// The industry type number.
+	//
+	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
-	BackgroundImage *string `json:"BackgroundImage,omitempty" xml:"BackgroundImage,omitempty"`
-	// 气泡颜色
-	//
-	// example:
-	//
-	// 示例值示例值示例值
-	BubbleColor *string `json:"BubbleColor,omitempty" xml:"BubbleColor,omitempty"`
-	// 行业类型
-	//
-	// example:
-	//
-	// 97
+	// 1
 	Category *int64 `json:"Category,omitempty" xml:"Category,omitempty"`
-	// 描述信息
+	// The description. Must not contain double quotation marks, backslashes, or emoji.
+	//
+	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Aliyun official Chatbot
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// 纬度
+	// The latitude of the address location. Must be in numeric format with up to three decimal places.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// 30.000
 	Latitude *string `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
-	// logo图片ossKey
+	// The fileKey of the logo image. Obtain this value by uploading the image through the [GetOSSInfoForUploadFile](~~GetOSSInfoForUploadFile~~) operation. The logo image must not exceed 50 KB in size and must be 400 × 400 pixels.
 	//
-	// example:
-	//
-	// 示例值示例值
+	// This parameter is required.
 	Logo *string `json:"Logo,omitempty" xml:"Logo,omitempty"`
-	// 经度
+	// The longitude of the address location. Must be in numeric format with up to three decimal places.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// 120.000
 	Longitude *string `json:"Longitude,omitempty" xml:"Longitude,omitempty"`
-	// 办公地址
+	// The office address. Must not contain square brackets in Chinese or English.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// No.XX, XX Road, Xihu District, Hangzhou
 	OfficeAddress *string `json:"OfficeAddress,omitempty" xml:"OfficeAddress,omitempty"`
-	// 服务邮箱
+	// The service email address. Must not contain Chinese characters.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// service@example.com
 	ServiceEmail *string `json:"ServiceEmail,omitempty" xml:"ServiceEmail,omitempty"`
-	// 服务电话
+	// The service phone number. Must not contain Chinese characters.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// 400-800-****
 	ServicePhone *string `json:"ServicePhone,omitempty" xml:"ServicePhone,omitempty"`
-	// 服务条款URL
+	// The URL of the terms of service. Must start with `http://` or `https://`.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// https://www.example.com/terms
 	ServiceTerms *string `json:"ServiceTerms,omitempty" xml:"ServiceTerms,omitempty"`
-	// 服务官网URL
+	// The URL of the service website. Must start with `http://` or `https://`.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// https://www.example.com
 	ServiceWebsite *string `json:"ServiceWebsite,omitempty" xml:"ServiceWebsite,omitempty"`
-	// 签名名称
+	// The signature name. Must be an existing, available SMS signature.
+	//
+	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Alibaba Cloud
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 
@@ -124,14 +112,6 @@ func (s UpgradeToRCSSignatureRequest) String() string {
 
 func (s UpgradeToRCSSignatureRequest) GoString() string {
 	return s.String()
-}
-
-func (s *UpgradeToRCSSignatureRequest) GetBackgroundImage() *string {
-	return s.BackgroundImage
-}
-
-func (s *UpgradeToRCSSignatureRequest) GetBubbleColor() *string {
-	return s.BubbleColor
 }
 
 func (s *UpgradeToRCSSignatureRequest) GetCategory() *int64 {
@@ -176,16 +156,6 @@ func (s *UpgradeToRCSSignatureRequest) GetServiceWebsite() *string {
 
 func (s *UpgradeToRCSSignatureRequest) GetSignName() *string {
 	return s.SignName
-}
-
-func (s *UpgradeToRCSSignatureRequest) SetBackgroundImage(v string) *UpgradeToRCSSignatureRequest {
-	s.BackgroundImage = &v
-	return s
-}
-
-func (s *UpgradeToRCSSignatureRequest) SetBubbleColor(v string) *UpgradeToRCSSignatureRequest {
-	s.BubbleColor = &v
-	return s
 }
 
 func (s *UpgradeToRCSSignatureRequest) SetCategory(v int64) *UpgradeToRCSSignatureRequest {

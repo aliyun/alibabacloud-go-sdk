@@ -29,33 +29,33 @@ type iModifySmsTemplateRequest interface {
 
 type ModifySmsTemplateRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The description of the SMS template application. The description cannot exceed 100 characters in length.
+	// The application description for the SMS template. The description can be up to 100 characters in length.
 	//
-	// This information helps reviewers understand your business scenarios and improves review efficiency. Guidelines:
+	// This is reference information for template review. A complete application description helps reviewers understand your business scenarios and improves review efficiency. Guidelines:
 	//
-	// - Provide the use case of your live business.
+	// - You can provide the usage scenarios of your launched business.
 	//
-	// - Provide SMS examples for real scenarios to reflect your business scenarios.
+	// - You can provide SMS examples in real scenarios to reflect your business scenarios.
 	//
-	// - Provide variable values and describe in detail the business use case and the reason for choosing the variable attributes.
+	// - You can provide the parameter passing content of variables to describe the business usage scenarios in detail and explain the reasons for choosing the variable attributes.
 	//
-	// - Provide the website URL, registered domain name, or application marketplace download link of the actual business.
+	// - You can provide website links, ICP-filed domain names, or app store download links for your actual business.
 	//
-	// - For logon scenarios, provide the test account and password.
+	// - For logon scenarios, you can provide a test account and password.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 手机注册登录
+	// Mobile phone registration and logon
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The code of the SMS template that failed the review.
 	//
-	// - Call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) operation to obtain the code of the SMS template that failed the review.
+	// - Call the [QuerySmsTemplateList](https://help.aliyun.com/document_detail/419288.html) API operation to obtain the code of the SMS template that failed the review.
 	//
-	// - View the code of the SMS template that failed the review on the [Templates](https://dysms.console.aliyun.com/domestic/text/template) page.
+	// - View the code of the SMS template that failed the review on the [Template Management](https://dysms.console.aliyun.com/domestic/text/template) page.
 	//
 	// This parameter is required.
 	//
@@ -63,15 +63,15 @@ type ModifySmsTemplateRequest struct {
 	//
 	// SMS_15255****
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The template content. The content cannot exceed 500 characters in length.
+	// The template content. The content can be up to 500 characters in length.
 	//
-	// The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template fails the review. You can view common template examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using sample templates can improve review efficiency and success rate. For variable specifications, see [TemplateContent variable specifications](https://help.aliyun.com/document_detail/2806243.html).
+	// The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template fails the review. You can also view common template examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using example templates can improve review efficiency and success rate. For variable specifications, see [Variable specifications for the TemplateContent parameter](https://help.aliyun.com/document_detail/2806243.html).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 您正在申请手机注册，验证码为：${code}，5分钟内有效！
+	// You are applying for mobile phone registration. The verification code is: ${code}. It is valid for 5 minutes!
 	TemplateContent *string `json:"TemplateContent,omitempty" xml:"TemplateContent,omitempty"`
 	// The template name. The name must be 1 to 30 characters in length.
 	//
@@ -79,17 +79,17 @@ type ModifySmsTemplateRequest struct {
 	//
 	// example:
 	//
-	// 验证码模板
+	// Verification code template
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 	// The SMS type. Valid values:
 	//
-	// - **0**: verification code.
+	// - **0**: Verification code.
 	//
 	// - **1**: SMS notification.
 	//
-	// - **2**: promotional message.
+	// - **2**: Promotional SMS.
 	//
-	// - **3**: international or Hong Kong, Macao, and Taiwan message.
+	// - **3**: International, Hong Kong, Macao, and Taiwan messages.
 	//
 	// This parameter is required.
 	//

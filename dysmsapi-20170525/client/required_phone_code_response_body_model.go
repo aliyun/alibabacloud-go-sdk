@@ -28,7 +28,7 @@ type RequiredPhoneCodeResponseBody struct {
 	//
 	// example:
 	//
-	// 无
+	// N/A.
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The request status code.
 	//
@@ -40,7 +40,7 @@ type RequiredPhoneCodeResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// This field is not returned and can be ignored.
+	// No data is returned. You can ignore this parameter.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type RequiredPhoneCodeResponseBody struct {
 	//
 	// 90E63D28-E31D-1EB2-8939-A9486641****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation call is successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The call is successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The call fails.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

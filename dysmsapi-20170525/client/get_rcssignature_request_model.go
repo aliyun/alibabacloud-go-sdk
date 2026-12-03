@@ -14,11 +14,11 @@ type iGetRCSSignatureRequest interface {
 }
 
 type GetRCSSignatureRequest struct {
-	// 签名名称
+	// The name of the 5G message signature.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Chinese name example
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 

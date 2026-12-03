@@ -24,23 +24,55 @@ type iQueryRCSMobileCapableResponseBody interface {
 }
 
 type QueryRCSMobileCapableResponseBody struct {
+	// The detailed information returned when access is denied.
+	//
+	// example:
+	//
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The status code of the request. A value of OK indicates that the request is successful.
+	//
 	// example:
 	//
-	// 示例值示例值
-	Code *string                `json:"Code,omitempty" xml:"Code,omitempty"`
+	// OK
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned data. For more information, see the Data response data structure section below.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "Supported": ["18868100001", "18868100002"],
+	//
+	//     "NotSupported": ["18868100003"],
+	//
+	//     "Unknown": ["18868100004"],
+	//
+	//     "Invalid": ["188681000"]
+	//
+	//   }
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
+	// The description of the status code.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// A90E4451-FED7-49D2-87C8-00700A8C4D0D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the call is successful.
+	//
+	// - **true**: The call is successful.
+	//
+	// - **false**: The call fails.
+	//
 	// example:
 	//
-	// false
+	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

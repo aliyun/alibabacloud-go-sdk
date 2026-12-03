@@ -24,41 +24,41 @@ type iGetSmsOcrOssInfoResponseBody interface {
 }
 
 type GetSmsOcrOssInfoResponseBody struct {
-	// 访问被拒绝详细信息，只有 RAM 校验失败才会返回此字段。
+	// The access denial details. This field is returned only when the RAM authentication fails.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// 请求状态码。
+	// The request status code.
 	//
-	// - 返回 OK 代表请求成功。
+	// - OK indicates that the request was successful.
 	//
-	// - 其他错误码，请参见 [API 错误码](https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes)。
+	// - For other error codes, see [API error codes](https://www.alibabacloud.com/help/en/sms/developer-reference/api-error-codes).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 状态码的描述。
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// OSS配置信息。
+	// The OSS configuration information.
 	Model *GetSmsOcrOssInfoResponseBodyModel `json:"Model,omitempty" xml:"Model,omitempty" type:"Struct"`
-	// 本次调用请求的 ID，是由阿里云为该请求生成的唯一标识符，可用于排查和定位问题。
+	// The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// 25D5AFDE-xxxx-132E-8909-1FDC071DA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 调用接口是否成功。取值：
+	// Indicates whether the API call was successful. Valid values:
 	//
-	// - true：调用成功。
+	// - true: The call was successful.
 	//
-	// - false：调用失败。
+	// - false: The call failed.
 	//
 	// example:
 	//
@@ -138,43 +138,43 @@ func (s *GetSmsOcrOssInfoResponseBody) Validate() error {
 }
 
 type GetSmsOcrOssInfoResponseBodyModel struct {
-	// 签名使用的 AccessKey ID。
+	// The AccessKey ID used for signing.
 	//
 	// example:
 	//
 	// bypFNbG******
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
-	// bucket名称。
+	// The bucket name.
 	//
 	// example:
 	//
-	// 示例值
+	// Example value.
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// 过期时间戳，单位：秒。
+	// The expiration timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1741521339
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// Host 地址。
+	// The host address.
 	//
 	// example:
 	//
 	// http://***.oss-cn-zhangjiakou.aliyuncs.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// 签名策略。
+	// The signature policy.
 	//
 	// example:
 	//
 	// eyJleHBpcmF0aW9uIjoiMjAyNS0wMy0wOVQxMTo1NTozOS4wMDFaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF0seyJidWNrZXQiOiJhbGljb20tZmMtbWVkaWEifSxbImVxIiwiJGtleSIsIjEwMDAwMDM1ODA4MjA2M1wv********
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// 根据 AccessKey Secret 和 Policy 计算出的签名信息。调用 OSS API 时，OSS 验证该签名信息，从而确认请求的合法性。
+	// The signature information calculated based on the AccessKey Secret and Policy. When you call an OSS API operation, OSS verifies this signature to confirm the validity of the request.
 	//
 	// example:
 	//
 	// QvNTGC9DSLTeByP+ZWW******
 	Signature *string `json:"Signature,omitempty" xml:"Signature,omitempty"`
-	// 策略路径。
+	// The policy path.
 	//
 	// example:
 	//

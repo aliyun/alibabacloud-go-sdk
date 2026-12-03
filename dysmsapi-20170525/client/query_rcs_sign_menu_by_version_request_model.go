@@ -16,17 +16,23 @@ type iQueryRcsSignMenuByVersionRequest interface {
 }
 
 type QueryRcsSignMenuByVersionRequest struct {
+	// The menu version.
+	//
+	// > You can only query the most recently submitted version, as well as versions that are partially or fully effective.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// RCS_MENU_123410123
 	RcsMenuVersion *string `json:"RcsMenuVersion,omitempty" xml:"RcsMenuVersion,omitempty"`
+	// The name of the text message signature.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Alibaba Cloud
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 

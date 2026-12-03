@@ -35,7 +35,7 @@ type TagResourcesRequest struct {
 	//
 	// dysms
 	ProdCode *string `json:"ProdCode,omitempty" xml:"ProdCode,omitempty"`
-	// The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Endpoints](https://help.aliyun.com/document_detail/419270.html).
+	// The region ID. Default value: **cn-hangzhou**. For more region IDs, see [Service registration](https://help.aliyun.com/document_detail/419270.html).
 	//
 	// This parameter is required.
 	//
@@ -43,7 +43,7 @@ type TagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The SMS template codes. The number of codes cannot exceed 20.
+	// The SMS template code. You can specify up to 20 template codes.
 	//
 	// example:
 	//

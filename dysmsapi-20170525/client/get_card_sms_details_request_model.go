@@ -32,32 +32,32 @@ type iGetCardSmsDetailsRequest interface {
 }
 
 type GetCardSmsDetailsRequest struct {
-	// The card SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizCardId field from the response.
+	// The card SMS sending ID. You can obtain the value of the BizCardId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
 	//
 	// example:
 	//
 	// 123456^0
 	BizCardId *string `json:"BizCardId,omitempty" xml:"BizCardId,omitempty"`
-	// The digital SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizDigitalId field from the response.
+	// The digital SMS sending ID. You can obtain the value of the BizDigitalId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
 	//
 	// example:
 	//
 	// 12346^0
 	BizDigitId *string `json:"BizDigitId,omitempty" xml:"BizDigitId,omitempty"`
-	// The text SMS sending ID. When you send a card SMS by calling the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation, obtain the BizSmsId field from the response.
+	// The text SMS sending ID. You can obtain the value of the BizSmsId field from the response when you call the [SendCardSms](https://help.aliyun.com/document_detail/434120.html) or [SendBatchCardSms](https://help.aliyun.com/document_detail/434119.html) operation to send card SMS messages.
 	//
 	// example:
 	//
 	// 1234576^0
 	BizSmsId *string `json:"BizSmsId,omitempty" xml:"BizSmsId,omitempty"`
-	// The current page number when you paginate sending records.
+	// The current page number when viewing sending records by page.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int64 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	OwnerId     *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of card SMS records to display on each page when you paginate sending records.
+	// The number of card SMS records to display per page when viewing sending records by page.
 	//
 	// Valid values: 1 to 50.
 	//
@@ -65,7 +65,7 @@ type GetCardSmsDetailsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The domestic mobile phone number that received the SMS. Format: an 11-digit mobile phone number. For example, 1390000****.
+	// The China-based mobile phone number that received the SMS message. Format: an 11-digit phone number, such as 1390000\*\*\*\*.
 	//
 	// This parameter is required.
 	//
@@ -75,9 +75,9 @@ type GetCardSmsDetailsRequest struct {
 	PhoneNumber          *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The card SMS sending date. Records from the last 30 days can be queried.
+	// The date on which the card SMS message was sent. You can query records from the last 30 days.
 	//
-	// Format: yyyyMMdd. For example, 20240112.
+	// Format: yyyyMMdd. Example: 20240112.
 	//
 	// This parameter is required.
 	//

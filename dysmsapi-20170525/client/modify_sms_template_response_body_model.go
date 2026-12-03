@@ -20,29 +20,29 @@ type iModifySmsTemplateResponseBody interface {
 }
 
 type ModifySmsTemplateResponseBody struct {
-	// 请求状态码。
+	// The request status code.
 	//
-	// - 返回OK代表请求成功。
+	// - A return value of OK indicates that the request is successful.
 	//
-	// - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 状态码的描述。
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8DE990
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 已修改的模板Code。
+	// The code of the modified template.
 	//
 	// example:
 	//

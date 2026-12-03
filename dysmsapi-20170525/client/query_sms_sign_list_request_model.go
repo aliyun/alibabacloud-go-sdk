@@ -23,13 +23,13 @@ type iQuerySmsSignListRequest interface {
 
 type QuerySmsSignListRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Default value: **1**.
+	// The current page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The number of signatures to return on each page. Default value: **10**. Valid values: **1 to 50**.
+	// The number of signatures displayed per page. Default value: **10**. Valid values: **1 to 50**.
 	//
 	// example:
 	//

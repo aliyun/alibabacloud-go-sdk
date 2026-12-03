@@ -20,39 +20,37 @@ type iCreateCardSmsTemplateRequest interface {
 }
 
 type CreateCardSmsTemplateRequest struct {
-	// The vendors to which the template will be submitted. Valid values:
+	// The manufacturers to which the template is submitted. Valid values:
 	//
-	// - **HuaWei**: Huawei
+	// - **HuaWei**: Huawei.
 	//
-	// - **XiaoMi**: Xiaomi
+	// - **XiaoMi**: Xiaomi.
 	//
-	// - **OPPO**: OPPO
+	// - **OPPO**: OPPO.
 	//
-	// - **VIVO**: VIVO
+	// - **VIVO**: VIVO.
 	//
-	// - **MEIZU**: MEIZU
+	// - **MEIZU**: Meizu.
 	//
-	// - **HONOR**: HONOR
+	// - **HONOR**: Honor.
 	//
-	// > If you do not specify this parameter, the system automatically submits the template to all supported mobile phone vendors.
+	// > If this parameter is not specified, the system automatically matches the mobile phone manufacturers that support the template.
 	//
 	// example:
 	//
 	// ["HuaWei","XiaoMi"]
 	Factorys *string `json:"Factorys,omitempty" xml:"Factorys,omitempty"`
-	// A description of the template.
+	// The description of the uploaded template.
 	//
 	// example:
 	//
-	// 图文类模板
+	// Image-text template.
 	Memo *string `json:"Memo,omitempty" xml:"Memo,omitempty"`
 	// The content of the card SMS template.
 	//
-	// > - For more information about the `Template`, `ExtendInfo`, `TemplateContent`, `TmpCard`, and `Action` fields, see [Card SMS template parameters](https://help.aliyun.com/document_detail/434929.html).
+	// > - For descriptions of fields such as Template, ExtendInfo, TemplateContent, TmpCard, and Action, see [Card SMS template parameter field descriptions](https://help.aliyun.com/document_detail/434929.html).
 	//
-	// >
-	//
-	// > - The content structure varies based on the type of card SMS template. For more information, see [Card SMS template examples](https://help.aliyun.com/document_detail/435361.html).
+	// > - The content structure varies depending on the type of card SMS template. For more information, see [Card SMS template examples](https://help.aliyun.com/document_detail/435361.html).
 	//
 	// This parameter is required.
 	//
@@ -62,7 +60,7 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	//        "extendInfo":{
 	//
-	//               "scene":"HMOVM图文",
+	//               "scene":"HMOVM image-text",
 	//
 	//               "purpose":"2",
 	//
@@ -96,7 +94,7 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	//                                                  "target":"https://s.tb.cn/c.KxzZ",
 	//
-	//                                                  "merchantName":"测试-图文模板",
+	//                                                  "merchantName":"Test-Image-text template",
 	//
 	//                                                  "packageName":[
 	//
@@ -114,7 +112,7 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	//                                           "type":"TEXT",
 	//
-	//                                           "content":"测试- BENZ AMG 2020 试驾邀请",
+	//                                           "content":"Test- BENZ AMG 2020 Test Drive Invitation",
 	//
 	//                                           "isTextTitle":true,
 	//
@@ -126,7 +124,7 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	//                                           "type":"TEXT",
 	//
-	//                                           "content":"测试-梅赛德斯-奔驰，创新激情永不灭。作为汽车 XXXX",
+	//                                           "content":"Test-Mercedes-Benz, innovation and passion never die. As an automobile XXXX",
 	//
 	//                                           "isTextTitle":false,
 	//
@@ -138,7 +136,7 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	//                                           "type":"BUTTON",
 	//
-	//                                           "content":"预约试驾",
+	//                                           "content":"Book a test drive",
 	//
 	//                                           "actionType":"OPEN_BROWSER",
 	//
@@ -146,7 +144,7 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	//                                                  "target":"https://www.mercedes-benz.com.cn",
 	//
-	//                                                  "merchantName":"测试-正在跳转梅赛德斯-奔驰"
+	//                                                  "merchantName":"Test-Redirecting to Mercedes-Benz"
 	//
 	// },
 	//
@@ -158,11 +156,11 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	//        },
 	//
-	//        "cardSignName":"阿里云",
+	//        "cardSignName":"Alibaba Cloud",
 	//
 	//        "cardType":5,
 	//
-	//        "companyName": "投放企业名称"
+	//        "companyName": "Company name"
 	//
 	// }
 	Template map[string]interface{} `json:"Template,omitempty" xml:"Template,omitempty"`
@@ -172,7 +170,7 @@ type CreateCardSmsTemplateRequest struct {
 	//
 	// example:
 	//
-	// 阿里云图文类模板
+	// Alibaba Cloud image-text template.
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 }
 

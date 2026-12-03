@@ -20,29 +20,29 @@ type iGetCardSmsLinkResponseBody interface {
 }
 
 type GetCardSmsLinkResponseBody struct {
-	// 请求状态码。取值：
+	// The request status code. Valid values:
 	//
-	// - OK：代表请求成功。
+	// - OK: The request is successful.
 	//
-	// - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 返回数据。
+	// The returned data.
 	Data *GetCardSmsLinkResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//
 	// CC89A90C-978F-46AC-B80D-54738371E7CA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 接口调用是否成功。取值：
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**：调用成功。
+	// - **true**: The call is successful.
 	//
-	// - **false**：调用失败。
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -104,39 +104,39 @@ func (s *GetCardSmsLinkResponseBody) Validate() error {
 }
 
 type GetCardSmsLinkResponseBodyData struct {
-	// 支持卡片短信的手机号码。
+	// The mobile phone numbers that support card messages.
 	//
 	// example:
 	//
-	// [\\"1390000****\\",\\"1370000****\\"]
+	// [\"1390000****\",\"1370000****\"]
 	CardPhoneNumbers *string `json:"CardPhoneNumbers,omitempty" xml:"CardPhoneNumbers,omitempty"`
-	// 用于申请卡片短信短链的短信签名，在发送时签名、接收号码、卡片短信短链要一一对应。
+	// The text message signatures used to apply for the short links of the card messages. When sending messages, the signature, recipient mobile phone number, and short link must correspond to each other one by one.
 	//
 	// example:
 	//
-	// ["阿里云","阿里云2"]
+	// ["Alibaba Cloud","Alibaba Cloud 2"]
 	CardSignNames *string `json:"CardSignNames,omitempty" xml:"CardSignNames,omitempty"`
-	// 卡片短信短链。
+	// The short links for the card messages.
 	//
 	// example:
 	//
-	// [\\"mw2m.cn/LAaGGa\\",\\"mw2m.cn/LAAaes\\"]
+	// [\"mw2m.cn/LAaGGa\",\"mw2m.cn/LAAaes\"]
 	CardSmsLinks *string `json:"CardSmsLinks,omitempty" xml:"CardSmsLinks,omitempty"`
-	// 卡片短信模板审核状态。取值：
+	// The review status of the card message template. Valid values:
 	//
-	// - **0**：审核中。
+	// - **0**: Under review.
 	//
-	// - **1**：审核通过。
+	// - **1**: Approved.
 	//
-	// - **2**：审核不通过。
+	// - **2**: Rejected.
 	//
-	// > 未审核通过的短信走回落流程。
+	// > Messages that are not approved fall back to standard text messages.
 	//
 	// example:
 	//
 	// 0
 	CardTmpState *int32 `json:"CardTmpState,omitempty" xml:"CardTmpState,omitempty"`
-	// 不支持卡片短信的手机号。
+	// The mobile phone numbers that do not support card messages.
 	//
 	// example:
 	//

@@ -20,29 +20,29 @@ type iGetMediaResourceIdResponseBody interface {
 }
 
 type GetMediaResourceIdResponseBody struct {
-	// 请求状态码。
+	// The request status code.
 	//
-	// - 返回OK代表请求成功。
+	// - OK indicates that the request was successful.
 	//
-	// - 其他错误码，请参见[错误码列表](https://help.aliyun.com/document_detail/101346.html)。
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// 返回数据。
+	// The returned data.
 	Data *GetMediaResourceIdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//
 	// F07CF237-F6E3-5F77-B91B-F9B7C5DE84AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 调用接口是否成功。取值：
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**：调用成功。
+	// - **true**: The call was successful.
 	//
-	// - **false**：调用失败。
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ func (s *GetMediaResourceIdResponseBody) Validate() error {
 }
 
 type GetMediaResourceIdResponseBodyData struct {
-	// 资源下载地址。
+	// The resource download URL.
 	//
 	// example:
 	//
 	// http://test-example.com/download.jpg
 	ResUrlDownload *string `json:"ResUrlDownload,omitempty" xml:"ResUrlDownload,omitempty"`
-	// 资源ID。
+	// The resource ID.
 	//
 	// example:
 	//

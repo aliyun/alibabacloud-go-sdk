@@ -24,13 +24,13 @@ type CreateCardSmsTemplateResponseBody struct {
 	//
 	// - OK: The request was successful.
 	//
-	// - For a list of other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
+	// - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned by the operation.
+	// The response object.
 	Data *CreateCardSmsTemplateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -38,7 +38,7 @@ type CreateCardSmsTemplateResponseBody struct {
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8DE990
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
 	// - **true**: The call was successful.
 	//
@@ -104,9 +104,9 @@ func (s *CreateCardSmsTemplateResponseBody) Validate() error {
 }
 
 type CreateCardSmsTemplateResponseBodyData struct {
-	// The code for the card SMS template. You can view the **Template Code*	- on the **Card SMS*	- > [template management](https://dysms.console.aliyun.com/domestic/card) page in the console.
+	// The code of the card SMS template. You can view the **Template Code*	- on the [Template Management](https://dysms.console.aliyun.com/domestic/card) page in the **Card SMS*	- section of the console.
 	//
-	// > The card SMS template must be approved before it can be used.
+	// > The template must be added and approved.
 	//
 	// example:
 	//

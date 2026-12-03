@@ -24,20 +24,38 @@ type iGetRCSSignatureResponseBody interface {
 }
 
 type GetRCSSignatureResponseBody struct {
+	// The details returned when access is denied.
+	//
+	// example:
+	//
+	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The request status code. OK indicates that the request was successful.
+	//
 	// example:
 	//
-	// 示例值示例值
-	Code *string                          `json:"Code,omitempty" xml:"Code,omitempty"`
+	// OK
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned data.
 	Data *GetRCSSignatureResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The description of the status code.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// A90E4451-FED7-49D2-87C8-00700A8C4D0D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the call was successful. Valid values:
+	//
+	// - **true**: The call was successful.
+	//
+	// - **false**: The call failed.
+	//
 	// example:
 	//
 	// true
@@ -116,71 +134,89 @@ func (s *GetRCSSignatureResponseBody) Validate() error {
 }
 
 type GetRCSSignatureResponseBodyData struct {
+	// The industry type code.
+	//
 	// example:
 	//
-	// 示例值
-	BackgroundImage *string `json:"BackgroundImage,omitempty" xml:"BackgroundImage,omitempty"`
-	// example:
-	//
-	// 示例值
-	BubbleColor *string `json:"BubbleColor,omitempty" xml:"BubbleColor,omitempty"`
-	// example:
-	//
-	// 90
+	// 9
 	Category *int64 `json:"Category,omitempty" xml:"Category,omitempty"`
+	// The unique identifier of the Chatbot.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// RCS_CHATBOT_123410123
 	ChatbotCode *string `json:"ChatbotCode,omitempty" xml:"ChatbotCode,omitempty"`
+	// The name of the Chatbot.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// Chinese name example
 	ChatbotName *string `json:"ChatbotName,omitempty" xml:"ChatbotName,omitempty"`
+	// The description.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Aliyun official Chatbot
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The latitude of the address. The value is in numeric format with up to 3 decimal places.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// 30.000
 	Latitude *string `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
-	// example:
-	//
-	// 示例值示例值
+	// The fileKey of the logo image.
 	Logo *string `json:"Logo,omitempty" xml:"Logo,omitempty"`
+	// The longitude of the address. The value is in numeric format with up to 3 decimal places.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// 120.000
 	Longitude *string `json:"Longitude,omitempty" xml:"Longitude,omitempty"`
+	// The office address.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
-	OfficeAddress      *string                                              `json:"OfficeAddress,omitempty" xml:"OfficeAddress,omitempty"`
+	// No.XX, XX Road, Xihu District, Hangzhou
+	OfficeAddress *string `json:"OfficeAddress,omitempty" xml:"OfficeAddress,omitempty"`
+	// The list of registration results.
 	RegisterResultList []*GetRCSSignatureResponseBodyDataRegisterResultList `json:"RegisterResultList,omitempty" xml:"RegisterResultList,omitempty" type:"Repeated"`
+	// The service email address.
+	//
 	// example:
 	//
-	// 示例值
+	// service@example.com
 	ServiceEmail *string `json:"ServiceEmail,omitempty" xml:"ServiceEmail,omitempty"`
+	// The service phone number.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// 400-800-****
 	ServicePhone *string `json:"ServicePhone,omitempty" xml:"ServicePhone,omitempty"`
+	// The URL of the terms of service.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// https://www.example.com/terms
 	ServiceTerms *string `json:"ServiceTerms,omitempty" xml:"ServiceTerms,omitempty"`
+	// The URL of the official service website.
+	//
 	// example:
 	//
-	// 示例值示例值
-	ServiceWebsite  *string                                           `json:"ServiceWebsite,omitempty" xml:"ServiceWebsite,omitempty"`
+	// https://www.example.com
+	ServiceWebsite *string `json:"ServiceWebsite,omitempty" xml:"ServiceWebsite,omitempty"`
+	// The list of listing results.
 	ShelfResultList []*GetRCSSignatureResponseBodyDataShelfResultList `json:"ShelfResultList,omitempty" xml:"ShelfResultList,omitempty" type:"Repeated"`
+	// The unique identifier of the signature.
+	//
 	// example:
 	//
-	// 32
+	// 100000
 	SignId *int64 `json:"SignId,omitempty" xml:"SignId,omitempty"`
+	// The signature name.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// Chinese name example
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 
@@ -190,14 +226,6 @@ func (s GetRCSSignatureResponseBodyData) String() string {
 
 func (s GetRCSSignatureResponseBodyData) GoString() string {
 	return s.String()
-}
-
-func (s *GetRCSSignatureResponseBodyData) GetBackgroundImage() *string {
-	return s.BackgroundImage
-}
-
-func (s *GetRCSSignatureResponseBodyData) GetBubbleColor() *string {
-	return s.BubbleColor
 }
 
 func (s *GetRCSSignatureResponseBodyData) GetCategory() *int64 {
@@ -262,16 +290,6 @@ func (s *GetRCSSignatureResponseBodyData) GetSignId() *int64 {
 
 func (s *GetRCSSignatureResponseBodyData) GetSignName() *string {
 	return s.SignName
-}
-
-func (s *GetRCSSignatureResponseBodyData) SetBackgroundImage(v string) *GetRCSSignatureResponseBodyData {
-	s.BackgroundImage = &v
-	return s
-}
-
-func (s *GetRCSSignatureResponseBodyData) SetBubbleColor(v string) *GetRCSSignatureResponseBodyData {
-	s.BubbleColor = &v
-	return s
 }
 
 func (s *GetRCSSignatureResponseBodyData) SetCategory(v int64) *GetRCSSignatureResponseBodyData {
@@ -377,22 +395,37 @@ func (s *GetRCSSignatureResponseBodyData) Validate() error {
 }
 
 type GetRCSSignatureResponseBodyDataRegisterResultList struct {
+	// The carrier code.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// mobile
 	OperatorCode *string `json:"OperatorCode,omitempty" xml:"OperatorCode,omitempty"`
+	// The product type.
+	//
 	// example:
 	//
-	// 46
+	// 1
 	ProductType *int64 `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
+	// The time when the registration was completed, in the format of YYYY-MM-DD HH:mm:ss.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// 2026-04-01 00:00:00
 	RegisterCompleteTime *string `json:"RegisterCompleteTime,omitempty" xml:"RegisterCompleteTime,omitempty"`
+	// The registration status. Valid values:
+	//
+	// - **1**: Registration in progress.
+	//
+	// - **2**: Registration failed.
+	//
+	// - **3**: Registration succeeded.
+	//
 	// example:
 	//
-	// 72
-	RegisterStatus        *int64                                                                    `json:"RegisterStatus,omitempty" xml:"RegisterStatus,omitempty"`
+	// 3
+	RegisterStatus *int64 `json:"RegisterStatus,omitempty" xml:"RegisterStatus,omitempty"`
+	// The list of registration status reasons.
 	RegisterStatusReasons []*GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons `json:"RegisterStatusReasons,omitempty" xml:"RegisterStatusReasons,omitempty" type:"Repeated"`
 }
 
@@ -463,10 +496,13 @@ func (s *GetRCSSignatureResponseBodyDataRegisterResultList) Validate() error {
 }
 
 type GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons struct {
+	// The reason code of the registration status.
+	//
 	// example:
 	//
-	// 示例值示例值
-	ReasonCode     *string   `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
+	// 1001
+	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
+	// The list of reason descriptions.
 	ReasonDescList []*string `json:"ReasonDescList,omitempty" xml:"ReasonDescList,omitempty" type:"Repeated"`
 }
 
@@ -501,18 +537,31 @@ func (s *GetRCSSignatureResponseBodyDataRegisterResultListRegisterStatusReasons)
 }
 
 type GetRCSSignatureResponseBodyDataShelfResultList struct {
+	// The carrier code.
+	//
 	// example:
 	//
-	// 示例值示例值
+	// mobile
 	OperatorCode *string `json:"OperatorCode,omitempty" xml:"OperatorCode,omitempty"`
+	// The product type.
+	//
 	// example:
 	//
-	// 81
+	// 1
 	ProductType *int64 `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
+	// The listing status. Valid values:
+	//
+	// - **1**: Listing in progress.
+	//
+	// - **2**: Listing succeeded.
+	//
+	// - **3**: Listing failed.
+	//
 	// example:
 	//
-	// 51
-	ShelfStatus        *int64                                                              `json:"ShelfStatus,omitempty" xml:"ShelfStatus,omitempty"`
+	// 2
+	ShelfStatus *int64 `json:"ShelfStatus,omitempty" xml:"ShelfStatus,omitempty"`
+	// The list of listing status reasons.
 	ShelfStatusReasons []*GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons `json:"ShelfStatusReasons,omitempty" xml:"ShelfStatusReasons,omitempty" type:"Repeated"`
 }
 
@@ -574,10 +623,13 @@ func (s *GetRCSSignatureResponseBodyDataShelfResultList) Validate() error {
 }
 
 type GetRCSSignatureResponseBodyDataShelfResultListShelfStatusReasons struct {
+	// The reason code of the listing status.
+	//
 	// example:
 	//
-	// 示例值示例值示例值
-	ReasonCode     *string   `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
+	// 1001
+	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
+	// The list of reason descriptions.
 	ReasonDescList []*string `json:"ReasonDescList,omitempty" xml:"ReasonDescList,omitempty" type:"Repeated"`
 }
 

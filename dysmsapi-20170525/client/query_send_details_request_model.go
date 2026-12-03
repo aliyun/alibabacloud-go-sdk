@@ -28,15 +28,15 @@ type iQuerySendDetailsRequest interface {
 }
 
 type QuerySendDetailsRequest struct {
-	// The delivery receipt ID. This is the `BizId` returned in the response when you call the [SendSms](https://help.aliyun.com/document_detail/419273.html) or [SendBatchSms](https://help.aliyun.com/document_detail/419274.html) operation.
+	// The ID of the sending receipt, which is the sending serial number. This is the BizId field in the response when you call the [SendSms](https://help.aliyun.com/document_detail/419273.html) or [SendBatchSms](https://help.aliyun.com/document_detail/419274.html) operation to send an SMS message.
 	//
-	// > You can specify only one `BizId`.
+	// > You can specify only one BizId value.
 	//
 	// example:
 	//
 	// 134523^435****
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The current page number for paginated results.
+	// The current page number of the sending records.
 	//
 	// This parameter is required.
 	//
@@ -45,7 +45,7 @@ type QuerySendDetailsRequest struct {
 	// 1
 	CurrentPage *int64 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	OwnerId     *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of delivery records to return on each page.
+	// The number of SMS records to return on each page.
 	//
 	// Valid values: 1 to 50.
 	//
@@ -55,11 +55,11 @@ type QuerySendDetailsRequest struct {
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The phone number to query. The format is as follows:
+	// The phone number to be queried. Format:
 	//
-	// - For messages to the Chinese mainland, use an 11-digit phone number, such as 1390000\\*\\*\\*\\*.
+	// 	- Domestic SMS: an 11-digit phone number, such as 1390000\*\*\*\*.
 	//
-	// - For international SMS, use the format: country/region code + phone number, such as 8520000\\*\\*\\*\\*.
+	// 	- International or Hong Kong, Macao, and Taiwan SMS: country code + phone number, such as 8520000\*\*\*\*.
 	//
 	// > You can specify only one phone number.
 	//
@@ -71,9 +71,9 @@ type QuerySendDetailsRequest struct {
 	PhoneNumber          *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The date when the SMS message was sent. You can query records from the past 30 days.
+	// The date when the SMS message was sent. You can query records from the last 30 days.
 	//
-	// Format: **yyyyMMdd**, for example, 20250601.
+	// Format: **yyyyMMdd**, such as 20250601.
 	//
 	// This parameter is required.
 	//

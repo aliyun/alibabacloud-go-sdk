@@ -25,6 +25,8 @@ type iCreateSmsTemplateShrinkRequest interface {
 	GetResourceOwnerAccount() *string
 	SetResourceOwnerId(v int64) *CreateSmsTemplateShrinkRequest
 	GetResourceOwnerId() *int64
+	SetSaleSkuCode(v string) *CreateSmsTemplateShrinkRequest
+	GetSaleSkuCode() *string
 	SetTemplateContent(v string) *CreateSmsTemplateShrinkRequest
 	GetTemplateContent() *string
 	SetTemplateName(v string) *CreateSmsTemplateShrinkRequest
@@ -40,70 +42,72 @@ type iCreateSmsTemplateShrinkRequest interface {
 type CreateSmsTemplateShrinkRequest struct {
 	// The business scenario.
 	//
-	// - If the associated signature\\"s use case is "Live App", `ApplySceneContent` must be an app URL that starts with `http://` or `https://`.
+	//  - If the scenarios of the SMS signature associated with the template is "Online app", `ApplySceneContent` must be an app link starting with `http://` or `https://`.
 	//
-	// - This parameter is required if the associated signature\\"s use case is "Registered Trademark Name" or "organization name".
+	//  - If the scenarios of the SMS signature associated with the template is "Registered trademark name" or "Enterprise or public institution name", `ApplySceneContent` is required.
 	//
 	// example:
 	//
 	// http://www.aliyun.com/
 	ApplySceneContent *string `json:"ApplySceneContent,omitempty" xml:"ApplySceneContent,omitempty"`
-	// The type of the template for international/Hong Kong, Macao, and Taiwan messages. This parameter is required when **TemplateType*	- is set to **3**. Valid values:
+	// The international/Hong Kong (China), Macao (China), and Taiwan (China) template type. This parameter is required when the **TemplateType*	- parameter is set to **3**. Valid values:
 	//
-	// - **0**: notification message.
+	// - **0**: SMS notification.
 	//
-	// - **1**: promotional message.
+	// - **1**: Promotional SMS.
 	//
-	// - **2**: verification code.
+	// - **2**: Verification code.
 	//
 	// example:
 	//
 	// 0
 	IntlType *int32 `json:"IntlType,omitempty" xml:"IntlType,omitempty"`
-	// Additional information. You can upload supporting documents or business screenshots to help reviewers better understand your business scenario. If you are applying for a promotional message template (where `TemplateType` is `2`), you must upload user authorization materials. For more information, see [Specifications for Uploading User Authorization Materials](https://help.aliyun.com/document_detail/312341.html).
+	// Additional materials. You can upload business proof files or business screenshots to help reviewers understand your business details. If you are applying for a promotional SMS template (TemplateType is 2), upload user authorization proof materials. For specifications, see [User authorization proof material upload specifications](https://help.aliyun.com/document_detail/312341.html).
 	MoreDataShrink *string `json:"MoreData,omitempty" xml:"MoreData,omitempty"`
 	OwnerId        *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The name of the signature to associate with the template. The signature must be an approved signature.
+	// The signature name to associate with the template. The associated SMS signature must be an approved signature.
 	//
-	// 	Notice:
+	// <notice>
 	//
-	// - This parameter is required if **TemplateType*	- is set to **0**, **1**, or **2**.
+	// - This parameter is required when the TemplateType parameter is set to **0**, **1**, or **2**.
 	//
-	// - Associating a signature can expedite the review process. The signature associated here is unrelated to the one you select when sending SMS messages.
+	// - Associating a signature can improve the review efficiency. The signature associated here is not related to the signature selected when sending SMS messages.</notice>
 	//
 	// example:
 	//
-	// 验证码签名
+	// Verification code signature
 	RelatedSignName *string `json:"RelatedSignName,omitempty" xml:"RelatedSignName,omitempty"`
-	// Describe the business scenario for the SMS messages, or provide a URL for online scenarios. You must also provide a complete SMS example with actual values for any variables. Complete information increases the chance of template approval. Templates that do not provide this information as specified may be rejected.
+	// Describe your SMS business scenario or provide an online link to the business scenario, and provide a complete SMS example with variable values filled in. Complete information helps improve the template approval rate. Failure to follow the specifications or leaving this field empty may affect the template review result.
 	//
 	// example:
 	//
-	// 申请验证码短信
+	// Apply for verification code SMS
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The template content. The content must be 500 characters or less.
+	// The Short Message Service specification code. Only verification code type templates support selecting an SMS service specification.
+	SaleSkuCode *string `json:"SaleSkuCode,omitempty" xml:"SaleSkuCode,omitempty"`
+	// The template content. The content can be up to 500 characters in length.
 	//
-	// The template content and variables must comply with the [SMS Template Specifications](https://help.aliyun.com/document_detail/463161.html). Templates that do not comply may be rejected. You can find common template examples on the [Apply for Template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using these examples can speed up the review process and increase the approval rate. For variable specifications, see [Variable Specifications for the TemplateContent Parameter](https://help.aliyun.com/document_detail/2806243.html).
+	// The template content and variable content must comply with the [SMS template specifications](https://help.aliyun.com/document_detail/463161.html). Otherwise, the template will fail the review. You can also view common template examples on the [Apply for template](https://dysms.console.aliyun.com/domestic/text/template/add) page. Using example templates can improve the review efficiency and approval rate. For variable specifications, see [TemplateContent parameter variable specifications](https://help.aliyun.com/document_detail/2806243.html).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 您正在申请手机注册，验证码为：${code}，5分钟内有效！
+	// You are registering a mobile phone number. The verification code is ${code}, valid for 5 minutes
 	TemplateContent *string `json:"TemplateContent,omitempty" xml:"TemplateContent,omitempty"`
-	// The template name. The name must be 30 characters or less.
+	// The template name. The name can be up to 30 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 验证码
+	// Verification code
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
-	// The rules for variables in the template. For instructions on how to define these rules, see [Sample Document](https://help.aliyun.com/document_detail/2806243.html).
+	// The template variable rules. For how to fill in variable rules, see the [example documentation](https://help.aliyun.com/document_detail/2806243.html).
 	//
-	// > - This parameter is required if the message template contains variables.
+	// > - This field is required if the SMS template contains variables.
 	//
 	// example:
 	//
@@ -111,15 +115,15 @@ type CreateSmsTemplateShrinkRequest struct {
 	TemplateRule *string `json:"TemplateRule,omitempty" xml:"TemplateRule,omitempty"`
 	// The SMS type. Valid values:
 	//
-	// - **0**: verification code.
+	// - **0**: Verification code.
 	//
-	// - **1**: notification message.
+	// - **1**: SMS notification.
 	//
-	// - **2**: promotional message.
+	// - **2**: Promotional SMS.
 	//
-	// - **3**: international/Hong Kong, Macao, and Taiwan messages.
+	// - **3**: International/Hong Kong (China), Macao (China), and Taiwan (China) message.
 	//
-	// > Only enterprise-verified users can apply for promotional messages or international/Hong Kong, Macao, and Taiwan messages. For more information about the differences in privileges between individual and enterprise users, see [Usage Notes](https://help.aliyun.com/zh/sms/user-guide/usage-notes?spm=a2c4g.11186623.0.0.67447f576NJnE8).
+	// > Only users that have completed enterprise identity authentication can apply for promotional SMS and international/Hong Kong (China), Macao (China), and Taiwan (China) messages. For details about the differences between individual and enterprise user privileges, see [Usage notes](https://www.alibabacloud.com/help/en/sms/user-guide/usage-notes).
 	//
 	// This parameter is required.
 	//
@@ -129,73 +133,67 @@ type CreateSmsTemplateShrinkRequest struct {
 	TemplateType *int32 `json:"TemplateType,omitempty" xml:"TemplateType,omitempty"`
 	// 	Warning:
 	//
-	// To control the security of SMS content, messages that contain traffic-driving information, such as phone numbers and links, may be blocked by carriers, which can lead to delivery failures. To reduce this risk, we recommend that you avoid including such information in message templates.
+	// To manage SMS content security, SMS content that contains traffic-driving information such as phone numbers and links may be blocked by carriers, resulting in delivery failures. Avoid including such information in SMS templates to reduce the risk of delivery failures.
 	//
+	// The JSON string of the traffic-driving information list.
 	//
+	// 	Notice: Pass the value as a JSON string.
 	//
-	// A JSON string that contains a list of traffic-driving information.
-	//
-	// 	Notice: The value must be a JSON array serialized into a string.
-	//
-	// ### 1. Fields
+	// ### 1. Field description:
 	//
 	// {
 	//
-	// "trafficDrivingType":"traffic driving type",
+	//     "trafficDrivingType":"Traffic-driving type",
 	//
-	// "trafficDrivingContent":"traffic driving content",
+	//     "trafficDrivingContent":"Traffic-driving content",
 	//
-	// "variableName":"variable name",
+	//     "variableName":"Variable name",
 	//
-	// "companyName":"organization name",
+	//     "companyName":"Enterprise or public institution name",
 	//
-	// "organizationCode":"unified social credit code",
+	//     "organizationCode":"Unified social credit code",
 	//
-	// "icpNo":"ICP filing or license number",
+	//     "icpNo":"ICP filing/license number",
 	//
-	// "icpPicOssKey":"OSS key of the ICP filing screenshot",
+	//     "icpPicOssKey":"ICP filing screenshot OssKey",
 	//
-	// "companyDifferentFromSignQuaReason":"Reason for the discrepancy between the organization name and the signature qualification"
+	//     "companyDifferentFromSignQuaReason":"Reason why the enterprise name differs from the signature qualification"
 	//
 	// }
 	//
-	// ### 2. Notes
+	// ### 2. Precautions:
 	//
-	// - If the content is not a variable, do not pass the `variableName` parameter.
+	// - If the content is not a variable, do not pass variableName.
 	//
-	// - If the organization name is different from the one in the signature qualification, pass the `companyDifferentFromSignQuaReason` parameter.
+	// - If the enterprise or public institution name differs from the enterprise name in the signature qualification, pass companyDifferentFromSignQuaReason.
 	//
-	// - If `trafficDrivingType` is set to `DOMAIN`, all parameters in this object are required.
+	// - If trafficDrivingType=DOMAIN, pass all parameters.
 	//
-	// - If `trafficDrivingType` is set to another value, pass the `trafficDrivingType`, `trafficDrivingContent`, `variableName` (if applicable), `companyName`, `organizationCode`, and `companyDifferentFromSignQuaReason` (if applicable) parameters.
+	// - If trafficDrivingType is set to other values, pass trafficDrivingType, trafficDrivingContent, variableName (as needed), companyName, organizationCode, and companyDifferentFromSignQuaReason (as needed).
 	//
-	// ### 3. trafficDrivingType enum values
+	// ### 3. Enumerated values for trafficDrivingType:
 	//
-	// 	Warning:
+	// 	Warning: Due to regulatory requirements, mobile phone numbers are not supported.
 	//
-	// Due to regulatory requirements, mobile phone numbers are not supported.
+	// - DOMAIN: domain name link.
 	//
+	// - FIXED_PHONE: landline phone number.
 	//
+	// - 400_PHONE: phone number starting with 400.
 	//
-	// - DOMAIN: A domain link.
+	// - 800_PHONE: phone number starting with 800.
 	//
-	// - FIXED_PHONE: Fixed-line phone.
+	// - 95_PHONE: phone number starting with 95.
 	//
-	// - 400_PHONE: Phone number prefixed with 400.
+	// - 96_PHONE: phone number starting with 96.
 	//
-	// - 800_PHONE: Phone number prefixed with 800.
+	// - 1_PHONE: phone number starting with 1, 3 to 8 digits.
 	//
-	// - 95_PHONE: Phone number prefixed with 95.
-	//
-	// - 96_PHONE: Phone number prefixed with 96.
-	//
-	// - 1_PHONE: A 3- to 8-digit phone number that starts with 1.
-	//
-	// - OTHER_PHONE: Other phone number.
+	// - OTHER_PHONE: other phone number.
 	//
 	// example:
 	//
-	// [{"trafficDrivingType":"DOMAIN","trafficDrivingContent":"aliyun.com","companyName":"阿里云计算有限公司","organizationCode":"91330****73959654P","icpNo":"浙B2-20****01-4","icpPicOssKey":"db7784d8-cb0c-498f-****-295f1ad6d665_mf29l7nf.png", "companyDifferentFromSignQuaReason":"这是一段说明文字"},{"trafficDrivingType":"1_PHONE","trafficDrivingContent":"1**86","variableName":"my1Phone","companyName":"阿里云计算有限公司","organizationCode":"91330****73959654P","companyDifferentFromSignQuaReason":"这是一段说明文字"}]
+	// [{"trafficDrivingType":"DOMAIN","trafficDrivingContent":"aliyun.com","companyName":"Alibaba Cloud Computing Co., Ltd.","organizationCode":"91330****73959654P","icpNo":"ZheB2-20****01-4","icpPicOssKey":"db7784d8-cb0c-498f-****-295f1ad6d665_mf29l7nf.png", "companyDifferentFromSignQuaReason":"This is an explanation"},{"trafficDrivingType":"1_PHONE","trafficDrivingContent":"1**86","variableName":"my1Phone","companyName":"Alibaba Cloud Computing Co., Ltd.","organizationCode":"91330****73959654P","companyDifferentFromSignQuaReason":"This is an explanation"}]
 	TrafficDriving *string `json:"TrafficDriving,omitempty" xml:"TrafficDriving,omitempty"`
 }
 
@@ -237,6 +235,10 @@ func (s *CreateSmsTemplateShrinkRequest) GetResourceOwnerAccount() *string {
 
 func (s *CreateSmsTemplateShrinkRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
+}
+
+func (s *CreateSmsTemplateShrinkRequest) GetSaleSkuCode() *string {
+	return s.SaleSkuCode
 }
 
 func (s *CreateSmsTemplateShrinkRequest) GetTemplateContent() *string {
@@ -296,6 +298,11 @@ func (s *CreateSmsTemplateShrinkRequest) SetResourceOwnerAccount(v string) *Crea
 
 func (s *CreateSmsTemplateShrinkRequest) SetResourceOwnerId(v int64) *CreateSmsTemplateShrinkRequest {
 	s.ResourceOwnerId = &v
+	return s
+}
+
+func (s *CreateSmsTemplateShrinkRequest) SetSaleSkuCode(v string) *CreateSmsTemplateShrinkRequest {
+	s.SaleSkuCode = &v
 	return s
 }
 

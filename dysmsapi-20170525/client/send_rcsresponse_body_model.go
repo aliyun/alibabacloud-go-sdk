@@ -13,8 +13,8 @@ type iSendRCSResponseBody interface {
 	GetAccessDeniedDetail() *string
 	SetCode(v string) *SendRCSResponseBody
 	GetCode() *string
-	SetData(v *SendRCSResponseBodyData) *SendRCSResponseBody
-	GetData() *SendRCSResponseBodyData
+	SetData(v map[string]interface{}) *SendRCSResponseBody
+	GetData() map[string]interface{}
 	SetMessage(v string) *SendRCSResponseBody
 	GetMessage() *string
 	SetRequestId(v string) *SendRCSResponseBody
@@ -24,12 +24,42 @@ type iSendRCSResponseBody interface {
 }
 
 type SendRCSResponseBody struct {
-	AccessDeniedDetail *string                  `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	Code               *string                  `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data               *SendRCSResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message            *string                  `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId          *string                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success            *bool                    `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The detailed information returned when access is denied.
+	//
+	// example:
+	//
+	// None
+	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The request status code. A value of OK indicates that the request is successful.
+	//
+	// example:
+	//
+	// OK
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned data. For more information, see the Data response data structure description below.
+	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
+	// The description of the status code.
+	//
+	// example:
+	//
+	// OK
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// A90E4451-FED7-49D2-87C8-00700A8C4D0D
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the call is successful.
+	//
+	// - **true**: The call is successful.
+	//
+	// - **false**: The call fails.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s SendRCSResponseBody) String() string {
@@ -48,7 +78,7 @@ func (s *SendRCSResponseBody) GetCode() *string {
 	return s.Code
 }
 
-func (s *SendRCSResponseBody) GetData() *SendRCSResponseBodyData {
+func (s *SendRCSResponseBody) GetData() map[string]interface{} {
 	return s.Data
 }
 
@@ -74,7 +104,7 @@ func (s *SendRCSResponseBody) SetCode(v string) *SendRCSResponseBody {
 	return s
 }
 
-func (s *SendRCSResponseBody) SetData(v *SendRCSResponseBodyData) *SendRCSResponseBody {
+func (s *SendRCSResponseBody) SetData(v map[string]interface{}) *SendRCSResponseBody {
 	s.Data = v
 	return s
 }
@@ -95,185 +125,5 @@ func (s *SendRCSResponseBody) SetSuccess(v bool) *SendRCSResponseBody {
 }
 
 func (s *SendRCSResponseBody) Validate() error {
-	if s.Data != nil {
-		if err := s.Data.Validate(); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-type SendRCSResponseBodyData struct {
-	// example:
-	//
-	// 示例值示例值
-	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// example:
-	//
-	// 示例值示例值
-	Bdcust *string `json:"Bdcust,omitempty" xml:"Bdcust,omitempty"`
-	// example:
-	//
-	// 示例值示例值
-	Code  *string                `json:"Code,omitempty" xml:"Code,omitempty"`
-	Debug map[string]interface{} `json:"Debug,omitempty" xml:"Debug,omitempty"`
-	// example:
-	//
-	// 示例值示例值
-	E         *string                `json:"E,omitempty" xml:"E,omitempty"`
-	ExtendMap map[string]interface{} `json:"ExtendMap,omitempty" xml:"ExtendMap,omitempty"`
-	// example:
-	//
-	// 示例值示例值
-	GateFailMsg *string `json:"GateFailMsg,omitempty" xml:"GateFailMsg,omitempty"`
-	// example:
-	//
-	// 示例值示例值
-	KeyString *string `json:"KeyString,omitempty" xml:"KeyString,omitempty"`
-	// example:
-	//
-	// 示例值示例值
-	Message *string                `json:"Message,omitempty" xml:"Message,omitempty"`
-	Module  map[string]interface{} `json:"Module,omitempty" xml:"Module,omitempty"`
-	// example:
-	//
-	// 示例值示例值
-	PartnerId *string `json:"PartnerId,omitempty" xml:"PartnerId,omitempty"`
-	// example:
-	//
-	// 示例值示例值示例值
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// example:
-	//
-	// true
-	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-}
-
-func (s SendRCSResponseBodyData) String() string {
-	return dara.Prettify(s)
-}
-
-func (s SendRCSResponseBodyData) GoString() string {
-	return s.String()
-}
-
-func (s *SendRCSResponseBodyData) GetAccessDeniedDetail() *string {
-	return s.AccessDeniedDetail
-}
-
-func (s *SendRCSResponseBodyData) GetBdcust() *string {
-	return s.Bdcust
-}
-
-func (s *SendRCSResponseBodyData) GetCode() *string {
-	return s.Code
-}
-
-func (s *SendRCSResponseBodyData) GetDebug() map[string]interface{} {
-	return s.Debug
-}
-
-func (s *SendRCSResponseBodyData) GetE() *string {
-	return s.E
-}
-
-func (s *SendRCSResponseBodyData) GetExtendMap() map[string]interface{} {
-	return s.ExtendMap
-}
-
-func (s *SendRCSResponseBodyData) GetGateFailMsg() *string {
-	return s.GateFailMsg
-}
-
-func (s *SendRCSResponseBodyData) GetKeyString() *string {
-	return s.KeyString
-}
-
-func (s *SendRCSResponseBodyData) GetMessage() *string {
-	return s.Message
-}
-
-func (s *SendRCSResponseBodyData) GetModule() map[string]interface{} {
-	return s.Module
-}
-
-func (s *SendRCSResponseBodyData) GetPartnerId() *string {
-	return s.PartnerId
-}
-
-func (s *SendRCSResponseBodyData) GetRequestId() *string {
-	return s.RequestId
-}
-
-func (s *SendRCSResponseBodyData) GetSuccess() *bool {
-	return s.Success
-}
-
-func (s *SendRCSResponseBodyData) SetAccessDeniedDetail(v string) *SendRCSResponseBodyData {
-	s.AccessDeniedDetail = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetBdcust(v string) *SendRCSResponseBodyData {
-	s.Bdcust = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetCode(v string) *SendRCSResponseBodyData {
-	s.Code = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetDebug(v map[string]interface{}) *SendRCSResponseBodyData {
-	s.Debug = v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetE(v string) *SendRCSResponseBodyData {
-	s.E = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetExtendMap(v map[string]interface{}) *SendRCSResponseBodyData {
-	s.ExtendMap = v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetGateFailMsg(v string) *SendRCSResponseBodyData {
-	s.GateFailMsg = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetKeyString(v string) *SendRCSResponseBodyData {
-	s.KeyString = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetMessage(v string) *SendRCSResponseBodyData {
-	s.Message = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetModule(v map[string]interface{}) *SendRCSResponseBodyData {
-	s.Module = v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetPartnerId(v string) *SendRCSResponseBodyData {
-	s.PartnerId = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetRequestId(v string) *SendRCSResponseBodyData {
-	s.RequestId = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) SetSuccess(v bool) *SendRCSResponseBodyData {
-	s.Success = &v
-	return s
-}
-
-func (s *SendRCSResponseBodyData) Validate() error {
 	return dara.Validate(s)
 }

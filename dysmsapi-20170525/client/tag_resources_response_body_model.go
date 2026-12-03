@@ -28,11 +28,11 @@ type TagResourcesResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The result of adding the tags. Valid values:
+	// The execution result of adding tags. Valid values:
 	//
-	// - **true**: success.
+	// - **true**: Succeeded.
 	//
-	// - **false**: failure.
+	// - **false**: Failed.
 	//
 	// example:
 	//

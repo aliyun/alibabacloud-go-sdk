@@ -19,6 +19,8 @@ type iQuerySmsTemplateListRequest interface {
 	GetResourceOwnerAccount() *string
 	SetResourceOwnerId(v int64) *QuerySmsTemplateListRequest
 	GetResourceOwnerId() *int64
+	SetSkuCode(v string) *QuerySmsTemplateListRequest
+	GetSkuCode() *string
 }
 
 type QuerySmsTemplateListRequest struct {
@@ -29,7 +31,7 @@ type QuerySmsTemplateListRequest struct {
 	//
 	// 1
 	PageIndex *int32 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The number of templates displayed per page. Valid values: **1 to 50**. Default value: **10**.
+	// The number of templates to return on each page. Valid values: **1*	- to **50**. Default value: **10**.
 	//
 	// example:
 	//
@@ -37,6 +39,8 @@ type QuerySmsTemplateListRequest struct {
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The specification code of Short Message Service, which is used to filter templates.
+	SkuCode *string `json:"SkuCode,omitempty" xml:"SkuCode,omitempty"`
 }
 
 func (s QuerySmsTemplateListRequest) String() string {
@@ -67,6 +71,10 @@ func (s *QuerySmsTemplateListRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
 
+func (s *QuerySmsTemplateListRequest) GetSkuCode() *string {
+	return s.SkuCode
+}
+
 func (s *QuerySmsTemplateListRequest) SetOwnerId(v int64) *QuerySmsTemplateListRequest {
 	s.OwnerId = &v
 	return s
@@ -89,6 +97,11 @@ func (s *QuerySmsTemplateListRequest) SetResourceOwnerAccount(v string) *QuerySm
 
 func (s *QuerySmsTemplateListRequest) SetResourceOwnerId(v int64) *QuerySmsTemplateListRequest {
 	s.ResourceOwnerId = &v
+	return s
+}
+
+func (s *QuerySmsTemplateListRequest) SetSkuCode(v string) *QuerySmsTemplateListRequest {
+	s.SkuCode = &v
 	return s
 }
 

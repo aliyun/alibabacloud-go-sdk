@@ -20,9 +20,9 @@ type iAddSmsSignResponseBody interface {
 }
 
 type AddSmsSignResponseBody struct {
-	// The HTTP status code.
+	// The request status code.
 	//
-	// 	- OK is returned if the request is successful.
+	// 	- OK indicates that the request was successful.
 	//
 	// 	- For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
@@ -46,7 +46,7 @@ type AddSmsSignResponseBody struct {
 	//
 	// example:
 	//
-	// 阿里云
+	// China Chinese Chinese.
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
 }
 
