@@ -26,23 +26,41 @@ type iAuditTaskState interface {
 }
 
 type AuditTaskState struct {
-	// The current expected sharing switch for the task.
+	// The expected sharing toggle of the task.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The runtime error, which is returned only when runtimeStatus is error.
+	// The runtime error, which is returned only when runtimeStatus is set to error.
 	RuntimeError *AuditTaskStateRuntimeError `json:"runtimeError,omitempty" xml:"runtimeError,omitempty" type:"Struct"`
-	// The runtime status, which appears only when includeRuntimeStatus=true is requested. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The list and get operations do not return deleting.
+	// The runtime status, which is returned only when includeRuntimeStatus=true is specified in the request. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The deleting value is not returned in list or get operations.
 	//
 	// example:
 	//
 	// running
 	RuntimeStatus *string `json:"runtimeStatus,omitempty" xml:"runtimeStatus,omitempty"`
-	// The time when the remote status is checked. This field appears together with runtimeStatus.
+	// The time when the remote status was checked. This field is returned together with runtimeStatus.
 	//
 	// example:
 	//
 	// 1
 	RuntimeStatusCheckedAt *string `json:"runtimeStatusCheckedAt,omitempty" xml:"runtimeStatusCheckedAt,omitempty"`
-	// The task details in JSON format.
+	// The specific JSON details of the task.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"ruleIds": ["custom_r1_reverse_shell"],
+	//
+	// 	"customFieldIds": [],
+	//
+	// 	"sources": [{
+	//
+	// 		"project": "agentloop-audit-example",
+	//
+	// 		"logstore": "agent-event"
+	//
+	// 	}]
+	//
+	// }
 	Task map[string]interface{} `json:"task,omitempty" xml:"task,omitempty"`
 	// The stable ID of the task, which must be equal to task.taskId.
 	//
@@ -50,7 +68,7 @@ type AuditTaskState struct {
 	//
 	// custom_host_intrusion_audit
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increment this version.
+	// The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increase this version.
 	//
 	// example:
 	//
@@ -145,7 +163,7 @@ type AuditTaskStateRuntimeError struct {
 	//
 	// task_status_query_failed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description.
+	// The error message.
 	//
 	// example:
 	//

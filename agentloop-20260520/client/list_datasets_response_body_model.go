@@ -22,9 +22,9 @@ type iListDatasetsResponseBody interface {
 }
 
 type ListDatasetsResponseBody struct {
-	// The result set.
+	// The list of datasets on the current page.
 	Datasets []*ListDatasetsResponseBodyDatasets `json:"datasets,omitempty" xml:"datasets,omitempty" type:"Repeated"`
-	// The maximum number of entries returned for this request.
+	// The maximum number of entries to return for this request.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListDatasetsResponseBody struct {
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
 	// The token for the next page of query results.
 	//
-	// If the total number of returned results exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
+	// If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
 	//
 	// example:
 	//
@@ -119,13 +119,13 @@ func (s *ListDatasetsResponseBody) Validate() error {
 }
 
 type ListDatasetsResponseBodyDatasets struct {
-	// The name of the agent workspace.
+	// The name of the AgentSpace.
 	//
 	// example:
 	//
 	// sop-agent
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The creation time.
+	// The time when the resource was created. The time follows the RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -145,9 +145,17 @@ type ListDatasetsResponseBodyDatasets struct {
 	//
 	// Product FAQ dataset for semantic search
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether the dataset is added to favorites.
+	// Indicates whether the dataset is favorited.
 	IsFavorite *bool `json:"isFavorite,omitempty" xml:"isFavorite,omitempty"`
 	// The labels of the dataset.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"Agent": ["Member Marketing"]
+	//
+	// }
 	Labels map[string][]*string `json:"labels,omitempty" xml:"labels,omitempty"`
 	// The region ID.
 	//
@@ -155,7 +163,7 @@ type ListDatasetsResponseBodyDatasets struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The update time.
+	// The time when the resource was last updated. The time follows the RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//

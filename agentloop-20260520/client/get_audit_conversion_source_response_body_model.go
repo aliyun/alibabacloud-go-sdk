@@ -24,11 +24,11 @@ type GetAuditConversionSourceResponseBody struct {
 	//
 	// cluster-A
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Indicates whether the object is selected for the transformation list of the current type. Valid values:
+	// Indicates whether the object is included in the transformation list of the current type. Valid values:
 	//
-	// - true: The object is selected.
+	// - true: The object is included.
 	//
-	// - false: The object is not selected. This value is also returned when no audit configuration exists. It does not indicate whether the object is online or the task is healthy.
+	// - false: The object is not included. If no audit configuration exists, false is returned. This does not indicate whether the object is online or the task is healthy.
 	//
 	// This parameter is required.
 	//

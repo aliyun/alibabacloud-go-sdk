@@ -1304,6 +1304,10 @@ type ListPipelinesResponseBodyPipelinesSourceDataset struct {
 	//
 	// status = \"pending\"
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
+	// example:
+	//
+	// v1
+	Version *string `json:"version,omitempty" xml:"version,omitempty"`
 }
 
 func (s ListPipelinesResponseBodyPipelinesSourceDataset) String() string {
@@ -1322,6 +1326,10 @@ func (s *ListPipelinesResponseBodyPipelinesSourceDataset) GetFilter() *string {
 	return s.Filter
 }
 
+func (s *ListPipelinesResponseBodyPipelinesSourceDataset) GetVersion() *string {
+	return s.Version
+}
+
 func (s *ListPipelinesResponseBodyPipelinesSourceDataset) SetDataset(v string) *ListPipelinesResponseBodyPipelinesSourceDataset {
 	s.Dataset = &v
 	return s
@@ -1329,6 +1337,11 @@ func (s *ListPipelinesResponseBodyPipelinesSourceDataset) SetDataset(v string) *
 
 func (s *ListPipelinesResponseBodyPipelinesSourceDataset) SetFilter(v string) *ListPipelinesResponseBodyPipelinesSourceDataset {
 	s.Filter = &v
+	return s
+}
+
+func (s *ListPipelinesResponseBodyPipelinesSourceDataset) SetVersion(v string) *ListPipelinesResponseBodyPipelinesSourceDataset {
+	s.Version = &v
 	return s
 }
 

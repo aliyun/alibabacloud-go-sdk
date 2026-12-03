@@ -20,21 +20,29 @@ type iListDatasetsRequest interface {
 }
 
 type ListDatasetsRequest struct {
-	// The name of the dataset.
+	// Filters datasets by substring of the dataset name. If omitted, no name filtering is applied. Wildcards are treated as literals.
 	//
 	// example:
 	//
 	// product_faq_dataset
 	DatasetName *string `json:"datasetName,omitempty" xml:"datasetName,omitempty"`
 	// Filters datasets by labels.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"Agent": ["Member Marketing"]
+	//
+	// }
 	Labels map[string][]*string `json:"labels,omitempty" xml:"labels,omitempty"`
-	// The maximum number of results to return.
+	// The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 100.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next token. You do not need to set this parameter for the first request. For subsequent requests, pass the nextToken value returned in the previous response.
+	// The pagination token. You do not need to specify this parameter for the first request. For subsequent requests, pass the nextToken returned in the previous response.
 	//
 	// example:
 	//

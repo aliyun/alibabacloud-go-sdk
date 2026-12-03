@@ -30,11 +30,11 @@ type UpdatePipelineRequest struct {
 	//
 	// My pipeline
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The scheduling configuration is merged based on the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
+	// The execution policy is merged with the saved scheduling method. The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. For OSS pipelines, the entire executePolicy can be omitted.
 	ExecutePolicy *UpdatePipelineRequestExecutePolicy `json:"executePolicy,omitempty" xml:"executePolicy,omitempty" type:"Struct"`
 	// The pipeline configuration for node orchestration. If provided, it overwrites the entire existing configuration.
 	Pipeline *UpdatePipelineRequestPipeline `json:"pipeline,omitempty" xml:"pipeline,omitempty" type:"Struct"`
-	// The pipeline destination (data write destination). If specified, the entire destination configuration is overwritten.
+	// The pipeline destination (data write destination). If specified, the entire destination is overwritten.
 	Sink *UpdatePipelineRequestSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
 	// The data source of the pipeline. The OSS source is fixed after creation and can be omitted when updating an OSS pipeline. If provided, it must match the saved source. To change the source or processing chain, create a new OSS import.
 	//
@@ -143,15 +143,13 @@ type UpdatePipelineRequestExecutePolicy struct {
 	//
 	// {"fromTime":1735660800}
 	Continuous *UpdatePipelineRequestExecutePolicyContinuous `json:"continuous,omitempty" xml:"continuous,omitempty" type:"Struct"`
-	// The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned.
-	//
-	// The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
+	// The scheduling mode is determined by the configuration during creation. Update requests must omit executePolicy.mode. Even if the passed value is the same as the original configuration, a 400 InvalidParameter error is returned. The Scheduled example illustrates the scheduling modes that can be set during creation. You must omit mode when calling UpdatePipeline.
 	//
 	// example:
 	//
 	// Scheduled
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The configuration for one-time execution.
+	// The configuration for executing the pipeline only once.
 	//
 	// example:
 	//
@@ -229,7 +227,7 @@ func (s *UpdatePipelineRequestExecutePolicy) Validate() error {
 }
 
 type UpdatePipelineRequestExecutePolicyContinuous struct {
-	// The bootstrap start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
+	// The bootstrap history start time. The value is a UNIX timestamp in seconds, which has the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
 	//
 	// example:
 	//
@@ -304,7 +302,7 @@ func (s *UpdatePipelineRequestExecutePolicyRunOnce) Validate() error {
 }
 
 type UpdatePipelineRequestExecutePolicyScheduled struct {
-	// The start time of scheduling. The value is a UNIX timestamp in milliseconds.
+	// The scheduling start time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -349,7 +347,7 @@ func (s *UpdatePipelineRequestExecutePolicyScheduled) Validate() error {
 }
 
 type UpdatePipelineRequestPipeline struct {
-	// The list of nodes.
+	// The list of nodes. Only pipelines with a saved OSS source can pass an empty array, and it must match the saved processing chain.
 	//
 	// example:
 	//
@@ -394,7 +392,7 @@ type UpdatePipelineRequestPipelineNodes struct {
 	//
 	// node-1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The parameters of the node. This is a key-value structure that varies based on the node type.
+	// The parameters of the node. The parameters use a key-value structure and vary based on the node type.
 	Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// The type of the node.
 	//
@@ -448,7 +446,7 @@ type UpdatePipelineRequestSink struct {
 	Condition *UpdatePipelineRequestSinkCondition `json:"condition,omitempty" xml:"condition,omitempty" type:"Struct"`
 	// The destination dataset configuration.
 	Dataset *UpdatePipelineRequestSinkDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
-	// The destination type, such as Dataset.
+	// The destination type, such as dataset.
 	//
 	// example:
 	//
@@ -860,7 +858,7 @@ func (s *UpdatePipelineRequestSinkDataset) Validate() error {
 }
 
 type UpdatePipelineRequestSource struct {
-	// The Dataset datasource config under the current AgentSpace.
+	// The datasource config for the dataset in the current AgentSpace.
 	//
 	// example:
 	//
@@ -872,25 +870,25 @@ type UpdatePipelineRequestSource struct {
 	//
 	// [{"name":"question","type":"text"}]
 	InputFields []*UpdatePipelineRequestSourceInputFields `json:"inputFields,omitempty" xml:"inputFields,omitempty" type:"Repeated"`
-	// The SLS Logstore datasource config.
+	// The datasource config for Simple Log Service (SLS) Logstore.
 	//
 	// example:
 	//
 	// {"project":"my-sls-project","logstore":"agent-logs"}
 	Logstore *UpdatePipelineRequestSourceLogstore `json:"logstore,omitempty" xml:"logstore,omitempty" type:"Struct"`
-	// The OSS data source configuration. This can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` fields in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+	// The source can be omitted when updating an OSS pipeline. If provided, it must match the saved source configuration. When `source.type` is `oss`, the `format`, `region`, `roleArn`, and `uri` parameters in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
 	//
 	// example:
 	//
 	// {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
 	Oss *PipelineOssSource `json:"oss,omitempty" xml:"oss,omitempty"`
-	// The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It retrieves ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
+	// The trajectory data configuration. This parameter is optional and takes effect only when the type is trace. It obtains ATIF standard trajectory data from the trajectory scrubbing service and extends it based on features.
 	//
 	// example:
 	//
 	// {"enrich":{"enabled":true,"columns":["input","output"]}}
 	Trajectory *UpdatePipelineRequestSourceTrajectory `json:"trajectory,omitempty" xml:"trajectory,omitempty" type:"Struct"`
-	// The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates a trace signal-driven processing mode. The server validates the enum values.
+	// The type of the data source. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the validity of the enum values.
 	//
 	// example:
 	//
@@ -1000,12 +998,18 @@ type UpdatePipelineRequestSourceDataset struct {
 	//
 	// my-dataset
 	Dataset *string `json:"dataset,omitempty" xml:"dataset,omitempty"`
-	// The data filtering conditions for the dataset.
+	// The filter condition for the dataset data.
 	//
 	// example:
 	//
 	// status = \"pending\"
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
+	// The version of the source dataset.
+	//
+	// example:
+	//
+	// v1
+	Version *string `json:"version,omitempty" xml:"version,omitempty"`
 }
 
 func (s UpdatePipelineRequestSourceDataset) String() string {
@@ -1024,6 +1028,10 @@ func (s *UpdatePipelineRequestSourceDataset) GetFilter() *string {
 	return s.Filter
 }
 
+func (s *UpdatePipelineRequestSourceDataset) GetVersion() *string {
+	return s.Version
+}
+
 func (s *UpdatePipelineRequestSourceDataset) SetDataset(v string) *UpdatePipelineRequestSourceDataset {
 	s.Dataset = &v
 	return s
@@ -1031,6 +1039,11 @@ func (s *UpdatePipelineRequestSourceDataset) SetDataset(v string) *UpdatePipelin
 
 func (s *UpdatePipelineRequestSourceDataset) SetFilter(v string) *UpdatePipelineRequestSourceDataset {
 	s.Filter = &v
+	return s
+}
+
+func (s *UpdatePipelineRequestSourceDataset) SetVersion(v string) *UpdatePipelineRequestSourceDataset {
+	s.Version = &v
 	return s
 }
 
@@ -1144,7 +1157,7 @@ func (s *UpdatePipelineRequestSourceLogstore) Validate() error {
 }
 
 type UpdatePipelineRequestSourceTrajectory struct {
-	// The trajectory enrichment configuration. It mounts trajectory data into the cleaning results by trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+	// The trajectory enrichment configuration. It mounts trajectory data into the scrubbing results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
 	//
 	// example:
 	//
@@ -1179,7 +1192,7 @@ func (s *UpdatePipelineRequestSourceTrajectory) Validate() error {
 }
 
 type UpdatePipelineRequestSourceTrajectoryEnrich struct {
-	// The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a fixed single column named agent_trajectory, and this parameter no longer affects the output.
+	// The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column named agent_trajectory, and this parameter no longer affects the output.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iCreateContextStoreResponseBody interface {
 }
 
 type CreateContextStoreResponseBody struct {
-	// The request ID, used to locate the request during troubleshooting.
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//

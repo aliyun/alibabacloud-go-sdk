@@ -32,31 +32,45 @@ type iAnalysisTask interface {
 }
 
 type AnalysisTask struct {
-	// The task completion time as a UNIX timestamp in milliseconds.
+	// The time when the task was completed. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1789747260000
 	CompletedAt *int64 `json:"completedAt,omitempty" xml:"completedAt,omitempty"`
-	// The task creation time as a UNIX timestamp in milliseconds.
+	// The time when the task was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1789747200000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The error code for the task failure.
+	// The error code returned when the task fails.
 	//
 	// example:
 	//
 	// NO_VALID_ATTRIBUTION_LABEL
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message for the task failure.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// No valid attribution label was found
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
 	// The generated analysis report. This field is typically not returned by list operations.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"rootReportId": "ffwqdqwdqwdqef",
+	//
+	// 	"reportUri": "https://test.test.test/",
+	//
+	// 	"reportSha256": "adevfadcasdqwcf",
+	//
+	// 	"reportBytes": 12471952812412
+	//
+	// }
 	Report map[string]interface{} `json:"report,omitempty" xml:"report,omitempty"`
 	// The number of evaluation details selected by the user.
 	//
@@ -64,25 +78,25 @@ type AnalysisTask struct {
 	//
 	// 20
 	SelectedCount *int32 `json:"selectedCount,omitempty" xml:"selectedCount,omitempty"`
-	// The task status. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, and FAILED.
+	// The status of the task. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, or FAILED.
 	//
 	// example:
 	//
 	// SUCCEEDED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The analysis task ID.
+	// The ID of the analysis task.
 	//
 	// example:
 	//
 	// analysis-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The analysis task name.
+	// The name of the analysis task.
 	//
 	// example:
 	//
 	// Low-score sample attribution analysis
 	TaskName *string `json:"taskName,omitempty" xml:"taskName,omitempty"`
-	// The analysis task type.
+	// The type of the analysis task.
 	//
 	// example:
 	//

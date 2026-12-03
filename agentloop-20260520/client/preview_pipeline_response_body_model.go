@@ -26,7 +26,7 @@ type PreviewPipelineResponseBody struct {
 	Data []map[string]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The query metadata.
 	Meta *PreviewPipelineResponseBodyMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The request ID used to locate the request during troubleshooting.
+	// The request ID, which is used to locate the request during troubleshooting.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// ["long","string"]
 	ColumnTypes []*string `json:"columnTypes,omitempty" xml:"columnTypes,omitempty" type:"Repeated"`
-	// The number of matched log entries.
+	// The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
 	//
 	// example:
 	//
@@ -163,7 +163,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// 10000
 	ProcessedRows *int64 `json:"processedRows,omitempty" xml:"processedRows,omitempty"`
-	// The SLS query progress. A value of Complete indicates that the query is completed.
+	// The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// 1048576
 	ScanBytes *int64 `json:"scanBytes,omitempty" xml:"scanBytes,omitempty"`
-	// The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is determined by keys.
+	// The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
 	//
 	// example:
 	//

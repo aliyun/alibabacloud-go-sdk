@@ -32,13 +32,13 @@ type iGetDatasetResponseBody interface {
 }
 
 type GetDatasetResponseBody struct {
-	// The name of the agent workspace.
+	// The name of the agent space.
 	//
 	// example:
 	//
 	// sop-agent
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The creation time.
+	// The time when the resource was created, in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -59,8 +59,20 @@ type GetDatasetResponseBody struct {
 	// Product FAQ dataset for semantic search
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Indicates whether the dataset is added to favorites.
+	//
+	// example:
+	//
+	// true
 	IsFavorite *bool `json:"isFavorite,omitempty" xml:"isFavorite,omitempty"`
 	// The labels of the dataset.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"Agent": ["Member Marketing"]
+	//
+	// }
 	Labels map[string][]*string `json:"labels,omitempty" xml:"labels,omitempty"`
 	// The region ID.
 	//
@@ -75,8 +87,36 @@ type GetDatasetResponseBody struct {
 	// D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// The table schema of the dataset.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"field1": {
+	//
+	// 		"chn": false,
+	//
+	// 		"embedding": null,
+	//
+	// 		"jsonKeys": {
+	//
+	// 			"test": {
+	//
+	// 				"chn": true,
+	//
+	// 				"type": "text"
+	//
+	// 			}
+	//
+	// 		},
+	//
+	// 		"type": "json"
+	//
+	// 	}
+	//
+	// }
 	Schema map[string]*IndexKey `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The update time.
+	// The time when the resource was last updated, in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
