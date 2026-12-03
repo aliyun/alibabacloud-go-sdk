@@ -18,23 +18,23 @@ type iTogglePublicSlbRequest interface {
 }
 
 type TogglePublicSlbRequest struct {
-	// Is Internet-facing SLB enabled?
+	// Specifies whether to enable the Internet-facing SLB. Valid values:
 	//
-	// - Enable: true
+	// - true: Enabled.
 	//
-	// - Disable: false
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	EnablePublicSlb *bool `json:"EnablePublicSlb,omitempty" xml:"EnablePublicSlb,omitempty"`
-	// Private gateway ID.
+	// The private gateway ID.
 	//
 	// example:
 	//
 	// gw-0002xci9buu68ongixvk
 	GatewayId *string `json:"GatewayId,omitempty" xml:"GatewayId,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// example:
 	//

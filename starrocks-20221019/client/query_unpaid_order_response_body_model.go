@@ -24,11 +24,11 @@ type iQueryUnpaidOrderResponseBody interface {
 }
 
 type QueryUnpaidOrderResponseBody struct {
-	// The returned data.
+	// The returned order ID.
 	//
 	// example:
 	//
-	// true
+	// 4125345****
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error code.
 	//
@@ -54,7 +54,7 @@ type QueryUnpaidOrderResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE74XXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

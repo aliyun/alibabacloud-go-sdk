@@ -58,7 +58,7 @@ type QueryModifyNodeNumberPriceResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE74XXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -151,23 +151,19 @@ type QueryModifyNodeNumberPriceResponseBodyData struct {
 	ComponentPrices []*QueryModifyNodeNumberPriceResponseBodyDataComponentPrices `json:"ComponentPrices,omitempty" xml:"ComponentPrices,omitempty" type:"Repeated"`
 	// The currency. Valid values:
 	//
-	// - CNY: Chinese Yuan.
+	// - CNY: Chinese yuan
 	//
-	// - USD: US Dollar.
+	// - USD: US dollar
 	//
-	// - JPY: Japanese Yen.
+	// - JPY: Japanese yen
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
 	// The price reduction ratio.
-	//
-	// example:
-	//
-	// 0
 	DepreciateInfo *QueryModifyNodeNumberPriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// The discount amount is the difference between the original amount and the amount payable. The amount payable is the final cost after any coupon deductions.
+	// The discount amount, which is equal to the original price minus the payable amount on the bill (including the coupon deduction amount).
 	//
 	// example:
 	//
@@ -175,7 +171,7 @@ type QueryModifyNodeNumberPriceResponseBodyData struct {
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
 	// The coupon information.
 	OptionalPromotions []*QueryModifyNodeNumberPriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// The original price. This is calculated as: List Price × Billable Usage.
+	// The original price, which is equal to the list price multiplied by the billable usage.
 	//
 	// example:
 	//
@@ -189,13 +185,13 @@ type QueryModifyNodeNumberPriceResponseBodyData struct {
 	//
 	// 26710
 	StandDiscountPrice *float32 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// The official website discount price.
+	// The official discount price.
 	//
 	// example:
 	//
 	// 26710
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// The payable amount.
+	// The transaction amount.
 	//
 	// example:
 	//
@@ -344,7 +340,7 @@ type QueryModifyNodeNumberPriceResponseBodyDataComponentPrices struct {
 	//
 	// RangerUserSync
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The discount.
+	// The discount amount.
 	//
 	// example:
 	//
@@ -419,19 +415,19 @@ type QueryModifyNodeNumberPriceResponseBodyDataDepreciateInfo struct {
 	//
 	// 0
 	CheapRate *float32 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
-	// The total price on the official website after the price reduction.
+	// The total official website price after the price reduction.
 	//
 	// example:
 	//
 	// 26710
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether to display the price reduction range.
+	// Indicates whether to display the price reduction margin.
 	//
 	// example:
 	//
 	// true
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
-	// The original total price on the official website.
+	// The original total official website price.
 	//
 	// example:
 	//
@@ -548,7 +544,7 @@ func (s *QueryModifyNodeNumberPriceResponseBodyDataOptionalPromotions) Validate(
 }
 
 type QueryModifyNodeNumberPriceResponseBodyDataRules struct {
-	// The price for purchasing a batch of Elastic Compute Service (ECS) instances with a specific configuration. Valid values: 1 to 1000.
+	// Queries the price for purchasing Elastic Computing Service servers of a specific configuration in bulk. Valid values: 1 to 1000.
 	//
 	// Default value: 1.
 	//

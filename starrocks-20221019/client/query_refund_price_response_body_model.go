@@ -26,7 +26,7 @@ type iQueryRefundPriceResponseBody interface {
 }
 
 type QueryRefundPriceResponseBody struct {
-	// The access denied detail.
+	// AccessDeniedDetail
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type QueryRefundPriceResponseBody struct {
 	//
 	// 8C69A6D0-49B7-54B9-BF21-9AF52172A5F7
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// The request result.
 	//
 	// example:
 	//

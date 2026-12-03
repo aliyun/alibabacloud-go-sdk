@@ -16,13 +16,13 @@ type iDeleteBackupPolicyRequest interface {
 }
 
 type DeleteBackupPolicyRequest struct {
-	// Instance ID.
+	// The instance ID.
 	//
 	// example:
 	//
 	// c-0104730e9d*****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Policy ID.
+	// The policy ID.
 	//
 	// example:
 	//

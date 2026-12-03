@@ -26,7 +26,7 @@ type iModifyDiskPerformanceLevelResponseBody interface {
 }
 
 type ModifyDiskPerformanceLevelResponseBody struct {
-	// The details of the access denial.
+	// The details of the permission check failure.
 	//
 	// example:
 	//

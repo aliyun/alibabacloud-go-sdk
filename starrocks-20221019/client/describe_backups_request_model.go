@@ -64,13 +64,13 @@ type DescribeBackupsRequest struct {
 	//
 	// COMPLETED
 	Statuses *string `json:"Statuses,omitempty" xml:"Statuses,omitempty"`
-	// The end time of the backup task query. The time is a UNIX timestamp in seconds.
+	// The end time of the backup task query. The time is a UNIX timestamp measured in seconds.
 	//
 	// example:
 	//
 	// 1747728000
 	TimePeriodEndTime *int64 `json:"TimePeriodEndTime,omitempty" xml:"TimePeriodEndTime,omitempty"`
-	// The start time of the backup task query. The time is a UNIX timestamp in seconds.
+	// The start time of the backup task query. The time is a UNIX timestamp measured in seconds.
 	//
 	// example:
 	//

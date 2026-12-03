@@ -30,7 +30,7 @@ type RebootECSRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The reboot time for the instance.
+	// The restart time of the instance, specified as a UNIX timestamp in seconds.
 	//
 	// example:
 	//

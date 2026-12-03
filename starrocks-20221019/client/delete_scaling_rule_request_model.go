@@ -20,13 +20,13 @@ type iDeleteScalingRuleRequest interface {
 }
 
 type DeleteScalingRuleRequest struct {
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The node group ID.
+	// The ID of the compute group.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DeleteScalingRuleRequest struct {
 	//
 	// ng-3d5ce6454354****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The ID of the scaling rule to be deleted.
+	// The ID of the scaling rule that you want to delete.
 	//
 	// This parameter is required.
 	//

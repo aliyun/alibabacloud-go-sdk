@@ -26,19 +26,19 @@ type UpdateGatewayRequest struct {
 	//
 	// 3
 	FeNodeNumber *int32 `json:"FeNodeNumber,omitempty" xml:"FeNodeNumber,omitempty"`
-	// The ID of the gateway.
+	// The gateway ID.
 	//
 	// example:
 	//
 	// dg-65u7d65p5960fjq7
 	GatewayId *string `json:"GatewayId,omitempty" xml:"GatewayId,omitempty"`
-	// The name of the gateway.
+	// The gateway name.
 	//
 	// example:
 	//
 	// polar-byd-glm-47
 	GatewayName *string `json:"GatewayName,omitempty" xml:"GatewayName,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//

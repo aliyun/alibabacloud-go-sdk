@@ -46,7 +46,7 @@ type QueryModifyDiskSizePriceResponseBody struct {
 	//
 	// null
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The HTTP request status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type QueryModifyDiskSizePriceResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -161,13 +161,9 @@ type QueryModifyDiskSizePriceResponseBodyData struct {
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// Indicates whether to display the price reduction.
-	//
-	// example:
-	//
-	// true
+	// Indicates whether the price reduction margin is displayed.
 	DepreciateInfo *QueryModifyDiskSizePriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// The discount amount. Discount amount = original amount - billable amount (including coupon deductions).
+	// The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
 	//
 	// example:
 	//
@@ -175,7 +171,7 @@ type QueryModifyDiskSizePriceResponseBodyData struct {
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
 	// The coupon information.
 	OptionalPromotions []*QueryModifyDiskSizePriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// The original price. Original amount = catalog price × billing usage.
+	// The original price, which equals the list price multiplied by the billable usage.
 	//
 	// example:
 	//
@@ -183,7 +179,7 @@ type QueryModifyDiskSizePriceResponseBodyData struct {
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
 	// The price calculation rules.
 	Rules []*QueryModifyDiskSizePriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The discounted price based on the official website discount.
+	// The discounted price based on official website discounts.
 	//
 	// example:
 	//
@@ -195,7 +191,7 @@ type QueryModifyDiskSizePriceResponseBodyData struct {
 	//
 	// 9872
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// The amount.
+	// The transaction amount.
 	//
 	// example:
 	//
@@ -338,7 +334,7 @@ func (s *QueryModifyDiskSizePriceResponseBodyData) Validate() error {
 }
 
 type QueryModifyDiskSizePriceResponseBodyDataComponentPrices struct {
-	// The component name. Defaults to the component ID.
+	// The component name. The default value is the component ID.
 	//
 	// example:
 	//
@@ -425,11 +421,11 @@ type QueryModifyDiskSizePriceResponseBodyDataDepreciateInfo struct {
 	//
 	// 9872
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether to display the price reduction.
+	// Indicates whether the price reduction margin is displayed.
 	//
 	// example:
 	//
-	// 0
+	// false
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
 	// The original total official website price.
 	//

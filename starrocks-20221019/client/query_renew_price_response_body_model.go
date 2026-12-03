@@ -24,33 +24,33 @@ type iQueryRenewPriceResponseBody interface {
 }
 
 type QueryRenewPriceResponseBody struct {
-	// Response data.
+	// The returned data.
 	Data []*QueryRenewPriceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Error code.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParams
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// Error message.
+	// The error message.
 	//
 	// example:
 	//
 	// null
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE74XXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -134,53 +134,49 @@ func (s *QueryRenewPriceResponseBody) Validate() error {
 }
 
 type QueryRenewPriceResponseBodyData struct {
-	// Billing instance ID. For the default compute group (FE compute group and default BE compute group), this value is the instance ID. Otherwise, it is the compute group ID.
+	// The instance ID corresponding to the bill. For the default compute groups, including the FE compute group and the default BE compute group, the value of this field is the instance ID. Otherwise, the value is the compute group ID.
 	//
 	// example:
 	//
 	// c-96f3bc7f04b2****
 	BillingInstanceId *string `json:"BillingInstanceId,omitempty" xml:"BillingInstanceId,omitempty"`
-	// Currency.
+	// The currency.
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// Total official price after discount.
-	//
-	// example:
-	//
-	// 9812
+	// The total official price after the price reduction.
 	DepreciateInfo *QueryRenewPriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// Discount amount = original amount − billable amount (including coupon discounts).
+	// The discount amount. The discount amount equals the original amount minus the payable amount, including coupon deductions.
 	//
 	// example:
 	//
 	// 0
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
-	// Coupon ID.
+	// The coupon IDs.
 	OptionalPromotions []*QueryRenewPriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// Original amount = catalog price × usage.
+	// The original price. The original amount equals the list price × the billable usage.
 	//
 	// example:
 	//
 	// 9812
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// Data structure of the response.
+	// The returned data structure.
 	Rules []*QueryRenewPriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// Discounted price based on the official discount.
+	// The discounted price based on official website discounts.
 	//
 	// example:
 	//
 	// 9812
 	StandDiscountPrice *float32 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// Official discounted price.
+	// The official discount price.
 	//
 	// example:
 	//
 	// 9812
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// Amount.
+	// The amount.
 	//
 	// example:
 	//
@@ -314,25 +310,25 @@ func (s *QueryRenewPriceResponseBodyData) Validate() error {
 }
 
 type QueryRenewPriceResponseBodyDataDepreciateInfo struct {
-	// Discount rate.
+	// The price reduction rate.
 	//
 	// example:
 	//
 	// 0
 	CheapRate *float32 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
-	// Total official price after discount.
+	// The total official price after the price reduction.
 	//
 	// example:
 	//
 	// 9812
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether the discount amount is displayed.
+	// Indicates whether the price reduction margin is displayed.
 	//
 	// example:
 	//
 	// true
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
-	// Original total official price.
+	// The original total official price.
 	//
 	// example:
 	//
@@ -389,19 +385,19 @@ func (s *QueryRenewPriceResponseBodyDataDepreciateInfo) Validate() error {
 }
 
 type QueryRenewPriceResponseBodyDataOptionalPromotions struct {
-	// Coupon description.
+	// The coupon description.
 	//
 	// example:
 	//
 	// youhuiquan_desc
 	PromotionDesc *string `json:"PromotionDesc,omitempty" xml:"PromotionDesc,omitempty"`
-	// Coupon name.
+	// The coupon name.
 	//
 	// example:
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionName *string `json:"PromotionName,omitempty" xml:"PromotionName,omitempty"`
-	// Coupon ID.
+	// The coupon ID.
 	//
 	// example:
 	//
@@ -449,19 +445,19 @@ func (s *QueryRenewPriceResponseBodyDataOptionalPromotions) Validate() error {
 }
 
 type QueryRenewPriceResponseBodyDataRules struct {
-	// Resource count.
+	// The resource count.
 	//
 	// example:
 	//
 	// 1
 	Amount *float32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// Rule name.
+	// The rule name.
 	//
 	// example:
 	//
 	// rule_8syh2j121ns
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Rule ID.
+	// The rule ID.
 	//
 	// example:
 	//

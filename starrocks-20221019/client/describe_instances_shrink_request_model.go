@@ -40,11 +40,11 @@ type DescribeInstancesShrinkRequest struct {
 	//
 	// starrocks_1
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The instance status. You can specify multiple statuses separated by commas. Valid values:
+	// The instance status used for retrieval. Separate multiple statuses with commas. Valid values:
 	//
 	// <ul>
 	//
-	// <li>unpaid: Unpaid.</li>
+	// <li>unpaid: Pending payment.</li>
 	//
 	// <li>paid: Paid.</li>
 	//
@@ -52,7 +52,7 @@ type DescribeInstancesShrinkRequest struct {
 	//
 	// <li>running: Running.</li>
 	//
-	// <li>updating: Upgrading.</li>
+	// <li>updating: Updating.</li>
 	//
 	// <li>disable: Unavailable.</li>
 	//
@@ -68,7 +68,7 @@ type DescribeInstancesShrinkRequest struct {
 	//
 	// <li>upgrading: Upgrading the version.</li>
 	//
-	// <li>modifying_config: Updating configurations.</li>
+	// <li>modifying_config: Updating the configuration.</li>
 	//
 	// <li>enable_public_network: Enabling the public network.</li>
 	//
@@ -82,7 +82,7 @@ type DescribeInstancesShrinkRequest struct {
 	//
 	// <li>actively_disabled: Stopped.</li>
 	//
-	// <li>enabling: Recovering.</li>
+	// <li>enabling: Resuming.</li>
 	//
 	// <li>agent_creating: Creating the agent.</li>
 	//
@@ -100,7 +100,7 @@ type DescribeInstancesShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging in a paged query.
+	// The number of entries per page in a paging query.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type DescribeInstancesShrinkRequest struct {
 	//
 	// rg-acfmygmtrcenXXX
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The tags.
+	// The list of tags.
 	TagShrink *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
 }
 

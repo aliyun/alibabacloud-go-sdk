@@ -42,7 +42,7 @@ type QueryModifyCuPriceRequest struct {
 	//
 	// youhuiquan_12378dfj6
 	PromotionOptionNo *string `json:"PromotionOptionNo,omitempty" xml:"PromotionOptionNo,omitempty"`
-	// The target CU count.
+	// The target number of CUs.
 	//
 	// This parameter is required.
 	//

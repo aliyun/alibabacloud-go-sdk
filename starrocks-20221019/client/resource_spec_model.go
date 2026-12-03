@@ -38,7 +38,7 @@ type ResourceSpec struct {
 	//
 	// 1
 	DiskNumber *int32 `json:"diskNumber,omitempty" xml:"diskNumber,omitempty"`
-	// Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \\"Local SSD / Large-capacity Storage\\"
+	// Local SSD Instance Specification for the node group. This parameter is applicable only when the node group is based on ECS instances and the SpecType is set to \"Local SSD / Large-capacity Storage\"
 	//
 	// example:
 	//

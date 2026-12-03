@@ -26,7 +26,7 @@ type iQueryModifyDiskPerformanceLevelPriceResponseBody interface {
 }
 
 type QueryModifyDiskPerformanceLevelPriceResponseBody struct {
-	// The details about access denial.
+	// AccessDeniedDetail
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type QueryModifyDiskPerformanceLevelPriceResponseBody struct {
 	//
 	// Invalid params: [instance not exists].
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The HTTP status code of the request.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type QueryModifyDiskPerformanceLevelPriceResponseBody struct {
 	//
 	// 86865DD4-7733-5446-B52B-C9DA71961B76
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -151,23 +151,19 @@ type QueryModifyDiskPerformanceLevelPriceResponseBodyData struct {
 	ComponentPrices []*QueryModifyDiskPerformanceLevelPriceResponseBodyDataComponentPrices `json:"ComponentPrices,omitempty" xml:"ComponentPrices,omitempty" type:"Repeated"`
 	// The currency. Valid values:
 	//
-	// - CNY: Chinese Yuan.
+	// - CNY: Chinese yuan.
 	//
-	// - USD: US Dollar.
+	// - USD: US dollar.
 	//
-	// - JPY: Japanese Yen.
+	// - JPY: Japanese yen.
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The total official price after the price reduction.
-	//
-	// example:
-	//
-	// 17629
+	// The total official website price after the price reduction.
 	DepreciateInfo *QueryModifyDiskPerformanceLevelPriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// The discount amount. Discount amount = Original price - Amount payable (including the amount deducted by coupons).
+	// The discount amount. Discount amount = Original amount - Payable amount (including coupon deduction).
 	//
 	// example:
 	//
@@ -175,27 +171,27 @@ type QueryModifyDiskPerformanceLevelPriceResponseBodyData struct {
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
 	// The coupon information.
 	OptionalPromotions []*QueryModifyDiskPerformanceLevelPriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// The original price. Original price = List price × Usage.
+	// The original price. Original amount = List price × Billable usage.
 	//
 	// example:
 	//
 	// 17629
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// A list of hit rules. Each item is a rule. Only information about the hit rules and their locations is returned.
+	// The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the rule hits are returned.
 	Rules []*QueryModifyDiskPerformanceLevelPriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The discounted price based on the official discount.
+	// The discount price based on the official website discount.
 	//
 	// example:
 	//
 	// 17629
 	StandDiscountPrice *float32 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// The official discounted price.
+	// The official website discount price.
 	//
 	// example:
 	//
 	// 17629
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// The amount.
+	// The transaction amount.
 	//
 	// example:
 	//
@@ -338,7 +334,7 @@ func (s *QueryModifyDiskPerformanceLevelPriceResponseBodyData) Validate() error 
 }
 
 type QueryModifyDiskPerformanceLevelPriceResponseBodyDataComponentPrices struct {
-	// Resource group ID
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -419,19 +415,19 @@ type QueryModifyDiskPerformanceLevelPriceResponseBodyDataDepreciateInfo struct {
 	//
 	// 0
 	CheapRate *float32 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
-	// The total official price after the price reduction.
+	// The total official website price after the price reduction.
 	//
 	// example:
 	//
 	// 17629
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether to display the price reduction range.
+	// Indicates whether the price reduction margin is displayed.
 	//
 	// example:
 	//
 	// true
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
-	// The original total official price.
+	// The original total official website price.
 	//
 	// example:
 	//
@@ -548,7 +544,7 @@ func (s *QueryModifyDiskPerformanceLevelPriceResponseBodyDataOptionalPromotions)
 }
 
 type QueryModifyDiskPerformanceLevelPriceResponseBodyDataRules struct {
-	// The number of purchased resources.
+	// The quantity of purchased resources.
 	//
 	// example:
 	//

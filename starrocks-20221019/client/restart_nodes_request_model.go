@@ -22,7 +22,7 @@ type RestartNodesRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Information about compute group nodes to restart.
+	// The compute group nodes to restart.
 	RestartNodeGroups []*RestartNodesRequestRestartNodeGroups `json:"RestartNodeGroups,omitempty" xml:"RestartNodeGroups,omitempty" type:"Repeated"`
 }
 
@@ -66,11 +66,11 @@ func (s *RestartNodesRequest) Validate() error {
 }
 
 type RestartNodesRequestRestartNodeGroups struct {
-	// Whether to use fast restart mode. Default is false.
+	// Specifies whether to restart the nodes in fast restart mode. Default value: false.
 	//
-	// - true: Restart compute nodes in fast mode. Nodes restart in multiple batches. Within each batch, nodes restart in parallel. Batches execute sequentially.
+	// - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.
 	//
-	// - false: Restart compute nodes using rolling restart.
+	// - false: Restarts compute nodes in rolling restart mode.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type RestartNodesRequestRestartNodeGroups struct {
 	//
 	// ng-dcc7450e06a271b9
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// List of node IDs.
+	// The list of node IDs.
 	NodeIds []*string `json:"NodeIds,omitempty" xml:"NodeIds,omitempty" type:"Repeated"`
 }
 

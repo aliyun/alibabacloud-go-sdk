@@ -22,7 +22,7 @@ type iQueryRenewPriceRequest interface {
 }
 
 type QueryRenewPriceRequest struct {
-	// List of billing instance IDs to renew. Separate multiple IDs with commas.
+	// The list of billing instance IDs to be renewed. Separate multiple billing instance IDs with commas.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type QueryRenewPriceRequest struct {
 	//
 	// c-3d6dc31ba67b1839
 	BillingInstanceIds *string `json:"BillingInstanceIds,omitempty" xml:"BillingInstanceIds,omitempty"`
-	// Renewal period.
+	// The renewal period.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type QueryRenewPriceRequest struct {
 	//
 	// 2
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type QueryRenewPriceRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Renewal unit.
+	// The renewal unit.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type QueryRenewPriceRequest struct {
 	//
 	// Month
 	PricingCycle *string `json:"PricingCycle,omitempty" xml:"PricingCycle,omitempty"`
-	// Coupon ID.
+	// The coupon ID.
 	//
 	// example:
 	//

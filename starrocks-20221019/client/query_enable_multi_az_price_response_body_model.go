@@ -58,7 +58,7 @@ type QueryEnableMultiAzPriceResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -151,23 +151,19 @@ type QueryEnableMultiAzPriceResponseBodyData struct {
 	ComponentPrices []*QueryEnableMultiAzPriceResponseBodyDataComponentPrices `json:"ComponentPrices,omitempty" xml:"ComponentPrices,omitempty" type:"Repeated"`
 	// The currency. Valid values:
 	//
-	// - CNY: Chinese Yuan.
+	// - CNY: Chinese yuan.
 	//
-	// - USD: U.S. dollar.
+	// - USD: US dollar.
 	//
-	// - JPY: Japanese Yen.
+	// - JPY: Japanese yen.
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The total official price after the price reduction.
-	//
-	// example:
-	//
-	// 7641
+	// The total price on the official website after the price reduction.
 	DepreciateInfo *QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// The discount amount. This is the original amount minus the bill\\"s payable amount, which includes coupon deductions.
+	// The discount amount, which equals the original amount minus the payable amount on the bill, including the coupon deduction amount.
 	//
 	// example:
 	//
@@ -177,7 +173,7 @@ type QueryEnableMultiAzPriceResponseBodyData struct {
 	ModuleInstance []*QueryEnableMultiAzPriceResponseBodyDataModuleInstance `json:"ModuleInstance,omitempty" xml:"ModuleInstance,omitempty" type:"Repeated"`
 	// The coupon information.
 	OptionalPromotions []*QueryEnableMultiAzPriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// The original price. This is the list price multiplied by the usage.
+	// The original amount, which equals the list price multiplied by the billable usage.
 	//
 	// example:
 	//
@@ -185,19 +181,19 @@ type QueryEnableMultiAzPriceResponseBodyData struct {
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
 	// The returned data structure.
 	Rules []*QueryEnableMultiAzPriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The discounted price based on the official discount.
+	// The discount price based on the official website discount.
 	//
 	// example:
 	//
 	// 7641
 	StandDiscountPrice *float32 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// The official discounted price.
+	// The standard price on the official website.
 	//
 	// example:
 	//
 	// 7641
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// The amount.
+	// The trade amount.
 	//
 	// example:
 	//
@@ -364,13 +360,13 @@ type QueryEnableMultiAzPriceResponseBodyDataComponentPrices struct {
 	//
 	// multi-zone
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The discount amount for the order.
+	// The discount amount of the order.
 	//
 	// example:
 	//
 	// 0
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
-	// The original price of the order.
+	// The original amount of the order.
 	//
 	// example:
 	//
@@ -433,25 +429,25 @@ func (s *QueryEnableMultiAzPriceResponseBodyDataComponentPrices) Validate() erro
 }
 
 type QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo struct {
-	// The price reduction percentage.
+	// The price reduction ratio.
 	//
 	// example:
 	//
 	// 0
 	CheapRate *float32 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
-	// The total official price after the price reduction.
+	// The total price on the official website after the price reduction.
 	//
 	// example:
 	//
 	// 7641
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether to show the price reduction.
+	// Indicates whether to display the price reduction margin.
 	//
 	// example:
 	//
 	// true
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
-	// The original total official price.
+	// The original total price on the official website.
 	//
 	// example:
 	//
@@ -508,7 +504,7 @@ func (s *QueryEnableMultiAzPriceResponseBodyDataDepreciateInfo) Validate() error
 }
 
 type QueryEnableMultiAzPriceResponseBodyDataModuleInstance struct {
-	// The identifier of the billing module.
+	// The billing module identifier.
 	//
 	// example:
 	//
@@ -520,7 +516,7 @@ type QueryEnableMultiAzPriceResponseBodyDataModuleInstance struct {
 	//
 	// zone
 	ModuleName *string `json:"ModuleName,omitempty" xml:"ModuleName,omitempty"`
-	// The discounted price.
+	// The discount price.
 	//
 	// example:
 	//

@@ -9,6 +9,8 @@ type iQueryModifyDiskNumberPriceRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDiskRole(v string) *QueryModifyDiskNumberPriceRequest
+	GetDiskRole() *string
 	SetInstanceId(v string) *QueryModifyDiskNumberPriceRequest
 	GetInstanceId() *string
 	SetNodeGroupId(v string) *QueryModifyDiskNumberPriceRequest
@@ -20,7 +22,13 @@ type iQueryModifyDiskNumberPriceRequest interface {
 }
 
 type QueryModifyDiskNumberPriceRequest struct {
-	// The ID of the instance.
+	// The disk role for which you want to query the price in a dual-disk KV compute group. DATA indicates a data disk, and WAL indicates a write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.
+	//
+	// example:
+	//
+	// DATA
+	DiskRole *string `json:"DiskRole,omitempty" xml:"DiskRole,omitempty"`
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +36,7 @@ type QueryModifyDiskNumberPriceRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the compute group.
+	// The compute group ID.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +44,7 @@ type QueryModifyDiskNumberPriceRequest struct {
 	//
 	// ng-3d5ce6454354****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The ID of the coupon.
+	// The coupon ID.
 	//
 	// example:
 	//
@@ -48,7 +56,7 @@ type QueryModifyDiskNumberPriceRequest struct {
 	//
 	// example:
 	//
-	// 500
+	// 16
 	Target *int32 `json:"Target,omitempty" xml:"Target,omitempty"`
 }
 
@@ -58,6 +66,10 @@ func (s QueryModifyDiskNumberPriceRequest) String() string {
 
 func (s QueryModifyDiskNumberPriceRequest) GoString() string {
 	return s.String()
+}
+
+func (s *QueryModifyDiskNumberPriceRequest) GetDiskRole() *string {
+	return s.DiskRole
 }
 
 func (s *QueryModifyDiskNumberPriceRequest) GetInstanceId() *string {
@@ -74,6 +86,11 @@ func (s *QueryModifyDiskNumberPriceRequest) GetPromotionOptionNo() *string {
 
 func (s *QueryModifyDiskNumberPriceRequest) GetTarget() *int32 {
 	return s.Target
+}
+
+func (s *QueryModifyDiskNumberPriceRequest) SetDiskRole(v string) *QueryModifyDiskNumberPriceRequest {
+	s.DiskRole = &v
+	return s
 }
 
 func (s *QueryModifyDiskNumberPriceRequest) SetInstanceId(v string) *QueryModifyDiskNumberPriceRequest {

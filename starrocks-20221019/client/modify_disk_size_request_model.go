@@ -11,6 +11,8 @@ type iModifyDiskSizeRequest interface {
 	GoString() string
 	SetAutoPay(v bool) *ModifyDiskSizeRequest
 	GetAutoPay() *bool
+	SetDiskRole(v string) *ModifyDiskSizeRequest
+	GetDiskRole() *string
 	SetFastMode(v bool) *ModifyDiskSizeRequest
 	GetFastMode() *bool
 	SetInstanceId(v string) *ModifyDiskSizeRequest
@@ -21,14 +23,16 @@ type iModifyDiskSizeRequest interface {
 	GetPromotionOptionNo() *string
 	SetTarget(v int32) *ModifyDiskSizeRequest
 	GetTarget() *int32
+	SetWalTarget(v int32) *ModifyDiskSizeRequest
+	GetWalTarget() *int32
 }
 
 type ModifyDiskSizeRequest struct {
-	// Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.
+	// Specifies whether to automatically pay for all products specified in the Products parameter.
 	//
-	// - true: Automatic payment.
+	// - true: Enables automatic payment.
 	//
-	// - false: No automatic payment.
+	// - false: Disables automatic payment.
 	//
 	// if can be null:
 	// true
@@ -37,11 +41,17 @@ type ModifyDiskSizeRequest struct {
 	//
 	// false
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// Specifies whether to use the fast restart mode for restart. Default value: false.
+	// The disk role to be adjusted for a dual-disk KV compute group. DATA indicates the data disk, and WAL indicates the write-ahead log (WAL) disk. Omit this parameter for a single-disk compute group.
 	//
-	// - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.
+	// example:
 	//
-	// - false: Restarts compute nodes in rolling restart mode.
+	// DATA
+	DiskRole *string `json:"DiskRole,omitempty" xml:"DiskRole,omitempty"`
+	// Specifies whether to restart in fast restart mode. Default value: false.
+	//
+	// - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.
+	//
+	// - false: Restarts the compute nodes in rolling restart mode.
 	//
 	// example:
 	//
@@ -77,6 +87,12 @@ type ModifyDiskSizeRequest struct {
 	//
 	// 500
 	Target *int32 `json:"Target,omitempty" xml:"Target,omitempty"`
+	// The target capacity of a single WAL disk when you expand both the data disk and the WAL disk of a dual-disk KV compute group at the same time. Unit: GiB. In this case, set DiskRole to DATA and specify Target as the target capacity of the data disk. Both target capacities must be greater than the current capacities.
+	//
+	// example:
+	//
+	// 100
+	WalTarget *int32 `json:"WalTarget,omitempty" xml:"WalTarget,omitempty"`
 }
 
 func (s ModifyDiskSizeRequest) String() string {
@@ -89,6 +105,10 @@ func (s ModifyDiskSizeRequest) GoString() string {
 
 func (s *ModifyDiskSizeRequest) GetAutoPay() *bool {
 	return s.AutoPay
+}
+
+func (s *ModifyDiskSizeRequest) GetDiskRole() *string {
+	return s.DiskRole
 }
 
 func (s *ModifyDiskSizeRequest) GetFastMode() *bool {
@@ -111,8 +131,17 @@ func (s *ModifyDiskSizeRequest) GetTarget() *int32 {
 	return s.Target
 }
 
+func (s *ModifyDiskSizeRequest) GetWalTarget() *int32 {
+	return s.WalTarget
+}
+
 func (s *ModifyDiskSizeRequest) SetAutoPay(v bool) *ModifyDiskSizeRequest {
 	s.AutoPay = &v
+	return s
+}
+
+func (s *ModifyDiskSizeRequest) SetDiskRole(v string) *ModifyDiskSizeRequest {
+	s.DiskRole = &v
 	return s
 }
 
@@ -138,6 +167,11 @@ func (s *ModifyDiskSizeRequest) SetPromotionOptionNo(v string) *ModifyDiskSizeRe
 
 func (s *ModifyDiskSizeRequest) SetTarget(v int32) *ModifyDiskSizeRequest {
 	s.Target = &v
+	return s
+}
+
+func (s *ModifyDiskSizeRequest) SetWalTarget(v int32) *ModifyDiskSizeRequest {
+	s.WalTarget = &v
 	return s
 }
 

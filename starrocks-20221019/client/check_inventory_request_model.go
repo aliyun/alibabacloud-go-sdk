@@ -16,7 +16,7 @@ type iCheckInventoryRequest interface {
 }
 
 type CheckInventoryRequest struct {
-	// Cluster information.
+	// The cluster information.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CheckInventoryRequest struct {
 	//
 	// }
 	ClusterInfo *string `json:"ClusterInfo,omitempty" xml:"ClusterInfo,omitempty"`
-	// Zone.
+	// The zone.
 	//
 	// example:
 	//

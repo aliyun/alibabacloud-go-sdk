@@ -26,7 +26,7 @@ type iUpdateInstanceNameResponseBody interface {
 }
 
 type UpdateInstanceNameResponseBody struct {
-	// The detailed information about the failed permission verification.
+	// The details of the permission check failure.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type UpdateInstanceNameResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

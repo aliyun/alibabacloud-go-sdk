@@ -24,37 +24,37 @@ type iTogglePublicSlbResponseBody interface {
 }
 
 type TogglePublicSlbResponseBody struct {
-	// Returned data.
+	// Indicates whether the operation is successful.
 	//
 	// example:
 	//
-	// 24151320976****
+	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Error code.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParams
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// Error message.
+	// The error message.
 	//
 	// example:
 	//
 	// Invalid params: [instance not exists].
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// HTTP request status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Is the request successful?
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

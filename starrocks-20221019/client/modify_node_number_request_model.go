@@ -26,11 +26,11 @@ type iModifyNodeNumberRequest interface {
 }
 
 type ModifyNodeNumberRequest struct {
-	// Specifies whether to automatically purchase (pay for) all products specified in the Products parameter. Valid values:
+	// Specifies whether automatic payment is enabled for all products specified in the Products parameter.
 	//
-	// - true: Automatic payment.
+	// - true: Enables automatic payment.
 	//
-	// - false: No automatic payment.
+	// - false: Disables automatic payment.
 	//
 	// if can be null:
 	// true
@@ -55,7 +55,7 @@ type ModifyNodeNumberRequest struct {
 	//
 	// ng-3d5ce6454354****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The decommission concurrency for BE scale-in scenarios in compute-storage coupled mode. Default value: 1.
+	// The number of concurrent decommission tasks during the scale-in of shared-nothing BE nodes. Default value: 1.
 	//
 	// example:
 	//
@@ -75,7 +75,7 @@ type ModifyNodeNumberRequest struct {
 	//
 	// 3
 	Target *int32 `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The wait time for running tasks to complete before dropping nodes during CN scale-in scenarios in compute-storage decoupled mode.
+	// The waiting period for running tasks to complete before dropping nodes during the scale-in of shared-data CN nodes.
 	//
 	// example:
 	//

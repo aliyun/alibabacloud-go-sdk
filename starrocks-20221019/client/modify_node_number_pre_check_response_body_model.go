@@ -26,7 +26,7 @@ type iModifyNodeNumberPreCheckResponseBody interface {
 }
 
 type ModifyNodeNumberPreCheckResponseBody struct {
-	// The detailed information about the failed permission verification.
+	// The details of the failed permission check.
 	//
 	// example:
 	//

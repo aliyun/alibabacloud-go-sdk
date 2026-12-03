@@ -22,7 +22,7 @@ type iQueryModifyDiskTypePriceRequest interface {
 }
 
 type QueryModifyDiskTypePriceRequest struct {
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type QueryModifyDiskTypePriceRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Compute group ID.
+	// The compute group ID.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type QueryModifyDiskTypePriceRequest struct {
 	//
 	// ng-d332aa8bca48****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// Coupon ID.
+	// The coupon ID.
 	//
 	// example:
 	//
 	// youhuiquan_12378dfj6
 	PromotionOptionNo *string `json:"PromotionOptionNo,omitempty" xml:"PromotionOptionNo,omitempty"`
-	// Target disk type.
+	// The target disk type.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type QueryModifyDiskTypePriceRequest struct {
 	//
 	// essd
 	TargetDiskType *string `json:"TargetDiskType,omitempty" xml:"TargetDiskType,omitempty"`
-	// Target disk performance.
+	// The target disk performance level.
 	//
 	// This parameter is required.
 	//

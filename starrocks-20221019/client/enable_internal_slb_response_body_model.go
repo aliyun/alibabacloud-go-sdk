@@ -24,7 +24,7 @@ type iEnableInternalSlbResponseBody interface {
 }
 
 type EnableInternalSlbResponseBody struct {
-  // Indicates whether the internal SLB was enabled. Valid values: true, false.
+  // The returned data.
   // 
   // example:
   // 
@@ -54,7 +54,7 @@ type EnableInternalSlbResponseBody struct {
   // 
   // 32A44F0D-BFF6-5664-999A-218BBDE74XXX
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the request was successful. Valid values: true, false.
+  // Indicates whether the request is successful.
   // 
   // example:
   // 

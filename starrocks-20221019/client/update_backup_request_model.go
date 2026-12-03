@@ -18,19 +18,19 @@ type iUpdateBackupRequest interface {
 }
 
 type UpdateBackupRequest struct {
-	// The ID of the region where the cluster is located.
+	// The region ID of the cluster.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the backup job.
+	// The ID of the backup task.
 	//
 	// example:
 	//
 	// bk-t1232839
 	BackupTaskId *string `json:"backupTaskId,omitempty" xml:"backupTaskId,omitempty"`
-	// The description of the backup.
+	// The backup description.
 	//
 	// example:
 	//

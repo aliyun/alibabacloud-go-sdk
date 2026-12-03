@@ -58,7 +58,7 @@ type QueryModifyCuPriceResponseBody struct {
 	//
 	// B67D142D-D54E-184F-A306-22BDC01B2XXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//
@@ -156,10 +156,6 @@ type QueryModifyCuPriceResponseBodyData struct {
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
 	// The price reduction ratio.
-	//
-	// example:
-	//
-	// 0
 	DepreciateInfo *QueryModifyCuPriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
 	// The discount amount, which is calculated by subtracting the payable amount on the bill (including the coupon deduction amount) from the original amount.
 	//
@@ -169,7 +165,7 @@ type QueryModifyCuPriceResponseBodyData struct {
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
 	// The coupon information.
 	OptionalPromotions []*QueryModifyCuPriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// The original price, which is calculated by multiplying the list price by the billable usage.
+	// The original amount, which is calculated by multiplying the list price by the billable usage.
 	//
 	// example:
 	//
@@ -177,13 +173,13 @@ type QueryModifyCuPriceResponseBodyData struct {
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
 	// The returned data structure.
 	Rules []*QueryModifyCuPriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The discount price based on the official website discount.
+	// The discounted price based on the official discount.
 	//
 	// example:
 	//
 	// 7986
 	StandDiscountPrice *float32 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// The official website discount price.
+	// The official discount price.
 	//
 	// example:
 	//
@@ -344,13 +340,13 @@ type QueryModifyCuPriceResponseBodyDataComponentPrices struct {
 	//
 	// 0
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
-	// The original price.
+	// The original amount.
 	//
 	// example:
 	//
 	// 7986
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// The final price, which is the original price minus the discount.
+	// The final price, which is the original amount minus the discount amount.
 	//
 	// example:
 	//
@@ -413,7 +409,7 @@ type QueryModifyCuPriceResponseBodyDataDepreciateInfo struct {
 	//
 	// 0
 	CheapRate *float32 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
-	// The total official website price after the price reduction.
+	// The total official price after the price reduction.
 	//
 	// example:
 	//
@@ -425,7 +421,7 @@ type QueryModifyCuPriceResponseBodyDataDepreciateInfo struct {
 	//
 	// true
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
-	// The original total official website price.
+	// The original total official price.
 	//
 	// example:
 	//
@@ -542,7 +538,7 @@ func (s *QueryModifyCuPriceResponseBodyDataOptionalPromotions) Validate() error 
 }
 
 type QueryModifyCuPriceResponseBodyDataRules struct {
-	// Queries the price for bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
+	// The price for batch purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
 	//
 	// Default value: 1.
 	//

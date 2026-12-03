@@ -22,11 +22,11 @@ type iModifyDiskPerformanceLevelRequest interface {
 }
 
 type ModifyDiskPerformanceLevelRequest struct {
-	// Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
+	// Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:
 	//
-	// - true: automatic payment.
+	// - true: enables automatic payment.
 	//
-	// - false: no automatic payment.
+	// - false: disables automatic payment.
 	//
 	// if can be null:
 	// true
@@ -57,7 +57,7 @@ type ModifyDiskPerformanceLevelRequest struct {
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionOptionNo *string `json:"PromotionOptionNo,omitempty" xml:"PromotionOptionNo,omitempty"`
-	// The target disk performance level (PL).
+	// The target cloud disk performance level.
 	//
 	// This parameter is required.
 	//

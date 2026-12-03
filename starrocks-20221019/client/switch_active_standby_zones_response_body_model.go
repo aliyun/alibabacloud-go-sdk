@@ -26,17 +26,17 @@ type iSwitchActiveStandbyZonesResponseBody interface {
 }
 
 type SwitchActiveStandbyZonesResponseBody struct {
-	// Details about access denial.
+	// AccessDeniedDetail
 	//
 	// example:
 	//
 	// {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The version number of an available upgrade.
+	// Indicates whether the operation was successful.
 	//
 	// example:
 	//
-	// 24151320976****
+	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error code.
 	//

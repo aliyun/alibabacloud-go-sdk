@@ -32,33 +32,33 @@ type QueryPriceV1ResponseBody struct {
 	//
 	// {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Response data.
+	// The returned data.
 	Data *QueryPriceV1ResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Error code.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParams
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// Error message.
+	// The error message.
 	//
 	// example:
 	//
 	// Invalid params: [instance not exists].
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -147,47 +147,47 @@ func (s *QueryPriceV1ResponseBody) Validate() error {
 }
 
 type QueryPriceV1ResponseBodyData struct {
-	// Component prices.
+	// The component prices.
 	ComponentPrices []*QueryPriceV1ResponseBodyDataComponentPrices `json:"ComponentPrices,omitempty" xml:"ComponentPrices,omitempty" type:"Repeated"`
-	// Currency.
+	// The currency.
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// Promotion information.
+	// The promotion information.
 	DepreciateInfo *QueryPriceV1ResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// Discount amount = original amount − billable amount (including coupon discounts).
+	// The discount amount, which equals the original price minus the payable amount on the bill, including the amount deducted by coupons.
 	//
 	// example:
 	//
 	// 0
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
-	// Product original price.
+	// The original price of the product.
 	ModuleInstance []*QueryPriceV1ResponseBodyDataModuleInstance `json:"ModuleInstance,omitempty" xml:"ModuleInstance,omitempty" type:"Repeated"`
-	// Coupon information.
+	// The coupon information.
 	OptionalPromotions []*QueryPriceV1ResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// Original amount = list price × usage.
+	// The original price, which equals the list price multiplied by the billable usage.
 	//
 	// example:
 	//
 	// 8094
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// Response data structure.
+	// The returned data structure.
 	Rules []*QueryPriceV1ResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// Discounted price.
+	// The discount price.
 	//
 	// example:
 	//
 	// 8094
 	StandDiscountPrice *float32 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// Official discounted price.
+	// The discounted price on the official website.
 	//
 	// example:
 	//
 	// 8094
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// Final amount.
+	// The transaction amount.
 	//
 	// example:
 	//
@@ -348,25 +348,25 @@ func (s *QueryPriceV1ResponseBodyData) Validate() error {
 }
 
 type QueryPriceV1ResponseBodyDataComponentPrices struct {
-	// Component name.
+	// The component name.
 	//
 	// example:
 	//
 	// FE
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// Order discount amount.
+	// The order discount amount.
 	//
 	// example:
 	//
 	// 0
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
-	// Original price.
+	// The original price.
 	//
 	// example:
 	//
 	// 3192
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// Final price = original price − discount amount.
+	// The final price, which is the original price minus the discount amount.
 	//
 	// example:
 	//
@@ -423,25 +423,25 @@ func (s *QueryPriceV1ResponseBodyDataComponentPrices) Validate() error {
 }
 
 type QueryPriceV1ResponseBodyDataDepreciateInfo struct {
-	// Discount rate.
+	// The price reduction ratio.
 	//
 	// example:
 	//
 	// 0
 	CheapRate *float32 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
-	// Total official price after discount.
+	// The total official website price after the price reduction.
 	//
 	// example:
 	//
 	// 8094
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether to display the discount rate.
+	// Indicates whether the price reduction margin is displayed.
 	//
 	// example:
 	//
 	// true
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
-	// Original total official price.
+	// The original total price on the official website.
 	//
 	// example:
 	//
@@ -498,25 +498,25 @@ func (s *QueryPriceV1ResponseBodyDataDepreciateInfo) Validate() error {
 }
 
 type QueryPriceV1ResponseBodyDataModuleInstance struct {
-	// Pricing module code.
+	// The pricing module code.
 	//
 	// example:
 	//
 	// cu_num
 	ModuleCode *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
-	// Pricing module name.
+	// The pricing module name.
 	//
 	// example:
 	//
 	// CU
 	ModuleName *string `json:"ModuleName,omitempty" xml:"ModuleName,omitempty"`
-	// Discounted price.
+	// The discounted price.
 	//
 	// example:
 	//
 	// 1622
 	StandPrice *string `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// Product original price.
+	// The original price of the product.
 	//
 	// example:
 	//
@@ -573,19 +573,19 @@ func (s *QueryPriceV1ResponseBodyDataModuleInstance) Validate() error {
 }
 
 type QueryPriceV1ResponseBodyDataOptionalPromotions struct {
-	// Coupon description.
+	// The coupon description.
 	//
 	// example:
 	//
 	// youhuiquan_desc
 	PromotionDesc *string `json:"PromotionDesc,omitempty" xml:"PromotionDesc,omitempty"`
-	// Coupon name.
+	// The coupon name.
 	//
 	// example:
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionName *string `json:"PromotionName,omitempty" xml:"PromotionName,omitempty"`
-	// Coupon ID.
+	// The ID of the coupon.
 	//
 	// example:
 	//
@@ -633,19 +633,19 @@ func (s *QueryPriceV1ResponseBodyDataOptionalPromotions) Validate() error {
 }
 
 type QueryPriceV1ResponseBodyDataRules struct {
-	// Quantity.
+	// The quantity.
 	//
 	// example:
 	//
 	// 1
 	Amount *float32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// Rule name.
+	// The rule name.
 	//
 	// example:
 	//
 	// rule_8usi12321sa
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Rule ID.
+	// The rule ID.
 	//
 	// example:
 	//

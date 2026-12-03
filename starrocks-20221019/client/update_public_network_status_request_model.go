@@ -34,7 +34,7 @@ type UpdatePublicNetworkStatusRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the compute group.
+	// The compute group ID.
 	//
 	// example:
 	//

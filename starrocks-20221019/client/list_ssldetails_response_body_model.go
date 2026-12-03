@@ -154,19 +154,19 @@ type ListSSLDetailsResponseBodyData struct {
 	//
 	// true
 	IsValid *bool `json:"IsValid,omitempty" xml:"IsValid,omitempty"`
-	// The Distinguished Name (DN) of the certificate\\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
+	// The Distinguished Name (DN) of the certificate\"s issuer. For a system-generated certificate, this value matches the `SubjectDN`. For a custom certificate, it identifies the Certificate Authority (CA) that issued the certificate.
 	//
 	// example:
 	//
 	// CN=fe-sr-cn-xxx123-internal.starrocks.aliyuncs.com, OU=Aliyun Big Data Platform EMR StarRocks, O=Aliyun, L=BJ, ST=CN, C=CN
 	IssuerDN *string `json:"IssuerDN,omitempty" xml:"IssuerDN,omitempty"`
-	// The end time of the certificate\\"s validity period.
+	// The end time of the certificate\"s validity period.
 	//
 	// example:
 	//
 	// 1751010702000
 	NotAfter *int64 `json:"NotAfter,omitempty" xml:"NotAfter,omitempty"`
-	// The start time of the certificate\\"s validity period.
+	// The start time of the certificate\"s validity period.
 	//
 	// example:
 	//
@@ -196,7 +196,7 @@ type ListSSLDetailsResponseBodyData struct {
 	//
 	// valid
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The subject\\"s Distinguished Name (DN), which includes the following information:
+	// The subject\"s Distinguished Name (DN), which includes the following information:
 	//
 	// - **C**: The country code where the organization is located.
 	//

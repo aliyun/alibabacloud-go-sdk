@@ -36,73 +36,73 @@ type iRestoreInstanceRequest interface {
 }
 
 type RestoreInstanceRequest struct {
-	// Cluster administrator password.
+	// The cluster administrator password.
 	//
 	// example:
 	//
 	// password_example
 	AdminPassword *string `json:"AdminPassword,omitempty" xml:"AdminPassword,omitempty"`
-	// Enable auto-renewal. This parameter applies only when PayType is prePaid. Default: false.
+	// Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// Backup job ID.
+	// The backup task ID.
 	//
 	// example:
 	//
 	// bk-adskj23hd9s
 	BackupTaskId *string `json:"BackupTaskId,omitempty" xml:"BackupTaskId,omitempty"`
-	// Subscription duration. This parameter applies only when PayType is prePaid.
+	// The subscription duration. This parameter is valid only when PayType is set to PrePaid.
 	//
 	// example:
 	//
 	// 1
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// Instance name.
+	// The instance name.
 	//
 	// example:
 	//
 	// c1
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// Payment type:
+	// The billing method. Valid values:
 	//
-	// prePaid for subscription
+	// - prePaid: subscription.
 	//
-	// postPaid for pay-as-you-go
+	// - postPaid: pay-as-you-go.
 	//
 	// example:
 	//
 	// prePaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// Billing cycle unit. This parameter applies only when PayType is prePaid.
+	// The unit of the billing cycle. This parameter is valid only when PayType is set to PrePaid. Valid values:
 	//
-	// Month for monthly billing
+	// - Month: month.
 	//
-	// Year for yearly billing
+	// - Year: year.
 	//
 	// example:
 	//
 	// Month
 	PricingCycle *string `json:"PricingCycle,omitempty" xml:"PricingCycle,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Resource group ID.
+	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-aekzllkih7jqxxx
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Tag struct.
+	// The tag struct.
 	Tags []*RestoreInstanceRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// VSwitch and zone information.
+	// The vSwitch and zone information.
 	VSwitches []*RestoreInstanceRequestVSwitches `json:"VSwitches,omitempty" xml:"VSwitches,omitempty" type:"Repeated"`
-	// VPC ID.
+	// vpc ID
 	//
 	// example:
 	//
@@ -249,17 +249,17 @@ func (s *RestoreInstanceRequest) Validate() error {
 }
 
 type RestoreInstanceRequestTags struct {
-	// Tag key.
+	// The tag key.
 	//
 	// example:
 	//
 	// dukang-chengdu-sgueg
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// Tag value.
+	// The tag value.
 	//
 	// example:
 	//
-	// {\\"reasons\\": [], \\"patterns\\": [], \\"aggregates\\": [], \\"event_statistic\\": {\\"statistic\\": {}}}
+	// {\"reasons\": [], \"patterns\": [], \"aggregates\": [], \"event_statistic\": {\"statistic\": {}}}
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 
@@ -294,13 +294,13 @@ func (s *RestoreInstanceRequestTags) Validate() error {
 }
 
 type RestoreInstanceRequestVSwitches struct {
-	// VSwitch ID.
+	// The vSwitch ID.
 	//
 	// example:
 	//
 	// vsw-bp19mlh98tm9teyyd****
 	VswId *string `json:"VswId,omitempty" xml:"VswId,omitempty"`
-	// Zone ID of the VSwitch.
+	// The zone ID of the vSwitch.
 	//
 	// example:
 	//

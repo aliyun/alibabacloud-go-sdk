@@ -34,39 +34,39 @@ type GetNodeGroupFeatureGateResponseBody struct {
 	//
 	// {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Returned data.
+	// The returned data.
 	Data *GetNodeGroupFeatureGateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Error code.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParams
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// Error message.
+	// The error message.
 	//
 	// example:
 	//
 	// Invalid params: [instance not exists].
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Is the request successful?
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// false
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// Total number of instances.
+	// The total number of instances.
 	//
 	// example:
 	//
@@ -164,25 +164,25 @@ func (s *GetNodeGroupFeatureGateResponseBody) Validate() error {
 }
 
 type GetNodeGroupFeatureGateResponseBodyData struct {
-	// Node restart required after modifying disk size.
+	// Indicates whether nodes must be restarted after the disk size is modified.
 	//
 	// example:
 	//
 	// true
 	NeedRestartAfterModifyDiskSize *bool `json:"NeedRestartAfterModifyDiskSize,omitempty" xml:"NeedRestartAfterModifyDiskSize,omitempty"`
-	// Supports modifying resources with fast restart.
+	// Indicates whether resources can be modified by using fast restart.
 	//
 	// example:
 	//
 	// true
 	SupportFastModeModifyResource *bool `json:"SupportFastModeModifyResource,omitempty" xml:"SupportFastModeModifyResource,omitempty"`
-	// Supports fast restart.
+	// Indicates whether fast restart is supported.
 	//
 	// example:
 	//
 	// true
 	SupportFastRestart *bool `json:"SupportFastRestart,omitempty" xml:"SupportFastRestart,omitempty"`
-	// Supports modifying specification type.
+	// Indicates whether the specification type can be modified.
 	//
 	// example:
 	//

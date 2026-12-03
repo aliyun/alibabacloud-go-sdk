@@ -26,7 +26,7 @@ type iQueryModifySpecTypePriceResponseBody interface {
 }
 
 type QueryModifySpecTypePriceResponseBody struct {
-	// Details about access denial.
+	// AccessDeniedDetail
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type QueryModifySpecTypePriceResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -155,9 +155,9 @@ type QueryModifySpecTypePriceResponseBodyData struct {
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The name of the campaign.
+	// The promotion name.
 	DepreciateInfo *QueryModifySpecTypePriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// The discount amount. Formula: Original amount - Payable amount on the bill. The payable amount includes the amount deducted by coupons.
+	// The discount amount, which equals the original price minus the payable amount on the bill (including the coupon deduction amount).
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type QueryModifySpecTypePriceResponseBodyData struct {
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
 	// The coupon information.
 	OptionalPromotions []*QueryModifySpecTypePriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// The original price. Formula: List price × Billed usage.
+	// The original price, which equals the list price multiplied by the billable usage.
 	//
 	// example:
 	//
@@ -173,7 +173,7 @@ type QueryModifySpecTypePriceResponseBodyData struct {
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
 	// The price calculation rules.
 	Rules []*QueryModifySpecTypePriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The discounted price that is based on the official website discount.
+	// The discounted price based on the official website discount.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type QueryModifySpecTypePriceResponseBodyData struct {
 	//
 	// 5612
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// The amount.
+	// The transaction amount.
 	//
 	// example:
 	//
@@ -346,7 +346,7 @@ type QueryModifySpecTypePriceResponseBodyDataComponentPrices struct {
 	//
 	// 5612
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// The final price. The final price is the original price minus the discount.
+	// The final price, which is the original price minus the discount.
 	//
 	// example:
 	//
@@ -415,7 +415,7 @@ type QueryModifySpecTypePriceResponseBodyDataDepreciateInfo struct {
 	//
 	// 5612
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether to display the price reduction.
+	// Indicates whether to display the price reduction margin.
 	//
 	// example:
 	//

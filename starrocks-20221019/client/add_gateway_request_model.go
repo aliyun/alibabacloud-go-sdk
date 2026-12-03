@@ -24,13 +24,13 @@ type AddGatewayRequest struct {
 	//
 	// 3
 	FeNodeNumber *int32 `json:"FeNodeNumber,omitempty" xml:"FeNodeNumber,omitempty"`
-	// The alias for the private gateway.
+	// The alias of the private gateway.
 	//
 	// example:
 	//
 	// eas_automation_test
 	GatewayName *string `json:"GatewayName,omitempty" xml:"GatewayName,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type SwitchActiveStandbyZonesRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the target zone.
+	// The target zone ID.
 	//
 	// example:
 	//

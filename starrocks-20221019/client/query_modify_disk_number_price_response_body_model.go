@@ -32,7 +32,7 @@ type QueryModifyDiskNumberPriceResponseBody struct {
 	//
 	// {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The ID of the order.
+	// The order ID.
 	Data *QueryModifyDiskNumberPriceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -46,19 +46,19 @@ type QueryModifyDiskNumberPriceResponseBody struct {
 	//
 	// null
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The HTTP status code of the request.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE74XXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ func (s *QueryModifyDiskNumberPriceResponseBody) Validate() error {
 }
 
 type QueryModifyDiskNumberPriceResponseBodyData struct {
-	// The prices of components.
+	// The component prices.
 	ComponentPrices []*QueryModifyDiskNumberPriceResponseBodyDataComponentPrices `json:"ComponentPrices,omitempty" xml:"ComponentPrices,omitempty" type:"Repeated"`
 	// The currency.
 	//
@@ -155,13 +155,9 @@ type QueryModifyDiskNumberPriceResponseBodyData struct {
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The total official price after discount.
-	//
-	// example:
-	//
-	// 17629
+	// The total official website price after the price reduction.
 	DepreciateInfo *QueryModifyDiskNumberPriceResponseBodyDataDepreciateInfo `json:"DepreciateInfo,omitempty" xml:"DepreciateInfo,omitempty" type:"Struct"`
-	// The discount amount = original amount − payable amount on the bill (including coupon deductions).
+	// The discount amount. Discount amount = Original amount - Payable amount (including coupon deductions).
 	//
 	// example:
 	//
@@ -169,27 +165,27 @@ type QueryModifyDiskNumberPriceResponseBodyData struct {
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
 	// The coupon information.
 	OptionalPromotions []*QueryModifyDiskNumberPriceResponseBodyDataOptionalPromotions `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty" type:"Repeated"`
-	// The original amount = catalog price × usage.
+	// The original price. Original amount = List price × Billable usage.
 	//
 	// example:
 	//
 	// 17629
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// The list of rules that match your request. Each item is a matching rule. Only matching rule information and the location of each matching rule are returned.
+	// The list of rule hits. Each item represents a rule. Only the hit rule information and the position information of the hit rules are returned.
 	Rules []*QueryModifyDiskNumberPriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The discounted price.
+	// The discount price.
 	//
 	// example:
 	//
 	// 17629
 	StandDiscountPrice *float32 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// The official discounted price.
+	// The official website discount price.
 	//
 	// example:
 	//
 	// 17629
 	StandPrice *float32 `json:"StandPrice,omitempty" xml:"StandPrice,omitempty"`
-	// The final amount.
+	// The transaction amount.
 	//
 	// example:
 	//
@@ -332,25 +328,25 @@ func (s *QueryModifyDiskNumberPriceResponseBodyData) Validate() error {
 }
 
 type QueryModifyDiskNumberPriceResponseBodyDataComponentPrices struct {
-	// The name of the component.
+	// The component name.
 	//
 	// example:
 	//
 	// disk
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The discount amount for the order.
+	// The order discount amount.
 	//
 	// example:
 	//
 	// 0
 	DiscountAmount *float32 `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
-	// The original amount.
+	// The original price.
 	//
 	// example:
 	//
 	// 17629
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// The final amount, which equals the original amount minus the discount.
+	// The final price, which is the original price minus the discount.
 	//
 	// example:
 	//
@@ -407,25 +403,25 @@ func (s *QueryModifyDiskNumberPriceResponseBodyDataComponentPrices) Validate() e
 }
 
 type QueryModifyDiskNumberPriceResponseBodyDataDepreciateInfo struct {
-	// The discount rate.
+	// The price reduction ratio.
 	//
 	// example:
 	//
 	// 0
 	CheapRate *float32 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
-	// The total official price after discount.
+	// The total official website price after the price reduction.
 	//
 	// example:
 	//
 	// 17629
 	CheapStandAmount *float32 `json:"CheapStandAmount,omitempty" xml:"CheapStandAmount,omitempty"`
-	// Indicates whether to show the discount amount.
+	// Indicates whether to display the price reduction margin.
 	//
 	// example:
 	//
 	// true
 	IsShow *bool `json:"IsShow,omitempty" xml:"IsShow,omitempty"`
-	// The original total official price.
+	// The original total official website price.
 	//
 	// example:
 	//
@@ -482,19 +478,19 @@ func (s *QueryModifyDiskNumberPriceResponseBodyDataDepreciateInfo) Validate() er
 }
 
 type QueryModifyDiskNumberPriceResponseBodyDataOptionalPromotions struct {
-	// The description of the coupon.
+	// The coupon description.
 	//
 	// example:
 	//
 	// youhuiquan_desc
 	PromotionDesc *string `json:"PromotionDesc,omitempty" xml:"PromotionDesc,omitempty"`
-	// The name of the coupon.
+	// The coupon name.
 	//
 	// example:
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionName *string `json:"PromotionName,omitempty" xml:"PromotionName,omitempty"`
-	// The ID of the coupon.
+	// The coupon ID.
 	//
 	// example:
 	//
@@ -542,7 +538,7 @@ func (s *QueryModifyDiskNumberPriceResponseBodyDataOptionalPromotions) Validate(
 }
 
 type QueryModifyDiskNumberPriceResponseBodyDataRules struct {
-	// The number of Elastic Compute Service (ECS) instances for which you want to query the price. Valid values: 1 to 1000. Default value: 1.
+	// The quantity used to query the price of bulk purchasing Elastic Computing Service servers with a specific configuration. Valid values: 1 to 1000.
 	//
 	// Default value: 1.
 	//
@@ -550,13 +546,13 @@ type QueryModifyDiskNumberPriceResponseBodyDataRules struct {
 	//
 	// 3
 	Amount *float32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// The name of the rule.
+	// The rule name.
 	//
 	// example:
 	//
 	// rule_12hus92
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the rule.
+	// The rule ID.
 	//
 	// example:
 	//

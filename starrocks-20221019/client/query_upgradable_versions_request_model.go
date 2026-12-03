@@ -24,11 +24,11 @@ type QueryUpgradableVersionsRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Specifies whether to query the minor versions that you can upgrade to. Default value: true. Valid values:
+	// Specifies whether to query the list of upgradable minor versions. Default value: true. Valid values:
 	//
-	// - true: The minor versions that you can upgrade to.
+	// - true: Queries the list of upgradable minor versions.
 	//
-	// - false: The major versions that you can upgrade to.
+	// - false: Queries the list of upgradable major versions.
 	//
 	// example:
 	//

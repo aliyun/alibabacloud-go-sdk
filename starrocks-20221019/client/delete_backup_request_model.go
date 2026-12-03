@@ -18,7 +18,7 @@ type iDeleteBackupRequest interface {
 }
 
 type DeleteBackupRequest struct {
-	// The backup task ID.
+	// The ID of the backup task.
 	//
 	// This parameter is required.
 	//

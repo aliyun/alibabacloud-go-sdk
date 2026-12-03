@@ -54,7 +54,7 @@ type DescribeInstanceConfigsRequest struct {
 	//
 	// FE
 	ConfigType *string `json:"ConfigType,omitempty" xml:"ConfigType,omitempty"`
-	// The description of the configuration item\\"s feature.
+	// The description of the configuration item\"s feature.
 	//
 	// example:
 	//

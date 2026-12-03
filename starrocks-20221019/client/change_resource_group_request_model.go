@@ -28,7 +28,7 @@ type ChangeResourceGroupRequest struct {
 	//
 	// c-1854345****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the destination resource group.
+	// The ID of the target resource group.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type ChangeResourceGroupRequest struct {
 	//
 	// rg-4352gdf****
 	NewResourceGroupId *string `json:"NewResourceGroupId,omitempty" xml:"NewResourceGroupId,omitempty"`
-	// The ID of the region where the cluster resides.
+	// The ID of the region where the cluster is located.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource type. Only instance is supported.
+	// The resource type. Currently, only instance is supported.
 	//
 	// This parameter is required.
 	//

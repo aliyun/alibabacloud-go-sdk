@@ -22,7 +22,7 @@ type IsolateLeaderRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Enable read/write splitting. The Leader FE node handles write requests, and other nodes handle read requests.
+	// Specifies whether to enable read/write splitting, where the Leader FE node processes write requests and other nodes process read requests.
 	//
 	// example:
 	//

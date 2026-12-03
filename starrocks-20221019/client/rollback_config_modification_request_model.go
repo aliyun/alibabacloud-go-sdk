@@ -18,7 +18,7 @@ type iRollbackConfigModificationRequest interface {
 }
 
 type RollbackConfigModificationRequest struct {
-	// The ID of the configuration modification history.
+	// The ID of the configuration change history record.
 	//
 	// example:
 	//
@@ -30,11 +30,11 @@ type RollbackConfigModificationRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Specifies whether to restart the instance after the configuration is changed. Valid values:
+	// Specifies whether to restart the instance after changing configuration items. Valid values:
 	//
-	// - **true**: Restart the instance.
+	// - **true**: Restarts the instance.
 	//
-	// - **false**: Do not restart the instance.
+	// - **false**: Does not restart the instance.
 	//
 	// example:
 	//

@@ -18,23 +18,23 @@ type iRestartNodeGroupRequest interface {
 }
 
 type RestartNodeGroupRequest struct {
-	// Whether to restart in fast mode. Default value: false.
+	// Specifies whether to restart in fast restart mode. Default value: false. Valid values:
 	//
-	// - true: Restart compute nodes in fast mode. Nodes restart in batches. Within each batch, nodes restart in parallel. Between batches, restarts run sequentially.
+	// - true: Restarts compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute serially.
 	//
-	// - false: Restart compute nodes using rolling restart.
+	// - false: Restarts compute nodes in rolling restart mode.
 	//
 	// example:
 	//
 	// true
 	FastMode *bool `json:"FastMode,omitempty" xml:"FastMode,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the compute group.
+	// The node group ID.
 	//
 	// example:
 	//

@@ -58,7 +58,7 @@ type DescribeBackupsResponseBody struct {
 	//
 	// false
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of query results.
+	// The total number of entries returned.
 	//
 	// example:
 	//
@@ -151,13 +151,13 @@ func (s *DescribeBackupsResponseBody) Validate() error {
 }
 
 type DescribeBackupsResponseBodyData struct {
-	// The end time of the current backup. The time is a UNIX timestamp in milliseconds.
+	// The end time of the current backup. The time is a UNIX timestamp measured in milliseconds.
 	//
 	// example:
 	//
 	// 1742179028000
 	BackupFinishedTime *int64 `json:"BackupFinishedTime,omitempty" xml:"BackupFinishedTime,omitempty"`
-	// The start time of the current backup. The time is a UNIX timestamp in milliseconds.
+	// The start time of the current backup. The time is a UNIX timestamp measured in milliseconds.
 	//
 	// example:
 	//
@@ -171,9 +171,9 @@ type DescribeBackupsResponseBodyData struct {
 	BackupTaskId *string `json:"BackupTaskId,omitempty" xml:"BackupTaskId,omitempty"`
 	// The backup type. Valid values:
 	//
-	// - **0**: quick backup
+	// - **0**: quick backup.
 	//
-	// - **1**: consistent backup
+	// - **1**: consistent backup.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type DescribeBackupsResponseBodyData struct {
 	//
 	// Task description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expiration time of the backup data. The time is a UNIX timestamp in milliseconds.
+	// The expiration time of the backup data. The time is a UNIX timestamp measured in milliseconds.
 	//
 	// example:
 	//
@@ -205,13 +205,13 @@ type DescribeBackupsResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The cloud disk size. Unit: GiB.
+	// The size of the cloud disk, in GiB.
 	//
 	// example:
 	//
 	// 100
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The backup task status.
+	// The status of the backup task.
 	//
 	// example:
 	//
@@ -384,9 +384,9 @@ type DescribeBackupsResponseBodyDataInstanceSnapshot struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The running mode of the cluster. Valid values:
 	//
-	// - shared_nothing: integrated storage and computing
+	// - shared_nothing: integrated storage and computing.
 	//
-	// - shared_data: disaggregated storage and computing
+	// - shared_data: decoupled storage and computing.
 	//
 	// example:
 	//
@@ -394,15 +394,15 @@ type DescribeBackupsResponseBodyDataInstanceSnapshot struct {
 	RunMode *string `json:"RunMode,omitempty" xml:"RunMode,omitempty"`
 	// The specification type of the compute group. Valid values:
 	//
-	// - standard: standard edition
+	// - standard: Standard Edition.
 	//
-	// - localSSD: local SSD
+	// - localSSD: local SSD.
 	//
-	// - bigData: large-capacity storage
+	// - bigData: large-capacity storage.
 	//
-	// - ramEnhanced: memory-enhanced instance family
+	// - ramEnhanced: memory-enhanced instance family.
 	//
-	// - networkEnhanced: network-enhanced
+	// - networkEnhanced: network-enhanced.
 	//
 	// example:
 	//
@@ -545,7 +545,7 @@ func (s *DescribeBackupsResponseBodyDataInstanceSnapshot) Validate() error {
 }
 
 type DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups struct {
-	// The compute group type. Valid values:
+	// The type of the compute group. Valid values:
 	//
 	// - FE
 	//
@@ -561,7 +561,7 @@ type DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups struct {
 	//
 	// FE
 	ComponentType *string `json:"ComponentType,omitempty" xml:"ComponentType,omitempty"`
-	// The number of CUs. A CU (compute unit) is the basic billing unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. Only when SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
+	// The number of CUs. A CU (compute unit) is the basic metering unit of the service. 1 CU equals 1 CPU core and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 CPU core and 8 GiB of memory.
 	//
 	// example:
 	//
@@ -573,7 +573,7 @@ type DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups struct {
 	//
 	// 2
 	DiskNumber *string `json:"DiskNumber,omitempty" xml:"DiskNumber,omitempty"`
-	// The local SSD instance specification of the node group. This value is valid only when the instance is based on ECS and SpecType is set to local SSD or large-capacity storage.
+	// The instance specification of the local SSD for the node group. This value is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
 	//
 	// example:
 	//
@@ -587,15 +587,15 @@ type DescribeBackupsResponseBodyDataInstanceSnapshotNodeGroups struct {
 	ResidentNodeNumber *string `json:"ResidentNodeNumber,omitempty" xml:"ResidentNodeNumber,omitempty"`
 	// The specification type of the compute group. Valid values:
 	//
-	// - standard: standard edition
+	// - standard: Standard Edition.
 	//
-	// - localSSD: local SSD
+	// - localSSD: local SSD.
 	//
-	// - bigData: large-capacity storage
+	// - bigData: large-capacity storage.
 	//
-	// - ramEnhanced: memory-enhanced instance family
+	// - ramEnhanced: memory-enhanced instance family.
 	//
-	// - networkEnhanced: network-enhanced
+	// - networkEnhanced: network-enhanced.
 	//
 	// example:
 	//
@@ -765,7 +765,7 @@ type DescribeBackupsResponseBodyDataSubTasks struct {
 	//
 	// []
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// The task end time. The time is a UNIX timestamp in seconds.
+	// The end time of the task. The time is a UNIX timestamp measured in seconds.
 	//
 	// example:
 	//
@@ -783,13 +783,13 @@ type DescribeBackupsResponseBodyDataSubTasks struct {
 	//
 	// 2025-02-10_backup
 	SnapshotName *string `json:"SnapshotName,omitempty" xml:"SnapshotName,omitempty"`
-	// The task start time. The time is a UNIX timestamp in seconds.
+	// The start time of the task. The time is a UNIX timestamp measured in seconds.
 	//
 	// example:
 	//
 	// 1747708190
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The backup task status.
+	// The status of the backup task.
 	//
 	// example:
 	//

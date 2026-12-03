@@ -28,7 +28,7 @@ type IsolateLeaderResponseBody struct {
 	//
 	// example:
 	//
-	// 24151320976****
+	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error code.
 	//
@@ -42,7 +42,7 @@ type IsolateLeaderResponseBody struct {
 	//
 	// Invalid params: [instance not exists].
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The HTTP request status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type IsolateLeaderResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

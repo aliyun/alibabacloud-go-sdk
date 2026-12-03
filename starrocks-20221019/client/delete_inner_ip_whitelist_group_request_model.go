@@ -16,15 +16,15 @@ type iDeleteInnerIpWhitelistGroupRequest interface {
 }
 
 type DeleteInnerIpWhitelistGroupRequest struct {
-	// Internal network whitelist group name.
+	// The name of the internal network whitelist group.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// test-g1
+	// t1
 	InnerIpWhitelistGroupId *string `json:"InnerIpWhitelistGroupId,omitempty" xml:"InnerIpWhitelistGroupId,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//

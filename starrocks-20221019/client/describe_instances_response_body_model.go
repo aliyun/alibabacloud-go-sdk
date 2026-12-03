@@ -151,19 +151,19 @@ func (s *DescribeInstancesResponseBody) Validate() error {
 }
 
 type DescribeInstancesResponseBodyData struct {
-	// The network access control list (ACL) ID.
+	// The network ACL ID.
 	//
 	// example:
 	//
 	// acl-bp1xc6b9vs013jjtp****
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
-	// The AI dedicated cluster ID. The ID has an af- prefix. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
+	// The ID of the AI dedicated cluster. The ID is prefixed with af-. This parameter is returned if an unreleased dedicated cluster exists, including those being created. If no dedicated cluster is created, this parameter is empty.
 	//
 	// example:
 	//
 	// af-498ae4af
 	AiFunctionClusterId *string `json:"AiFunctionClusterId,omitempty" xml:"AiFunctionClusterId,omitempty"`
-	// The internal network endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
+	// The internal network connection endpoint of the AI dedicated cluster. The format is fe-{AiFunctionClusterId}-internal.starrocks.aliyuncs.com. This parameter is returned only after the dedicated cluster is created. If no dedicated cluster is created, this parameter is empty.
 	//
 	// example:
 	//
@@ -177,23 +177,24 @@ type DescribeInstancesResponseBodyData struct {
 	AiFunctionInstanceId *string `json:"AiFunctionInstanceId,omitempty" xml:"AiFunctionInstanceId,omitempty"`
 	// The instance architecture. Valid values:
 	//
-	// - onEci: Deployed based on Elastic Container Instance (ECI).
+	// - onEci: Deployed on ECI.
 	//
-	// - onECS: Deployed based on Elastic Compute Service (ECS).
+	// - onECS: Deployed on ECS.
 	//
-	// - onBareMetal: Deployed based on bare metal resource pools.
+	// - onBareMetal: Deployed on bare metal resource pools.
 	//
 	// example:
 	//
 	// onECS
 	Architecture *string `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
-	// The time when the cluster was created.
+	// The time when the cluster was created. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
 	//
 	// example:
 	//
 	// 1733292921000
-	BeginTime   *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	ComputeFree *bool  `json:"ComputeFree,omitempty" xml:"ComputeFree,omitempty"`
+	BeginTime *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
+	// Indicates whether the instance is free of charge for compute resources. A value of true indicates a free instance. A value of false indicates a regular paid instance.
+	ComputeFree *bool `json:"ComputeFree,omitempty" xml:"ComputeFree,omitempty"`
 	// Indicates whether the AI center is enabled. Default value: false.
 	EnableAiFunction *bool `json:"EnableAiFunction,omitempty" xml:"EnableAiFunction,omitempty"`
 	// Indicates whether automatic minor version upgrades are allowed.
@@ -222,13 +223,13 @@ type DescribeInstancesResponseBodyData struct {
 	//
 	// true
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The end-of-support date for the cluster version.
+	// The expiration date of the cluster version support. The date format is YYYY-MM-DD.
 	//
 	// example:
 	//
-	// 2026-07
+	// 2026-07-30
 	EosDate *string `json:"EosDate,omitempty" xml:"EosDate,omitempty"`
-	// The expiration time of the cluster.
+	// The time when the cluster expires. The value is a UNIX/POSIX timestamp in milliseconds (UTC).
 	//
 	// example:
 	//
@@ -250,7 +251,7 @@ type DescribeInstancesResponseBodyData struct {
 	//
 	// - not_init: Not initialized.
 	//
-	// - unpaid: Unpaid.
+	// - unpaid: Pending payment.
 	//
 	// - paid: Paid.
 	//
@@ -262,13 +263,13 @@ type DescribeInstancesResponseBodyData struct {
 	//
 	// - running: Running.
 	//
-	// - updating: Upgrading.
+	// - updating: Updating.
 	//
 	// - agent_creating: Creating the agent.
 	//
 	// - agent_scaling_up: Scaling up the agent.
 	//
-	// - modifying_config: Updating configurations.
+	// - modifying_config: Updating the configuration.
 	//
 	// - scaling_out: Scaling out.
 	//
@@ -292,9 +293,9 @@ type DescribeInstancesResponseBodyData struct {
 	//
 	// - modifying_timezone: Modifying the time zone.
 	//
-	// - switch_az: Switching the primary and secondary zones.
+	// - switch_az: Switching between primary and secondary zones.
 	//
-	// - enabling: Recovering.
+	// - enabling: Resuming.
 	//
 	// - disable: Unavailable.
 	//
@@ -312,7 +313,7 @@ type DescribeInstancesResponseBodyData struct {
 	//
 	// running
 	InstanceStatus *string `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
-	// Indicates whether read/write splitting is enabled. If enabled, the leader FE node processes write requests and other nodes process read requests.
+	// Indicates whether read/write splitting is enabled. If enabled, the Leader FE node processes write requests and other nodes process read requests.
 	//
 	// example:
 	//
@@ -430,13 +431,13 @@ type DescribeInstancesResponseBodyData struct {
 	//
 	// shared_nothing
 	RunMode *string `json:"RunMode,omitempty" xml:"RunMode,omitempty"`
-	// The running time of the cluster. Unit: seconds.
+	// The duration for which the cluster has been running. Unit: seconds.
 	//
 	// example:
 	//
 	// 3645445
 	RunningTime *int64 `json:"RunningTime,omitempty" xml:"RunningTime,omitempty"`
-	// Indicates whether the managed security group is used.
+	// Indicates whether it is a managed security group.
 	//
 	// example:
 	//
@@ -448,9 +449,11 @@ type DescribeInstancesResponseBodyData struct {
 	//
 	// sg-8vbaz2etr66a62b9****
 	SgId *string `json:"SgId,omitempty" xml:"SgId,omitempty"`
+	// The list of storage volumes.
+	StorageVolumes []*DescribeInstancesResponseBodyDataStorageVolumes `json:"StorageVolumes,omitempty" xml:"StorageVolumes,omitempty" type:"Repeated"`
 	// The tags bound to the instance.
 	Tags []*DescribeInstancesResponseBodyDataTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The vSwitches.
+	// The list of vSwitches.
 	VSwitches []*DescribeInstancesResponseBodyDataVSwitches `json:"VSwitches,omitempty" xml:"VSwitches,omitempty" type:"Repeated"`
 	// The cluster version.
 	//
@@ -606,6 +609,10 @@ func (s *DescribeInstancesResponseBodyData) GetSecurityGroupManaged() *bool {
 
 func (s *DescribeInstancesResponseBodyData) GetSgId() *string {
 	return s.SgId
+}
+
+func (s *DescribeInstancesResponseBodyData) GetStorageVolumes() []*DescribeInstancesResponseBodyDataStorageVolumes {
+	return s.StorageVolumes
 }
 
 func (s *DescribeInstancesResponseBodyData) GetTags() []*DescribeInstancesResponseBodyDataTags {
@@ -788,6 +795,11 @@ func (s *DescribeInstancesResponseBodyData) SetSgId(v string) *DescribeInstances
 	return s
 }
 
+func (s *DescribeInstancesResponseBodyData) SetStorageVolumes(v []*DescribeInstancesResponseBodyDataStorageVolumes) *DescribeInstancesResponseBodyData {
+	s.StorageVolumes = v
+	return s
+}
+
 func (s *DescribeInstancesResponseBodyData) SetTags(v []*DescribeInstancesResponseBodyDataTags) *DescribeInstancesResponseBodyData {
 	s.Tags = v
 	return s
@@ -814,6 +826,15 @@ func (s *DescribeInstancesResponseBodyData) SetVpcId(v string) *DescribeInstance
 }
 
 func (s *DescribeInstancesResponseBodyData) Validate() error {
+	if s.StorageVolumes != nil {
+		for _, item := range s.StorageVolumes {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.Tags != nil {
 		for _, item := range s.Tags {
 			if item != nil {
@@ -833,6 +854,36 @@ func (s *DescribeInstancesResponseBodyData) Validate() error {
 		}
 	}
 	return nil
+}
+
+type DescribeInstancesResponseBodyDataStorageVolumes struct {
+	// The name of the storage volume.
+	//
+	// example:
+	//
+	// builtin_storage_volume
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+}
+
+func (s DescribeInstancesResponseBodyDataStorageVolumes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeInstancesResponseBodyDataStorageVolumes) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeInstancesResponseBodyDataStorageVolumes) GetName() *string {
+	return s.Name
+}
+
+func (s *DescribeInstancesResponseBodyDataStorageVolumes) SetName(v string) *DescribeInstancesResponseBodyDataStorageVolumes {
+	s.Name = &v
+	return s
+}
+
+func (s *DescribeInstancesResponseBodyDataStorageVolumes) Validate() error {
+	return dara.Validate(s)
 }
 
 type DescribeInstancesResponseBodyDataTags struct {

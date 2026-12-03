@@ -78,7 +78,7 @@ type iCreateInstanceV1Request interface {
 }
 
 type CreateInstanceV1Request struct {
-	// The password of the instance administrator.
+	// The administrator password of the instance.
 	//
 	// This parameter is required.
 	//
@@ -90,23 +90,23 @@ type CreateInstanceV1Request struct {
 	AgentNodeGroup *CreateInstanceV1RequestAgentNodeGroup `json:"AgentNodeGroup,omitempty" xml:"AgentNodeGroup,omitempty" type:"Struct"`
 	// Specifies whether automatic payment is enabled for all products specified in the Products parameter. Valid values:
 	//
-	// - true: Enables automatic payment.
+	// - true: Automatic payment.
 	//
-	// - false: Disables automatic payment.
+	// - false: No automatic payment.
 	//
 	// example:
 	//
 	// false
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// Specifies whether to enable auto-renewal. This parameter takes effect only when PayType is set to PrePaid. Default value: false.
+	// Specifies whether to enable auto-renewal. This parameter is valid only when PayType is set to PrePaid. Default value: false.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The information about the BE or CN compute groups.
+	// The BE or CN compute group information.
 	BackendNodeGroups []*CreateInstanceV1RequestBackendNodeGroups `json:"BackendNodeGroups,omitempty" xml:"BackendNodeGroups,omitempty" type:"Repeated"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can generate the token on your client, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type CreateInstanceV1Request struct {
 	//
 	// paimon_test
 	DlfCatalogName *string `json:"DlfCatalogName,omitempty" xml:"DlfCatalogName,omitempty"`
-	// The type of the DLF catalog, such as paimon or iceberg.
+	// The type of the DLF catalog. Valid values: paimon and iceberg.
 	//
 	// example:
 	//
 	// paimon
 	DlfCatalogType *string `json:"DlfCatalogType,omitempty" xml:"DlfCatalogType,omitempty"`
-	// The subscription duration. This parameter takes effect only when PayType is set to PrePaid.
+	// The subscription duration. This parameter is valid only when PayType is set to PrePaid.
 	//
 	// example:
 	//
@@ -140,13 +140,13 @@ type CreateInstanceV1Request struct {
 	//
 	// true
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The information about the FE node groups.
+	// The FE node group information.
 	FrontendNodeGroups []*CreateInstanceV1RequestFrontendNodeGroups `json:"FrontendNodeGroups,omitempty" xml:"FrontendNodeGroups,omitempty" type:"Repeated"`
 	// The gateway type. Generally, the value is Slb or Privatezone.
 	//
 	// example:
 	//
-	// Traditional\\"\\"
+	// Traditional\"\"
 	GatewayType *string `json:"GatewayType,omitempty" xml:"GatewayType,omitempty"`
 	// The instance name.
 	//
@@ -192,7 +192,7 @@ type CreateInstanceV1Request struct {
 	//
 	// official
 	PackageType *string `json:"PackageType,omitempty" xml:"PackageType,omitempty"`
-	// The billing method of the instance. Valid values:
+	// The billing method. Valid values:
 	//
 	// <ol>
 	//
@@ -218,13 +218,13 @@ type CreateInstanceV1Request struct {
 	//
 	// </ul>
 	//
-	// This parameter takes effect only when PayType is set to PrePaid.
+	// This parameter is valid only when PayType is set to PrePaid.
 	//
 	// example:
 	//
 	// Month
 	PricingCycle *string `json:"PricingCycle,omitempty" xml:"PricingCycle,omitempty"`
-	// The RAM authentication type. A value of RS indicates a Resource Access Management (RAM) user, and a value of RR indicates a RAM role.
+	// The RAM authentication type. Valid values: RS for Resource Access Management (RAM) user and RR for RAM role.
 	//
 	// example:
 	//
@@ -272,7 +272,7 @@ type CreateInstanceV1Request struct {
 	//
 	// shared_data
 	RunMode *string `json:"RunMode,omitempty" xml:"RunMode,omitempty"`
-	// The tags of the instance.
+	// The instance tags.
 	Tags []*CreateInstanceV1RequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The vSwitch and zone information.
 	VSwitches []*CreateInstanceV1RequestVSwitches `json:"VSwitches,omitempty" xml:"VSwitches,omitempty" type:"Repeated"`
@@ -662,7 +662,7 @@ func (s *CreateInstanceV1Request) Validate() error {
 }
 
 type CreateInstanceV1RequestAgentNodeGroup struct {
-	// The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+	// The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
 	//
 	// example:
 	//
@@ -692,13 +692,13 @@ func (s *CreateInstanceV1RequestAgentNodeGroup) Validate() error {
 }
 
 type CreateInstanceV1RequestBackendNodeGroups struct {
-	// The number of CUs. A CU (Compute Unit) is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU equals 1 vCPU and 8 GiB of memory.
+	// The number of compute units (CUs). A CU is the basic billing unit of the service. One CU equals one vCPU and 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, one CU equals one vCPU and 8 GiB of memory.
 	//
 	// example:
 	//
 	// 8
 	Cu *int32 `json:"cu,omitempty" xml:"cu,omitempty"`
-	// The number of disks.
+	// The number of cloud disks.
 	//
 	// if can be null:
 	// false
@@ -707,25 +707,31 @@ type CreateInstanceV1RequestBackendNodeGroups struct {
 	//
 	// 1
 	DiskNumber *int32 `json:"diskNumber,omitempty" xml:"diskNumber,omitempty"`
-	// The local SSD instance type of the node group. This parameter is valid only when the instance is based on ECS and SpecType is set to localSSD or bigData.
+	// The local SSD instance type of the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
 	//
 	// example:
 	//
 	// local_ssd_4_4xlarge
 	LocalStorageInstanceType *string `json:"localStorageInstanceType,omitempty" xml:"localStorageInstanceType,omitempty"`
+	// The name of the compute group. The name of the first compute group is fixed as default_warehouse and can be omitted. Other compute groups must have unique names.
+	//
+	// example:
+	//
+	// analytics
+	NodeGroupName *string `json:"nodeGroupName,omitempty" xml:"nodeGroupName,omitempty"`
 	// The number of nodes.
 	//
 	// example:
 	//
 	// 3
 	ResidentNodeNumber *int32 `json:"residentNodeNumber,omitempty" xml:"residentNodeNumber,omitempty"`
-	// The instance family category of the compute group. Valid values:
+	// The specification type of the compute group. Valid values:
 	//
 	// - standard: Standard.
 	//
 	// - localSSD: Local SSD.
 	//
-	// - bigData: Large storage.
+	// - bigData: Large-capacity storage.
 	//
 	// - ramEnhanced: Memory-enhanced instance family.
 	//
@@ -755,6 +761,30 @@ type CreateInstanceV1RequestBackendNodeGroups struct {
 	//
 	// 100
 	StorageSize *int32 `json:"storageSize,omitempty" xml:"storageSize,omitempty"`
+	// The number of write-ahead log disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.
+	//
+	// example:
+	//
+	// 1
+	WalDiskNumber *int32 `json:"walDiskNumber,omitempty" xml:"walDiskNumber,omitempty"`
+	// The ESSD performance level of the write-ahead log disks in a dual-disk KV compute group.
+	//
+	// example:
+	//
+	// PL1
+	WalStoragePerformanceLevel *string `json:"walStoragePerformanceLevel,omitempty" xml:"walStoragePerformanceLevel,omitempty"`
+	// The capacity of a single write-ahead log disk in a dual-disk KV compute group. Unit: GiB.
+	//
+	// example:
+	//
+	// 50
+	WalStorageSize *int32 `json:"walStorageSize,omitempty" xml:"walStorageSize,omitempty"`
+	// The type of the initial compute group. Valid values: GENERAL, KV, OLAP_INTERNAL, OLAP_LAKE, MULTIMODAL_INTERNAL, and MULTIMODAL_LAKE. Default value: GENERAL.
+	//
+	// example:
+	//
+	// GENERAL
+	WarehouseType *string `json:"warehouseType,omitempty" xml:"warehouseType,omitempty"`
 	// The zone ID.
 	//
 	// example:
@@ -783,6 +813,10 @@ func (s *CreateInstanceV1RequestBackendNodeGroups) GetLocalStorageInstanceType()
 	return s.LocalStorageInstanceType
 }
 
+func (s *CreateInstanceV1RequestBackendNodeGroups) GetNodeGroupName() *string {
+	return s.NodeGroupName
+}
+
 func (s *CreateInstanceV1RequestBackendNodeGroups) GetResidentNodeNumber() *int32 {
 	return s.ResidentNodeNumber
 }
@@ -797,6 +831,22 @@ func (s *CreateInstanceV1RequestBackendNodeGroups) GetStoragePerformanceLevel() 
 
 func (s *CreateInstanceV1RequestBackendNodeGroups) GetStorageSize() *int32 {
 	return s.StorageSize
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) GetWalDiskNumber() *int32 {
+	return s.WalDiskNumber
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) GetWalStoragePerformanceLevel() *string {
+	return s.WalStoragePerformanceLevel
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) GetWalStorageSize() *int32 {
+	return s.WalStorageSize
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) GetWarehouseType() *string {
+	return s.WarehouseType
 }
 
 func (s *CreateInstanceV1RequestBackendNodeGroups) GetZoneId() *string {
@@ -815,6 +865,11 @@ func (s *CreateInstanceV1RequestBackendNodeGroups) SetDiskNumber(v int32) *Creat
 
 func (s *CreateInstanceV1RequestBackendNodeGroups) SetLocalStorageInstanceType(v string) *CreateInstanceV1RequestBackendNodeGroups {
 	s.LocalStorageInstanceType = &v
+	return s
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) SetNodeGroupName(v string) *CreateInstanceV1RequestBackendNodeGroups {
+	s.NodeGroupName = &v
 	return s
 }
 
@@ -838,6 +893,26 @@ func (s *CreateInstanceV1RequestBackendNodeGroups) SetStorageSize(v int32) *Crea
 	return s
 }
 
+func (s *CreateInstanceV1RequestBackendNodeGroups) SetWalDiskNumber(v int32) *CreateInstanceV1RequestBackendNodeGroups {
+	s.WalDiskNumber = &v
+	return s
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) SetWalStoragePerformanceLevel(v string) *CreateInstanceV1RequestBackendNodeGroups {
+	s.WalStoragePerformanceLevel = &v
+	return s
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) SetWalStorageSize(v int32) *CreateInstanceV1RequestBackendNodeGroups {
+	s.WalStorageSize = &v
+	return s
+}
+
+func (s *CreateInstanceV1RequestBackendNodeGroups) SetWarehouseType(v string) *CreateInstanceV1RequestBackendNodeGroups {
+	s.WarehouseType = &v
+	return s
+}
+
 func (s *CreateInstanceV1RequestBackendNodeGroups) SetZoneId(v string) *CreateInstanceV1RequestBackendNodeGroups {
 	s.ZoneId = &v
 	return s
@@ -848,13 +923,13 @@ func (s *CreateInstanceV1RequestBackendNodeGroups) Validate() error {
 }
 
 type CreateInstanceV1RequestFrontendNodeGroups struct {
-	// The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+	// The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
 	//
 	// example:
 	//
 	// 8
 	Cu *int32 `json:"cu,omitempty" xml:"cu,omitempty"`
-	// The number of disks.
+	// The number of cloud disks.
 	//
 	// example:
 	//
@@ -878,7 +953,7 @@ type CreateInstanceV1RequestFrontendNodeGroups struct {
 	//
 	// standard
 	SpecType *string `json:"specType,omitempty" xml:"specType,omitempty"`
-	// The performance level (PL) of the cloud disk. Only pl1 is supported, where a single disk delivers up to 50,000 random read/write IOPS.
+	// The performance level (PL) of the cloud disk. Only pl1 is supported. A single disk delivers up to 50,000 random read/write IOPS.
 	//
 	// example:
 	//
@@ -983,19 +1058,19 @@ func (s *CreateInstanceV1RequestFrontendNodeGroups) Validate() error {
 }
 
 type CreateInstanceV1RequestObserverNodeGroups struct {
-	// The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU equals 1 vCPU and 4 GiB of memory.
+	// The number of compute units (CUs). A CU is the basic metering unit of the service. One CU equals one vCPU and 4 GiB of memory.
 	//
 	// example:
 	//
 	// 8
 	Cu *int32 `json:"cu,omitempty" xml:"cu,omitempty"`
-	// The number of disks.
+	// The number of cloud disks.
 	//
 	// example:
 	//
 	// 1
 	DiskNumber *int32 `json:"diskNumber,omitempty" xml:"diskNumber,omitempty"`
-	// The instance specification for local SSDs. You do not need to specify this parameter for the Observer compute group.
+	// The instance type of the local SSD. You do not need to specify this parameter for the Observer compute group.
 	//
 	// example:
 	//

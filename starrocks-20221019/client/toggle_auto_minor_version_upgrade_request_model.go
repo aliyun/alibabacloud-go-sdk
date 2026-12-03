@@ -18,9 +18,9 @@ type iToggleAutoMinorVersionUpgradeRequest interface {
 type ToggleAutoMinorVersionUpgradeRequest struct {
 	// Specifies whether to enable automatic minor version upgrades. Valid values:
 	//
-	// - true: Enables automatic upgrades.
+	// - true: Enabled.
 	//
-	// - false: Disables automatic upgrades.
+	// - false: Disabled.
 	//
 	// This parameter is required.
 	//

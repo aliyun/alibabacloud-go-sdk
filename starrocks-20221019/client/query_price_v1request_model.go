@@ -34,69 +34,85 @@ type iQueryPriceV1Request interface {
 }
 
 type QueryPriceV1Request struct {
-	// Agent compute group.
+	// The agent compute group.
 	AgentNodeGroup *QueryPriceV1RequestAgentNodeGroup `json:"AgentNodeGroup,omitempty" xml:"AgentNodeGroup,omitempty" type:"Struct"`
-	// BE or CN compute group information.
+	// The backend (BE) or compute node (CN) compute groups.
 	BackendNodeGroups []*QueryPriceV1RequestBackendNodeGroups `json:"BackendNodeGroups,omitempty" xml:"BackendNodeGroups,omitempty" type:"Repeated"`
-	// Subscription duration. Valid only when PayType is prePaid.
+	// The subscription duration. This parameter is valid only when PayType is set to prePaid.
 	//
 	// example:
 	//
 	// 1
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// FE node group information.
+	// The frontend (FE) node groups.
 	FrontendNodeGroups []*QueryPriceV1RequestFrontendNodeGroups `json:"FrontendNodeGroups,omitempty" xml:"FrontendNodeGroups,omitempty" type:"Repeated"`
-	// Observer compute group information.
+	// The Observer compute groups.
 	ObserverNodeGroups []*QueryPriceV1RequestObserverNodeGroups `json:"ObserverNodeGroups,omitempty" xml:"ObserverNodeGroups,omitempty" type:"Repeated"`
-	// Instance edition:
+	// The instance edition. Valid values:
 	//
-	// - Trial Edition (trial).
+	// <ul>
 	//
-	// - Standard Edition (official).
+	// <li>trial: Trial Edition.</li>
+	//
+	// <li>official: Standard Edition.</li>
+	//
+	// </ul>
 	//
 	// example:
 	//
 	// official
 	PackageType *string `json:"PackageType,omitempty" xml:"PackageType,omitempty"`
-	// Payment type:
+	// The billing method. Valid values:
 	//
-	// 1. Subscription (prePaid).
+	// <ol>
 	//
-	// 2. Pay-as-you-go (postPaid).
+	// <li>prePaid: subscription.</li>
+	//
+	// <li>postPaid: pay-as-you-go.</li>
+	//
+	// </ol>
 	//
 	// example:
 	//
 	// prePaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// Subscription duration unit:
+	// The unit of the subscription duration. Valid values:
 	//
-	// - Month (Month)
+	// <ul>
 	//
-	// - Year (Year)
+	// <li>Month</li>
 	//
-	// Valid only when PayType is prePaid.
+	// <li>Year</li>
+	//
+	// </ul>
+	//
+	// This parameter is valid only when PayType is set to prePaid.
 	//
 	// example:
 	//
 	// Month
 	PricingCycle *string `json:"PricingCycle,omitempty" xml:"PricingCycle,omitempty"`
-	// Coupon ID.
+	// The ID of the coupon.
 	//
 	// example:
 	//
 	// youhuiquan_12378dfj6
 	PromotionOptionNo *string `json:"PromotionOptionNo,omitempty" xml:"PromotionOptionNo,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Cluster run mode:
+	// The running mode of the cluster. Valid values:
 	//
-	// - Shared-nothing (shared_nothing).
+	// <ul>
 	//
-	// - Shared-data (shared_data).
+	// <li>shared_nothing: shared-nothing architecture.</li>
+	//
+	// <li>shared_data: shared-data architecture.</li>
+	//
+	// </ul>
 	//
 	// example:
 	//
@@ -248,7 +264,7 @@ func (s *QueryPriceV1Request) Validate() error {
 }
 
 type QueryPriceV1RequestAgentNodeGroup struct {
-	// Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+	// The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
 	//
 	// example:
 	//
@@ -278,66 +294,102 @@ func (s *QueryPriceV1RequestAgentNodeGroup) Validate() error {
 }
 
 type QueryPriceV1RequestBackendNodeGroups struct {
-	// Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory. For ramEnhanced instances, one CU equals one vCPU plus 8 GiB of memory.
+	// The number of CUs. A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory. If SpecType is set to the memory-enhanced instance family, 1 CU = 1 vCPU + 8 GiB of memory.
 	//
 	// example:
 	//
 	// 8
 	Cu *string `json:"cu,omitempty" xml:"cu,omitempty"`
-	// Number of disks.
+	// The number of disks.
 	//
 	// example:
 	//
 	// 1
 	DiskNumber *int32 `json:"diskNumber,omitempty" xml:"diskNumber,omitempty"`
-	// Local SSD instance type for the node group. This field applies only to ECS-based instances with specType set to localSSD or bigData.
+	// The disk type of the compute group. Set this parameter to essd for dual-disk KV compute groups.
+	//
+	// example:
+	//
+	// essd
+	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
+	// The instance type of the local SSD for the node group. This parameter is valid only when the instance is ECS-based and SpecType is set to localSSD or bigData.
 	//
 	// example:
 	//
 	// local_ssd_4_4xlarge
 	LocalStorageInstanceType *string `json:"localStorageInstanceType,omitempty" xml:"localStorageInstanceType,omitempty"`
-	// Number of nodes.
+	// The name of the compute group. Use default_warehouse for the first compute group, and use unique names for other compute groups.
+	//
+	// example:
+	//
+	// analytics
+	NodeGroupName *string `json:"nodeGroupName,omitempty" xml:"nodeGroupName,omitempty"`
+	// The number of nodes.
 	//
 	// example:
 	//
 	// 3
 	ResidentNodeNumber *int32 `json:"residentNodeNumber,omitempty" xml:"residentNodeNumber,omitempty"`
-	// Compute group specification type. Supported types include the following:
+	// The specification type of the compute group. Valid values:
 	//
 	// - standard: Standard Edition.
 	//
-	// - localSSD: Local SSD.
+	// - localSSD: local SSD.
 	//
-	// - bigData: Large-storage Edition.
+	// - bigData: large-capacity storage.
 	//
-	// - ramEnhanced: Memory-enhanced instance family.
+	// - ramEnhanced: memory-enhanced instance family.
 	//
-	// - networkEnhanced: Network-enhanced instance family.
+	// - networkEnhanced: network-enhanced.
 	//
 	// example:
 	//
 	// standard
 	SpecType *string `json:"specType,omitempty" xml:"specType,omitempty"`
-	// Disk performance level. Supported values include the following:
+	// The performance level (PL) of the cloud disk. Valid values:
 	//
-	// - pl0: Maximum random read/write IOPS per disk is 10,000.
+	// - pl0: up to 10,000 random read/write IOPS per disk.
 	//
-	// - pl1: Maximum random read/write IOPS per disk is 50,000.
+	// - pl1: up to 50,000 random read/write IOPS per disk.
 	//
-	// - pl2: Maximum random read/write IOPS per disk is 100,000.
+	// - pl2: up to 100,000 random read/write IOPS per disk.
 	//
-	// - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+	// - pl3: up to 1,000,000 random read/write IOPS per disk.
 	//
 	// example:
 	//
 	// pl1
 	StoragePerformanceLevel *string `json:"storagePerformanceLevel,omitempty" xml:"storagePerformanceLevel,omitempty"`
-	// Storage size in GiB.
+	// The storage size. Unit: GiB.
 	//
 	// example:
 	//
 	// 100
 	StorageSize *int32 `json:"storageSize,omitempty" xml:"storageSize,omitempty"`
+	// The number of write-ahead log (WAL) disks per node in a dual-disk KV compute group. Specify this parameter only when the target version supports dual disks.
+	//
+	// example:
+	//
+	// 1
+	WalDiskNumber *int32 `json:"walDiskNumber,omitempty" xml:"walDiskNumber,omitempty"`
+	// The ESSD performance level of the WAL disks in a dual-disk KV compute group.
+	//
+	// example:
+	//
+	// PL1
+	WalStoragePerformanceLevel *string `json:"walStoragePerformanceLevel,omitempty" xml:"walStoragePerformanceLevel,omitempty"`
+	// The capacity of a single WAL disk in a dual-disk KV compute group. Unit: GiB.
+	//
+	// example:
+	//
+	// 50
+	WalStorageSize *int32 `json:"walStorageSize,omitempty" xml:"walStorageSize,omitempty"`
+	// The type of the new compute group. If this parameter is not specified, the pricing is calculated based on the GENERAL type. KV indicates a row-store compute group.
+	//
+	// example:
+	//
+	// KV
+	WarehouseType *string `json:"warehouseType,omitempty" xml:"warehouseType,omitempty"`
 }
 
 func (s QueryPriceV1RequestBackendNodeGroups) String() string {
@@ -356,8 +408,16 @@ func (s *QueryPriceV1RequestBackendNodeGroups) GetDiskNumber() *int32 {
 	return s.DiskNumber
 }
 
+func (s *QueryPriceV1RequestBackendNodeGroups) GetDiskType() *string {
+	return s.DiskType
+}
+
 func (s *QueryPriceV1RequestBackendNodeGroups) GetLocalStorageInstanceType() *string {
 	return s.LocalStorageInstanceType
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) GetNodeGroupName() *string {
+	return s.NodeGroupName
 }
 
 func (s *QueryPriceV1RequestBackendNodeGroups) GetResidentNodeNumber() *int32 {
@@ -376,6 +436,22 @@ func (s *QueryPriceV1RequestBackendNodeGroups) GetStorageSize() *int32 {
 	return s.StorageSize
 }
 
+func (s *QueryPriceV1RequestBackendNodeGroups) GetWalDiskNumber() *int32 {
+	return s.WalDiskNumber
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) GetWalStoragePerformanceLevel() *string {
+	return s.WalStoragePerformanceLevel
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) GetWalStorageSize() *int32 {
+	return s.WalStorageSize
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) GetWarehouseType() *string {
+	return s.WarehouseType
+}
+
 func (s *QueryPriceV1RequestBackendNodeGroups) SetCu(v string) *QueryPriceV1RequestBackendNodeGroups {
 	s.Cu = &v
 	return s
@@ -386,8 +462,18 @@ func (s *QueryPriceV1RequestBackendNodeGroups) SetDiskNumber(v int32) *QueryPric
 	return s
 }
 
+func (s *QueryPriceV1RequestBackendNodeGroups) SetDiskType(v string) *QueryPriceV1RequestBackendNodeGroups {
+	s.DiskType = &v
+	return s
+}
+
 func (s *QueryPriceV1RequestBackendNodeGroups) SetLocalStorageInstanceType(v string) *QueryPriceV1RequestBackendNodeGroups {
 	s.LocalStorageInstanceType = &v
+	return s
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) SetNodeGroupName(v string) *QueryPriceV1RequestBackendNodeGroups {
+	s.NodeGroupName = &v
 	return s
 }
 
@@ -411,48 +497,68 @@ func (s *QueryPriceV1RequestBackendNodeGroups) SetStorageSize(v int32) *QueryPri
 	return s
 }
 
+func (s *QueryPriceV1RequestBackendNodeGroups) SetWalDiskNumber(v int32) *QueryPriceV1RequestBackendNodeGroups {
+	s.WalDiskNumber = &v
+	return s
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) SetWalStoragePerformanceLevel(v string) *QueryPriceV1RequestBackendNodeGroups {
+	s.WalStoragePerformanceLevel = &v
+	return s
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) SetWalStorageSize(v int32) *QueryPriceV1RequestBackendNodeGroups {
+	s.WalStorageSize = &v
+	return s
+}
+
+func (s *QueryPriceV1RequestBackendNodeGroups) SetWarehouseType(v string) *QueryPriceV1RequestBackendNodeGroups {
+	s.WarehouseType = &v
+	return s
+}
+
 func (s *QueryPriceV1RequestBackendNodeGroups) Validate() error {
 	return dara.Validate(s)
 }
 
 type QueryPriceV1RequestFrontendNodeGroups struct {
-	// Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+	// The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
 	//
 	// example:
 	//
 	// 8
 	Cu *string `json:"cu,omitempty" xml:"cu,omitempty"`
-	// Number of disks.
+	// The number of disks.
 	//
 	// example:
 	//
 	// 1
 	DiskNumber *int32 `json:"diskNumber,omitempty" xml:"diskNumber,omitempty"`
-	// Local SSD instance type. Do not set this field for FE compute groups.
+	// The instance type of the local SSD. You do not need to set this parameter for FE compute groups.
 	//
 	// example:
 	//
 	// null
 	LocalStorageInstanceType *string `json:"localStorageInstanceType,omitempty" xml:"localStorageInstanceType,omitempty"`
-	// Number of nodes.
+	// The number of nodes.
 	//
 	// example:
 	//
 	// 3
 	ResidentNodeNumber *int32 `json:"residentNodeNumber,omitempty" xml:"residentNodeNumber,omitempty"`
-	// Compute group specification type. Only standard is supported.
+	// The specification type of the compute group. Only the standard type is supported.
 	//
 	// example:
 	//
 	// standard
 	SpecType *string `json:"specType,omitempty" xml:"specType,omitempty"`
-	// Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+	// The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
 	//
 	// example:
 	//
 	// pl1
 	StoragePerformanceLevel *string `json:"storagePerformanceLevel,omitempty" xml:"storagePerformanceLevel,omitempty"`
-	// Storage size in GiB.
+	// The storage size. Unit: GiB.
 	//
 	// example:
 	//
@@ -536,43 +642,43 @@ func (s *QueryPriceV1RequestFrontendNodeGroups) Validate() error {
 }
 
 type QueryPriceV1RequestObserverNodeGroups struct {
-	// Number of CUs. A Compute Unit (CU) is the basic billing unit. One CU equals one vCPU plus 4 GiB of memory.
+	// The number of compute units (CUs). A CU is the basic metering unit of the service. 1 CU = 1 vCPU + 4 GiB of memory.
 	//
 	// example:
 	//
 	// 8
 	Cu *string `json:"cu,omitempty" xml:"cu,omitempty"`
-	// Number of disks.
+	// The number of disks.
 	//
 	// example:
 	//
 	// 1
 	DiskNumber *int32 `json:"diskNumber,omitempty" xml:"diskNumber,omitempty"`
-	// Local SSD instance type. Do not set this field for Observer compute groups.
+	// The instance type of the local SSD. You do not need to set this parameter for Observer compute groups.
 	//
 	// example:
 	//
 	// null
 	LocalStorageInstanceType *string `json:"localStorageInstanceType,omitempty" xml:"localStorageInstanceType,omitempty"`
-	// Number of nodes.
+	// The number of nodes.
 	//
 	// example:
 	//
 	// 3
 	ResidentNodeNumber *int32 `json:"residentNodeNumber,omitempty" xml:"residentNodeNumber,omitempty"`
-	// Compute group specification type. Only standard is supported.
+	// The specification type of the compute group. Only the standard type is supported.
 	//
 	// example:
 	//
 	// standard
 	SpecType *string `json:"specType,omitempty" xml:"specType,omitempty"`
-	// Disk performance level. Only pl1 is supported. Maximum random read/write IOPS per disk is 50,000.
+	// The performance level (PL) of the cloud disk. Only pl1 is supported, which provides a maximum of 50,000 random read/write IOPS per disk.
 	//
 	// example:
 	//
 	// pl1
 	StoragePerformanceLevel *string `json:"storagePerformanceLevel,omitempty" xml:"storagePerformanceLevel,omitempty"`
-	// Storage size in GiB.
+	// The storage size. Unit: GiB.
 	//
 	// example:
 	//

@@ -24,11 +24,11 @@ type iModifyCuRequest interface {
 }
 
 type ModifyCuRequest struct {
-	// Specifies whether to automatically pay for all products specified in the Products parameter. Valid values:
+	// Specifies whether to automatically purchase and pay for all products specified in the Products parameter.
 	//
-	// - true: Enables automatic payment.
+	// - true: Automatically pays.
 	//
-	// - false: Disables automatic payment.
+	// - false: Does not automatically pay.
 	//
 	// if can be null:
 	// true
@@ -39,11 +39,9 @@ type ModifyCuRequest struct {
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// Specifies whether to restart in fast restart mode. Default value: false.
 	//
-	// Valid values:
+	// - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.
 	//
-	// - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within the same batch are restarted in parallel, and batches execute sequentially.
-	//
-	// - false: Restarts the compute nodes in rolling restart mode.
+	// - false: Restarts compute nodes in rolling restart mode.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iQueryModifyChargeTypePriceRequest interface {
 }
 
 type QueryModifyChargeTypePriceRequest struct {
-	// Specifies whether to enable auto-renewal. This parameter is valid only when \\`payType\\` is set to \\`PrePaid\\`. The default value is false.
+	// Specifies whether to enable auto-renewal. This parameter is valid only when \`payType\` is set to \`PrePaid\`. The default value is false.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type QueryModifyChargeTypePriceRequest struct {
 	//
 	// c-3d6dc31ba67b1839
 	BillingInstanceIds *string `json:"BillingInstanceIds,omitempty" xml:"BillingInstanceIds,omitempty"`
-	// The subscription duration. This parameter is valid only when \\`payType\\` is set to \\`PrePaid\\`.
+	// The subscription duration. This parameter is valid only when \`payType\` is set to \`PrePaid\`.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type QueryModifyChargeTypePriceRequest struct {
 	//
 	// - Year
 	//
-	// This parameter is valid only when \\`payType\\` is set to \\`PrePaid\\`.
+	// This parameter is valid only when \`payType\` is set to \`PrePaid\`.
 	//
 	// example:
 	//

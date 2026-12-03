@@ -16,7 +16,7 @@ type iModifyMaintainableTimeRequest interface {
 }
 
 type ModifyMaintainableTimeRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ModifyMaintainableTimeRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maintenance window for the instance.
+	// The maintenance window of the instance.
 	//
 	// This parameter is required.
 	//

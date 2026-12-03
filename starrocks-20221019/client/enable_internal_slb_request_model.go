@@ -14,7 +14,7 @@ type iEnableInternalSlbRequest interface {
 }
 
 type EnableInternalSlbRequest struct {
-  // The instance ID of the EMR Serverless StarRocks instance.
+  // The instance ID.
   // 
   // example:
   // 

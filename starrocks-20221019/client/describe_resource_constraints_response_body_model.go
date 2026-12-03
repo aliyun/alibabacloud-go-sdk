@@ -200,12 +200,24 @@ type DescribeResourceConstraintsResponseBodyData struct {
 	// The version constraint.
 	VersionConstraint *DescribeResourceConstraintsResponseBodyDataVersionConstraint `json:"VersionConstraint,omitempty" xml:"VersionConstraint,omitempty" type:"Struct"`
 	// The EED types supported by the zone.
+	//
+	// example:
+	//
+	// {"cn-beijing-h":["eed_standard"]}
 	ZoneSupportedEedTypes map[string][]*string `json:"ZoneSupportedEedTypes,omitempty" xml:"ZoneSupportedEedTypes,omitempty"`
 	// The types supported by the zone.
+	//
+	// example:
+	//
+	// {"cn-beijing-g":["standard"]}
 	ZoneSupportedSpecTypes map[string][]*string `json:"ZoneSupportedSpecTypes,omitempty" xml:"ZoneSupportedSpecTypes,omitempty"`
 	// The CU constraints for the compaction service.
 	CompactionServiceCuConstraint *DescribeResourceConstraintsResponseBodyDataCompactionServiceCuConstraint `json:"compactionServiceCuConstraint,omitempty" xml:"compactionServiceCuConstraint,omitempty" type:"Struct"`
 	// The compaction service configurations supported by each zone.
+	//
+	// example:
+	//
+	// {"cn-zhangjiakou":[{"zoneId":"cn-zhangjiakou-b","resourceLevel":"MEDIUM","recommended":true}]}
 	ZoneSupportCompactionService map[string][]*DataZoneSupportCompactionServiceValue `json:"zoneSupportCompactionService,omitempty" xml:"zoneSupportCompactionService,omitempty"`
 }
 

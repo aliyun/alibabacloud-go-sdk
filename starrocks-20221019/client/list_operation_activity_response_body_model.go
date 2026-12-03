@@ -184,6 +184,8 @@ type ListOperationActivityResponseBodyData struct {
 	//
 	// COMPLETED
 	ActivityStatus *string `json:"ActivityStatus,omitempty" xml:"ActivityStatus,omitempty"`
+	// The number of times the user manually retried the activity in the console.
+	//
 	// example:
 	//
 	// 0
@@ -194,9 +196,11 @@ type ListOperationActivityResponseBodyData struct {
 	//
 	// 1742178604000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The error message of the activity.
+	//
 	// example:
 	//
-	// Operation *****	- retry
+	// The operation timed out. Please try again
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
 	// The activity name.
 	//

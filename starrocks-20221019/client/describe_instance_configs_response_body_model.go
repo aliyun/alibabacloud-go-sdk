@@ -216,7 +216,7 @@ type DescribeInstanceConfigsResponseBodyData struct {
 	//
 	// true
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
-	// The description of the configuration item\\"s feature.
+	// The description of the configuration item\"s feature.
 	//
 	// example:
 	//
@@ -262,7 +262,7 @@ type DescribeInstanceConfigsResponseBodyData struct {
 	//
 	// true,false
 	ValueRange *string `json:"ValueRange,omitempty" xml:"ValueRange,omitempty"`
-	// The data type of the configuration item\\"s value.
+	// The data type of the configuration item\"s value.
 	//
 	// example:
 	//

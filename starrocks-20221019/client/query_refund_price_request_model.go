@@ -16,13 +16,13 @@ type iQueryRefundPriceRequest interface {
 }
 
 type QueryRefundPriceRequest struct {
-	// A comma-separated list of instance IDs to cancel.
+	// The IDs of the instances to unsubscribe from. Separate multiple instance IDs with commas.
 	//
 	// example:
 	//
 	// ng-1syeu23,ng-81293sa
 	BillingInstanceIds *string `json:"billingInstanceIds,omitempty" xml:"billingInstanceIds,omitempty"`
-	// The instance ID. This field is deprecated.
+	// The instance ID. **[Deprecated]**
 	//
 	// example:
 	//

@@ -147,7 +147,7 @@ func (s *ModifySpecTypePreCheckResponseBody) Validate() error {
 }
 
 type ModifySpecTypePreCheckResponseBodyData struct {
-	// Indicates whether the number of CUs can be modified.
+	// Indicates whether the number of compute units (CUs) can be modified.
 	//
 	// example:
 	//

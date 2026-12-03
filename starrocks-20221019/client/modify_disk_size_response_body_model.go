@@ -26,7 +26,7 @@ type iModifyDiskSizeResponseBody interface {
 }
 
 type ModifyDiskSizeResponseBody struct {
-	// The details of the permission verification failure.
+	// The details of the access denial.
 	//
 	// example:
 	//

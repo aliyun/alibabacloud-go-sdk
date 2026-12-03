@@ -164,25 +164,25 @@ func (s *GetInstanceFeatureGateResponseBody) Validate() error {
 }
 
 type GetInstanceFeatureGateResponseBodyData struct {
-	// Indicates whether the restart process can be controlled from the console.
+	// Specifies whether controlling the restart process from the console is supported.
 	//
 	// example:
 	//
 	// true
 	ConsoleControlRestart *bool `json:"ConsoleControlRestart,omitempty" xml:"ConsoleControlRestart,omitempty"`
-	// Indicates whether materialized view management is supported.
+	// Specifies whether managing materialized views is supported.
 	//
 	// example:
 	//
 	// true
 	EnableManageMv *bool `json:"EnableManageMv,omitempty" xml:"EnableManageMv,omitempty"`
-	// Indicates whether fully managed security groups are supported.
+	// Specifies whether fully managed security groups are supported.
 	//
 	// example:
 	//
 	// true
 	FullManagedSecurityGroup *bool `json:"FullManagedSecurityGroup,omitempty" xml:"FullManagedSecurityGroup,omitempty"`
-	// Indicates whether mounting DLF meta tokens is supported.
+	// Specifies whether mounting DLF meta tokens is supported.
 	//
 	// example:
 	//
@@ -199,96 +199,131 @@ type GetInstanceFeatureGateResponseBodyData struct {
 	// example:
 	//
 	// true
-	SupportBackup                       *bool `json:"SupportBackup,omitempty" xml:"SupportBackup,omitempty"`
+	SupportBackup *bool `json:"SupportBackup,omitempty" xml:"SupportBackup,omitempty"`
+	// Specifies whether instances with free compute resources can be converted to pay-as-you-go instances. A value of true indicates that the conversion is supported. A value of false indicates that the conversion is not supported.
 	SupportConvertComputeFreeToPostPaid *bool `json:"SupportConvertComputeFreeToPostPaid,omitempty" xml:"SupportConvertComputeFreeToPostPaid,omitempty"`
-	// Indicates whether agent creation is supported.
+	// Specifies whether creating agents is supported.
 	//
 	// example:
 	//
 	// true
 	SupportCreateAgent *bool `json:"SupportCreateAgent,omitempty" xml:"SupportCreateAgent,omitempty"`
-	// Indicates whether compute groups of non-standard specifications can be created.
+	// Specifies whether creating compute groups of instance types other than standard is supported.
 	//
 	// example:
 	//
 	// true
 	SupportCreateNonStandardNodeGroup *bool `json:"SupportCreateNonStandardNodeGroup,omitempty" xml:"SupportCreateNonStandardNodeGroup,omitempty"`
-	// Indicates whether elastic ephemeral disks are supported.
+	// Specifies whether elastic ephemeral disks are supported.
 	//
 	// example:
 	//
 	// true
 	SupportEed *bool `json:"SupportEed,omitempty" xml:"SupportEed,omitempty"`
-	// Indicates whether AI functions are supported.
+	// Specifies whether AI functions are supported.
 	//
 	// example:
 	//
 	// true
 	SupportEnableAi *bool `json:"SupportEnableAi,omitempty" xml:"SupportEnableAi,omitempty"`
-	// Indicates whether SSL can be enabled.
+	// Specifies whether enabling SSL is supported.
 	//
 	// example:
 	//
 	// true
 	SupportEnableSSL *bool `json:"SupportEnableSSL,omitempty" xml:"SupportEnableSSL,omitempty"`
-	// Indicates whether fast restart is supported during configuration changes.
+	// Specifies whether fast restart is supported during configuration changes.
 	//
 	// example:
 	//
 	// true
 	SupportFastModeModifyConfig *bool `json:"SupportFastModeModifyConfig,omitempty" xml:"SupportFastModeModifyConfig,omitempty"`
-	// Indicates whether resources can be modified by using fast restart.
+	// Specifies whether modifying resources by using fast restart is supported.
 	//
 	// example:
 	//
 	// true
 	SupportFastModeModifyResource *bool `json:"SupportFastModeModifyResource,omitempty" xml:"SupportFastModeModifyResource,omitempty"`
-	// Indicates whether fast restart is supported.
+	// Specifies whether fast restart is supported.
 	//
 	// example:
 	//
 	// true
 	SupportFastRestart *bool `json:"SupportFastRestart,omitempty" xml:"SupportFastRestart,omitempty"`
-	// Indicates whether FE gateways are supported.
+	// Specifies whether FE gateways are supported.
 	//
 	// example:
 	//
 	// true
 	SupportFeGateway *bool `json:"SupportFeGateway,omitempty" xml:"SupportFeGateway,omitempty"`
-	// Indicates whether custom domain names are supported.
+	// Specifies whether custom domain names are supported.
 	//
 	// example:
 	//
 	// true
 	SupportHostAlias *bool `json:"SupportHostAlias,omitempty" xml:"SupportHostAlias,omitempty"`
-	// Indicates whether the time zone can be modified.
+	// Specifies whether modifying the time zone is supported.
 	//
 	// example:
 	//
 	// true
 	SupportModifyTimezone *bool `json:"SupportModifyTimezone,omitempty" xml:"SupportModifyTimezone,omitempty"`
-	// Indicates whether multi-zone deployment of Observers is supported.
+	// Specifies whether deploying Observers across multiple zones is supported.
 	//
 	// example:
 	//
 	// true
 	SupportMultiAZ *bool `json:"SupportMultiAZ,omitempty" xml:"SupportMultiAZ,omitempty"`
-	// Indicates whether compute nodes are used.
+	// Specifies whether using compute nodes is supported.
 	//
 	// example:
 	//
 	// true
 	UseComputeNode *bool `json:"UseComputeNode,omitempty" xml:"UseComputeNode,omitempty"`
-	// Specifies whether the compaction service is supported.
+	// The reason code for why KV compute groups cannot be created. This parameter is empty if KV compute groups are supported.
+	//
+	// example:
+	//
+	// UNSUPPORTED_VERSION
+	KvComputeGroupUnavailableReason *string `json:"kvComputeGroupUnavailableReason,omitempty" xml:"kvComputeGroupUnavailableReason,omitempty"`
+	// The list of reserved managed KV volume sets. This list is not returned in the current version.
+	ManagedKvVolumeSets []*GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets `json:"managedKvVolumeSets,omitempty" xml:"managedKvVolumeSets,omitempty" type:"Repeated"`
+	// The reason code for why multimodal compute groups cannot be created. This parameter is empty if multimodal compute groups are supported.
+	//
+	// example:
+	//
+	// UNSUPPORTED_VERSION
+	MultimodalComputeGroupUnavailableReason *string `json:"multimodalComputeGroupUnavailableReason,omitempty" xml:"multimodalComputeGroupUnavailableReason,omitempty"`
+	// Specifies whether Compaction Service is supported.
 	SupportCompactionService *bool `json:"supportCompactionService,omitempty" xml:"supportCompactionService,omitempty"`
-	// Specifies whether the compaction service whitelist feature is supported.
+	// Specifies whether the Compaction Service whitelist feature is supported.
 	//
 	// example:
 	//
 	// true
 	SupportCompactionServiceWhiteList *bool `json:"supportCompactionServiceWhiteList,omitempty" xml:"supportCompactionServiceWhiteList,omitempty"`
-	// Specifies whether load-based auto scaling rules can be created. This is determined based on the featureEnabled field, the canary release status of the resource owner UID, and the mode, version, architecture, and plan. It does not indicate whether existing rules continue to be executed.
+	// Specifies whether the current instance supports creating KV compute groups.
+	//
+	// example:
+	//
+	// false
+	SupportKvComputeGroup *bool `json:"supportKvComputeGroup,omitempty" xml:"supportKvComputeGroup,omitempty"`
+	// Specifies whether load-based auto scaling rules are supported.
 	SupportLoadBasedAutoScaling *bool `json:"supportLoadBasedAutoScaling,omitempty" xml:"supportLoadBasedAutoScaling,omitempty"`
+	// Specifies whether the current instance supports creating multimodal compute groups.
+	//
+	// example:
+	//
+	// false
+	SupportMultimodalComputeGroup *bool `json:"supportMultimodalComputeGroup,omitempty" xml:"supportMultimodalComputeGroup,omitempty"`
+	// Specifies whether the software version of the current instance supports configuring separate data disks and write-ahead log disks for KV compute groups.
+	//
+	// example:
+	//
+	// true
+	SupportSplitKvDisks *bool `json:"supportSplitKvDisks,omitempty" xml:"supportSplitKvDisks,omitempty"`
+	// The types of compute groups that can be created in the current DPI engine version.
+	SupportedWarehouseTypes []*string `json:"supportedWarehouseTypes,omitempty" xml:"supportedWarehouseTypes,omitempty" type:"Repeated"`
 }
 
 func (s GetInstanceFeatureGateResponseBodyData) String() string {
@@ -379,6 +414,18 @@ func (s *GetInstanceFeatureGateResponseBodyData) GetUseComputeNode() *bool {
 	return s.UseComputeNode
 }
 
+func (s *GetInstanceFeatureGateResponseBodyData) GetKvComputeGroupUnavailableReason() *string {
+	return s.KvComputeGroupUnavailableReason
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) GetManagedKvVolumeSets() []*GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets {
+	return s.ManagedKvVolumeSets
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) GetMultimodalComputeGroupUnavailableReason() *string {
+	return s.MultimodalComputeGroupUnavailableReason
+}
+
 func (s *GetInstanceFeatureGateResponseBodyData) GetSupportCompactionService() *bool {
 	return s.SupportCompactionService
 }
@@ -387,8 +434,24 @@ func (s *GetInstanceFeatureGateResponseBodyData) GetSupportCompactionServiceWhit
 	return s.SupportCompactionServiceWhiteList
 }
 
+func (s *GetInstanceFeatureGateResponseBodyData) GetSupportKvComputeGroup() *bool {
+	return s.SupportKvComputeGroup
+}
+
 func (s *GetInstanceFeatureGateResponseBodyData) GetSupportLoadBasedAutoScaling() *bool {
 	return s.SupportLoadBasedAutoScaling
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) GetSupportMultimodalComputeGroup() *bool {
+	return s.SupportMultimodalComputeGroup
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) GetSupportSplitKvDisks() *bool {
+	return s.SupportSplitKvDisks
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) GetSupportedWarehouseTypes() []*string {
+	return s.SupportedWarehouseTypes
 }
 
 func (s *GetInstanceFeatureGateResponseBodyData) SetConsoleControlRestart(v bool) *GetInstanceFeatureGateResponseBodyData {
@@ -491,6 +554,21 @@ func (s *GetInstanceFeatureGateResponseBodyData) SetUseComputeNode(v bool) *GetI
 	return s
 }
 
+func (s *GetInstanceFeatureGateResponseBodyData) SetKvComputeGroupUnavailableReason(v string) *GetInstanceFeatureGateResponseBodyData {
+	s.KvComputeGroupUnavailableReason = &v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) SetManagedKvVolumeSets(v []*GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) *GetInstanceFeatureGateResponseBodyData {
+	s.ManagedKvVolumeSets = v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) SetMultimodalComputeGroupUnavailableReason(v string) *GetInstanceFeatureGateResponseBodyData {
+	s.MultimodalComputeGroupUnavailableReason = &v
+	return s
+}
+
 func (s *GetInstanceFeatureGateResponseBodyData) SetSupportCompactionService(v bool) *GetInstanceFeatureGateResponseBodyData {
 	s.SupportCompactionService = &v
 	return s
@@ -501,11 +579,115 @@ func (s *GetInstanceFeatureGateResponseBodyData) SetSupportCompactionServiceWhit
 	return s
 }
 
+func (s *GetInstanceFeatureGateResponseBodyData) SetSupportKvComputeGroup(v bool) *GetInstanceFeatureGateResponseBodyData {
+	s.SupportKvComputeGroup = &v
+	return s
+}
+
 func (s *GetInstanceFeatureGateResponseBodyData) SetSupportLoadBasedAutoScaling(v bool) *GetInstanceFeatureGateResponseBodyData {
 	s.SupportLoadBasedAutoScaling = &v
 	return s
 }
 
+func (s *GetInstanceFeatureGateResponseBodyData) SetSupportMultimodalComputeGroup(v bool) *GetInstanceFeatureGateResponseBodyData {
+	s.SupportMultimodalComputeGroup = &v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) SetSupportSplitKvDisks(v bool) *GetInstanceFeatureGateResponseBodyData {
+	s.SupportSplitKvDisks = &v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyData) SetSupportedWarehouseTypes(v []*string) *GetInstanceFeatureGateResponseBodyData {
+	s.SupportedWarehouseTypes = v
+	return s
+}
+
 func (s *GetInstanceFeatureGateResponseBodyData) Validate() error {
+	if s.ManagedKvVolumeSets != nil {
+		for _, item := range s.ManagedKvVolumeSets {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets struct {
+	// The name of the data storage volume in the volume set.
+	//
+	// example:
+	//
+	// example_data_volume
+	DataVolume *string `json:"dataVolume,omitempty" xml:"dataVolume,omitempty"`
+	// The ID of the reserved volume set.
+	//
+	// example:
+	//
+	// example-volume-set
+	SetId *string `json:"setId,omitempty" xml:"setId,omitempty"`
+	// The name of the write-ahead log storage volume in the volume set.
+	//
+	// example:
+	//
+	// example_wal_volume
+	WalVolume *string `json:"walVolume,omitempty" xml:"walVolume,omitempty"`
+	// The name of the compute group associated with the volume set.
+	//
+	// example:
+	//
+	// analytics
+	WarehouseName *string `json:"warehouseName,omitempty" xml:"warehouseName,omitempty"`
+}
+
+func (s GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) GoString() string {
+	return s.String()
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) GetDataVolume() *string {
+	return s.DataVolume
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) GetSetId() *string {
+	return s.SetId
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) GetWalVolume() *string {
+	return s.WalVolume
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) GetWarehouseName() *string {
+	return s.WarehouseName
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) SetDataVolume(v string) *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets {
+	s.DataVolume = &v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) SetSetId(v string) *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets {
+	s.SetId = &v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) SetWalVolume(v string) *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets {
+	s.WalVolume = &v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) SetWarehouseName(v string) *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets {
+	s.WarehouseName = &v
+	return s
+}
+
+func (s *GetInstanceFeatureGateResponseBodyDataManagedKvVolumeSets) Validate() error {
 	return dara.Validate(s)
 }

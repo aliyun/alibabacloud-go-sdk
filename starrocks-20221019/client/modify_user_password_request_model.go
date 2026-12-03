@@ -22,11 +22,11 @@ type ModifyUserPasswordRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The client\\"s new password.
+	// The new password for the client.
 	//
 	// example:
 	//
-	// ***
+	// 12****
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 }
 

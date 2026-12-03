@@ -11,6 +11,8 @@ type iModifyDiskNumberRequest interface {
 	GoString() string
 	SetAutoPay(v bool) *ModifyDiskNumberRequest
 	GetAutoPay() *bool
+	SetDiskRole(v string) *ModifyDiskNumberRequest
+	GetDiskRole() *string
 	SetFastMode(v bool) *ModifyDiskNumberRequest
 	GetFastMode() *bool
 	SetInstanceId(v string) *ModifyDiskNumberRequest
@@ -24,7 +26,7 @@ type iModifyDiskNumberRequest interface {
 }
 
 type ModifyDiskNumberRequest struct {
-	// Specifies whether to automatically purchase (pay for) all products specified in the Products parameter.
+	// Specifies whether to automatically pay for all products specified in the Products parameter.
 	//
 	// - true: Automatic payment.
 	//
@@ -37,11 +39,17 @@ type ModifyDiskNumberRequest struct {
 	//
 	// false
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// Specifies whether to use the fast restart mode. Default value: false.
+	// The disk role to be adjusted for a dual-disk KV compute group. DATA indicates a data cloud disk, and WAL indicates a write-ahead log disk. Omit this parameter for a single-disk compute group.
 	//
-	// - true: Restarts compute nodes in fast restart mode. Compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches execute sequentially.
+	// example:
 	//
-	// - false: Restarts compute nodes in rolling restart mode.
+	// DATA
+	DiskRole *string `json:"DiskRole,omitempty" xml:"DiskRole,omitempty"`
+	// Specifies whether to restart in fast restart mode. Default value: false.
+	//
+	// - true: Restarts the compute nodes in fast restart mode. The compute nodes are restarted in multiple batches. Nodes within a batch are restarted in parallel, and batches are executed sequentially.
+	//
+	// - false: Restarts the compute nodes in rolling restart mode.
 	//
 	// example:
 	//
@@ -91,6 +99,10 @@ func (s *ModifyDiskNumberRequest) GetAutoPay() *bool {
 	return s.AutoPay
 }
 
+func (s *ModifyDiskNumberRequest) GetDiskRole() *string {
+	return s.DiskRole
+}
+
 func (s *ModifyDiskNumberRequest) GetFastMode() *bool {
 	return s.FastMode
 }
@@ -113,6 +125,11 @@ func (s *ModifyDiskNumberRequest) GetTarget() *int32 {
 
 func (s *ModifyDiskNumberRequest) SetAutoPay(v bool) *ModifyDiskNumberRequest {
 	s.AutoPay = &v
+	return s
+}
+
+func (s *ModifyDiskNumberRequest) SetDiskRole(v string) *ModifyDiskNumberRequest {
+	s.DiskRole = &v
 	return s
 }
 

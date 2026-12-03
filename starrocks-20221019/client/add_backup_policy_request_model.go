@@ -52,15 +52,17 @@ type AddBackupPolicyRequest struct {
 	Minute *int32 `json:"Minute,omitempty" xml:"Minute,omitempty"`
 	// Specifies the execution type of the time rule. Valid values:
 	//
-	// - DAILY: Repeats daily.
+	// - Daily: Repeats daily.
 	//
-	// - WEEKLY: Repeats weekly.
+	// - Weekly: Repeats weekly.
 	//
-	// - MONTHLY: Repeats monthly.
+	// - Monthly: Repeats monthly.
+	//
+	// - Once: Executes only once.
 	//
 	// example:
 	//
-	// MONTHLY
+	// Monthly
 	RecurrenceType *string `json:"RecurrenceType,omitempty" xml:"RecurrenceType,omitempty"`
 	// The values for the policy execution cycle.
 	RecurrenceValues []*int32 `json:"RecurrenceValues,omitempty" xml:"RecurrenceValues,omitempty" type:"Repeated"`

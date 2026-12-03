@@ -22,7 +22,7 @@ type iUpgradeVersionRequest interface {
 type UpgradeVersionRequest struct {
 	// Specifies whether to perform a fast restart.
 	FastMode *bool `json:"FastMode,omitempty" xml:"FastMode,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// This parameter is required.
 	//
@@ -30,13 +30,11 @@ type UpgradeVersionRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Specifies whether this upgrade is a minor version upgrade. Default value: true.
+	// Specifies whether the upgrade is a minor version upgrade. Default value: true. Valid values:
 	//
-	// Valid values:
+	// - true: minor version upgrade
 	//
-	// - true: minor version upgrade.
-	//
-	// - false: major engine version upgrade.
+	// - false: major engine version upgrade
 	//
 	// example:
 	//

@@ -11,6 +11,8 @@ type iDescribeNodeGroupsRequest interface {
 	GoString() string
 	SetClusterId(v string) *DescribeNodeGroupsRequest
 	GetClusterId() *string
+	SetIncludeStorageVolumeIds(v bool) *DescribeNodeGroupsRequest
+	GetIncludeStorageVolumeIds() *bool
 	SetPageNumber(v int32) *DescribeNodeGroupsRequest
 	GetPageNumber() *int32
 	SetPageSize(v int32) *DescribeNodeGroupsRequest
@@ -36,13 +38,19 @@ type DescribeNodeGroupsRequest struct {
 	//
 	// c-718fb04c7112****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number for a paged query. Default value: 1.
+	// Specifies whether to query the IDs of storage volumes bound to a specified KV compute group. This parameter takes effect only when a single KV compute group is specified in NodeGroupIds.
+	//
+	// example:
+	//
+	// true
+	IncludeStorageVolumeIds *bool `json:"IncludeStorageVolumeIds,omitempty" xml:"IncludeStorageVolumeIds,omitempty"`
+	// The page number for paging. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for a paged query. Default value: 10.
+	// The number of entries per page for paging. Default value: 10.
 	//
 	// example:
 	//
@@ -114,7 +122,7 @@ type DescribeNodeGroupsRequest struct {
 	//
 	// - DISABLE_PUBLIC_NETWORK: Disabling public network access.
 	//
-	// - SWITCH_AZ: Switching the zone.
+	// - SWITCH_AZ: Switching zones.
 	//
 	// - DISABLE: Disabled.
 	//
@@ -140,6 +148,10 @@ func (s DescribeNodeGroupsRequest) GoString() string {
 
 func (s *DescribeNodeGroupsRequest) GetClusterId() *string {
 	return s.ClusterId
+}
+
+func (s *DescribeNodeGroupsRequest) GetIncludeStorageVolumeIds() *bool {
+	return s.IncludeStorageVolumeIds
 }
 
 func (s *DescribeNodeGroupsRequest) GetPageNumber() *int32 {
@@ -176,6 +188,11 @@ func (s *DescribeNodeGroupsRequest) GetTags() []*DescribeNodeGroupsRequestTags {
 
 func (s *DescribeNodeGroupsRequest) SetClusterId(v string) *DescribeNodeGroupsRequest {
 	s.ClusterId = &v
+	return s
+}
+
+func (s *DescribeNodeGroupsRequest) SetIncludeStorageVolumeIds(v bool) *DescribeNodeGroupsRequest {
+	s.IncludeStorageVolumeIds = &v
 	return s
 }
 

@@ -24,11 +24,11 @@ type iDeleteGatewayResponseBody interface {
 }
 
 type DeleteGatewayResponseBody struct {
-	// The data returned.
+	// The returned data.
 	//
 	// example:
 	//
-	// 24151320976****
+	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error code.
 	//
@@ -54,7 +54,7 @@ type DeleteGatewayResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE74XXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

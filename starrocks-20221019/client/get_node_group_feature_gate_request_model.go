@@ -16,7 +16,7 @@ type iGetNodeGroupFeatureGateRequest interface {
 }
 
 type GetNodeGroupFeatureGateRequest struct {
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetNodeGroupFeatureGateRequest struct {
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Compute group ID.
+	// The compute group ID.
 	//
 	// This parameter is required.
 	//

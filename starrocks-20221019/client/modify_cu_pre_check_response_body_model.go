@@ -26,13 +26,13 @@ type iModifyCuPreCheckResponseBody interface {
 }
 
 type ModifyCuPreCheckResponseBody struct {
-	// The details of the access denial.
+	// The details of the permission check failure.
 	//
 	// example:
 	//
 	// {     "PolicyType": "AccountLevelIdentityBasedPolicy",     "AuthPrincipalOwnerId": "xxx",     "EncodedDiagnosticMessage": "xxx",     "AuthPrincipalType": "xxx",     "AuthPrincipalDisplayName": "xxx",     "NoPermissionType": "ImplicitDeny",     "AuthAction": "sr:xxx"   }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *ModifyCuPreCheckResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -58,7 +58,7 @@ type ModifyCuPreCheckResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ func (s *ModifyCuPreCheckResponseBody) Validate() error {
 }
 
 type ModifyCuPreCheckResponseBodyData struct {
-	// Indicates whether the number of CUs can be modified.
+	// Indicates whether modifying the number of CUs is allowed.
 	//
 	// example:
 	//

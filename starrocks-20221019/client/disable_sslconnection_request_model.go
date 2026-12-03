@@ -14,7 +14,7 @@ type iDisableSSLConnectionRequest interface {
 }
 
 type DisableSSLConnectionRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//

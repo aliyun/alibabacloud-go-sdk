@@ -26,7 +26,7 @@ type iRebootECSResponseBody interface {
 }
 
 type RebootECSResponseBody struct {
-	// Indicates whether the reboot succeeded.
+	// Indicates whether the restart is successful.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type RebootECSResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

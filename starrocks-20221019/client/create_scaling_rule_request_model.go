@@ -20,13 +20,13 @@ type iCreateScalingRuleRequest interface {
 }
 
 type CreateScalingRuleRequest struct {
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
 	// c-b25e21e24388****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The compute group ID.
+	// The ID of the compute group.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type CreateScalingRuleRequest struct {
 	//
 	// ng-3d5ce6454354****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The rule content.
+	// The content of the rule.
 	//
 	// This parameter is required.
 	//

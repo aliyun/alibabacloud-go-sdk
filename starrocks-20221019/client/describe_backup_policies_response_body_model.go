@@ -200,7 +200,7 @@ type DescribeBackupPoliciesResponseBodyData struct {
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
 	// The values for the policy execution cycle.
 	RecurrenceValues []*int32 `json:"RecurrenceValues,omitempty" xml:"RecurrenceValues,omitempty" type:"Repeated"`
-	// The timeout period of the backup task, in seconds.
+	// The timeout period for the backup task, in seconds.
 	//
 	// example:
 	//

@@ -36,7 +36,7 @@ type DescribeInnerIpWhitelistGroupsResponseBody struct {
 	//
 	// Invalid params: [instance not exists].
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The HTTP status code of the request.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type DescribeInnerIpWhitelistGroupsResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE74XXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// false
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// List of devices.
+	// The list of devices.
 	Data []*DescribeInnerIpWhitelistGroupsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 }
 

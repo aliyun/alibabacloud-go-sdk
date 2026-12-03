@@ -32,7 +32,7 @@ type DescribeConfigHistoryRequest struct {
 	//
 	// effective
 	EffectStatuses *string `json:"EffectStatuses,omitempty" xml:"EffectStatuses,omitempty"`
-	// The end time of the modification history. The time is a UNIX timestamp in milliseconds.
+	// The end time of the modification history. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type DescribeConfigHistoryRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start time of the modification history. The time is a UNIX timestamp in milliseconds.
+	// The start time of the modification history. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

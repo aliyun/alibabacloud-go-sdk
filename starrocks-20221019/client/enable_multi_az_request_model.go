@@ -18,15 +18,15 @@ type iEnableMultiAzRequest interface {
 }
 
 type EnableMultiAzRequest struct {
-  // Instance ID.
+  // The instance ID.
   // 
   // example:
   // 
   // c-238sjh237s12***
   InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-  // Multi-zone information.
+  // The multi-zone information.
   Observers []*EnableMultiAzRequestObservers `json:"observers,omitempty" xml:"observers,omitempty" type:"Repeated"`
-  // Coupon.
+  // The coupon.
   // 
   // example:
   // 
@@ -83,13 +83,13 @@ func (s *EnableMultiAzRequest) Validate() error {
 }
 
 type EnableMultiAzRequestObservers struct {
-  // vSwitch ID.
+  // The vSwitch ID.
   // 
   // example:
   // 
   // vsw-x1232js012
   VswId *string `json:"vswId,omitempty" xml:"vswId,omitempty"`
-  // Zone ID.
+  // The zone ID.
   // 
   // example:
   // 
