@@ -74,7 +74,7 @@ type DescribeDeploymentJobResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"shareCertIds\\":[],\\"certIds\\":[12342649,12304338,12067351,9957285]}
+	// {\"shareCertIds\":[],\"certIds\":[12342649,12304338,12067351,9957285]}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// Indicates whether the deployment job was deleted. Valid values:
 	//

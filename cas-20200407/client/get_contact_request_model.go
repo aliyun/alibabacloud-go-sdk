@@ -14,7 +14,9 @@ type iGetContactRequest interface {
 }
 
 type GetContactRequest struct {
-	// The contact ID.
+	// The ID of the contact.
+	//
+	// This parameter is required. If this parameter is not specified, a MissingParameter (400) error is returned.
 	//
 	// This parameter is required.
 	//

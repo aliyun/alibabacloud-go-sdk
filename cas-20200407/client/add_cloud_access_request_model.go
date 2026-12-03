@@ -18,39 +18,29 @@ type iAddCloudAccessRequest interface {
 }
 
 type AddCloudAccessRequest struct {
-	// The cloud service provider. This API supports multiple providers as detailed in the SecretKey parameter description. For example, to add credentials for Tencent Cloud, set this parameter to **Tencent**.
+	// The cloud service provider. Currently, only Tencent Cloud (**Tencent**) is supported. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
 	//
 	// example:
 	//
 	// Tencent
 	CloudName *string `json:"CloudName,omitempty" xml:"CloudName,omitempty"`
-	// The Secret ID for accessing the cloud resource set.
+	// The secret ID for accessing the cloud resource set. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
 	//
 	// example:
 	//
 	// xcxx
 	SecretId *string `json:"SecretId,omitempty" xml:"SecretId,omitempty"`
-	// The secret corresponding to the AccessKey. The value is determined by the `AkType` parameter as follows:
+	// The access key secret. Valid values:
 	//
-	// 1\\. If `AkType` is set to `primary`:
+	// 1. If AkType is set to primary:
 	//
 	// - **Tencent**: The SecretAccessKey of the primary account.
 	//
-	// - **HUAWEI CLOUD**: The SecretAccessKey of the primary account.
-	//
-	// - **Azure**: The ClientSecret.
-	//
-	// - **AWS**: The SecretAccessKey of the primary account.
-	//
-	// 2\\. If `AkType` is set to `sub`:
+	// 2. If AkType is set to sub:
 	//
 	// - **Tencent**: The SecretAccessKey of the sub-account.
 	//
-	// - **HUAWEI CLOUD**: The SecretAccessKey of the sub-account.
-	//
-	// - **Azure**: The ClientSecret.
-	//
-	// - **AWS**: The SecretAccessKey of the sub-account.
+	// Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
 	//
 	// example:
 	//

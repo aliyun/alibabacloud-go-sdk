@@ -28,23 +28,23 @@ type GetMatchedResourcesRequest struct {
 	//
 	// 19736665
 	CertIds *string `json:"CertIds,omitempty" xml:"CertIds,omitempty"`
-	// Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.
+	// The maximum number of entries to return. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved. By default, a maximum of 2,000 entries are returned.
 	//
 	// example:
 	//
 	// 2000
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Because of the large number of matched resources, the backend uses aggregation and does not support pagination. This parameter is reserved.
+	// The pagination token. Because the number of matched resources is extremely large, the backend uses aggregation and does not support pagination. This parameter is reserved.
 	//
 	// example:
 	//
 	// 666
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The resource match scope. This parameter can be empty.
+	// The resource matching scope. This parameter can be left empty.
 	//
 	// example:
 	//
-	// 目前支持全部云产品
+	// All cloud services are currently supported
 	ResourceScope *string `json:"ResourceScope,omitempty" xml:"ResourceScope,omitempty"`
 }
 

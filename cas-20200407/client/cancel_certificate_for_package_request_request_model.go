@@ -14,9 +14,9 @@ type iCancelCertificateForPackageRequestRequest interface {
 }
 
 type CancelCertificateForPackageRequestRequest struct {
-	// The ID of the order.
+	// The order ID.
 	//
-	// > Call [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html) to obtain this ID.
+	// > You can obtain the ID by calling the [ListUserCertificateOrder](https://help.aliyun.com/document_detail/455804.html) operation.
 	//
 	// This parameter is required.
 	//

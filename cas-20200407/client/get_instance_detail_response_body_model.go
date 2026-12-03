@@ -13,6 +13,8 @@ type iGetInstanceDetailResponseBody interface {
 	GetAutoReissue() *string
 	SetAutoReissueFlag(v int32) *GetInstanceDetailResponseBody
 	GetAutoReissueFlag() *int32
+	SetAutoRenewalStatus(v string) *GetInstanceDetailResponseBody
+	GetAutoRenewalStatus() *string
 	SetAverageWaitingTime(v string) *GetInstanceDetailResponseBody
 	GetAverageWaitingTime() *string
 	SetBrand(v string) *GetInstanceDetailResponseBody
@@ -116,7 +118,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// enable
 	AutoReissue *string `json:"AutoReissue,omitempty" xml:"AutoReissue,omitempty"`
-	// Specifies whether the current version includes automatic hosting. Valid values:
+	// Indicates whether the current version includes automatic hosting. Valid values:
 	//
 	// - 1: Included.
 	//
@@ -126,6 +128,16 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// 1
 	AutoReissueFlag *int32 `json:"AutoReissueFlag,omitempty" xml:"AutoReissueFlag,omitempty"`
+	// The auto-renewal status. Valid values:
+	//
+	// - **enable**: Auto-renewal.
+	//
+	// - **disable**: Manual renewal. An internal message is sent to remind you before the instance expires.
+	//
+	// example:
+	//
+	// enable
+	AutoRenewalStatus *string `json:"AutoRenewalStatus,omitempty" xml:"AutoRenewalStatus,omitempty"`
 	// The average waiting time for issuing a certificate of this specification, in seconds.
 	//
 	// example:
@@ -138,13 +150,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// DigiCert
 	Brand *string `json:"Brand,omitempty" xml:"Brand,omitempty"`
-	// The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across Alibaba Cloud services.
-	//
-	// - For the Chinese site, the format is Certificate ID + "-cn-hangzhou".
-	//
-	// - For the international site, the format is Certificate ID + "-ap-southeast-1".
-	//
-	// For example, if the certificate ID is 123, the CertIdentifier for the Chinese site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
+	// The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services. For the China site, the format is Certificate ID + "-cn-hangzhou". For the international site, the format is Certificate ID + "-ap-southeast-1". For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
 	//
 	// example:
 	//
@@ -162,19 +168,19 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// 123
 	CertificateName *string `json:"CertificateName,omitempty" xml:"CertificateName,omitempty"`
-	// The expiration time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
+	// The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
 	//
 	// example:
 	//
 	// 1801324800000
 	CertificateNotAfter *int64 `json:"CertificateNotAfter,omitempty" xml:"CertificateNotAfter,omitempty"`
-	// The start time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
+	// The start time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
 	//
 	// example:
 	//
 	// 1781568000000
 	CertificateNotBefore *int64 `json:"CertificateNotBefore,omitempty" xml:"CertificateNotBefore,omitempty"`
-	// The revocation time of the latest certificate. The value is a UNIX timestamp accurate to seconds.
+	// The revocation time of the latest certificate. The value is a timestamp accurate to seconds.
 	//
 	// example:
 	//
@@ -232,7 +238,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// 30
 	DeploymentResourceCount *int32 `json:"DeploymentResourceCount,omitempty" xml:"DeploymentResourceCount,omitempty"`
-	// The used quota for deployment to cloud servers.
+	// The used quota for cloud server deployment.
 	//
 	// example:
 	//
@@ -264,7 +270,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// online
 	GenerateCsrMethod *string `json:"GenerateCsrMethod,omitempty" xml:"GenerateCsrMethod,omitempty"`
-	// The expiration time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+	// The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
 	//
 	// example:
 	//
@@ -276,7 +282,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// cas_dv-cn-123
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The start time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+	// The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
 	//
 	// example:
 	//
@@ -308,7 +314,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// RSA_2048
 	KeyAlgorithm *string `json:"KeyAlgorithm,omitempty" xml:"KeyAlgorithm,omitempty"`
-	// Specifies whether the quota for domain name monitoring can be expanded. Valid values:
+	// Indicates whether the domain name monitoring quota can be expanded. Valid values:
 	//
 	// - 1: Yes.
 	//
@@ -324,7 +330,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// 10
 	MonitorUseCount *int32 `json:"MonitorUseCount,omitempty" xml:"MonitorUseCount,omitempty"`
-	// The end time of the instance purchase. The value is a UNIX timestamp used to determine the purchase duration of the instance.
+	// The end time of the instance purchase. The value is a timestamp used to determine the purchase duration of the instance.
 	//
 	// example:
 	//
@@ -364,13 +370,13 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// }
 	OrderProgress *string `json:"OrderProgress,omitempty" xml:"OrderProgress,omitempty"`
-	// The start time of the instance purchase. The value is a UNIX timestamp accurate to seconds, used to determine the time limit for refunds.
+	// The start time of the instance purchase. The value is a timestamp accurate to seconds, used to determine the time limit for refunds.
 	//
 	// example:
 	//
 	// 1801324800000
 	OrderStartTime *int64 `json:"OrderStartTime,omitempty" xml:"OrderStartTime,omitempty"`
-	// The result returned by the CA during the last operation on the certificate.
+	// The result returned by the CA during the last certificate operation.
 	//
 	// example:
 	//
@@ -382,7 +388,7 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// Beijing
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
-	// The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+	// The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
 	//
 	// example:
 	//
@@ -406,9 +412,9 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// - **pending**: Under review. The latest certificate is committed for review.
 	//
-	// - **willExpire**: Expiring soon.
+	// - **willExpire**: The instance is expiring soon.
 	//
-	// - **expired**: Expired.
+	// - **expired**: The instance has expired.
 	//
 	// - **refund**: Refunded.
 	//
@@ -422,7 +428,7 @@ type GetInstanceDetailResponseBody struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The list of tags.
 	Tags []*GetInstanceDetailResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The total quota for deployment to cloud servers.
+	// The total quota for cloud server deployment.
 	//
 	// example:
 	//
@@ -438,9 +444,9 @@ type GetInstanceDetailResponseBody struct {
 	//
 	// - none: The instance is not upgraded.
 	//
-	// - payed: The instance upgrade is paid.
+	// - payed: The instance upgrade has been paid.
 	//
-	// - issued: The latest certificate is issued for the instance upgrade.
+	// - issued: The latest certificate has been issued for the instance upgrade.
 	//
 	// example:
 	//
@@ -488,6 +494,10 @@ func (s *GetInstanceDetailResponseBody) GetAutoReissue() *string {
 
 func (s *GetInstanceDetailResponseBody) GetAutoReissueFlag() *int32 {
 	return s.AutoReissueFlag
+}
+
+func (s *GetInstanceDetailResponseBody) GetAutoRenewalStatus() *string {
+	return s.AutoRenewalStatus
 }
 
 func (s *GetInstanceDetailResponseBody) GetAverageWaitingTime() *string {
@@ -677,6 +687,11 @@ func (s *GetInstanceDetailResponseBody) SetAutoReissue(v string) *GetInstanceDet
 
 func (s *GetInstanceDetailResponseBody) SetAutoReissueFlag(v int32) *GetInstanceDetailResponseBody {
 	s.AutoReissueFlag = &v
+	return s
+}
+
+func (s *GetInstanceDetailResponseBody) SetAutoRenewalStatus(v string) *GetInstanceDetailResponseBody {
+	s.AutoRenewalStatus = &v
 	return s
 }
 
@@ -1016,13 +1031,13 @@ func (s *GetInstanceDetailResponseBodyDingGroupList) Validate() error {
 }
 
 type GetInstanceDetailResponseBodyDomainValidationList struct {
-	// The CNAME record value for verification-free authorization. This parameter may be empty.
+	// The CNAME record value for validation-free authorization. This value may be empty.
 	//
 	// example:
 	//
 	// 123.com
 	Cname *string `json:"Cname,omitempty" xml:"Cname,omitempty"`
-	// The prefix used for CNAME validation.
+	// The prefix for CNAME validation.
 	//
 	// example:
 	//

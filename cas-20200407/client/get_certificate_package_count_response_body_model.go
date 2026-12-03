@@ -30,7 +30,7 @@ type GetCertificatePackageCountResponseBody struct {
 	//
 	// {TotalCount=189, RemainCount=94, UsedCount=95}
 	NoticeCountDetail *string `json:"NoticeCountDetail,omitempty" xml:"NoticeCountDetail,omitempty"`
-	// The product details of certificate brands.
+	// The product details for certificate brands.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type GetCertificatePackageCountResponseBody struct {
 	//
 	// 08F45EA0-66A7-4504-9B31-3589F5CE308D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of domain names bound to the certificates.
+	// The total number of domain names bound to certificates.
 	//
 	// example:
 	//
 	// {TotalCount=573, RemainCount=243, FreeQuota=10, UsedCount=330}
 	TotalCountDetail *string `json:"TotalCountDetail,omitempty" xml:"TotalCountDetail,omitempty"`
-	// The usage of the hosting quota.
+	// The usage of the managed quota.
 	//
 	// example:
 	//

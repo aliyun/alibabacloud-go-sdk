@@ -14,7 +14,7 @@ type iDeleteContactRequest interface {
 }
 
 type DeleteContactRequest struct {
-	// The contact ID.
+	// The ID of the contact.
 	//
 	// This parameter is required.
 	//

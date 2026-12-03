@@ -26,19 +26,19 @@ type ListCompaniesRequest struct {
 	//
 	// 51001
 	CompanyId *int64 `json:"CompanyId,omitempty" xml:"CompanyId,omitempty"`
-	// The page number of the current page. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The search keyword. For example, a keyword for the company name, province, country code, or city.
+	// The search keyword, such as the company name, province, country code, or city.
 	//
 	// example:
 	//
 	// test
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The number of contacts to display per page in a paged query.
+	// The number of contacts to display on each page during paging.
 	//
 	// example:
 	//

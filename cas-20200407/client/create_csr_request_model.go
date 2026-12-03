@@ -32,7 +32,7 @@ type iCreateCsrRequest interface {
 }
 
 type CreateCsrRequest struct {
-	// The algorithm. Valid values: RSA, SM2, and ECC. For more information about algorithms, see [Select an SSL certificate](https://help.aliyun.com/document_detail/197871.html).
+	// The key algorithm for the CSR. Only RSA, SM2, and ECC are supported. For more information about key algorithms, see [Certificate purchasing guide](https://help.aliyun.com/document_detail/197871.html).
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type CreateCsrRequest struct {
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The primary domain name, which is a common name.
+	// The primary domain name, also known as the common name.
 	//
 	// This parameter is required.
 	//
@@ -48,13 +48,13 @@ type CreateCsrRequest struct {
 	//
 	// example.com
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The name of the company.
+	// The name of the organization.
 	//
 	// example:
 	//
-	// 北京CSR科技有效公司
+	// Beijing CSR Technology Co., Ltd
 	CorpName *string `json:"CorpName,omitempty" xml:"CorpName,omitempty"`
-	// The code of the country or region in which the organization is located. For example, you can use CN to indicate China and use US to indicate the United States.
+	// The country or region code of the organization. For example, CN indicates China, and US indicates the United States.
 	//
 	// This parameter is required.
 	//
@@ -68,11 +68,11 @@ type CreateCsrRequest struct {
 	//
 	// IT
 	Department *string `json:"Department,omitempty" xml:"Department,omitempty"`
-	// The key length that is used by the algorithm.
+	// The length of the key algorithm.
 	//
-	// - The key length for RSA algorithms can be 2,048, 3,072, and 4,096 bits.
+	// - For the RSA algorithm, the length is typically 2048, 3072, or 4096.
 	//
-	// - The key length for ECC and SM2 algorithms can be 256 bits.
+	// - For the ECC and SM2 algorithms, the length is typically 256.
 	//
 	// This parameter is required.
 	//
@@ -88,13 +88,13 @@ type CreateCsrRequest struct {
 	//
 	// Beijing
 	Locality *string `json:"Locality,omitempty" xml:"Locality,omitempty"`
-	// The name of the CSR. The name can be up to 50 characters in length and can contain letters, digits, underscores (_), hyphens (-), and periods (.).
+	// The name of the CSR. The name can be up to 50 characters in length and can contain only uppercase and lowercase letters, digits, underscores (_), hyphens (-), and periods (.).
 	//
 	// example:
 	//
 	// csr-123
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The province or location where the company is located.
+	// The province or region where the company is located.
 	//
 	// This parameter is required.
 	//
@@ -102,7 +102,7 @@ type CreateCsrRequest struct {
 	//
 	// Beijing
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
-	// The secondary domain names. Separate multiple domain names with commas (,). You can use the CSR to apply for a certificate for both the primary and secondary domain names.
+	// The subject alternative names (SANs). These are other domain names for which you want to apply for the same SSL certificate. Separate multiple domain names with commas (,).
 	//
 	// example:
 	//

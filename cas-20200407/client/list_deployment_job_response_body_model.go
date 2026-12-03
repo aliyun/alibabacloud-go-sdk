@@ -139,7 +139,7 @@ type ListDeploymentJobResponseBodyData struct {
 	//
 	// example:
 	//
-	// [{\\"Type\\": \\"Server\\", \\"Id\\": \\"22803164-cn-hangzhou\\"}]
+	// [{\"Type\": \"Server\", \"Id\": \"22803164-cn-hangzhou\"}]
 	Certificates interface{} `json:"Certificates,omitempty" xml:"Certificates,omitempty"`
 	// The deletion flag. This field has no practical meaning.
 	//

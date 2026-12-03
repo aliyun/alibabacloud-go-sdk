@@ -22,7 +22,7 @@ type iBatchUpdateNoticeStatusRequest interface {
 }
 
 type BatchUpdateNoticeStatusRequest struct {
-	// The list of primary key identifiers to be synchronized to Certificate Management Service. Separate multiple IDs with commas (,).
+	// The list of primary key identifiers to be synchronized to Certificate Service. Separate multiple IDs with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type BatchUpdateNoticeStatusRequest struct {
 	//
 	// 888
 	Ids *string `json:"Ids,omitempty" xml:"Ids,omitempty"`
-	// The language type for the request and the received message. Valid values:
+	// Specifies the language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -40,17 +40,17 @@ type BatchUpdateNoticeStatusRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The business code of message notification. The value is fixed as ssl.
+	// The business code for message notifications. The value is fixed to ssl.
 	//
 	// example:
 	//
 	// ssl
 	NoticeBiz *string `json:"NoticeBiz,omitempty" xml:"NoticeBiz,omitempty"`
-	// Specifies whether to enable message notification.
+	// Specifies whether to enable message notifications. Valid values:
 	//
-	// \\--enable: enables message notification.
+	// - --enable: Enabled.
 	//
-	// \\--disable: disables message notification.
+	// - --disable: Disabled.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type BatchUpdateNoticeStatusRequest struct {
 	//
 	// disable
 	NoticeStatus *string `json:"NoticeStatus,omitempty" xml:"NoticeStatus,omitempty"`
-	// The source IP address of the request.
+	// Specifies the source IP address of the request.
 	//
 	// example:
 	//

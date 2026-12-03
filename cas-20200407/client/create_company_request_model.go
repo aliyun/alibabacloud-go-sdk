@@ -44,7 +44,7 @@ type CreateCompanyRequest struct {
 	//
 	// Beijing
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// The address of the company.
+	// The company address.
 	//
 	// This parameter is required.
 	//
@@ -58,9 +58,9 @@ type CreateCompanyRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// 91330100MA00000000
 	CompanyCode *string `json:"CompanyCode,omitempty" xml:"CompanyCode,omitempty"`
-	// The email address of the company.
+	// The company email address.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type CreateCompanyRequest struct {
 	//
 	// testYanwen045
 	CompanyName *string `json:"CompanyName,omitempty" xml:"CompanyName,omitempty"`
-	// The phone number of the company.
+	// The company phone number.
 	//
 	// This parameter is required.
 	//

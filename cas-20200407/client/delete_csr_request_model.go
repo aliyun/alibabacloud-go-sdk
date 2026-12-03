@@ -14,7 +14,7 @@ type iDeleteCsrRequest interface {
 }
 
 type DeleteCsrRequest struct {
-	// The ID of the CSR.
+	// The CSR ID.
 	//
 	// This parameter is required.
 	//

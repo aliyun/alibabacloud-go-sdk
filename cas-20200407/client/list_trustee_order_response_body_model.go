@@ -22,13 +22,13 @@ type iListTrusteeOrderResponseBody interface {
 }
 
 type ListTrusteeOrderResponseBody struct {
-	// The maximum number of records to return in this request.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. If NextToken is empty, no more results are available.
+	// The pagination token for the next query. If this parameter is empty, no more results are available.
 	//
 	// example:
 	//

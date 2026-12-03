@@ -135,7 +135,7 @@ type ListCertResponseBodyCertList struct {
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The start date of the certificate\\"s validity period. This value is a UNIX timestamp in milliseconds.
+	// The start date of the certificate\"s validity period. This value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type UploadCsrRequest struct {
 	//
 	// -----BEGIN CERTIFICATE REQUEST----- ...... -----END CERTIFICATE REQUEST-----
 	Csr *string `json:"Csr,omitempty" xml:"Csr,omitempty"`
-	// The content of the certificate\\"s private key in PEM format.
+	// The content of the certificate\"s private key in PEM format.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iAddCloudAccessResponseBody interface {
 }
 
 type AddCloudAccessResponseBody struct {
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//

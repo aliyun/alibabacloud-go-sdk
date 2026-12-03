@@ -240,7 +240,7 @@ type ListDeploymentJobResourceResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"camera_model\\":\\"GIFSHOW [1267087617][OnePlus
+	// {\"camera_model\":\"GIFSHOW [1267087617][OnePlus
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	// The status of the synchronized cloud product resource.
 	//

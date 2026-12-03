@@ -36,7 +36,7 @@ type iDescribeCertificateStateResponseBody interface {
 }
 
 type DescribeCertificateStateResponseBody struct {
-	// The certificate ID.
+	// The ID of the certificate.
 	//
 	// > This parameter is returned when the certificate is issued.
 	//
@@ -44,61 +44,61 @@ type DescribeCertificateStateResponseBody struct {
 	//
 	// 111111
 	CertId *string `json:"CertId,omitempty" xml:"CertId,omitempty"`
-	// The certificate content (in PEM format). For more information about the PEM format and how to convert the format of a certificate, see [What are the formats of mainstream digital certificates?](https://help.aliyun.com/document_detail/42214.html).
+	// The content of the certificate in PEM format. For more information about the PEM format and how to transform the certificate format (Convert the format of a certificate), refer to [What are the formats of mainstream digital certificates?](https://help.aliyun.com/document_detail/42214.html).
 	//
-	// > This parameter is returned only when **Type*	- is set to **certificate*	- (indicating that the certificate has been issued).
+	// > This parameter is returned only when **Type*	- is set to **certificate*	- (which indicates that the certificate is issued).
 	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE----- …… -----END CERTIFICATE-----
 	Certificate *string `json:"Certificate,omitempty" xml:"Certificate,omitempty"`
-	// The content that you need to write to the newly created file when you use the file validation method for domain validation.
+	// The content that you must write to the newly created file when file verification is used for domain name verification.
 	//
-	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (indicating the domain validation stage) and **ValidateType*	- is set to **FILE*	- (indicating the file validation method).
+	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (which indicates the domain name verification stage) and **ValidateType*	- is set to **FILE*	- (which indicates file verification).
 	//
 	// example:
 	//
 	// http://example.com/.well-known/pki-validation/fileauth.txt
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The domain name to be validated when you use the file validation method for domain validation. You need to connect to the server corresponding to this domain name and create the specified file (i.e., **Uri**) on the server.
+	// The domain name to be verified when file verification is used for domain name verification. You must connect to the server corresponding to the domain name and create a specified file (that is, **Uri**) on the server.
 	//
-	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (indicating the domain validation stage) and **ValidateType*	- is set to **FILE*	- (indicating the file validation method).
+	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (which indicates the domain name verification stage) and **ValidateType*	- is set to **FILE*	- (which indicates file verification).
 	//
 	// example:
 	//
 	// www.example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The content of the certificate private key (in PEM format). For more information about the PEM format and how to convert the format of a certificate, see [What are the formats of mainstream digital certificates?](https://help.aliyun.com/document_detail/42214.html).
+	// The content of the certificate private key in PEM format. For more information about the PEM format and how to transform the certificate format (Convert the format of a certificate), refer to [What are the formats of mainstream digital certificates?](https://help.aliyun.com/document_detail/42214.html).
 	//
-	// > This parameter is returned only when **Type*	- is set to **certificate*	- (indicating that the certificate has been issued).
+	// > This parameter is returned only when **Type*	- is set to **certificate*	- (which indicates that the certificate is issued).
 	//
 	// example:
 	//
 	// -----BEGIN RSA PRIVATE KEY-----…… -----END RSA PRIVATE KEY-----
 	PrivateKey *string `json:"PrivateKey,omitempty" xml:"PrivateKey,omitempty"`
-	// The host record that you need to operate when you use the DNS validation method for domain validation.
+	// The host record that you must configure when DNS verification is used for domain name verification.
 	//
-	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (indicating the domain validation stage) and **ValidateType*	- is set to **DNS*	- (indicating the DNS validation method).
+	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (which indicates the domain name verification stage) and **ValidateType*	- is set to **DNS*	- (which indicates DNS verification).
 	//
 	// example:
 	//
 	// _dnsauth
 	RecordDomain *string `json:"RecordDomain,omitempty" xml:"RecordDomain,omitempty"`
-	// The type of DNS record that you need to add when you use the DNS validation method for domain validation. Valid values:
+	// The type of the DNS record that you must add when DNS verification is used for domain name verification. Valid values:
 	//
-	// - **TXT**: text record.
+	// - **TXT**: indicates a text record.
 	//
-	// - **CNAME**: alias record.
+	// - **CNAME**: indicates a canonical name (CNAME) record.
 	//
-	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (indicating the domain validation stage) and **ValidateType*	- is set to **DNS*	- (indicating the DNS validation method).
+	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (which indicates the domain name verification stage) and **ValidateType*	- is set to **DNS*	- (which indicates DNS verification).
 	//
 	// example:
 	//
 	// TXT
 	RecordType *string `json:"RecordType,omitempty" xml:"RecordType,omitempty"`
-	// The record value that you need to add when you use the DNS validation method for domain validation.
+	// The value of the DNS record that you must add when DNS verification is used for domain name verification.
 	//
-	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (indicating the domain validation stage) and **ValidateType*	- is set to **DNS*	- (indicating the DNS validation method).
+	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (which indicates the domain name verification stage) and **ValidateType*	- is set to **DNS*	- (which indicates DNS verification).
 	//
 	// example:
 	//
@@ -110,21 +110,21 @@ type DescribeCertificateStateResponseBody struct {
 	//
 	// 082FAB35-6AB9-4FD5-8750-D36673548E76
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the certificate request order. Valid values:
+	// The status of the certificate application order. Valid values:
 	//
-	// - **domain_verify**: **Pending validation**, which indicates that you have not completed domain validation after submitting the certificate request.
+	// - **domain_verify**: **Pending verification**. This value indicates that you have not completed domain name verification after submitting the certificate application.
 	//
-	//   > After you submit a certificate request, you must manually complete domain ownership validation before the certificate request can enter the review stage. If you have not completed domain validation, you can refer to the response parameters of this operation to complete domain validation.
+	//     > After you submit a certificate application, you must manually complete domain name ownership verification before the application can enter the review process. If you have not completed the domain name verification, you can refer to the response data of this operation to complete the verification.
 	//
-	// - **process**: **Under review**, which indicates that the certificate request is being reviewed by the CA center.
+	// - **process**: **Under review**. This value indicates that the certificate application is under review by the CA.
 	//
-	// - **verify_fail**: **Review failed**, which indicates that the certificate request failed the review.
+	// - **verify_fail**: **Review failed**. This value indicates that the certificate application failed the review.
 	//
-	//   > The review may fail because the certificate request information you submitted is incorrect. We recommend that you call [DeleteCertificateRequest](https://help.aliyun.com/document_detail/455294.html) to delete the order that failed the review (deleted orders do not consume certificate resource plan quota) and submit a new certificate request.
+	//     > The review may fail because the certificate application information you submitted is incorrect. We recommend that you call the [DeleteCertificateRequest](https://help.aliyun.com/document_detail/455294.html) operation to delete the order that failed the review (deleted orders do not consume the quota of the certificate resource plan) and resubmit the certificate application.
 	//
-	// - **certificate**: **Issued**, which indicates that the certificate has been issued.
+	// - **certificate**: **Issued**. This value indicates that the certificate is issued.
 	//
-	// - **payed**: **Pending request**, which indicates that the certificate is pending request.
+	// - **payed**: **Pending application**. This value indicates that the certificate is pending application.
 	//
 	// - **unknow**: **Unknown status**.
 	//
@@ -132,21 +132,21 @@ type DescribeCertificateStateResponseBody struct {
 	//
 	// domain_verify
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The file that you need to create on the domain server when you use the file validation method for domain validation. **Uri*	- includes the file path and name.
+	// The file that you must create on the domain name server when file verification is used for domain name verification. **Uri*	- includes the file path and name.
 	//
-	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (indicating the domain validation stage) and **ValidateType*	- is set to **FILE*	- (indicating the file validation method).
+	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (which indicates the domain name verification stage) and **ValidateType*	- is set to **FILE*	- (which indicates file verification).
 	//
 	// example:
 	//
 	// /.well-known/pki-validation/fileauth.txt
 	Uri *string `json:"Uri,omitempty" xml:"Uri,omitempty"`
-	// The domain validation method selected when submitting the certificate request. Valid values:
+	// The domain name verification method selected when the certificate application is submitted. Valid values:
 	//
-	// - **DNS**: DNS validation. This method validates domain ownership by adding the specified DNS record to the domain on the DNS management platform.
+	// - **DNS**: indicates DNS verification. This method verifies domain name ownership by adding a specified DNS record for the domain name on the DNS management platform of the domain name.
 	//
-	// - **FILE**: file validation. This method validates domain ownership by creating the specified file on the domain server.
+	// - **FILE**: indicates file verification. This method verifies domain name ownership by creating a specified file on the domain name server.
 	//
-	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (indicating the domain validation stage).
+	// > This parameter is returned only when **Type*	- is set to **domain_verify*	- (which indicates the domain name verification stage).
 	//
 	// example:
 	//

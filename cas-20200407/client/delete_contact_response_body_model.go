@@ -14,7 +14,7 @@ type iDeleteContactResponseBody interface {
 }
 
 type DeleteContactResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

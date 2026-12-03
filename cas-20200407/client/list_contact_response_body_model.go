@@ -176,7 +176,7 @@ type ListContactResponseBodyContactList struct {
 	//
 	// example:
 	//
-	// [\\"https://open.feishu.cn/open-apis/bot/v2/hook/XXX\\",\\"https://oapi.dingtalk.com/robot/send?access_token=XXX\\",\\"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX\\"]
+	// [\"https://open.feishu.cn/open-apis/bot/v2/hook/XXX\",\"https://oapi.dingtalk.com/robot/send?access_token=XXX\",\"https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=XXX\"]
 	Webhooks *string `json:"Webhooks,omitempty" xml:"Webhooks,omitempty"`
 }
 

@@ -24,13 +24,13 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The maximum number of entries to return. Default value: 20.
+	// The maximum number of results to return. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. If this parameter is empty, no more results exist.
+	// The token for the next query. An empty value indicates that no more results are available.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListTagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource ID. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.
+	// The resource ID. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	// The resource type. Default value: **instance**.
 	//
@@ -54,7 +54,7 @@ type ListTagResourcesRequest struct {
 	//
 	// instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The information about instances and tags. ResourceId and Tag cannot both be empty. At least one of ResourceId.N or (Tag.N.Key, Tag.N.Value) must be specified.
+	// The information about the queried instances and tags. ResourceId and Tag cannot be both empty. At least one of ResourceId.N and the combination of Tag.N.Key and Tag.N.Value must be specified.
 	Tag []*ListTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 

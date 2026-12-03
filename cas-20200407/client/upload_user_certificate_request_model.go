@@ -17,6 +17,8 @@ type iUploadUserCertificateRequest interface {
 	GetEncryptCert() *string
 	SetEncryptPrivateKey(v string) *UploadUserCertificateRequest
 	GetEncryptPrivateKey() *string
+	SetInstanceId(v string) *UploadUserCertificateRequest
+	GetInstanceId() *string
 	SetKey(v string) *UploadUserCertificateRequest
 	GetKey() *string
 	SetName(v string) *UploadUserCertificateRequest
@@ -32,19 +34,19 @@ type iUploadUserCertificateRequest interface {
 }
 
 type UploadUserCertificateRequest struct {
-	// The content of the non-SM certificate in PEM format.
+	// The content of a non-ShangMi certificate in PEM format.
 	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----
 	Cert *string `json:"Cert,omitempty" xml:"Cert,omitempty"`
-	// The client token used to ensure the idempotence of the request.
+	// The client token that is used to ensure the idempotence of the request.
 	//
 	// example:
 	//
-	// XXX
+	// upload-cert-20261110-9b7c4d2e
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The content of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+	// The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type UploadUserCertificateRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	EncryptCert *string `json:"EncryptCert,omitempty" xml:"EncryptCert,omitempty"`
-	// The private key of the SM encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
+	// The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
 	//
 	// example:
 	//
@@ -64,7 +66,13 @@ type UploadUserCertificateRequest struct {
 	//
 	// -----END EC PRIVATE KEY-----
 	EncryptPrivateKey *string `json:"EncryptPrivateKey,omitempty" xml:"EncryptPrivateKey,omitempty"`
-	// The private key of the non-SM certificate in PEM format.
+	// The identifier of the upload instance after certificate upload hosting is enabled.
+	//
+	// example:
+	//
+	// cas-upload-566ecc695fe349829e29
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The private key content of a non-ShangMi certificate in PEM format.
 	//
 	// example:
 	//
@@ -74,7 +82,7 @@ type UploadUserCertificateRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The custom name of the certificate. Maximum length: 63 characters. Supports all character types, including letters, digits, and underscores.
+	// The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
 	//
 	// > Certificate names must be unique within the same account.
 	//
@@ -84,13 +92,13 @@ type UploadUserCertificateRequest struct {
 	//
 	// cert-1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-ae****vty
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The content of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+	// The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
 	//
 	// example:
 	//
@@ -100,7 +108,7 @@ type UploadUserCertificateRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	SignCert *string `json:"SignCert,omitempty" xml:"SignCert,omitempty"`
-	// The private key of the SM signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
+	// The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
 	//
 	// example:
 	//
@@ -136,6 +144,10 @@ func (s *UploadUserCertificateRequest) GetEncryptCert() *string {
 
 func (s *UploadUserCertificateRequest) GetEncryptPrivateKey() *string {
 	return s.EncryptPrivateKey
+}
+
+func (s *UploadUserCertificateRequest) GetInstanceId() *string {
+	return s.InstanceId
 }
 
 func (s *UploadUserCertificateRequest) GetKey() *string {
@@ -179,6 +191,11 @@ func (s *UploadUserCertificateRequest) SetEncryptCert(v string) *UploadUserCerti
 
 func (s *UploadUserCertificateRequest) SetEncryptPrivateKey(v string) *UploadUserCertificateRequest {
 	s.EncryptPrivateKey = &v
+	return s
+}
+
+func (s *UploadUserCertificateRequest) SetInstanceId(v string) *UploadUserCertificateRequest {
+	s.InstanceId = &v
 	return s
 }
 

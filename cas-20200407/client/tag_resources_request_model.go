@@ -40,7 +40,7 @@ type TagResourcesRequest struct {
 	//
 	// instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag information of the resource.
+	// The tags of the resource.
 	Tag []*TagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -102,13 +102,13 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The tag key. Valid values of n: 1 to 20, which specifies multiple tag keys. A maximum of 20 tag keys are supported. For example: tag.1.key, tag.2.key, ..., tag.20.key.
+	// The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Example: tag.1.key, tag.2.key, ..., tag.20.key.
 	//
 	// example:
 	//
 	// testKey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. Valid values of n: 1 to 20.
+	// The tag value. Valid values of N: 1 to 20.
 	//
 	// example:
 	//

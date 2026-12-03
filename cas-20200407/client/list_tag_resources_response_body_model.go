@@ -20,13 +20,13 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The maximum number of entries to return. Default value: 20.
+	// The maximum number of results to return. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. If this parameter is empty, no more results exist.
+	// The token for the next query. An empty value indicates that no more results are available.
 	//
 	// example:
 	//

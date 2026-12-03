@@ -36,7 +36,11 @@ type iListInstancesRequest interface {
 }
 
 type ListInstancesRequest struct {
-	// Specifies whether the instance is managed. Valid values: 1 (managed) and 0 (not managed).
+	// Specifies whether the instance is managed. Valid values:
+	//
+	// - 1: Managed.
+	//
+	// - 0: Unmanaged.
 	//
 	// example:
 	//
@@ -48,13 +52,13 @@ type ListInstancesRequest struct {
 	//
 	// Digicert
 	Brand *string `json:"Brand,omitempty" xml:"Brand,omitempty"`
-	// The status of the certificate. Valid values:
+	// The certificate status. Valid values:
 	//
 	// - **issued**: Issued.
 	//
 	// - **revoked**: Revoked.
 	//
-	// - **willExpire**: About to expire.
+	// - **willExpire**: Expiring soon.
 	//
 	// - **expired**: Expired.
 	//
@@ -62,47 +66,51 @@ type ListInstancesRequest struct {
 	//
 	// issued
 	CertificateStatus *string `json:"CertificateStatus,omitempty" xml:"CertificateStatus,omitempty"`
-	// The type of the certificate. Valid values: DV, OV, and EV.
+	// The certificate type. Valid values: DV, OV, and EV.
 	//
 	// example:
 	//
 	// DV
 	CertificateType *string `json:"CertificateType,omitempty" xml:"CertificateType,omitempty"`
-	// The page number of the current page in a paging query. Settings the current page number. Default value: **1**.
+	// The paging Settings for the current page number in a paged query. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The instance type. Valid values: BUY (official certificate) and TEST (test certificate).
+	// The instance type. Valid values:
+	//
+	// - BUY: Official certificate.
+	//
+	// - TEST: Test certificate.
 	//
 	// example:
 	//
 	// BUY
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The keyword for fuzzy search. Matches domain names, instance names, or corresponding resource IDs.
+	// The keyword for fuzzy search. It matches domain names, instance names, or corresponding resource IDs.
 	//
 	// example:
 	//
 	// test
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-ae******4wia
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Specifies whether to return only instances that meet server deployment conditions. Valid values:
+	// Specifies whether to return only instances that meet the server deployment conditions. Valid values:
 	//
-	// - 1: is.
+	// - 1: Yes.
 	//
-	// - 0: no.
+	// - 0: No.
 	//
 	// example:
 	//
 	// 1
 	ServerDeployFlag *int32 `json:"ServerDeployFlag,omitempty" xml:"ServerDeployFlag,omitempty"`
-	// The number of instances to display per page in a paging query. Settings the number of instances displayed per page. Default value: **10**. Maximum value: **100**.
+	// The paging Settings for the number of instances to return on each page in a paged query. Default value: **10**. Maximum value: **100**.
 	//
 	// example:
 	//
@@ -110,25 +118,25 @@ type ListInstancesRequest struct {
 	ShowSize *int32 `json:"ShowSize,omitempty" xml:"ShowSize,omitempty"`
 	// The instance status. Valid values:
 	//
-	// - **inactive**: Pending use.
+	// - **inactive**: Pending.
 	//
-	// - **pending**: Under review. The latest certificate is being submitted for review.
+	// - **pending**: Under review. The latest certificate is submitted for review.
 	//
-	// - **willExpire**: The instance is about to expire.
+	// - **willExpire**: Expiring soon.
 	//
-	// - **expired**: The instance has expired.
+	// - **expired**: Expired.
 	//
 	// - **refund**: Refunded.
 	//
 	// - **normal**: Normal.
 	//
-	// - **closed**: Shutdown and unavailable.
+	// - **closed**: Closed. The instance cannot be used.
 	//
 	// example:
 	//
 	// inactive
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The version type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
+	// The edition. Valid values: basic, standard, professional, and ultimate.
 	//
 	// example:
 	//

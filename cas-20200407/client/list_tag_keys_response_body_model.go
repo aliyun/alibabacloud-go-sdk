@@ -26,25 +26,25 @@ type iListTagKeysResponseBody interface {
 }
 
 type ListTagKeysResponseBody struct {
-	// The page number of the current page displayed in a paged query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned in this query.
+	// The maximum number of results returned in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. An empty value of NextToken indicates that there is no next page.
+	// The token used to start the next query. An empty value indicates that no more results are available.
 	//
 	// example:
 	//
 	// 1d2db86sca4384811e0b5e8707e68181f
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The maximum number of entries per page in a paged query.
+	// The maximum number of entries to return on each page for paging in a paged query.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListTagKeysResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of tag keys.
 	TagKeys []*ListTagKeysResponseBodyTagKeys `json:"TagKeys,omitempty" xml:"TagKeys,omitempty" type:"Repeated"`
-	// The total number of entries in the list.
+	// The total number of entries.
 	//
 	// example:
 	//

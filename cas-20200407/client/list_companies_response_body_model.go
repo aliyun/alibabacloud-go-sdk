@@ -24,7 +24,7 @@ type iListCompaniesResponseBody interface {
 type ListCompaniesResponseBody struct {
 	// The list of companies.
 	CompanyList []*ListCompaniesResponseBodyCompanyList `json:"CompanyList,omitempty" xml:"CompanyList,omitempty" type:"Repeated"`
-	// Settings the page number of the current page in a paged query for paging. Default value: 1.
+	// The current page number during paging. Default value: 1.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListCompaniesResponseBody struct {
 	//
 	// 285BBE08-F12B-5A04-97BC-09EA7FF18646
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of certificates to display per page in a paged query. Default value: 10.
+	// The number of certificates to display on each page during paging. Default value: 10.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type ListCompaniesResponseBodyCompanyList struct {
 	//
 	// example:
 	//
-	// xxx
+	// 91330100MA00000000
 	CompanyCode *string `json:"CompanyCode,omitempty" xml:"CompanyCode,omitempty"`
 	// The company email address.
 	//
@@ -147,7 +147,7 @@ type ListCompaniesResponseBodyCompanyList struct {
 	//
 	// 51001
 	CompanyId *int64 `json:"CompanyId,omitempty" xml:"CompanyId,omitempty"`
-	// The name of the company or organization.
+	// The company or organization name.
 	//
 	// example:
 	//
@@ -159,11 +159,11 @@ type ListCompaniesResponseBodyCompanyList struct {
 	//
 	// 1511
 	CompanyPhone *string `json:"CompanyPhone,omitempty" xml:"CompanyPhone,omitempty"`
-	// The company code.
+	// The company type.
 	//
 	// example:
 	//
-	// xxx
+	// 1
 	CompanyType *int32 `json:"CompanyType,omitempty" xml:"CompanyType,omitempty"`
 	// The country code.
 	//

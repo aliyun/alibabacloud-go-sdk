@@ -26,25 +26,25 @@ type iListTagKeysRequest interface {
 }
 
 type ListTagKeysRequest struct {
-	// The page number of the current page displayed in a paged query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries in the result set. Default value: 20.
+	// The maximum number of results to return for a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. An empty value of NextToken indicates that there is no next page.
+	// The token used to start the next query. An empty value indicates that no more results are available.
 	//
 	// example:
 	//
 	// 1d2db86sca4384811e0b5e8707e68181f
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The maximum number of entries per page in a paged query.
+	// The maximum number of entries to return on each page for paging in a paged query.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type ListTagKeysRequest struct {
 	//
 	// example:
 	//
-	// rg-cd1f2g3h4i\\"\\"
+	// rg-cd1f2g3h4i\"\"
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The resource type. The value is fixed as **instance**.
+	// The resource type. Set the value to **instance**.
 	//
 	// This parameter is required.
 	//

@@ -11,6 +11,8 @@ type iUpdateInstanceRequest interface {
 	GoString() string
 	SetAutoReissue(v string) *UpdateInstanceRequest
 	GetAutoReissue() *string
+	SetAutoRenewalStatus(v string) *UpdateInstanceRequest
+	GetAutoRenewalStatus() *string
 	SetCertificateName(v string) *UpdateInstanceRequest
 	GetCertificateName() *string
 	SetCity(v string) *UpdateInstanceRequest
@@ -52,47 +54,57 @@ type UpdateInstanceRequest struct {
 	//
 	// enable
 	AutoReissue *string `json:"AutoReissue,omitempty" xml:"AutoReissue,omitempty"`
+	// The auto-renewal status. Valid values:
+	//
+	// - **enable**: Automatic renewal.
+	//
+	// - **disable**: Manual renewal. You are notified by internal messages before the instance expires.
+	//
+	// example:
+	//
+	// enable
+	AutoRenewalStatus *string `json:"AutoRenewalStatus,omitempty" xml:"AutoRenewalStatus,omitempty"`
 	// The name of the instance. When a certificate is issued, this name is used as the default name of the certificate.
 	//
 	// example:
 	//
 	// 123
 	CertificateName *string `json:"CertificateName,omitempty" xml:"CertificateName,omitempty"`
-	// The city where the company or organization of the certificate purchaser is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
+	// The city where the company or organization of the user who purchases the certificate is located. This field is required when generating a CSR for a DV certificate. Default value: Beijing.
 	//
 	// example:
 	//
 	// Beijing
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// The company information ID. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+	// The ID of the company information. This parameter is required for OV and EV certificates. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
 	//
 	// example:
 	//
 	// 44211
 	CompanyId *int64 `json:"CompanyId,omitempty" xml:"CompanyId,omitempty"`
-	// The list of contact IDs. If a contact already exists, you do not need to specify this parameter. If no contact has been configured, specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate.
+	// The list of contact IDs. If contacts already exist, you do not need to specify this parameter. If no contacts are configured, you must specify at least one contact ID. Otherwise, you cannot call the ApplyCertificate operation to apply for a certificate later.
 	ContactIdList []*int64 `json:"ContactIdList,omitempty" xml:"ContactIdList,omitempty" type:"Repeated"`
-	// The country or region code of the certificate organization. For example, CN indicates China and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
+	// The code of the country or region where the organization of the certificate is located. For example, CN indicates China, and US indicates the United States. This field is required when generating a CSR for a DV certificate. Default value: CN.
 	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
-	// The CSR content. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How do I create a CSR file?](https://help.aliyun.com/document_detail/42218.html).
+	// The content of the CSR. You can use OpenSSL or Keytool to generate a CSR. For more information, see [How to generate a CSR file](https://help.aliyun.com/document_detail/42218.html).
 	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE REQUEST----- ...... -----END CERTIFICATE REQUEST-----
 	Csr *string `json:"Csr,omitempty" xml:"Csr,omitempty"`
-	// The domain name to which the certificate is bound. Requirements:
+	// The domain name to be bound to the certificate. Requirements:
 	//
-	// - You can specify a single domain name or a wildcard domain name (for example, `*.aliyundoc.com`).
+	// - You can specify a single domain name or a wildcard domain name (such as `*.aliyundoc.com`).
 	//
-	// - You can specify multiple domain names. Separate multiple domain names with commas (,). Whether a free domain name is included is determined based on the first domain name.
+	// - You can specify multiple domain names. Separate multiple domain names with commas (,). The first domain name determines whether a free domain name is provided.
 	//
 	// 	Notice:
 	//
-	// When the certificate is bound to multiple domain names, this parameter is required. This parameter and the **Csr*	- parameter cannot both be empty. If you specify both this parameter and the **Csr*	- parameter, the **CN*	- field value in the **Csr*	- parameter is used as the domain name to which the certificate is bound.
+	// When you bind multiple domain names to a certificate, this parameter is required. This parameter and the **Csr*	- parameter cannot be empty at the same time. If you specify both this parameter and the **Csr*	- parameter, the value of the **CN*	- field in the **Csr*	- parameter is used as the domain name bound to the certificate.
 	//
 	// example:
 	//
@@ -100,15 +112,15 @@ type UpdateInstanceRequest struct {
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
 	// The method used to generate the certificate signing request (CSR). Default value: online. Valid values:
 	//
-	// - online: The system generates the CSR. The Csr parameter is ignored.
+	// - online: The system generates the CSR. In this case, the Csr parameter is ignored.
 	//
-	// - upload: You upload the CSR. The Csr parameter is required.
+	// - upload: You upload the CSR. In this case, the Csr parameter is required.
 	//
 	// example:
 	//
 	// online
 	GenerateCsrMethod *string `json:"GenerateCsrMethod,omitempty" xml:"GenerateCsrMethod,omitempty"`
-	// The ID of the instance.
+	// The ID of the instance. The instance must be purchased as a subscription instance in the Alibaba Cloud Management Console. The format is cas_dv-cn-XXX.
 	//
 	// This parameter is required.
 	//
@@ -146,11 +158,11 @@ type UpdateInstanceRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The list of tags.
 	Tags []*UpdateInstanceRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The validation method for the certificate application. Valid values:
+	// The verification method for the certificate application. Valid values:
 	//
-	// - DNS: DNS validation, which uses TXT or CNAME records.
+	// - DNS: DNS verification, which uses TXT or CNAME records.
 	//
-	// - HTTP: File validation.
+	// - HTTP: File verification.
 	//
 	// example:
 	//
@@ -168,6 +180,10 @@ func (s UpdateInstanceRequest) GoString() string {
 
 func (s *UpdateInstanceRequest) GetAutoReissue() *string {
 	return s.AutoReissue
+}
+
+func (s *UpdateInstanceRequest) GetAutoRenewalStatus() *string {
+	return s.AutoRenewalStatus
 }
 
 func (s *UpdateInstanceRequest) GetCertificateName() *string {
@@ -228,6 +244,11 @@ func (s *UpdateInstanceRequest) GetValidationMethod() *string {
 
 func (s *UpdateInstanceRequest) SetAutoReissue(v string) *UpdateInstanceRequest {
 	s.AutoReissue = &v
+	return s
+}
+
+func (s *UpdateInstanceRequest) SetAutoRenewalStatus(v string) *UpdateInstanceRequest {
+	s.AutoRenewalStatus = &v
 	return s
 }
 
@@ -315,17 +336,17 @@ func (s *UpdateInstanceRequest) Validate() error {
 }
 
 type UpdateInstanceRequestTags struct {
-	// The tag key of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, the value cannot be an empty string.
+	// The tag key of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// test
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The tag value of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, the value can be an empty string.
+	// The tag value of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

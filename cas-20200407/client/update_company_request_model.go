@@ -60,7 +60,7 @@ type UpdateCompanyRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// 91330100MA00000000
 	CompanyCode *string `json:"CompanyCode,omitempty" xml:"CompanyCode,omitempty"`
 	// The email address of the company.
 	//

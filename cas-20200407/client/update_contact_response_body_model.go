@@ -16,13 +16,13 @@ type iUpdateContactResponseBody interface {
 }
 
 type UpdateContactResponseBody struct {
-	// The contact ID.
+	// The ID of the contact.
 	//
 	// example:
 	//
 	// 1352570
 	ContactId *int64 `json:"ContactId,omitempty" xml:"ContactId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -18,21 +18,21 @@ type iGetTaskAttributeResponseBody interface {
 }
 
 type GetTaskAttributeResponseBody struct {
-	// The unique ID of the request. Alibaba Cloud generates this ID for each request. Use this ID to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// CBF1E9B7-D6A0-4E9E-AD3E-2B47E6C2837D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The error message.
+	// The failure message.
 	//
 	// example:
 	//
 	// error
 	TaskMessage *string `json:"TaskMessage,omitempty" xml:"TaskMessage,omitempty"`
-	// The result of the task.
+	// The task result. Valid values:
 	//
-	// - success: The submission is successful.
+	// - success: The submission succeeded.
 	//
 	// - processing: The submission is in progress.
 	//

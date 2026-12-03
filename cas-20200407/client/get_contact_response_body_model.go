@@ -32,7 +32,7 @@ type iGetContactResponseBody interface {
 }
 
 type GetContactResponseBody struct {
-	// The contact ID.
+	// The ID of the contact.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetContactResponseBody struct {
 	//
 	// 1
 	EmailStatus *int32 `json:"EmailStatus,omitempty" xml:"EmailStatus,omitempty"`
-	// The ID card number of the contact. This is required for the CFCA certificate brand and not required for other brands.
+	// The ID card number of the contact. This parameter is required for the CFCA certificate brand and is not required for other brands.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type GetContactResponseBody struct {
 	//
 	// 1510108****
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
-	// Indicates whether the phone number is verified.
+	// Indicates whether the mobile phone number is verified.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type GetContactResponseBody struct {
 	//
 	// zhang san
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -82,11 +82,11 @@ type GetContactResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format.
 	WebhookList []*string `json:"WebhookList,omitempty" xml:"WebhookList,omitempty" type:"Repeated"`
-	// The webhook URLs of DingTalk, WeCom, or Lark chatbots, in list format as a string.
+	// The webhook URLs of DingTalk, WeCom, or Lark chatbots, formatted as a string in list format.
 	//
 	// example:
 	//
-	// [\\"https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\\"]
+	// [\"https://open.feishu.cn/open-apis/bot/v2/hook/dc1aa9b9-47cd-4b34-91ef-73c1034208e5\"]
 	Webhooks *string `json:"Webhooks,omitempty" xml:"Webhooks,omitempty"`
 }
 

@@ -16,7 +16,7 @@ type iGetTaskAttributeRequest interface {
 }
 
 type GetTaskAttributeRequest struct {
-	// The ID of the task.
+	// The task ID. This parameter specifies the task identifier returned by the ApplyCertificate asynchronous task. You can obtain the value from the TaskId field in the response after you call the ApplyCertificate operation.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetTaskAttributeRequest struct {
 	//
 	// 123
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The type of the asynchronous task. The default value is ApplyCertificate, which specifies a query for the result of a certificate application.
+	// Specifies the type of the asynchronous task. Set the value to ApplyCertificate to query the submission result of the ApplyCertificate asynchronous task. Default value: ApplyCertificate.
 	//
 	// example:
 	//

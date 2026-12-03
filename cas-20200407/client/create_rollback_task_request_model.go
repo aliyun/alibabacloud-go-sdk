@@ -16,7 +16,7 @@ type iCreateRollbackTaskRequest interface {
 }
 
 type CreateRollbackTaskRequest struct {
-	// The ID of the deployment task.
+	// The ID of the deployment job.
 	//
 	// This parameter is required.
 	//

@@ -14,7 +14,7 @@ type iDeleteUserCertificateResponseBody interface {
 }
 
 type DeleteUserCertificateResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
