@@ -16,7 +16,7 @@ type iStartDesktopsInGroupRequest interface {
 }
 
 type StartDesktopsInGroupRequest struct {
-	// The ID of the cloud computer pool.
+	// The cloud computer pool ID.
 	//
 	// example:
 	//

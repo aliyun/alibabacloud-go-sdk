@@ -32,7 +32,7 @@ type DescribeUserProfilePathRulesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The rule type for directory settings.
+	// The rule type for the directory settings.
 	//
 	// example:
 	//

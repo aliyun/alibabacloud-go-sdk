@@ -13349,7 +13349,7 @@ func (client *Client) DescribeEcdReportTasks(request *DescribeEcdReportTasksRequ
 
 // Summary:
 //
-// Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+// Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.
 //
 // @param request - DescribeEndUserApplyCoordinateRequest
 //
@@ -13393,7 +13393,7 @@ func (client *Client) DescribeEndUserApplyCoordinateWithOptions(request *Describ
 
 // Summary:
 //
-// Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+// Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.
 //
 // @param request - DescribeEndUserApplyCoordinateRequest
 //
@@ -16853,11 +16853,11 @@ func (client *Client) DescribeResourceByCenterPolicyId(request *DescribeResource
 
 // Summary:
 //
-// Queries the statistics on the number of different resources by region.
+// Retrieves resource count statistics by region.
 //
 // Description:
 //
-// - This API operation is centralized and can only be called from the Shanghai or Singapore region.
+// - This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.
 //
 // @param request - DescribeResourceStatisticByRegionRequest
 //
@@ -16909,11 +16909,11 @@ func (client *Client) DescribeResourceStatisticByRegionWithOptions(request *Desc
 
 // Summary:
 //
-// Queries the statistics on the number of different resources by region.
+// Retrieves resource count statistics by region.
 //
 // Description:
 //
-// - This API operation is centralized and can only be called from the Shanghai or Singapore region.
+// - This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.
 //
 // @param request - DescribeResourceStatisticByRegionRequest
 //
@@ -17963,7 +17963,7 @@ func (client *Client) DescribeUserProfilePathRules(request *DescribeUserProfileP
 
 // Summary:
 //
-// Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+// Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.
 //
 // @param request - DescribeUserSlsProjectRequest
 //
@@ -18011,7 +18011,7 @@ func (client *Client) DescribeUserSlsProjectWithOptions(request *DescribeUserSls
 
 // Summary:
 //
-// Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+// Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.
 //
 // @param request - DescribeUserSlsProjectRequest
 //
@@ -19161,7 +19161,7 @@ func (client *Client) DownloadCdsFile(request *DownloadCdsFileRequest) (_result 
 
 // Summary:
 //
-// Enables the delivery configuration for user logs in Wuying Workspace.
+// Enables the delivery configuration for user logs of Elastic Desktop Service.
 //
 // @param request - EnableDeliveryUserLogRequest
 //
@@ -19205,7 +19205,7 @@ func (client *Client) EnableDeliveryUserLogWithOptions(request *EnableDeliveryUs
 
 // Summary:
 //
-// Enables the delivery configuration for user logs in Wuying Workspace.
+// Enables the delivery configuration for user logs of Elastic Desktop Service.
 //
 // @param request - EnableDeliveryUserLogRequest
 //
@@ -24871,7 +24871,7 @@ func (client *Client) ModifyNASDefaultMountTarget(request *ModifyNASDefaultMount
 
 // Summary:
 //
-// Updates the bandwidth of an Internet access package (to be deprecated).
+// Modifies the bandwidth of an Internet access package (to be deprecated).
 //
 // @param request - ModifyNetworkPackageRequest
 //
@@ -24923,7 +24923,7 @@ func (client *Client) ModifyNetworkPackageWithOptions(request *ModifyNetworkPack
 
 // Summary:
 //
-// Updates the bandwidth of an Internet access package (to be deprecated).
+// Modifies the bandwidth of an Internet access package (to be deprecated).
 //
 // @param request - ModifyNetworkPackageRequest
 //
@@ -27864,7 +27864,7 @@ func (client *Client) RebootDesktops(request *RebootDesktopsRequest) (_result *R
 
 // Summary:
 //
-// Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+// Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.
 //
 // @param request - RebootDesktopsInGroupRequest
 //
@@ -27912,7 +27912,7 @@ func (client *Client) RebootDesktopsInGroupWithOptions(request *RebootDesktopsIn
 
 // Summary:
 //
-// Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+// Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.
 //
 // @param request - RebootDesktopsInGroupRequest
 //
@@ -29924,7 +29924,7 @@ func (client *Client) SetOfficeSiteSsoStatus(request *SetOfficeSiteSsoStatusRequ
 
 // Summary:
 //
-// Configures the folder blacklists and whitelists settings for the UPM feature.
+// Configures the directory blacklists and whitelists for the UPM feature.
 //
 // @param tmpReq - SetUserProfilePathRulesRequest
 //
@@ -29986,7 +29986,7 @@ func (client *Client) SetUserProfilePathRulesWithOptions(tmpReq *SetUserProfileP
 
 // Summary:
 //
-// Configures the folder blacklists and whitelists settings for the UPM feature.
+// Configures the directory blacklists and whitelists for the UPM feature.
 //
 // @param request - SetUserProfilePathRulesRequest
 //
@@ -30234,7 +30234,7 @@ func (client *Client) StopDesktops(request *StopDesktopsRequest) (_result *StopD
 
 // Summary:
 //
-// Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+// Stops multiple cloud computers in a specified cloud computer pool in a specified region.
 //
 // @param request - StopDesktopsInGroupRequest
 //
@@ -30282,7 +30282,7 @@ func (client *Client) StopDesktopsInGroupWithOptions(request *StopDesktopsInGrou
 
 // Summary:
 //
-// Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+// Stops multiple cloud computers in a specified cloud computer pool in a specified region.
 //
 // @param request - StopDesktopsInGroupRequest
 //
@@ -30378,7 +30378,7 @@ func (client *Client) StopInvocation(request *StopInvocationRequest) (_result *S
 
 // Summary:
 //
-// Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+// Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
 //
 // @param request - StopPostUserAuditLogRequest
 //
@@ -30422,7 +30422,7 @@ func (client *Client) StopPostUserAuditLogWithOptions(request *StopPostUserAudit
 
 // Summary:
 //
-// Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+// Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
 //
 // @param request - StopPostUserAuditLogRequest
 //
@@ -30974,7 +30974,7 @@ func (client *Client) UpdateFotaTask(request *UpdateFotaTaskRequest) (_result *U
 
 // Summary:
 //
-// Sets the enabling status of peripheral drivers for a specified driver ownership type.
+// Sets the peripheral driver switch status for a specified driver ownership type.
 //
 // @param request - UpdatePeripheralDriverSwitchStatusRequest
 //
@@ -31022,7 +31022,7 @@ func (client *Client) UpdatePeripheralDriverSwitchStatusWithOptions(request *Upd
 
 // Summary:
 //
-// Sets the enabling status of peripheral drivers for a specified driver ownership type.
+// Sets the peripheral driver switch status for a specified driver ownership type.
 //
 // @param request - UpdatePeripheralDriverSwitchStatusRequest
 //

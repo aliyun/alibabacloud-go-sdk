@@ -14,7 +14,7 @@ type iDescribeEndUserApplyCoordinateRequest interface {
 }
 
 type DescribeEndUserApplyCoordinateRequest struct {
-	// The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the list of regions supported by WUYING Workspace.
+	// The region ID. You can call the [DescribeRegions](https://next.api.aliyun.com/document/ecd/2020-09-30/DescribeRegions) operation to query the regions supported by WUYING Workspace.
 	//
 	// This parameter is required.
 	//

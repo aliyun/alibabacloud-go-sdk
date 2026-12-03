@@ -10462,7 +10462,7 @@ func (client *Client) DescribeEcdReportTasksWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.
+// Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.
 //
 // @param request - DescribeEndUserApplyCoordinateRequest
 //
@@ -13142,11 +13142,11 @@ func (client *Client) DescribeResourceByCenterPolicyIdWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries the statistics on the number of different resources by region.
+// Retrieves resource count statistics by region.
 //
 // Description:
 //
-// - This API operation is centralized and can only be called from the Shanghai or Singapore region.
+// - This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.
 //
 // @param request - DescribeResourceStatisticByRegionRequest
 //
@@ -14008,7 +14008,7 @@ func (client *Client) DescribeUserProfilePathRulesWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.
+// Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.
 //
 // @param request - DescribeUserSlsProjectRequest
 //
@@ -14926,7 +14926,7 @@ func (client *Client) DownloadCdsFileWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Enables the delivery configuration for user logs in Wuying Workspace.
+// Enables the delivery configuration for user logs of Elastic Desktop Service.
 //
 // @param request - EnableDeliveryUserLogRequest
 //
@@ -19428,7 +19428,7 @@ func (client *Client) ModifyNASDefaultMountTargetWithContext(ctx context.Context
 
 // Summary:
 //
-// Updates the bandwidth of an Internet access package (to be deprecated).
+// Modifies the bandwidth of an Internet access package (to be deprecated).
 //
 // @param request - ModifyNetworkPackageRequest
 //
@@ -21755,7 +21755,7 @@ func (client *Client) RebootDesktopsWithContext(ctx context.Context, request *Re
 
 // Summary:
 //
-// Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.
+// Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.
 //
 // @param request - RebootDesktopsInGroupRequest
 //
@@ -23303,7 +23303,7 @@ func (client *Client) SetOfficeSiteSsoStatusWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Configures the folder blacklists and whitelists settings for the UPM feature.
+// Configures the directory blacklists and whitelists for the UPM feature.
 //
 // @param tmpReq - SetUserProfilePathRulesRequest
 //
@@ -23533,7 +23533,7 @@ func (client *Client) StopDesktopsWithContext(ctx context.Context, request *Stop
 
 // Summary:
 //
-// Stops cloud computers in a specified cloud computer pool within a specified region in batches.
+// Stops multiple cloud computers in a specified cloud computer pool in a specified region.
 //
 // @param request - StopDesktopsInGroupRequest
 //
@@ -23637,7 +23637,7 @@ func (client *Client) StopInvocationWithContext(ctx context.Context, request *St
 
 // Summary:
 //
-// Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
+// Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).
 //
 // @param request - StopPostUserAuditLogRequest
 //
@@ -24081,7 +24081,7 @@ func (client *Client) UpdateFotaTaskWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Sets the enabling status of peripheral drivers for a specified driver ownership type.
+// Sets the peripheral driver switch status for a specified driver ownership type.
 //
 // @param request - UpdatePeripheralDriverSwitchStatusRequest
 //

@@ -22,7 +22,7 @@ type iGenerateSceneKeyResponseBody interface {
 }
 
 type GenerateSceneKeyResponseBody struct {
-	// The Agent Gateway endpoint, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
+	// The Agent Gateway access address, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iUpdatePeripheralDriverSwitchStatusRequest interface {
 }
 
 type UpdatePeripheralDriverSwitchStatusRequest struct {
-	// The driver ownership type for which to set the peripheral driver enabling status.
+	// The driver ownership type for which to set the peripheral driver switch status.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type UpdatePeripheralDriverSwitchStatusRequest struct {
 	//
 	// WUYING
 	DriverOwnerType *string `json:"DriverOwnerType,omitempty" xml:"DriverOwnerType,omitempty"`
-	// The enabling status of the peripheral driver. Valid values:
+	// The peripheral driver switch status to set. Valid values:
 	//
 	// - ENABLED: Enabled.
 	//

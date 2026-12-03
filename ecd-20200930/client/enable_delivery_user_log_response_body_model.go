@@ -14,7 +14,7 @@ type iEnableDeliveryUserLogResponseBody interface {
 }
 
 type EnableDeliveryUserLogResponseBody struct {
-  // The unique identifier of the API request.
+  // The ID of the request.
   // 
   // example:
   // 

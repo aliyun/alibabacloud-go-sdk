@@ -16,7 +16,7 @@ type iStopDesktopsInGroupRequest interface {
 }
 
 type StopDesktopsInGroupRequest struct {
-	// The ID of the cloud computer pool.
+	// The cloud computer pool ID.
 	//
 	// example:
 	//

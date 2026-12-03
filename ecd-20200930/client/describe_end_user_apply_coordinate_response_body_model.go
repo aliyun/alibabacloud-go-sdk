@@ -18,7 +18,7 @@ type iDescribeEndUserApplyCoordinateResponseBody interface {
 }
 
 type DescribeEndUserApplyCoordinateResponseBody struct {
-	// The list of remote assistance requests from desktop users.
+	// The list of remote assistance requests from cloud desktop users.
 	DesktopApplyCoordinateModels []*DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels `json:"DesktopApplyCoordinateModels,omitempty" xml:"DesktopApplyCoordinateModels,omitempty" type:"Repeated"`
 	// The list of remote assistance requests from desktop group users.
 	DesktopGroupApplyCoordinateModels []*DescribeEndUserApplyCoordinateResponseBodyDesktopGroupApplyCoordinateModels `json:"DesktopGroupApplyCoordinateModels,omitempty" xml:"DesktopGroupApplyCoordinateModels,omitempty" type:"Repeated"`
@@ -88,13 +88,13 @@ func (s *DescribeEndUserApplyCoordinateResponseBody) Validate() error {
 }
 
 type DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels struct {
-	// The time when the desktop user requested administrator assistance.
+	// The time when the cloud desktop user requested administrator assistance.
 	//
 	// example:
 	//
 	// 1678794261000
 	ApplyCoordinateTime *int64 `json:"ApplyCoordinateTime,omitempty" xml:"ApplyCoordinateTime,omitempty"`
-	// The ID of the cloud desktop.
+	// The cloud desktop ID.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type DescribeEndUserApplyCoordinateResponseBodyDesktopGroupApplyCoordinateModels
 	//
 	// 1678794261000
 	ApplyCoordinateTime *int64 `json:"ApplyCoordinateTime,omitempty" xml:"ApplyCoordinateTime,omitempty"`
-	// The ID of the cloud desktop.
+	// The cloud desktop ID.
 	//
 	// example:
 	//

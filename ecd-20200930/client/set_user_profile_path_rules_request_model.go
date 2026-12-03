@@ -20,7 +20,7 @@ type iSetUserProfilePathRulesRequest interface {
 }
 
 type SetUserProfilePathRulesRequest struct {
-	// The ID of the desktop group.
+	// The desktop group ID.
 	//
 	// example:
 	//
@@ -34,9 +34,9 @@ type SetUserProfilePathRulesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of folder blacklists and whitelists settings.
+	// The folder blacklists and whitelists configuration list.
 	UserProfilePathRule []*SetUserProfilePathRulesRequestUserProfilePathRule `json:"UserProfilePathRule,omitempty" xml:"UserProfilePathRule,omitempty" type:"Repeated"`
-	// The directory type to configure.
+	// The type of directory to configure.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iSetUserProfilePathRulesShrinkRequest interface {
 }
 
 type SetUserProfilePathRulesShrinkRequest struct {
-	// The ID of the desktop group.
+	// The desktop group ID.
 	//
 	// example:
 	//
@@ -34,9 +34,9 @@ type SetUserProfilePathRulesShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of folder blacklists and whitelists settings.
+	// The folder blacklists and whitelists configuration list.
 	UserProfilePathRuleShrink *string `json:"UserProfilePathRule,omitempty" xml:"UserProfilePathRule,omitempty"`
-	// The directory type to configure.
+	// The type of directory to configure.
 	//
 	// example:
 	//

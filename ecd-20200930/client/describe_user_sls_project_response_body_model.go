@@ -16,7 +16,7 @@ type iDescribeUserSlsProjectResponseBody interface {
 }
 
 type DescribeUserSlsProjectResponseBody struct {
-	// The list of Simple Log Service project names that match the conditions.
+	// The list of Simple Log Service (SLS) project names that match the specified conditions.
 	ProjectName []*string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//

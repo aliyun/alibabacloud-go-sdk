@@ -14,7 +14,7 @@ type iUpdatePeripheralDriverSwitchStatusResponseBody interface {
 }
 
 type UpdatePeripheralDriverSwitchStatusResponseBody struct {
-	// The unique identifier of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

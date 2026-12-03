@@ -16,7 +16,7 @@ type iRebootDesktopsInGroupRequest interface {
 }
 
 type RebootDesktopsInGroupRequest struct {
-	// The cloud computer pool ID.
+	// The cloud desktop group ID.
 	//
 	// example:
 	//

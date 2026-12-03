@@ -14,7 +14,7 @@ type iDeleteUserTagsResponseBody interface {
 }
 
 type DeleteUserTagsResponseBody struct {
-	// The unique identifier of the API request.
+	// The unique ID of the request.
 	//
 	// example:
 	//

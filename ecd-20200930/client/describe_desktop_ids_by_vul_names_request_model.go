@@ -24,11 +24,11 @@ type iDescribeDesktopIdsByVulNamesRequest interface {
 type DescribeDesktopIdsByVulNamesRequest struct {
 	// The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:
 	//
-	// - asap: high
+	// - asap: High.
 	//
-	// - later: medium
+	// - later: Medium.
 	//
-	// - nntf: low
+	// - nntf: Low.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type DescribeDesktopIdsByVulNamesRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The vulnerability type. Valid values:
 	//
-	// - cve: Linux software vulnerability
+	// - cve: Linux software vulnerability.
 	//
-	// - sys: Windows system vulnerability
+	// - sys: Windows system vulnerability.
 	//
 	// This parameter is required.
 	//

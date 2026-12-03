@@ -14,7 +14,7 @@ type iRebootDesktopsInGroupResponseBody interface {
 }
 
 type RebootDesktopsInGroupResponseBody struct {
-	// The ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//

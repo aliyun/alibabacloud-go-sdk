@@ -109,7 +109,7 @@ type DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics stru
 	//
 	// 0
 	ConnectedEndUserCount *int64 `json:"ConnectedEndUserCount,omitempty" xml:"ConnectedEndUserCount,omitempty"`
-	// The number of cloud computers in the current region.
+	// The number of cloud desktops in the current region.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type DescribeResourceStatisticByRegionResponseBodyStatisticRegionStatistics stru
 	//
 	// 0
 	NetworkPackageCount *int64 `json:"NetworkPackageCount,omitempty" xml:"NetworkPackageCount,omitempty"`
-	// The number of policies in the current region.
+	// The number of policy groups in the current region.
 	//
 	// example:
 	//

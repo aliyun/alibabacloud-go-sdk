@@ -18,19 +18,19 @@ type iDescribeResourceStatisticByRegionRequest interface {
 }
 
 type DescribeResourceStatisticByRegionRequest struct {
-	// Specifies whether the statistical results include the number of shared desktops.
+	// Specifies whether the statistics include the number of shared desktops.
 	//
 	// example:
 	//
 	// true
 	IncludeGroupDesktops *bool `json:"IncludeGroupDesktops,omitempty" xml:"IncludeGroupDesktops,omitempty"`
-	// The region ID of the service. Valid values: Shanghai and Singapore.
+	// The region ID of the service. Valid values: China (Shanghai) and Singapore.
 	//
 	// example:
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The search region ID. This parameter is used to filter desktop information in the specified region.
+	// The search region ID. This parameter is used to filter desktop information for a specific region.
 	//
 	// example:
 	//
