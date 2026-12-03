@@ -26,19 +26,19 @@ type iListUploadedArtifactsResponseBody interface {
 type ListUploadedArtifactsResponseBody struct {
 	// The list of uploaded artifacts.
 	Data []*ListUploadedArtifactsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The business error code. This field is not empty when success is false and is empty when success is true.
+	// The error code. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
 	//
 	// example:
 	//
 	// 990301
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The business error message. This field is not empty when success is false and is empty when success is true.
+	// The error message. This parameter is not empty when the success parameter is false, and is empty when the success parameter is true.
 	//
 	// example:
 	//
-	// File not found
+	// The file does not exist
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The business status code, which is always 200. Use the success field to determine whether the request is successful.
+	// The business status code, which is always 200. The success parameter indicates whether the request is successful.
 	//
 	// example:
 	//
