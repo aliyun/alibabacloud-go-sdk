@@ -18,7 +18,7 @@ type iDescribeSnapshotsResponseBody interface {
 }
 
 type DescribeSnapshotsResponseBody struct {
-	// The token for the next query. An empty NextToken indicates that no more results are available.
+	// The token for the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DescribeSnapshotsResponseBody struct {
 	//
 	// 51592A88-0F2C-55E6-AD2C-2AD9C10D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of snapshots.
+	// The collection of snapshot information.
 	Snapshots []*DescribeSnapshotsResponseBodySnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
 }
 
@@ -83,7 +83,9 @@ func (s *DescribeSnapshotsResponseBody) Validate() error {
 }
 
 type DescribeSnapshotsResponseBodySnapshots struct {
-	// The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+	// The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+	//
+	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
@@ -95,13 +97,15 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// Administrator
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The time when the snapshot was created. The time is displayed in the `yyyy-mm-ddthh:mm:ssz` format based on the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC.
+	// The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+	//
+	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
 	// 2020-12-20T14:52:28Z
 	DeletionTime *string `json:"DeletionTime,omitempty" xml:"DeletionTime,omitempty"`
-	// The snapshot description.
+	// The description of the snapshot.
 	//
 	// example:
 	//
@@ -119,22 +123,26 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// test
 	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
-	// The cloud desktop status.
+	// The status of the cloud desktop.
 	//
 	// example:
 	//
 	// Running
 	DesktopStatus *string `json:"DesktopStatus,omitempty" xml:"DesktopStatus,omitempty"`
-	// The status of the disk to which the snapshot belongs.
+	// The status of the cloud disk to which the snapshot belongs.
 	//
 	// example:
 	//
 	// Available
 	DiskStatus *string `json:"DiskStatus,omitempty" xml:"DiskStatus,omitempty"`
+	// The environment ID. This parameter is not publicly available.
+	//
 	// example:
 	//
 	// pmxgcnb
 	EnvId *string `json:"EnvId,omitempty" xml:"EnvId,omitempty"`
+	// The environment type. This parameter is not publicly available.
+	//
 	// example:
 	//
 	// default
@@ -146,7 +154,7 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The progress of snapshot creation. Unit: %.
+	// The progress of the snapshot creation. Unit: %.
 	//
 	// example:
 	//
@@ -158,7 +166,7 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// ASP
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The remaining time required to create the snapshot. Unit: seconds.
+	// The remaining time required to complete the snapshot creation. Unit: seconds.
 	//
 	// > If `Status` is `PROGRESSING`, a `RemainTime` value of `-1` indicates that the remaining time is being calculated.
 	//
@@ -184,43 +192,43 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// s-2zeipxmnhej803x7****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The snapshot name.
+	// The name of the snapshot.
 	//
 	// example:
 	//
 	// testSnapshotName
 	SnapshotName *string `json:"SnapshotName,omitempty" xml:"SnapshotName,omitempty"`
-	// The snapshot type.
+	// The creation type of the snapshot.
 	//
 	// example:
 	//
 	// USER
 	SnapshotType *string `json:"SnapshotType,omitempty" xml:"SnapshotType,omitempty"`
-	// The size of the source disk. Unit: GiB.
+	// The size of the source cloud disk. Unit: GiB.
 	//
 	// example:
 	//
 	// 150
 	SourceDiskSize *string `json:"SourceDiskSize,omitempty" xml:"SourceDiskSize,omitempty"`
-	// The source disk type.
+	// The type of the source cloud disk.
 	//
 	// example:
 	//
 	// SYSTEM
 	SourceDiskType *string `json:"SourceDiskType,omitempty" xml:"SourceDiskType,omitempty"`
-	// The snapshot status.
+	// The status of the snapshot.
 	//
 	// example:
 	//
 	// ACCOMPLISHED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether disk encryption is enabled.
+	// Specifies whether cloud disk encryption is enabled.
 	//
 	// example:
 	//
 	// false
 	VolumeEncryptionEnabled *bool `json:"VolumeEncryptionEnabled,omitempty" xml:"VolumeEncryptionEnabled,omitempty"`
-	// The ID of the KMS key used when disk encryption is enabled. You can obtain the key ID by calling the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation.
+	// The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the [ListKeys](https://help.aliyun.com/document_detail/28951.html) operation to obtain the key ID.
 	//
 	// example:
 	//

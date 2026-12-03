@@ -1,3 +1,7 @@
+2026-12-03 Version: v6.4.0
+- Support API CreateUserTags.
+
+
 2026-12-03 Version: v6.3.7
 - Generated golang 2020-09-30 for ecd.
 

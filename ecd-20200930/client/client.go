@@ -17247,7 +17247,7 @@ func (client *Client) DescribeSessionStatistic(request *DescribeSessionStatistic
 
 // Summary:
 //
-// Queries the snapshots and their details for a cloud desktop.
+// Queries the snapshot list and details of a cloud desktop.
 //
 // @param request - DescribeSnapshotsRequest
 //
@@ -17343,7 +17343,7 @@ func (client *Client) DescribeSnapshotsWithOptions(request *DescribeSnapshotsReq
 
 // Summary:
 //
-// Queries the snapshots and their details for a cloud desktop.
+// Queries the snapshot list and details of a cloud desktop.
 //
 // @param request - DescribeSnapshotsRequest
 //
