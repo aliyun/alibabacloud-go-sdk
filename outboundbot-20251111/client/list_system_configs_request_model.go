@@ -18,9 +18,9 @@ type iListSystemConfigsRequest interface {
 }
 
 type ListSystemConfigsRequest struct {
-	// The system configuration name.\\
+	// The system configuration name.\
 	//
-	// callableTime: the outbound job window.\\
+	// callableTime: the outbound job window.\
 	//
 	// calleeDailyAttemptLimit: the maximum number of daily calls to a single callee number.
 	//
@@ -28,9 +28,9 @@ type ListSystemConfigsRequest struct {
 	//
 	// callableTime
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The configuration type ID.\\
+	// The configuration type ID.\
 	//
-	// If ObjectType is set to INSTANCE, this parameter specifies the instance ID.\\
+	// If ObjectType is set to INSTANCE, this parameter specifies the instance ID.\
 	//
 	// If ObjectType is set to TENANT, this parameter specifies the tenant ID.
 	//
@@ -38,9 +38,9 @@ type ListSystemConfigsRequest struct {
 	//
 	// 4f9a8e2b-6c1d-4a7e-9b3f-2d5c8a1e7b04
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The configuration type.\\
+	// The configuration type.\
 	//
-	// INSTANCE: instance-level.\\
+	// INSTANCE: instance-level.\
 	//
 	// TENANT: tenant-level.
 	//

@@ -159,7 +159,7 @@ type GetScriptProfileTemplateResponseBodyData struct {
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"Overall Satisfaction\\",\\"description\\":\\"Collect evaluation information on overall satisfaction with the service\\",\\"candidateValues\\":[\\"Very Satisfied\\",\\"Satisfied\\",\\"Average\\",\\"Dissatisfied\\",\\"Very Dissatisfied\\"]},{\\"name\\":\\"Service Highlights\\",\\"description\\":\\"Customer description of service highlights or satisfactory aspects\\",\\"candidateValues\\":[]},{\\"name\\":\\"Improvement Suggestions\\",\\"description\\":\\"Customer description of improvement suggestions\\",\\"candidateValues\\":[]},{\\"name\\":\\"Service Efficiency\\",\\"description\\":\\"Customer feedback on service response speed and timeliness of service completion\\",\\"candidateValues\\":[]},{\\"name\\":\\"Employee Attitude\\",\\"description\\":\\"Customer evaluation of the professionalism and attitude of service personnel\\",\\"candidateValues\\":[]},{\\"name\\":\\"Willingness to Choose Again\\",\\"description\\":\\"Whether the customer is willing to choose again\\",\\"candidateValues\\":[\\"Yes\\",\\"No\\"]}]
+	// [{\"name\":\"Overall Satisfaction\",\"description\":\"Collect evaluation information on overall satisfaction with the service\",\"candidateValues\":[\"Very Satisfied\",\"Satisfied\",\"Average\",\"Dissatisfied\",\"Very Dissatisfied\"]},{\"name\":\"Service Highlights\",\"description\":\"Customer description of service highlights or satisfactory aspects\",\"candidateValues\":[]},{\"name\":\"Improvement Suggestions\",\"description\":\"Customer description of improvement suggestions\",\"candidateValues\":[]},{\"name\":\"Service Efficiency\",\"description\":\"Customer feedback on service response speed and timeliness of service completion\",\"candidateValues\":[]},{\"name\":\"Employee Attitude\",\"description\":\"Customer evaluation of the professionalism and attitude of service personnel\",\"candidateValues\":[]},{\"name\":\"Willingness to Choose Again\",\"description\":\"Whether the customer is willing to choose again\",\"candidateValues\":[\"Yes\",\"No\"]}]
 	Labels *string `json:"Labels,omitempty" xml:"Labels,omitempty"`
 	// The name.
 	//
@@ -171,7 +171,7 @@ type GetScriptProfileTemplateResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"name\\":\\"Li Ming\\",\\"gender\\":\\"Male\\"}
+	// {\"name\":\"Li Ming\",\"gender\":\"Male\"}
 	Schema *string `json:"Schema,omitempty" xml:"Schema,omitempty"`
 	// The template ID.
 	//
@@ -189,7 +189,7 @@ type GetScriptProfileTemplateResponseBodyData struct {
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"name\\",\\"description\\":\\"Customer name\\"},{\\"name\\":\\"gender\\",\\"description\\":\\"Customer gender\\"}]
+	// [{\"name\":\"name\",\"description\":\"Customer name\"},{\"name\":\"gender\",\"description\":\"Customer gender\"}]
 	Variables *string `json:"Variables,omitempty" xml:"Variables,omitempty"`
 }
 

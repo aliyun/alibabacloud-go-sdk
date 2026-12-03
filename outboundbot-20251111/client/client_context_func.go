@@ -2381,6 +2381,148 @@ func (client *Client) ListAsrModelsWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
+// Retrieves the details of an instance.
+//
+// @param tmpReq - ListCallDetailRecordsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCallDetailRecordsResponse
+func (client *Client) ListCallDetailRecordsWithContext(ctx context.Context, tmpReq *ListCallDetailRecordsRequest, runtime *dara.RuntimeOptions) (_result *ListCallDetailRecordsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListCallDetailRecordsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.DispositionCodes) {
+		request.DispositionCodesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DispositionCodes, dara.String("DispositionCodes"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.DispositionReasons) {
+		request.DispositionReasonsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DispositionReasons, dara.String("DispositionReasons"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.LabelSearch) {
+		request.LabelSearchShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LabelSearch, dara.String("LabelSearch"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.SessionIds) {
+		request.SessionIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SessionIds, dara.String("SessionIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessChannelId) {
+		query["AccessChannelId"] = request.AccessChannelId
+	}
+
+	if !dara.IsNil(request.AccessChannelType) {
+		query["AccessChannelType"] = request.AccessChannelType
+	}
+
+	if !dara.IsNil(request.Callee) {
+		query["Callee"] = request.Callee
+	}
+
+	if !dara.IsNil(request.Caller) {
+		query["Caller"] = request.Caller
+	}
+
+	if !dara.IsNil(request.CaseId) {
+		query["CaseId"] = request.CaseId
+	}
+
+	if !dara.IsNil(request.DispositionCodesShrink) {
+		query["DispositionCodes"] = request.DispositionCodesShrink
+	}
+
+	if !dara.IsNil(request.DispositionReasonsShrink) {
+		query["DispositionReasons"] = request.DispositionReasonsShrink
+	}
+
+	if !dara.IsNil(request.DraftVersion) {
+		query["DraftVersion"] = request.DraftVersion
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.IncludeTranscripts) {
+		query["IncludeTranscripts"] = request.IncludeTranscripts
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.LabelSearchShrink) {
+		query["LabelSearch"] = request.LabelSearchShrink
+	}
+
+	if !dara.IsNil(request.MaxTalkTurns) {
+		query["MaxTalkTurns"] = request.MaxTalkTurns
+	}
+
+	if !dara.IsNil(request.MinTalkTurns) {
+		query["MinTalkTurns"] = request.MinTalkTurns
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProductCode) {
+		query["ProductCode"] = request.ProductCode
+	}
+
+	if !dara.IsNil(request.ScriptId) {
+		query["ScriptId"] = request.ScriptId
+	}
+
+	if !dara.IsNil(request.SessionIdsShrink) {
+		query["SessionIds"] = request.SessionIdsShrink
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TaskCompleted) {
+		query["TaskCompleted"] = request.TaskCompleted
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCallDetailRecords"),
+		Version:     dara.String("2025-11-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCallDetailRecordsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries a list of outbound campaigns.
 //
 // Description:

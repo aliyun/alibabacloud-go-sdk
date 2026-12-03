@@ -182,7 +182,7 @@ type UpdateScriptVersionRequestInteractionConfig struct {
 	BargeInConfig *UpdateScriptVersionRequestInteractionConfigBargeInConfig `json:"BargeInConfig,omitempty" xml:"BargeInConfig,omitempty" type:"Struct"`
 	// The hang-up configuration.
 	EndConversationConfig *UpdateScriptVersionRequestInteractionConfigEndConversationConfig `json:"EndConversationConfig,omitempty" xml:"EndConversationConfig,omitempty" type:"Struct"`
-	// The delay before playing the initial greeting after the call is connected.\\
+	// The delay before playing the initial greeting after the call is connected.\
 	//
 	// Unit: milliseconds.
 	//
@@ -416,13 +416,13 @@ type UpdateScriptVersionRequestInteractionConfigEndConversationConfigTriggers st
 	ClosingStatement *string `json:"ClosingStatement,omitempty" xml:"ClosingStatement,omitempty"`
 	// The list of custom interception keywords.
 	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
-	// The trigger type. Valid values:\\
+	// The trigger type. Valid values:\
 	//
-	// TurnLimit: Maximum number of interaction turns.\\
+	// TurnLimit: Maximum number of interaction turns.\
 	//
-	// IntelligentVoiceAssistant: Intelligent voice assistant.\\
+	// IntelligentVoiceAssistant: Intelligent voice assistant.\
 	//
-	// InteractiveVoiceResponse: Extension number transfer.\\
+	// InteractiveVoiceResponse: Extension number transfer.\
 	//
 	// KeyWords: Custom interception.
 	//
@@ -489,7 +489,7 @@ func (s *UpdateScriptVersionRequestInteractionConfigEndConversationConfigTrigger
 type UpdateScriptVersionRequestInteractionConfigSilenceDetectionConfig struct {
 	// The list of operations to execute during continuous silence.
 	FallbackControlParamsList []*UpdateScriptVersionRequestInteractionConfigSilenceDetectionConfigFallbackControlParamsList `json:"FallbackControlParamsList,omitempty" xml:"FallbackControlParamsList,omitempty" type:"Repeated"`
-	// The maximum number of continuous silence rounds before hanging up.\\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
+	// The maximum number of continuous silence rounds before hanging up.\ This parameter takes effect when NluEngine is set to PROMPTS in the current scenario.
 	//
 	// example:
 	//
@@ -503,7 +503,7 @@ type UpdateScriptVersionRequestInteractionConfigSilenceDetectionConfig struct {
 	//
 	// - Ensure a natural transition with the context
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// The silence timeout period in milliseconds.\\ When the user remains silent beyond the specified value, the silence timeout script is played.\\ Valid values: 2000 to 10000.
+	// The silence timeout period in milliseconds.\ When the user remains silent beyond the specified value, the silence timeout script is played.\ Valid values: 2000 to 10000.
 	//
 	// example:
 	//
@@ -603,13 +603,13 @@ type UpdateScriptVersionRequestInteractionConfigTransitionConfig struct {
 	//
 	// example:
 	//
-	// Generate a short transition phrase based on the user\\"s latest reply in the following conversation record. The phrase should help the customer service agent connect the conversation naturally and smoothly. Requirements:
+	// Generate a short transition phrase based on the user\"s latest reply in the following conversation record. The phrase should help the customer service agent connect the conversation naturally and smoothly. Requirements:
 	//
 	// 1. Use colloquial expressions common in customer service scenarios, and maintain a natural, polite, and neutral tone..
 	AiPhrasePrompt *string `json:"AiPhrasePrompt,omitempty" xml:"AiPhrasePrompt,omitempty"`
 	// The list of fixed transition phrases.
 	FixedPhraseList []*string `json:"FixedPhraseList,omitempty" xml:"FixedPhraseList,omitempty" type:"Repeated"`
-	// The method for generating transition phrases.\\ Valid values:\\ aiGenerated: model-generated.\\ fixedPhrase: fixed phrase.
+	// The method for generating transition phrases.\ Valid values:\ aiGenerated: model-generated.\ fixedPhrase: fixed phrase.
 	//
 	// example:
 	//
@@ -728,7 +728,7 @@ func (s *UpdateScriptVersionRequestLabelConfigs) Validate() error {
 }
 
 type UpdateScriptVersionRequestScriptProfile struct {
-	// The AgentKey of the chatbot.\\
+	// The AgentKey of the chatbot.\
 	//
 	// This parameter is required when NluEngine is set to BEEBOT for the current scenario.
 	//
@@ -738,7 +738,7 @@ type UpdateScriptVersionRequestScriptProfile struct {
 	AgentKey *string `json:"AgentKey,omitempty" xml:"AgentKey,omitempty"`
 	// The dialogue agent configuration.
 	AgentProfile *UpdateScriptVersionRequestScriptProfileAgentProfile `json:"AgentProfile,omitempty" xml:"AgentProfile,omitempty" type:"Struct"`
-	// The chatbot type.\\
+	// The chatbot type.\
 	//
 	// This parameter is required when NluEngine is set to BEEBOT for the current scenario.
 	//
@@ -746,7 +746,7 @@ type UpdateScriptVersionRequestScriptProfile struct {
 	//
 	// LITE
 	BuilderType *string `json:"BuilderType,omitempty" xml:"BuilderType,omitempty"`
-	// The chatbot ID.\\
+	// The chatbot ID.\
 	//
 	// This parameter is required when NluEngine is set to BEEBOT for the current scenario.
 	//
@@ -756,7 +756,7 @@ type UpdateScriptVersionRequestScriptProfile struct {
 	ChatbotId *string `json:"ChatbotId,omitempty" xml:"ChatbotId,omitempty"`
 	// The Function Compute configuration.
 	FunctionMeta *UpdateScriptVersionRequestScriptProfileFunctionMeta `json:"FunctionMeta,omitempty" xml:"FunctionMeta,omitempty" type:"Struct"`
-	// The dialogue model.\\
+	// The dialogue model.\
 	//
 	// This parameter is required when NluEngine is set to PROMPTS for the current scenario.
 	//
@@ -893,7 +893,7 @@ type UpdateScriptVersionRequestScriptProfileAgentProfile struct {
 	//
 	// example:
 	//
-	// {\\"prompts\\":\\"I am a chatbot.\\"}
+	// {\"prompts\":\"I am a chatbot.\"}
 	PromptsJson *string `json:"PromptsJson,omitempty" xml:"PromptsJson,omitempty"`
 	// The ID of the scenario template.
 	//
@@ -934,7 +934,7 @@ func (s *UpdateScriptVersionRequestScriptProfileAgentProfile) Validate() error {
 }
 
 type UpdateScriptVersionRequestScriptProfileFunctionMeta struct {
-	// The ID of the function service.\\
+	// The ID of the function service.\
 	//
 	// This parameter is required when NluEngine is set to FUNCTION for the current scenario.
 	//
@@ -942,7 +942,7 @@ type UpdateScriptVersionRequestScriptProfileFunctionMeta struct {
 	//
 	// 9b752bbb-805a-4d3e-9013-eab5555c3fef
 	FunctionId *string `json:"FunctionId,omitempty" xml:"FunctionId,omitempty"`
-	// The function service name.\\
+	// The function service name.\
 	//
 	// This parameter is required when NluEngine is set to FUNCTION for the current scenario.
 	//
@@ -950,7 +950,7 @@ type UpdateScriptVersionRequestScriptProfileFunctionMeta struct {
 	//
 	// my_funciton
 	FunctionName *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
-	// The name of the function trigger.\\
+	// The name of the function trigger.\
 	//
 	// This parameter is required when NluEngine is set to FUNCTION for the current scenario.
 	//
@@ -958,7 +958,7 @@ type UpdateScriptVersionRequestScriptProfileFunctionMeta struct {
 	//
 	// defaultTrigger
 	HttpTriggerName *string `json:"HttpTriggerName,omitempty" xml:"HttpTriggerName,omitempty"`
-	// The URL of the function trigger.\\
+	// The URL of the function trigger.\
 	//
 	// This parameter is required when NluEngine is set to FUNCTION for the current scenario.
 	//
@@ -966,7 +966,7 @@ type UpdateScriptVersionRequestScriptProfileFunctionMeta struct {
 	//
 	// http://chat-xxxxx-v-yewiundukb.cn-hangzhou-xxx.run
 	HttpTriggerUrl *string `json:"HttpTriggerUrl,omitempty" xml:"HttpTriggerUrl,omitempty"`
-	// The region where the function service resides.\\
+	// The region where the function service resides.\
 	//
 	// This parameter is required when NluEngine is set to FUNCTION for the current scenario.
 	//
@@ -1084,9 +1084,9 @@ type UpdateScriptVersionRequestSynthesizerConfig struct {
 	//
 	// BAILIAN
 	NlsEngine *string `json:"NlsEngine,omitempty" xml:"NlsEngine,omitempty"`
-	// The pitch.\\
+	// The pitch.\
 	//
-	// Valid values: -500 to 500.\\
+	// Valid values: -500 to 500.\
 	//
 	// Default value: 0.
 	//
@@ -1096,9 +1096,9 @@ type UpdateScriptVersionRequestSynthesizerConfig struct {
 	PitchRate *int32 `json:"PitchRate,omitempty" xml:"PitchRate,omitempty"`
 	// The TTS correction dictionary.
 	PronRules []*UpdateScriptVersionRequestSynthesizerConfigPronRules `json:"PronRules,omitempty" xml:"PronRules,omitempty" type:"Repeated"`
-	// The speech rate.\\
+	// The speech rate.\
 	//
-	// Valid values: -500 to 500.\\
+	// Valid values: -500 to 500.\
 	//
 	// Default value: 0.
 	//
@@ -1112,9 +1112,9 @@ type UpdateScriptVersionRequestSynthesizerConfig struct {
 	//
 	// longanyang
 	Voice *string `json:"Voice,omitempty" xml:"Voice,omitempty"`
-	// The volume.\\
+	// The volume.\
 	//
-	// Valid values: 0 to 100.\\
+	// Valid values: 0 to 100.\
 	//
 	// Default value: 50.
 	//

@@ -414,13 +414,13 @@ type CreateScriptVersionRequestInteractionConfigEndConversationConfigTriggers st
 	ClosingStatement *string `json:"ClosingStatement,omitempty" xml:"ClosingStatement,omitempty"`
 	// The list of custom interception keywords.
 	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
-	// The trigger type. Valid values:\\
+	// The trigger type. Valid values:\
 	//
-	// - TurnLimit: Maximum interaction turns.\\
+	// - TurnLimit: Maximum interaction turns.\
 	//
-	// - IntelligentVoiceAssistant: Intelligent voice assistant.\\
+	// - IntelligentVoiceAssistant: Intelligent voice assistant.\
 	//
-	// - InteractiveVoiceResponse: Extension transfer.\\
+	// - InteractiveVoiceResponse: Extension transfer.\
 	//
 	// - KeyWords: Custom interception.
 	//
@@ -501,9 +501,9 @@ type CreateScriptVersionRequestInteractionConfigSilenceDetectionConfig struct {
 	//
 	// - Ensure natural context transition
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// The silence timeout in milliseconds.\\
+	// The silence timeout in milliseconds.\
 	//
-	// If the user remains silent beyond this value, the silence timeout prompt is played.\\
+	// If the user remains silent beyond this value, the silence timeout prompt is played.\
 	//
 	// Valid values: 2000 to 10000.
 	//
@@ -605,15 +605,15 @@ type CreateScriptVersionRequestInteractionConfigTransitionConfig struct {
 	//
 	// example:
 	//
-	// Based on the user\\"s latest reply in the conversation record below, generate a short transition phrase to help the agent continue the conversation naturally and smoothly. Requirements:
+	// Based on the user\"s latest reply in the conversation record below, generate a short transition phrase to help the agent continue the conversation naturally and smoothly. Requirements:
 	//
 	// 1. Use colloquial expressions common in customer service scenarios, keeping the tone natural, polite, and neutral..
 	AiPhrasePrompt *string `json:"AiPhrasePrompt,omitempty" xml:"AiPhrasePrompt,omitempty"`
 	// The list of fixed transition phrases.
 	FixedPhraseList []*string `json:"FixedPhraseList,omitempty" xml:"FixedPhraseList,omitempty" type:"Repeated"`
-	// The method for generating transition phrases. Valid values:\\
+	// The method for generating transition phrases. Valid values:\
 	//
-	// - aiGenerated: AI-generated.\\
+	// - aiGenerated: AI-generated.\
 	//
 	// - fixedPhrase: Fixed phrase.
 	//
