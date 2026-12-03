@@ -56,74 +56,97 @@ type iCreateVerifySchemeRequest interface {
 }
 
 type CreateVerifySchemeRequest struct {
-	// The app name.
+	// The name of the app.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Alibaba Cloud Communications
+	// Alibaba Cloud Communication
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The verification type. You can select multiple types only when the phone number verification is supported. Separate multiple types with commas (,).
+	// The authentication type. By default, this parameter is left empty. You can specify multiple values separated by commas (,) only when phone number authentication is supported. Valid values:
 	//
-	// 	- **1**: phone number verification
+	// - **1**: Phone number authentication.
 	//
-	// 	- **2**: SMS verification
+	// - **2**: SMS authentication.
 	//
 	// example:
 	//
 	// 1,2
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
+	// The bundle ID. This parameter is required when OsType is set to iOS. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
 	//
 	// example:
 	//
 	// example.aliyundoc.com
 	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
-	// The channel code of China Mobile.
+	// The code for the China Mobile channel. By default, this parameter is left empty.
 	//
 	// example:
 	//
 	// 1
 	CmApiCode *int64 `json:"CmApiCode,omitempty" xml:"CmApiCode,omitempty"`
-	// The channel code of China Telecom.
+	// The code for the China Telecom channel. By default, this parameter is left empty.
 	//
 	// example:
 	//
 	// 3
 	CtApiCode *int64 `json:"CtApiCode,omitempty" xml:"CtApiCode,omitempty"`
-	// The channel code of China Unicom.
+	// The code for the China Unicom channel. By default, this parameter is left empty.
 	//
 	// example:
 	//
 	// 2
 	CuApiCode *int64 `json:"CuApiCode,omitempty" xml:"CuApiCode,omitempty"`
-	// The email address that receives the key.
+	// The email address used to receive the key. By default, this parameter is left empty.
 	//
 	// example:
 	//
 	// username@aliyundoc.com
-	Email           *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	HmAppIdentifier *string `json:"HmAppIdentifier,omitempty" xml:"HmAppIdentifier,omitempty"`
-	HmPackageName   *string `json:"HmPackageName,omitempty" xml:"HmPackageName,omitempty"`
-	HmSignName      *string `json:"HmSignName,omitempty" xml:"HmSignName,omitempty"`
-	// The IP address whitelist.
+	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
+	// The app ID. This parameter is required when OsType is set to `Harmony`. The value must be a 19-digit number.
 	//
 	// example:
 	//
-	// 139.9.167.181
+	// 57658*********34905
+	HmAppIdentifier *string `json:"HmAppIdentifier,omitempty" xml:"HmAppIdentifier,omitempty"`
+	// The package name. This parameter is required when OsType is set to `Harmony`. The value must be 7 to 127 characters in length, start with a letter, and can contain digits, letters, underscores (_), and periods (.).
 	//
-	// 122.112.210.205
+	// example:
 	//
-	// 139.9.172.0/24
+	// com.aliyun.harmonydemo
+	HmPackageName *string `json:"HmPackageName,omitempty" xml:"HmPackageName,omitempty"`
+	// The package signature. This parameter is required when OsType is set to `Harmony`. The value must be 64 characters in length and can contain digits and letters.
+	//
+	// example:
+	//
+	// 65C0B**********D4E80A135636F9A17AFFB540E4E9D2520DC095B68120EA812
+	HmSignName *string `json:"HmSignName,omitempty" xml:"HmSignName,omitempty"`
+	// The IP address whitelist. By default, this parameter is left empty.
+	//
+	// example:
+	//
+	// 139.9.xx.xx
+	//
+	// 122.112.xx.xx
+	//
+	// 139.9.xx.xx/24
 	IpWhiteList *string `json:"IpWhiteList,omitempty" xml:"IpWhiteList,omitempty"`
-	// The source URL of the HTML5 app page. We recommend that you specify this parameter as a domain name.
+	// The origin address of the H5 scheme page. We recommend that you specify a domain name.
 	//
 	// example:
 	//
 	// https://h5.minexiot.com
 	Origin *string `json:"Origin,omitempty" xml:"Origin,omitempty"`
-	// The type of the operating system for the terminal. Valid values: iOS and Android.
+	// The type of the terminal operating system. Valid values:
+	//
+	// - iOS
+	//
+	// - Android
+	//
+	// - Harmony
+	//
+	// - Web
 	//
 	// This parameter is required.
 	//
@@ -132,45 +155,45 @@ type CreateVerifySchemeRequest struct {
 	// iOS
 	OsType  *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The package name. This parameter is required when OsType is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
+	// The package name. This parameter is required when OsType is set to Android. The value must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
 	//
 	// example:
 	//
 	// com.aliyun
 	PackName *string `json:"PackName,omitempty" xml:"PackName,omitempty"`
-	// The package signature. This parameter is required when OsType is set to Android. The signature must be 32 characters in length and can contain digits and letters.
+	// The package signature. This parameter is required when OsType is set to Android. The value must be 32 characters in length and can contain digits and letters.
 	//
 	// example:
 	//
-	// 123aliyun
+	// ecf65**********8ea68eda4c4a084cb
 	PackSign             *string `json:"PackSign,omitempty" xml:"PackSign,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The service type.
+	// The scheme type. By default, this parameter is left empty.
 	//
 	// example:
 	//
 	// 0
 	SceneType *string `json:"SceneType,omitempty" xml:"SceneType,omitempty"`
-	// The service name.
+	// The name of the scheme.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Aliyun
+	// One-tap logon authentication scheme
 	SchemeName *string `json:"SchemeName,omitempty" xml:"SchemeName,omitempty"`
-	// The bound SMS signature. This parameter is valid only when AuthType is set to 2. The signature must be approved.
+	// The bound SMS signature. This parameter takes effect only when AuthType includes 2 (SMS authentication). The signature must be created under the Phone Number Authentication product and approved.
 	//
 	// example:
 	//
-	// Aliyun Test
+	// Alibaba Cloud SMS test dedicated
 	SmsSignName *string `json:"SmsSignName,omitempty" xml:"SmsSignName,omitempty"`
-	// The URL of the HTML5 app page.
+	// The URL of the page used for the H5 scheme.
 	//
 	// example:
 	//
-	// https://h5.minexiot.com/index.html
+	// https://h5.minexiot.com/
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 

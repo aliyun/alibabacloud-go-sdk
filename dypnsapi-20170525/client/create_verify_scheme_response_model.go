@@ -59,5 +59,10 @@ func (s *CreateVerifySchemeResponse) SetBody(v *CreateVerifySchemeResponseBody) 
 }
 
 func (s *CreateVerifySchemeResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

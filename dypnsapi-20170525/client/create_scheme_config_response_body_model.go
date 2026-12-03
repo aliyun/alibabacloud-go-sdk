@@ -22,23 +22,23 @@ type iCreateSchemeConfigResponseBody interface {
 }
 
 type CreateSchemeConfigResponseBody struct {
-	// The response code.
+	// The status code.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11186623.0.0.5c3a662fbgeAuk).
+	// - For other error codes, see [API return codes](https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The returned results.
+	// The returned result.
 	Model *CreateSchemeConfigResponseBodyModel `json:"Model,omitempty" xml:"Model,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -46,11 +46,11 @@ type CreateSchemeConfigResponseBody struct {
 	//
 	// B95B36EC-8108-4479-D3AA-2BB27F9B155A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request is successful.
 	//
-	// 	- **true**
+	// - **true**: The request is successful.
 	//
-	// 	- **false**
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -112,11 +112,16 @@ func (s *CreateSchemeConfigResponseBody) SetSuccess(v bool) *CreateSchemeConfigR
 }
 
 func (s *CreateSchemeConfigResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Model != nil {
+		if err := s.Model.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type CreateSchemeConfigResponseBodyModel struct {
-	// The service code.
+	// The scheme code.
 	//
 	// example:
 	//

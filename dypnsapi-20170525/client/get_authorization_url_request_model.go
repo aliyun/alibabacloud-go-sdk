@@ -24,7 +24,7 @@ type iGetAuthorizationUrlRequest interface {
 }
 
 type GetAuthorizationUrlRequest struct {
-	// The authorization end date, which is in the yyyy-MM-dd format. This parameter is required for services of contract type.
+	// The end date of the authorization. This parameter is required for contract-based schemes. Format: yyyy-MM-dd.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type GetAuthorizationUrlRequest struct {
 	PhoneNo              *string `json:"PhoneNo,omitempty" xml:"PhoneNo,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the authorization scenario. You can view the ID of the authorization scenario on the **Authorization Scenario Management*	- page in the **Phone Number Verification Service console**.
+	// The ID of the authorization scenario. You can view the authorization scenario ID on the **Authorization Scenario Management*	- page in the **Phone  Number Verification Service*	- console.
 	//
 	// This parameter is required.
 	//

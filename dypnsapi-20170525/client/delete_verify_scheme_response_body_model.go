@@ -20,13 +20,17 @@ type iDeleteVerifySchemeResponseBody interface {
 }
 
 type DeleteVerifySchemeResponseBody struct {
-	// The request is successful. For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// The status code.
+	//
+	// - A value of OK indicates that the request is successful.
+	//
+	// - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -38,11 +42,11 @@ type DeleteVerifySchemeResponseBody struct {
 	//
 	// E3754956-D0B1-5947-962A-AE767D354F01
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result of the operation. Valid values:
+	// The result. Valid values:
 	//
-	// 	- **true**: The verification service is deleted.
+	// - **true**: The scheme is deleted.
 	//
-	// 	- **false**: The verification service failed to be deleted.
+	// - **false**: The scheme fails to be deleted.
 	//
 	// example:
 	//

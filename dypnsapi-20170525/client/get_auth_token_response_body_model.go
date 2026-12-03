@@ -20,21 +20,21 @@ type iGetAuthTokenResponseBody interface {
 }
 
 type GetAuthTokenResponseBody struct {
-	// The response code.
+	// The status code.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// Success
+	// The request is successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -42,7 +42,7 @@ type GetAuthTokenResponseBody struct {
 	//
 	// 8906582E-6722
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response parameters.
+	// The struct.
 	TokenInfo *GetAuthTokenResponseBodyTokenInfo `json:"TokenInfo,omitempty" xml:"TokenInfo,omitempty" type:"Struct"`
 }
 
@@ -91,13 +91,18 @@ func (s *GetAuthTokenResponseBody) SetTokenInfo(v *GetAuthTokenResponseBodyToken
 }
 
 func (s *GetAuthTokenResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.TokenInfo != nil {
+		if err := s.TokenInfo.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type GetAuthTokenResponseBodyTokenInfo struct {
 	// The business authentication token.
 	//
-	// >  AccessToken is valid for 10 minutes and can be used repeatedly within its validity period.
+	// > The AccessToken is valid for 10 minutes and can be reused within the validity period.
 	//
 	// example:
 	//
@@ -105,7 +110,7 @@ type GetAuthTokenResponseBodyTokenInfo struct {
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
 	// The API authentication token.
 	//
-	// >  JwtToken is valid for 1 hour and can be used repeatedly within its validity period.
+	// > The JwtToken is valid for 1 hour and can be reused within the validity period.
 	//
 	// example:
 	//

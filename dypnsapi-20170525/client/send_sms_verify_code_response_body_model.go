@@ -24,32 +24,37 @@ type iSendSmsVerifyCodeResponseBody interface {
 }
 
 type SendSmsVerifyCodeResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code. If OK is returned, the request is successful. For more information, see [Response codes](https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa).
+	// The request status code. A value of OK indicates that the request is successful. For other error codes, refer to [List of return codes](https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The returned data.
-	Model     *SendSmsVerifyCodeResponseBodyModel `json:"Model,omitempty" xml:"Model,omitempty" type:"Struct"`
-	RequestId *string                             `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The request result data.
+	Model *SendSmsVerifyCodeResponseBodyModel `json:"Model,omitempty" xml:"Model,omitempty" type:"Struct"`
+	// The request ID.
+	//
+	// example:
+	//
+	// CC3BB6D2-2FDF-4321-9DCE-B38165CE4C47
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The request is successful.
 	//
-	// 	- **false**
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -120,7 +125,12 @@ func (s *SendSmsVerifyCodeResponseBody) SetSuccess(v bool) *SendSmsVerifyCodeRes
 }
 
 func (s *SendSmsVerifyCodeResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Model != nil {
+		if err := s.Model.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type SendSmsVerifyCodeResponseBodyModel struct {
@@ -130,7 +140,7 @@ type SendSmsVerifyCodeResponseBodyModel struct {
 	//
 	// 112231421412414124123^4
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The external ID.
+	// The external serial number.
 	//
 	// example:
 	//
@@ -140,13 +150,13 @@ type SendSmsVerifyCodeResponseBodyModel struct {
 	//
 	// example:
 	//
-	// API-reqelekrqkllkkewrlwrjlsdfsdf
+	// a3671ccf-0102-4c8e-8797-a3678e091d09
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The verification code.
 	//
 	// example:
 	//
-	// 42324
+	// 4232
 	VerifyCode *string `json:"VerifyCode,omitempty" xml:"VerifyCode,omitempty"`
 }
 

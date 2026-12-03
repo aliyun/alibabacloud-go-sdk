@@ -1,8 +1,9 @@
-module github.com/alibabacloud-go/dypnsapi-20170525/v3
+module github.com/alibabacloud-go/dypnsapi-20170525/v4
 
 go 1.14
 
 require (
-	github.com/alibabacloud-go/darabonba-openapi/v2 v2.1.12
-	github.com/alibabacloud-go/tea v1.3.12
+	github.com/alibabacloud-go/alibabacloud-gateway-pop v0.0.8
+	github.com/alibabacloud-go/darabonba-openapi/v2 v2.2.6
+	github.com/alibabacloud-go/tea v1.5.4
 )

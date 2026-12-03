@@ -20,31 +20,31 @@ type iVerifySmsCodeResponseBody interface {
 }
 
 type VerifySmsCodeResponseBody struct {
-	// The response code.
+	// The status code.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - If OK is returned, the request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - For other error codes, see [Server-side API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Specifies whether the verification is successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The verification is successful.
 	//
-	// 	- **false**
+	// - **false**: The verification failed.
 	//
 	// example:
 	//
 	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// Success
+	// Request succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//

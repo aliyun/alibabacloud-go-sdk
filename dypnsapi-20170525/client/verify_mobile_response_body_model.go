@@ -20,23 +20,23 @@ type iVerifyMobileResponseBody interface {
 }
 
 type VerifyMobileResponseBody struct {
-	// The response code.
+	// The status code.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - For other error codes, see [Server API return codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response parameters.
+	// The struct.
 	GateVerifyResultDTO *VerifyMobileResponseBodyGateVerifyResultDTO `json:"GateVerifyResultDTO,omitempty" xml:"GateVerifyResultDTO,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// Success
+	// The request is successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -91,23 +91,30 @@ func (s *VerifyMobileResponseBody) SetRequestId(v string) *VerifyMobileResponseB
 }
 
 func (s *VerifyMobileResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.GateVerifyResultDTO != nil {
+		if err := s.GateVerifyResultDTO.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type VerifyMobileResponseBodyGateVerifyResultDTO struct {
-	// The verification ID.
+	// The serial number.
 	//
 	// example:
 	//
 	// 121343241
 	VerifyId *string `json:"VerifyId,omitempty" xml:"VerifyId,omitempty"`
-	// The verification results. Valid values:
+	// The verification result. Valid values:
 	//
-	// 	- **PASS: The input phone number is consistent with the phone number that you use.**
+	// - **PASS**: Consistent.
 	//
-	// 	- **REJECT: The input phone number is different from the phone number that you use.**
+	// - **REJECT**: Inconsistent.
 	//
-	// 	- **UNKNOWN: The system cannot judge whether the input phone number is consistent with the phone number that you use.
+	//
+	//
+	// - **UNKNOWN**: Unable to determine.
 	//
 	// example:
 	//

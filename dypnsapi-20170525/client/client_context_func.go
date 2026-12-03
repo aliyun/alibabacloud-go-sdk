@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Verifies SMS verification codes.
+// Verifies an SMS verification code and returns the verification result.
 //
 // @param request - CheckSmsVerifyCodeRequest
 //
@@ -17,9 +17,11 @@ import (
 //
 // @return CheckSmsVerifyCodeResponse
 func (client *Client) CheckSmsVerifyCodeWithContext(ctx context.Context, request *CheckSmsVerifyCodeRequest, runtime *dara.RuntimeOptions) (_result *CheckSmsVerifyCodeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CaseAuthPolicy) {
@@ -34,20 +36,8 @@ func (client *Client) CheckSmsVerifyCodeWithContext(ctx context.Context, request
 		query["OutId"] = request.OutId
 	}
 
-	if !dara.IsNil(request.OwnerId) {
-		query["OwnerId"] = request.OwnerId
-	}
-
 	if !dara.IsNil(request.PhoneNumber) {
 		query["PhoneNumber"] = request.PhoneNumber
-	}
-
-	if !dara.IsNil(request.ResourceOwnerAccount) {
-		query["ResourceOwnerAccount"] = request.ResourceOwnerAccount
-	}
-
-	if !dara.IsNil(request.ResourceOwnerId) {
-		query["ResourceOwnerId"] = request.ResourceOwnerId
 	}
 
 	if !dara.IsNil(request.SchemeName) {
@@ -83,7 +73,7 @@ func (client *Client) CheckSmsVerifyCodeWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Creates a code for a converged communication authentication service.
+// Creates a unified authentication scheme and retrieves the scheme code. A unified authentication scheme identifies the authentication scenario for an app. Typically, one scheme corresponds to one app package name and package signature.
 //
 // @param request - CreateSchemeConfigRequest
 //
@@ -91,9 +81,11 @@ func (client *Client) CheckSmsVerifyCodeWithContext(ctx context.Context, request
 //
 // @return CreateSchemeConfigResponse
 func (client *Client) CreateSchemeConfigWithContext(ctx context.Context, request *CreateSchemeConfigRequest, runtime *dara.RuntimeOptions) (_result *CreateSchemeConfigResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AndroidPackageName) {
@@ -165,13 +157,13 @@ func (client *Client) CreateSchemeConfigWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Creates a verification service.
+// Creates an authentication scheme. An authentication scheme identifies the authentication scenario for an app. Typically, one authentication scheme corresponds to information such as the app name, package name, and package signature. The required parameters vary based on the client type.
 //
 // Description:
 //
-// ### [](#qps)QPS limits
+// ### QPS limit
 //
-// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - CreateVerifySchemeRequest
 //
@@ -179,9 +171,11 @@ func (client *Client) CreateSchemeConfigWithContext(ctx context.Context, request
 //
 // @return CreateVerifySchemeResponse
 func (client *Client) CreateVerifySchemeWithContext(ctx context.Context, request *CreateVerifySchemeRequest, runtime *dara.RuntimeOptions) (_result *CreateVerifySchemeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AppName) {
@@ -297,13 +291,17 @@ func (client *Client) CreateVerifySchemeWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Deletes a verification service.
+// Deletes an authentication scheme. If you no longer use an authentication scheme, call this operation or delete the scheme in the Phone  Number Verification Service console.
 //
 // Description:
 //
-// ### [](#qps)QPS limits
+// - After the scheme is deleted, authentication can no longer be initiated based on this scheme. Proceed with caution.
 //
-// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// - Newly added authentication schemes cannot be modified. If necessary, call this operation to delete the original scheme, create a new one, and integrate your application based on the parameters of the new scheme.
+//
+// ### QPS limit
+//
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - DeleteVerifySchemeRequest
 //
@@ -311,9 +309,11 @@ func (client *Client) CreateVerifySchemeWithContext(ctx context.Context, request
 //
 // @return DeleteVerifySchemeResponse
 func (client *Client) DeleteVerifySchemeWithContext(ctx context.Context, request *DeleteVerifySchemeRequest, runtime *dara.RuntimeOptions) (_result *DeleteVerifySchemeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CustomerId) {
@@ -361,13 +361,13 @@ func (client *Client) DeleteVerifySchemeWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the details of a verification service.
+// Retrieves the authentication scheme key information required for calling other API operations.
 //
 // Description:
 //
-// ### [](#qps)QPS limits
+// ### QPS limit
 //
-// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
 //
 // @param request - DescribeVerifySchemeRequest
 //
@@ -375,9 +375,11 @@ func (client *Client) DeleteVerifySchemeWithContext(ctx context.Context, request
 //
 // @return DescribeVerifySchemeResponse
 func (client *Client) DescribeVerifySchemeWithContext(ctx context.Context, request *DescribeVerifySchemeRequest, runtime *dara.RuntimeOptions) (_result *DescribeVerifySchemeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CustomerId) {
@@ -425,17 +427,17 @@ func (client *Client) DescribeVerifySchemeWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Obtains the authorization token used for the authentication of the phone number verification for HTML5 pages. You can obtain AccessToken and JwtToken after a successful call.
+// Retrieves an authorization token for H5 local phone number verification authentication. The response includes an AccessToken and a JwtToken.
 //
 // Description:
 //
-// ### [](#)Preparations
+// ### Preparations
 //
-// You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the phone number verification feature for HTML5 pages](https://help.aliyun.com/document_detail/169786.html).
+// Before you begin, complete the registration of an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [H5 local phone number verification workflow](https://www.alibabacloud.com/help/en/pnvs/getting-started/h5-page-integration).
 //
-// ### [](#qps)QPS limits
+// ### QPS limit
 //
-// You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit for a single user calling this API operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
 //
 // @param request - GetAuthTokenRequest
 //
@@ -443,9 +445,11 @@ func (client *Client) DescribeVerifySchemeWithContext(ctx context.Context, reque
 //
 // @return GetAuthTokenResponse
 func (client *Client) GetAuthTokenWithContext(ctx context.Context, request *GetAuthTokenRequest, runtime *dara.RuntimeOptions) (_result *GetAuthTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BizType) {
@@ -517,17 +521,17 @@ func (client *Client) GetAuthTokenWithContext(ctx context.Context, request *GetA
 
 // Summary:
 //
-// Obtains the URL for the Alipay account authorization.
+// This API operation is offline.
 //
 // Description:
 //
-// ### [](#)Preparations
+// ### Preparations
 //
-// You must register an Alibaba Cloud account and obtain an Alibaba Cloud AccessKey pair. For more information, see [Process of communication authorization](https://help.aliyun.com/document_detail/196922.html).
+// Complete the Alibaba Cloud account registration and obtain the Alibaba Cloud access key pair. For more information, see [Procedure for using Communication Authorization Service](https://help.aliyun.com/document_detail/196922.html).
 //
-// ### [](#qps)QPS limits
+// ### QPS limit
 //
-// You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit per user is 1,000 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
 //
 // @param request - GetAuthorizationUrlRequest
 //
@@ -535,9 +539,11 @@ func (client *Client) GetAuthTokenWithContext(ctx context.Context, request *GetA
 //
 // @return GetAuthorizationUrlResponse
 func (client *Client) GetAuthorizationUrlWithContext(ctx context.Context, request *GetAuthorizationUrlRequest, runtime *dara.RuntimeOptions) (_result *GetAuthorizationUrlResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.EndDate) {
@@ -589,7 +595,7 @@ func (client *Client) GetAuthorizationUrlWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Obtains the verification results by using the token that is obtained from the client SDKs.
+// Obtains an authentication token after the integrated authentication client completes initialization. The developer server calls this operation to obtain the authentication token, which is then passed to the SDK for authentication.
 //
 // @param request - GetFusionAuthTokenRequest
 //
@@ -597,9 +603,11 @@ func (client *Client) GetAuthorizationUrlWithContext(ctx context.Context, reques
 //
 // @return GetFusionAuthTokenResponse
 func (client *Client) GetFusionAuthTokenWithContext(ctx context.Context, request *GetFusionAuthTokenRequest, runtime *dara.RuntimeOptions) (_result *GetFusionAuthTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BundleId) {
@@ -663,19 +671,21 @@ func (client *Client) GetFusionAuthTokenWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Obtains a phone number for one-click logon.
+// Retrieves the mobile phone number for one-click logon on the server side of the Phone  Number Verification Service and returns the number upon success.
 //
 // Description:
 //
-// ### [](#)Preparations
+// ### Preparations
 //
-// You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Getting Started](https://help.aliyun.com/document_detail/84541.html).
+// - Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of the Phone  Number Verification Service before you invoke this operation.
 //
-// >  This operation is applicable only to one-click logon or registration. You can call this operation only after you confirm the authorization on the authorization page provided by the SDK for one-click logon. You are prohibited from simulating or bypassing the authorization process. Alibaba Cloud reserves the right to terminate our services and take legal actions against such violations.
+// - Complete operations such as creating an Alibaba Cloud account, obtaining an Alibaba Cloud AccessKey pair, and creating an authentication scheme. For more information, see [Quick Start](https://help.aliyun.com/document_detail/84541.html).
 //
-// ### [](#qps)QPS limits
+// > This operation applies only to one-click logon or registration scenarios. It can be invoked only after the end user confirms authorization on the authorization page provided by the one-click logon SDK. Developers must not impersonate or bypass authorization by any means. Otherwise, we reserve the right to terminate the service and pursue corresponding legal liabilities.
 //
-// You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// ### QPS limit
+//
+// The QPS limit per user for this operation is 5,000 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke the API appropriately.
 //
 // @param request - GetMobileRequest
 //
@@ -683,9 +693,11 @@ func (client *Client) GetFusionAuthTokenWithContext(ctx context.Context, request
 //
 // @return GetMobileResponse
 func (client *Client) GetMobileWithContext(ctx context.Context, request *GetMobileRequest, runtime *dara.RuntimeOptions) (_result *GetMobileResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccessToken) {
@@ -753,9 +765,11 @@ func (client *Client) GetMobileWithContext(ctx context.Context, request *GetMobi
 //
 // @return GetPhoneWithTokenResponse
 func (client *Client) GetPhoneWithTokenWithContext(ctx context.Context, request *GetPhoneWithTokenRequest, runtime *dara.RuntimeOptions) (_result *GetPhoneWithTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {
@@ -799,17 +813,17 @@ func (client *Client) GetPhoneWithTokenWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Obtains the authorization token for an SMS verification code.
+// This API operation is offline.
 //
 // Description:
 //
-// ### [](#)Preparations
+// ### Preparations
 //
-// You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the SMS verification feature](https://help.aliyun.com/document_detail/313209.html).
+// Complete Alibaba Cloud account registration, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [SMS authentication workflow](https://help.aliyun.com/document_detail/313209.html).
 //
-// ### [](#qps)QPS limits
+// ### QPS limits
 //
-// You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // @param request - GetSmsAuthTokensRequest
 //
@@ -817,9 +831,11 @@ func (client *Client) GetPhoneWithTokenWithContext(ctx context.Context, request 
 //
 // @return GetSmsAuthTokensResponse
 func (client *Client) GetSmsAuthTokensWithContext(ctx context.Context, request *GetSmsAuthTokensRequest, runtime *dara.RuntimeOptions) (_result *GetSmsAuthTokensResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BundleId) {
@@ -891,13 +907,13 @@ func (client *Client) GetSmsAuthTokensWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the fees generated by a verification service.
+// Queries the monthly billing details for a specific authentication method.
 //
 // Description:
 //
-// ### [](#qps)QPS limits
+// ### QPS limits
 //
-// You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The queries per second (QPS) limit per user is 500. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.
 //
 // @param request - QueryGateVerifyBillingPublicRequest
 //
@@ -905,9 +921,11 @@ func (client *Client) GetSmsAuthTokensWithContext(ctx context.Context, request *
 //
 // @return QueryGateVerifyBillingPublicResponse
 func (client *Client) QueryGateVerifyBillingPublicWithContext(ctx context.Context, request *QueryGateVerifyBillingPublicRequest, runtime *dara.RuntimeOptions) (_result *QueryGateVerifyBillingPublicResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AuthenticationType) {
@@ -951,13 +969,13 @@ func (client *Client) QueryGateVerifyBillingPublicWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the calls of Phone Number Verification Service.
+// Queries the total call volume, successful calls, failed calls, and unknown calls for a specific authentication method within a specified date range, as well as the daily usage statistics.
 //
 // Description:
 //
-// ### [](#qps)QPS limits
+// ### QPS limit
 //
-// You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit for a single user calling this API operation is 500 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
 //
 // @param request - QueryGateVerifyStatisticPublicRequest
 //
@@ -965,9 +983,11 @@ func (client *Client) QueryGateVerifyBillingPublicWithContext(ctx context.Contex
 //
 // @return QueryGateVerifyStatisticPublicResponse
 func (client *Client) QueryGateVerifyStatisticPublicWithContext(ctx context.Context, request *QueryGateVerifyStatisticPublicRequest, runtime *dara.RuntimeOptions) (_result *QueryGateVerifyStatisticPublicResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AuthenticationType) {
@@ -1021,81 +1041,15 @@ func (client *Client) QueryGateVerifyStatisticPublicWithContext(ctx context.Cont
 	return _result, _err
 }
 
-// Deprecated: OpenAPI QuerySendDetails is deprecated
-//
 // Summary:
 //
-// Queries the delivery status of the SMS verification code. You can query only the delivery status of the SMS verification code that is sent by calling corresponding API operations.
+// Sends an SMS verification code.
 //
-// @param request - QuerySendDetailsRequest
+// Description:
 //
-// @param runtime - runtime options for this request RuntimeOptions
+// - Due to recent stricter control over SMS signatures by carriers, custom signatures may fail to be delivered. Use the complimentary SMS signatures and templates provided in the Phone  Number Verification Service console for SMS verification. Complimentary signatures must be used with complimentary templates.
 //
-// @return QuerySendDetailsResponse
-func (client *Client) QuerySendDetailsWithContext(ctx context.Context, request *QuerySendDetailsRequest, runtime *dara.RuntimeOptions) (_result *QuerySendDetailsResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.BizId) {
-		query["BizId"] = request.BizId
-	}
-
-	if !dara.IsNil(request.CurrentPage) {
-		query["CurrentPage"] = request.CurrentPage
-	}
-
-	if !dara.IsNil(request.OwnerId) {
-		query["OwnerId"] = request.OwnerId
-	}
-
-	if !dara.IsNil(request.PageSize) {
-		query["PageSize"] = request.PageSize
-	}
-
-	if !dara.IsNil(request.PhoneNumber) {
-		query["PhoneNumber"] = request.PhoneNumber
-	}
-
-	if !dara.IsNil(request.ResourceOwnerAccount) {
-		query["ResourceOwnerAccount"] = request.ResourceOwnerAccount
-	}
-
-	if !dara.IsNil(request.ResourceOwnerId) {
-		query["ResourceOwnerId"] = request.ResourceOwnerId
-	}
-
-	if !dara.IsNil(request.SendDate) {
-		query["SendDate"] = request.SendDate
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Query: openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("QuerySendDetails"),
-		Version:     dara.String("2017-05-25"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("RPC"),
-		ReqBodyType: dara.String("formData"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &QuerySendDetailsResponse{}
-	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// Sends SMS verification codes.
+// - Before using this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service. The SMS verification service charges only SMS sending fees (billed based on the carrier receipt status. No fee is charged if the SMS commit succeeds but the carrier receipt failed). The verification service is free of charge.
 //
 // @param request - SendSmsVerifyCodeRequest
 //
@@ -1103,9 +1057,11 @@ func (client *Client) QuerySendDetailsWithContext(ctx context.Context, request *
 //
 // @return SendSmsVerifyCodeResponse
 func (client *Client) SendSmsVerifyCodeWithContext(ctx context.Context, request *SendSmsVerifyCodeRequest, runtime *dara.RuntimeOptions) (_result *SendSmsVerifyCodeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AutoRetry) {
@@ -1205,19 +1161,21 @@ func (client *Client) SendSmsVerifyCodeWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Verifies the phone number that you use.
+// Verifies the mobile phone number of the current device and returns the verification result.
 //
 // Description:
 //
-// ### [](#)Preparations
+// ### Preparations
 //
-// You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Getting Started](https://help.aliyun.com/document_detail/84541.html).
+// - Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service before you call this operation.
 //
-// >  This operation is applicable to only the verification of thephone number that you use. To obtain a phone number for one-click logon, call [GetMobile](https://help.aliyun.com/document_detail/189865.html).
+// - Register an Alibaba Cloud account, obtain an AccessKey pair, and create a verification scheme. For more information, see [Quick Start](https://help.aliyun.com/document_detail/84541.html).
 //
-// ### [](#qps)QPS limits
+// > This operation applies only to local mobile phone number verification. If you want to use one-click logon, see [GetMobile](https://help.aliyun.com/document_detail/189865.html).
 //
-// You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// ### QPS limits
+//
+// The QPS limit per user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
 //
 // @param request - VerifyMobileRequest
 //
@@ -1225,9 +1183,11 @@ func (client *Client) SendSmsVerifyCodeWithContext(ctx context.Context, request 
 //
 // @return VerifyMobileResponse
 func (client *Client) VerifyMobileWithContext(ctx context.Context, request *VerifyMobileRequest, runtime *dara.RuntimeOptions) (_result *VerifyMobileResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccessCode) {
@@ -1279,17 +1239,19 @@ func (client *Client) VerifyMobileWithContext(ctx context.Context, request *Veri
 
 // Summary:
 //
-// Verifies the phone number used in HTML5 pages.
+// Verifies a local phone number on an H5 page and returns the verification result.
 //
 // Description:
 //
-// ### [](#)Preparations
+// ### Preparations
 //
-// You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the phone number verification feature for HTML5 pages](https://help.aliyun.com/document_detail/169786.html).
+// - Ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/85132.html) of Phone  Number Verification Service before you call this operation.
 //
-// ### [](#qps)QPS limits
+// - Register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification scheme. For more information, see [H5 local phone number verification workflow](https://help.aliyun.com/document_detail/169786.html).
 //
-// You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// ### QPS limit
+//
+// The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
 //
 // @param request - VerifyPhoneWithTokenRequest
 //
@@ -1297,9 +1259,11 @@ func (client *Client) VerifyMobileWithContext(ctx context.Context, request *Veri
 //
 // @return VerifyPhoneWithTokenResponse
 func (client *Client) VerifyPhoneWithTokenWithContext(ctx context.Context, request *VerifyPhoneWithTokenRequest, runtime *dara.RuntimeOptions) (_result *VerifyPhoneWithTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {
@@ -1347,17 +1311,17 @@ func (client *Client) VerifyPhoneWithTokenWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Verifies SMS verification codes.
+// This API operation is offline.
 //
 // Description:
 //
-// ### [](#)Preparations
+// ### Preparations
 //
-// You must register an Alibaba Cloud account, obtain an Alibaba Cloud AccessKey pair, and create a verification service. For more information, see [Use the SMS verification feature](https://help.aliyun.com/document_detail/313209.html).
+// Before you begin, create an Alibaba Cloud account, obtain Alibaba Cloud access credentials, and create an authentication scheme. For more information, see [SMS authentication procedure](https://help.aliyun.com/document_detail/313209.html).
 //
-// ### [](#qps)QPS limits
+// ### Rate limit
 //
-// You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The QPS limit per user is 500 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - VerifySmsCodeRequest
 //
@@ -1365,9 +1329,11 @@ func (client *Client) VerifyPhoneWithTokenWithContext(ctx context.Context, reque
 //
 // @return VerifySmsCodeResponse
 func (client *Client) VerifySmsCodeWithContext(ctx context.Context, request *VerifySmsCodeRequest, runtime *dara.RuntimeOptions) (_result *VerifySmsCodeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.PhoneNumber) {
@@ -1407,7 +1373,7 @@ func (client *Client) VerifySmsCodeWithContext(ctx context.Context, request *Ver
 
 // Summary:
 //
-// Obtains the verification results by using the verification token that is obtained by using the authentication token.
+// Retrieves the authentication result of integrated authentication initiated by the client. The developer server calls this operation by using an authentication token exchanged for an authorization token.
 //
 // @param request - VerifyWithFusionAuthTokenRequest
 //
@@ -1415,9 +1381,11 @@ func (client *Client) VerifySmsCodeWithContext(ctx context.Context, request *Ver
 //
 // @return VerifyWithFusionAuthTokenResponse
 func (client *Client) VerifyWithFusionAuthTokenWithContext(ctx context.Context, request *VerifyWithFusionAuthTokenRequest, runtime *dara.RuntimeOptions) (_result *VerifyWithFusionAuthTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {

@@ -34,50 +34,44 @@ type iCreateSchemeConfigRequest interface {
 }
 
 type CreateSchemeConfigRequest struct {
-	// The package name. This parameter is required when Platform is set to Android. The name must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
+	// The package name. This parameter is required when Platform is set to Android. The package name can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.
 	//
 	// example:
 	//
 	// com.aliyun.android
 	AndroidPackageName *string `json:"AndroidPackageName,omitempty" xml:"AndroidPackageName,omitempty"`
-	// The package signature. This parameter is required when Platform is set to Android. The signature must be 32 characters in length and can contain digits and letters.
+	// The package signature. This parameter is required when Platform is set to Android. The signature can contain digits and letters and must be 32 characters in length.
 	//
 	// example:
 	//
 	// dfsfaawklll1****olkweklk***
 	AndroidPackageSign *string `json:"AndroidPackageSign,omitempty" xml:"AndroidPackageSign,omitempty"`
-	// The app name, which can be up to 20 characters in length and can contain letters.
+	// The name of the app for the scheme. The name can contain only Chinese and English letters and must be up to 20 characters in length.
 	//
 	// example:
 	//
-	// Alibaba Cloud Communications
+	// Alibaba Cloud Communication
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The reserved field. HTML5 apps are not supported.
+	// Reserved. H5 schemes are not supported.
 	//
 	// example:
 	//
 	// -
 	H5Origin *string `json:"H5Origin,omitempty" xml:"H5Origin,omitempty"`
-	// The reserved field. HTML5 apps are not supported.
+	// Reserved. H5 schemes are not supported.
 	//
 	// example:
 	//
 	// -
 	H5Url *string `json:"H5Url,omitempty" xml:"H5Url,omitempty"`
-	// The bundle ID. This parameter is required when OsType is set to iOS. The bundle ID must be 1 to 128 characters in length and can contain digits, letters, hyphens (-), underscores (_), and periods (.).
+	// The bundle ID. This parameter is required when osType is set to iOS. The bundle ID can contain digits, letters, hyphens (-), underscores (_), and periods (.) and must be 1 to 128 characters in length.
 	//
 	// example:
 	//
 	// com.aliyun.ios
 	IosBundleId *string `json:"IosBundleId,omitempty" xml:"IosBundleId,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The app platform.
-	//
-	// Valid values:
-	//
-	// 	- Android
-	//
-	// 	- iOS
+	// The platform to which the scheme applies.
 	//
 	// This parameter is required.
 	//
@@ -87,13 +81,13 @@ type CreateSchemeConfigRequest struct {
 	Platform             *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The service name, which can be up to 10 characters in length and can contain letters.
+	// The scheme name. The name can contain only Chinese and English letters and must be up to 10 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Aliyun
+	// App test scheme
 	SchemeName *string `json:"SchemeName,omitempty" xml:"SchemeName,omitempty"`
 }
 

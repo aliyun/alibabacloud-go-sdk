@@ -20,13 +20,17 @@ type iDescribeVerifySchemeResponseBody interface {
 }
 
 type DescribeVerifySchemeResponseBody struct {
-	// The response code. OK indicates that the request is successful. For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// The status code.
+	//
+	// - A value of OK indicates that the request is successful.
+	//
+	// - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -38,7 +42,7 @@ type DescribeVerifySchemeResponseBody struct {
 	//
 	// 0C5380A7-2032-5F7D-9614-1BF8B54D16CB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response parameters.
+	// The struct.
 	SchemeQueryResultDTO *DescribeVerifySchemeResponseBodySchemeQueryResultDTO `json:"SchemeQueryResultDTO,omitempty" xml:"SchemeQueryResultDTO,omitempty" type:"Struct"`
 }
 
@@ -87,11 +91,16 @@ func (s *DescribeVerifySchemeResponseBody) SetSchemeQueryResultDTO(v *DescribeVe
 }
 
 func (s *DescribeVerifySchemeResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.SchemeQueryResultDTO != nil {
+		if err := s.SchemeQueryResultDTO.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeVerifySchemeResponseBodySchemeQueryResultDTO struct {
-	// The key generated when you create a service in the console.
+	// The key generated when you create a scheme code in the console.
 	//
 	// example:
 	//

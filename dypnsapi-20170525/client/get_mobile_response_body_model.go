@@ -20,23 +20,23 @@ type iGetMobileResponseBody interface {
 }
 
 type GetMobileResponseBody struct {
-	// The response code.
+	// The status code.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response parameters.
+	// The struct.
 	GetMobileResultDTO *GetMobileResponseBodyGetMobileResultDTO `json:"GetMobileResultDTO,omitempty" xml:"GetMobileResultDTO,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// Success
+	// Request succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -91,15 +91,22 @@ func (s *GetMobileResponseBody) SetRequestId(v string) *GetMobileResponseBody {
 }
 
 func (s *GetMobileResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.GetMobileResultDTO != nil {
+		if err := s.GetMobileResultDTO.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type GetMobileResponseBodyGetMobileResultDTO struct {
-	// The phone number,
+	// The retrieved mobile phone number.
+	//
+	// 	Notice: The example value of this field is desensitized. An 11-digit plaintext mobile phone number is returned when the number is successfully retrieved.
 	//
 	// example:
 	//
-	// 13900001234
+	// 139****1234
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
 }
 

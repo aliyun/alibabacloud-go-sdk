@@ -20,23 +20,23 @@ type iGetAuthorizationUrlResponseBody interface {
 }
 
 type GetAuthorizationUrlResponseBody struct {
-	// The response code.
+	// The status code.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response parameters.
+	// The struct.
 	Data *GetAuthorizationUrlResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// Success
+	// Request successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -91,7 +91,12 @@ func (s *GetAuthorizationUrlResponseBody) SetRequestId(v string) *GetAuthorizati
 }
 
 func (s *GetAuthorizationUrlResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type GetAuthorizationUrlResponseBodyData struct {

@@ -31,7 +31,7 @@ type DescribeVerifySchemeRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The service code.
+	// The scheme code. You can obtain the value of this parameter from the SchemeCode response parameter of the [CreateVerifyScheme](~~CreateVerifyScheme~~) API operation.
 	//
 	// This parameter is required.
 	//

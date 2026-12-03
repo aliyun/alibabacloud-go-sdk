@@ -23,7 +23,7 @@ type VerifyWithFusionAuthTokenRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The unified verification token that is returned by the client SDKs.
+	// The unified authentication token returned by the client SDK.
 	//
 	// This parameter is required.
 	//

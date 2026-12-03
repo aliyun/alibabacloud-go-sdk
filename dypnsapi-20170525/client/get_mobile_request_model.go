@@ -22,7 +22,13 @@ type iGetMobileRequest interface {
 }
 
 type GetMobileRequest struct {
-	// The logon token obtained by the SDK for your app.
+	// The logon token obtained by the client SDK. The validity period and usage limits of the token are as follows:
+	//
+	// - China Telecom: 10 minutes, can be used only once.
+	//
+	// - China Unicom: 30 minutes, can be used only once.
+	//
+	// - China Mobile: 2 minutes, can be used only once.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +36,7 @@ type GetMobileRequest struct {
 	//
 	// Dfafdafad5422****
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
-	// The external ID.
+	// The external serial number.
 	//
 	// example:
 	//

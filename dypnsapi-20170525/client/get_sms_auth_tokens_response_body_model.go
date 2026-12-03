@@ -20,23 +20,23 @@ type iGetSmsAuthTokensResponseBody interface {
 }
 
 type GetSmsAuthTokensResponseBody struct {
-	// The response code.
+	// The request status code.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - A value of OK indicates that the request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - For other error codes, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response parameters.
+	// The struct.
 	Data *GetSmsAuthTokensResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// Success
+	// Request succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -91,7 +91,12 @@ func (s *GetSmsAuthTokensResponseBody) SetRequestId(v string) *GetSmsAuthTokensR
 }
 
 func (s *GetSmsAuthTokensResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type GetSmsAuthTokensResponseBodyData struct {
@@ -101,19 +106,19 @@ type GetSmsAuthTokensResponseBodyData struct {
 	//
 	// FZSMeRbLCiapIBo65NXNHvGbkGDmhs23XWTZDOtZN0g5n/kqSc2FU27Gc9YhGb6dNn9/L9ZXSYiIB6C6LMLQJjyXjRzt5v6pzZXqnjO4cSuPWYUxJvdc8l8OpucEYe8Mx17HxsHDzj0VC4D5+atcrTpJE6jQ7e2QVNjZIPMwsfxELjQS7c****
 	BizToken *string `json:"BizToken,omitempty" xml:"BizToken,omitempty"`
-	// The time when the token expired. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The expiration time. The value is a timestamp.
 	//
 	// example:
 	//
 	// 1631526326000
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The AccessKey ID.
+	// The access key ID.
 	//
 	// example:
 	//
 	// STS.NSqC****
 	StsAccessKeyId *string `json:"StsAccessKeyId,omitempty" xml:"StsAccessKeyId,omitempty"`
-	// The AccessKey secret.
+	// The access key secret.
 	//
 	// example:
 	//

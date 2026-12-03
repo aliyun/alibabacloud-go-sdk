@@ -20,23 +20,23 @@ type iQueryGateVerifyStatisticPublicResponseBody interface {
 }
 
 type QueryGateVerifyStatisticPublicResponseBody struct {
-	// The response code. Valid values:
+	// The status code. Valid values:
 	//
-	// 	- If OK is returned, the request is successful.
+	// - OK: The request succeeded.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - Other error codes: For more information, see [Server API error codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The information about the calls of Phone Number Verification Service, including the total calls, the successful calls, failed calls, unknown calls, and daily calls within the statistical date range.
+	// The data that includes the total call volume, successful calls, failed calls, and unknown calls within the specified date range, along with daily usage statistics.
 	Data *QueryGateVerifyStatisticPublicResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// successful
+	// The request succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -91,31 +91,36 @@ func (s *QueryGateVerifyStatisticPublicResponseBody) SetRequestId(v string) *Que
 }
 
 func (s *QueryGateVerifyStatisticPublicResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type QueryGateVerifyStatisticPublicResponseBodyData struct {
-	// The information about the daily calls.
+	// The daily call details.
 	DayStatistic []*QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic `json:"DayStatistic,omitempty" xml:"DayStatistic,omitempty" type:"Repeated"`
-	// The total calls.
+	// The total number of calls within the date range.
 	//
 	// example:
 	//
 	// 20
 	Total *int64 `json:"Total,omitempty" xml:"Total,omitempty"`
-	// The failed calls.
+	// The number of failed calls within the date range.
 	//
 	// example:
 	//
 	// 20
 	TotalFail *int64 `json:"TotalFail,omitempty" xml:"TotalFail,omitempty"`
-	// The successful calls.
+	// The number of successful calls within the date range.
 	//
 	// example:
 	//
 	// 0
 	TotalSuccess *int64 `json:"TotalSuccess,omitempty" xml:"TotalSuccess,omitempty"`
-	// The unknown calls.
+	// The number of unknown calls within the date range.
 	//
 	// example:
 	//
@@ -177,29 +182,38 @@ func (s *QueryGateVerifyStatisticPublicResponseBodyData) SetTotalUnknown(v int64
 }
 
 func (s *QueryGateVerifyStatisticPublicResponseBodyData) Validate() error {
-	return dara.Validate(s)
+	if s.DayStatistic != nil {
+		for _, item := range s.DayStatistic {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type QueryGateVerifyStatisticPublicResponseBodyDataDayStatistic struct {
-	// The date. This field is accurate to the day. The value of this field is in the YYYYMMDD format. Example: 20220103.
+	// The date, accurate to the day. The format is YYYYMMDD, such as 20220103.
 	//
 	// example:
 	//
 	// 20220103
 	StatisticDateStr *string `json:"StatisticDateStr,omitempty" xml:"StatisticDateStr,omitempty"`
-	// The failed calls on the day.
+	// The number of failed calls on the date.
 	//
 	// example:
 	//
 	// 20
 	TotalFail *int64 `json:"TotalFail,omitempty" xml:"TotalFail,omitempty"`
-	// The successful calls on the day.
+	// The number of successful calls on the date.
 	//
 	// example:
 	//
 	// 0
 	TotalSuccess *int64 `json:"TotalSuccess,omitempty" xml:"TotalSuccess,omitempty"`
-	// The unknown calls on the day.
+	// The number of unknown calls on the date.
 	//
 	// example:
 	//

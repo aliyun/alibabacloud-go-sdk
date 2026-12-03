@@ -36,7 +36,7 @@ type GetPhoneWithTokenResponseBody struct {
 	//
 	// example:
 	//
-	// Success
+	// 请求成功
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -91,7 +91,12 @@ func (s *GetPhoneWithTokenResponseBody) SetRequestId(v string) *GetPhoneWithToke
 }
 
 func (s *GetPhoneWithTokenResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type GetPhoneWithTokenResponseBodyData struct {

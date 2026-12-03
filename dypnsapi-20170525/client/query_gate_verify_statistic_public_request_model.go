@@ -26,15 +26,15 @@ type iQueryGateVerifyStatisticPublicRequest interface {
 }
 
 type QueryGateVerifyStatisticPublicRequest struct {
-	// The verification method. Valid values:
+	// The authentication method. Valid values:
 	//
-	// 	- **1**: one-click logon
+	// - **1**: One-click logon.
 	//
-	// 	- **2**: phone number verification, including the verification of the phone number used in HTML5 pages
+	// - **2**: Local phone number verification (including H5 local phone number verification).
 	//
-	// 	- **3**: SMS verification
+	// - **3**: SMS authentication.
 	//
-	// 	- **4**: facial recognition
+	// - **4**: Liveness detection.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type QueryGateVerifyStatisticPublicRequest struct {
 	//
 	// 1
 	AuthenticationType *int32 `json:"AuthenticationType,omitempty" xml:"AuthenticationType,omitempty"`
-	// The end date. Specify this parameter in the YYYYMMDD format. Example: 20220106.
+	// The end date. The format is YYYYMMDD, such as 20220106.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type QueryGateVerifyStatisticPublicRequest struct {
 	//
 	// 20220106
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The type of the operating system. Valid values:
+	// The operating system type. Valid values:
 	//
-	// 	- **Android**
+	// - **Android**
 	//
-	// 	- **iOS**
+	// - **iOS**
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type QueryGateVerifyStatisticPublicRequest struct {
 	OsType               *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The service code.
+	// The solution code.
 	//
 	// example:
 	//
 	// FC100000038194004
 	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
-	// The start date. Specify this parameter in the YYYYMMDD format. Example: 20220101.
+	// The start date. The format is YYYYMMDD, such as 20220101.
 	//
 	// This parameter is required.
 	//

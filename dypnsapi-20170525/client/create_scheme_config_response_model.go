@@ -59,5 +59,10 @@ func (s *CreateSchemeConfigResponse) SetBody(v *CreateSchemeConfigResponseBody) 
 }
 
 func (s *CreateSchemeConfigResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

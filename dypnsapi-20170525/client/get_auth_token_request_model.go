@@ -34,11 +34,31 @@ type iGetAuthTokenRequest interface {
 }
 
 type GetAuthTokenRequest struct {
-	BizType   *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
+	// The business type. Valid values:
+	//
+	// - 0: Local phone number verification.
+	//
+	// - 1: One-click logon.
+	//
+	// > Due to business process optimization, the number of calls to the client authentication API operation is reduced. This parameter is **required**.
+	//
+	// example:
+	//
+	// 0
+	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
+	// example:
+	//
+	// 5
 	CmApiCode *int32 `json:"CmApiCode,omitempty" xml:"CmApiCode,omitempty"`
+	// example:
+	//
+	// 8
 	CtApiCode *int32 `json:"CtApiCode,omitempty" xml:"CtApiCode,omitempty"`
+	// example:
+	//
+	// 10
 	CuApiCode *int32 `json:"CuApiCode,omitempty" xml:"CuApiCode,omitempty"`
-	// The requested domain name.
+	// The origin URL of the request. Specify the origin URL that you entered when creating the authentication scheme in the console. The format is **protocol + // + domain name**.
 	//
 	// This parameter is required.
 	//
@@ -49,8 +69,17 @@ type GetAuthTokenRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	SceneCode            *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
-	// The URL of the requested web page.
+	// The scheme code.
+	//
+	// > Due to scheme upgrades, this parameter is **required**. Create an authentication scheme in the console and specify the scheme code. For more information, see [Manage authentication schemes](https://help.aliyun.com/document_detail/615129.html).
+	//
+	// example:
+	//
+	// FC10000010643****
+	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
+	// The URL of the requested page. Specify the page URL that you entered when creating the authentication scheme in the console. The format is **protocol + // + domain name + /**.
+	//
+	// > For testing purposes, you can temporarily specify a public IP address. Use a domain name when the service goes live.
 	//
 	// This parameter is required.
 	//

@@ -34,13 +34,13 @@ type iGetSmsAuthTokensRequest interface {
 }
 
 type GetSmsAuthTokensRequest struct {
-	// The ID of the iOS application. This parameter is required if OsType is set to **iOS**.
+	// The iOS application ID. Required when OsType is set to **iOS**.
 	//
 	// example:
 	//
 	// 12345****
 	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
-	// The validity period of the token. Unit: seconds. Valid values: 900 to 43200.
+	// The validity period of the token, in seconds. Minimum value: 900. Maximum value: 43200.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type GetSmsAuthTokensRequest struct {
 	//
 	// 900
 	Expire *int64 `json:"Expire,omitempty" xml:"Expire,omitempty"`
-	// The type of the operating system. Valid values: **Android*	- and **iOS**.
+	// The operating system type. Valid values: **Android*	- and **iOS**.
 	//
 	// This parameter is required.
 	//
@@ -57,7 +57,7 @@ type GetSmsAuthTokensRequest struct {
 	// Android
 	OsType  *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The package name. This parameter is required if OsType is set to **Android**.
+	// The package name. Required when OsType is set to **Android**.
 	//
 	// example:
 	//
@@ -65,7 +65,7 @@ type GetSmsAuthTokensRequest struct {
 	PackageName          *string `json:"PackageName,omitempty" xml:"PackageName,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The service code.
+	// The scheme code.
 	//
 	// This parameter is required.
 	//
@@ -73,19 +73,19 @@ type GetSmsAuthTokensRequest struct {
 	//
 	// FC100000134840112
 	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
-	// The signature. This parameter is required if OsType is set to **Android**.
+	// The signature. Required when OsType is set to **Android**.
 	//
 	// example:
 	//
 	// 47fcc6615485e83b4100433****
 	SignName *string `json:"SignName,omitempty" xml:"SignName,omitempty"`
-	// The validity period of the SMS verification code. Unit: seconds. Default value: 180.
+	// The validity period of the SMS verification code, in seconds. Default value: 180.
 	//
 	// example:
 	//
 	// 60
 	SmsCodeExpire *int32 `json:"SmsCodeExpire,omitempty" xml:"SmsCodeExpire,omitempty"`
-	// The code of the text message template.
+	// The SMS template code.
 	//
 	// This parameter is required.
 	//

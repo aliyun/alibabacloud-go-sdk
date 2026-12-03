@@ -23,7 +23,7 @@ type iVerifyPhoneWithTokenRequest interface {
 
 type VerifyPhoneWithTokenRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The phone number.
+	// The phone number to be verified.
 	//
 	// This parameter is required.
 	//
@@ -33,7 +33,13 @@ type VerifyPhoneWithTokenRequest struct {
 	PhoneNumber          *string `json:"PhoneNumber,omitempty" xml:"PhoneNumber,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The token for phone number verification that is obtained by the JavaScript SDK.
+	// The phone number verification token obtained from JSSDK. The validity period and usage limits of the token are as follows:
+	//
+	// - China Telecom: 10 minutes, can be used only once.
+	//
+	// - China Unicom: 30 minutes, can be used only once.
+	//
+	// - China Mobile: 2 minutes, can be used only once.
 	//
 	// This parameter is required.
 	//

@@ -20,19 +20,19 @@ type iQueryGateVerifyBillingPublicResponseBody interface {
 }
 
 type QueryGateVerifyBillingPublicResponseBody struct {
-	// The response code. Valid values:
+	// The status code. Valid values:
 	//
-	// 	- If OK is returned, the request is successful.
+	// - OK: The request is successful.
 	//
-	// 	- For more information about other error codes, see [API response codes](https://help.aliyun.com/document_detail/85198.html).
+	// - Other error codes: For more information, see [Server API response codes](https://help.aliyun.com/document_detail/85198.html).
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The billing information about each verification service.
+	// The billable quantity and amount for each solution code.
 	Data *QueryGateVerifyBillingPublicResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -91,17 +91,22 @@ func (s *QueryGateVerifyBillingPublicResponseBody) SetRequestId(v string) *Query
 }
 
 func (s *QueryGateVerifyBillingPublicResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type QueryGateVerifyBillingPublicResponseBodyData struct {
-	// The fees generated for all verification services. Unitrogen: CNY.
+	// The total billing amount for the solution. Unit: CNY.
 	//
 	// example:
 	//
 	// 1234
 	AmountSum *string `json:"AmountSum,omitempty" xml:"AmountSum,omitempty"`
-	// The details of fees.
+	// The list of billing details.
 	SceneBillingList []*QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList `json:"SceneBillingList,omitempty" xml:"SceneBillingList,omitempty" type:"Repeated"`
 }
 
@@ -132,41 +137,50 @@ func (s *QueryGateVerifyBillingPublicResponseBodyData) SetSceneBillingList(v []*
 }
 
 func (s *QueryGateVerifyBillingPublicResponseBodyData) Validate() error {
-	return dara.Validate(s)
+	if s.SceneBillingList != nil {
+		for _, item := range s.SceneBillingList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type QueryGateVerifyBillingPublicResponseBodyDataSceneBillingList struct {
-	// The billable items.
+	// The billable quantity.
 	//
 	// example:
 	//
 	// 74
 	Add *string `json:"Add,omitempty" xml:"Add,omitempty"`
-	// The fees generated for the verification service. Unitrogen: CNY.
+	// The total billing amount for the solution. Unit: CNY.
 	//
 	// example:
 	//
 	// 1.48
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// The application name.
+	// The app name.
 	//
 	// example:
 	//
-	// Aliyun
+	// Alibaba Cloud
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The verification method.
+	// The authentication method.
 	//
 	// example:
 	//
-	// Verification of local phone number
+	// Local phone number verification
 	ItemName *string `json:"ItemName,omitempty" xml:"ItemName,omitempty"`
-	// The service code.
+	// The solution code.
 	//
 	// example:
 	//
 	// FC100000038194004
 	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
-	// The service name.
+	// The solution name.
 	//
 	// example:
 	//

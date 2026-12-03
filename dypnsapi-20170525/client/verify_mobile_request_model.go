@@ -24,7 +24,15 @@ type iVerifyMobileRequest interface {
 }
 
 type VerifyMobileRequest struct {
-	// The token obtained by the SDK for your app.
+	// The value of the AccessCode parameter obtained by the client SDK, which is the token for local mobile phone number verification.
+	//
+	// Token validity period and usage limits:
+	//
+	// - China Telecom: 10 minutes. The token can be used only once.
+	//
+	// - China Unicom: 30 minutes. The token can be used only once.
+	//
+	// - China Mobile: 2 minutes. The token can be used only once.
 	//
 	// This parameter is required.
 	//
@@ -32,14 +40,14 @@ type VerifyMobileRequest struct {
 	//
 	// Dfafdafad542****
 	AccessCode *string `json:"AccessCode,omitempty" xml:"AccessCode,omitempty"`
-	// The external ID.
+	// The external serial number.
 	//
 	// example:
 	//
 	// 123456
 	OutId   *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The phone number.
+	// The mobile phone number to be verified.
 	//
 	// This parameter is required.
 	//

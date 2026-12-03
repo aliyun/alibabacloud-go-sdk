@@ -20,17 +20,17 @@ type iQueryGateVerifyBillingPublicRequest interface {
 }
 
 type QueryGateVerifyBillingPublicRequest struct {
-	// The verification method. Valid values:
+	// The authentication method. Valid values:
 	//
-	// 	- **0**: phone number verification
+	// - **0**: Local phone number verification.
 	//
-	// 	- **1**: one-click logon
+	// - **1**: One-click logon.
 	//
-	// 	- **2**: all
+	// - **2**: All.
 	//
-	// 	- **3**: facial recognition
+	// - **3**: Liveness verification.
 	//
-	// 	- **4**: SMS verification
+	// - **4**: SMS verification.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type QueryGateVerifyBillingPublicRequest struct {
 	//
 	// 1
 	AuthenticationType *int32 `json:"AuthenticationType,omitempty" xml:"AuthenticationType,omitempty"`
-	// The month in which the bill is generated. Specify this parameter in the YYYYMM format. Example: 202111.
+	// The billing month. The format is YYYYMM. Example: 202111.
 	//
 	// This parameter is required.
 	//

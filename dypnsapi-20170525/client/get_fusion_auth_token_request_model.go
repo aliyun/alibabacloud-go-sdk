@@ -36,7 +36,7 @@ type GetFusionAuthTokenRequest struct {
 	//
 	// com.example.test
 	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
-	// The validity period of the token. Unit: seconds. Valid values: 900 to 43200.
+	// The validity period of the token. Unit: seconds. Minimum value: 900. Maximum value: 43200.
 	//
 	// This parameter is required.
 	//
@@ -57,7 +57,7 @@ type GetFusionAuthTokenRequest struct {
 	//
 	// 47fcc************************278
 	PackageSign *string `json:"PackageSign,omitempty" xml:"PackageSign,omitempty"`
-	// The platform type. Valid values: Android and iOS.
+	// The platform. Valid values: Android and iOS.
 	//
 	// This parameter is required.
 	//
@@ -67,7 +67,7 @@ type GetFusionAuthTokenRequest struct {
 	Platform             *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The service code.
+	// The scheme code.
 	//
 	// This parameter is required.
 	//

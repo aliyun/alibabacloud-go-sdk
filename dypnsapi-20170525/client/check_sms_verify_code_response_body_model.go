@@ -17,44 +17,56 @@ type iCheckSmsVerifyCodeResponseBody interface {
 	GetMessage() *string
 	SetModel(v *CheckSmsVerifyCodeResponseBodyModel) *CheckSmsVerifyCodeResponseBody
 	GetModel() *CheckSmsVerifyCodeResponseBodyModel
+	SetRequestId(v string) *CheckSmsVerifyCodeResponseBody
+	GetRequestId() *string
 	SetSuccess(v bool) *CheckSmsVerifyCodeResponseBody
 	GetSuccess() *bool
 }
 
 type CheckSmsVerifyCodeResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The response code.
+	// The status code of the API request.
 	//
-	// 	- If OK is returned, the request is successful.
+	// - A value of OK indicates that the request succeeded.
 	//
-	// 	- For more information about other error codes, see [Response codes](https://help.aliyun.com/zh/pnvs/developer-reference/api-return-code?spm=a2c4g.11174283.0.0.70c5616bkj38Wa).
+	// - For other error codes, see [Return codes](https://www.alibabacloud.com/help/en/pnvs/developer-reference/api-return-code).
+	//
+	// <notice>A successful API request does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the `Model.VerifyResult` parameter.</notice>
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The returned data.
+	// The request result data.
 	Model *CheckSmsVerifyCodeResponseBodyModel `json:"Model,omitempty" xml:"Model,omitempty" type:"Struct"`
-	// Indicates whether the request is successful. Valid values:
-	//
-	// 	- true
-	//
-	// 	- false
+	// The request ID.
 	//
 	// example:
 	//
-	// false
+	// CF8854E5-DB21-3E5D-A9B1-DDC752FD7384
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call succeeded. Valid values:
+	//
+	// - true: The API call succeeded.
+	//
+	// - false: The API call failed.
+	//
+	// <notice>A successful API call does not mean that the SMS verification code verification succeeded. The verification result is subject only to the return value of the `Model.VerifyResult` parameter.</notice>
+	//
+	// example:
+	//
+	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -82,6 +94,10 @@ func (s *CheckSmsVerifyCodeResponseBody) GetModel() *CheckSmsVerifyCodeResponseB
 	return s.Model
 }
 
+func (s *CheckSmsVerifyCodeResponseBody) GetRequestId() *string {
+	return s.RequestId
+}
+
 func (s *CheckSmsVerifyCodeResponseBody) GetSuccess() *bool {
 	return s.Success
 }
@@ -106,27 +122,37 @@ func (s *CheckSmsVerifyCodeResponseBody) SetModel(v *CheckSmsVerifyCodeResponseB
 	return s
 }
 
+func (s *CheckSmsVerifyCodeResponseBody) SetRequestId(v string) *CheckSmsVerifyCodeResponseBody {
+	s.RequestId = &v
+	return s
+}
+
 func (s *CheckSmsVerifyCodeResponseBody) SetSuccess(v bool) *CheckSmsVerifyCodeResponseBody {
 	s.Success = &v
 	return s
 }
 
 func (s *CheckSmsVerifyCodeResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Model != nil {
+		if err := s.Model.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type CheckSmsVerifyCodeResponseBodyModel struct {
-	// The external ID.
+	// The external serial number.
 	//
 	// example:
 	//
 	// 1212312
 	OutId *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
-	// The verification results. Valid values:
+	// The SMS verification code verification result. Valid values:
 	//
-	// 	- PASS: The verification is successful.
+	// - PASS: The SMS verification code verification succeeded.
 	//
-	// 	- UNKNOWN: The verification failed.
+	// - UNKNOWN: The SMS verification code verification failed.
 	//
 	// example:
 	//
