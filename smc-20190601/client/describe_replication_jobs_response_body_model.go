@@ -22,19 +22,18 @@ type iDescribeReplicationJobsResponseBody interface {
 }
 
 type DescribeReplicationJobsResponseBody struct {
-	// The page number of the returned page.
+	// The page number of the migration task list.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The details of migration jobs.
+	PageSize        *int32                                              `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ReplicationJobs *DescribeReplicationJobsResponseBodyReplicationJobs `json:"ReplicationJobs,omitempty" xml:"ReplicationJobs,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -42,7 +41,7 @@ type DescribeReplicationJobsResponseBody struct {
 	//
 	// 6E1187E8-843A-4850-B97E-2F17F00D48F7
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of migration jobs returned.
+	// The total number of migration jobs.
 	//
 	// example:
 	//
@@ -104,7 +103,12 @@ func (s *DescribeReplicationJobsResponseBody) SetTotalCount(v int32) *DescribeRe
 }
 
 func (s *DescribeReplicationJobsResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.ReplicationJobs != nil {
+		if err := s.ReplicationJobs.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobs struct {
@@ -129,305 +133,64 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobs) SetReplicationJob(v
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobs) Validate() error {
-	return dara.Validate(s)
+	if s.ReplicationJob != nil {
+		for _, item := range s.ReplicationJob {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob struct {
-	// The business status of the migration job. Valid values:
-	//
-	// 	- Preparing: The migration is being prepared.
-	//
-	// 	- Syncing: Data is being synchronized.
-	//
-	// 	- Processing: The migration is in progress.
-	//
-	// 	- Cleaning: Intermediate resources are being released.
-	//
-	// example:
-	//
-	// Preparing
-	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The namespace of the destination Docker container image.
-	//
-	// example:
-	//
-	// testNamespace
-	ContainerNamespace *string `json:"ContainerNamespace,omitempty" xml:"ContainerNamespace,omitempty"`
-	// The repository that stores the destination Docker container image.
-	//
-	// example:
-	//
-	// testRepository
-	ContainerRepository *string `json:"ContainerRepository,omitempty" xml:"ContainerRepository,omitempty"`
-	// The tag of the destination Docker container image.
-	//
-	// example:
-	//
-	// CentOS:v1
-	ContainerTag *string `json:"ContainerTag,omitempty" xml:"ContainerTag,omitempty"`
-	// The time when the migration job was created.
-	//
-	// example:
-	//
-	// 2014-07-24T13:00:52Z
-	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The data disks on the destination ECS instance.
-	DataDisks *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisks `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Struct"`
-	// The description of the migration job.
-	//
-	// example:
-	//
-	// This is my migration task.
-	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The information about the disk.
-	Disks *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Struct"`
-	// The time when the migration job was complete. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-	//
-	// >  The time displayed in the SMC console is in the format of UTC+8.
-	//
-	// example:
-	//
-	// 2019-06-04T16:00:52Z
-	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The error code returned if an error occurred in the migration job.
-	//
-	// example:
-	//
-	// InternalError
-	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The interval at which the incremental migration job runs. Unit: hour. Valid values: 1 to 168.
-	//
-	// example:
-	//
-	// 15
-	Frequency *int32 `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
-	// The ID of the destination image.
-	//
-	// example:
-	//
-	// m-o6w3gy99qf89rkga****
-	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The name of the destination image.
-	//
-	// example:
-	//
-	// testAliCloudImageName
-	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The ID of the destination ECS instance.
-	//
-	// example:
-	//
-	// i-bp1ff25rzvnul6kr****
-	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the Resource Access Management (RAM) role that is assigned to the instance.
-	//
-	// example:
-	//
-	// SMCAdmin
-	InstanceRamRole *string `json:"InstanceRamRole,omitempty" xml:"InstanceRamRole,omitempty"`
-	// The instance type of the intermediate instance.
-	//
-	// example:
-	//
-	// ecs.sn1ne.large
-	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The ID of the migration job.
-	//
-	// example:
-	//
-	// j-bp19vlwm0tyigbmj****
-	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The type of the migration job. Valid values:
-	//
-	// 	- 0: server migration.
-	//
-	// 	- 1: operating system migration.
-	//
-	// 	- 2: cross-zone migration.
-	//
-	// 	- 3: agentless migration for a VMware VM.
-	//
-	// example:
-	//
-	// 0
-	JobType *int32 `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The ID of the launch template.
-	//
-	// example:
-	//
-	// lt-launchtemplateid
-	LaunchTemplateId *string `json:"LaunchTemplateId,omitempty" xml:"LaunchTemplateId,omitempty"`
-	// The versions of the launch template.
-	//
-	// example:
-	//
-	// 1
-	LaunchTemplateVersion *string `json:"LaunchTemplateVersion,omitempty" xml:"LaunchTemplateVersion,omitempty"`
-	// The type of license for the migration job. Valid values:
-	//
-	// 	- An empty value indicates no license.
-	//
-	// 	- A value of BYOL indicates Bring Your Own License (BYOL).
-	//
-	// example:
-	//
-	// BYOL
-	LicenseType *string `json:"LicenseType,omitempty" xml:"LicenseType,omitempty"`
-	// The maximum number of images retained for the incremental migration job. Valid values: 1 to 10.
-	//
-	// example:
-	//
-	// 8
-	MaxNumberOfImageToKeep *int32 `json:"MaxNumberOfImageToKeep,omitempty" xml:"MaxNumberOfImageToKeep,omitempty"`
-	// The name of the migration job.
-	//
-	// example:
-	//
-	// testMigrationTaskName
-	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type of network used for the migration.
-	//
-	// example:
-	//
-	// 0
-	NetMode *int32 `json:"NetMode,omitempty" xml:"NetMode,omitempty"`
-	// The progress of the migration job.
-	//
-	// example:
-	//
-	// 100
-	Progress *float32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The ID of the Alibaba Cloud region to which the source server is migrated.
-	//
-	// example:
-	//
-	// cn-hangzhou
-	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The execution records of the migration job.
-	ReplicationJobRuns *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRuns `json:"ReplicationJobRuns,omitempty" xml:"ReplicationJobRuns,omitempty" type:"Struct"`
-	// The string of key-value pairs configured for the replication driver.
-	//
-	// example:
-	//
-	// BandWidthLimit:0
-	ReplicationParameters *string `json:"ReplicationParameters,omitempty" xml:"ReplicationParameters,omitempty"`
-	// The ID of the resource group.
-	//
-	// example:
-	//
-	// rg-acfmw3ty5y7****
-	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether incremental migration is disabled for the source server. Valid values:
-	//
-	// 	- true: Incremental migration is disabled. A migration job runs only once after the job is created.
-	//
-	// 	- false: Incremental migration is enabled. For an incremental migration job, SMC synchronizes incremental data to Alibaba Cloud at the interval specified by the `Frequency` parameter.
-	//
-	// example:
-	//
-	// true
-	RunOnce *bool `json:"RunOnce,omitempty" xml:"RunOnce,omitempty"`
-	// The time when the migration job is scheduled to run. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC. The time must meet the following requirements:
-	//
-	// 	- The value must be within 30 days after the current time.
-	//
-	// 	- If you do not specify this parameter, you must manually start the migration job after the migration job is created. You can call the [StartReplicationJob](https://help.aliyun.com/document_detail/121823.html) operation to start the migration job.
-	//
-	// example:
-	//
-	// 2019-06-04T13:35:00Z
-	ScheduledStartTime *string `json:"ScheduledStartTime,omitempty" xml:"ScheduledStartTime,omitempty"`
-	// The ID of the source server.
-	//
-	// example:
-	//
-	// s-bp1e2fsl57knvuug****
-	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The time when the migration job was started. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-	//
-	// >  The time displayed in the SMC console is in the format of UTC+8.
-	//
-	// example:
-	//
-	// 2019-06-04T14:40:52Z
-	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the migration job. Valid values:
-	//
-	// 	- Ready: The migration job is not started.
-	//
-	// 	- Running: The migration job is running.
-	//
-	// 	- Stopped: The migration job is paused.
-	//
-	// 	- InError: An error occurs in the migration job.
-	//
-	// 	- Finished: The migration job is complete.
-	//
-	// 	- Waiting: The migration job is waiting to run.
-	//
-	// 	- Expired: The migration job has expired.
-	//
-	// 	- Deleting: The migration job is being deleted.
-	//
-	// example:
-	//
-	// Running
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The status information about the migration job.
-	//
-	// example:
-	//
-	// statusinfo
-	StatusInfo *string `json:"StatusInfo,omitempty" xml:"StatusInfo,omitempty"`
-	// The system disk partitions.
-	SystemDiskParts *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskParts `json:"SystemDiskParts,omitempty" xml:"SystemDiskParts,omitempty" type:"Struct"`
-	// The size of the system disk of the destination ECS instance.
-	//
-	// example:
-	//
-	// 40
-	SystemDiskSize *int32 `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
-	// The information about tags that are attached to the SMC resource.
-	Tags *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The type of destination to which the source server is migrated. Valid values:
-	//
-	// 	- Image: After the migration job is complete, SMC generates an ECS image for the source server.
-	//
-	// 	- ContainerImage: After the migration job is complete, SMC generates a Docker container image for the source server.
-	//
-	// 	- TargetInstance: After the migration job is complete, SMC migrates the source server to the destination instance. If you set this parameter to TargetInstance, you must set the InstanceId parameter.
-	//
-	// example:
-	//
-	// Image
-	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The ID of the intermediate instance.
-	//
-	// example:
-	//
-	// i-bp1ff25rzvnul6kr****
-	TransitionInstanceId *string `json:"TransitionInstanceId,omitempty" xml:"TransitionInstanceId,omitempty"`
-	// The ID of the vSwitch in the specified VPC.
-	//
-	// example:
-	//
-	// vsw-bp1ddbrxdlrcbim46****
-	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The time when the migration job expired. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-	//
-	// >  The time displayed in the SMC console is in the format of UTC+8.
-	//
-	// example:
-	//
-	// 2019-06-08T14:40:52Z
-	ValidTime *string `json:"ValidTime,omitempty" xml:"ValidTime,omitempty"`
-	// The ID of a virtual private cloud (VPC) for which you have configured an Express Connect circuit or a VPN gateway.
-	//
-	// example:
-	//
-	// vpc-bp1vwnn14rqpyiczj****
-	VpcId       *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	WorkgroupId *string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
+	BusinessStatus         *string                                                                               `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
+	ContainerNamespace     *string                                                                               `json:"ContainerNamespace,omitempty" xml:"ContainerNamespace,omitempty"`
+	ContainerRepository    *string                                                                               `json:"ContainerRepository,omitempty" xml:"ContainerRepository,omitempty"`
+	ContainerTag           *string                                                                               `json:"ContainerTag,omitempty" xml:"ContainerTag,omitempty"`
+	CreationTime           *string                                                                               `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
+	DataDisks              *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisks            `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Struct"`
+	Description            *string                                                                               `json:"Description,omitempty" xml:"Description,omitempty"`
+	Disks                  *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks                `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Struct"`
+	EndTime                *string                                                                               `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	ErrorCode              *string                                                                               `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	Frequency              *int32                                                                                `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
+	ImageId                *string                                                                               `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
+	ImageName              *string                                                                               `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
+	InstanceId             *string                                                                               `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	InstanceRamRole        *string                                                                               `json:"InstanceRamRole,omitempty" xml:"InstanceRamRole,omitempty"`
+	InstanceType           *string                                                                               `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
+	JobId                  *string                                                                               `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	JobType                *int32                                                                                `json:"JobType,omitempty" xml:"JobType,omitempty"`
+	LaunchCheckInstances   *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances `json:"LaunchCheckInstances,omitempty" xml:"LaunchCheckInstances,omitempty" type:"Struct"`
+	LaunchTemplateId       *string                                                                               `json:"LaunchTemplateId,omitempty" xml:"LaunchTemplateId,omitempty"`
+	LaunchTemplateVersion  *string                                                                               `json:"LaunchTemplateVersion,omitempty" xml:"LaunchTemplateVersion,omitempty"`
+	LicenseType            *string                                                                               `json:"LicenseType,omitempty" xml:"LicenseType,omitempty"`
+	MaxNumberOfImageToKeep *int32                                                                                `json:"MaxNumberOfImageToKeep,omitempty" xml:"MaxNumberOfImageToKeep,omitempty"`
+	Name                   *string                                                                               `json:"Name,omitempty" xml:"Name,omitempty"`
+	NetMode                *int32                                                                                `json:"NetMode,omitempty" xml:"NetMode,omitempty"`
+	Progress               *float32                                                                              `json:"Progress,omitempty" xml:"Progress,omitempty"`
+	RegionId               *string                                                                               `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	ReplicationJobRuns     *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRuns   `json:"ReplicationJobRuns,omitempty" xml:"ReplicationJobRuns,omitempty" type:"Struct"`
+	ReplicationParameters  *string                                                                               `json:"ReplicationParameters,omitempty" xml:"ReplicationParameters,omitempty"`
+	ResourceGroupId        *string                                                                               `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	RunOnce                *bool                                                                                 `json:"RunOnce,omitempty" xml:"RunOnce,omitempty"`
+	ScheduledStartTime     *string                                                                               `json:"ScheduledStartTime,omitempty" xml:"ScheduledStartTime,omitempty"`
+	SourceId               *string                                                                               `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
+	StartTime              *string                                                                               `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	Status                 *string                                                                               `json:"Status,omitempty" xml:"Status,omitempty"`
+	StatusInfo             *string                                                                               `json:"StatusInfo,omitempty" xml:"StatusInfo,omitempty"`
+	SystemDiskParts        *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskParts      `json:"SystemDiskParts,omitempty" xml:"SystemDiskParts,omitempty" type:"Struct"`
+	SystemDiskSize         *int32                                                                                `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
+	Tags                   *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTags                 `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
+	TargetType             *string                                                                               `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
+	TransitionInstanceId   *string                                                                               `json:"TransitionInstanceId,omitempty" xml:"TransitionInstanceId,omitempty"`
+	VSwitchId              *string                                                                               `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
+	ValidTime              *string                                                                               `json:"ValidTime,omitempty" xml:"ValidTime,omitempty"`
+	VpcId                  *string                                                                               `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
+	WorkgroupId            *string                                                                               `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) String() string {
@@ -508,6 +271,10 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) GetJo
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) GetJobType() *int32 {
 	return s.JobType
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) GetLaunchCheckInstances() *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances {
+	return s.LaunchCheckInstances
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) GetLaunchTemplateId() *string {
@@ -704,6 +471,11 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) SetJo
 	return s
 }
 
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) SetLaunchCheckInstances(v *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances) *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob {
+	s.LaunchCheckInstances = v
+	return s
+}
+
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) SetLaunchTemplateId(v string) *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob {
 	s.LaunchTemplateId = &v
 	return s
@@ -835,7 +607,37 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) SetWo
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJob) Validate() error {
-	return dara.Validate(s)
+	if s.DataDisks != nil {
+		if err := s.DataDisks.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Disks != nil {
+		if err := s.Disks.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.LaunchCheckInstances != nil {
+		if err := s.LaunchCheckInstances.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.ReplicationJobRuns != nil {
+		if err := s.ReplicationJobRuns.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SystemDiskParts != nil {
+		if err := s.SystemDiskParts.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Tags != nil {
+		if err := s.Tags.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisks struct {
@@ -860,24 +662,22 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDis
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisks) Validate() error {
-	return dara.Validate(s)
+	if s.DataDisk != nil {
+		for _, item := range s.DataDisk {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDisk struct {
-	// The index number of the data disk.
-	//
-	// example:
-	//
-	// 1
-	Index *int32 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The data disk partitions.
+	Index *int32                                                                                  `json:"Index,omitempty" xml:"Index,omitempty"`
 	Parts *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
-	// The size of the data disk. Unit: GiB.
-	//
-	// example:
-	//
-	// 40
-	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	Size  *int32                                                                                  `json:"Size,omitempty" xml:"Size,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDisk) String() string {
@@ -916,7 +716,12 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDis
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDisk) Validate() error {
-	return dara.Validate(s)
+	if s.Parts != nil {
+		if err := s.Parts.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskParts struct {
@@ -941,28 +746,22 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDis
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskParts) Validate() error {
-	return dara.Validate(s)
+	if s.Part != nil {
+		for _, item := range s.Part {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskPartsPart struct {
-	// Indicates whether block replication is enabled for the data disk partition.
-	//
-	// example:
-	//
-	// true
-	Block *bool `json:"Block,omitempty" xml:"Block,omitempty"`
-	// The device ID of the data disk partition.
-	//
-	// example:
-	//
-	// 0_1
-	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The size of the data disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 21474836480
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	Block     *bool   `json:"Block,omitempty" xml:"Block,omitempty"`
+	Device    *string `json:"Device,omitempty" xml:"Device,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDisksDataDiskPartsPart) String() string {
@@ -1005,9 +804,7 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDataDis
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks struct {
-	// The information about the data disk.
-	Data *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The information about the system disk.
+	Data   *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksData   `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	System *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem `json:"System,omitempty" xml:"System,omitempty" type:"Struct"`
 }
 
@@ -1038,7 +835,17 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks) 
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisks) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.System != nil {
+		if err := s.System.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksData struct {
@@ -1063,36 +870,23 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDa
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksData) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		for _, item := range s.Data {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataData struct {
-	// The ID of the data disk.
-	//
-	// example:
-	//
-	// d-2zeh4twm100qskw7z41z
-	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// Specifies whether to use LVM. Valid values:
-	//
-	// 	- true: Use LVM.
-	//
-	// 	- false: Not use LVM.
-	//
-	// example:
-	//
-	// false
-	LVM *bool `json:"LVM,omitempty" xml:"LVM,omitempty"`
-	// The information about the data disk partition.
-	Parts *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
-	// The size of a data disk on the destination ECS instance. Unit: GiB. Valid values: 20 to 32768.
-	//
-	// >  The size of a destination data disk must be larger than the size of data in the corresponding source data disk. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.
-	//
-	// example:
-	//
-	// 22548578304
-	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	DiskId *string                                                                             `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
+	LVM    *bool                                                                               `json:"LVM,omitempty" xml:"LVM,omitempty"`
+	Parts  *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
+	Size   *int32                                                                              `json:"Size,omitempty" xml:"Size,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataData) String() string {
@@ -1140,7 +934,12 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDa
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataData) Validate() error {
-	return dara.Validate(s)
+	if s.Parts != nil {
+		if err := s.Parts.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataParts struct {
@@ -1165,32 +964,22 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDa
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataParts) Validate() error {
-	return dara.Validate(s)
+	if s.Part != nil {
+		for _, item := range s.Part {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataPartsPart struct {
-	// Whether block replication is enabled for the data disk partition. Valid values:
-	//
-	// 	- true: Block replication is enabled for the data disk partition.
-	//
-	// 	- false: Block replication is disabled for the data disk partition.
-	//
-	// example:
-	//
-	// false
-	Block *bool `json:"Block,omitempty" xml:"Block,omitempty"`
-	// The path of the data disk partition.
-	//
-	// example:
-	//
-	// /home/data
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The size of the data disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 21474836480
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	Block     *bool   `json:"Block,omitempty" xml:"Block,omitempty"`
+	Path      *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDataDataPartsPart) String() string {
@@ -1233,32 +1022,10 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksDa
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem struct {
-	// The ID of the system disk.
-	//
-	// example:
-	//
-	// d-2zeh4twm100qskw7z41z
-	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// Specifies whether to use LVM. Valid values:
-	//
-	// 	- true: Use LVM.
-	//
-	// 	- false: Not use LVM.
-	//
-	// example:
-	//
-	// false
-	LVM *bool `json:"LVM,omitempty" xml:"LVM,omitempty"`
-	// The information about the system disk partition.
-	Parts *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
-	// The size of the source system disk. Unit: GiB. Valid values: 20 to 32768.
-	//
-	// >  The parameter value must be greater than the actual used space of the data disk on the source server. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.
-	//
-	// example:
-	//
-	// 100
-	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	DiskId *string                                                                           `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
+	LVM    *bool                                                                             `json:"LVM,omitempty" xml:"LVM,omitempty"`
+	Parts  *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
+	Size   *int32                                                                            `json:"Size,omitempty" xml:"Size,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem) String() string {
@@ -1306,7 +1073,12 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSy
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystem) Validate() error {
-	return dara.Validate(s)
+	if s.Parts != nil {
+		if err := s.Parts.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemParts struct {
@@ -1331,32 +1103,22 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSy
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemParts) Validate() error {
-	return dara.Validate(s)
+	if s.Part != nil {
+		for _, item := range s.Part {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemPartsPart struct {
-	// Specifies whether block replication is enabled for the system disk partition. Valid values:
-	//
-	// 	- true: Block replication is enabled for the system disk partition.
-	//
-	// 	- false: Block replication is disabled for the system disk partition.
-	//
-	// example:
-	//
-	// true
-	Block *bool `json:"Block,omitempty" xml:"Block,omitempty"`
-	// The path of the system disk partition.
-	//
-	// example:
-	//
-	// /boot
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The size of the system disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 21474836480
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	Block     *bool   `json:"Block,omitempty" xml:"Block,omitempty"`
+	Path      *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSystemPartsPart) String() string {
@@ -1398,6 +1160,107 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobDisksSy
 	return dara.Validate(s)
 }
 
+type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances struct {
+	LaunchCheckInstance []*DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance `json:"LaunchCheckInstance,omitempty" xml:"LaunchCheckInstance,omitempty" type:"Repeated"`
+}
+
+func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances) GetLaunchCheckInstance() []*DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance {
+	return s.LaunchCheckInstance
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances) SetLaunchCheckInstance(v []*DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances {
+	s.LaunchCheckInstance = v
+	return s
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstances) Validate() error {
+	if s.LaunchCheckInstance != nil {
+		for _, item := range s.LaunchCheckInstance {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance struct {
+	// example:
+	//
+	// i-xxxxxx14hsjdf
+	CheckInstanceId *string `json:"CheckInstanceId,omitempty" xml:"CheckInstanceId,omitempty"`
+	// example:
+	//
+	// Running
+	CheckStatus *string `json:"CheckStatus,omitempty" xml:"CheckStatus,omitempty"`
+	// example:
+	//
+	// 2026-09-01T00:00:01Z
+	CheckTime *string `json:"CheckTime,omitempty" xml:"CheckTime,omitempty"`
+	// example:
+	//
+	// {"error_code":"InternalError"}
+	ErrorInfo *string `json:"ErrorInfo,omitempty" xml:"ErrorInfo,omitempty"`
+}
+
+func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) GetCheckInstanceId() *string {
+	return s.CheckInstanceId
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) GetCheckStatus() *string {
+	return s.CheckStatus
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) GetCheckTime() *string {
+	return s.CheckTime
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) GetErrorInfo() *string {
+	return s.ErrorInfo
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) SetCheckInstanceId(v string) *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance {
+	s.CheckInstanceId = &v
+	return s
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) SetCheckStatus(v string) *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance {
+	s.CheckStatus = &v
+	return s
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) SetCheckTime(v string) *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance {
+	s.CheckTime = &v
+	return s
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) SetErrorInfo(v string) *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance {
+	s.ErrorInfo = &v
+	return s
+}
+
+func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobLaunchCheckInstancesLaunchCheckInstance) Validate() error {
+	return dara.Validate(s)
+}
+
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRuns struct {
 	ReplicationJobRun []*DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRunsReplicationJobRun `json:"ReplicationJobRun,omitempty" xml:"ReplicationJobRun,omitempty" type:"Repeated"`
 }
@@ -1420,42 +1283,23 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplica
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRuns) Validate() error {
-	return dara.Validate(s)
+	if s.ReplicationJobRun != nil {
+		for _, item := range s.ReplicationJobRun {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRunsReplicationJobRun struct {
-	// The time when the migration job ended. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-	//
-	// >  The time displayed in the SMC console is in the format of UTC+8.
-	//
-	// example:
-	//
-	// 2019-10-04T13:35:00Z
-	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the destination image.
-	//
-	// example:
-	//
-	// m-o6w3gy99qf89rkga****
-	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The time when the migration job was started. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-	//
-	// >  The time displayed in the SMC console is in the format of UTC+8.
-	//
-	// example:
-	//
-	// 2019-10-01T13:35:00Z
+	EndTime   *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	ImageId   *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The method used to run the migration job. Valid values:
-	//
-	// 	- Manual: The migration job was manually started.
-	//
-	// 	- Schedule: The migration job was started at a scheduled time or at a specific interval.
-	//
-	// example:
-	//
-	// Schedule
-	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	Type      *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobReplicationJobRunsReplicationJobRun) String() string {
@@ -1528,28 +1372,22 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemD
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskParts) Validate() error {
-	return dara.Validate(s)
+	if s.SystemDiskPart != nil {
+		for _, item := range s.SystemDiskPart {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskPartsSystemDiskPart struct {
-	// Indicates whether block replication is enabled for the system disk partition.
-	//
-	// example:
-	//
-	// true
-	Block *bool `json:"Block,omitempty" xml:"Block,omitempty"`
-	// The device ID of the system disk partition.
-	//
-	// example:
-	//
-	// 0_1
-	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The size of the system disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 254803968
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	Block     *bool   `json:"Block,omitempty" xml:"Block,omitempty"`
+	Device    *string `json:"Device,omitempty" xml:"Device,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 }
 
 func (s DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobSystemDiskPartsSystemDiskPart) String() string {
@@ -1613,25 +1451,20 @@ func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTags) S
 }
 
 func (s *DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTags) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsResponseBodyReplicationJobsReplicationJobTagsTag struct {
-	// The key of the tag N that is added to the SMC resource. Valid values of N: 1 to 20.
-	//
-	// The tag key can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.[](http://https://。)
-	//
-	// example:
-	//
-	// TestKey
-	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N that is added to the SMC resource. Valid values of N: 1 to 20.
-	//
-	// The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.[](http://https://。)
-	//
-	// example:
-	//
-	// TestValue
+	Key   *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

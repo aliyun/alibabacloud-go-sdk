@@ -16,7 +16,7 @@ type iCreateReplicationJobResponseBody interface {
 }
 
 type CreateReplicationJobResponseBody struct {
-	// The ID of the migration job.
+	// The ID of the migration task.
 	//
 	// example:
 	//

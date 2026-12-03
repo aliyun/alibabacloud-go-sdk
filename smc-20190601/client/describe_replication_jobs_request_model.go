@@ -40,50 +40,50 @@ type iDescribeReplicationJobsRequest interface {
 }
 
 type DescribeReplicationJobsRequest struct {
-	// The business status of the migration job. Valid values:
+	// The business status of the migration task. Valid values:
 	//
-	// 	- Preparing: The migration is being prepared.
+	// - Preparing: Preparing.
 	//
-	// 	- Syncing: Data is being synchronized.
+	// - Syncing: Synchronizing.
 	//
-	// 	- Processing: The migration is in progress.
+	// - Processing: Processing.
 	//
-	// 	- Cleaning: Intermediate resources are being released.
+	// - Cleaning: Cleaning.
 	//
 	// example:
 	//
 	// Preparing
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The IDs of the destination Elastic Compute Service (ECS) instances.
+	// The instance IDs.
 	InstanceId []*string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Repeated"`
-	// The IDs of the migration jobs. You can specify a maximum of 50 IDs.
+	// The IDs of the migration tasks. Maximum value of N: 50.
 	//
 	// example:
 	//
-	// j-bp19vlwm0tyigbmj****
+	// ["j-bp19vlwm0tyigbmj****"]
 	JobId []*string `json:"JobId,omitempty" xml:"JobId,omitempty" type:"Repeated"`
-	// The type of the migration job. Valid values:
+	// The type of the migration task. Valid values:
 	//
-	// 	- 0: server migration.
+	// - 0: Server migration.
 	//
-	// 	- 1: operating system migration.
+	// - 1: Operating system migration.
 	//
-	// 	- 2: cross-zone migration.
+	// - 2: Cross-zone migration.
 	//
-	// 	- 3: agentless migration for a VMware VM.
+	// - 3: VMware agentless migration.
 	//
 	// example:
 	//
 	// 0
 	JobType *int32 `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The name of the migration job.
+	// The name of the migration task.
 	//
 	// example:
 	//
 	// testMigrationTaskName
 	Name    *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Minimum value: 1.
+	// The page number of the migration task list in the returned result. Pages start from 1.
 	//
 	// Default value: 1.
 	//
@@ -91,7 +91,7 @@ type DescribeReplicationJobsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 50.
+	// The paging settings for the number of entries per page in a paged query. Maximum value: 50.
 	//
 	// Default value: 10.
 	//
@@ -99,9 +99,9 @@ type DescribeReplicationJobsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the Alibaba Cloud region to which you want to migrate the source server.
+	// The ID of the destination Alibaba Cloud region to which the migration source is migrated.
 	//
-	// For example, if you want to migrate a source server to the China (Hangzhou) region, set this parameter to `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest regions.
+	// For example, if you want to migrate a source server to the China (Hangzhou) region, set RegionId to `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// example:
 	//
@@ -114,35 +114,35 @@ type DescribeReplicationJobsRequest struct {
 	// rg-acfmw3ty5y7****
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The IDs of the source servers. You can specify a maximum of 50 IDs.
+	// The IDs of the migration sources. Maximum value of N: 50.
 	//
 	// example:
 	//
-	// s-bp1e2fsl57knvuug****
+	// ["s-bp1e2fsl57knvuug****"]
 	SourceId []*string `json:"SourceId,omitempty" xml:"SourceId,omitempty" type:"Repeated"`
-	// The status of the migration job. Valid values:
+	// The main status of the migration task. Valid values:
 	//
-	// 	- Ready: The migration job is not started.
+	// - Ready: Not started.
 	//
-	// 	- Running: The migration job is running.
+	// - Running: Running.
 	//
-	// 	- Stopped: The migration job is paused.
+	// - Stopped: Paused.
 	//
-	// 	- InError: An error occurs in the migration job.
+	// - InError: Error.
 	//
-	// 	- Finished: The migration job is complete.
+	// - Finished: Completed.
 	//
-	// 	- Waiting: The migration job is waiting to run.
+	// - Waiting: Waiting.
 	//
-	// 	- Expired: The migration job has expired.
+	// - Expired: Expired.
 	//
-	// 	- Deleting: The migration job is being deleted.
+	// - Deleting: Deleting.
 	//
 	// example:
 	//
 	// Ready
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The information about tags that are attached to the SMC resource.
+	// The tags that are added to Server Migration Center (SMC) resources.
 	Tag []*DescribeReplicationJobsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -281,21 +281,30 @@ func (s *DescribeReplicationJobsRequest) SetTag(v []*DescribeReplicationJobsRequ
 }
 
 func (s *DescribeReplicationJobsRequest) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeReplicationJobsRequestTag struct {
-	// The key of the tag N that is added to the SMC resource. Valid values of N: 1 to 20.
+	// The key of the tag that is added to an SMC resource. Valid values of N: 1 to 20.
 	//
-	// The tag key can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.
+	// The tag key can be an empty string. The tag key can be up to 64 characters in length and cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N that is added to the SMC resource. Valid values of N: 1 to 20.
+	// The value of the tag that is added to an SMC resource. Valid values of N: 1 to 20.
 	//
-	// The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.[](http://https://。)
+	// The tag value can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.
 	//
 	// example:
 	//

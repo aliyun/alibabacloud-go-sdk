@@ -22,11 +22,11 @@ type CreateWorkgroupResponseBody struct {
 	//
 	// C8B26B44-0189-443E-9816-D951F59623A9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the workgroup.
+	// The workgroup ID.
 	//
 	// example:
 	//
-	// w-***
+	// w-bp10geepnj916e3d****
 	WorkgroupId *string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
 }
 

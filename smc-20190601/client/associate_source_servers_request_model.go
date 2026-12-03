@@ -22,17 +22,17 @@ type iAssociateSourceServersRequest interface {
 type AssociateSourceServersRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The ID of the migration source. A workgroup can be associated with a maximum of 50 migration sources.
+	// The migration source ID. A workgroup can be associated with up to 50 migration sources.
 	//
 	// This parameter is required.
 	SourceId []*string `json:"SourceId,omitempty" xml:"SourceId,omitempty" type:"Repeated"`
-	// The ID of the workgroup.
+	// The workgroup ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// w-***
+	// w-bp10geepnj916e3d****
 	WorkgroupId *string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
 }
 

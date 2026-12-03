@@ -31,6 +31,8 @@ type iModifyReplicationJobAttributeRequest interface {
 	GetInstanceType() *string
 	SetJobId(v string) *ModifyReplicationJobAttributeRequest
 	GetJobId() *string
+	SetLaunchParameters(v string) *ModifyReplicationJobAttributeRequest
+	GetLaunchParameters() *string
 	SetLaunchTemplateId(v string) *ModifyReplicationJobAttributeRequest
 	GetLaunchTemplateId() *string
 	SetLaunchTemplateVersion(v string) *ModifyReplicationJobAttributeRequest
@@ -64,81 +66,77 @@ type iModifyReplicationJobAttributeRequest interface {
 }
 
 type ModifyReplicationJobAttributeRequest struct {
-	// The namespace of the destination Docker container image. For more information about Docker container images, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+	// The Docker namespace. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
 	//
 	// example:
 	//
 	// testNamespace
 	ContainerNamespace *string `json:"ContainerNamespace,omitempty" xml:"ContainerNamespace,omitempty"`
-	// The repository that stores the destination Docker container image. For more information about Docker container images, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+	// The Docker image repository. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
 	//
 	// example:
 	//
 	// testRepository
 	ContainerRepository *string `json:"ContainerRepository,omitempty" xml:"ContainerRepository,omitempty"`
-	// The tag of the destination Docker container image. For more information about Docker container images, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+	// The Docker image tag. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
 	//
 	// example:
 	//
 	// CentOS:v1
 	ContainerTag *string `json:"ContainerTag,omitempty" xml:"ContainerTag,omitempty"`
-	// The information about the data disk.
+	// The list of data cloud disks.
 	DataDisk []*ModifyReplicationJobAttributeRequestDataDisk `json:"DataDisk,omitempty" xml:"DataDisk,omitempty" type:"Repeated"`
-	// The description of the migration job.
-	//
-	// The description must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
+	// The description of the migration task. The description must be 2 to 128 characters in length and start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
 	// This_is_my_migration_task
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The interval at which an incremental migration job runs. Unit: hour. Valid values: 1 to 168.
+	// The interval at which the incremental migration task runs. Unit: hours. Valid values: 1 to 168.
 	//
-	// This parameter is required if you set the `RunOnce` parameter to false.
+	// This parameter is required when the `RunOnce` parameter is set to false.
 	//
 	// example:
 	//
 	// 10
 	Frequency *int32 `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
-	// The name of the destination image. The name must meet the following requirements:
+	// The name of the destination image delivered by the migration task. The name of the destination image must meet the following requirements:
 	//
-	// 	- The name must be unique within an Alibaba Cloud region.
+	// - The image name must be unique within the same Alibaba Cloud region.
 	//
-	// 	- The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
+	// - It must be 2 to 128 characters in length, must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain digits, half-width colons (:), underscores (_), and hyphens (-).
 	//
-	// >  If an image whose name is the same as that of the destination image already exists in the current region when the migration job is in progress, the system adds the migration job ID to the end of the image name by default. Example: ImageName-JobId.
+	// > If an image with the same name already exists in the current region when the migration task is running, the system automatically appends the migration task ID (JobId) to the image name as a suffix, such as ImageName-JobId.
 	//
 	// example:
 	//
 	// testAliCloudImageName
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The destination instance ID.
+	// The target instance ID.
 	//
 	// example:
 	//
 	// i-bp1f1dvfto1sigz5****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the Resource Access Management (RAM) role that is attached to the intermediate instance.
+	// The name of the RAM role for the instance.
 	//
 	// example:
 	//
 	// SMCAdmin
 	InstanceRamRole *string `json:"InstanceRamRole,omitempty" xml:"InstanceRamRole,omitempty"`
-	// The type of the intermediate instance.
+	// The instance type of the intermediate instance.
 	//
-	// You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the ECS instance types.
+	// You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the instance types provided by Elastic Compute Service (ECS) servers.
 	//
-	// 	- If you specify this parameter, SMC creates an intermediate instance of the specified instance type. If the specified instance type is unavailable, you cannot create the migration job.
+	// - If you specify this parameter, the system uses this instance type to create the intermediate instance. If the inventory of this instance type is insufficient, the migration task fails to be created.
 	//
-	// 	- If you do not specify this parameter, SMC selects an available instance type in a specific order to create an intermediate instance. For more information,
-	//
-	// see the "How does SMC create an intermediate instance?" section of the "FAQ" topic.
+	// - If you do not specify this parameter, the system by default selects an instance type in a specific order to create the intermediate instance. For more information, see [SMC FAQ: What are the instance types of intermediate instances?](https://help.aliyun.com/document_detail/121707.html).
 	//
 	// example:
 	//
 	// ecs.c5.large
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The migration job ID.
+	// The ID of the migration task.
 	//
 	// This parameter is required.
 	//
@@ -146,31 +144,37 @@ type ModifyReplicationJobAttributeRequest struct {
 	//
 	// j-bp19vlwm0tyigbmj****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The launch template ID.
+	// The LaunchParameters parameter takes effect only when TargetType is set to NewInstance.
+	//
+	// example:
+	//
+	// {     "regionId": "cn-hangzhou",     "zoneId": "cn-hangzhou-i",     "instanceType": "ecs.c5.large",     "diskCategory": "cloud_essd",     "diskPerformanceLevel": "PL0",     "diskEncrypted": true,     "vpcId": "vpc-xxx",     "vSwitchId": "vsw-xxx",     "securityGroupId": "sg-xxx",     "internetMaxBandwidthOut": 10,     "ipStrategy":"auto",     "autoStart": true }
+	LaunchParameters *string `json:"LaunchParameters,omitempty" xml:"LaunchParameters,omitempty"`
+	// The ID of the instance launch template.
 	//
 	// example:
 	//
 	// lt-bp16jovvln1cgaaq****
 	LaunchTemplateId *string `json:"LaunchTemplateId,omitempty" xml:"LaunchTemplateId,omitempty"`
-	// The version number of the launch template.
+	// The version of the instance launch template.
 	//
 	// example:
 	//
 	// Latest
 	LaunchTemplateVersion *string `json:"LaunchTemplateVersion,omitempty" xml:"LaunchTemplateVersion,omitempty"`
-	// The maximum number of images that are retained for an incremental migration job. Valid values: 1 to 10.
+	// The maximum number of images retained by default for the incremental migration task. Valid values: 1 to 10.
 	//
-	// This parameter is required if you set the `RunOnce` parameter to false.
+	// This parameter is required when the `RunOnce` parameter is set to false.
 	//
 	// example:
 	//
 	// 5
 	MaxNumberOfImageToKeep *int32 `json:"MaxNumberOfImageToKeep,omitempty" xml:"MaxNumberOfImageToKeep,omitempty"`
-	// The name of the migration job. The name must meet the following requirements:
+	// The name of the migration task. The name must meet the following requirements:
 	//
-	// 	- The name must be unique.
+	// - The task name must be unique.
 	//
-	// 	- The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
+	// - The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -178,93 +182,91 @@ type ModifyReplicationJobAttributeRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The network mode for data transmission. Valid values:
 	//
-	// 	- 0: Data is transmitted over the Internet. Make sure that the source server can access the Internet.
+	// - 0: Internet transmission mode. This mode requires that your source server can access the Internet. Migration data is transmitted over the Internet.
 	//
-	// 	- 2: Data is transmitted over a virtual private cloud (VPC). If you set this parameter to 2, you must specify the VSwitchId parameter. You can leave the VpcId parameter empty, the VPC ID can be queried by calling an operation.
+	// - 2: Internal network transmission mode. If you select this mode, you must specify the VSwitchId parameter. The VpcId parameter is optional because the service can query it internally through an API operation.
 	//
 	// example:
 	//
 	// 0
 	NetMode *int32 `json:"NetMode,omitempty" xml:"NetMode,omitempty"`
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The parameters of the replication driver. The parameters are fixed key-value pairs of the JSON format. The value can be up to 2,048 characters in length.
+	// The parameter information of the replication driver. The parameter information is a JSON-formatted key-value pair with fixed keys. Maximum length: 2,048 characters.
 	//
-	// A replication driver is a tool that is used to replicate the data of a source server to an intermediate instance. The parameters vary based on the replication driver type. If you use a Server Migration Tool (SMT) driver, you can set the following parameters:
+	// A replication driver is a tool used to replicate data from the source server to the intermediate instance. Different replication drivers may support different parameters. The SMT replication driver currently supports the following parameters:
 	//
-	// 	- bandwidth_limit: the maximum bandwidth for data transmission.
+	// - bandwidth_limit: the bandwidth limit for transmission speed.
 	//
-	// 	- compress_level: the compression ratio of data to be transmitted.
+	// - compress_level: the compression ratio for transmission.
 	//
-	// 	- checksum: specifies whether to enable checksum verification
+	// - checksum: specifies whether to enable checksum verification.
 	//
-	// For more information about the replication driver, see the response parameter `SourceServers.ReplicationDriver` of the [DescribeSourceServers](https://help.aliyun.com/document_detail/2402126.html) operation.
+	// For the values of the replication driver, see the `SourceServers.ReplicationDriver` response parameter in [DescribeSourceServers](https://help.aliyun.com/document_detail/2402126.html).
 	//
 	// example:
 	//
 	// {"bandwidth_limit":0,"compress_level":1,"checksum":true}
 	ReplicationParameters *string `json:"ReplicationParameters,omitempty" xml:"ReplicationParameters,omitempty"`
 	ResourceOwnerAccount  *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The time when the migration job is executed. SMC starts the migration job at the specified time.
+	// The scheduled start time of the migration task. SMC automatically starts the migration task at the specified time.
 	//
-	// Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).
+	// The time must follow the ISO 8601 standard and use UTC. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).
 	//
-	// >  If ScheduledStartTime is left empty, SMC does not automatically start the migration job. In this case, you must call the [StartReplicationJob](https://help.aliyun.com/document_detail/121823.html) operation to start the migration job.
+	// > If the start time is left empty, SMC does not automatically start the migration task. You must call the [StartReplicationJob](https://help.aliyun.com/document_detail/121823.html) operation to start the task.
 	//
 	// example:
 	//
 	// 2019-06-04T13:35:00Z
 	ScheduledStartTime *string `json:"ScheduledStartTime,omitempty" xml:"ScheduledStartTime,omitempty"`
-	// The partition information of the system disk.
+	// The partition list of the system cloud disk.
 	SystemDiskPart []*ModifyReplicationJobAttributeRequestSystemDiskPart `json:"SystemDiskPart,omitempty" xml:"SystemDiskPart,omitempty" type:"Repeated"`
-	// The system disk size of the destination ECS instance. Unit: GiB. Valid values: 20 to 500.
+	// The size of the system cloud disk on the target ECS instance. Unit: GiB. Valid values: 20 to 500.
 	//
-	// >  The size of a destination data disk must be greater than the size of data in the source data disk. For example, if the source data disk has 500 GiB of storage space and 100 GiB of data, you must set this parameter to a value greater than 100.
+	// > The value of this parameter must be greater than the actual used space of the system cloud disk on the source server. For example, if the source system cloud disk is 500 GiB in size and 100 GiB is actually used, the value of this parameter must be greater than 100 GiB.
 	//
 	// example:
 	//
 	// 50
 	SystemDiskSize *int32 `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
-	// The type of destination to which the source server is migrated. You can modify the value only before the migration job starts. Valid values:
+	// The target type for migration delivery. This parameter can only be modified before the migration task is started. Valid values:
 	//
-	// 	- Image: After the migration job is complete, Server Migration Center (SMC) generates a destination Elastic Compute Service (ECS) image for the source server. You can use the image to create an ECS instance.
+	// - Image: After the migration succeeds, Server Migration Center (SMC) generates an Alibaba Cloud image for your source server. You can use this image to create an ECS instance to complete the migration to Alibaba Cloud.
 	//
-	// 	- ContainerImage: After the migration job is complete, SMC generates a container image for the source server. You can use the container image in Container Registry.
+	// - ContainerImage: After the migration succeeds, SMC generates a container image for your source server. You can use this image in Container Registry.
 	//
-	// 	- TargetInstance: After the migration job is complete, SMC migrates the source server to the destination instance. If you set this parameter to TargetInstance, you must set the `InstanceId` parameter.
+	// - TargetInstance: After the migration succeeds, SMC migrates your migration source directly to the target instance. When you set this parameter to TargetInstance, you must also specify the `InstanceId` parameter.
 	//
-	// >
+	// > - The value of this parameter is not case-sensitive.
 	//
-	// 	- The value of this parameter is not case-sensitive.
-	//
-	// 	- SMC does not allow you to migrate Windows servers or servers that run operating systems on the ARM architecture to Container Registry.
+	// - Windows and ARM-based operating systems do not support migration to container images.
 	//
 	// example:
 	//
 	// Image
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The ID of the vSwitch in the VPC.
+	// The ID of the vSwitch in the specified VPC.
 	//
 	// example:
 	//
 	// vsw-bp1ddbrxdlrcbim46****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The time when the migration job expires. You can schedule the migration job to expire 7 to 90 days after the job is created.
+	// The expiration time of the migration task. Valid values: 7 days to 90 days after the migration task is created.
 	//
-	// 	- This parameter can be modified only if the migration job is in the Ready, Running, Stopped, InError, or Waiting state.
+	// - The expiration time can only be modified when the migration task is in the Ready, Running, Stopped, InError, or Waiting state.
 	//
-	// 	- Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).
+	// - The expiration time must follow the ISO 8601 standard and use UTC. The format is `YYYY-MM-DDThh:mm:ssZ`. For example, 2018-01-01T12:00:00Z indicates 20:00:00 on January 1, 2018 (UTC+8).
 	//
-	// 	- If you do not specify this parameter, the migration job does not expire.
+	// - If the expiration time is left empty, the task is valid indefinitely.
 	//
-	// 	- After a migration job expires, the job state changes to Expired. SMC retains the migration job for seven days after the job expires. After the job is retained for seven days, SMC deletes the migration job.
+	// - After the task expires, it is marked as expired and retained for 7 days. The system automatically cleans it up after 7 days.
 	//
-	// By default, a migration job is valid for 30 days after it is created.
+	// Default value: 30 days after the migration task is created, which means the default validity period of the migration task is 30 days after creation.
 	//
 	// example:
 	//
 	// 2019-06-04T13:35:00Z
 	ValidTime *string `json:"ValidTime,omitempty" xml:"ValidTime,omitempty"`
-	// The ID of the VPC for which an Express Connect circuit or VPN gateway is configured.
+	// The ID of the VPC that is configured with Express Connect or a VPN gateway.
 	//
 	// example:
 	//
@@ -322,6 +324,10 @@ func (s *ModifyReplicationJobAttributeRequest) GetInstanceType() *string {
 
 func (s *ModifyReplicationJobAttributeRequest) GetJobId() *string {
 	return s.JobId
+}
+
+func (s *ModifyReplicationJobAttributeRequest) GetLaunchParameters() *string {
+	return s.LaunchParameters
 }
 
 func (s *ModifyReplicationJobAttributeRequest) GetLaunchTemplateId() *string {
@@ -439,6 +445,11 @@ func (s *ModifyReplicationJobAttributeRequest) SetJobId(v string) *ModifyReplica
 	return s
 }
 
+func (s *ModifyReplicationJobAttributeRequest) SetLaunchParameters(v string) *ModifyReplicationJobAttributeRequest {
+	s.LaunchParameters = &v
+	return s
+}
+
 func (s *ModifyReplicationJobAttributeRequest) SetLaunchTemplateId(v string) *ModifyReplicationJobAttributeRequest {
 	s.LaunchTemplateId = &v
 	return s
@@ -515,25 +526,43 @@ func (s *ModifyReplicationJobAttributeRequest) SetVpcId(v string) *ModifyReplica
 }
 
 func (s *ModifyReplicationJobAttributeRequest) Validate() error {
-	return dara.Validate(s)
+	if s.DataDisk != nil {
+		for _, item := range s.DataDisk {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.SystemDiskPart != nil {
+		for _, item := range s.SystemDiskPart {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type ModifyReplicationJobAttributeRequestDataDisk struct {
-	// The index of data disk N on the destination ECS instance. Valid values of N: 1 to 16.
+	// The index of the data cloud disk on the target ECS instance. Valid values: 1 to 16.
 	//
-	// Data disks on a destination ECS instance are arranged in a sequential order that starts from 1.
+	// The initial value is 1.
 	//
-	// >  You can create a destination data disk only for a source server that has data disks.
+	// > You can only create target data cloud disks for data cloud disks that exist on the source server.
 	//
 	// example:
 	//
 	// 1
 	Index *int32 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The information about partitions.
+	// The partition list.
 	Part []*ModifyReplicationJobAttributeRequestDataDiskPart `json:"Part,omitempty" xml:"Part,omitempty" type:"Repeated"`
-	// The size of the data disk on the destination ECS instance. Unit: GiB. Valid values: 20 to 32768.
+	// The size of the data cloud disk on the target ECS instance. Unit: GiB. Valid values: 20 to 32768.
 	//
-	// >  The size of a destination data disk must be greater than the size of data in the source data disk. For example, if the source data disk has 500 GiB of storage space and 100 GiB of data, you must set this parameter to a value greater than 100.
+	// > The value of this parameter must be greater than the actual used space of the data cloud disk on the source server. For example, if the source data cloud disk is 500 GiB in size and 100 GiB is actually used, the value of this parameter must be greater than 100 GiB.
 	//
 	// example:
 	//
@@ -577,31 +606,40 @@ func (s *ModifyReplicationJobAttributeRequestDataDisk) SetSize(v int32) *ModifyR
 }
 
 func (s *ModifyReplicationJobAttributeRequestDataDisk) Validate() error {
-	return dara.Validate(s)
+	if s.Part != nil {
+		for _, item := range s.Part {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type ModifyReplicationJobAttributeRequestDataDiskPart struct {
-	// Specifies whether to enable block replication for partition N in the destination data disk. Valid values:
+	// Specifies whether to enable block replication for partition N on target data cloud disk N. Valid values:
 	//
-	// 	- true
+	// - true
 	//
-	// 	- false
+	// - false
 	//
 	// example:
 	//
 	// true
 	Block *bool `json:"Block,omitempty" xml:"Block,omitempty"`
-	// The ID of partition N in the destination data disk.
+	// The device identifier of partition N on target data cloud disk N.
 	//
-	// >  The partitions in the destination data disk are arranged in the same sequential order as those in the source data disk.
+	// > For the actual value of N, refer to the partition device identifier of the migration source.
 	//
 	// example:
 	//
 	// 0_1
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The size of partition N in the destination data disk. Unit: bytes. The default value is equal to the corresponding size of the partition in the source data disk.
+	// The size of partition N on target data cloud disk N. Unit: bytes. Default value: the size of the corresponding partition on the source data cloud disk.
 	//
-	// >  The total size of all partitions in the destination data disk cannot exceed the size of the destination data disk.
+	// > The size of a partition cannot exceed the size of the data cloud disk, and the total size of all partitions on the same data cloud disk cannot exceed the size of the data cloud disk.
 	//
 	// example:
 	//
@@ -649,27 +687,27 @@ func (s *ModifyReplicationJobAttributeRequestDataDiskPart) Validate() error {
 }
 
 type ModifyReplicationJobAttributeRequestSystemDiskPart struct {
-	// Specifies whether to enable block replication for partition N in the destination system disk. Valid values:
+	// Specifies whether to enable block replication for partition N on the target system cloud disk. Valid values:
 	//
-	// 	- true
+	// - true
 	//
-	// 	- false
+	// - false
 	//
 	// example:
 	//
 	// true
 	Block *bool `json:"Block,omitempty" xml:"Block,omitempty"`
-	// The ID of partition N in the destination system disk.
+	// The device identifier of partition N on the target system cloud disk.
 	//
-	// >  The partitions in the destination system disk are arranged in the same sequential order as those in the source system disk.
+	// > For the actual value of N, refer to the partition device identifier of the migration source.
 	//
 	// example:
 	//
 	// 0_1
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The size of partition N in the destination system disk. Unit: bytes. The default value is equal to the partition size of the source system disk.
+	// The size of partition N on the target system cloud disk. Unit: bytes. Default value: the size of the corresponding partition on the source system cloud disk.
 	//
-	// >  The total size of all partitions in the destination system disk cannot exceed the size of the destination system disk.
+	// > The size of a partition cannot exceed the size of the system cloud disk, and the total size of all partitions on the system cloud disk cannot exceed the size of the system cloud disk.
 	//
 	// example:
 	//

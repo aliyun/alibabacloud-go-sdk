@@ -22,17 +22,17 @@ type iDisassociateSourceServersRequest interface {
 type DisassociateSourceServersRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The IDs of migration sources that you want to disassociate from the workgroup. You can specify up to 50 migration sources.
+	// The IDs of the migration sources to be dissociated from the workgroup. You can specify up to 50 IDs.
 	//
 	// This parameter is required.
 	SourceId []*string `json:"SourceId,omitempty" xml:"SourceId,omitempty" type:"Repeated"`
-	// The ID of the workgroup.
+	// The workgroup ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// w-***
+	// w-bp10geepnj916e3d****
 	WorkgroupId *string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
 }
 

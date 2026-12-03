@@ -22,7 +22,7 @@ type iListAccessTokensRequest interface {
 }
 
 type ListAccessTokensRequest struct {
-	// The information about activation codes.
+	// The collection of activation code information.
 	AccessTokenId []*string `json:"AccessTokenId,omitempty" xml:"AccessTokenId,omitempty" type:"Repeated"`
 	// The name of the activation code.
 	//
@@ -34,11 +34,11 @@ type ListAccessTokensRequest struct {
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	// The status of the activation code. Valid values:
 	//
-	// 	- activated
+	// - activated: Activated.
 	//
-	// 	- unactivated
+	// - unactivated: Unactivated.
 	//
-	// 	- expired
+	// - expired: Expired.
 	//
 	// example:
 	//

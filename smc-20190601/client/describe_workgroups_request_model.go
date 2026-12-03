@@ -28,43 +28,43 @@ type iDescribeWorkgroupsRequest interface {
 }
 
 type DescribeWorkgroupsRequest struct {
-	// The name of the workgroup.
+	// The workgroup name.
 	//
 	// example:
 	//
 	// test
 	Name    *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Minimum value: 1. Default value: 1.
+	// The page number of the workgroup list. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 50. Default value: 10.
+	// The number of entries per page for a paged query. Maximum value: 50. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The state of the workgroup. Valid values:
+	// The status of the workgroup. Valid values:
 	//
-	// 	- NotStarted
+	// - NotStarted: not started
 	//
-	// 	- InProgress
+	// - InProgress: in progress
 	//
-	// 	- Cutover
+	// - Cutover: in cutover
 	//
-	// 	- Completed
+	// - Completed: completed
 	//
 	// example:
 	//
 	// InProgress
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags of the reserved instance. You can specify up to 20 tags. If you specify multiple tags, the tag keys cannot be duplicated.
+	// The tag array. Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.
 	Tag []*DescribeWorkgroupsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The workgroup IDs. You can specify up to 50 workgroup IDs.
+	// The list of workgroup IDs. You can specify up to 50 workgroup IDs.
 	WorkgroupId []*string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty" type:"Repeated"`
 }
 
@@ -149,17 +149,26 @@ func (s *DescribeWorkgroupsRequest) SetWorkgroupId(v []*string) *DescribeWorkgro
 }
 
 func (s *DescribeWorkgroupsRequest) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeWorkgroupsRequestTag struct {
-	// The tag key of the workgroup. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key of the workgroup. The tag key can be up to 128 characters in length. If you specify this parameter, the value cannot be an empty string. The value cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the workgroup. The tag value can be up to 128 characters in length, cannot be an empty string, and cannot contain `http://` or `https://`.
+	// The tag value of the workgroup. The tag value can be up to 128 characters in length. If you specify this parameter, the value can be an empty string. The value cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

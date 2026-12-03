@@ -22,13 +22,13 @@ type iDescribeWorkgroupsResponseBody interface {
 }
 
 type DescribeWorkgroupsResponseBody struct {
-	// The page number.
+	// The page number of the workgroup list.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 50. Default value: 10.
+	// The number of entries per page for a paged query. Maximum value: 50. Default value: 10.
 	//
 	// example:
 	//
@@ -45,8 +45,7 @@ type DescribeWorkgroupsResponseBody struct {
 	// example:
 	//
 	// 1
-	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The details of the workgroup.
+	TotalCount *int32                                    `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
 	Workgroups *DescribeWorkgroupsResponseBodyWorkgroups `json:"Workgroups,omitempty" xml:"Workgroups,omitempty" type:"Struct"`
 }
 
@@ -104,7 +103,12 @@ func (s *DescribeWorkgroupsResponseBody) SetWorkgroups(v *DescribeWorkgroupsResp
 }
 
 func (s *DescribeWorkgroupsResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.Workgroups != nil {
+		if err := s.Workgroups.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeWorkgroupsResponseBodyWorkgroups struct {
@@ -129,46 +133,25 @@ func (s *DescribeWorkgroupsResponseBodyWorkgroups) SetWorkgroup(v []*DescribeWor
 }
 
 func (s *DescribeWorkgroupsResponseBodyWorkgroups) Validate() error {
-	return dara.Validate(s)
+	if s.Workgroup != nil {
+		for _, item := range s.Workgroup {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeWorkgroupsResponseBodyWorkgroupsWorkgroup struct {
-	// The description of the workgroup.
-	//
-	// example:
-	//
-	// test
-	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the workgroup.
-	//
-	// example:
-	//
-	// testWorkgroupName
-	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The state of the workgroup. Valid values:
-	//
-	// 	- NotStarted
-	//
-	// 	- InProgress
-	//
-	// 	- Cutover
-	//
-	// 	- Completed
-	//
-	// example:
-	//
-	// InProgress
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tag information of the workgroup.
-	Tags *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The alert information of the workgroup, which can contain multiple types of alerts.
-	Warnings *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarnings `json:"Warnings,omitempty" xml:"Warnings,omitempty" type:"Struct"`
-	// The ID of the workgroup.
-	//
-	// example:
-	//
-	// w-***
-	WorkgroupId *string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
+	Description *string                                                    `json:"Description,omitempty" xml:"Description,omitempty"`
+	Name        *string                                                    `json:"Name,omitempty" xml:"Name,omitempty"`
+	Status      *string                                                    `json:"Status,omitempty" xml:"Status,omitempty"`
+	Tags        *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTags     `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
+	Warnings    *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarnings `json:"Warnings,omitempty" xml:"Warnings,omitempty" type:"Struct"`
+	WorkgroupId *string                                                    `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
 }
 
 func (s DescribeWorkgroupsResponseBodyWorkgroupsWorkgroup) String() string {
@@ -234,7 +217,17 @@ func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroup) SetWorkgroupId(v str
 }
 
 func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroup) Validate() error {
-	return dara.Validate(s)
+	if s.Tags != nil {
+		if err := s.Tags.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Warnings != nil {
+		if err := s.Warnings.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTags struct {
@@ -259,21 +252,20 @@ func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTags) SetTag(v []*Desc
 }
 
 func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTags) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupTagsTag struct {
-	// The tag key of the workgroup.
-	//
-	// example:
-	//
-	// TestKey
-	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the workgroup.
-	//
-	// example:
-	//
-	// TestValue
+	Key   *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -329,24 +321,21 @@ func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarnings) SetWarning(v
 }
 
 func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarnings) Validate() error {
-	return dara.Validate(s)
+	if s.Warning != nil {
+		for _, item := range s.Warning {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarning struct {
-	// The migration sources for which alerts are generated.
-	SourceIds *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarningSourceIds `json:"SourceIds,omitempty" xml:"SourceIds,omitempty" type:"Struct"`
-	// The type of the alert. Valid values:
-	//
-	// 	- InError: A migration job failed.
-	//
-	// 	- UnRelated: No migration job is created for a migration source.
-	//
-	// 	- NotPassed: A migration job failed to pass the migration test.
-	//
-	// example:
-	//
-	// InError
-	WarningType *string `json:"WarningType,omitempty" xml:"WarningType,omitempty"`
+	SourceIds   *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarningSourceIds `json:"SourceIds,omitempty" xml:"SourceIds,omitempty" type:"Struct"`
+	WarningType *string                                                                    `json:"WarningType,omitempty" xml:"WarningType,omitempty"`
 }
 
 func (s DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarning) String() string {
@@ -376,7 +365,12 @@ func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarning) SetWa
 }
 
 func (s *DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarning) Validate() error {
-	return dara.Validate(s)
+	if s.SourceIds != nil {
+		if err := s.SourceIds.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeWorkgroupsResponseBodyWorkgroupsWorkgroupWarningsWarningSourceIds struct {

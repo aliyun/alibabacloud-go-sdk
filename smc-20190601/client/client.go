@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -10,6 +11,7 @@ import (
 type Client struct {
 	openapi.Client
 	DisableSDKError *bool
+	EnableValidate  *bool
 }
 
 func NewClient(config *openapiutil.Config) (*Client, error) {
@@ -23,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("smc")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("central")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -57,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Associates multiple migration sources with a workgroup.
+// Associates a migration source with a workgroup.
 //
 // Description:
 //
@@ -69,9 +78,11 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 //
 // @return AssociateSourceServersResponse
 func (client *Client) AssociateSourceServersWithOptions(request *AssociateSourceServersRequest, runtime *dara.RuntimeOptions) (_result *AssociateSourceServersResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {
@@ -115,7 +126,7 @@ func (client *Client) AssociateSourceServersWithOptions(request *AssociateSource
 
 // Summary:
 //
-// Associates multiple migration sources with a workgroup.
+// Associates a migration source with a workgroup.
 //
 // Description:
 //
@@ -141,7 +152,7 @@ func (client *Client) AssociateSourceServers(request *AssociateSourceServersRequ
 //
 // Description:
 //
-// If you want to import the information of migration sources by using an activation code, you can call this operation to create one.
+// If you need an activation code to import a migration source, call this operation to create one.
 //
 // @param request - CreateAccessTokenRequest
 //
@@ -149,9 +160,11 @@ func (client *Client) AssociateSourceServers(request *AssociateSourceServersRequ
 //
 // @return CreateAccessTokenResponse
 func (client *Client) CreateAccessTokenWithOptions(request *CreateAccessTokenRequest, runtime *dara.RuntimeOptions) (_result *CreateAccessTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Count) {
@@ -207,7 +220,7 @@ func (client *Client) CreateAccessTokenWithOptions(request *CreateAccessTokenReq
 //
 // Description:
 //
-// If you want to import the information of migration sources by using an activation code, you can call this operation to create one.
+// If you need an activation code to import a migration source, call this operation to create one.
 //
 // @param request - CreateAccessTokenRequest
 //
@@ -225,11 +238,11 @@ func (client *Client) CreateAccessToken(request *CreateAccessTokenRequest) (_res
 
 // Summary:
 //
-// Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.
+// Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.
 //
 // Description:
 //
-// For more information about the limits and impacts of cross-zone migration, see [Cross-zone ECS instance migration](https://help.aliyun.com/document_detail/476797.html).
+// For more information about the limits and effects of cross-zone migration, see [Cross-zone migration](https://help.aliyun.com/document_detail/476797.html).
 //
 // @param request - CreateCrossZoneMigrationJobRequest
 //
@@ -237,9 +250,11 @@ func (client *Client) CreateAccessToken(request *CreateAccessTokenRequest) (_res
 //
 // @return CreateCrossZoneMigrationJobResponse
 func (client *Client) CreateCrossZoneMigrationJobWithOptions(request *CreateCrossZoneMigrationJobRequest, runtime *dara.RuntimeOptions) (_result *CreateCrossZoneMigrationJobResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AutoPay) {
@@ -311,11 +326,11 @@ func (client *Client) CreateCrossZoneMigrationJobWithOptions(request *CreateCros
 
 // Summary:
 //
-// Server Migration Center (SMC) allows you to migrate Alibaba Cloud ECS instances across zones in the same region. You can also change the instance type (vCPU and memory) within the same instance family to meet your business requirements. You can use this API to create a cross-zone migration job.
+// Server Migration Center (SMC) lets you migrate an Alibaba Cloud Elastic Compute Service (ECS) instance to a different zone within the same region and change its instance type, including the vCPU and memory, within the same instance family. This feature helps you meet business requirements for instance migration and specification changes. Call this operation to create a cross-zone migration job.
 //
 // Description:
 //
-// For more information about the limits and impacts of cross-zone migration, see [Cross-zone ECS instance migration](https://help.aliyun.com/document_detail/476797.html).
+// For more information about the limits and effects of cross-zone migration, see [Cross-zone migration](https://help.aliyun.com/document_detail/476797.html).
 //
 // @param request - CreateCrossZoneMigrationJobRequest
 //
@@ -333,23 +348,23 @@ func (client *Client) CreateCrossZoneMigrationJob(request *CreateCrossZoneMigrat
 
 // Summary:
 //
-// Creates a migration job for a source server.
+// Creates a migration task for a migration source.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - You can create migration jobs only for source servers that are in the Available state.
+// - You can only create a migration task for a migration source that is in the Available state.
 //
-//   - Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.
+// - Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.
 //
-//   - You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.
+// - Each Alibaba Cloud account can create up to 1,000 migration tasks.
 //
-//   - If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
+// - If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
 //
-//   - If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.
+// - If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.
 //
-//   - Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.
+// - The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.
 //
 // @param request - CreateReplicationJobRequest
 //
@@ -357,9 +372,11 @@ func (client *Client) CreateCrossZoneMigrationJob(request *CreateCrossZoneMigrat
 //
 // @return CreateReplicationJobResponse
 func (client *Client) CreateReplicationJobWithOptions(request *CreateReplicationJobRequest, runtime *dara.RuntimeOptions) (_result *CreateReplicationJobResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
@@ -412,6 +429,10 @@ func (client *Client) CreateReplicationJobWithOptions(request *CreateReplication
 
 	if !dara.IsNil(request.JobType) {
 		query["JobType"] = request.JobType
+	}
+
+	if !dara.IsNil(request.LaunchParameters) {
+		query["LaunchParameters"] = request.LaunchParameters
 	}
 
 	if !dara.IsNil(request.LaunchTemplateId) {
@@ -523,23 +544,23 @@ func (client *Client) CreateReplicationJobWithOptions(request *CreateReplication
 
 // Summary:
 //
-// Creates a migration job for a source server.
+// Creates a migration task for a migration source.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - You can create migration jobs only for source servers that are in the Available state.
+// - You can only create a migration task for a migration source that is in the Available state.
 //
-//   - Each source server can be associated with only one migration job that is in the Ready, Running, Stopped, Waiting, InError, or Expired state.
+// - Each migration source can be associated with only one migration task that is not in the Finished state. Unfinished states include Ready, Running, Stopped, Waiting, InError, and Expired.
 //
-//   - You can create a maximum of 1,000 migration jobs within each Alibaba Cloud account.
+// - Each Alibaba Cloud account can create up to 1,000 migration tasks.
 //
-//   - If you migrate a source server to an image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
+// - If the migration target type is Image, you must specify the ImageName, SystemDiskSize, and DataDisk parameters.
 //
-//   - If you use a virtual private cloud (VPC) to migrate data, the VSwitchId parameter is required and the VpcId parameter is optional.
+// - If you migrate data over a VPC internal network, the VSwitchId parameter is required and the VpcId parameter is optional.
 //
-//   - Server Migration Center (SMC) allows you to migrate source servers to Docker container images. This allows you to migrate containerized applications in a cost-effective way.
+// - The migration target of a migration source can be a Docker container image, which enables low-cost migration of containerized applications.
 //
 // @param request - CreateReplicationJobRequest
 //
@@ -557,15 +578,15 @@ func (client *Client) CreateReplicationJob(request *CreateReplicationJobRequest)
 
 // Summary:
 //
-// Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.
+// Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.
 //
 // Description:
 //
-//	  You can create up to 50 workgroups within an Alibaba Cloud account.
+// - Each Alibaba Cloud account can create up to 50 workgroups.
 //
-//		- A workgroup can be associated with a maximum of 50 migration sources.
+// - A workgroup can be associated with up to 50 migration sources.
 //
-//		- A migration source can be associated with only one workgroup.
+// - A migration source can be associated with only one workgroup.
 //
 // @param request - CreateWorkgroupRequest
 //
@@ -573,9 +594,11 @@ func (client *Client) CreateReplicationJob(request *CreateReplicationJobRequest)
 //
 // @return CreateWorkgroupResponse
 func (client *Client) CreateWorkgroupWithOptions(request *CreateWorkgroupRequest, runtime *dara.RuntimeOptions) (_result *CreateWorkgroupResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
@@ -627,15 +650,15 @@ func (client *Client) CreateWorkgroupWithOptions(request *CreateWorkgroupRequest
 
 // Summary:
 //
-// Creates a workgroup. You can create a workgroup to manage the lifecycles of multiple migration tasks at a time. This is suitable for scenarios in which multiple servers are migrated.
+// Creates a workgroup to manage the lifecycle of multiple migration tasks simultaneously, which is suitable for scenarios that require batch server migration.
 //
 // Description:
 //
-//	  You can create up to 50 workgroups within an Alibaba Cloud account.
+// - Each Alibaba Cloud account can create up to 50 workgroups.
 //
-//		- A workgroup can be associated with a maximum of 50 migration sources.
+// - A workgroup can be associated with up to 50 migration sources.
 //
-//		- A migration source can be associated with only one workgroup.
+// - A migration source can be associated with only one workgroup.
 //
 // @param request - CreateWorkgroupRequest
 //
@@ -653,15 +676,15 @@ func (client *Client) CreateWorkgroup(request *CreateWorkgroupRequest) (_result 
 
 // Summary:
 //
-// Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.
+// Stops the periodic execution of a specified incremental migration job and completes the migration.
 //
 // Description:
 //
-// ## Usage notes
+// ## Description
 //
-//   - The incremental migration job must be in the Waiting state.
+// - The incremental migration job must be in the Waiting state.
 //
-//   - After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the `SyncData` parameter. If you set the SyncData parameter to `false`, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to `true`, SMC performs a full data migration and releases intermediate resources before the migration job is complete.
+// - When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is `false`, no more data is migrated. If `SyncData` is `true`, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.
 //
 // @param request - CutOverReplicationJobRequest
 //
@@ -669,9 +692,11 @@ func (client *Client) CreateWorkgroup(request *CreateWorkgroupRequest) (_result 
 //
 // @return CutOverReplicationJobResponse
 func (client *Client) CutOverReplicationJobWithOptions(request *CutOverReplicationJobRequest, runtime *dara.RuntimeOptions) (_result *CutOverReplicationJobResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.JobId) {
@@ -715,15 +740,15 @@ func (client *Client) CutOverReplicationJobWithOptions(request *CutOverReplicati
 
 // Summary:
 //
-// Stops an incremental migration job that periodically runs. After you call this operation to stop an incremental migration job, the migration job is complete.
+// Stops the periodic execution of a specified incremental migration job and completes the migration.
 //
 // Description:
 //
-// ## Usage notes
+// ## Description
 //
-//   - The incremental migration job must be in the Waiting state.
+// - The incremental migration job must be in the Waiting state.
 //
-//   - After you call this operation, the incremental migration job no longer periodically runs. In the meantime, Server Migration Center (SMC) determines whether to perform a full data migration for the last time based on the value of the `SyncData` parameter. If you set the SyncData parameter to `false`, SMC releases intermediate resources without data migration before the migration job is complete. If you set the SyncData parameter to `true`, SMC performs a full data migration and releases intermediate resources before the migration job is complete.
+// - When you call this operation, the incremental migration job stops running periodically. The SyncData parameter determines the next action. If SyncData is `false`, no more data is migrated. If `SyncData` is `true`, a final full data migration is performed. The job is then completed after the intermediate resources are automatically released.
 //
 // @param request - CutOverReplicationJobRequest
 //
@@ -745,7 +770,7 @@ func (client *Client) CutOverReplicationJob(request *CutOverReplicationJobReques
 //
 // Description:
 //
-// You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.
+// You can delete an activation code when it is no longer needed for importing migration sources or has expired.
 //
 // @param request - DeleteAccessTokenRequest
 //
@@ -753,9 +778,11 @@ func (client *Client) CutOverReplicationJob(request *CutOverReplicationJobReques
 //
 // @return DeleteAccessTokenResponse
 func (client *Client) DeleteAccessTokenWithOptions(request *DeleteAccessTokenRequest, runtime *dara.RuntimeOptions) (_result *DeleteAccessTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccessTokenId) {
@@ -799,7 +826,7 @@ func (client *Client) DeleteAccessTokenWithOptions(request *DeleteAccessTokenReq
 //
 // Description:
 //
-// You can call this operation to delete an activation code if you no longer need to import the information about migration sources by using the activation code or if the activation code has expired.
+// You can delete an activation code when it is no longer needed for importing migration sources or has expired.
 //
 // @param request - DeleteAccessTokenRequest
 //
@@ -817,15 +844,15 @@ func (client *Client) DeleteAccessToken(request *DeleteAccessTokenRequest) (_res
 
 // Summary:
 //
-// Deletes a migration job.
+// Deletes a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - Deleted migration jobs cannot be restored.
+// - Deleted migration nodes cannot be recovered.
 //
-//   - After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.
+// - After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.
 //
 // @param request - DeleteReplicationJobRequest
 //
@@ -833,9 +860,11 @@ func (client *Client) DeleteAccessToken(request *DeleteAccessTokenRequest) (_res
 //
 // @return DeleteReplicationJobResponse
 func (client *Client) DeleteReplicationJobWithOptions(request *DeleteReplicationJobRequest, runtime *dara.RuntimeOptions) (_result *DeleteReplicationJobResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.JobId) {
@@ -875,15 +904,15 @@ func (client *Client) DeleteReplicationJobWithOptions(request *DeleteReplication
 
 // Summary:
 //
-// Deletes a migration job.
+// Deletes a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - Deleted migration jobs cannot be restored.
+// - Deleted migration nodes cannot be recovered.
 //
-//   - After a migration job is deleted, associated resources, such as the intermediate instance, are automatically released.
+// - After a migration node is deleted, automatic release of created related resources, such as intermediate instances, is triggered.
 //
 // @param request - DeleteReplicationJobRequest
 //
@@ -905,11 +934,11 @@ func (client *Client) DeleteReplicationJob(request *DeleteReplicationJobRequest)
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.
+// - You cannot delete a migration source if it is associated with a migration task in the Running state.
 //
-//   - If a migration job is created for the migration source but the migration job is not in the Running state, you can set the `Force` parameter to true to delete the migration source.
+// - If a migration source is associated with a migration task in a state other than Running, you must set `Force=true` to delete the migration source.
 //
 // @param request - DeleteSourceServerRequest
 //
@@ -917,9 +946,11 @@ func (client *Client) DeleteReplicationJob(request *DeleteReplicationJobRequest)
 //
 // @return DeleteSourceServerResponse
 func (client *Client) DeleteSourceServerWithOptions(request *DeleteSourceServerRequest, runtime *dara.RuntimeOptions) (_result *DeleteSourceServerResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Force) {
@@ -967,11 +998,11 @@ func (client *Client) DeleteSourceServerWithOptions(request *DeleteSourceServerR
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - If a migration job is created for the migration source and the migration job is in the Running state, the migration source cannot be deleted.
+// - You cannot delete a migration source if it is associated with a migration task in the Running state.
 //
-//   - If a migration job is created for the migration source but the migration job is not in the Running state, you can set the `Force` parameter to true to delete the migration source.
+// - If a migration source is associated with a migration task in a state other than Running, you must set `Force=true` to delete the migration source.
 //
 // @param request - DeleteSourceServerRequest
 //
@@ -989,11 +1020,11 @@ func (client *Client) DeleteSourceServer(request *DeleteSourceServerRequest) (_r
 
 // Summary:
 //
-// Deletes a workgroup.
+// Deletes a workgroup if it is no longer needed.
 //
 // Description:
 //
-// To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see [DeleteSourceServer](https://help.aliyun.com/document_detail/2402124.html).
+// Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see [Delete a migration source](https://help.aliyun.com/document_detail/2402124.html).
 //
 // @param request - DeleteWorkgroupRequest
 //
@@ -1001,9 +1032,11 @@ func (client *Client) DeleteSourceServer(request *DeleteSourceServerRequest) (_r
 //
 // @return DeleteWorkgroupResponse
 func (client *Client) DeleteWorkgroupWithOptions(request *DeleteWorkgroupRequest, runtime *dara.RuntimeOptions) (_result *DeleteWorkgroupResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {
@@ -1043,11 +1076,11 @@ func (client *Client) DeleteWorkgroupWithOptions(request *DeleteWorkgroupRequest
 
 // Summary:
 //
-// Deletes a workgroup.
+// Deletes a workgroup if it is no longer needed.
 //
 // Description:
 //
-// To delete a workgroup, you must delete or dissociate the migration source that is associated with the workgroup. For more information, see [DeleteSourceServer](https://help.aliyun.com/document_detail/2402124.html).
+// Before deleting a workgroup, you must delete or dissociate the migration sources in the workgroup. Otherwise, the workgroup cannot be deleted. For more information, see [Delete a migration source](https://help.aliyun.com/document_detail/2402124.html).
 //
 // @param request - DeleteWorkgroupRequest
 //
@@ -1065,15 +1098,15 @@ func (client *Client) DeleteWorkgroup(request *DeleteWorkgroupRequest) (_result 
 
 // Summary:
 //
-// Queries the details of migration jobs.
+// Queries the details of one or more migration tasks.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.
+// - Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.
 //
-//   - Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+// - The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
 //
 // @param request - DescribeReplicationJobsRequest
 //
@@ -1081,9 +1114,11 @@ func (client *Client) DeleteWorkgroup(request *DeleteWorkgroupRequest) (_result 
 //
 // @return DescribeReplicationJobsResponse
 func (client *Client) DescribeReplicationJobsWithOptions(request *DescribeReplicationJobsRequest, runtime *dara.RuntimeOptions) (_result *DescribeReplicationJobsResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BusinessStatus) {
@@ -1167,15 +1202,15 @@ func (client *Client) DescribeReplicationJobsWithOptions(request *DescribeReplic
 
 // Summary:
 //
-// Queries the details of migration jobs.
+// Queries the details of one or more migration tasks.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are used as filter conditions.
+// - Request parameters act as filters and are connected by logical AND operators. If a parameter is left empty, the filter does not take effect.
 //
-//   - Server Migration Center (SMC) allows you to migrate source servers to Docker container images. You can use SMC to migrate containerized applications in a cost-effective way. For more information, see [Terms](https://help.aliyun.com/document_detail/60744.html).
+// - The migration destination of a migration source can be a Docker container image, which enables low-cost migration of containerized applications. For more information about Docker container images, see [Container Registry](https://help.aliyun.com/document_detail/60744.html).
 //
 // @param request - DescribeReplicationJobsRequest
 //
@@ -1193,13 +1228,13 @@ func (client *Client) DescribeReplicationJobs(request *DescribeReplicationJobsRe
 
 // Summary:
 //
-// Queries the information about one or more source servers.
+// Queries the details of one or more migration sources.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-// You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.
+// Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.
 //
 // @param request - DescribeSourceServersRequest
 //
@@ -1207,9 +1242,11 @@ func (client *Client) DescribeReplicationJobs(request *DescribeReplicationJobsRe
 //
 // @return DescribeSourceServersResponse
 func (client *Client) DescribeSourceServersWithOptions(request *DescribeSourceServersRequest, runtime *dara.RuntimeOptions) (_result *DescribeSourceServersResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.JobId) {
@@ -1285,13 +1322,13 @@ func (client *Client) DescribeSourceServersWithOptions(request *DescribeSourceSe
 
 // Summary:
 //
-// Queries the information about one or more source servers.
+// Queries the details of one or more migration sources.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-// You can specify multiple request parameters to filter instances. Specified parameters have logical AND relations. Only the specified parameters are used as filter conditions.
+// Request parameters act as filters and are connected by the logical AND operator. If a parameter is left empty, the filter does not take effect.
 //
 // @param request - DescribeSourceServersRequest
 //
@@ -1309,7 +1346,7 @@ func (client *Client) DescribeSourceServers(request *DescribeSourceServersReques
 
 // Summary:
 //
-// Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.
+// Queries the details of workgroups, including the workgroup names, descriptions, and alert information.
 //
 // @param request - DescribeWorkgroupsRequest
 //
@@ -1317,9 +1354,11 @@ func (client *Client) DescribeSourceServers(request *DescribeSourceServersReques
 //
 // @return DescribeWorkgroupsResponse
 func (client *Client) DescribeWorkgroupsWithOptions(request *DescribeWorkgroupsRequest, runtime *dara.RuntimeOptions) (_result *DescribeWorkgroupsResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Name) {
@@ -1379,7 +1418,7 @@ func (client *Client) DescribeWorkgroupsWithOptions(request *DescribeWorkgroupsR
 
 // Summary:
 //
-// Queries the information about workgroups. After you create a workgroup, you can query the information about the workgroup, such as the name, description, and alert information.
+// Queries the details of workgroups, including the workgroup names, descriptions, and alert information.
 //
 // @param request - DescribeWorkgroupsRequest
 //
@@ -1397,11 +1436,11 @@ func (client *Client) DescribeWorkgroups(request *DescribeWorkgroupsRequest) (_r
 
 // Summary:
 //
-// Disables an activation code.
+// You can call the DisableAccessToken operation to disable an activation code.
 //
 // Description:
 //
-// To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.
+// If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.
 //
 // @param request - DisableAccessTokenRequest
 //
@@ -1409,9 +1448,11 @@ func (client *Client) DescribeWorkgroups(request *DescribeWorkgroupsRequest) (_r
 //
 // @return DisableAccessTokenResponse
 func (client *Client) DisableAccessTokenWithOptions(request *DisableAccessTokenRequest, runtime *dara.RuntimeOptions) (_result *DisableAccessTokenResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccessTokenId) {
@@ -1451,11 +1492,11 @@ func (client *Client) DisableAccessTokenWithOptions(request *DisableAccessTokenR
 
 // Summary:
 //
-// Disables an activation code.
+// You can call the DisableAccessToken operation to disable an activation code.
 //
 // Description:
 //
-// To prevent an activation code from being leaked, you can call this operation to disable the activation code. Disabled activation codes can no longer be used to import the information about migration sources. However, migration sources whose information has been imported are not affected.
+// If you suspect that an activation code is compromised, call this operation to disable it. A disabled activation code cannot be used to register new migration sources. Existing migration sources are not affected.
 //
 // @param request - DisableAccessTokenRequest
 //
@@ -1473,7 +1514,7 @@ func (client *Client) DisableAccessToken(request *DisableAccessTokenRequest) (_r
 
 // Summary:
 //
-// Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.
+// Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.
 //
 // @param request - DisassociateSourceServersRequest
 //
@@ -1481,9 +1522,11 @@ func (client *Client) DisableAccessToken(request *DisableAccessTokenRequest) (_r
 //
 // @return DisassociateSourceServersResponse
 func (client *Client) DisassociateSourceServersWithOptions(request *DisassociateSourceServersRequest, runtime *dara.RuntimeOptions) (_result *DisassociateSourceServersResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {
@@ -1527,7 +1570,7 @@ func (client *Client) DisassociateSourceServersWithOptions(request *Disassociate
 
 // Summary:
 //
-// Disassociates migration sources from a workgroup. If you do not need to use a workgroup to migrate migration sources, you can disassociate the migration sources from the workgroup.
+// Dissociates a migration source from a workgroup if the migration source no longer requires batch migration through the workgroup or if the workgroup needs to be deleted.
 //
 // @param request - DisassociateSourceServersRequest
 //
@@ -1545,11 +1588,13 @@ func (client *Client) DisassociateSourceServers(request *DisassociateSourceServe
 
 // Summary:
 //
-// Queries activation codes and the usage details of the activation codes.
+// Queries the created activation codes and their usage.
 //
 // Description:
 //
-// You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.
+// Queries the created activation codes and their usage.
+//
+// The status of an activation code can be activated, unactivated, or expired.
 //
 // @param request - ListAccessTokensRequest
 //
@@ -1557,9 +1602,11 @@ func (client *Client) DisassociateSourceServers(request *DisassociateSourceServe
 //
 // @return ListAccessTokensResponse
 func (client *Client) ListAccessTokensWithOptions(request *ListAccessTokensRequest, runtime *dara.RuntimeOptions) (_result *ListAccessTokensResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AccessTokenId) {
@@ -1607,11 +1654,13 @@ func (client *Client) ListAccessTokensWithOptions(request *ListAccessTokensReque
 
 // Summary:
 //
-// Queries activation codes and the usage details of the activation codes.
+// Queries the created activation codes and their usage.
 //
 // Description:
 //
-// You can call this operation to query activation codes and the usage details of the activation codes. An activation code can be in the activated, unactivated, or expired state.
+// Queries the created activation codes and their usage.
+//
+// The status of an activation code can be activated, unactivated, or expired.
 //
 // @param request - ListAccessTokensRequest
 //
@@ -1629,7 +1678,7 @@ func (client *Client) ListAccessTokens(request *ListAccessTokensRequest) (_resul
 
 // Summary:
 //
-// Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.
+// Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -1637,9 +1686,11 @@ func (client *Client) ListAccessTokens(request *ListAccessTokensRequest) (_resul
 //
 // @return ListTagResourcesResponse
 func (client *Client) ListTagResourcesWithOptions(request *ListTagResourcesRequest, runtime *dara.RuntimeOptions) (_result *ListTagResourcesResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.NextToken) {
@@ -1691,7 +1742,7 @@ func (client *Client) ListTagResourcesWithOptions(request *ListTagResourcesReque
 
 // Summary:
 //
-// Queries the tags that are attached to Server Migration Center (SMC) resources. SMC resources include migration sources and migration jobs.
+// Queries the tags bound to one or more Server Migration Center (SMC) resources, including migration sources and migration tasks.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -1709,19 +1760,19 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Modifies the parameters of a migration job.
+// Modifies the attributes of a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// Before you modify the parameters of a migration job, take note of the following information:
+// Before you modify a migration task, read the following precautions:
 //
-//   - The `Name` and `Description` parameters can be modified during the lifecycle of the migration job.
+// - You can modify the `Name` and `Description` parameters throughout the lifecycle of the migration task.
 //
-//   - The `Frequency` and `MaxNumberOfImageToKeep` parameters can be modified only before the migration job is executed or when the migration job is in the `Waiting` state.
+// - You can modify the `Frequency` and `MaxNumberOfImageToKeep` parameters only before the migration task is executed or when the task is in the `Waiting` state.
 //
-//   - Other parameters can be modified only before the migration job is executed.
+// - You can modify other parameters only before the migration task is executed.
 //
 // @param request - ModifyReplicationJobAttributeRequest
 //
@@ -1729,9 +1780,11 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 //
 // @return ModifyReplicationJobAttributeResponse
 func (client *Client) ModifyReplicationJobAttributeWithOptions(request *ModifyReplicationJobAttributeRequest, runtime *dara.RuntimeOptions) (_result *ModifyReplicationJobAttributeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ContainerNamespace) {
@@ -1776,6 +1829,10 @@ func (client *Client) ModifyReplicationJobAttributeWithOptions(request *ModifyRe
 
 	if !dara.IsNil(request.JobId) {
 		query["JobId"] = request.JobId
+	}
+
+	if !dara.IsNil(request.LaunchParameters) {
+		query["LaunchParameters"] = request.LaunchParameters
 	}
 
 	if !dara.IsNil(request.LaunchTemplateId) {
@@ -1863,19 +1920,19 @@ func (client *Client) ModifyReplicationJobAttributeWithOptions(request *ModifyRe
 
 // Summary:
 //
-// Modifies the parameters of a migration job.
+// Modifies the attributes of a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// Before you modify the parameters of a migration job, take note of the following information:
+// Before you modify a migration task, read the following precautions:
 //
-//   - The `Name` and `Description` parameters can be modified during the lifecycle of the migration job.
+// - You can modify the `Name` and `Description` parameters throughout the lifecycle of the migration task.
 //
-//   - The `Frequency` and `MaxNumberOfImageToKeep` parameters can be modified only before the migration job is executed or when the migration job is in the `Waiting` state.
+// - You can modify the `Frequency` and `MaxNumberOfImageToKeep` parameters only before the migration task is executed or when the task is in the `Waiting` state.
 //
-//   - Other parameters can be modified only before the migration job is executed.
+// - You can modify other parameters only before the migration task is executed.
 //
 // @param request - ModifyReplicationJobAttributeRequest
 //
@@ -1893,13 +1950,13 @@ func (client *Client) ModifyReplicationJobAttribute(request *ModifyReplicationJo
 
 // Summary:
 //
-// Modifies the name and description of a migration source.
+// The ModifySourceServerAttribute operation modifies the name and description of a migration source.
 //
 // Description:
 //
-// ## Usage notes
+// ## Description
 //
-// You can call this operation regardless of the status of the migration source.
+// You can modify the name and description of a migration source regardless of its status.
 //
 // @param request - ModifySourceServerAttributeRequest
 //
@@ -1907,9 +1964,11 @@ func (client *Client) ModifyReplicationJobAttribute(request *ModifyReplicationJo
 //
 // @return ModifySourceServerAttributeResponse
 func (client *Client) ModifySourceServerAttributeWithOptions(request *ModifySourceServerAttributeRequest, runtime *dara.RuntimeOptions) (_result *ModifySourceServerAttributeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
@@ -1957,13 +2016,13 @@ func (client *Client) ModifySourceServerAttributeWithOptions(request *ModifySour
 
 // Summary:
 //
-// Modifies the name and description of a migration source.
+// The ModifySourceServerAttribute operation modifies the name and description of a migration source.
 //
 // Description:
 //
-// ## Usage notes
+// ## Description
 //
-// You can call this operation regardless of the status of the migration source.
+// You can modify the name and description of a migration source regardless of its status.
 //
 // @param request - ModifySourceServerAttributeRequest
 //
@@ -1989,9 +2048,11 @@ func (client *Client) ModifySourceServerAttribute(request *ModifySourceServerAtt
 //
 // @return ModifyWorkgroupAttributeResponse
 func (client *Client) ModifyWorkgroupAttributeWithOptions(request *ModifyWorkgroupAttributeRequest, runtime *dara.RuntimeOptions) (_result *ModifyWorkgroupAttributeResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
@@ -2057,13 +2118,13 @@ func (client *Client) ModifyWorkgroupAttribute(request *ModifyWorkgroupAttribute
 
 // Summary:
 //
-// Starts a migration job.
+// Starts a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.
+// You can call this API operation to start a migration task only when the task is in the **Ready**, **Stopped**, or **InError*	- state.
 //
 // @param request - StartReplicationJobRequest
 //
@@ -2071,9 +2132,11 @@ func (client *Client) ModifyWorkgroupAttribute(request *ModifyWorkgroupAttribute
 //
 // @return StartReplicationJobResponse
 func (client *Client) StartReplicationJobWithOptions(request *StartReplicationJobRequest, runtime *dara.RuntimeOptions) (_result *StartReplicationJobResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.JobId) {
@@ -2113,13 +2176,13 @@ func (client *Client) StartReplicationJobWithOptions(request *StartReplicationJo
 
 // Summary:
 //
-// Starts a migration job.
+// Starts a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// This operation can only be used to start the migration jobs that are in the Ready, Stopped, or InError state.
+// You can call this API operation to start a migration task only when the task is in the **Ready**, **Stopped**, or **InError*	- state.
 //
 // @param request - StartReplicationJobRequest
 //
@@ -2137,13 +2200,13 @@ func (client *Client) StartReplicationJob(request *StartReplicationJobRequest) (
 
 // Summary:
 //
-// Pauses a migration job.
+// Stops a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.
+// You can use this API operation to stop a migration task only when it is in the Running and Syncing state.
 //
 // @param request - StopReplicationJobRequest
 //
@@ -2151,9 +2214,11 @@ func (client *Client) StartReplicationJob(request *StartReplicationJobRequest) (
 //
 // @return StopReplicationJobResponse
 func (client *Client) StopReplicationJobWithOptions(request *StopReplicationJobRequest, runtime *dara.RuntimeOptions) (_result *StopReplicationJobResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.JobId) {
@@ -2193,13 +2258,13 @@ func (client *Client) StopReplicationJobWithOptions(request *StopReplicationJobR
 
 // Summary:
 //
-// Pauses a migration job.
+// Stops a migration task.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// You can call this operation to pause only a migration job whose primary status is Running and business status is Syncing.
+// You can use this API operation to stop a migration task only when it is in the Running and Syncing state.
 //
 // @param request - StopReplicationJobRequest
 //
@@ -2217,15 +2282,15 @@ func (client *Client) StopReplicationJob(request *StopReplicationJobRequest) (_r
 
 // Summary:
 //
-// Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+// Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// Up to 20 tags can be added to each SMC resource.
+// You can attach up to 20 tags to each SMC resource.
 //
-// Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.
+// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
 //
 // @param request - TagResourcesRequest
 //
@@ -2233,9 +2298,11 @@ func (client *Client) StopReplicationJob(request *StopReplicationJobRequest) (_r
 //
 // @return TagResourcesResponse
 func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, runtime *dara.RuntimeOptions) (_result *TagResourcesResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {
@@ -2283,15 +2350,15 @@ func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, runt
 
 // Summary:
 //
-// Creates tags and adds them to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+// Creates and attaches tags to a list of specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-// Up to 20 tags can be added to each SMC resource.
+// You can attach up to 20 tags to each SMC resource.
 //
-// Before you add tags to an SMC resource, Alibaba Cloud checks the number of the tags that have been added to the resource. If the maximum number is reached, an error message is returned.
+// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
 //
 // @param request - TagResourcesRequest
 //
@@ -2309,11 +2376,11 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+// Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
 //
 // Description:
 //
-// You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.
+// If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.
 //
 // @param request - UntagResourcesRequest
 //
@@ -2321,9 +2388,11 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 //
 // @return UntagResourcesResponse
 func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, runtime *dara.RuntimeOptions) (_result *UntagResourcesResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.All) {
@@ -2375,11 +2444,11 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Removes tags that are added to Server Migration Center (SMC) resources. The SMC resources include migration sources and jobs.
+// Detaches and deletes tags from the specified Server Migration Center (SMC) resources, including migration sources and migration tasks.
 //
 // Description:
 //
-// You can call this operation to remove tags that are added to one or more SMC resources and delete the tags if the tags are no longer used.
+// If tags are no longer in use, you can use this operation to detach and delete tags from migration sources and migration tasks.
 //
 // @param request - UntagResourcesRequest
 //

@@ -26,7 +26,7 @@ type DeleteWorkgroupRequest struct {
 	//
 	// example:
 	//
-	// w-***
+	// w-bp10geepnj916e3d****
 	WorkgroupId *string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
 }
 

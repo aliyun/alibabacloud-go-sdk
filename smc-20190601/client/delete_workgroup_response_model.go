@@ -59,5 +59,10 @@ func (s *DeleteWorkgroupResponse) SetBody(v *DeleteWorkgroupResponseBody) *Delet
 }
 
 func (s *DeleteWorkgroupResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

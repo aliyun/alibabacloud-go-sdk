@@ -23,7 +23,7 @@ type iTagResourcesRequest interface {
 
 type TagResourcesRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The IDs of N SMC resources. SMC resources include migration sources and jobs. Valid values of N: 1 to 50.
+	// The ID of the SMC resource. SMC resources include migration sources and migration tasks. Valid values of N: 1 to 50.
 	//
 	// This parameter is required.
 	//
@@ -32,11 +32,11 @@ type TagResourcesRequest struct {
 	// s-bw526m1vi6x20c6g****
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The type of the SMC resource. Valid values:
+	// The SMC resource type. Valid values:
 	//
-	// 	- sourceserver: migration source.
+	// - sourceserver: migration source
 	//
-	// 	- replicationjob: migration job.
+	// - replicationjob: migration task
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type TagResourcesRequest struct {
 	//
 	// sourceserver
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags.
+	// The list of tags.
 	//
 	// This parameter is required.
 	Tag []*TagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
@@ -104,21 +104,30 @@ func (s *TagResourcesRequest) SetTag(v []*TagResourcesRequestTag) *TagResourcesR
 }
 
 func (s *TagResourcesRequest) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type TagResourcesRequestTag struct {
-	// The key of tag N to be added to the SMC resource. Valid values of N: 1 to 20.
+	// The tag key specified for the SMC resource. Valid values of N: 1 to 20.
 	//
-	// The tag key cannot be an empty string. It can be up to 64 characters in length and cannot start with acs: or aliyun. It cannot contain http:// or https://.
+	// If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N to be added to the SMC resource. Valid values of N: 1 to 20.
+	// The tag value specified for the SMC resource. Valid values of N: 1 to 20.
 	//
-	// The tag value can be an empty string. It can be up to 64 characters in length and cannot contain http:// or https://.
+	// If this parameter is specified, it can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.
 	//
 	// example:
 	//

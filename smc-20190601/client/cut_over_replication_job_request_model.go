@@ -30,11 +30,11 @@ type CutOverReplicationJobRequest struct {
 	JobId                *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// Specifies whether to migrate full data for the last time. Valid Values:
+	// Specifies whether to perform a final full data migration. Valid values:
 	//
-	// 	- true: migrates full data for the last time.
+	// - true: Performs a final full data migration.
 	//
-	// 	- false: does not migrate full data for the last time.
+	// - false: Does not perform a final full data migration.
 	//
 	// Default value: false.
 	//

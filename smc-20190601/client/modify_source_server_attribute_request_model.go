@@ -28,7 +28,7 @@ type ModifySourceServerAttributeRequest struct {
 	//
 	// This is a source server.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the migration source. The name must be 2 to 128 characters in length. The name must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the migration source. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. The name can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ModifySourceServerAttributeRequest struct {
 	Name                 *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The migration source ID.
+	// The ID of the migration source.
 	//
 	// This parameter is required.
 	//

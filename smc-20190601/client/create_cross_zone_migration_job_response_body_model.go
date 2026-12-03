@@ -16,7 +16,7 @@ type iCreateCrossZoneMigrationJobResponseBody interface {
 }
 
 type CreateCrossZoneMigrationJobResponseBody struct {
-	// The ID of the migration job.
+	// The migration job ID.
 	//
 	// example:
 	//

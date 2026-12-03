@@ -20,11 +20,11 @@ type iDeleteSourceServerRequest interface {
 }
 
 type DeleteSourceServerRequest struct {
-	// Specifies whether to forcibly delete the migration source. Valid values:
+	// Specifies whether to force delete the migration source. Valid values:
 	//
-	// 	- true: forcibly deletes the migration source and the migration job created for the migration source, and releases the intermediate resources of the migration job.
+	// - true: Force deletes the migration source, the associated migration tasks, and the intermediate resources of the tasks.
 	//
-	// 	- false: does not delete the migration source if a migration job is created for the migration source.
+	// - false: The migration source cannot be deleted if it is associated with a migration task.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DeleteSourceServerRequest struct {
 	Force                *bool   `json:"Force,omitempty" xml:"Force,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The migration source ID.
+	// The ID of the migration source.
 	//
 	// This parameter is required.
 	//

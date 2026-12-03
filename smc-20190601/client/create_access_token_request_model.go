@@ -24,7 +24,7 @@ type iCreateAccessTokenRequest interface {
 }
 
 type CreateAccessTokenRequest struct {
-	// The maximum number of times that the activation code can be used to import the information of migration sources. Valid values: 1 to 1000.
+	// The maximum number of times that the activation code can be used to register migration sources. Valid values: 1 to 1000.
 	//
 	// Default value: 100.
 	//
@@ -36,9 +36,9 @@ type CreateAccessTokenRequest struct {
 	//
 	// example:
 	//
-	// The description of the activation code.
+	// 这是导入迁移源激活码
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the activation code. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http\:// or https\://. The name can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateAccessTokenRequest struct {
 	Name                 *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The validity period of the activation code. The activation code can no longer be used to import the information of migration sources after the code expires. Unit: day. Valid values: 1 to 90.
+	// The validity period of the activation code, in days. The activation code cannot be used to register new instances after it expires. Valid values: 1 to 90.
 	//
 	// Default value: 30.
 	//

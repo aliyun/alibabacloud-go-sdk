@@ -59,5 +59,10 @@ func (s *AssociateSourceServersResponse) SetBody(v *AssociateSourceServersRespon
 }
 
 func (s *AssociateSourceServersResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

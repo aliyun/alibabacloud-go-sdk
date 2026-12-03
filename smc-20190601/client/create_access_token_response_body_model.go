@@ -18,7 +18,7 @@ type iCreateAccessTokenResponseBody interface {
 }
 
 type CreateAccessTokenResponseBody struct {
-	// The value of the activation code. The value is returned only once after the CreateAccessToken operation is called and cannot be subsequently queried. Make sure that you properly save the returned value.
+	// The activation code. The code is returned only when you call this operation and cannot be queried later. Make sure that you properly save the code.
 	//
 	// example:
 	//

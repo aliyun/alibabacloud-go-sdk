@@ -18,7 +18,7 @@ type iStopReplicationJobRequest interface {
 }
 
 type StopReplicationJobRequest struct {
-	// The migration job ID.
+	// The ID of the migration task.
 	//
 	// This parameter is required.
 	//

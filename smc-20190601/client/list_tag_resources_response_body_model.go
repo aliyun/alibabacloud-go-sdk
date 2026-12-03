@@ -18,9 +18,9 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The token for the next query.
 	//
-	// If NextToken is empty, no next page exists.
+	// If NextToken is empty, all results have been returned.
 	//
 	// example:
 	//
@@ -31,8 +31,7 @@ type ListTagResourcesResponseBody struct {
 	// example:
 	//
 	// 17743161-66F3-4E7F-B8AE-845FB28B928F
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about SMC resources and tags, such as the IDs, types, and tag key-value pairs of the resources.
+	RequestId    *string                                   `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	TagResources *ListTagResourcesResponseBodyTagResources `json:"TagResources,omitempty" xml:"TagResources,omitempty" type:"Struct"`
 }
 
@@ -72,7 +71,12 @@ func (s *ListTagResourcesResponseBody) SetTagResources(v *ListTagResourcesRespon
 }
 
 func (s *ListTagResourcesResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.TagResources != nil {
+		if err := s.TagResources.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type ListTagResourcesResponseBodyTagResources struct {
@@ -97,34 +101,23 @@ func (s *ListTagResourcesResponseBodyTagResources) SetTagResource(v []*ListTagRe
 }
 
 func (s *ListTagResourcesResponseBodyTagResources) Validate() error {
-	return dara.Validate(s)
+	if s.TagResource != nil {
+		for _, item := range s.TagResource {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type ListTagResourcesResponseBodyTagResourcesTagResource struct {
-	// The resource ID.
-	//
-	// example:
-	//
-	// s-bp1e2fsl57knvuug****
-	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The type of the resource.
-	//
-	// example:
-	//
-	// ALIYUN::SMC::SOURCESERVER
+	ResourceId   *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The key of the tag that is attached to the resource.
-	//
-	// example:
-	//
-	// TestKey
-	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The value of the tag that is attached to the resource.
-	//
-	// example:
-	//
-	// TestValue
-	TagValue *string `json:"TagValue,omitempty" xml:"TagValue,omitempty"`
+	TagKey       *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
+	TagValue     *string `json:"TagValue,omitempty" xml:"TagValue,omitempty"`
 }
 
 func (s ListTagResourcesResponseBodyTagResourcesTagResource) String() string {

@@ -36,23 +36,23 @@ type iCreateCrossZoneMigrationJobRequest interface {
 type CreateCrossZoneMigrationJobRequest struct {
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// 	- **true*	- (default): enables automatic payment. Make sure that you have sufficient balance within your account.
+	// - **true**: (Default) Enables automatic payment. Make sure that your account has a sufficient balance.
 	//
-	// 	- **false**: disables automatic payment. In this case, you must manually pay for the instance. For more information, see [Renew a subscription instance](https://help.aliyun.com/document_detail/85052.html).
+	// - **false**: Disables automatic payment. In this case, you must manually complete the payment. For more information, see [Manually renew a subscription instance](https://help.aliyun.com/document_detail/85052.html).
 	//
 	// example:
 	//
 	// false
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// A client token to ensure the idempotence of the request. Generate a unique value for this parameter from your client. \`ClientToken\` can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The disk list.
+	// The disk information.
 	Disk []*CreateCrossZoneMigrationJobRequestDisk `json:"Disk,omitempty" xml:"Disk,omitempty" type:"Repeated"`
-	// The instance ID.
+	// The ID of the ECS instance.
 	//
 	// example:
 	//
@@ -61,7 +61,7 @@ type CreateCrossZoneMigrationJobRequest struct {
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The ID of the destination Alibaba Cloud region.
 	//
-	// For example, if you want to migrate the source server to the China (Hangzhou) region, set this parameter to `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+	// For example, if you want to migrate a source server to the China (Hangzhou) region, the region ID is `cn-hangzhou`. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to view the latest list of Alibaba Cloud regions.
 	//
 	// This parameter is required.
 	//
@@ -76,17 +76,17 @@ type CreateCrossZoneMigrationJobRequest struct {
 	// rg-acfmw3ty5y7****
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The type of the new instance.
+	// The destination instance type.
 	//
 	// example:
 	//
 	// ecs.g7.large
 	TargetInstanceType *string `json:"TargetInstanceType,omitempty" xml:"TargetInstanceType,omitempty"`
-	// The vSwitch ID of the destination Elastic Compute Service (ECS) instance.
+	// The ID of the destination vSwitch.
 	//
 	// example:
 	//
-	// vsw-bp1mxqnssl8nafltcx32e
+	// vsw-bp1mxqnssl8nafltc****
 	TargetVSwitchId *string `json:"TargetVSwitchId,omitempty" xml:"TargetVSwitchId,omitempty"`
 	// The ID of the destination zone.
 	//
@@ -204,11 +204,20 @@ func (s *CreateCrossZoneMigrationJobRequest) SetTargetZoneId(v string) *CreateCr
 }
 
 func (s *CreateCrossZoneMigrationJobRequest) Validate() error {
-	return dara.Validate(s)
+	if s.Disk != nil {
+		for _, item := range s.Disk {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type CreateCrossZoneMigrationJobRequestDisk struct {
-	// The disk category. A value of cloud_essd indicates enhanced SSD (ESSD).
+	// The disk category. \`cloud_essd\` indicates an Enhanced SSD (ESSD).
 	//
 	// example:
 	//
@@ -218,17 +227,17 @@ type CreateCrossZoneMigrationJobRequestDisk struct {
 	//
 	// example:
 	//
-	// d-bp1eeplkn4j29wf7irpb
+	// d-bp1eeplkn4j29wf7****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
 	// The performance level of the ESSD. Valid values:
 	//
-	// 	- PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
+	// - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
 	//
-	// 	- PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.
+	// - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
 	//
-	// 	- PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.
+	// - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
 	//
-	// 	- PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
+	// - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
 	//
 	// example:
 	//

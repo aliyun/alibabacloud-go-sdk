@@ -59,5 +59,10 @@ func (s *ModifySourceServerAttributeResponse) SetBody(v *ModifySourceServerAttri
 }
 
 func (s *ModifySourceServerAttributeResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

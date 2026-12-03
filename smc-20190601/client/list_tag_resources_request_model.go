@@ -24,25 +24,25 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The pagination token that is used in the next request to retrieve a new page of results.
+	// The token for the next query.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerId   *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The IDs of SMC resources. SMC resources include migration sources and migration jobs. You can specify a maximum of 50 SMC resource IDs.
+	// The IDs of the SMC resources, including migration sources and migration tasks. The list can contain up to 50 IDs.
 	//
 	// example:
 	//
 	// s-bp1e2fsl57knvuug****
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The type of the SMC resource. Valid values:
+	// The SMC resource type. Valid values:
 	//
-	// 	- sourceserver: migration source.
+	// - sourceserver: migration source
 	//
-	// 	- replicationjob: migration job.
+	// - replicationjob: migration task
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ListTagResourcesRequest struct {
 	//
 	// sourceserver
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags that are attached to SMC resources.
+	// The tags.
 	Tag []*ListTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -117,27 +117,36 @@ func (s *ListTagResourcesRequest) SetTag(v []*ListTagResourcesRequestTag) *ListT
 }
 
 func (s *ListTagResourcesRequest) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type ListTagResourcesRequestTag struct {
-	// The key of tag N. The tag key must be 1 to 64 characters in length. Valid values of N: 1 to 20.
+	// The tag key of the SMC resource. The tag key must be 1 to 64 characters in length. N ranges from 1 to 20.
 	//
-	// Tag.N is used for exact match of SMC resources to which the tag is attached. Tag N consists of a key-value pair.
+	// Tag.N is used to precisely search for SMC resources bound to specific tags and consists of a key-value pair.
 	//
-	// 	- Tag keys and values are case-sensitive.
+	// - Tag keys and values are case-sensitive.
 	//
-	// 	- If you set only the Tag.N.Key parameter, all resources to which the specified tags are attached are returned.
+	// - If only Tag.N.Key is specified, all resources associated with the tag key are returned.
 	//
-	// 	- If you set only the Tag.N.Value parameter, the error message InvalidParameter.TagValue is returned.
+	// - If only Tag.N.Value is specified, the InvalidParameter.TagValue error is returned.
 	//
-	// 	- If you specify multiple tag key-value pairs at a time, only SMC resources that match all tag key-value pairs are returned.
+	// - If multiple tag key-value pairs are specified, only SMC resources that match all the specified tag key-value pairs are returned.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N. The value must be 1 to 64 characters in length. Valid values of N: 1 to 20.
+	// The tag value of the SMC resource. The tag value must be 1 to 64 characters in length. N ranges from 1 to 20.
 	//
 	// example:
 	//

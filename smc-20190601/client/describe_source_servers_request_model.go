@@ -42,16 +42,16 @@ type DescribeSourceServersRequest struct {
 	//
 	// j-bp19vlwm0tyigbmj****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The name of the migration source. The name must be 2 to 128 characters in length. It must start with a letter but cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the migration source. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
-	// This parameter is empty by default.
+	// Default value: empty.
 	//
 	// example:
 	//
 	// testSourceServerName
 	Name    *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Minimum value: 1.
+	// The page number of the returned migration source list. Pages start from page 1.
 	//
 	// Default value: 1.
 	//
@@ -59,7 +59,7 @@ type DescribeSourceServersRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 50.
+	// The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 50.
 	//
 	// Default value: 10.
 	//
@@ -67,38 +67,38 @@ type DescribeSourceServersRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of migration job that is associated with the migration source.
+	// The type of the associated job.
 	RelatedJobType []*string `json:"RelatedJobType,omitempty" xml:"RelatedJobType,omitempty" type:"Repeated"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmw3ty5y7****
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The migration source ID. You can specify multiple IDs.
+	// The IDs of the migration sources. You can specify multiple IDs.
 	//
 	// example:
 	//
 	// s-bp1e2fsl57knvuug****
 	SourceId []*string `json:"SourceId,omitempty" xml:"SourceId,omitempty" type:"Repeated"`
-	// The state of the migration source. Valid values:
+	// The status of the migration source. Valid values:
 	//
-	// 	- Unavailable: The migration source is inactive, or an error occurs in the migration source.
+	// - Unavailable: The migration source is unavailable, including offline and error states.
 	//
-	// 	- Available: The migration source is active.
+	// - Available: The migration source is online.
 	//
-	// 	- InUse: The migration source is being migrated.
+	// - InUse: The migration source is being migrated.
 	//
-	// 	- Deleting: The migration source is being deleted from Server Migration Center (SMC).
+	// - Deleting: The migration source is being deleted.
 	//
 	// example:
 	//
 	// Available
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The tag.
+	// The tags.
 	Tag []*DescribeSourceServersRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The workgroup ID.
+	// The ID of the workgroup.
 	//
 	// example:
 	//
@@ -223,21 +223,30 @@ func (s *DescribeSourceServersRequest) SetWorkgroupId(v string) *DescribeSourceS
 }
 
 func (s *DescribeSourceServersRequest) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersRequestTag struct {
-	// The key of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.
+	// The tag key of the Server Migration Center (SMC) resource. Valid values of N: 1 to 20.
 	//
-	// You cannot specify an empty string as a tag key. The tag key can be up to 64 characters in length and cannot contain http:// or https://. The tag key cannot start with acs: or aliyun.
+	// The tag key cannot be an empty string. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.
+	// The tag value of the SMC resource. Valid values of N: 1 to 20.
 	//
-	// You can specify an empty string as a tag key. The tag value can be up to 64 characters in length and cannot contain http:// or https://.
+	// The tag value can be an empty string. The tag value can be up to 64 characters in length, and cannot contain http:// or https://.
 	//
 	// example:
 	//

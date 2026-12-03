@@ -22,15 +22,14 @@ type iListAccessTokensResponseBody interface {
 }
 
 type ListAccessTokensResponseBody struct {
-	// The activation codes returned.
 	AccessTokens *ListAccessTokensResponseBodyAccessTokens `json:"AccessTokens,omitempty" xml:"AccessTokens,omitempty" type:"Struct"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- 10
+	// - 10
 	//
-	// 	- 20
+	// - 20
 	//
-	// 	- 50
+	// - 50
 	//
 	// Default value: 20.
 	//
@@ -38,7 +37,7 @@ type ListAccessTokensResponseBody struct {
 	//
 	// 20
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -50,7 +49,7 @@ type ListAccessTokensResponseBody struct {
 	//
 	// E2DA3097-79B9-53AE-B0DF-281DC54F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of migration sources returned.
+	// The total number of migration sources.
 	//
 	// example:
 	//
@@ -112,7 +111,12 @@ func (s *ListAccessTokensResponseBody) SetTotalCount(v int32) *ListAccessTokensR
 }
 
 func (s *ListAccessTokensResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.AccessTokens != nil {
+		if err := s.AccessTokens.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type ListAccessTokensResponseBodyAccessTokens struct {
@@ -137,65 +141,26 @@ func (s *ListAccessTokensResponseBodyAccessTokens) SetAccessToken(v []*ListAcces
 }
 
 func (s *ListAccessTokensResponseBodyAccessTokens) Validate() error {
-	return dara.Validate(s)
+	if s.AccessToken != nil {
+		for _, item := range s.AccessToken {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type ListAccessTokensResponseBodyAccessTokensAccessToken struct {
-	// The ID of the activation code.
-	//
-	// example:
-	//
-	// at-bp1akz2zp67r0k6r****
-	AccessTokenId *string `json:"AccessTokenId,omitempty" xml:"AccessTokenId,omitempty"`
-	// The maximum number of times that the activation code can be used. Valid values: 1 to 1000.
-	//
-	// Default value: 100.
-	//
-	// example:
-	//
-	// 100
-	Count *string `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The time when the activation code was created. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-	//
-	// example:
-	//
-	// 2022-09-09T02:35:44Z
-	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The description of the activation code.
-	//
-	// example:
-	//
-	// This is an activation code
-	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the activation code.
-	//
-	// example:
-	//
-	// test_name
-	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of migration sources whose information has been imported to Server Migration Center (SMC) by using the activation code.
-	//
-	// example:
-	//
-	// 5
-	RegisteredCount *string `json:"RegisteredCount,omitempty" xml:"RegisteredCount,omitempty"`
-	// The status of the activation code. Valid values:
-	//
-	// 	- activated
-	//
-	// 	- unactivated
-	//
-	// 	- expired
-	//
-	// example:
-	//
-	// activated
-	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The validity period of the activation code. Unit: day. Valid values: 1 to 90. Default value: 30.
-	//
-	// example:
-	//
-	// 30
+	AccessTokenId    *string `json:"AccessTokenId,omitempty" xml:"AccessTokenId,omitempty"`
+	Count            *string `json:"Count,omitempty" xml:"Count,omitempty"`
+	CreationTime     *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
+	Description      *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	Name             *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	RegisteredCount  *string `json:"RegisteredCount,omitempty" xml:"RegisteredCount,omitempty"`
+	Status           *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	TimeToLiveInDays *string `json:"TimeToLiveInDays,omitempty" xml:"TimeToLiveInDays,omitempty"`
 }
 

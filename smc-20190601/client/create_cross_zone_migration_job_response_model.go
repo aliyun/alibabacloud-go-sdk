@@ -59,5 +59,10 @@ func (s *CreateCrossZoneMigrationJobResponse) SetBody(v *CreateCrossZoneMigratio
 }
 
 func (s *CreateCrossZoneMigrationJobResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

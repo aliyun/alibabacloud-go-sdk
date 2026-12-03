@@ -22,13 +22,13 @@ type iDescribeSourceServersResponseBody interface {
 }
 
 type DescribeSourceServersResponseBody struct {
-	// The page number.
+	// The page number of the migration source list.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -39,10 +39,9 @@ type DescribeSourceServersResponseBody struct {
 	// example:
 	//
 	// 410E6073-66D0-45D3-AB3E-4DC3F5E4****
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the migration source.
+	RequestId     *string                                         `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	SourceServers *DescribeSourceServersResponseBodySourceServers `json:"SourceServers,omitempty" xml:"SourceServers,omitempty" type:"Struct"`
-	// The total number of migration sources returned.
+	// The total number of migration sources.
 	//
 	// example:
 	//
@@ -104,7 +103,12 @@ func (s *DescribeSourceServersResponseBody) SetTotalCount(v int32) *DescribeSour
 }
 
 func (s *DescribeSourceServersResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.SourceServers != nil {
+		if err := s.SourceServers.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServers struct {
@@ -129,153 +133,43 @@ func (s *DescribeSourceServersResponseBodySourceServers) SetSourceServer(v []*De
 }
 
 func (s *DescribeSourceServersResponseBodySourceServers) Validate() error {
-	return dara.Validate(s)
+	if s.SourceServer != nil {
+		for _, item := range s.SourceServer {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServer struct {
-	// The version number of the SMC client.
-	//
-	// example:
-	//
-	// 1.5.2.3
-	AgentVersion *string `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
-	// The system architecture of the migration source.
-	//
-	// example:
-	//
-	// x86_64
-	Architecture *string `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
-	// The time when the migration source was created.
-	//
-	// example:
-	//
-	// 2019-06-27T02:58:09Z
-	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The data disks on the migration source.
-	DataDisks *DescribeSourceServersResponseBodySourceServersSourceServerDataDisks `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Struct"`
-	// The description of the migration source.
-	//
-	// example:
-	//
-	// Server Source Imported By GotoAliyun.
-	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The information about the disk.
-	//
+	AgentVersion *string                                                              `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
+	Architecture *string                                                              `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
+	CreationTime *string                                                              `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
+	DataDisks    *DescribeSourceServersResponseBodySourceServersSourceServerDataDisks `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Struct"`
+	Description  *string                                                              `json:"Description,omitempty" xml:"Description,omitempty"`
 	// if can be null:
 	// false
-	Disks *DescribeSourceServersResponseBodySourceServersSourceServerDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Struct"`
-	// The error code of the migration source.
-	//
-	// example:
-	//
-	// SourceServer.Offline
-	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The interval at which heartbeats are sent from the SMC client. Unit: seconds.
-	//
-	// example:
-	//
-	// 30
-	HeartbeatRate *int32 `json:"HeartbeatRate,omitempty" xml:"HeartbeatRate,omitempty"`
-	// The ID of the last migration job.
-	//
-	// example:
-	//
-	// j-bp19vlwm0tyigbmj****
-	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The kernel level of the migration source.
-	//
-	// example:
-	//
-	// 1
-	KernelLevel *int32 `json:"KernelLevel,omitempty" xml:"KernelLevel,omitempty"`
-	// The name of the migration source.
-	//
-	// example:
-	//
-	// SourceServerName
-	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operating system of the migration source.
-	//
-	// example:
-	//
-	// OpenSUSE
-	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The replication driver used for migration. Default value: SMT.
-	//
-	// example:
-	//
-	// SMT
-	ReplicationDriver *string `json:"ReplicationDriver,omitempty" xml:"ReplicationDriver,omitempty"`
-	// The resource group ID.
-	//
-	// example:
-	//
-	// rg-acfmw3ty5y7****
-	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The ID of the migration source.
-	//
-	// example:
-	//
-	// s-bp1e2fsl57knvuug****
-	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The state of the migration source.
-	//
-	// example:
-	//
-	// InUse
-	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The status information of the migration source. This parameter is returned if the migration source is in the Unavailable state. The value of this parameter consists of key-value pairs in the JSON format. Sample keys:
-	//
-	//     error_code: The error code.
-	//
-	//     error_msg: the error message.
-	//
-	// example:
-	//
-	// {"error_code": "S1", "error_msg": "Rsync not found. Please install rsync."}
-	StatusInfo *string `json:"StatusInfo,omitempty" xml:"StatusInfo,omitempty"`
-	// The information about the system disk partition.
-	SystemDiskParts *DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskParts `json:"SystemDiskParts,omitempty" xml:"SystemDiskParts,omitempty" type:"Struct"`
-	// The system disk size of the migration source. Unit: GiB
-	//
-	// example:
-	//
-	// 40
-	SystemDiskSize *int32 `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
-	// The system information of the migration source. The parameter must be specified as key-value pairs in the JSON format. The key-value pairs are extensible and have fixed keys. Maximum value: 1 KB. Example:
-	//
-	//     agent_mode: the running mode.
-	//
-	//     agent_type: the type of the run.
-	//
-	//     client_type: the type of the client.
-	//
-	//     hostname : the hostname.
-	//
-	//     ipv4:IPv4 address
-	//
-	//     ipv6: IPv6 address
-	//
-	//     cores: the number of CPU cores.
-	//
-	//     cpu_usage: the CPU utilization.
-	//
-	//     memory: the memory size.
-	//
-	//     memory_usage: the memory usage.
-	//
-	// example:
-	//
-	// {\\"agent_mode\\":\\"daemon\\",\\"agent_type\\":\\"aliyun\\",\\"client_type\\":\\"\\",\\"cores\\":\\"2\\",\\"cpu_usage\\":\\"0.00\\",\\"hostname\\":\\"ixxxxxxxxxx\\",\\"ipv4\\":\\"10.0.0.1\\",\\"memory\\":\\"8.00\\",\\"memory_usage\\":\\"3.61\\"}
-	SystemInfo *string `json:"SystemInfo,omitempty" xml:"SystemInfo,omitempty"`
-	// The tag details.
-	Tags *DescribeSourceServersResponseBodySourceServersSourceServerTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The workgroup ID.
-	//
-	// example:
-	//
-	// w-bp1ja22kdqphehlj****
-	WorkgroupId *string `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
+	Disks             *DescribeSourceServersResponseBodySourceServersSourceServerDisks           `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Struct"`
+	ErrorCode         *string                                                                    `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	HeartbeatRate     *int32                                                                     `json:"HeartbeatRate,omitempty" xml:"HeartbeatRate,omitempty"`
+	JobId             *string                                                                    `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	KernelLevel       *int32                                                                     `json:"KernelLevel,omitempty" xml:"KernelLevel,omitempty"`
+	Name              *string                                                                    `json:"Name,omitempty" xml:"Name,omitempty"`
+	Platform          *string                                                                    `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	ReplicationDriver *string                                                                    `json:"ReplicationDriver,omitempty" xml:"ReplicationDriver,omitempty"`
+	ResourceGroupId   *string                                                                    `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	SourceId          *string                                                                    `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
+	State             *string                                                                    `json:"State,omitempty" xml:"State,omitempty"`
+	StatusInfo        *string                                                                    `json:"StatusInfo,omitempty" xml:"StatusInfo,omitempty"`
+	SystemDiskParts   *DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskParts `json:"SystemDiskParts,omitempty" xml:"SystemDiskParts,omitempty" type:"Struct"`
+	SystemDiskSize    *int32                                                                     `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
+	SystemInfo        *string                                                                    `json:"SystemInfo,omitempty" xml:"SystemInfo,omitempty"`
+	Tags              *DescribeSourceServersResponseBodySourceServersSourceServerTags            `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
+	WorkgroupId       *string                                                                    `json:"WorkgroupId,omitempty" xml:"WorkgroupId,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServer) String() string {
@@ -485,7 +379,27 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServer) SetWorkgrou
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServer) Validate() error {
-	return dara.Validate(s)
+	if s.DataDisks != nil {
+		if err := s.DataDisks.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Disks != nil {
+		if err := s.Disks.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SystemDiskParts != nil {
+		if err := s.SystemDiskParts.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Tags != nil {
+		if err := s.Tags.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDataDisks struct {
@@ -510,30 +424,23 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDataDisks) Se
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDataDisks) Validate() error {
-	return dara.Validate(s)
+	if s.DataDisk != nil {
+		for _, item := range s.DataDisk {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDisk struct {
-	// The index number of the data disk.
-	//
-	// example:
-	//
-	// 1
-	Index *int32 `json:"Index,omitempty" xml:"Index,omitempty"`
-	// The information about the data disk partition.
+	Index *int32                                                                            `json:"Index,omitempty" xml:"Index,omitempty"`
 	Parts *DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDiskParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
-	// The path of data disk N.
-	//
-	// example:
-	//
-	// /home/data
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The size of data disk N. Unit: GiB.
-	//
-	// example:
-	//
-	// 20
-	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	Path  *string                                                                           `json:"Path,omitempty" xml:"Path,omitempty"`
+	Size  *int32                                                                            `json:"Size,omitempty" xml:"Size,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDisk) String() string {
@@ -581,7 +488,12 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDataDisksData
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDisk) Validate() error {
-	return dara.Validate(s)
+	if s.Parts != nil {
+		if err := s.Parts.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDiskParts struct {
@@ -606,40 +518,24 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDataDisksData
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDiskParts) Validate() error {
-	return dara.Validate(s)
+	if s.Part != nil {
+		for _, item := range s.Part {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDiskPartsPart struct {
-	// Indicates whether block replication is enabled for the data disk partition.
-	//
-	// example:
-	//
-	// false
-	CanBlock *bool `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
-	// The device ID of the data disk partition.
-	//
-	// example:
-	//
-	// 1_0
-	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// Indicates whether the data disk partition must be selected.
-	//
-	// example:
-	//
-	// false
-	Need *bool `json:"Need,omitempty" xml:"Need,omitempty"`
-	// The path of the data disk partition.
-	//
-	// example:
-	//
-	// /home/data
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The size of the data disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 21474836480
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	CanBlock  *bool   `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
+	Device    *string `json:"Device,omitempty" xml:"Device,omitempty"`
+	Need      *bool   `json:"Need,omitempty" xml:"Need,omitempty"`
+	Path      *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServerDataDisksDataDiskPartsPart) String() string {
@@ -700,10 +596,7 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDataDisksData
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisks struct {
-	// The list of data disk information.
 	Data *DescribeSourceServersResponseBodySourceServersSourceServerDisksData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The information about the system disk.
-	//
 	// if can be null:
 	// false
 	System *DescribeSourceServersResponseBodySourceServersSourceServerDisksSystem `json:"System,omitempty" xml:"System,omitempty" type:"Struct"`
@@ -736,7 +629,17 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisks) SetSys
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisks) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.System != nil {
+		if err := s.System.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisksData struct {
@@ -761,24 +664,22 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksData) Se
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksData) Validate() error {
-	return dara.Validate(s)
+	if s.Data != nil {
+		for _, item := range s.Data {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisksDataData struct {
-	// The start offset of the first partition of the data disk. Unit: bytes.
-	//
-	// example:
-	//
-	// 1024
-	Offset *int64 `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// The information about the data disk partition.
-	Parts *DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
-	// The data disk size of the migration source. Unit: GiB.
-	//
-	// example:
-	//
-	// 80
-	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	Offset *int64                                                                        `json:"Offset,omitempty" xml:"Offset,omitempty"`
+	Parts  *DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
+	Size   *int32                                                                        `json:"Size,omitempty" xml:"Size,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServerDisksDataData) String() string {
@@ -817,7 +718,12 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksDataData
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksDataData) Validate() error {
-	return dara.Validate(s)
+	if s.Parts != nil {
+		if err := s.Parts.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataParts struct {
@@ -842,44 +748,23 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksDataData
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataParts) Validate() error {
-	return dara.Validate(s)
+	if s.Part != nil {
+		for _, item := range s.Part {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataPartsPart struct {
-	// Whether block replication is enabled for the data disk partition. Valid values:
-	//
-	// 	- true: Block replication is enabled for the data disk partition.
-	//
-	// 	- false: Block replication is disabled for the data disk partition.
-	//
-	// example:
-	//
-	// false
-	CanBlock *bool `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
-	// The path of the data disk partition.
-	//
-	// example:
-	//
-	// /home/data
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The size of the data disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 21474836480
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
-	// The type of the data disk partition. Valid values:
-	//
-	// 	- Normal: normal partition.
-	//
-	// 	- System: system partition.
-	//
-	// 	- Boot: boot partition.
-	//
-	// example:
-	//
-	// Normal
-	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	CanBlock  *bool   `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
+	Path      *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	Type      *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServerDisksDataDataPartsPart) String() string {
@@ -931,22 +816,9 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksDataData
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisksSystem struct {
-	// The start offset of the first partition of the system disk. Unit: bytes.
-	//
-	// example:
-	//
-	// 1024
-	Offset *int64 `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// The information about the system disk partition.
-	Parts *DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
-	// The size of the source system disk. Unit: GiB. Valid values: 20 to 32768.
-	//
-	// >  The parameter value must be greater than the actual used space of the data disk on the source server. For example, if the size of the source disk is 500 GiB but the actual used space is 100 GiB, you must set this parameter to a value greater than 100 GiB.
-	//
-	// example:
-	//
-	// 100
-	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	Offset *int64                                                                      `json:"Offset,omitempty" xml:"Offset,omitempty"`
+	Parts  *DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Struct"`
+	Size   *int32                                                                      `json:"Size,omitempty" xml:"Size,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServerDisksSystem) String() string {
@@ -985,7 +857,12 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksSystem) 
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksSystem) Validate() error {
-	return dara.Validate(s)
+	if s.Parts != nil {
+		if err := s.Parts.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemParts struct {
@@ -1010,44 +887,23 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemPa
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemParts) Validate() error {
-	return dara.Validate(s)
+	if s.Part != nil {
+		for _, item := range s.Part {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemPartsPart struct {
-	// Indicates whether block replication is enabled for the system disk partition. Valid values:
-	//
-	// 	- true: Block replication is enabled for the system disk partition.
-	//
-	// 	- false: Block replication is disabled for the system disk partition.
-	//
-	// example:
-	//
-	// false
-	CanBlock *bool `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
-	// The path of the system disk partition.
-	//
-	// example:
-	//
-	// /home/data
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The size of the system disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 21474836480
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
-	// The type of the system disk partition. Valid values:
-	//
-	// 	- Normal: normal partition.
-	//
-	// 	- System: system partition.
-	//
-	// 	- Boot: boot partition.
-	//
-	// example:
-	//
-	// Normal
-	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	CanBlock  *bool   `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
+	Path      *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	Type      *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServerDisksSystemPartsPart) String() string {
@@ -1120,40 +976,24 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskPar
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskParts) Validate() error {
-	return dara.Validate(s)
+	if s.SystemDiskPart != nil {
+		for _, item := range s.SystemDiskPart {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskPartsSystemDiskPart struct {
-	// Indicates whether block replication is enabled for the system disk partition.
-	//
-	// example:
-	//
-	// true
-	CanBlock *bool `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
-	// The device ID of the system disk partition.
-	//
-	// example:
-	//
-	// 0_0
-	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// Indicates whether the system disk partition must be selected.
-	//
-	// example:
-	//
-	// true
-	Need *bool `json:"Need,omitempty" xml:"Need,omitempty"`
-	// The path of the system disk partition.
-	//
-	// example:
-	//
-	// /boot
-	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The size of the system disk partition. Unit: bytes.
-	//
-	// example:
-	//
-	// 254803968
-	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
+	CanBlock  *bool   `json:"CanBlock,omitempty" xml:"CanBlock,omitempty"`
+	Device    *string `json:"Device,omitempty" xml:"Device,omitempty"`
+	Need      *bool   `json:"Need,omitempty" xml:"Need,omitempty"`
+	Path      *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	SizeBytes *int64  `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 }
 
 func (s DescribeSourceServersResponseBodySourceServersSourceServerSystemDiskPartsSystemDiskPart) String() string {
@@ -1235,25 +1075,20 @@ func (s *DescribeSourceServersResponseBodySourceServersSourceServerTags) SetTag(
 }
 
 func (s *DescribeSourceServersResponseBodySourceServersSourceServerTags) Validate() error {
-	return dara.Validate(s)
+	if s.Tag != nil {
+		for _, item := range s.Tag {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type DescribeSourceServersResponseBodySourceServersSourceServerTagsTag struct {
-	// The key of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.
-	//
-	// You cannot specify an empty string as a tag key. The tag key can be up to 64 characters in length and cannot contain http:// or https://. The tag key cannot start with acs: or aliyun.
-	//
-	// example:
-	//
-	// TestKey
-	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N that is attached to the SMC resource. Valid values of N: 1 to 20.
-	//
-	// The tag key can be an empty string. The tag value can be up to 64 characters in length and cannot contain http:// or https://.
-	//
-	// example:
-	//
-	// TestValue
+	Key   *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
