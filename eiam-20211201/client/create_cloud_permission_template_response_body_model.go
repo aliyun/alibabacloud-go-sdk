@@ -16,7 +16,7 @@ type iCreateCloudPermissionTemplateResponseBody interface {
 }
 
 type CreateCloudPermissionTemplateResponseBody struct {
-	// The permission template ID.
+	// The ID of the permission template.
 	//
 	// example:
 	//

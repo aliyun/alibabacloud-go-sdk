@@ -13,6 +13,8 @@ type iUpdateCloudPermissionTemplateRequest interface {
 	GetAllowRequest() *bool
 	SetApplicableScope(v *UpdateCloudPermissionTemplateRequestApplicableScope) *UpdateCloudPermissionTemplateRequest
 	GetApplicableScope() *UpdateCloudPermissionTemplateRequestApplicableScope
+	SetApprovalExemptStatus(v string) *UpdateCloudPermissionTemplateRequest
+	GetApprovalExemptStatus() *string
 	SetClientToken(v string) *UpdateCloudPermissionTemplateRequest
 	GetClientToken() *string
 	SetCloudAccountId(v string) *UpdateCloudPermissionTemplateRequest
@@ -38,7 +40,13 @@ type UpdateCloudPermissionTemplateRequest struct {
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
 	// The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
 	ApplicableScope *UpdateCloudPermissionTemplateRequestApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// The idempotency token.
+	// The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
+	//
+	// example:
+	//
+	// disabled
+	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
+	// The client token that is used to ensure idempotence.
 	//
 	// example:
 	//
@@ -100,6 +108,10 @@ func (s *UpdateCloudPermissionTemplateRequest) GetApplicableScope() *UpdateCloud
 	return s.ApplicableScope
 }
 
+func (s *UpdateCloudPermissionTemplateRequest) GetApprovalExemptStatus() *string {
+	return s.ApprovalExemptStatus
+}
+
 func (s *UpdateCloudPermissionTemplateRequest) GetClientToken() *string {
 	return s.ClientToken
 }
@@ -135,6 +147,11 @@ func (s *UpdateCloudPermissionTemplateRequest) SetAllowRequest(v bool) *UpdateCl
 
 func (s *UpdateCloudPermissionTemplateRequest) SetApplicableScope(v *UpdateCloudPermissionTemplateRequestApplicableScope) *UpdateCloudPermissionTemplateRequest {
 	s.ApplicableScope = v
+	return s
+}
+
+func (s *UpdateCloudPermissionTemplateRequest) SetApprovalExemptStatus(v string) *UpdateCloudPermissionTemplateRequest {
+	s.ApprovalExemptStatus = &v
 	return s
 }
 
@@ -204,7 +221,7 @@ type UpdateCloudPermissionTemplateRequestApplicableScope struct {
 	//
 	// ["ou_d6sbsuudfgf4h66ec3il7yxxxx"]
 	OrganizationalUnitIds []*string `json:"OrganizationalUnitIds,omitempty" xml:"OrganizationalUnitIds,omitempty" type:"Repeated"`
-	// The application scope type. Valid values: global and custom.
+	// The type of the application scope. Valid values: global and custom.
 	//
 	// example:
 	//

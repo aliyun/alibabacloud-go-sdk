@@ -13,6 +13,8 @@ type iCreateCloudPermissionTemplateRequest interface {
 	GetAllowRequest() *bool
 	SetApplicableScope(v *CreateCloudPermissionTemplateRequestApplicableScope) *CreateCloudPermissionTemplateRequest
 	GetApplicableScope() *CreateCloudPermissionTemplateRequestApplicableScope
+	SetApprovalExemptStatus(v string) *CreateCloudPermissionTemplateRequest
+	GetApprovalExemptStatus() *string
 	SetClientToken(v string) *CreateCloudPermissionTemplateRequest
 	GetClientToken() *string
 	SetCloudAccountId(v string) *CreateCloudPermissionTemplateRequest
@@ -30,15 +32,21 @@ type iCreateCloudPermissionTemplateRequest interface {
 }
 
 type CreateCloudPermissionTemplateRequest struct {
-	// Specifies whether users are allowed to apply for the permission template. Default value: true.
+	// Specifies whether users can apply for the template. Default value: true.
 	//
 	// example:
 	//
 	// true
 	AllowRequest *bool `json:"AllowRequest,omitempty" xml:"AllowRequest,omitempty"`
-	// The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.
+	// The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
 	ApplicableScope *CreateCloudPermissionTemplateRequestApplicableScope `json:"ApplicableScope,omitempty" xml:"ApplicableScope,omitempty" type:"Struct"`
-	// Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.
+	// The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+	//
+	// example:
+	//
+	// disabled
+	ApprovalExemptStatus *string `json:"ApprovalExemptStatus,omitempty" xml:"ApprovalExemptStatus,omitempty"`
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -100,6 +108,10 @@ func (s *CreateCloudPermissionTemplateRequest) GetApplicableScope() *CreateCloud
 	return s.ApplicableScope
 }
 
+func (s *CreateCloudPermissionTemplateRequest) GetApprovalExemptStatus() *string {
+	return s.ApprovalExemptStatus
+}
+
 func (s *CreateCloudPermissionTemplateRequest) GetClientToken() *string {
 	return s.ClientToken
 }
@@ -135,6 +147,11 @@ func (s *CreateCloudPermissionTemplateRequest) SetAllowRequest(v bool) *CreateCl
 
 func (s *CreateCloudPermissionTemplateRequest) SetApplicableScope(v *CreateCloudPermissionTemplateRequestApplicableScope) *CreateCloudPermissionTemplateRequest {
 	s.ApplicableScope = v
+	return s
+}
+
+func (s *CreateCloudPermissionTemplateRequest) SetApprovalExemptStatus(v string) *CreateCloudPermissionTemplateRequest {
+	s.ApprovalExemptStatus = &v
 	return s
 }
 

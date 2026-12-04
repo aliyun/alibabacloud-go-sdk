@@ -83,7 +83,7 @@ func (s *ListIdentityProvidersResponseBody) Validate() error {
 }
 
 type ListIdentityProvidersResponseBodyIdentityProviders struct {
-	// Specifies whether the advanced configuration capability is enabled. Valid values:
+	// Specifies whether the advanced configuration feature is enabled. Valid values:
 	//
 	// - disabled: Disabled.
 	//
@@ -93,7 +93,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// disabled
 	AdvancedStatus *string `json:"AdvancedStatus,omitempty" xml:"AdvancedStatus,omitempty"`
-	// The authentication source product, such as Okta, Google, or Azure AD. Valid values:
+	// The corresponding authentication source product, such as Okta, Google, or Azure AD. Valid values:
 	//
 	// - urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.
 	//
@@ -115,7 +115,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// urn:alibaba:idaas:idp:bytedance:lark
 	AuthnSourceSupplier *string `json:"AuthnSourceSupplier,omitempty" xml:"AuthnSourceSupplier,omitempty"`
-	// The authentication method type, which can be OIDC or SAML. Valid values:
+	// The authentication method type, such as OIDC or SAML. Valid values:
 	//
 	// - urn:alibaba:idaas:authntype:oidc: OIDC.
 	//
@@ -125,7 +125,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// urn:alibaba:idaas:authntype:oidc
 	AuthnSourceType *string `json:"AuthnSourceType,omitempty" xml:"AuthnSourceType,omitempty"`
-	// Specifies whether the IdP supports authentication. Valid values:
+	// Specifies whether the corresponding IdP supports authentication. Valid values:
 	//
 	// - disabled: Disabled.
 	//
@@ -165,7 +165,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// test
 	IdentityProviderName *string `json:"IdentityProviderName,omitempty" xml:"IdentityProviderName,omitempty"`
-	// The identity provider synchronization type. Valid values:
+	// The synchronization type of the identity provider. Valid values:
 	//
 	// - urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.
 	//
@@ -175,7 +175,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// - urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.
 	//
-	// - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound Active Directory.
+	// - urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.
 	//
 	// - urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.
 	//
@@ -187,7 +187,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// urn:alibaba:idaas:idp:bytedance:lark:pull
 	IdentityProviderType *string `json:"IdentityProviderType,omitempty" xml:"IdentityProviderType,omitempty"`
-	// The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
+	// The incremental callback status. Specifies whether to process incremental callback data from the IdP. Valid values:
 	//
 	// - disabled: Disabled.
 	//
@@ -209,7 +209,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// success
 	LastStatusCheckJobResult *string `json:"LastStatusCheckJobResult,omitempty" xml:"LastStatusCheckJobResult,omitempty"`
-	// The lock reason.
+	// The reason for locking.
 	//
 	// example:
 	//
@@ -221,7 +221,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// https://cdn-cn-hangzhou.aliyunidaas.com/xx/logos/xx
 	LogoUrl *string `json:"LogoUrl,omitempty" xml:"LogoUrl,omitempty"`
-	// The periodic verification status, which specifies whether to periodically verify data differences between EIAM and the identity provider.
+	// The periodic synchronization status. Specifies whether to periodically check data differences between EIAM and the identity provider.
 	//
 	// example:
 	//
@@ -243,7 +243,7 @@ type ListIdentityProvidersResponseBodyIdentityProviders struct {
 	//
 	// ou_2buqmxsa3ltyqkjgpwfijurXXX
 	UdPullTargetScope *string `json:"UdPullTargetScope,omitempty" xml:"UdPullTargetScope,omitempty"`
-	// Specifies whether the outbound synchronization capability is enabled. Valid values:
+	// Specifies whether the outbound synchronization feature is enabled. Valid values:
 	//
 	// - disabled: Disabled.
 	//

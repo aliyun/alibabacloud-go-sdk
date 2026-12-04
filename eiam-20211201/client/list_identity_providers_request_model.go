@@ -11,6 +11,8 @@ type iListIdentityProvidersRequest interface {
 	GoString() string
 	SetDirection(v string) *ListIdentityProvidersRequest
 	GetDirection() *string
+	SetIdentityProviderType(v string) *ListIdentityProvidersRequest
+	GetIdentityProviderType() *string
 	SetInstanceId(v string) *ListIdentityProvidersRequest
 	GetInstanceId() *string
 	SetPageNumber(v int64) *ListIdentityProvidersRequest
@@ -26,6 +28,12 @@ type ListIdentityProvidersRequest struct {
 	//
 	// pull
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
+	// Filters identity providers by an exact identity provider type URN. This parameter can be used with Direction. If this parameter is omitted, all visible types are queried.
+	//
+	// example:
+	//
+	// urn:alibaba:idaas:idp:alibaba:dingtalk:orgapp:pull
+	IdentityProviderType *string `json:"IdentityProviderType,omitempty" xml:"IdentityProviderType,omitempty"`
 	// The instance ID.
 	//
 	// This parameter is required.
@@ -60,6 +68,10 @@ func (s *ListIdentityProvidersRequest) GetDirection() *string {
 	return s.Direction
 }
 
+func (s *ListIdentityProvidersRequest) GetIdentityProviderType() *string {
+	return s.IdentityProviderType
+}
+
 func (s *ListIdentityProvidersRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -74,6 +86,11 @@ func (s *ListIdentityProvidersRequest) GetPageSize() *int64 {
 
 func (s *ListIdentityProvidersRequest) SetDirection(v string) *ListIdentityProvidersRequest {
 	s.Direction = &v
+	return s
+}
+
+func (s *ListIdentityProvidersRequest) SetIdentityProviderType(v string) *ListIdentityProvidersRequest {
+	s.IdentityProviderType = &v
 	return s
 }
 

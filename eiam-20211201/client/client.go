@@ -2521,6 +2521,10 @@ func (client *Client) CreateCloudPermissionTemplateWithOptions(request *CreateCl
 		query["ApplicableScope"] = request.ApplicableScope
 	}
 
+	if !dara.IsNil(request.ApprovalExemptStatus) {
+		query["ApprovalExemptStatus"] = request.ApprovalExemptStatus
+	}
+
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
 	}
@@ -12374,7 +12378,7 @@ func (client *Client) GetCloudAccountRole(request *GetCloudAccountRoleRequest) (
 
 // Summary:
 //
-// Queries a permission template.
+// Queries permission templates.
 //
 // @param request - GetCloudPermissionTemplateRequest
 //
@@ -12426,7 +12430,7 @@ func (client *Client) GetCloudPermissionTemplateWithOptions(request *GetCloudPer
 
 // Summary:
 //
-// Queries a permission template.
+// Queries permission templates.
 //
 // @param request - GetCloudPermissionTemplateRequest
 //
@@ -17113,7 +17117,7 @@ func (client *Client) ListCloudAccounts(request *ListCloudAccountsRequest) (_res
 
 // Summary:
 //
-// Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+// Queries the information of one or more permission templates by using paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //
@@ -17185,7 +17189,7 @@ func (client *Client) ListCloudPermissionTemplatesWithOptions(request *ListCloud
 
 // Summary:
 //
-// Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+// Queries the information of one or more permission templates by using paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //
@@ -18620,7 +18624,7 @@ func (client *Client) ListGroupsForUser(request *ListGroupsForUserRequest) (_res
 
 // Summary:
 //
-// Queries the list of identity providers.
+// Queries a list of identity providers.
 //
 // @param request - ListIdentityProvidersRequest
 //
@@ -18637,6 +18641,10 @@ func (client *Client) ListIdentityProvidersWithOptions(request *ListIdentityProv
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Direction) {
 		query["Direction"] = request.Direction
+	}
+
+	if !dara.IsNil(request.IdentityProviderType) {
+		query["IdentityProviderType"] = request.IdentityProviderType
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -18676,7 +18684,7 @@ func (client *Client) ListIdentityProvidersWithOptions(request *ListIdentityProv
 
 // Summary:
 //
-// Queries the list of identity providers.
+// Queries a list of identity providers.
 //
 // @param request - ListIdentityProvidersRequest
 //
@@ -25521,6 +25529,10 @@ func (client *Client) UpdateCloudAccountWithOptions(request *UpdateCloudAccountR
 		query["CloudAccountName"] = request.CloudAccountName
 	}
 
+	if !dara.IsNil(request.CloudAccountOwner) {
+		query["CloudAccountOwner"] = request.CloudAccountOwner
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -25745,6 +25757,10 @@ func (client *Client) UpdateCloudPermissionTemplateWithOptions(request *UpdateCl
 
 	if !dara.IsNil(request.ApplicableScope) {
 		query["ApplicableScope"] = request.ApplicableScope
+	}
+
+	if !dara.IsNil(request.ApprovalExemptStatus) {
+		query["ApprovalExemptStatus"] = request.ApprovalExemptStatus
 	}
 
 	if !dara.IsNil(request.ClientToken) {
@@ -26824,7 +26840,7 @@ func (client *Client) UpdateGroupDescription(request *UpdateGroupDescriptionRequ
 
 // Summary:
 //
-// Updates the basic configuration of an identity provider.
+// Updates the basic configuration information of an identity provider.
 //
 // @param request - UpdateIdentityProviderRequest
 //
@@ -26912,7 +26928,7 @@ func (client *Client) UpdateIdentityProviderWithOptions(request *UpdateIdentityP
 
 // Summary:
 //
-// Updates the basic configuration of an identity provider.
+// Updates the basic configuration information of an identity provider.
 //
 // @param request - UpdateIdentityProviderRequest
 //

@@ -1896,6 +1896,10 @@ func (client *Client) CreateCloudPermissionTemplateWithContext(ctx context.Conte
 		query["ApplicableScope"] = request.ApplicableScope
 	}
 
+	if !dara.IsNil(request.ApprovalExemptStatus) {
+		query["ApprovalExemptStatus"] = request.ApprovalExemptStatus
+	}
+
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
 	}
@@ -9199,7 +9203,7 @@ func (client *Client) GetCloudAccountRoleWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries a permission template.
+// Queries permission templates.
 //
 // @param request - GetCloudPermissionTemplateRequest
 //
@@ -12708,7 +12712,7 @@ func (client *Client) ListCloudAccountsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.
+// Queries the information of one or more permission templates by using paging.
 //
 // @param request - ListCloudPermissionTemplatesRequest
 //
@@ -13820,7 +13824,7 @@ func (client *Client) ListGroupsForUserWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the list of identity providers.
+// Queries a list of identity providers.
 //
 // @param request - ListIdentityProvidersRequest
 //
@@ -13837,6 +13841,10 @@ func (client *Client) ListIdentityProvidersWithContext(ctx context.Context, requ
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Direction) {
 		query["Direction"] = request.Direction
+	}
+
+	if !dara.IsNil(request.IdentityProviderType) {
+		query["IdentityProviderType"] = request.IdentityProviderType
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -19017,6 +19025,10 @@ func (client *Client) UpdateCloudAccountWithContext(ctx context.Context, request
 		query["CloudAccountName"] = request.CloudAccountName
 	}
 
+	if !dara.IsNil(request.CloudAccountOwner) {
+		query["CloudAccountOwner"] = request.CloudAccountOwner
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -19187,6 +19199,10 @@ func (client *Client) UpdateCloudPermissionTemplateWithContext(ctx context.Conte
 
 	if !dara.IsNil(request.ApplicableScope) {
 		query["ApplicableScope"] = request.ApplicableScope
+	}
+
+	if !dara.IsNil(request.ApprovalExemptStatus) {
+		query["ApprovalExemptStatus"] = request.ApprovalExemptStatus
 	}
 
 	if !dara.IsNil(request.ClientToken) {
@@ -20002,7 +20018,7 @@ func (client *Client) UpdateGroupDescriptionWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Updates the basic configuration of an identity provider.
+// Updates the basic configuration information of an identity provider.
 //
 // @param request - UpdateIdentityProviderRequest
 //

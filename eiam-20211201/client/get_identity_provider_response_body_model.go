@@ -188,7 +188,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetail struct {
 	LastStatusCheckJobResult *string `json:"LastStatusCheckJobResult,omitempty" xml:"LastStatusCheckJobResult,omitempty"`
 	// The information about the AD/LDAP identity provider.
 	LdapConfig *GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig `json:"LdapConfig,omitempty" xml:"LdapConfig,omitempty" type:"Struct"`
-	// The lock reason.
+	// The reason for the lock.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetail struct {
 	//
 	// https://img.alicdn.com/imgextra/i4/O1CN01lvYwpv1aGowQXDML9_!!6000000003303-0-tps-580-580.jpg
 	LogoUrl *string `json:"LogoUrl,omitempty" xml:"LogoUrl,omitempty"`
-	// The network endpoint ID.
+	// The ID of the network endpoint.
 	//
 	// example:
 	//
@@ -559,6 +559,12 @@ func (s *GetIdentityProviderResponseBodyIdentityProviderDetail) Validate() error
 }
 
 type GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig struct {
+	// The AgentId of the DingTalk first-party inbound application.
+	//
+	// example:
+	//
+	// 1289xxxxx
+	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The AppKey of the DingTalk first-party application.
 	//
 	// example:
@@ -577,7 +583,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig stru
 	//
 	// 3756043633237690761
 	CorpId *string `json:"CorpId,omitempty" xml:"CorpId,omitempty"`
-	// The DingTalk scan-to-logon version.
+	// The DingTalk QR code logon version.
 	//
 	// example:
 	//
@@ -615,6 +621,10 @@ func (s GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig) 
 	return s.String()
 }
 
+func (s *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig) GetAgentId() *string {
+	return s.AgentId
+}
+
 func (s *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig) GetAppKey() *string {
 	return s.AppKey
 }
@@ -641,6 +651,11 @@ func (s *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig)
 
 func (s *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig) GetVerificationToken() *string {
 	return s.VerificationToken
+}
+
+func (s *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig) SetAgentId(v string) *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig {
+	s.AgentId = &v
+	return s
 }
 
 func (s *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig) SetAppKey(v string) *GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig {
@@ -819,7 +834,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkProvisioningCo
 	//
 	// zhangsan
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the DingTalk user.
+	// The user ID of the DingTalk user.
 	//
 	// example:
 	//
@@ -918,7 +933,7 @@ func (s *GetIdentityProviderResponseBodyIdentityProviderDetailEndpointMetadata) 
 }
 
 type GetIdentityProviderResponseBodyIdentityProviderDetailLarkConfig struct {
-	// The App ID of the Lark custom application.
+	// The CorpId of the Lark custom application.
 	//
 	// example:
 	//
@@ -1020,7 +1035,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig struct {
 	//
 	// example.com
 	AdministratorUsername *string `json:"AdministratorUsername,omitempty" xml:"AdministratorUsername,omitempty"`
-	// Specifies whether to verify the certificate fingerprint. Valid values:
+	// Specifies whether the certificate fingerprint is verified. Valid values:
 	//
 	// - disabled: Disabled.
 	//
@@ -1038,13 +1053,13 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig struct {
 	//
 	// ldap
 	LdapProtocol *string `json:"LdapProtocol,omitempty" xml:"LdapProtocol,omitempty"`
-	// The AD/LDAP server address.
+	// The address of the AD/LDAP server.
 	//
 	// example:
 	//
 	// 127.xx.xx.100
 	LdapServerHost *string `json:"LdapServerHost,omitempty" xml:"LdapServerHost,omitempty"`
-	// The AD/LDAP server address.
+	// The address of the AD/LDAP server.
 	//
 	// example:
 	//
@@ -1147,9 +1162,9 @@ func (s *GetIdentityProviderResponseBodyIdentityProviderDetailLdapConfig) Valida
 }
 
 type GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig struct {
-	// The OIDC client authentication configuration.
+	// The authentication configuration for the OIDC client.
 	AuthnParam *GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigAuthnParam `json:"AuthnParam,omitempty" xml:"AuthnParam,omitempty" type:"Struct"`
-	// The OIDC endpoint configuration.
+	// The endpoint configuration for OIDC.
 	EndpointConfig *GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndpointConfig `json:"EndpointConfig,omitempty" xml:"EndpointConfig,omitempty" type:"Struct"`
 	// The list of OIDC grant scopes.
 	//
@@ -1165,7 +1180,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig struct {
 	GrantType *string `json:"GrantType,omitempty" xml:"GrantType,omitempty"`
 	// The PKCE algorithm. Valid values:
 	//
-	// - S256: SHA-256.
+	// - SHA256: S256.
 	//
 	// - plain: Plaintext.
 	//
@@ -1173,7 +1188,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig struct {
 	//
 	// S256
 	PkceChallengeMethod *string `json:"PkceChallengeMethod,omitempty" xml:"PkceChallengeMethod,omitempty"`
-	// Specifies whether to use PKCE in the authorization code mode.
+	// Specifies whether PKCE is used in the Authorization Code grant mode.
 	//
 	// example:
 	//
@@ -1264,13 +1279,13 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigAuthnParam s
 	//
 	// client_secret_post
 	AuthnMethod *string `json:"AuthnMethod,omitempty" xml:"AuthnMethod,omitempty"`
-	// The OIDC client ID.
+	// The ID of the OIDC client.
 	//
 	// example:
 	//
 	// mkv7rgt4d7i4u7zqtzev2mxxxx
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The OIDC client secret.
+	// The secret of the OIDC client.
 	//
 	// example:
 	//
@@ -1330,7 +1345,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndpointConf
 	//
 	// https://example.com/oauth
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
-	// The OIDC JWKS URI.
+	// The URI of the OIDC JWKS.
 	//
 	// example:
 	//
@@ -1342,7 +1357,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfigEndpointConf
 	//
 	// https://example.com/oauth/token
 	TokenEndpoint *string `json:"TokenEndpoint,omitempty" xml:"TokenEndpoint,omitempty"`
-	// The OIDC userinfo endpoint.
+	// The OIDC user information endpoint.
 	//
 	// example:
 	//
@@ -1434,19 +1449,19 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailSamlConfig struct {
 	//
 	// 180
 	MaxClockSkew *int64 `json:"MaxClockSkew,omitempty" xml:"MaxClockSkew,omitempty"`
-	// Specifies whether requests are required to be signed.
+	// Specifies whether requests must be signed.
 	//
 	// example:
 	//
 	// true
 	RequireRequestSigned *bool `json:"RequireRequestSigned,omitempty" xml:"RequireRequestSigned,omitempty"`
-	// Specifies whether the external IdP is required to sign the assertion.
+	// Specifies whether the external IdP must sign assertions.
 	//
 	// example:
 	//
 	// true
 	WantAssertionsSigned *bool `json:"WantAssertionsSigned,omitempty" xml:"WantAssertionsSigned,omitempty"`
-	// Specifies whether the external IdP is required to sign the response.
+	// Specifies whether the external IdP must sign responses.
 	//
 	// example:
 	//
@@ -1659,7 +1674,7 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailUdPullConfig struct {
 	//
 	// disabled
 	IncrementalCallbackStatus *string `json:"IncrementalCallbackStatus,omitempty" xml:"IncrementalCallbackStatus,omitempty"`
-	// The synchronization scope configuration information.
+	// The synchronization scope configuration.
 	UdSyncScopeConfig *GetIdentityProviderResponseBodyIdentityProviderDetailUdPullConfigUdSyncScopeConfig `json:"UdSyncScopeConfig,omitempty" xml:"UdSyncScopeConfig,omitempty" type:"Struct"`
 }
 
@@ -1840,7 +1855,7 @@ func (s *GetIdentityProviderResponseBodyIdentityProviderDetailUdPushConfigUdSync
 }
 
 type GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig struct {
-	// The ID of the WeCom custom application.
+	// The ID of the WeCom self-built application.
 	//
 	// example:
 	//
@@ -1852,19 +1867,19 @@ type GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig struct {
 	//
 	// https://example.com/xxxx
 	AuthorizeCallbackDomain *string `json:"AuthorizeCallbackDomain,omitempty" xml:"AuthorizeCallbackDomain,omitempty"`
-	// The WeCom address book secret.
+	// The secret of the WeCom address book.
 	//
 	// example:
 	//
 	// mPLLiWv-_9witxxxEJCpk1xkF5hOgBzpRt4kBkxxxx
 	ContactSecret *string `json:"ContactSecret,omitempty" xml:"ContactSecret,omitempty"`
-	// The CorpId of the WeCom custom application.
+	// The corpId of the WeCom self-built application.
 	//
 	// example:
 	//
 	// 3562012953454577801
 	CorpId *string `json:"CorpId,omitempty" xml:"CorpId,omitempty"`
-	// The CorpSecret of the WeCom custom application.
+	// The corpSecret of the WeCom self-built application.
 	//
 	// example:
 	//

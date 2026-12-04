@@ -68,7 +68,7 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	//
 	// 1234567
 	CloudAccountExternalId *string `json:"CloudAccountExternalId,omitempty" xml:"CloudAccountExternalId,omitempty"`
-	// The cloud account health status. Valid values:
+	// The health status of the cloud account. Valid values:
 	//
 	// - healthy: Healthy.
 	//
@@ -80,7 +80,7 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	//
 	// healthy
 	CloudAccountHealth *string `json:"CloudAccountHealth,omitempty" xml:"CloudAccountHealth,omitempty"`
-	// The cloud account health check result.
+	// The health check result of the cloud account.
 	CloudAccountHealthCheckResult *GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult `json:"CloudAccountHealthCheckResult,omitempty" xml:"CloudAccountHealthCheckResult,omitempty" type:"Struct"`
 	// The cloud account ID.
 	//
@@ -94,6 +94,8 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	//
 	// cloud_accout_xxxx
 	CloudAccountName *string `json:"CloudAccountName,omitempty" xml:"CloudAccountName,omitempty"`
+	// The approval owner of the cloud account.
+	CloudAccountOwner *GetCloudAccountResponseBodyCloudAccountCloudAccountOwner `json:"CloudAccountOwner,omitempty" xml:"CloudAccountOwner,omitempty" type:"Struct"`
 	// The identity provider configuration information.
 	CloudAccountProviderConfig *GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig `json:"CloudAccountProviderConfig,omitempty" xml:"CloudAccountProviderConfig,omitempty" type:"Struct"`
 	// The identity provider name.
@@ -120,13 +122,13 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	//
 	// alibaba_cloud
 	CloudAccountVendorType *string `json:"CloudAccountVendorType,omitempty" xml:"CloudAccountVendorType,omitempty"`
-	// The creation time in UNIX timestamp format. Unit: milliseconds.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1649830225000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The cloud account description.
+	// The description of the cloud account.
 	//
 	// example:
 	//
@@ -142,35 +144,35 @@ type GetCloudAccountResponseBodyCloudAccount struct {
 	PrivilegeApplicationIds []*string `json:"PrivilegeApplicationIds,omitempty" xml:"PrivilegeApplicationIds,omitempty" type:"Repeated"`
 	// The cause of the privilege hosting or removal failure.
 	PrivilegeHostingError *GetCloudAccountResponseBodyCloudAccountPrivilegeHostingError `json:"PrivilegeHostingError,omitempty" xml:"PrivilegeHostingError,omitempty" type:"Struct"`
-	// The cloud account hosting state. Default value: hosting_unmanaged. Valid values:
+	// The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
 	//
 	// - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
 	//
-	// - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+	// - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
 	//
-	// - hosting_completed: Hosting completed. The cloud account hosting process is executed successfully, and the related permission templates and hosting bindings are in effect.
+	// - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
 	//
 	// - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
 	//
-	// - hosting_removing: Removing. The remove hosting task is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.
+	// - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
 	//
-	// - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.
+	// - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
 	//
 	// example:
 	//
 	// hosting_unmanaged
 	PrivilegeHostingState *string `json:"PrivilegeHostingState,omitempty" xml:"PrivilegeHostingState,omitempty"`
-	// The privilege status. Valid values:
+	// The privilege switch status. Valid values:
 	//
-	// - enabled: Enabled. The resource is in effect and can be used normally.
+	// - enabled: Enabled. The resource is in the effective state and can be used normally.
 	//
-	// - disabled: Disabled. The resource is deactivated and no longer in effect. You can re-enable it to restore it.
+	// - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
 	//
 	// example:
 	//
 	// enabled
 	PrivilegeStatus *string `json:"PrivilegeStatus,omitempty" xml:"PrivilegeStatus,omitempty"`
-	// The last update time in UNIX timestamp format. Unit: milliseconds.
+	// The last update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -204,6 +206,10 @@ func (s *GetCloudAccountResponseBodyCloudAccount) GetCloudAccountId() *string {
 
 func (s *GetCloudAccountResponseBodyCloudAccount) GetCloudAccountName() *string {
 	return s.CloudAccountName
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccount) GetCloudAccountOwner() *GetCloudAccountResponseBodyCloudAccountCloudAccountOwner {
+	return s.CloudAccountOwner
 }
 
 func (s *GetCloudAccountResponseBodyCloudAccount) GetCloudAccountProviderConfig() *GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig {
@@ -279,6 +285,11 @@ func (s *GetCloudAccountResponseBodyCloudAccount) SetCloudAccountName(v string) 
 	return s
 }
 
+func (s *GetCloudAccountResponseBodyCloudAccount) SetCloudAccountOwner(v *GetCloudAccountResponseBodyCloudAccountCloudAccountOwner) *GetCloudAccountResponseBodyCloudAccount {
+	s.CloudAccountOwner = v
+	return s
+}
+
 func (s *GetCloudAccountResponseBodyCloudAccount) SetCloudAccountProviderConfig(v *GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig) *GetCloudAccountResponseBodyCloudAccount {
 	s.CloudAccountProviderConfig = v
 	return s
@@ -345,6 +356,11 @@ func (s *GetCloudAccountResponseBodyCloudAccount) Validate() error {
 			return err
 		}
 	}
+	if s.CloudAccountOwner != nil {
+		if err := s.CloudAccountOwner.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.CloudAccountProviderConfig != nil {
 		if err := s.CloudAccountProviderConfig.Validate(); err != nil {
 			return err
@@ -359,19 +375,19 @@ func (s *GetCloudAccountResponseBodyCloudAccount) Validate() error {
 }
 
 type GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult struct {
-	// The error reason. This field returns a value when the health check status is unhealthy.
+	// The error cause. This field returns a value when the health check status is unhealthy.
 	ErrorReason *GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResultErrorReason `json:"ErrorReason,omitempty" xml:"ErrorReason,omitempty" type:"Struct"`
-	// The last check time in UNIX timestamp format. Unit: milliseconds.
+	// The last check time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1649830226000
 	LastCheckTime *int64 `json:"LastCheckTime,omitempty" xml:"LastCheckTime,omitempty"`
-	// The cloud account health check result. Valid values:
+	// The health check result of the cloud account. Valid values:
 	//
-	// - success: Success.
+	// - success: Succeeded.
 	//
-	// - failed: Failure.
+	// - failed: Failed.
 	//
 	// example:
 	//
@@ -468,6 +484,32 @@ func (s *GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResultErr
 	return dara.Validate(s)
 }
 
+type GetCloudAccountResponseBodyCloudAccountCloudAccountOwner struct {
+	// The user IDs of the owners. If not configured, an empty array is returned.
+	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
+}
+
+func (s GetCloudAccountResponseBodyCloudAccountCloudAccountOwner) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetCloudAccountResponseBodyCloudAccountCloudAccountOwner) GoString() string {
+	return s.String()
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountCloudAccountOwner) GetUserIds() []*string {
+	return s.UserIds
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountCloudAccountOwner) SetUserIds(v []*string) *GetCloudAccountResponseBodyCloudAccountCloudAccountOwner {
+	s.UserIds = v
+	return s
+}
+
+func (s *GetCloudAccountResponseBodyCloudAccountCloudAccountOwner) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig struct {
 	// The audience identifier.
 	//
@@ -487,7 +529,7 @@ type GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig struct {
 	//
 	// https://xxxxx.aliyunidaas.com/api/v2/iauths_system/oauth2
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
-	// The public key endpoint for signature verification.
+	// The signature verification public key endpoint.
 	//
 	// example:
 	//
