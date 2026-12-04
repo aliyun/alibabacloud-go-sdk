@@ -48,9 +48,9 @@ type iListChatappMessageShrinkRequest interface {
 }
 
 type ListChatappMessageShrinkRequest struct {
-	// The business number.
+	// The business phone number.
 	//
-	// - For a WhatsApp channel, you can view the business number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **WABA Management*	- > **Number Management*	- page.
+	// - For a WhatsApp channel, you can view the business phone number on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **WABA Management*	- > **Number Management*	- page.
 	//
 	// <props="intl">- For a Viber channel, you can view the Service ID on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Service Account Management*	- page.
 	//
@@ -62,9 +62,9 @@ type ListChatappMessageShrinkRequest struct {
 	BusinessNumber *string `json:"BusinessNumber,omitempty" xml:"BusinessNumber,omitempty"`
 	// The channel type. Valid values:
 	//
-	// - **whatsapp**
+	// - **whatsapp**.
 	//
-	// - **viber**
+	// - **viber**.
 	//
 	// This parameter is required.
 	//
@@ -100,23 +100,25 @@ type ListChatappMessageShrinkRequest struct {
 	EndTimeStr *string `json:"EndTimeStr,omitempty" xml:"EndTimeStr,omitempty"`
 	// The message type. Valid values:
 	//
-	// - DOWN: downstream message.
+	// - DOWN: Downstream message.
 	//
-	// - UP: upstream message.
+	// - UP: Upstream message.
 	//
 	// example:
 	//
 	// UP
 	EventAction *string `json:"EventAction,omitempty" xml:"EventAction,omitempty"`
-	// The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **Message List*	- > **Batch Sending List*	- page.
+	// The batch message ID. You can view the batch message ID on the [**Channel Management**](https://chatapp.console.alibabacloud.com/CustomerList) > **Management*	- > **Message List*	- > **Batch Send List*	- page.
 	//
 	// example:
 	//
 	// 9292****
 	GroupMessageId *string `json:"GroupMessageId,omitempty" xml:"GroupMessageId,omitempty"`
+	// The message item.
+	//
 	// example:
 	//
-	// 示例值
+	// Sample value
 	MessageItem *string `json:"MessageItem,omitempty" xml:"MessageItem,omitempty"`
 	// The message status.
 	//
@@ -149,7 +151,7 @@ type ListChatappMessageShrinkRequest struct {
 	//
 	// 9938***
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The user phone number. This refers to the user phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message Sending*	- page.
+	// The user phone number. This is the phone number that you imported when sending messages on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Send Messages*	- page.
 	//
 	// example:
 	//

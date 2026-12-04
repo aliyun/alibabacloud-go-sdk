@@ -50,7 +50,7 @@ type CreateChatFlowResponseBody struct {
 	//
 	// None
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
@@ -64,9 +64,9 @@ type CreateChatFlowResponseBody struct {
 	Response map[string]interface{} `json:"Response,omitempty" xml:"Response,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation is successful.
 	//
-	// - false: Failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

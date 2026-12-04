@@ -1103,11 +1103,11 @@ func (client *Client) ChangeResourceGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Binds a WABA to the northbound interface.
+// Binds a Waba to a northbound interface.
 //
 // Description:
 //
-// The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.
+// The QPS limit for this API operation is 10 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
 //
 // @param request - ChatappBindWabaRequest
 //
@@ -1693,9 +1693,9 @@ func (client *Client) CopyTemplateWithContext(ctx context.Context, request *Copy
 //
 // Description:
 //
-// - You can use this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) interface.
+// - You can call this operation to create a flow, or manually create a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
 //
-// - After creating a flow, refer to [Flow Editor component description](https://help.aliyun.com/document_detail/2836818.html) for canvas orchestration.
+// - After you create a flow, refer to [Flow Editor component documentation](https://help.aliyun.com/document_detail/2836818.html) to orchestrate the canvas.
 //
 // @param tmpReq - CreateChatFlowRequest
 //
@@ -1752,6 +1752,10 @@ func (client *Client) CreateChatFlowWithContext(ctx context.Context, tmpReq *Cre
 		query["LifeCycleExtendDataV2"] = request.LifeCycleExtendDataV2Shrink
 	}
 
+	if !dara.IsNil(request.Mode) {
+		query["Mode"] = request.Mode
+	}
+
 	if !dara.IsNil(request.OwnerId) {
 		query["OwnerId"] = request.OwnerId
 	}
@@ -1801,11 +1805,11 @@ func (client *Client) CreateChatFlowWithContext(ctx context.Context, tmpReq *Cre
 //
 // Description:
 //
-// - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder).
+// - You can call this operation to create and import a flow, or manually create and import a flow in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console.
 //
-// - Before calling this operation, ensure that you have the exported flow DSL data.
+// - Before calling this operation, make sure that you have the exported flow DSL data.
 //
-// - If you do not have the exported flow DSL data, click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.
+// - If you do not have the exported flow DSL data, you can click the flow name in the [Flow Editor](https://chatapp.console.aliyun.com/ChatFlowBuilder) console to go to the canvas orchestration page, orchestrate canvas components, save the flow, and then export it as a JSON data file.
 //
 // @param tmpReq - CreateChatFlowByImportRequest
 //
@@ -1852,6 +1856,10 @@ func (client *Client) CreateChatFlowByImportWithContext(ctx context.Context, tmp
 
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
+	}
+
+	if !dara.IsNil(request.TemplateId) {
+		query["TemplateId"] = request.TemplateId
 	}
 
 	if !dara.IsNil(request.Title) {
@@ -7507,9 +7515,9 @@ func (client *Client) ListChatGroupParticipantsWithContext(ctx context.Context, 
 //
 // - You can call this operation to query the message list, or view it on the [**Channel Management**](https://chatapp.console.aliyun.com/CustomerList) > **Management*	- > **Message List*	- page.
 //
-// - This operation only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
+// - This API only supports querying the message list for WhatsApp<props="intl"> and Viber channels.
 //
-// - Before you call this operation, make sure that you have created a WhatsApp<props="intl"> or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.
+// - Before calling this operation, ensure that you have created a WhatsApp<props="intl"> or Viber channel, bound a phone number or business account ID, created and approved a template, and sent messages through the channel.
 //
 // @param tmpReq - ListChatappMessageRequest
 //

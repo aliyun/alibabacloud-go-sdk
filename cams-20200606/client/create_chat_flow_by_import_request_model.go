@@ -23,6 +23,8 @@ type iCreateChatFlowByImportRequest interface {
 	GetResourceOwnerAccount() *string
 	SetResourceOwnerId(v int64) *CreateChatFlowByImportRequest
 	GetResourceOwnerId() *int64
+	SetTemplateId(v int64) *CreateChatFlowByImportRequest
+	GetTemplateId() *int64
 	SetTitle(v string) *CreateChatFlowByImportRequest
 	GetTitle() *string
 }
@@ -40,7 +42,7 @@ type CreateChatFlowByImportRequest struct {
 	//
 	// {}
 	BizExtend map[string]interface{} `json:"BizExtend,omitempty" xml:"BizExtend,omitempty"`
-	// The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click **Settings*	- > **Export*	- in the upper-right corner of the canvas to export and view it as a JSON data file.
+	// The imported flow DSL data, which is a JSON-formatted string. You can orchestrate flow components on the canvas in the flow editor in advance, save the flow, and then click **Settings*	- > **Export*	- in the upper-right corner of the canvas orchestration page to export and view it as a JSON data file.
 	//
 	// example:
 	//
@@ -67,7 +69,7 @@ type CreateChatFlowByImportRequest struct {
 	// }
 	FlowViewModel *string `json:"FlowViewModel,omitempty" xml:"FlowViewModel,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The remark of the flow.
+	// The flow remark.
 	//
 	// example:
 	//
@@ -75,7 +77,13 @@ type CreateChatFlowByImportRequest struct {
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The title of the flow.
+	// The template ID.
+	//
+	// example:
+	//
+	// 12
+	TemplateId *int64 `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
+	// The flow title.
 	//
 	// example:
 	//
@@ -119,6 +127,10 @@ func (s *CreateChatFlowByImportRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
 
+func (s *CreateChatFlowByImportRequest) GetTemplateId() *int64 {
+	return s.TemplateId
+}
+
 func (s *CreateChatFlowByImportRequest) GetTitle() *string {
 	return s.Title
 }
@@ -155,6 +167,11 @@ func (s *CreateChatFlowByImportRequest) SetResourceOwnerAccount(v string) *Creat
 
 func (s *CreateChatFlowByImportRequest) SetResourceOwnerId(v int64) *CreateChatFlowByImportRequest {
 	s.ResourceOwnerId = &v
+	return s
+}
+
+func (s *CreateChatFlowByImportRequest) SetTemplateId(v int64) *CreateChatFlowByImportRequest {
+	s.TemplateId = &v
 	return s
 }
 

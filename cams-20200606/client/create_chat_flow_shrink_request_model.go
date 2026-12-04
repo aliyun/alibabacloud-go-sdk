@@ -23,6 +23,8 @@ type iCreateChatFlowShrinkRequest interface {
 	GetLifeCycleExtendDataShrink() *string
 	SetLifeCycleExtendDataV2Shrink(v string) *CreateChatFlowShrinkRequest
 	GetLifeCycleExtendDataV2Shrink() *string
+	SetMode(v string) *CreateChatFlowShrinkRequest
+	GetMode() *string
 	SetOwnerId(v int64) *CreateChatFlowShrinkRequest
 	GetOwnerId() *int64
 	SetRemark(v string) *CreateChatFlowShrinkRequest
@@ -52,13 +54,13 @@ type CreateChatFlowShrinkRequest struct {
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	CreateFromFlowCode *string `json:"CreateFromFlowCode,omitempty" xml:"CreateFromFlowCode,omitempty"`
 	// The source flow version.
 	//
 	// example:
 	//
-	// Example value example value example value
+	// Sample value
 	CreateFromFlowVersion *string `json:"CreateFromFlowVersion,omitempty" xml:"CreateFromFlowVersion,omitempty"`
 	// The flow trigger type. Valid values:
 	//
@@ -82,16 +84,22 @@ type CreateChatFlowShrinkRequest struct {
 	LifeCycleExtendDataShrink *string `json:"LifeCycleExtendData,omitempty" xml:"LifeCycleExtendData,omitempty"`
 	// The lifecycle extension input parameters.
 	LifeCycleExtendDataV2Shrink *string `json:"LifeCycleExtendDataV2,omitempty" xml:"LifeCycleExtendDataV2,omitempty"`
-	OwnerId                     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The flow remark.
+	// The creation mode.
 	//
 	// example:
 	//
-	// Trigger and deliver a verification template through the API
+	// AI
+	Mode    *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The remark of the flow.
+	//
+	// example:
+	//
+	// Trigger verification template delivery via API
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The flow title.
+	// The title of the flow.
 	//
 	// example:
 	//
@@ -133,6 +141,10 @@ func (s *CreateChatFlowShrinkRequest) GetLifeCycleExtendDataShrink() *string {
 
 func (s *CreateChatFlowShrinkRequest) GetLifeCycleExtendDataV2Shrink() *string {
 	return s.LifeCycleExtendDataV2Shrink
+}
+
+func (s *CreateChatFlowShrinkRequest) GetMode() *string {
+	return s.Mode
 }
 
 func (s *CreateChatFlowShrinkRequest) GetOwnerId() *int64 {
@@ -187,6 +199,11 @@ func (s *CreateChatFlowShrinkRequest) SetLifeCycleExtendDataShrink(v string) *Cr
 
 func (s *CreateChatFlowShrinkRequest) SetLifeCycleExtendDataV2Shrink(v string) *CreateChatFlowShrinkRequest {
 	s.LifeCycleExtendDataV2Shrink = &v
+	return s
+}
+
+func (s *CreateChatFlowShrinkRequest) SetMode(v string) *CreateChatFlowShrinkRequest {
+	s.Mode = &v
 	return s
 }
 

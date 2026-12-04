@@ -23,6 +23,8 @@ type iCreateChatFlowRequest interface {
 	GetLifeCycleExtendData() map[string]*string
 	SetLifeCycleExtendDataV2(v map[string]interface{}) *CreateChatFlowRequest
 	GetLifeCycleExtendDataV2() map[string]interface{}
+	SetMode(v string) *CreateChatFlowRequest
+	GetMode() *string
 	SetOwnerId(v int64) *CreateChatFlowRequest
 	GetOwnerId() *int64
 	SetRemark(v string) *CreateChatFlowRequest
@@ -52,13 +54,13 @@ type CreateChatFlowRequest struct {
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	CreateFromFlowCode *string `json:"CreateFromFlowCode,omitempty" xml:"CreateFromFlowCode,omitempty"`
 	// The source flow version.
 	//
 	// example:
 	//
-	// Example value example value example value
+	// Sample value
 	CreateFromFlowVersion *string `json:"CreateFromFlowVersion,omitempty" xml:"CreateFromFlowVersion,omitempty"`
 	// The flow trigger type. Valid values:
 	//
@@ -82,16 +84,22 @@ type CreateChatFlowRequest struct {
 	LifeCycleExtendData map[string]*string `json:"LifeCycleExtendData,omitempty" xml:"LifeCycleExtendData,omitempty"`
 	// The lifecycle extension input parameters.
 	LifeCycleExtendDataV2 map[string]interface{} `json:"LifeCycleExtendDataV2,omitempty" xml:"LifeCycleExtendDataV2,omitempty"`
-	OwnerId               *int64                 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The flow remark.
+	// The creation mode.
 	//
 	// example:
 	//
-	// Trigger and deliver a verification template through the API
+	// AI
+	Mode    *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The remark of the flow.
+	//
+	// example:
+	//
+	// Trigger verification template delivery via API
 	Remark               *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The flow title.
+	// The title of the flow.
 	//
 	// example:
 	//
@@ -133,6 +141,10 @@ func (s *CreateChatFlowRequest) GetLifeCycleExtendData() map[string]*string {
 
 func (s *CreateChatFlowRequest) GetLifeCycleExtendDataV2() map[string]interface{} {
 	return s.LifeCycleExtendDataV2
+}
+
+func (s *CreateChatFlowRequest) GetMode() *string {
+	return s.Mode
 }
 
 func (s *CreateChatFlowRequest) GetOwnerId() *int64 {
@@ -187,6 +199,11 @@ func (s *CreateChatFlowRequest) SetLifeCycleExtendData(v map[string]*string) *Cr
 
 func (s *CreateChatFlowRequest) SetLifeCycleExtendDataV2(v map[string]interface{}) *CreateChatFlowRequest {
 	s.LifeCycleExtendDataV2 = v
+	return s
+}
+
+func (s *CreateChatFlowRequest) SetMode(v string) *CreateChatFlowRequest {
+	s.Mode = &v
 	return s
 }
 

@@ -24,7 +24,7 @@ type iListChatappMessageResponseBody interface {
 }
 
 type ListChatappMessageResponseBody struct {
-	// The access denied details.
+	// The access denial details.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type ListChatappMessageResponseBody struct {
 	//
 	// 608F9CCA-B5EB-3D72-8047-B25D6D75BDEC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: The call is successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The call fails.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ func (s *ListChatappMessageResponseBody) Validate() error {
 }
 
 type ListChatappMessageResponseBodyData struct {
-	// The business number.
+	// The business phone number.
 	//
 	// example:
 	//
@@ -186,9 +186,9 @@ type ListChatappMessageResponseBodyData struct {
 	EventAction *string `json:"EventAction,omitempty" xml:"EventAction,omitempty"`
 	// The name of the upstream or downstream message. Valid values:
 	//
-	// - DOWN: downstream message.
+	// - DOWN: Downstream message.
 	//
-	// - UP: upstream message.
+	// - UP: Upstream message.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// None
 	FailBackContent *string `json:"FailBackContent,omitempty" xml:"FailBackContent,omitempty"`
-	// Specifies whether the message falls back to SMS. Valid values:
+	// Specifies whether to fall back to SMS. Valid values:
 	//
 	// - Y: Yes.
 	//
@@ -270,7 +270,7 @@ type ListChatappMessageResponseBodyData struct {
 	//
 	// 202507
 	Month *string `json:"Month,omitempty" xml:"Month,omitempty"`
-	// The sending time in ISO 8601 format, including the time zone offset.
+	// The sending time, in ISO 8601 format with a time zone offset.
 	//
 	// example:
 	//
