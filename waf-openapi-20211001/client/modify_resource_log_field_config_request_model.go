@@ -48,7 +48,7 @@ type ModifyResourceLogFieldConfigRequest struct {
 	//
 	// example:
 	//
-	// {\\"request_header\\":\\"Ali-Cdn-Real-Ip\\"}
+	// {\"request_header\":\"Ali-Cdn-Real-Ip\"}
 	ExtendConfig *string `json:"ExtendConfig,omitempty" xml:"ExtendConfig,omitempty"`
 	// The list of log fields to deliver. Specify the fields in the "a,b,c,..." format.
 	//
@@ -78,7 +78,7 @@ type ModifyResourceLogFieldConfigRequest struct {
 	//
 	// example:
 	//
-	// [{\\"logType\\":\\"blockLog\\",\\"rate\\":100},{\\"logType\\":\\"normalRequestLog\\",\\"rate\\":100},{\\"logType\\":\\"checkLog\\",\\"rate\\":100}]
+	// [{\"logType\":\"blockLog\",\"rate\":100},{\"logType\":\"normalRequestLog\",\"rate\":100},{\"logType\":\"checkLog\",\"rate\":100}]
 	LogDeliveryStrategy *string `json:"LogDeliveryStrategy,omitempty" xml:"LogDeliveryStrategy,omitempty"`
 	// The region where the WAF instance resides. Valid values:
 	//

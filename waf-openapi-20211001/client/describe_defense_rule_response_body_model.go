@@ -66,7 +66,7 @@ type DescribeDefenseRuleResponseBodyRule struct {
 	//
 	// example:
 	//
-	// {\\"status\\":1,\\"policyId\\":1012,\\"action\\":\\"block\\"}
+	// {\"status\":1,\"policyId\":1012,\"action\":\"block\"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The origin of the protection rule. Valid values:
 	//

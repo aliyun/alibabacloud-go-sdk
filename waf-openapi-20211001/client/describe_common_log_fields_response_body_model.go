@@ -18,15 +18,15 @@ type iDescribeCommonLogFieldsResponseBody interface {
 }
 
 type DescribeCommonLogFieldsResponseBody struct {
-	// The list of log fields returned.
+	// The list of log fields.
 	LogFieldList []*DescribeCommonLogFieldsResponseBodyLogFieldList `json:"LogFieldList,omitempty" xml:"LogFieldList,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// AB0775EB-2594-598A-97E1-51B1*******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of log fields returned.
+	// The total number of log fields.
 	//
 	// example:
 	//
@@ -93,7 +93,7 @@ type DescribeCommonLogFieldsResponseBodyLogFieldList struct {
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// Indicates whether the log field is required.
+	// Specifies whether the log field is required.
 	//
 	// - **true**: The log field is required.
 	//
@@ -103,9 +103,9 @@ type DescribeCommonLogFieldsResponseBodyLogFieldList struct {
 	//
 	// true
 	IsRequired *bool `json:"IsRequired,omitempty" xml:"IsRequired,omitempty"`
-	// The name of the log field.
+	// The log field.
 	//
-	// > For more information about the log fields, see [**Log field descriptions**](https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/fields-in-logs?spm=openapi-amp.newDocPublishment.0.0.ccef281fNAb0XR).
+	// > For more information about the meanings of specific log fields, see the **WAF official documentation*	- ([**Log field descriptions**](https://www.alibabacloud.com/help/en/waf/web-application-firewall-3-0/user-guide/fields-in-logs)).
 	//
 	// example:
 	//
@@ -117,13 +117,29 @@ type DescribeCommonLogFieldsResponseBodyLogFieldList struct {
 	//
 	// - **1**: online or in use.
 	//
-	// - **2**: about to be unpublished.
+	// - **2**: pending offline.
 	//
-	// - **3**: about to be published.
+	// - **3**: pending online.
 	//
 	// example:
 	//
 	// 1
+	LogKeyStatus *int32 `json:"LogKeyStatus,omitempty" xml:"LogKeyStatus,omitempty"`
+	// Deprecated
+	//
+	// The status of the log field. Valid values:
+	//
+	// - **0**: offline.
+	//
+	// - **1**: online or in use.
+	//
+	// - **2**: pending offline.
+	//
+	// - **3**: pending online.
+	//
+	// example:
+	//
+	// false
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
@@ -147,6 +163,10 @@ func (s *DescribeCommonLogFieldsResponseBodyLogFieldList) GetLogKey() *string {
 	return s.LogKey
 }
 
+func (s *DescribeCommonLogFieldsResponseBodyLogFieldList) GetLogKeyStatus() *int32 {
+	return s.LogKeyStatus
+}
+
 func (s *DescribeCommonLogFieldsResponseBodyLogFieldList) GetStatus() *bool {
 	return s.Status
 }
@@ -163,6 +183,11 @@ func (s *DescribeCommonLogFieldsResponseBodyLogFieldList) SetIsRequired(v bool) 
 
 func (s *DescribeCommonLogFieldsResponseBodyLogFieldList) SetLogKey(v string) *DescribeCommonLogFieldsResponseBodyLogFieldList {
 	s.LogKey = &v
+	return s
+}
+
+func (s *DescribeCommonLogFieldsResponseBodyLogFieldList) SetLogKeyStatus(v int32) *DescribeCommonLogFieldsResponseBodyLogFieldList {
+	s.LogKeyStatus = &v
 	return s
 }
 

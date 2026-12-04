@@ -68,7 +68,7 @@ type DescribeDefenseRulesRequest struct {
 	//
 	// example:
 	//
-	// {\\"name\\":\\"IPblock_20220822_10\\",\\"scene\\":\\"custom_acl\\",\\"templateId\\":5327}
+	// {\"name\":\"IPblock_20220822_10\",\"scene\":\"custom_acl\",\"templateId\":5327}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The region where the WAF instance resides. Valid values:
 	//

@@ -50,7 +50,7 @@ type DescribeApisecEventDetailResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"location\\":[\\"FR\\",\\"CN\\"],\\"location_type\\":\\"country\\"}
+	// {\"location\":[\"FR\",\"CN\"],\"location_type\":\"country\"}
 	DetailValue *string `json:"DetailValue,omitempty" xml:"DetailValue,omitempty"`
 	// The end time of the query. The time is a UNIX timestamp in UTC. Unit: seconds.
 	//

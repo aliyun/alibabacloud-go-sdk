@@ -22,7 +22,7 @@ type CreatePostpaidInstanceResponseBody struct {
 	//
 	// waf_v2_public_cn-x0r****gr1i
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

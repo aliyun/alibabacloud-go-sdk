@@ -22,7 +22,7 @@ type iCreatePocFunctionRequest interface {
 type CreatePocFunctionRequest struct {
 	// The ID of the WAF instance.
 	//
-	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
+	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
 	//
 	// This parameter is required.
 	//
@@ -50,9 +50,9 @@ type CreatePocFunctionRequest struct {
 	//
 	// - **apisec**: API security
 	//
-	// - **botWeb**: bot management for web
+	// - **botWeb**: web protection in Bot Management
 	//
-	// - **botApp**: bot management for apps
+	// - **botApp**: app protection in Bot Management
 	//
 	// - **largeLanguageModel**: AI application protection
 	//

@@ -117,7 +117,7 @@ type DescribeHybridCloudClusterRulesResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"check_mode\\": \\"all\\", \\"type\\": \\"exact\\", \\"substance\\": \\"122\\"}
+	// {\"check_mode\": \"all\", \"type\": \"exact\", \"substance\": \"122\"}
 	RuleConfig *string `json:"RuleConfig,omitempty" xml:"RuleConfig,omitempty"`
 	// The type of the rule. Valid value:
 	//

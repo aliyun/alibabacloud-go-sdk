@@ -68,7 +68,7 @@ type DescribeUserLogFieldConfigResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"request_header\\":\\"Ali-Cdn-Real-Ip\\"}
+	// {\"request_header\":\"Ali-Cdn-Real-Ip\"}
 	ExtendConfig *string `json:"ExtendConfig,omitempty" xml:"ExtendConfig,omitempty"`
 	// The list of log fields to be delivered, in the format of "a,b,c,...".
 	//
@@ -82,7 +82,7 @@ type DescribeUserLogFieldConfigResponseBody struct {
 	//
 	// example:
 	//
-	// [{\\"logType\\":\\"blockLog\\",\\"rate\\":100},{\\"logType\\":\\"normalRequestLog\\",\\"rate\\":100},{\\"logType\\":\\"checkLog\\",\\"rate\\":100}]
+	// [{\"logType\":\"blockLog\",\"rate\":100},{\"logType\":\"normalRequestLog\",\"rate\":100},{\"logType\":\"checkLog\",\"rate\":100}]
 	LogDeliveryStrategy *string `json:"LogDeliveryStrategy,omitempty" xml:"LogDeliveryStrategy,omitempty"`
 	// The request ID.
 	//

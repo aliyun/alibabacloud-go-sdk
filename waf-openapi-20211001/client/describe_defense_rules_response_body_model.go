@@ -95,7 +95,7 @@ type DescribeDefenseRulesResponseBodyRules struct {
 	//
 	// example:
 	//
-	// {\\"policyId\\":1012,\\"action\\":\\"block\\"}
+	// {\"policyId\":1012,\"action\":\"block\"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The source of the protection rule. Valid values:
 	//
@@ -195,7 +195,7 @@ type DescribeDefenseRulesResponseBodyRules struct {
 	//
 	// example:
 	//
-	// {\\"DetectType\\":\\"sqli\\"}
+	// {\"DetectType\":\"sqli\"}
 	ExternalInfo *string `json:"ExternalInfo,omitempty" xml:"ExternalInfo,omitempty"`
 	// The time when the protection rule was created. This value is a UNIX timestamp. Unit: milliseconds.
 	//

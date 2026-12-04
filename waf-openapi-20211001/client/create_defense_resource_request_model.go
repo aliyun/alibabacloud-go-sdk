@@ -60,7 +60,7 @@ type CreateDefenseResourceRequest struct {
 	//
 	// example:
 	//
-	// {\\"domain\\": \\"zhhclb4test096-05111.test.com\\"}
+	// {\"domain\": \"zhhclb4test096-05111.test.com\"}
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// The ID of the WAF instance.
 	//

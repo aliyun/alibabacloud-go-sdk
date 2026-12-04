@@ -88,7 +88,7 @@ type ModifyHybridCloudClusterRuleRequest struct {
 	//
 	// example:
 	//
-	// {\\"check_mode\\": \\"all\\", \\"type\\": \\"exact\\", \\"substance\\": \\"122\\"}
+	// {\"check_mode\": \"all\", \"type\": \"exact\", \"substance\": \"122\"}
 	RuleConfig *string `json:"RuleConfig,omitempty" xml:"RuleConfig,omitempty"`
 	// The status of the rule. Valid values:
 	//

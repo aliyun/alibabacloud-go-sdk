@@ -104,7 +104,7 @@ type DescribePostpayBillsResponseBodyBillDetail struct {
 	//
 	// example:
 	//
-	// {\\"aiWhiteListTemplateCount\\":4,\\"apisecResourceCount\\":2,\\"botAppTemplateCount\\":1,\\"botWebTemplateCount\\":4,\\"ccRuleCount\\":1,\\"customAclAdvanceRuleCount\\":4,\\"customResponseRuleCount\\":5,\\"dlpRuleCount\\":1,\\"gslb\\":1,\\"instanceFee\\":1,\\"ipv6\\":1,\\"nonPort\\":1,\\"qps\\":0,\\"regionBlockRuleCount\\":1,\\"threatIntelligenceTemplateCount\\":1,\\"wafBaseTemplateCount\\":4}
+	// {\"aiWhiteListTemplateCount\":4,\"apisecResourceCount\":2,\"botAppTemplateCount\":1,\"botWebTemplateCount\":4,\"ccRuleCount\":1,\"customAclAdvanceRuleCount\":4,\"customResponseRuleCount\":5,\"dlpRuleCount\":1,\"gslb\":1,\"instanceFee\":1,\"ipv6\":1,\"nonPort\":1,\"qps\":0,\"regionBlockRuleCount\":1,\"threatIntelligenceTemplateCount\":1,\"wafBaseTemplateCount\":4}
 	ChargeData *string `json:"ChargeData,omitempty" xml:"ChargeData,omitempty"`
 	// The total Credit.
 	//
@@ -116,7 +116,7 @@ type DescribePostpayBillsResponseBodyBillDetail struct {
 	//
 	// example:
 	//
-	// {\\"apisecTraffic\\":\\"8000\\",\\"apisecResourceCount\\":\\"3\\"}
+	// {\"apisecTraffic\":\"8000\",\"apisecResourceCount\":\"3\"}
 	CreditChargeData *string `json:"CreditChargeData,omitempty" xml:"CreditChargeData,omitempty"`
 	// The total SeCU.
 	//

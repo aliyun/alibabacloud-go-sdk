@@ -52,7 +52,7 @@ type DescribeDefenseResourcesRequest struct {
 	//
 	// example:
 	//
-	// {\\"product\\":\\"waf\\"}
+	// {\"product\":\"waf\"}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The region where the WAF instance resides. Valid values:
 	//

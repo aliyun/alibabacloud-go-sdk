@@ -82,9 +82,9 @@ type CreateHybridCloudClusterRuleRequest struct {
 	//
 	// example:
 	//
-	// full volume drainage:{\\"check_mode\\": \\"all\\", \\"type\\": \\"exact\\", \\"substance\\": \\"122\\"}
+	// full volume drainage:{\"check_mode\": \"all\", \"type\": \"exact\", \"substance\": \"122\"}
 	//
-	// Specified partial drainage：{\\"check_mode\\": \\"part\\", \\"type\\": \\"exact\\", \\"substance\\": \\"12222\\"}
+	// Specified partial drainage：{\"check_mode\": \"part\", \"type\": \"exact\", \"substance\": \"12222\"}
 	RuleConfig *string `json:"RuleConfig,omitempty" xml:"RuleConfig,omitempty"`
 	// The rule status. Valid values:
 	//

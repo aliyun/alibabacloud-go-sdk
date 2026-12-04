@@ -86,7 +86,7 @@ type DescribeHybridCloudClusterRuleResponseBodyClusterRule struct {
 	//
 	// example:
 	//
-	// {\\"check_mode\\":\\"all\\",\\"exclude\\":{\\"exact\\":[],\\"regex\\":[]}}
+	// {\"check_mode\":\"all\",\"exclude\":{\"exact\":[],\"regex\":[]}}
 	RuleConfig *string `json:"RuleConfig,omitempty" xml:"RuleConfig,omitempty"`
 	// The rule status. Valid values:
 	//

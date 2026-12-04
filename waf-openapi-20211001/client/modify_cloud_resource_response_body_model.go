@@ -16,13 +16,13 @@ type iModifyCloudResourceResponseBody interface {
 }
 
 type ModifyCloudResourceResponseBody struct {
-	// The connected resource ID.
+	// The ID of the added resource.
 	//
 	// example:
 	//
 	// lb-xxx-80-clb7
 	CloudResource *string `json:"CloudResource,omitempty" xml:"CloudResource,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

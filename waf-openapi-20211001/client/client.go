@@ -1972,7 +1972,11 @@ func (client *Client) CreateMemberAccounts(request *CreateMemberAccountsRequest)
 
 // Summary:
 //
-// Enables the POC feature trial.
+// Enables the trial of the POC feature.
+//
+// Description:
+//
+// Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
 //
 // @param request - CreatePocFunctionRequest
 //
@@ -2028,7 +2032,11 @@ func (client *Client) CreatePocFunctionWithOptions(request *CreatePocFunctionReq
 
 // Summary:
 //
-// Enables the POC feature trial.
+// Enables the trial of the POC feature.
+//
+// Description:
+//
+// Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (`default_version`) is not supported. Before you call this operation, you can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation and check the `Edition` response parameter to determine whether the current instance meets the requirements.
 //
 // @param request - CreatePocFunctionRequest
 //
@@ -2046,24 +2054,30 @@ func (client *Client) CreatePocFunction(request *CreatePocFunctionRequest) (_res
 
 // Summary:
 //
-// Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+// Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
 //
 // Description:
 //
-// Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+// Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
 //
-// @param request - CreatePostpaidInstanceRequest
+// @param tmpReq - CreatePostpaidInstanceRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreatePostpaidInstanceResponse
-func (client *Client) CreatePostpaidInstanceWithOptions(request *CreatePostpaidInstanceRequest, runtime *dara.RuntimeOptions) (_result *CreatePostpaidInstanceResponse, _err error) {
+func (client *Client) CreatePostpaidInstanceWithOptions(tmpReq *CreatePostpaidInstanceRequest, runtime *dara.RuntimeOptions) (_result *CreatePostpaidInstanceResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreatePostpaidInstanceShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.SaleSpec) {
+		request.SaleSpecShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SaleSpec, dara.String("SaleSpec"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
@@ -2071,6 +2085,10 @@ func (client *Client) CreatePostpaidInstanceWithOptions(request *CreatePostpaidI
 
 	if !dara.IsNil(request.ResourceManagerResourceGroupId) {
 		query["ResourceManagerResourceGroupId"] = request.ResourceManagerResourceGroupId
+	}
+
+	if !dara.IsNil(request.SaleSpecShrink) {
+		query["SaleSpec"] = request.SaleSpecShrink
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2098,11 +2116,11 @@ func (client *Client) CreatePostpaidInstanceWithOptions(request *CreatePostpaidI
 
 // Summary:
 //
-// Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.
+// Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.
 //
 // Description:
 //
-// Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance already exists, call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.
+// Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to check whether a WAF instance already exists in the region specified by **RegionId**. If a pay-as-you-go instance exists, you can call the [ReleaseInstance](https://help.aliyun.com/document_detail/2834183.html) operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.
 //
 // @param request - CreatePostpaidInstanceRequest
 //
@@ -2444,7 +2462,7 @@ func (client *Client) DeleteApisecEvents(request *DeleteApisecEventsRequest) (_r
 
 // Summary:
 //
-// Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+// Cancels cloud native mode. Only ECS and CLB are supported.
 //
 // @param request - DeleteCloudResourceRequest
 //
@@ -2512,7 +2530,7 @@ func (client *Client) DeleteCloudResourceWithOptions(request *DeleteCloudResourc
 
 // Summary:
 //
-// Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).
+// Cancels cloud native mode. Only ECS and CLB are supported.
 //
 // @param request - DeleteCloudResourceRequest
 //
@@ -7760,7 +7778,7 @@ func (client *Client) DescribeCnameCount(request *DescribeCnameCountRequest) (_r
 
 // Summary:
 //
-// Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+// Queries all log fields supported by Simple Log Service for WAF.
 //
 // @param tmpReq - DescribeCommonLogFieldsRequest
 //
@@ -7830,7 +7848,7 @@ func (client *Client) DescribeCommonLogFieldsWithOptions(tmpReq *DescribeCommonL
 
 // Summary:
 //
-// Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).
+// Queries all log fields supported by Simple Log Service for WAF.
 //
 // @param request - DescribeCommonLogFieldsRequest
 //
@@ -18406,7 +18424,7 @@ func (client *Client) ModifyApisecStatus(request *ModifyApisecStatusRequest) (_r
 
 // Summary:
 //
-// Modifies the configuration of a cloud service that is connected to WAF.
+// Modifies the configuration of a cloud service that is added to WAF.
 //
 // @param tmpReq - ModifyCloudResourceRequest
 //
@@ -18480,7 +18498,7 @@ func (client *Client) ModifyCloudResourceWithOptions(tmpReq *ModifyCloudResource
 
 // Summary:
 //
-// Modifies the configuration of a cloud service that is connected to WAF.
+// Modifies the configuration of a cloud service that is added to WAF.
 //
 // @param request - ModifyCloudResourceRequest
 //

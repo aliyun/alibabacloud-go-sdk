@@ -556,7 +556,7 @@ type DescribeHybridCloudResourceDetailResponseBodyDomainRedirect struct {
 	//
 	// example:
 	//
-	// [{\\"backupRs\\":[],\\"location\\":\\"v3-test\\",\\"locationId\\":1148,\\"rs\\":[\\"39.98.217.197\\",\\"2.2.2.2\\"]}]
+	// [{\"backupRs\":[],\"location\":\"v3-test\",\"locationId\":1148,\"rs\":[\"39.98.217.197\",\"2.2.2.2\"]}]
 	RoutingRules *string `json:"RoutingRules,omitempty" xml:"RoutingRules,omitempty"`
 	// Indicates whether back-to-origin Server Name Indication (SNI) is enabled. Valid values:
 	//

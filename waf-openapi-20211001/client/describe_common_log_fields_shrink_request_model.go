@@ -26,7 +26,7 @@ type iDescribeCommonLogFieldsShrinkRequest interface {
 type DescribeCommonLogFieldsShrinkRequest struct {
 	// The ID of the WAF instance.
 	//
-	// > Call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
+	// > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
 	//
 	// This parameter is required.
 	//
@@ -34,21 +34,21 @@ type DescribeCommonLogFieldsShrinkRequest struct {
 	//
 	// waf_v3prepaid_public_cn-l*****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Specifies whether to query for default log fields.
+	// Specifies whether the log field is a default field.
 	//
-	// - **true**: Queries for default log fields.
+	// - **true**: The log field is a default field.
 	//
-	// - **false**: Queries for non-default log fields.
+	// - **false**: The log field is not a default field.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// Specifies whether to query for required log fields.
+	// Specifies whether the log field is required.
 	//
-	// - **true**: Queries for required log fields.
+	// - **true**: The log field is required.
 	//
-	// - **false**: Queries for non-required log fields.
+	// - **false**: The log field is not required.
 	//
 	// example:
 	//
