@@ -22,10 +22,14 @@ type iVerifyIntelligentCaptchaResponseBody interface {
 }
 
 type VerifyIntelligentCaptchaResponseBody struct {
+	// The response code.
+	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The response message. The value is success if the request is successful.
+	//
 	// example:
 	//
 	// success
@@ -35,8 +39,11 @@ type VerifyIntelligentCaptchaResponseBody struct {
 	// example:
 	//
 	// 95784F***D39FDC5
-	RequestId *string                                     `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Result    *VerifyIntelligentCaptchaResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The returned result.
+	Result *VerifyIntelligentCaptchaResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -106,8 +113,24 @@ func (s *VerifyIntelligentCaptchaResponseBody) Validate() error {
 }
 
 type VerifyIntelligentCaptchaResponseBodyResult struct {
-	CertifyId  *string `json:"CertifyId,omitempty" xml:"CertifyId,omitempty"`
+	// The certification ID.
+	//
+	// example:
+	//
+	// AAAaaaAaAa
+	CertifyId *string `json:"CertifyId,omitempty" xml:"CertifyId,omitempty"`
+	// The result code of the CAPTCHA verification.
+	//
+	// example:
+	//
+	// F019
 	VerifyCode *string `json:"VerifyCode,omitempty" xml:"VerifyCode,omitempty"`
+	// The verification result. Valid values:
+	//
+	// - true: The verification is successful.
+	//
+	// - false: The verification fails.
+	//
 	// example:
 	//
 	// true

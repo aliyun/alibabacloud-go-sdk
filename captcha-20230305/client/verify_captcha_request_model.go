@@ -14,6 +14,8 @@ type iVerifyCaptchaRequest interface {
 }
 
 type VerifyCaptchaRequest struct {
+	// The verification parameter passed from the client.
+	//
 	// example:
 	//
 	// dsjidsjidsjkds*djsjdiskds

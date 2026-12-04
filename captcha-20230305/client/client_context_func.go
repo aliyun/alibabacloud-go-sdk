@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// 验证码验证
+// Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
 //
 // @param request - VerifyCaptchaRequest
 //
@@ -53,7 +53,7 @@ func (client *Client) VerifyCaptchaWithContext(ctx context.Context, request *Ver
 
 // Summary:
 //
-// 验证码验证
+// Intelligently verifies a CAPTCHA.
 //
 // @param request - VerifyIntelligentCaptchaRequest
 //

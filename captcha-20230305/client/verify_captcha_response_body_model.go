@@ -22,10 +22,14 @@ type iVerifyCaptchaResponseBody interface {
 }
 
 type VerifyCaptchaResponseBody struct {
+	// The response code.
+	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The response message. The value is success for a successful request.
+	//
 	// example:
 	//
 	// success
@@ -35,8 +39,11 @@ type VerifyCaptchaResponseBody struct {
 	// example:
 	//
 	// 95784F***D39FDC5
-	RequestId *string                          `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Result    *VerifyCaptchaResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The returned result.
+	Result *VerifyCaptchaResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -106,6 +113,12 @@ func (s *VerifyCaptchaResponseBody) Validate() error {
 }
 
 type VerifyCaptchaResponseBodyResult struct {
+	// The verification result. Valid values:
+	//
+	// - true: The verification is successful.
+	//
+	// - false: The verification failed.
+	//
 	// example:
 	//
 	// true

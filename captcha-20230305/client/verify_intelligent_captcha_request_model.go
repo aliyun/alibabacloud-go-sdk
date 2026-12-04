@@ -16,11 +16,18 @@ type iVerifyIntelligentCaptchaRequest interface {
 }
 
 type VerifyIntelligentCaptchaRequest struct {
+	// The verification parameter passed from the client.
+	//
 	// example:
 	//
 	// dsjidsjidsjkds*djsjdiskds
 	CaptchaVerifyParam *string `json:"CaptchaVerifyParam,omitempty" xml:"CaptchaVerifyParam,omitempty"`
-	SceneId            *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
+	// The scene ID.
+	//
+	// example:
+	//
+	// abcdefgh
+	SceneId *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
 }
 
 func (s VerifyIntelligentCaptchaRequest) String() string {

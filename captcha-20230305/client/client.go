@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,7 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("")
+	client.ProductId = dara.String("captcha")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -58,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// 验证码验证
+// Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
 //
 // @param request - VerifyCaptchaRequest
 //
@@ -102,7 +110,7 @@ func (client *Client) VerifyCaptchaWithOptions(request *VerifyCaptchaRequest, ru
 
 // Summary:
 //
-// 验证码验证
+// Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.
 //
 // @param request - VerifyCaptchaRequest
 //
@@ -120,7 +128,7 @@ func (client *Client) VerifyCaptcha(request *VerifyCaptchaRequest) (_result *Ver
 
 // Summary:
 //
-// 验证码验证
+// Intelligently verifies a CAPTCHA.
 //
 // @param request - VerifyIntelligentCaptchaRequest
 //
@@ -168,7 +176,7 @@ func (client *Client) VerifyIntelligentCaptchaWithOptions(request *VerifyIntelli
 
 // Summary:
 //
-// 验证码验证
+// Intelligently verifies a CAPTCHA.
 //
 // @param request - VerifyIntelligentCaptchaRequest
 //
