@@ -32,14 +32,15 @@ type iExportConversationDetailsRequest interface {
 }
 
 type ExportConversationDetailsRequest struct {
+  // The ABTest ID.
   AbTestId *string `json:"AbTestId,omitempty" xml:"AbTestId,omitempty"`
-  // The left boundary of the start date range.
+  // The lower bound of the start date range.
   // 
   // example:
   // 
   // 1582266750353
   BeginTimeLeftRange *int64 `json:"BeginTimeLeftRange,omitempty" xml:"BeginTimeLeftRange,omitempty"`
-  // The right boundary of the start date range.
+  // The upper bound of the start date range.
   // 
   // example:
   // 
@@ -62,8 +63,17 @@ type ExportConversationDetailsRequest struct {
   InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
   // The optional parameters.
   Options []*string `json:"Options,omitempty" xml:"Options,omitempty" type:"Repeated"`
+  // example:
+  // 
+  // 0
   Result *int32 `json:"Result,omitempty" xml:"Result,omitempty"`
+  // example:
+  // 
+  // 1
   RoundsLeftRange *int32 `json:"RoundsLeftRange,omitempty" xml:"RoundsLeftRange,omitempty"`
+  // example:
+  // 
+  // 5
   RoundsRightRange *int32 `json:"RoundsRightRange,omitempty" xml:"RoundsRightRange,omitempty"`
 }
 

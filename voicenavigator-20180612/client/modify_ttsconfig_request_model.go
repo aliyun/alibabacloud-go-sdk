@@ -40,18 +40,23 @@ type iModifyTTSConfigRequest interface {
 }
 
 type ModifyTTSConfigRequest struct {
-	// The personalized custom voice ID.
+	// The custom voice ID.
 	//
 	// example:
 	//
 	// dc458bba-5a25-4cbc-b5c2
 	AliCustomizedVoice *string `json:"AliCustomizedVoice,omitempty" xml:"AliCustomizedVoice,omitempty"`
-	// The AppKey of the third-party voice configuration.
+	// The AppKey for the third-party voice configuration.
 	//
 	// example:
 	//
 	// 5b358afc
-	AppKey              *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
+	AppKey *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
+	// The background music name.
+	//
+	// example:
+	//
+	// llgisdrn.wav
 	BackgroundMusicName *string `json:"BackgroundMusicName,omitempty" xml:"BackgroundMusicName,omitempty"`
 	// The TTS engine.
 	//
@@ -63,9 +68,14 @@ type ModifyTTSConfigRequest struct {
 	//
 	// example:
 	//
-	// {\\"Voice\\":\\"aisjinger\\"}
+	// {\"Voice\":\"aisjinger\"}
 	EngineXunfei *string `json:"EngineXunfei,omitempty" xml:"EngineXunfei,omitempty"`
-	ExtParams    *string `json:"ExtParams,omitempty" xml:"ExtParams,omitempty"`
+	// The TTS extended parameters.
+	//
+	// example:
+	//
+	// {"thirdVoiceConfigUuid":"4805535c5dda69d482a6134a831dbc38"}
+	ExtParams *string `json:"ExtParams,omitempty" xml:"ExtParams,omitempty"`
 	// The scenario ID.
 	//
 	// This parameter is required.
@@ -74,7 +84,7 @@ type ModifyTTSConfigRequest struct {
 	//
 	// 8a9bdaa895a748528a15b50c281e6474
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The TTS service invoke type.
+	// The type used to invoke the TTS service.
 	//
 	// example:
 	//
@@ -92,13 +102,13 @@ type ModifyTTSConfigRequest struct {
 	//
 	// 50
 	SpeechRate *string `json:"SpeechRate,omitempty" xml:"SpeechRate,omitempty"`
-	// The TTS error correction dictionary.
+	// The TTS correction dictionary.
 	//
 	// example:
 	//
-	// [{\\"pronunciation\\":\\"huanqian\\",\\"word\\":\\"huaiqian\\"}]
+	// [{"pronunciation":"Huanqian","word":"repay money"}]
 	TtsOverrides *string `json:"TtsOverrides,omitempty" xml:"TtsOverrides,omitempty"`
-	// The TTS error correction dictionary ID.
+	// The TTS correction dictionary ID.
 	//
 	// example:
 	//

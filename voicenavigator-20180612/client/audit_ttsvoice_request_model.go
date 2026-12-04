@@ -42,7 +42,7 @@ type AuditTTSVoiceRequest struct {
 	//
 	// b4331******a4640ce1f88e27ac8df0
 	AccessKey *string `json:"AccessKey,omitempty" xml:"AccessKey,omitempty"`
-	// The AppKey of the third-party voice configuration.
+	// The AppKey for the third-party speech configuration.
 	//
 	// example:
 	//
@@ -67,8 +67,15 @@ type AuditTTSVoiceRequest struct {
 	// example:
 	//
 	// af81a389-91f0-4157-8d82-720edd02b66a
-	InstanceId     *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The NLS service type.
+	//
+	// example:
+	//
+	// Authorized
 	NlsServiceType *string `json:"NlsServiceType,omitempty" xml:"NlsServiceType,omitempty"`
+	// The pitch.
+	//
 	// example:
 	//
 	// 0
@@ -87,7 +94,7 @@ type AuditTTSVoiceRequest struct {
 	//
 	// 100
 	SpeechRate *string `json:"SpeechRate,omitempty" xml:"SpeechRate,omitempty"`
-	// The audition text.
+	// The text to be previewed.
 	//
 	// This parameter is required.
 	//

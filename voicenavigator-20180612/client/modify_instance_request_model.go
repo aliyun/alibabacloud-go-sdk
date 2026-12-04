@@ -17,24 +17,26 @@ type iModifyInstanceRequest interface {
 	GetInstanceId() *string
 	SetName(v string) *ModifyInstanceRequest
 	GetName() *string
+	SetSharedConcurrencyEnabled(v bool) *ModifyInstanceRequest
+	GetSharedConcurrencyEnabled() *bool
+	SetSharedHybridConcurrencyEnabled(v bool) *ModifyInstanceRequest
+	GetSharedHybridConcurrencyEnabled() *bool
 }
 
 type ModifyInstanceRequest struct {
-	// The maximum number of concurrent conversations for the instance.
-	//
-	// This parameter is required.
+	// The maximum concurrency of the instance.
 	//
 	// example:
 	//
 	// 10
 	Concurrency *int64 `json:"Concurrency,omitempty" xml:"Concurrency,omitempty"`
-	// The description of the instance.
+	// The description.
 	//
 	// example:
 	//
-	// 描述
+	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +44,16 @@ type ModifyInstanceRequest struct {
 	//
 	// 12f407b22cbe4890ac595f09985848d5
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	Name       *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The instance name.
+	//
+	// example:
+	//
+	// Sample resource
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// Specifies whether to enable subscription sharing at the current level. This setting is independent of the hybrid sharing setting, and valid script values are controlled by the corresponding setting of the parent instance. If this parameter is not specified, the value remains unchanged. An explicit value of false takes effect.
+	SharedConcurrencyEnabled *bool `json:"SharedConcurrencyEnabled,omitempty" xml:"SharedConcurrencyEnabled,omitempty"`
+	// Specifies whether to enable hybrid sharing at the current level. This setting takes effect only for HYBRID, and valid script values are controlled by the corresponding setting of the parent instance. If this parameter is not specified, the value remains unchanged. An explicit value of false takes effect.
+	SharedHybridConcurrencyEnabled *bool `json:"SharedHybridConcurrencyEnabled,omitempty" xml:"SharedHybridConcurrencyEnabled,omitempty"`
 }
 
 func (s ModifyInstanceRequest) String() string {
@@ -69,6 +80,14 @@ func (s *ModifyInstanceRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *ModifyInstanceRequest) GetSharedConcurrencyEnabled() *bool {
+	return s.SharedConcurrencyEnabled
+}
+
+func (s *ModifyInstanceRequest) GetSharedHybridConcurrencyEnabled() *bool {
+	return s.SharedHybridConcurrencyEnabled
+}
+
 func (s *ModifyInstanceRequest) SetConcurrency(v int64) *ModifyInstanceRequest {
 	s.Concurrency = &v
 	return s
@@ -86,6 +105,16 @@ func (s *ModifyInstanceRequest) SetInstanceId(v string) *ModifyInstanceRequest {
 
 func (s *ModifyInstanceRequest) SetName(v string) *ModifyInstanceRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *ModifyInstanceRequest) SetSharedConcurrencyEnabled(v bool) *ModifyInstanceRequest {
+	s.SharedConcurrencyEnabled = &v
+	return s
+}
+
+func (s *ModifyInstanceRequest) SetSharedHybridConcurrencyEnabled(v bool) *ModifyInstanceRequest {
+	s.SharedHybridConcurrencyEnabled = &v
 	return s
 }
 

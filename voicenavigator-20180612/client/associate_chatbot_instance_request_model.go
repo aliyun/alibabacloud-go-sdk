@@ -24,29 +24,44 @@ type iAssociateChatbotInstanceRequest interface {
 }
 
 type AssociateChatbotInstanceRequest struct {
-	// The ID of the Chatbot instance.
+	// The ID of the chatbot.
 	//
 	// example:
 	//
 	// chatbot-720edd02b66a
 	ChatbotInstanceId *string `json:"ChatbotInstanceId,omitempty" xml:"ChatbotInstanceId,omitempty"`
-	// The name of the Chatbot instance.
+	// The name of the chatbot.
 	//
 	// example:
 	//
-	// 客服机器人
+	// Customer service chatbot
 	ChatbotName *string `json:"ChatbotName,omitempty" xml:"ChatbotName,omitempty"`
-	// The instance ID of the navigation instance.
+	// The navigation instance ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// af81a389-91f0-4157-8d82-720edd02b66a
-	InstanceId           *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content varies based on the service type used.
+	//
+	// example:
+	//
+	// {"isCCCAgent":false,"agentId":"2983269","agentKey":"02c067813310259ba3e143c5c41a3d58","agentLlm":"true"}
 	NluServiceParamsJson *string `json:"NluServiceParamsJson,omitempty" xml:"NluServiceParamsJson,omitempty"`
-	NluServiceType       *string `json:"NluServiceType,omitempty" xml:"NluServiceType,omitempty"`
-	UnionSource          *string `json:"UnionSource,omitempty" xml:"UnionSource,omitempty"`
+	// The natural language understanding (NLU) service type.
+	//
+	// example:
+	//
+	// CCC_AUTHORIZED
+	NluServiceType *string `json:"NluServiceType,omitempty" xml:"NluServiceType,omitempty"`
+	// The integration source of the associated instance. Set the value to CCC when integrating with Cloud Call Center.
+	//
+	// example:
+	//
+	// CCC
+	UnionSource *string `json:"UnionSource,omitempty" xml:"UnionSource,omitempty"`
 }
 
 func (s AssociateChatbotInstanceRequest) String() string {

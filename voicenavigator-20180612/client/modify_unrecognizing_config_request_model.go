@@ -60,7 +60,7 @@ type ModifyUnrecognizingConfigRequest struct {
 	//
 	// example:
 	//
-	// I don\\"t understand what you mean, please say it again
+	// I don\"t understand what you mean, please say it again
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
 	// The maximum number of rejections.
 	//

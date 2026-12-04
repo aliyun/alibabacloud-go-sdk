@@ -102,7 +102,7 @@ type ListConversationDetailsResponseBodyConversationDetails struct {
 	//
 	// Chatbot
 	Speaker *string `json:"Speaker,omitempty" xml:"Speaker,omitempty"`
-	// The speaker\\"s utterance.
+	// The speaker\"s utterance.
 	//
 	// example:
 	//

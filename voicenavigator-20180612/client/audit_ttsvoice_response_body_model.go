@@ -16,7 +16,7 @@ type iAuditTTSVoiceResponseBody interface {
 }
 
 type AuditTTSVoiceResponseBody struct {
-	// The audition URL.
+	// The preview URL.
 	//
 	// example:
 	//

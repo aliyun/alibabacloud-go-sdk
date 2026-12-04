@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("VoiceNavigator")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -58,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Associates a Chatbot instance.
+// Associates a chatbot.
 //
 // @param request - AssociateChatbotInstanceRequest
 //
@@ -122,7 +130,7 @@ func (client *Client) AssociateChatbotInstanceWithOptions(request *AssociateChat
 
 // Summary:
 //
-// Associates a Chatbot instance.
+// Associates a chatbot.
 //
 // @param request - AssociateChatbotInstanceRequest
 //
@@ -140,7 +148,7 @@ func (client *Client) AssociateChatbotInstance(request *AssociateChatbotInstance
 
 // Summary:
 //
-// Auditions a TTS voice.
+// Previews the text-to-speech (TTS) voice.
 //
 // @param request - AuditTTSVoiceRequest
 //
@@ -228,7 +236,7 @@ func (client *Client) AuditTTSVoiceWithOptions(request *AuditTTSVoiceRequest, ru
 
 // Summary:
 //
-// Auditions a TTS voice.
+// Previews the text-to-speech (TTS) voice.
 //
 // @param request - AuditTTSVoiceRequest
 //
@@ -464,7 +472,13 @@ func (client *Client) CreateDownloadUrl(request *CreateDownloadUrlRequest) (_res
 
 // Summary:
 //
-// Creates a Voice Navigator instance.
+// Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.
+//
+// Description:
+//
+// Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+//
+// When you integrate with Cloud Call Center, specify the integration source and associated instance by using `UnionSource` and `UnionInstanceId`. After a successful call, `InstanceId` is returned for subsequent API calls.
 //
 // @param request - CreateInstanceRequest
 //
@@ -528,7 +542,13 @@ func (client *Client) CreateInstanceWithOptions(request *CreateInstanceRequest, 
 
 // Summary:
 //
-// Creates a Voice Navigator instance.
+// Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.
+//
+// Description:
+//
+// Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+//
+// When you integrate with Cloud Call Center, specify the integration source and associated instance by using `UnionSource` and `UnionInstanceId`. After a successful call, `InstanceId` is returned for subsequent API calls.
 //
 // @param request - CreateInstanceRequest
 //
@@ -546,7 +566,7 @@ func (client *Client) CreateInstance(request *CreateInstanceRequest) (_result *C
 
 // Summary:
 //
-// Starts a conversation in a debugging environment.
+// Starts a session in the debug environment.
 //
 // @param request - DebugBeginDialogueRequest
 //
@@ -610,7 +630,7 @@ func (client *Client) DebugBeginDialogueWithOptions(request *DebugBeginDialogueR
 
 // Summary:
 //
-// Starts a conversation in a debugging environment.
+// Starts a session in the debug environment.
 //
 // @param request - DebugBeginDialogueRequest
 //
@@ -698,7 +718,7 @@ func (client *Client) DebugCollectedNumber(request *DebugCollectedNumberRequest)
 
 // Summary:
 //
-// Debugs a conversation in the debug environment.
+// Tests a conversation in the debug environment.
 //
 // @param request - DebugDialogueRequest
 //
@@ -754,7 +774,7 @@ func (client *Client) DebugDialogueWithOptions(request *DebugDialogueRequest, ru
 
 // Summary:
 //
-// Debugs a conversation in the debug environment.
+// Tests a conversation in the debug environment.
 //
 // @param request - DebugDialogueRequest
 //
@@ -834,7 +854,7 @@ func (client *Client) DeleteInstance(request *DeleteInstanceRequest) (_result *D
 
 // Summary:
 //
-// Queries conversation information.
+// Queries the conversation information.
 //
 // @param request - DescribeConversationRequest
 //
@@ -874,7 +894,7 @@ func (client *Client) DescribeConversationWithOptions(request *DescribeConversat
 
 // Summary:
 //
-// Queries conversation information.
+// Queries the conversation information.
 //
 // @param request - DescribeConversationRequest
 //
@@ -1008,7 +1028,7 @@ func (client *Client) DescribeExportProgress(request *DescribeExportProgressRequ
 
 // Summary:
 //
-// Queries instance information.
+// Retrieves the details of a navigation instance.
 //
 // @param request - DescribeInstanceRequest
 //
@@ -1048,7 +1068,7 @@ func (client *Client) DescribeInstanceWithOptions(request *DescribeInstanceReque
 
 // Summary:
 //
-// Queries instance information.
+// Retrieves the details of a navigation instance.
 //
 // @param request - DescribeInstanceRequest
 //
@@ -1066,7 +1086,7 @@ func (client *Client) DescribeInstance(request *DescribeInstanceRequest) (_resul
 
 // Summary:
 //
-// View the instance IVR configuration.
+// Queries the IVR configuration of an instance.
 //
 // @param request - DescribeNavigationConfigRequest
 //
@@ -1106,7 +1126,7 @@ func (client *Client) DescribeNavigationConfigWithOptions(request *DescribeNavig
 
 // Summary:
 //
-// View the instance IVR configuration.
+// Queries the IVR configuration of an instance.
 //
 // @param request - DescribeNavigationConfigRequest
 //
@@ -1124,7 +1144,7 @@ func (client *Client) DescribeNavigationConfig(request *DescribeNavigationConfig
 
 // Summary:
 //
-// Retrieves the recording of a conversation.
+// Retrieves the conversation recording.
 //
 // @param request - DescribeRecordingRequest
 //
@@ -1164,7 +1184,7 @@ func (client *Client) DescribeRecordingWithOptions(request *DescribeRecordingReq
 
 // Summary:
 //
-// Retrieves the recording of a conversation.
+// Retrieves the conversation recording.
 //
 // @param request - DescribeRecordingRequest
 //
@@ -2219,6 +2239,10 @@ func (client *Client) ModifyAsrConfigWithOptions(request *ModifyAsrConfigRequest
 		query["AsrClassVocabularyId"] = request.AsrClassVocabularyId
 	}
 
+	if !dara.IsNil(request.AsrContextEnabled) {
+		query["AsrContextEnabled"] = request.AsrContextEnabled
+	}
+
 	if !dara.IsNil(request.AsrCustomizationId) {
 		query["AsrCustomizationId"] = request.AsrCustomizationId
 	}
@@ -2372,7 +2396,7 @@ func (client *Client) ModifyGreetingConfig(request *ModifyGreetingConfigRequest)
 
 // Summary:
 //
-// Modify an instance.
+// Modifies an instance.
 //
 // @param request - ModifyInstanceRequest
 //
@@ -2403,6 +2427,14 @@ func (client *Client) ModifyInstanceWithOptions(request *ModifyInstanceRequest, 
 		query["Name"] = request.Name
 	}
 
+	if !dara.IsNil(request.SharedConcurrencyEnabled) {
+		query["SharedConcurrencyEnabled"] = request.SharedConcurrencyEnabled
+	}
+
+	if !dara.IsNil(request.SharedHybridConcurrencyEnabled) {
+		query["SharedHybridConcurrencyEnabled"] = request.SharedHybridConcurrencyEnabled
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -2428,7 +2460,7 @@ func (client *Client) ModifyInstanceWithOptions(request *ModifyInstanceRequest, 
 
 // Summary:
 //
-// Modify an instance.
+// Modifies an instance.
 //
 // @param request - ModifyInstanceRequest
 //

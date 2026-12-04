@@ -22,35 +22,35 @@ type iDebugBeginDialogueResponseBody interface {
 }
 
 type DebugBeginDialogueResponseBody struct {
-	// The action to perform.
+	// The action instruction.
 	//
 	// example:
 	//
 	// Broadcast
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The action parameters.
+	// The parameters of the action instruction.
 	//
 	// example:
 	//
-	// {}
+	// {"predictStopLongPauseConfig":"{\"NoSemantics\":1800, \"PauseIntent\":2500, \"IncompleteSemantics\":2000}","predictStopNluResponseMinTime":400,"streamEnd":true,"predictStopNluResponseMiddleWaitTime":5000,"asrMaxEndSilence":600,"predictStopAsrDelay":250,"asrMaxBeginSilence":5000,"predictStopVad":300,"predictStopLongPause":1400,"enableStreamChat":true}
 	ActionParams *string `json:"ActionParams,omitempty" xml:"ActionParams,omitempty"`
-	// Specifies whether the Interactive Voice Response (IVR) broadcast can be interrupted.
+	// Indicates whether the IVR announcement can be interrupted.
 	//
 	// example:
 	//
 	// true
 	Interruptible *bool `json:"Interruptible,omitempty" xml:"Interruptible,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 14C39896-AE6D-4643-9C9A-E0566B2C2DDD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The broadcast content.
+	// The announcement content.
 	//
 	// example:
 	//
-	// 您好，欢迎致电智能助手
+	// Hello, welcome to the intelligent assistant
 	TextResponse *string `json:"TextResponse,omitempty" xml:"TextResponse,omitempty"`
 }
 

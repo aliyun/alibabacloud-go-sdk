@@ -29,9 +29,19 @@ type ListChatbotInstancesRequest struct {
 	// example:
 	//
 	// af81a389-91f0-4157-8d82-720edd02b66a
-	InstanceId           *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The parameters of the Natural Language Understanding (NLU) service, represented as a JSON object string. The specific content varies based on the service type used.
+	//
+	// example:
+	//
+	// {"agentId":"1609032","agentLlm":"true","isCCCAgent":"false","agentKey":"930def31e0d7dd2f7e9bc0927781c93d"}
 	NluServiceParamsJson *string `json:"NluServiceParamsJson,omitempty" xml:"NluServiceParamsJson,omitempty"`
-	NluServiceType       *string `json:"NluServiceType,omitempty" xml:"NluServiceType,omitempty"`
+	// The type of the Natural Language Understanding (NLU) service.
+	//
+	// example:
+	//
+	// CCC_AUTHORIZED
+	NluServiceType *string `json:"NluServiceType,omitempty" xml:"NluServiceType,omitempty"`
 	// The page number.
 	//
 	// This parameter is required.
@@ -45,7 +55,12 @@ type ListChatbotInstancesRequest struct {
 	// example:
 	//
 	// 10
-	PageSize    *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The integration source of the associated instance. Set this parameter to CCC when integrating with Cloud Call Center.
+	//
+	// example:
+	//
+	// CCC
 	UnionSource *string `json:"UnionSource,omitempty" xml:"UnionSource,omitempty"`
 }
 

@@ -14,7 +14,7 @@ type iDescribeNavigationConfigRequest interface {
 }
 
 type DescribeNavigationConfigRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//

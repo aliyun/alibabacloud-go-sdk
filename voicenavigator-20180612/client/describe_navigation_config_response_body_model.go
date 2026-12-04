@@ -30,7 +30,7 @@ type DescribeNavigationConfigResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The silence timeout configuration.
 	SilenceTimeoutConfig *DescribeNavigationConfigResponseBodySilenceTimeoutConfig `json:"SilenceTimeoutConfig,omitempty" xml:"SilenceTimeoutConfig,omitempty" type:"Struct"`
-	// The configuration for handling unrecognized input.
+	// The unrecognizing configuration.
 	UnrecognizingConfig *DescribeNavigationConfigResponseBodyUnrecognizingConfig `json:"UnrecognizingConfig,omitempty" xml:"UnrecognizingConfig,omitempty" type:"Struct"`
 }
 
@@ -98,19 +98,19 @@ func (s *DescribeNavigationConfigResponseBody) Validate() error {
 }
 
 type DescribeNavigationConfigResponseBodyGreetingConfig struct {
-	// The greeting message.
+	// The greeting words.
 	//
 	// example:
 	//
-	// 您好，欢迎致电智能导航
+	// Hello, welcome to the intelligent navigation service
 	GreetingWords *string `json:"GreetingWords,omitempty" xml:"GreetingWords,omitempty"`
-	// The intent trigger.
+	// The trigger intent.
 	//
 	// example:
 	//
-	// 你好
+	// Hello
 	IntentTrigger *string `json:"IntentTrigger,omitempty" xml:"IntentTrigger,omitempty"`
-	// The source of the configuration.
+	// The configuration type.
 	//
 	// example:
 	//
@@ -158,23 +158,23 @@ func (s *DescribeNavigationConfigResponseBodyGreetingConfig) Validate() error {
 }
 
 type DescribeNavigationConfigResponseBodySilenceTimeoutConfig struct {
-	// The action to perform after the final silence prompt is played. Valid values: `TransferToAgent`, `TransferToIVR`, `RedirectToPage`, or `HangUp`.
+	// The action to perform after the prompt. Valid values: TransferToAgent, TransferToIVR, RedirectToPage, and HangUp.
 	//
 	// example:
 	//
 	// HangUp
 	FinalAction *string `json:"FinalAction,omitempty" xml:"FinalAction,omitempty"`
-	// Parameters for the final action, such as a redirection target.
+	// The action parameters, such as the redirect target.
 	//
 	// example:
 	//
 	// {}
 	FinalActionParams *string `json:"FinalActionParams,omitempty" xml:"FinalActionParams,omitempty"`
-	// The prompt that is played when the silence timeout threshold is reached.
+	// The final silence prompt.
 	//
 	// example:
 	//
-	// 抱歉，听不到您说话，请您稍后致电
+	// Sorry, I cannot hear you. Please call back later
 	FinalPrompt *string `json:"FinalPrompt,omitempty" xml:"FinalPrompt,omitempty"`
 	// ""
 	//
@@ -182,13 +182,13 @@ type DescribeNavigationConfigResponseBodySilenceTimeoutConfig struct {
 	//
 	// ""
 	IntentTrigger *string `json:"IntentTrigger,omitempty" xml:"IntentTrigger,omitempty"`
-	// The prompt that is played when a silence timeout occurs.
+	// The silence timeout prompt.
 	//
 	// example:
 	//
-	// 抱歉，我没听到您说话
+	// Sorry, I did not hear you
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// The source of the configuration.
+	// The source type of the configuration.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type DescribeNavigationConfigResponseBodySilenceTimeoutConfig struct {
 	//
 	// 3
 	Threshold *int32 `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The duration of the silence timeout.
+	// The silence timeout period.
 	//
 	// example:
 	//
@@ -293,31 +293,31 @@ func (s *DescribeNavigationConfigResponseBodySilenceTimeoutConfig) Validate() er
 }
 
 type DescribeNavigationConfigResponseBodyUnrecognizingConfig struct {
-	// The action to take when the number of unrecognized inputs reaches the threshold. Valid values: `TransferToAgent`, `TransferToIVR`, `RedirectToPage`, or `HangUp`.
+	// The action to perform for unrecognized input. Valid values: TransferToAgent, TransferToIVR, RedirectToPage, and HangUp.
 	//
 	// example:
 	//
 	// TransferToAgent
 	FinalAction *string `json:"FinalAction,omitempty" xml:"FinalAction,omitempty"`
-	// Parameters for the final action, such as a redirection target.
+	// The action parameters, such as the redirect target.
 	//
 	// example:
 	//
-	// { \\"skillGroupId\\": \\"fallbackSkillGroup\\" }
+	// { \"skillGroupId\": \"fallbackSkillGroup\" }
 	FinalActionParams *string `json:"FinalActionParams,omitempty" xml:"FinalActionParams,omitempty"`
-	// The prompt that is played when the unrecognized input threshold is reached.
+	// The final prompt for unrecognized input.
 	//
 	// example:
 	//
-	// 抱歉，我暂时无法处理您的问题，即将为您转接人工
+	// Sorry, I cannot process your request at the moment. I am transferring you to a human agent
 	FinalPrompt *string `json:"FinalPrompt,omitempty" xml:"FinalPrompt,omitempty"`
-	// The prompt that is played when user input is not recognized.
+	// The prompt for unrecognized input.
 	//
 	// example:
 	//
-	// 抱歉，我无法理解您的意思
+	// Sorry, I do not understand what you mean
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// The maximum number of times the user\\"s input is not recognized.
+	// The maximum number of unrecognized inputs.
 	//
 	// example:
 	//

@@ -36,36 +36,35 @@ type ListInstancesRequest struct {
 	//
 	// ["e4bebxxxxxxxxxxx"]
 	InstanceIdListJsonString *string `json:"InstanceIdListJsonString,omitempty" xml:"InstanceIdListJsonString,omitempty"`
-	// The scenario name used as a filter condition.
+	// The filter condition for the scenario name.
 	//
 	// example:
 	//
-	// 测试
+	// Test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The NLU type used to filter by dialog capability source. If this parameter is not specified, all types are selected.
+	// The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all sources are selected. Valid values:
 	//
-	//  	- MANAGED: managed (deprecated).
+	// - MANAGED: Managed. **[Deprecated]**
 	//
-	//  	- AUTHORIZED: authorized. In the public cloud, this refers to Chatbot service.
+	// - AUTHORIZED: Authorized. Public cloud: Intelligent Robot service.
 	//
-	//  	- PROVIDED: private. Configured by specifying the AccessKey ID, AccessKey Secret, and chatEndpoint in the O&M console.
+	// - PROVIDED: Private. Configured by specifying the AccessKey ID, AccessKey secret, and chatEndpoint in the O&M console.
 	//
-	// 	- CCC_AUTHORIZED: uses a Chatbot authorized by Cloud Call Center.
+	// - CCC_AUTHORIZED: Chatbot authorized by Cloud Call Center.
 	//
-	// 	- CCC_FUNCTION: uses Alibaba Cloud Function Compute.
+	// - CCC_FUNCTION: Alibaba Cloud Function Compute.
 	//
-	// 	- SSE_FUNCTION: uses a streaming function service. Function Compute that supports SSE, used to connect to third-party large language model chatbots.
+	// - SSE_FUNCTION: Streaming function service. Function Compute that supports Server-Sent Events (SSE), used to integrate with third-party large language model chatbots.
 	//
+	// - PROMPTS: Integrated with foundation models such as Qwen.
 	//
-	// 	- PROMPTS: connects to Qwen foundation models.
-	//
-	// 	- LOCAL: private cloud, local Chatbot.
+	// - LOCAL: Apsara Stack. Local Chatbot.
 	//
 	// example:
 	//
 	// ["CCC_AUTHORIZED"]
 	NluServiceTypeListJsonString *string `json:"NluServiceTypeListJsonString,omitempty" xml:"NluServiceTypeListJsonString,omitempty"`
-	// The inbound number used as a filter condition.
+	// The filter condition for the inbound number.
 	//
 	// example:
 	//
@@ -87,27 +86,25 @@ type ListInstancesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The scenario status used as a filter condition. If this parameter is not specified, all statuses are selected.
+	// The filter condition for the current scenario status. If you do not specify this parameter, all statuses are selected by default. Valid values:
 	//
-	// 	- DISABLED: offline.
+	// - DISABLED: Offline.
 	//
-	// 	- PUBLISHED: published.
+	// - PUBLISHED: Published.
 	//
 	// example:
 	//
 	// PUBLISHED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The instance ID.
-	//
-	// > When UnionSource is set to CCC, set UnionInstanceId to the instance ID of Cloud Call Center.
+	// The instance ID. If UnionSource is set to CCC, set UnionInstanceId to the ID of the Cloud Call Center instance.
 	//
 	// example:
 	//
 	// zhyl
 	UnionInstanceId *string `json:"UnionInstanceId,omitempty" xml:"UnionInstanceId,omitempty"`
-	// The source.
+	// The source. Valid values:
 	//
-	// 	- CCC: Cloud Call Center.
+	// - CCC: Cloud Call Center.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iListChatbotInstancesResponseBody interface {
 }
 
 type ListChatbotInstancesResponseBody struct {
-	// The list of instances.
+	// The list of instance information.
 	Bots []*ListChatbotInstancesResponseBodyBots `json:"Bots,omitempty" xml:"Bots,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -117,13 +117,13 @@ func (s *ListChatbotInstancesResponseBody) Validate() error {
 }
 
 type ListChatbotInstancesResponseBodyBots struct {
-	// The icon of the instance.
+	// The avatar of the chatbot instance.
 	//
 	// example:
 	//
 	// https://dss0.ali.com/70cFuHS.jpg
 	Avatar *string `json:"Avatar,omitempty" xml:"Avatar,omitempty"`
-	// The time when the instance was created.
+	// The creation time.
 	//
 	// example:
 	//
@@ -135,6 +135,8 @@ type ListChatbotInstancesResponseBodyBots struct {
 	//
 	// af81a389-91f0-4157-8d82-720edd02b66a
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The introduction of the chatbot.
+	//
 	// example:
 	//
 	// ‘’
@@ -145,11 +147,11 @@ type ListChatbotInstancesResponseBodyBots struct {
 	//
 	// zh-cn
 	LanguageCode *string `json:"LanguageCode,omitempty" xml:"LanguageCode,omitempty"`
-	// The name of the instance.
+	// The name.
 	//
 	// example:
 	//
-	// 测试机器人
+	// Test chatbot
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The time zone.
 	//

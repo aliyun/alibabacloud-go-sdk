@@ -32,7 +32,7 @@ type CollectedNumberResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"duration\\":31340,\\"endTime\\":1638243934786,\\"hangUpDirection\\":\\"ivr\\",\\"startTime\\":1638243903446}
+	// {\"duration\":31340,\"endTime\":1638243934786,\"hangUpDirection\":\"ivr\",\"startTime\":1638243903446}
 	ActionParams *string `json:"ActionParams,omitempty" xml:"ActionParams,omitempty"`
 	// Indicates whether the IVR announcement can be interrupted.
 	//

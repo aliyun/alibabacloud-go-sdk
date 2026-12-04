@@ -38,7 +38,7 @@ type DebugBeginDialogueRequest struct {
 	//
 	// 135815*****
 	CallingNumber *string `json:"CallingNumber,omitempty" xml:"CallingNumber,omitempty"`
-	// The unique ID of the conversation.
+	// The session ID.
 	//
 	// This parameter is required.
 	//
@@ -46,21 +46,26 @@ type DebugBeginDialogueRequest struct {
 	//
 	// 8a503680-815d-473e-a9b0-e010f47a64d2
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The initial context of the conversation.
+	// The session information.
 	//
 	// example:
 	//
 	// {}
 	InitialContext *string `json:"InitialContext,omitempty" xml:"InitialContext,omitempty"`
-	// The ID of the instance.
+	// The scenario ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 8a503680-815d-473e-a9b0-e010f47a64d2
-	InstanceId       *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	ShouldUseSandBox *bool   `json:"ShouldUseSandBox,omitempty" xml:"ShouldUseSandBox,omitempty"`
+	// 8a9bdaa895a748528a15b50c281e6474
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// Specifies whether to use sandbox mode.
+	//
+	// example:
+	//
+	// true
+	ShouldUseSandBox *bool `json:"ShouldUseSandBox,omitempty" xml:"ShouldUseSandBox,omitempty"`
 }
 
 func (s DebugBeginDialogueRequest) String() string {

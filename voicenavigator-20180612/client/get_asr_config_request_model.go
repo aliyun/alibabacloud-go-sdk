@@ -16,13 +16,7 @@ type iGetAsrConfigRequest interface {
 }
 
 type GetAsrConfigRequest struct {
-	// The policy level. Valid values:
-	//
-	// - 0: system.
-	//
-	// - 1: tenant.
-	//
-	// - 2: instance.
+	// The policy level. Valid values: 0: system, 1: tenant, 2: instance.
 	//
 	// example:
 	//

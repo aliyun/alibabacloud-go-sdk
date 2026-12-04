@@ -50,7 +50,7 @@ type GetAsrConfigResponseBody struct {
 	//
 	// 14C39896-AE6D-4643-9C9A-E0566B2C2DDD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -136,26 +136,37 @@ type GetAsrConfigResponseBodyData struct {
 	//
 	// your-app-key
 	AppKey *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
-	// The ASR acoustic model ID.
+	// The ID of the ASR acoustic model.
 	//
 	// example:
 	//
 	// 3b1d3031-8b6e-460a-8640-d330f2ca50b8
 	AsrAcousticModelId *string `json:"AsrAcousticModelId,omitempty" xml:"AsrAcousticModelId,omitempty"`
-	// The ASR hotword ID.
+	// The ID of the ASR class hotword.
 	//
 	// example:
 	//
 	// 3b1d3031-8b6e-460a-8640-d330f2ca50b8
 	AsrClassVocabularyId *string `json:"AsrClassVocabularyId,omitempty" xml:"AsrClassVocabularyId,omitempty"`
-	// The ASR dataset ID.
+	// Indicates whether the ASR context is enabled.
+	//
+	// example:
+	//
+	// true
+	AsrContextEnabled *string `json:"AsrContextEnabled,omitempty" xml:"AsrContextEnabled,omitempty"`
+	// The ID of the ASR dataset.
 	//
 	// example:
 	//
 	// 3b1d3031-8b6e-460a-8640-d330f2ca50b8
 	AsrCustomizationId *string `json:"AsrCustomizationId,omitempty" xml:"AsrCustomizationId,omitempty"`
-	AsrOverrides       *string `json:"AsrOverrides,omitempty" xml:"AsrOverrides,omitempty"`
-	// The ASR correction dictionary ID.
+	// The ASR error correction dictionary.
+	//
+	// example:
+	//
+	// [{"correctedText":"Hello","misrecognizedText":"Hi"}]
+	AsrOverrides *string `json:"AsrOverrides,omitempty" xml:"AsrOverrides,omitempty"`
+	// The ID of the ASR error correction dictionary.
 	//
 	// example:
 	//
@@ -173,7 +184,7 @@ type GetAsrConfigResponseBodyData struct {
 	//
 	// ali
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The iFLYTEK engine parameters.
+	// The parameters of the iFLYTEK engine.
 	//
 	// example:
 	//
@@ -205,6 +216,10 @@ func (s *GetAsrConfigResponseBodyData) GetAsrAcousticModelId() *string {
 
 func (s *GetAsrConfigResponseBodyData) GetAsrClassVocabularyId() *string {
 	return s.AsrClassVocabularyId
+}
+
+func (s *GetAsrConfigResponseBodyData) GetAsrContextEnabled() *string {
+	return s.AsrContextEnabled
 }
 
 func (s *GetAsrConfigResponseBodyData) GetAsrCustomizationId() *string {
@@ -247,6 +262,11 @@ func (s *GetAsrConfigResponseBodyData) SetAsrAcousticModelId(v string) *GetAsrCo
 
 func (s *GetAsrConfigResponseBodyData) SetAsrClassVocabularyId(v string) *GetAsrConfigResponseBodyData {
 	s.AsrClassVocabularyId = &v
+	return s
+}
+
+func (s *GetAsrConfigResponseBodyData) SetAsrContextEnabled(v string) *GetAsrConfigResponseBodyData {
+	s.AsrContextEnabled = &v
 	return s
 }
 

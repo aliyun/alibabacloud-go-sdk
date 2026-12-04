@@ -63,9 +63,12 @@ type DescribeTTSConfigResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"Voice\\":\\"aisjinger\\"}
+	// {\"Voice\":\"aisjinger\"}
 	EngineXunfei *string `json:"EngineXunfei,omitempty" xml:"EngineXunfei,omitempty"`
-	ExtParams    *string `json:"ExtParams,omitempty" xml:"ExtParams,omitempty"`
+	// example:
+	//
+	// {"isVoiceStudio":"true","thirdVoiceConfigUuid":"6c876a0569c59fcbb08978c95cd895a9"}
+	ExtParams *string `json:"ExtParams,omitempty" xml:"ExtParams,omitempty"`
 	// The TTS service invoke type.
 	//
 	// example:
@@ -94,7 +97,7 @@ type DescribeTTSConfigResponseBody struct {
 	//
 	// example:
 	//
-	// [{\\"pronunciation\\":\\"huanqian\\",\\"word\\":\\"huaiqian\\"}]
+	// [{\"pronunciation\":\"huanqian\",\"word\":\"huaiqian\"}]
 	TtsOverrides *string `json:"TtsOverrides,omitempty" xml:"TtsOverrides,omitempty"`
 	// The TTS correction dictionary ID.
 	//

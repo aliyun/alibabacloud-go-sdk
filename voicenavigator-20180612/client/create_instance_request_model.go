@@ -24,7 +24,7 @@ type iCreateInstanceRequest interface {
 }
 
 type CreateInstanceRequest struct {
-	// The maximum concurrency of the instance.
+	// The maximum number of concurrent sessions. The value must be a non-negative integer and cannot exceed the current available concurrency quota.
 	//
 	// This parameter is required.
 	//
@@ -32,35 +32,33 @@ type CreateInstanceRequest struct {
 	//
 	// 1
 	Concurrency *int64 `json:"Concurrency,omitempty" xml:"Concurrency,omitempty"`
-	// The description of the instance.
+	// The description of the scenario. The description can be up to 100 characters in length.
 	//
 	// example:
 	//
-	// 这是一个测试场景
+	// This is a test scenario
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the Voice Navigator instance, which identifies the digital employee scenario.
+	// The name of the scenario.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 测试场景
+	// Test scenario
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Configuration parameters for the large language model service, in JSON format.
+	// The parameter settings of the natural language understanding (NLU) service, represented as a JSON character string. The parameters correspond to the type of NLU service used.
 	//
-	// - Use this parameter to specify a Function Compute service.
+	// example:
+	//
+	// {"agentKey":"20791f5f886b4826b3d9b676a029c33d","agentId":"1340201","isCCCAgent":false,"agentName":"Cloud Chatbot Business Workspace 1","agentLlm":true}
 	NluServiceParamsJson *string `json:"NluServiceParamsJson,omitempty" xml:"NluServiceParamsJson,omitempty"`
-	// The ID of the source instance.
-	//
-	// > If you set UnionSource to CCC, set this parameter to the ID of the Cloud Contact Center instance.
+	// The instance ID of the integration source. When `UnionSource` is set to `CCC`, specify the ID of the Cloud Call Center instance to be associated.
 	//
 	// example:
 	//
 	// demo-lctms
 	UnionInstanceId *string `json:"UnionInstanceId,omitempty" xml:"UnionInstanceId,omitempty"`
-	// The source service.
-	//
-	// - CCC: Cloud Contact Center
+	// The integration source of the intelligent navigation. When you integrate with Cloud Call Center, set the value to `CCC` and specify the associated Cloud Call Center instance by using `UnionInstanceId`.
 	//
 	// example:
 	//

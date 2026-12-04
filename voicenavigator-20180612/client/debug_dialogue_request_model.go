@@ -20,7 +20,7 @@ type iDebugDialogueRequest interface {
 }
 
 type DebugDialogueRequest struct {
-	// The conversation context.
+	// The session context.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type DebugDialogueRequest struct {
 	//
 	// example:
 	//
-	// 是的
+	// Yes
 	Utterance *string `json:"Utterance,omitempty" xml:"Utterance,omitempty"`
 }
 

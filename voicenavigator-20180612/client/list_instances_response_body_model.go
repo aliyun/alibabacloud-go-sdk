@@ -117,7 +117,7 @@ func (s *ListInstancesResponseBody) Validate() error {
 }
 
 type ListInstancesResponseBodyInstances struct {
-	// The list of applicable operations for the instance.
+	// The list of available operations for the instance.
 	ApplicableOperations []*string `json:"ApplicableOperations,omitempty" xml:"ApplicableOperations,omitempty" type:"Repeated"`
 	// The concurrency.
 	//
@@ -135,7 +135,7 @@ type ListInstancesResponseBodyInstances struct {
 	//
 	// example:
 	//
-	// 测试的实例
+	// Test instance
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The instance ID.
 	//
@@ -143,25 +143,31 @@ type ListInstancesResponseBodyInstances struct {
 	//
 	// dc437bba-5a25-4bbc-b4c2-f268864bebb5
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The modification time.
+	// The configured concurrency upper limit for the navigation instance. The value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency. This value does not represent the real-time remaining concurrency. If the upper-level concurrency configuration is insufficient to cover the configured guaranteed concurrency, this parameter returns -1.
+	//
+	// example:
+	//
+	// 20
+	MaxAvailableConcurrency *int64 `json:"MaxAvailableConcurrency,omitempty" xml:"MaxAvailableConcurrency,omitempty"`
+	// The update time.
 	//
 	// example:
 	//
 	// 1582266750353
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The operator who performed the operation.
+	// The operator.
 	//
 	// example:
 	//
-	// xxx
+	// Zhang San
 	ModifyUserName *string `json:"ModifyUserName,omitempty" xml:"ModifyUserName,omitempty"`
 	// The name.
 	//
 	// example:
 	//
-	// 测试实例
+	// Test instance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The large language model service parameters in JSON format.
+	// The JSON string of large language model service parameters.
 	//
 	// example:
 	//
@@ -169,22 +175,31 @@ type ListInstancesResponseBodyInstances struct {
 	NluServiceParamsJson *string `json:"NluServiceParamsJson,omitempty" xml:"NluServiceParamsJson,omitempty"`
 	// The list of inbound numbers.
 	Numbers []*string `json:"Numbers,omitempty" xml:"Numbers,omitempty" type:"Repeated"`
+	// Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. A value of true indicates that the navigation instance is allowed to use the shared concurrency. A value of false indicates that the navigation instance does not use the shared concurrency.
+	//
+	// example:
+	//
+	// true
+	SharedConcurrencyEnabled *bool `json:"SharedConcurrencyEnabled,omitempty" xml:"SharedConcurrencyEnabled,omitempty"`
+	// Specifies whether the navigation instance is allowed to use the hybrid billing shared concurrency. This parameter returns true only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, this parameter returns false.
+	//
+	// example:
+	//
+	// false
+	SharedHybridConcurrencyEnabled *bool `json:"SharedHybridConcurrencyEnabled,omitempty" xml:"SharedHybridConcurrencyEnabled,omitempty"`
 	// The instance status.
 	//
 	// example:
 	//
 	// Published
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The instance ID.
-	//
-	//
-	// > When UnionSource is set to CCC, UnionInstanceId is set to the instance ID of Cloud Call Center.
+	// The instance ID. If UnionSource is set to CCC, this parameter indicates the ID of the Cloud Call Center instance.
 	//
 	// example:
 	//
 	// zhyl
 	UnionInstanceId *string `json:"UnionInstanceId,omitempty" xml:"UnionInstanceId,omitempty"`
-	// The source.
+	// The source. Valid values:
 	//
 	// - CCC: Cloud Call Center.
 	//
@@ -222,6 +237,10 @@ func (s *ListInstancesResponseBodyInstances) GetInstanceId() *string {
 	return s.InstanceId
 }
 
+func (s *ListInstancesResponseBodyInstances) GetMaxAvailableConcurrency() *int64 {
+	return s.MaxAvailableConcurrency
+}
+
 func (s *ListInstancesResponseBodyInstances) GetModifyTime() *int64 {
 	return s.ModifyTime
 }
@@ -240,6 +259,14 @@ func (s *ListInstancesResponseBodyInstances) GetNluServiceParamsJson() *string {
 
 func (s *ListInstancesResponseBodyInstances) GetNumbers() []*string {
 	return s.Numbers
+}
+
+func (s *ListInstancesResponseBodyInstances) GetSharedConcurrencyEnabled() *bool {
+	return s.SharedConcurrencyEnabled
+}
+
+func (s *ListInstancesResponseBodyInstances) GetSharedHybridConcurrencyEnabled() *bool {
+	return s.SharedHybridConcurrencyEnabled
 }
 
 func (s *ListInstancesResponseBodyInstances) GetStatus() *string {
@@ -279,6 +306,11 @@ func (s *ListInstancesResponseBodyInstances) SetInstanceId(v string) *ListInstan
 	return s
 }
 
+func (s *ListInstancesResponseBodyInstances) SetMaxAvailableConcurrency(v int64) *ListInstancesResponseBodyInstances {
+	s.MaxAvailableConcurrency = &v
+	return s
+}
+
 func (s *ListInstancesResponseBodyInstances) SetModifyTime(v int64) *ListInstancesResponseBodyInstances {
 	s.ModifyTime = &v
 	return s
@@ -301,6 +333,16 @@ func (s *ListInstancesResponseBodyInstances) SetNluServiceParamsJson(v string) *
 
 func (s *ListInstancesResponseBodyInstances) SetNumbers(v []*string) *ListInstancesResponseBodyInstances {
 	s.Numbers = v
+	return s
+}
+
+func (s *ListInstancesResponseBodyInstances) SetSharedConcurrencyEnabled(v bool) *ListInstancesResponseBodyInstances {
+	s.SharedConcurrencyEnabled = &v
+	return s
+}
+
+func (s *ListInstancesResponseBodyInstances) SetSharedHybridConcurrencyEnabled(v bool) *ListInstancesResponseBodyInstances {
+	s.SharedHybridConcurrencyEnabled = &v
 	return s
 }
 

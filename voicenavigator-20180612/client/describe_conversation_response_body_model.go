@@ -48,7 +48,7 @@ type DescribeConversationResponseBody struct {
 	//
 	// 2d5aa451-661f-4f08-b0c4-28eec78decc4
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The number of effective Q&A pairs.
+	// The number of valid Q&A pairs.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type DescribeConversationResponseBody struct {
 	//
 	// true
 	TransferredToAgent *bool `json:"TransferredToAgent,omitempty" xml:"TransferredToAgent,omitempty"`
-	// The number of user utterances.
+	// The number of customer questions.
 	//
 	// example:
 	//

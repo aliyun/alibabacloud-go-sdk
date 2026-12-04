@@ -50,7 +50,7 @@ type ModifyAsrConfigResponseBody struct {
 	//
 	// da37319b-6c83-4268-9f19-814aed62e401
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *ModifyAsrConfigResponseBody) Validate() error {
 }
 
 type ModifyAsrConfigResponseBodyData struct {
-	// The number of affected rows.
+	// Indicates whether rows are affected.
 	//
 	// example:
 	//

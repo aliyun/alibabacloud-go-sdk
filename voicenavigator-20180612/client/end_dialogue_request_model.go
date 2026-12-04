@@ -32,7 +32,7 @@ type EndDialogueRequest struct {
   // 
   // example:
   // 
-  // {\\"duration\\":40,\\"endTime\\":1645082505345,\\"hangUpDirection\\":\\"ivr\\",\\"hasLastPlaybackCompleted\\":true,\\"startTime\\":1645082505305}
+  // {\"duration\":40,\"endTime\":1645082505345,\"hangUpDirection\":\"ivr\",\"hasLastPlaybackCompleted\":true,\"startTime\":1645082505305}
   HangUpParams *string `json:"HangUpParams,omitempty" xml:"HangUpParams,omitempty"`
   // The ID of the instance.
   // 

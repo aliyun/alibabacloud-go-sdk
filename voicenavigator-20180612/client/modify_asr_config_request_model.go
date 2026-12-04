@@ -15,6 +15,8 @@ type iModifyAsrConfigRequest interface {
 	GetAsrAcousticModelId() *string
 	SetAsrClassVocabularyId(v string) *ModifyAsrConfigRequest
 	GetAsrClassVocabularyId() *string
+	SetAsrContextEnabled(v bool) *ModifyAsrConfigRequest
+	GetAsrContextEnabled() *bool
 	SetAsrCustomizationId(v string) *ModifyAsrConfigRequest
 	GetAsrCustomizationId() *string
 	SetAsrOverrides(v string) *ModifyAsrConfigRequest
@@ -48,38 +50,43 @@ type ModifyAsrConfigRequest struct {
 	//
 	// 6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22
 	AsrAcousticModelId *string `json:"AsrAcousticModelId,omitempty" xml:"AsrAcousticModelId,omitempty"`
-	// The ASR hotword ID.
+	// The ASR class vocabulary ID.
 	//
 	// example:
 	//
 	// 6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22
 	AsrClassVocabularyId *string `json:"AsrClassVocabularyId,omitempty" xml:"AsrClassVocabularyId,omitempty"`
+	// Specifies whether to enable the ASR context.
+	//
+	// example:
+	//
+	// true
+	AsrContextEnabled *bool `json:"AsrContextEnabled,omitempty" xml:"AsrContextEnabled,omitempty"`
 	// The dataset ID.
 	//
 	// example:
 	//
 	// 6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22
 	AsrCustomizationId *string `json:"AsrCustomizationId,omitempty" xml:"AsrCustomizationId,omitempty"`
-	AsrOverrides       *string `json:"AsrOverrides,omitempty" xml:"AsrOverrides,omitempty"`
-	// The ASR error correction dictionary ID.
+	// The ASR error correction dictionary.
+	//
+	// example:
+	//
+	// [{"misrecognizedText":"Hello","correctedText":"Hi"}]
+	AsrOverrides *string `json:"AsrOverrides,omitempty" xml:"AsrOverrides,omitempty"`
+	// The ID of the ASR error correction dictionary.
 	//
 	// example:
 	//
 	// 94001ae8-72fd-4f93-84dc-e58e2b20363b
 	AsrOverridesUuid *string `json:"AsrOverridesUuid,omitempty" xml:"AsrOverridesUuid,omitempty"`
-	// The hotword ID. You can view the ASR hotword ID on the [ASR Hotword Management page](https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi).
+	// The hot word ID. You can view the ASR hot word ID on the [ASR Hot Word Management page](https://aiccs.console.aliyun.com/sentence/vocab?spm=a2c4g.11186623.0.0.7f9bf965IKBpsi).
 	//
 	// example:
 	//
 	// 6cc9f5ca-2cb6-4cc7-a46b-2bbfd3e61b22
 	AsrVocabularyId *string `json:"AsrVocabularyId,omitempty" xml:"AsrVocabularyId,omitempty"`
-	// The policy level. Valid values:
-	//
-	// - 0: system.
-	//
-	// - 1: tenant.
-	//
-	// - 2: instance.
+	// The policy level. Valid values: 0: system, 1: tenant, 2: instance.
 	//
 	// example:
 	//
@@ -97,7 +104,7 @@ type ModifyAsrConfigRequest struct {
 	//
 	// {"Uuid":"b06c4ed3-a5e3-4c55-92b7-c2d2a88ca37f"}
 	EngineXunfei *string `json:"EngineXunfei,omitempty" xml:"EngineXunfei,omitempty"`
-	// The entity ID corresponding to config_level.
+	// The entity ID corresponding to the config level.
 	//
 	// example:
 	//
@@ -107,7 +114,7 @@ type ModifyAsrConfigRequest struct {
 	//
 	// example:
 	//
-	// Speech Recognition
+	// Speech recognition
 	NlsServiceType *string `json:"NlsServiceType,omitempty" xml:"NlsServiceType,omitempty"`
 }
 
@@ -129,6 +136,10 @@ func (s *ModifyAsrConfigRequest) GetAsrAcousticModelId() *string {
 
 func (s *ModifyAsrConfigRequest) GetAsrClassVocabularyId() *string {
 	return s.AsrClassVocabularyId
+}
+
+func (s *ModifyAsrConfigRequest) GetAsrContextEnabled() *bool {
+	return s.AsrContextEnabled
 }
 
 func (s *ModifyAsrConfigRequest) GetAsrCustomizationId() *string {
@@ -179,6 +190,11 @@ func (s *ModifyAsrConfigRequest) SetAsrAcousticModelId(v string) *ModifyAsrConfi
 
 func (s *ModifyAsrConfigRequest) SetAsrClassVocabularyId(v string) *ModifyAsrConfigRequest {
 	s.AsrClassVocabularyId = &v
+	return s
+}
+
+func (s *ModifyAsrConfigRequest) SetAsrContextEnabled(v bool) *ModifyAsrConfigRequest {
+	s.AsrContextEnabled = &v
 	return s
 }
 

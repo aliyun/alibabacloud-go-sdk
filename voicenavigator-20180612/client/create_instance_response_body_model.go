@@ -16,17 +16,17 @@ type iCreateInstanceResponseBody interface {
 }
 
 type CreateInstanceResponseBody struct {
-	// The instance ID.
+	// The ID of the newly created intelligent navigation scenario.
 	//
 	// example:
 	//
 	// c28fc549-d88f-4f6e-85ad-a0806e5e39c0
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The request ID.
+	// The ID of the request. You can use the ID to locate and troubleshoot issues.
 	//
 	// example:
 	//
-	// 9ab43460-c0b9-40e2-8447-48d82c97fc67
+	// 01A1C878-63EC-50EF-B7A0-024F98B09129
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

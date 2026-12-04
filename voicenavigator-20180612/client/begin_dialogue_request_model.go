@@ -50,7 +50,7 @@ type BeginDialogueRequest struct {
 	//
 	// example:
 	//
-	// {\\"channelId\\":\\"fe2559d3-5fc9-4fa5-8314-32b9f762791d\\"}
+	// {\"channelId\":\"fe2559d3-5fc9-4fa5-8314-32b9f762791d\"}
 	InitialContext *string `json:"InitialContext,omitempty" xml:"InitialContext,omitempty"`
 	// The instance ID.
 	//

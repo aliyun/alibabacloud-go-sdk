@@ -32,7 +32,7 @@ type DialogueResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"duration\\":2420,\\"endTime\\":1651717326805,\\"hangUpDirection\\":\\"client\\",\\"hasLastPlaybackCompleted\\":true,\\"startTime\\":1651717324385}
+	// {\"duration\":2420,\"endTime\":1651717326805,\"hangUpDirection\":\"client\",\"hasLastPlaybackCompleted\":true,\"startTime\":1651717324385}
 	ActionParams *string `json:"ActionParams,omitempty" xml:"ActionParams,omitempty"`
 	// Indicates whether the IVR broadcast can be interrupted.
 	//

@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Associates a Chatbot instance.
+// Associates a chatbot.
 //
 // @param request - AssociateChatbotInstanceRequest
 //
@@ -73,7 +73,7 @@ func (client *Client) AssociateChatbotInstanceWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Auditions a TTS voice.
+// Previews the text-to-speech (TTS) voice.
 //
 // @param request - AuditTTSVoiceRequest
 //
@@ -325,7 +325,13 @@ func (client *Client) CreateDownloadUrlWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Creates a Voice Navigator instance.
+// Creates an intelligent navigation instance, configures the instance name, description, and maximum number of concurrent sessions, and returns the ID of the new instance.
+//
+// Description:
+//
+// Call this operation to create an intelligent navigation instance as the configuration object for a digital worker scenario.
+//
+// When you integrate with Cloud Call Center, specify the integration source and associated instance by using `UnionSource` and `UnionInstanceId`. After a successful call, `InstanceId` is returned for subsequent API calls.
 //
 // @param request - CreateInstanceRequest
 //
@@ -389,7 +395,7 @@ func (client *Client) CreateInstanceWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Starts a conversation in a debugging environment.
+// Starts a session in the debug environment.
 //
 // @param request - DebugBeginDialogueRequest
 //
@@ -505,7 +511,7 @@ func (client *Client) DebugCollectedNumberWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Debugs a conversation in the debug environment.
+// Tests a conversation in the debug environment.
 //
 // @param request - DebugDialogueRequest
 //
@@ -605,7 +611,7 @@ func (client *Client) DeleteInstanceWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Queries conversation information.
+// Queries the conversation information.
 //
 // @param request - DescribeConversationRequest
 //
@@ -725,7 +731,7 @@ func (client *Client) DescribeExportProgressWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries instance information.
+// Retrieves the details of a navigation instance.
 //
 // @param request - DescribeInstanceRequest
 //
@@ -765,7 +771,7 @@ func (client *Client) DescribeInstanceWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// View the instance IVR configuration.
+// Queries the IVR configuration of an instance.
 //
 // @param request - DescribeNavigationConfigRequest
 //
@@ -805,7 +811,7 @@ func (client *Client) DescribeNavigationConfigWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves the recording of a conversation.
+// Retrieves the conversation recording.
 //
 // @param request - DescribeRecordingRequest
 //
@@ -1612,6 +1618,10 @@ func (client *Client) ModifyAsrConfigWithContext(ctx context.Context, request *M
 		query["AsrClassVocabularyId"] = request.AsrClassVocabularyId
 	}
 
+	if !dara.IsNil(request.AsrContextEnabled) {
+		query["AsrContextEnabled"] = request.AsrContextEnabled
+	}
+
 	if !dara.IsNil(request.AsrCustomizationId) {
 		query["AsrCustomizationId"] = request.AsrCustomizationId
 	}
@@ -1729,7 +1739,7 @@ func (client *Client) ModifyGreetingConfigWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Modify an instance.
+// Modifies an instance.
 //
 // @param request - ModifyInstanceRequest
 //
@@ -1758,6 +1768,14 @@ func (client *Client) ModifyInstanceWithContext(ctx context.Context, request *Mo
 
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.SharedConcurrencyEnabled) {
+		query["SharedConcurrencyEnabled"] = request.SharedConcurrencyEnabled
+	}
+
+	if !dara.IsNil(request.SharedHybridConcurrencyEnabled) {
+		query["SharedHybridConcurrencyEnabled"] = request.SharedHybridConcurrencyEnabled
 	}
 
 	req := &openapiutil.OpenApiRequest{
