@@ -27,7 +27,7 @@ type iStreamVoiceHeaders interface {
 
 type StreamVoiceHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The required business gateway AccessKey ID for the handshake. Used to identify the tenant and credentials. Its purpose differs from the Alibaba Cloud API AccessKey ID. The business gateway AccessKey Secret is used only on the client side to calculate the signature and is not sent.
+	// Required for handshake. The AccessKey ID of the business gateway, used to identify the tenant and credentials. Its purpose differs from the Alibaba Cloud API AccessKey ID. The AccessKey secret of the business gateway is used only on the client side to calculate the signature and is not sent.
 	//
 	// This parameter is required.
 	//
@@ -35,7 +35,7 @@ type StreamVoiceHeaders struct {
 	//
 	// your-gateway-access-key
 	XGWAccess *string `json:"X-GW-Access,omitempty" xml:"X-GW-Access,omitempty"`
-	// Required for the handshake. A one-time random string. The original value participates in the business signature. Regenerate for each reconnection. The original handshake signature cannot be replayed.
+	// Required for handshake. A one-time random string. The original value participates in the business signature. It is regenerated for each reconnection and the original handshake signature cannot be replayed.
 	//
 	// This parameter is required.
 	//
@@ -43,13 +43,13 @@ type StreamVoiceHeaders struct {
 	//
 	// 52dfc129-d1be-49c9-9e14-09590d878b2a
 	XGWNonce *string `json:"X-GW-Nonce,omitempty" xml:"X-GW-Nonce,omitempty"`
-	// Optional. Pass aliyun-roa for the current public lower camel case field protocol. When omitted, the legacy compatible protocol with different field naming is used. The selection made during the handshake applies to the current connection and cannot be switched in subsequent frames. This header does not participate in X-GW signing.
+	// Optional. To use the current public lower camel case field protocol, pass aliyun-roa. When omitted, the legacy compatible protocol with different field naming is used. The selection made during the handshake applies to the current connection and cannot be switched in subsequent frames. This header does not participate in X-GW signing.
 	//
 	// example:
 	//
 	// aliyun-roa
 	XGWProtocol *string `json:"X-GW-Protocol,omitempty" xml:"X-GW-Protocol,omitempty"`
-	// Required for the handshake. A 64-character lowercase hexadecimal HMAC-SHA256 signature. The string to sign consists of GET, the actual path, the canonicalized actual query, the SHA-256 lowercase digest of the empty request body, the timestamp, and the nonce, joined by line breaks. Sign the UTF-8 bytes of the string to sign using the business gateway AccessKey Secret. The Alibaba Cloud API signature is generated separately.
+	// Required for handshake. A 64-character lowercase hexadecimal HMAC-SHA256 signature. The string to sign consists of GET, the actual path, the canonicalized actual query, the lowercase SHA-256 digest of the empty request body, the timestamp, and the nonce, joined by line breaks. The UTF-8 bytes of the string to sign are signed by using the AccessKey secret of the business gateway. The Alibaba Cloud API signature is generated separately.
 	//
 	// This parameter is required.
 	//
@@ -57,7 +57,7 @@ type StreamVoiceHeaders struct {
 	//
 	// 0000000000000000000000000000000000000000000000000000000000000000
 	XGWSignature *string `json:"X-GW-Signature,omitempty" xml:"X-GW-Signature,omitempty"`
-	// Required for the handshake. The numeric string of the current Unix millisecond timestamp. The original value participates in the business signature. Re-sign after updating for each reconnection.
+	// Required for handshake. The numeric string of the current Unix millisecond timestamp. The original value participates in the business signature. The signature is recalculated after each reconnection update.
 	//
 	// This parameter is required.
 	//
@@ -65,7 +65,7 @@ type StreamVoiceHeaders struct {
 	//
 	// 1800000000000
 	XGWTimestamp *string `json:"X-GW-Timestamp,omitempty" xml:"X-GW-Timestamp,omitempty"`
-	// Optional connection-level correlation ID. When omitted, a server-side diagnostic ID is generated. When explicitly provided, only one 1-128 character [A-Za-z0-9._:-] string is allowed. The gw-ingress- prefix is reserved for the service. Returns HTTP 400 if the format is invalid or multiple values are provided. Use run-task.communication.requestId for the business request ID of each turn.
+	// Optional. A connection-level correlation ID. When omitted, a server-side diagnostic ID is generated. When explicitly provided, only one 1-128 character [A-Za-z0-9._:-] string is allowed. The gw-ingress- prefix is reserved for the service. An HTTP 400 error is returned if the format is invalid or multiple values are provided. The business request ID for each turn uses run-task.communication.requestId.
 	//
 	// example:
 	//

@@ -11,10 +11,12 @@ type iOpenServiceRequest interface {
 	GoString() string
 	SetOpenBenefits(v bool) *OpenServiceRequest
 	GetOpenBenefits() *bool
+	SetTenantName(v string) *OpenServiceRequest
+	GetTenantName() *string
 }
 
 type OpenServiceRequest struct {
-	// Specifies whether to activate the service. This is a required JSON boolean value with no default value. Set to `false` to validate the API, authentication, identity, and request parameters only. A successful validation returns `TEST_OK` without actual activation. Set to `true` to initiate service activation. If `OPENING` is returned, the activation is still in progress. Repeatedly sending `true` still triggers an activation operation and is not a read-only status query. String values such as `true` or `false` are invalid.
+	// Specifies whether to actually activate the service. This is a required JSON Boolean value with no default value. `false` only verifies the interface, authentication, identity, and request parameters, and returns `TEST_OK` upon success without actual activation. `true` initiates service activation; if `OPENING` is returned, it is still being processed. Repeatedly sending `true` is still an activation operation, not a read-only status query. The strings `"true"` and `"false"` are invalid.
 	//
 	// This parameter is required.
 	//
@@ -22,6 +24,12 @@ type OpenServiceRequest struct {
 	//
 	// false
 	OpenBenefits *bool `json:"openBenefits,omitempty" xml:"openBenefits,omitempty"`
+	// The tenant name displayed in the management console during the initial self-service activation.
+	//
+	// example:
+	//
+	// Sample Technology
+	TenantName *string `json:"tenantName,omitempty" xml:"tenantName,omitempty"`
 }
 
 func (s OpenServiceRequest) String() string {
@@ -36,8 +44,17 @@ func (s *OpenServiceRequest) GetOpenBenefits() *bool {
 	return s.OpenBenefits
 }
 
+func (s *OpenServiceRequest) GetTenantName() *string {
+	return s.TenantName
+}
+
 func (s *OpenServiceRequest) SetOpenBenefits(v bool) *OpenServiceRequest {
 	s.OpenBenefits = &v
+	return s
+}
+
+func (s *OpenServiceRequest) SetTenantName(v string) *OpenServiceRequest {
+	s.TenantName = &v
 	return s
 }
 

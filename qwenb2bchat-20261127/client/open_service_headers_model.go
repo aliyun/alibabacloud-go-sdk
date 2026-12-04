@@ -25,31 +25,31 @@ type iOpenServiceHeaders interface {
 
 type OpenServiceHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The access key used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.
+	// The access AK used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.
 	//
 	// example:
 	//
 	// your-gateway-access-key
 	XGWAccess *string `json:"X-GW-Access,omitempty" xml:"X-GW-Access,omitempty"`
-	// The random string used for legacy tenant signatures. Regenerate it for each request. Omit this parameter during staging self-service activation and probing.
+	// The request random string used for legacy tenant signatures, regenerated for each request. Omit this header during pre-release self-service activation and probing.
 	//
 	// example:
 	//
 	// cbe5a839-2a4e-4992-a621-10f1ba894cd8
 	XGWNonce *string `json:"X-GW-Nonce,omitempty" xml:"X-GW-Nonce,omitempty"`
-	// The HMAC-SHA256 signature used for legacy tenant signatures, which is a 64-character lowercase hexadecimal string. Omit this parameter during staging self-service activation and probing.
+	// The HMAC-SHA256 signature used for legacy tenant signatures, represented as a 64-character lowercase hexadecimal string. Omit this header during pre-release self-service activation and probing.
 	//
 	// example:
 	//
 	// 0000000000000000000000000000000000000000000000000000000000000000
 	XGWSignature *string `json:"X-GW-Signature,omitempty" xml:"X-GW-Signature,omitempty"`
-	// The UNIX millisecond timestamp used for legacy tenant signatures. Omit this parameter during staging self-service activation and probing.
+	// The UNIX timestamp in milliseconds used for legacy tenant signatures. Omit this header during pre-release self-service activation and probing.
 	//
 	// example:
 	//
 	// 1800000000000
 	XGWTimestamp *string `json:"X-GW-Timestamp,omitempty" xml:"X-GW-Timestamp,omitempty"`
-	// The required customer request correlation ID. Exactly one ID is allowed, matching the pattern `[A-Za-z0-9._:-]{1,128}`. The `gw-ingress-` reserved prefix cannot be used. This ID is only used to correlate the current call and is not an order ID or idempotency token.
+	// The required customer request correlation ID. Exactly one value is allowed, matching `[A-Za-z0-9._:-]{1,128}`. The server-reserved prefix `gw-ingress-` cannot be used. It is used only to correlate this call, and is not an order ID or an idempotency token.
 	//
 	// This parameter is required.
 	//

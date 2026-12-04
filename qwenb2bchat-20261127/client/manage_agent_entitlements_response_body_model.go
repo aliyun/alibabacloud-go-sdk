@@ -20,7 +20,7 @@ type iManageAgentEntitlementsResponseBody interface {
 }
 
 type ManageAgentEntitlementsResponseBody struct {
-	// The current entitlement edition. A value of `NONE` indicates that no edition is currently assigned.
+	// The current entitlement edition. A value of `NONE` indicates that there is no current edition.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type ManageAgentEntitlementsResponseBody struct {
 	//
 	// true
 	Effective *bool `json:"effective,omitempty" xml:"effective,omitempty"`
-	// The error details returned upon failure, including the error code, error message, and request correlation ID.
+	// The error details returned when the request fails, including the error code, message, and request correlation ID.
 	Error *ManageAgentEntitlementsResponseBodyError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
 	// The current entitlement status.
 	//
@@ -102,7 +102,7 @@ func (s *ManageAgentEntitlementsResponseBody) Validate() error {
 }
 
 type ManageAgentEntitlementsResponseBodyError struct {
-	// The machine-readable error code.
+	// The error code that can be identified by programs.
 	//
 	// This parameter is required.
 	//
