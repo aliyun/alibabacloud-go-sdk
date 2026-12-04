@@ -22,9 +22,9 @@ type iSetAgentCreditQuotaRequest interface {
 }
 
 type SetAgentCreditQuotaRequest struct {
-	// The list of Agent IDs.
+	// The list of agent IDs.
 	AgentIds []*string `json:"AgentIds,omitempty" xml:"AgentIds,omitempty" type:"Repeated"`
-	// The Agent type.
+	// The agent type.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type SetAgentCreditQuotaRequest struct {
 	//
 	// 200
 	CreditQuota *int32 `json:"CreditQuota,omitempty" xml:"CreditQuota,omitempty"`
-	// The operator scenarios type. Valid values:
+	// The type of operator scenarios. Valid values:
 	//
-	// - If this parameter is not specified or is set to NaturalMonthlyOwn: calendar month exclusive.
+	// - NaturalMonthlyOwn or not specified: natural monthly exclusive
 	//
-	// - JzYearlyShare: Jiaozi yearly shared.
+	// - JzYearlyShare: Jz yearly shared
 	//
-	// - JzYearlyOwn: Jiaozi yearly exclusive.
+	// - JzYearlyOwn: Jz yearly exclusive
 	//
 	// example:
 	//

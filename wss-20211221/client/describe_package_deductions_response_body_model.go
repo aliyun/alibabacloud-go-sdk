@@ -36,7 +36,7 @@ type DescribePackageDeductionsResponseBody struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of entries per page in the Settings for paging during a paged query.
+	// The number of entries per page in a paged query.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type DescribePackageDeductionsResponseBody struct {
 	//
 	// 833C4D2C-09C7-5CE6-8159-06758B964970
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of core-hour package deduction details queried.
+	// The total number of deduction details of the core-hour package.
 	//
 	// example:
 	//
 	// 100
 	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The total deducted core-hours.
+	// The total number of deducted core-hours.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type DescribePackageDeductionsResponseBody struct {
 	//
 	// 100000
 	TotalUsedTime *int64 `json:"TotalUsedTime,omitempty" xml:"TotalUsedTime,omitempty"`
-	// The total usage calculated by using a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
+	// The total usage calculated by converting with a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type DescribePackageDeductionsResponseBodyDeductions struct {
 	//
 	// KNOWLEDGE_SPACE/CONVESATION
 	DeductionType *string `json:"DeductionType,omitempty" xml:"DeductionType,omitempty"`
-	// The Cloud Desktop ID.
+	// The cloud desktop ID.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type DescribePackageDeductionsResponseBodyDeductions struct {
 	//
 	// example:
 	//
-	// A specific instance ID
+	// Specific instance ID
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The status of the core-hour package.
 	//
@@ -234,13 +234,13 @@ type DescribePackageDeductionsResponseBodyDeductions struct {
 	//
 	// Deleted
 	InstanceState *string `json:"InstanceState,omitempty" xml:"InstanceState,omitempty"`
-	// The instance specifications for the deduction.
+	// The instance specifications of the deduction.
 	//
 	// example:
 	//
 	// ec.agentbay-pc
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The memory. Unit: MB.
+	// The memory size. Unit: MB.
 	//
 	// example:
 	//
@@ -258,7 +258,7 @@ type DescribePackageDeductionsResponseBodyDeductions struct {
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The ID of the credit package.
+	// The credit package ID.
 	//
 	// example:
 	//
@@ -312,13 +312,13 @@ type DescribePackageDeductionsResponseBodyDeductions struct {
 	//
 	// 3600
 	UsedTime *int64 `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
-	// The usage calculated from UsedTime by using a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read based on the metering criteria of the corresponding resource.
+	// The usage calculated by converting UsedTime with a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read according to the metering criteria of the corresponding resource.
 	//
 	// example:
 	//
 	// 1.0000
 	UsedTimeDecimal *string `json:"UsedTimeDecimal,omitempty" xml:"UsedTimeDecimal,omitempty"`
-	// The usage that includes the deduction coefficient. In scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
+	// The usage that includes the deduction coefficient. For scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.
 	//
 	// example:
 	//

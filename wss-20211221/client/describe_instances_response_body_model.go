@@ -20,21 +20,21 @@ type iDescribeInstancesResponseBody interface {
 }
 
 type DescribeInstancesResponseBody struct {
-	// The list of sold instances that meet the query conditions.
+	// The list of sold instances that match the query conditions.
 	Instances []*DescribeInstancesResponseBodyInstances `json:"Instances,omitempty" xml:"Instances,omitempty" type:"Repeated"`
-	// The maximum number of records to return per query.
+	// The maximum number of entries to return per query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.
+	// The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
 	//
 	// example:
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6k=
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot call issues.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -100,25 +100,25 @@ func (s *DescribeInstancesResponseBody) Validate() error {
 }
 
 type DescribeInstancesResponseBodyInstances struct {
-	// The Alibaba Cloud account ID to which the resource belongs.
+	// The ID of the Alibaba Cloud account to which the resource belongs.
 	//
 	// example:
 	//
 	// 123456789012****
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The expiration time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+	// The expiration time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2026-10-01T00:00:00Z
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The sold instance ID, which is used to identify the purchased instance.
+	// The sold instance ID. This parameter is used to identify the purchased instance.
 	//
 	// example:
 	//
 	// cp-0bw2ew49****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The instance type identifier.
+	// The instance specification identifier.
 	//
 	// example:
 	//
@@ -126,19 +126,19 @@ type DescribeInstancesResponseBodyInstances struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The list of instance properties. Each item contains the property name Key and the property value Value.
 	PropertyList []*DescribeInstancesResponseBodyInstancesPropertyList `json:"PropertyList,omitempty" xml:"PropertyList,omitempty" type:"Repeated"`
-	// The associated business resource ID, which is used to distinguish from the sold instance ID.
+	// The associated business resource ID. This parameter is used to distinguish from the sold instance ID.
 	//
 	// example:
 	//
 	// ecd-7w78ozhj****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.
+	// The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.
 	//
 	// example:
 	//
 	// CorePackage
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The effective time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
+	// The effective time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -160,13 +160,13 @@ type DescribeInstancesResponseBodyInstances struct {
 	//
 	// NORMAL
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The total metering quota included in the instance, using the same unit as UsedTime. A CorePackage core-hour package is metered in core-seconds. For example, 360000 indicates 100 core-hours.
+	// The total metering quota of the instance. The unit is the same as that of UsedTime. CorePackage (core-hour package) is metered in core-seconds. For example, 360000 indicates 100 core-hours.
 	//
 	// example:
 	//
 	// 360000
 	TotalTime *int32 `json:"TotalTime,omitempty" xml:"TotalTime,omitempty"`
-	// The consumed metering quota of the instance. For a CorePackage core-hour package, the unit is core-seconds. Divide by 3600 to convert to core-hours. For other resource types, read according to the corresponding metering criteria.
+	// The consumed metering quota of the instance. For CorePackage (core-hour package), the unit is core-seconds. Divide the value by 3600 to convert it to core-hours. For other resource types, read the value based on the corresponding metering standard.
 	//
 	// example:
 	//
@@ -301,7 +301,7 @@ type DescribeInstancesResponseBodyInstancesPropertyList struct {
 	//
 	// regionId
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The instance property value, which corresponds to the Key in the same entry.
+	// The instance property value. This value corresponds to the Key in the same item.
 	//
 	// example:
 	//

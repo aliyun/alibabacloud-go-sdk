@@ -1,3 +1,9 @@
+2026-12-04 Version: v1.6.3
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.BatchId.
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.CallType.
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.UpstreamRequestId.
+
+
 2026-11-12 Version: v1.6.2
 - Generated golang 2021-12-21 for wss.
 

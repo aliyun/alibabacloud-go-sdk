@@ -28,15 +28,15 @@ type iDescribeInstancesRequest interface {
 }
 
 type DescribeInstancesRequest struct {
-	// The list of sold instance IDs, which is used to specify the instances for this operation.
+	// The list of sold instance IDs. This parameter is used to specify the instances for the current operation.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The maximum number of records to return per query.
+	// The maximum number of entries to return per query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.
+	// The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type DescribeInstancesRequest struct {
 	//
 	// - true: Queries only unassociated instances.
 	//
-	// - false or empty: Does not filter by this condition.
+	// - false or not specified: Does not filter by this condition.
 	NoResourceId *bool `json:"NoResourceId,omitempty" xml:"NoResourceId,omitempty"`
-	// The list of instance property names to be filtered.
+	// The list of instance property names for filtering.
 	PropertyKeyList []*string `json:"PropertyKeyList,omitempty" xml:"PropertyKeyList,omitempty" type:"Repeated"`
 	// The list of associated business resource IDs.
 	ResourceIds []*string `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty" type:"Repeated"`
-	// The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.
+	// The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type DescribeInstancesRequest struct {
 	//
 	// CreditPackage
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of instance statuses used for filtering. You can use NORMAL, DELETED, PENDING, and EXPIRED. ARCHIVED indicates the historical archived status.
+	// The list of instance statuses for filtering. Valid values: NORMAL, DELETED, PENDING, EXPIRED, and ARCHIVED. ARCHIVED indicates the historical archived status.
 	StateList []*string `json:"StateList,omitempty" xml:"StateList,omitempty" type:"Repeated"`
 }
 

@@ -20,21 +20,21 @@ type iDescribeCreditPackageAgentsResponseBody interface {
 }
 
 type DescribeCreditPackageAgentsResponseBody struct {
-	// The agent list.
+	// The list of agents.
 	Agents []*DescribeCreditPackageAgentsResponseBodyAgents `json:"Agents,omitempty" xml:"Agents,omitempty" type:"Repeated"`
-	// The number of entries per page.
+	// The maximum number of entries per page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set this parameter to an empty string for the first request. For subsequent requests, use the `nextToken` value from the previous response.
+	// The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
 	//
 	// example:
 	//
 	// eyJvZmZzZXQiOjIwfQ==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request trace ID, which is used for troubleshooting.
+	// The request tracking ID for troubleshooting.
 	//
 	// example:
 	//
@@ -106,13 +106,13 @@ type DescribeCreditPackageAgentsResponseBodyAgents struct {
 	//
 	// agent-abc
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// The time when the instance was created, in the YYYY-MM-DD HH:mm:ss format.
+	// The instance creation time in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2026-04-01 10:00:00
 	CreatedTime *string `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// **The ID of the currently active credit package instance.**
+	// **ID of the currently active credit package instance**
 	//
 	// example:
 	//
@@ -130,19 +130,19 @@ type DescribeCreditPackageAgentsResponseBodyAgents struct {
 	//
 	// jvs-copilot.standard
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// **The total number of credits.**
+	// **Total credits**
 	//
 	// example:
 	//
 	// 2000
 	TotalCredit *int64 `json:"TotalCredit,omitempty" xml:"TotalCredit,omitempty"`
-	// **The number of credits used.**
+	// **Used credits**
 	//
 	// example:
 	//
 	// 100
 	UsedCredit *int64 `json:"UsedCredit,omitempty" xml:"UsedCredit,omitempty"`
-	// **The alert threshold percentage (0–100).**
+	// **Alert threshold percentage (0-100)**
 	//
 	// example:
 	//

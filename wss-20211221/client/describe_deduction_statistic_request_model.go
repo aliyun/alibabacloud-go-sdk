@@ -22,22 +22,22 @@ type iDescribeDeductionStatisticRequest interface {
 }
 
 type DescribeDeductionStatisticRequest struct {
-	// The end time of the query. UNIX timestamp, in milliseconds.
+	// The end time of the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1749176040000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The list of instance IDs in JSON array format.
+	// The list of instance IDs. The value is a JSON array.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The list of time periods in JSON array format. Each element is a `PeriodParam` object.
+	// The list of time periods. The value is a JSON array, and each element is a PeriodParam object.
 	//
 	// if can be null:
 	// true
 	Periods []*DescribeDeductionStatisticRequestPeriods `json:"Periods,omitempty" xml:"Periods,omitempty" type:"Repeated"`
-	// The list of resource types in JSON array format.
+	// The list of resource types. The value is a JSON array.
 	ResourceTypes []*string `json:"ResourceTypes,omitempty" xml:"ResourceTypes,omitempty" type:"Repeated"`
-	// The start time of the query. UNIX timestamp, in milliseconds.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ func (s *DescribeDeductionStatisticRequest) Validate() error {
 }
 
 type DescribeDeductionStatisticRequestPeriods struct {
-	// The base time in the YYYY-MM-DD format.
+	// The base time. The format is YYYY-MM-DD.
 	//
 	// example:
 	//
 	// 2024-01-01
 	BaseTime *string `json:"BaseTime,omitempty" xml:"BaseTime,omitempty"`
-	// The time period unit. For more information, see the `PeriodUnit` enumeration.
+	// The unit of the time period. For more information, see the PeriodUnit enum.
 	//
 	// example:
 	//

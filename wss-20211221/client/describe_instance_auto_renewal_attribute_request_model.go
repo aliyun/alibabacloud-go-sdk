@@ -30,17 +30,17 @@ type iDescribeInstanceAutoRenewalAttributeRequest interface {
 }
 
 type DescribeInstanceAutoRenewalAttributeRequest struct {
-	// The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).
+	// The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.
 	AutoRenewal *bool `json:"AutoRenewal,omitempty" xml:"AutoRenewal,omitempty"`
-	// The list of instance IDs for which to query the auto-renewal status.
+	// The list of instance IDs for which you want to query the auto-renewal status.
 	InstanceIdList []*string `json:"InstanceIdList,omitempty" xml:"InstanceIdList,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per query.
+	// The maximum number of records to return for a single query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
+	// The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeInstanceAutoRenewalAttributeRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The resource type. Valid value: CorePackage (core-hour package).
+	// The resource type. Valid value: CorePackage for core-hour packages.
 	//
 	// example:
 	//

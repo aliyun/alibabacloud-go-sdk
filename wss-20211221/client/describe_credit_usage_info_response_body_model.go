@@ -68,7 +68,7 @@ func (s *DescribeCreditUsageInfoResponseBody) Validate() error {
 type DescribeCreditUsageInfoResponseBodyUsageInfoList struct {
 	// The usage data details.
 	UsageInfo *DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo `json:"UsageInfo,omitempty" xml:"UsageInfo,omitempty" type:"Struct"`
-	// The primary key for usage. The value is `aliUid` when `UsageType` is `User`, the credit package instance ID when `UsageType` is `CreditPackage`, and the agent ID when `UsageType` is `Agent`.
+	// The primary key for usage. The value is `aliUid` when `UsageType=User`, the credit package instance ID when `UsageType=CreditPackage`, and `AgentId` when `UsageType=Agent`.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ func (s *DescribeCreditUsageInfoResponseBodyUsageInfoList) Validate() error {
 }
 
 type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo struct {
-	// The number of currently available instances for the reported resources.
+	// The number of currently available instances for the registered resources.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo struct {
 	ContactGroupNames []*string `json:"ContactGroupNames,omitempty" xml:"ContactGroupNames,omitempty" type:"Repeated"`
 	// The hourly consumption samples of the current credit package.
 	CreditTrendList []*DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoCreditTrendList `json:"CreditTrendList,omitempty" xml:"CreditTrendList,omitempty" type:"Repeated"`
-	// The time when the current instance expires, in the `YYYY-MM-DD HH:mm:ss` format.
+	// The time when the current instance expires, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -138,45 +138,45 @@ type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo struct {
 	//
 	// example:
 	//
-	// Remaining credits for the current period
+	// 180
 	CurrentRemainCredit *int64 `json:"CurrentRemainCredit,omitempty" xml:"CurrentRemainCredit,omitempty"`
 	// The total amount of the currently active credit package.
 	//
 	// example:
 	//
-	// Credit quota for the current period
+	// 300
 	CurrentTotalCredit *int64 `json:"CurrentTotalCredit,omitempty" xml:"CurrentTotalCredit,omitempty"`
 	// The used amount of the currently active credit package.
 	//
 	// example:
 	//
-	// Credits consumed in the current period
+	// 120
 	CurrentUsedCredit *int64 `json:"CurrentUsedCredit,omitempty" xml:"CurrentUsedCredit,omitempty"`
 	// The credit usage in the last day.
 	//
 	// example:
 	//
-	// Credits consumed in the last day
+	// 12
 	DayUsedCredit *int64 `json:"DayUsedCredit,omitempty" xml:"DayUsedCredit,omitempty"`
-	// The last trigger time.
+	// The last triggered time.
 	//
 	// example:
 	//
 	// 2026-05-02 10:10:10
 	LastTriggeredAt *string `json:"LastTriggeredAt,omitempty" xml:"LastTriggeredAt,omitempty"`
-	// The credit quota for the current period.
+	// The credit quota in the current period.
 	//
 	// example:
 	//
 	// 2000
 	PeriodCreditQuota *int64 `json:"PeriodCreditQuota,omitempty" xml:"PeriodCreditQuota,omitempty"`
-	// The pay-as-you-go credits consumed in the current period.
+	// The pay-as-you-go credit consumption in the current period.
 	//
 	// example:
 	//
 	// 240
 	PeriodPayGoUsedCredit *int64 `json:"PeriodPayGoUsedCredit,omitempty" xml:"PeriodPayGoUsedCredit,omitempty"`
-	// The shared credits consumed in the current period.
+	// The shared credit consumption in the current period.
 	//
 	// example:
 	//
@@ -188,7 +188,7 @@ type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo struct {
 	//
 	// 300
 	PeriodTotalCredit *int64 `json:"PeriodTotalCredit,omitempty" xml:"PeriodTotalCredit,omitempty"`
-	// The total credits consumed in the current period.
+	// The total credit consumption in the current period.
 	//
 	// example:
 	//
@@ -204,21 +204,21 @@ type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo struct {
 	//
 	// example:
 	//
-	// Remaining credits
+	// 640
 	RemainCredit *int64 `json:"RemainCredit,omitempty" xml:"RemainCredit,omitempty"`
 	// The remaining credit information.
 	RemainCreditInfo *DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRemainCreditInfo `json:"RemainCreditInfo,omitempty" xml:"RemainCreditInfo,omitempty" type:"Struct"`
-	// The used quota for today.
+	// The used quota today.
 	//
 	// example:
 	//
 	// 200
 	TodayUsed *string `json:"TodayUsed,omitempty" xml:"TodayUsed,omitempty"`
-	// The cumulative total credits.
+	// The total cumulative credits.
 	//
 	// example:
 	//
-	// Credit quota
+	// 1000
 	TotalCredit *int64 `json:"TotalCredit,omitempty" xml:"TotalCredit,omitempty"`
 	// The cumulative used quota.
 	//
@@ -230,7 +230,7 @@ type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo struct {
 	//
 	// example:
 	//
-	// Total credits consumed
+	// 360
 	TotalUsedCredit *int64 `json:"TotalUsedCredit,omitempty" xml:"TotalUsedCredit,omitempty"`
 	// The alert threshold percentage, ranging from 0 to 100.
 	//
@@ -242,7 +242,7 @@ type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo struct {
 	//
 	// example:
 	//
-	// Credits consumed in the last week
+	// 84
 	WeekUsedCredit *int64 `json:"WeekUsedCredit,omitempty" xml:"WeekUsedCredit,omitempty"`
 }
 
@@ -534,7 +534,7 @@ func (s *DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoCreditTrendLis
 }
 
 type DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRemainCreditInfo struct {
-	// The number of instances being deducted.
+	// The number of instances currently being deducted.
 	//
 	// example:
 	//

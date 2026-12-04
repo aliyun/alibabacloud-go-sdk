@@ -32,11 +32,11 @@ type iDescribeGroupsRequest interface {
 }
 
 type DescribeGroupsRequest struct {
-	// The end time of the period.
+	// The end time of the cycle. Use a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2026-03-28T02:06:00Z
+	// 1785205179000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The list of group resource types.
 	GroupResourceTypes []*string `json:"GroupResourceTypes,omitempty" xml:"GroupResourceTypes,omitempty" type:"Repeated"`
@@ -64,19 +64,23 @@ type DescribeGroupsRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The list of resource IDs.
 	ResourceIds []*string `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty" type:"Repeated"`
-	// The start time of the period.
+	// The start time of the cycle. Use a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2026-03-25 10:26:44
+	// 1785205179000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The list of states.
 	States []*string `json:"States,omitempty" xml:"States,omitempty" type:"Repeated"`
-	// The effective period used for the query.
+	// Specifies whether to query by the effective cycle of the resource. Valid values:
+	//
+	// - true: Uses StartTime and EndTime to filter the start time of the cycle.
+	//
+	// - false: Filters the creation time.
 	//
 	// example:
 	//
-	// true/false
+	// true
 	TimeUsingPeriod *bool `json:"TimeUsingPeriod,omitempty" xml:"TimeUsingPeriod,omitempty"`
 }
 

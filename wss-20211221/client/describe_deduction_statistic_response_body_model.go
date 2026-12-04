@@ -62,11 +62,11 @@ func (s *DescribeDeductionStatisticResponseBody) Validate() error {
 }
 
 type DescribeDeductionStatisticResponseBodyData struct {
-	// **The list of available core-hour package resources.**
+	// **The active core-hour package resources.**
 	AvailableCorePackages []*DescribeDeductionStatisticResponseBodyDataAvailableCorePackages `json:"AvailableCorePackages,omitempty" xml:"AvailableCorePackages,omitempty" type:"Repeated"`
-	// The deduction details.
+	// The details of the deduction data.
 	Deductions []*DescribeDeductionStatisticResponseBodyDataDeductions `json:"Deductions,omitempty" xml:"Deductions,omitempty" type:"Repeated"`
-	// **The list of usage records.**
+	// **The usage list.**
 	Usages []*DescribeDeductionStatisticResponseBodyDataUsages `json:"Usages,omitempty" xml:"Usages,omitempty" type:"Repeated"`
 }
 
@@ -143,19 +143,19 @@ type DescribeDeductionStatisticResponseBodyDataAvailableCorePackages struct {
 	//
 	// 1568857911493620
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The creation time in the YYYY-MM-DD HH:mm:ss format.
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-01-01 00:00:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The end time in the YYYY-MM-DD HH:mm:ss format.
+	// The end time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2024-12-31 23:59:59
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The expiration time in the YYYY-MM-DD HH:mm:ss format.
+	// The expiration time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -173,13 +173,13 @@ type DescribeDeductionStatisticResponseBodyDataAvailableCorePackages struct {
 	//
 	// CoreHour
 	GroupResourceType *string `json:"GroupResourceType,omitempty" xml:"GroupResourceType,omitempty"`
-	// Indicates whether LingXiao is excluded.
+	// Specifies whether Lingxiao is not used.
 	NoLx *bool `json:"NoLx,omitempty" xml:"NoLx,omitempty"`
-	// The source when LingXiao is excluded.
+	// The source when Lingxiao is not used.
 	//
 	// example:
 	//
-	// 无凌霄来源示例值
+	// Sample value for the source when Lingxiao is not used
 	NoLxSource *string `json:"NoLxSource,omitempty" xml:"NoLxSource,omitempty"`
 	// The resource ID.
 	//
@@ -193,7 +193,7 @@ type DescribeDeductionStatisticResponseBodyDataAvailableCorePackages struct {
 	//
 	// CoreHour
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The start time in the YYYY-MM-DD HH:mm:ss format.
+	// The start time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -358,13 +358,13 @@ func (s *DescribeDeductionStatisticResponseBodyDataAvailableCorePackages) Valida
 }
 
 type DescribeDeductionStatisticResponseBodyDataDeductions struct {
-	// The consumption duration, in seconds.
+	// The consumption duration in seconds.
 	//
 	// example:
 	//
 	// 7000
 	ConsumeSecond *int64 `json:"ConsumeSecond,omitempty" xml:"ConsumeSecond,omitempty"`
-	// The deduction date in the YYYY-MM-DD format.
+	// The deduction date. The format is YYYY-MM-DD.
 	//
 	// example:
 	//
@@ -418,7 +418,7 @@ func (s *DescribeDeductionStatisticResponseBodyDataDeductions) Validate() error 
 }
 
 type DescribeDeductionStatisticResponseBodyDataUsages struct {
-	// **The consumption duration, in seconds.**
+	// **The consumption duration in seconds.**
 	//
 	// example:
 	//

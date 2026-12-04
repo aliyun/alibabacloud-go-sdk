@@ -26,39 +26,39 @@ type iDescribeInstanceAutoRenewalAttributeResponseBody interface {
 }
 
 type DescribeInstanceAutoRenewalAttributeResponseBody struct {
-	// The total number of entries that meet the query conditions.
+	// The total number of records that meet the query conditions.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The list of instances and their auto-renewal status.
+	// The list of instances and their auto-renewal statuses.
 	InstanceAttribute []*DescribeInstanceAutoRenewalAttributeResponseBodyInstanceAttribute `json:"InstanceAttribute,omitempty" xml:"InstanceAttribute,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per query.
+	// The maximum number of records to return for a single query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
+	// The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.
 	//
 	// example:
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6k=
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number for paging, starting from 1.
+	// The page number of the paging query, starting from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The maximum number of entries returned per page.
+	// The maximum number of records returned per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot issues.
+	// The unique ID of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type DescribeInstanceAutoRenewalAttributeResponseBodyInstanceAttribute struct {
 	//
 	// 123456789012****
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).
+	// The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.
 	AutoRenewal *bool `json:"AutoRenewal,omitempty" xml:"AutoRenewal,omitempty"`
 	// The instance ID, which is used to identify the purchased instance.
 	//

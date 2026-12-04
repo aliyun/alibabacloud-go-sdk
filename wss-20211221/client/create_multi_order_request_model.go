@@ -37,6 +37,10 @@ type CreateMultiOrderRequest struct {
 	// create
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"PackageUsedUpStrategyKey":"Postpaid"}
 	Properties map[string]*string `json:"Properties,omitempty" xml:"Properties,omitempty"`
 	// The ID of the actual end user. This parameter is required when a reseller partner places an order.
 	//
@@ -139,7 +143,7 @@ type CreateMultiOrderRequestOrderItems struct {
 	BuyChange *bool `json:"BuyChange,omitempty" xml:"BuyChange,omitempty"`
 	// The product modules.
 	Components []*CreateMultiOrderRequestOrderItemsComponents `json:"Components,omitempty" xml:"Components,omitempty" type:"Repeated"`
-	// The list of instance IDs.
+	// The instance IDs.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The callback URL after the order is paid. Specify the URL to receive the payment result based on your business requirements.
 	//
@@ -149,15 +153,15 @@ type CreateMultiOrderRequestOrderItems struct {
 	PaidCallBackUrl *string `json:"PaidCallBackUrl,omitempty" xml:"PaidCallBackUrl,omitempty"`
 	// The subscription period. Valid values:
 	//
-	// - If `PeriodUnit` is set to `Year`, valid values are 1, 2, 3, and 5.
+	// - When PeriodUnit is set to Year, valid values are 1, 2, 3, and 5.
 	//
-	// - If `PeriodUnit` is set to `Month`, valid values are 1, 2, 3, and 6.
+	// - When PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The unit of the subscription period for the subscription instance.
+	// The unit of the subscription period for subscription instances.
 	//
 	// > This parameter is required only when the billing method of the instance is subscription. This parameter is case-sensitive. Make sure that the spelling is correct.
 	//
@@ -165,15 +169,15 @@ type CreateMultiOrderRequestOrderItems struct {
 	//
 	// Year
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The ID of the promotion.
+	// The promotion ID.
 	//
 	// example:
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionId *string `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
-	// The list of resource IDs.
+	// The resource IDs.
 	//
-	// > For the monthly duration package, this parameter corresponds to the cloud desktop ID. This parameter is required when OrderType is not set to `create`.
+	// > For the monthly duration package, this parameter corresponds to the cloud computer ID. This parameter is required when OrderType is not set to create.
 	ResourceIds []*string `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty" type:"Repeated"`
 	// The resource type.
 	//
@@ -362,11 +366,11 @@ type CreateMultiOrderRequestOrderItemsComponents struct {
 	//
 	// - RootDiskCategory: [Enum]
 	//
-	//    - cloud_efficiency (ultra cloud disk)
+	//    - cloud_efficiency (Ultra cloud disk)
 	//
-	//    - cloud_auto (ESSD AutoPL cloud disk)
+	//    - cloud_auto (Auto cloud disk)
 	//
-	//    - cloud_essd (enhanced standard SSD, supported only by specific instance types)
+	//    - cloud_essd (Enhanced standard SSD, supported only by specific instance types)
 	//
 	// - RootPerformanceLevel: [Enum]
 	//

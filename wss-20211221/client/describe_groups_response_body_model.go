@@ -240,7 +240,7 @@ type DescribeGroupsResponseBodyGroupsInstances struct {
 	//
 	// 1712418364463000
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The expiration time. The time is in ISO 8601 format and the UTC time zone.
+	// The expiration time in ISO 8601 format in the UTC time zone.
 	//
 	// example:
 	//
@@ -264,25 +264,25 @@ type DescribeGroupsResponseBodyGroupsInstances struct {
 	//
 	// chp-0c1g77wmw50b6cXXX
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The purchase period.
+	// The purchase cycle.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The end time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The end time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2026-10-01 00:00:00
 	PeriodEndTime *string `json:"PeriodEndTime,omitempty" xml:"PeriodEndTime,omitempty"`
-	// The start time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The start time of the current cycle in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2026-09-01 00:00:00
 	PeriodStartTime *string `json:"PeriodStartTime,omitempty" xml:"PeriodStartTime,omitempty"`
-	// The period unit.
+	// The cycle unit.
 	//
 	// example:
 	//
@@ -300,7 +300,7 @@ type DescribeGroupsResponseBodyGroupsInstances struct {
 	//
 	// GROUP_CORE_PACKAGE
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The start time. The time is in ISO 8601 format and the UTC time zone.
+	// The start time in ISO 8601 format in the UTC time zone.
 	//
 	// example:
 	//
@@ -522,7 +522,7 @@ func (s *DescribeGroupsResponseBodyGroupsInstances) Validate() error {
 type DescribeGroupsResponseBodyGroupsInstancesUsageAlertRule struct {
 	// The list of contact group names.
 	ContactGroupNames []*string `json:"ContactGroupNames,omitempty" xml:"ContactGroupNames,omitempty" type:"Repeated"`
-	// The last trigger time.
+	// The last time the alert was triggered.
 	//
 	// example:
 	//

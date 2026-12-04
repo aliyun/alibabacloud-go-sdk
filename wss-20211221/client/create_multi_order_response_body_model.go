@@ -16,7 +16,7 @@ type iCreateMultiOrderResponseBody interface {
 }
 
 type CreateMultiOrderResponseBody struct {
-	// The list of order IDs.
+	// The order IDs.
 	OrderIds []*int64 `json:"OrderIds,omitempty" xml:"OrderIds,omitempty" type:"Repeated"`
 	// The request ID.
 	//

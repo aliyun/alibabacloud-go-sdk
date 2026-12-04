@@ -70,13 +70,13 @@ type DescribePackageDeductionsRequest struct {
 	//
 	// ENTERPRISE、BUSINESS
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+	// The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
 	//
 	// example:
 	//
 	// fb4dc579c48ffbea
 	ConsumeWyId *string `json:"ConsumeWyId,omitempty" xml:"ConsumeWyId,omitempty"`
-	// The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+	// The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
 	ConsumeWyIds []*string `json:"ConsumeWyIds,omitempty" xml:"ConsumeWyIds,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -92,7 +92,7 @@ type DescribePackageDeductionsRequest struct {
 	//
 	// 1709117383000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The list of resource group types.
+	// The list of group resource types.
 	GroupResourceTypes []*string `json:"GroupResourceTypes,omitempty" xml:"GroupResourceTypes,omitempty" type:"Repeated"`
 	// The instance ID, such as ecd-xxx.
 	//
@@ -106,7 +106,7 @@ type DescribePackageDeductionsRequest struct {
 	//
 	// ecd-xxx
 	InstanceIdType *string `json:"InstanceIdType,omitempty" xml:"InstanceIdType,omitempty"`
-	// The list of Cloud Desktop IDs. If this field is specified, the PackageIds field is required.
+	// The list of cloud desktop IDs. If this parameter is specified, the PackageIds parameter is required.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The model name.
 	//
@@ -122,7 +122,7 @@ type DescribePackageDeductionsRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100.
+	// The number of entries per page in the paging settings for a paged query. Maximum value: 100.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type DescribePackageDeductionsRequest struct {
 	//
 	// 1709117383000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.
+	// The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.
 	//
 	// example:
 	//

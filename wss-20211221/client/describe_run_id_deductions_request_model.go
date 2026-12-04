@@ -66,7 +66,7 @@ type iDescribeRunIdDeductionsRequest interface {
 }
 
 type DescribeRunIdDeductionsRequest struct {
-	// The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+	// The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeRunIdDeductionsRequest struct {
 	//
 	// 2892766fb8521756
 	ConsumeWyId *string `json:"ConsumeWyId,omitempty" xml:"ConsumeWyId,omitempty"`
-	// The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon operation. The returned parameter is WyId.
+	// The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon API operation. The returned parameter is WyId.
 	ConsumeWyIds []*string `json:"ConsumeWyIds,omitempty" xml:"ConsumeWyIds,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -108,7 +108,7 @@ type DescribeRunIdDeductionsRequest struct {
 	//
 	// 1785205179000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The list of additional grouping fields when aggregating by runId, such as model to distinguish between different models.
+	// The list of additional grouping fields appended when aggregating by runId, such as model to distinguish different models.
 	GroupByFields []*string `json:"GroupByFields,omitempty" xml:"GroupByFields,omitempty" type:"Repeated"`
 	// The list of grouped resource types.
 	GroupResourceTypes []*string `json:"GroupResourceTypes,omitempty" xml:"GroupResourceTypes,omitempty" type:"Repeated"`
@@ -130,7 +130,7 @@ type DescribeRunIdDeductionsRequest struct {
 	//
 	// KnowledgeSpaceId、AgentId
 	InstanceIdType *string `json:"InstanceIdType,omitempty" xml:"InstanceIdType,omitempty"`
-	// The list of cloud computer IDs. If this field is specified, the PackageIds field is required.
+	// The list of cloud computer IDs. If this field is specified, the `PackageIds` field is required.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The number of entries per page.
 	//
@@ -144,7 +144,7 @@ type DescribeRunIdDeductionsRequest struct {
 	//
 	// qwen-3.8
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+	// The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type DescribeRunIdDeductionsRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The Settings for the number of entries per page during paging in a paged query.
+	// The paging Settings for the number of entries per page in a paged query.
 	//
 	// example:
 	//

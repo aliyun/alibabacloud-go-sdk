@@ -113,7 +113,7 @@ func (s *DescribeMultiPriceResponseBodyPriceInfo) Validate() error {
 }
 
 type DescribeMultiPriceResponseBodyPriceInfoPrice struct {
-	// The currency unit. CNY for the China site. USD for the international site.
+	// The currency unit. CNY for the Chinese site and USD for the international site.
 	//
 	// example:
 	//
@@ -136,6 +136,10 @@ type DescribeMultiPriceResponseBodyPriceInfoPrice struct {
 	// The promotion information.
 	Promotions []*DescribeMultiPriceResponseBodyPriceInfoPricePromotions `json:"Promotions,omitempty" xml:"Promotions,omitempty" type:"Repeated"`
 	// The unsubscribed instances and pricing details.
+	//
+	// example:
+	//
+	// {"ecd-1234567890abcdefg":100}
 	RefundInstanceIdPriceMap map[string]*float32 `json:"RefundInstanceIdPriceMap,omitempty" xml:"RefundInstanceIdPriceMap,omitempty"`
 	// The refund price.
 	//
@@ -326,19 +330,19 @@ type DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsModuleDetails struc
 	//
 	// 734.65
 	DiscountPrice *float32 `json:"DiscountPrice,omitempty" xml:"DiscountPrice,omitempty"`
-	// The module code.
+	// The code of the module.
 	//
 	// example:
 	//
 	// DesktopType
 	ModuleCode *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
-	// The module name.
+	// The name of the module.
 	//
 	// example:
 	//
-	// Enterprise Office - 8C32G
+	// Enterprise Office-8C32G
 	ModuleName *string `json:"ModuleName,omitempty" xml:"ModuleName,omitempty"`
-	// The module value.
+	// The value of the module.
 	//
 	// example:
 	//
@@ -350,7 +354,7 @@ type DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsModuleDetails struc
 	//
 	// 10900
 	OriginalPrice *float32 `json:"OriginalPrice,omitempty" xml:"OriginalPrice,omitempty"`
-	// The savings plan discount price.
+	// The discount price of the savings plan.
 	//
 	// example:
 	//
@@ -458,7 +462,7 @@ type DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsPriceDetail struct 
 	//
 	// DurationPackage
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The savings plan recommended price.
+	// The recommended price of the savings plan.
 	//
 	// example:
 	//
@@ -530,7 +534,7 @@ func (s *DescribeMultiPriceResponseBodyPriceInfoPricePriceDetailsPriceDetail) Va
 }
 
 type DescribeMultiPriceResponseBodyPriceInfoPricePromotions struct {
-	// The promotion activity ID.
+	// The ID of the promotion activity.
 	//
 	// example:
 	//
@@ -550,37 +554,37 @@ type DescribeMultiPriceResponseBodyPriceInfoPricePromotions struct {
 	//
 	// new
 	OptionCode *string `json:"OptionCode,omitempty" xml:"OptionCode,omitempty"`
-	// The discount amount after the spend-and-save promotion threshold is reached. Unit: CNY. Two decimal places are retained.
+	// The discounted amount after the threshold for the spend-and-save promotion is reached. The unit is CNY, and the value is accurate to two decimal places.
 	//
 	// example:
 	//
 	// 10.00
 	PriceBreakReduceValue *string `json:"PriceBreakReduceValue,omitempty" xml:"PriceBreakReduceValue,omitempty"`
-	// The threshold amount for the spend-and-save promotion. Unit: CNY. Two decimal places are retained.
+	// The threshold amount for the spend-and-save promotion. The unit is CNY, and the value is accurate to two decimal places.
 	//
 	// example:
 	//
 	// 100.00
 	PriceBreakThreshold *string `json:"PriceBreakThreshold,omitempty" xml:"PriceBreakThreshold,omitempty"`
-	// The description of the promotion.
+	// The description of the promotion information.
 	//
 	// example:
 	//
 	// Promotion
 	PromotionDesc *string `json:"PromotionDesc,omitempty" xml:"PromotionDesc,omitempty"`
-	// The promotion ID.
+	// The ID of the promotion activity.
 	//
 	// example:
 	//
 	// youhuiquan_promotion_option_id_for_blank
 	PromotionId *string `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
-	// The promotion name.
+	// The name of the promotion activity.
 	//
 	// example:
 	//
-	// Promotion name
+	// Promotion activity name
 	PromotionName *string `json:"PromotionName,omitempty" xml:"PromotionName,omitempty"`
-	// Indicates whether the promotion is selected.
+	// Indicates whether the promotion activity is selected.
 	//
 	// example:
 	//
@@ -712,7 +716,7 @@ type DescribeMultiPriceResponseBodyPriceInfoRules struct {
 	//
 	// accounts_suspect_users
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The pricing rule ID. The value is an integer.
+	// The ID of the pricing rule. The value is an integer.
 	//
 	// example:
 	//

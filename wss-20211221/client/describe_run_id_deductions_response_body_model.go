@@ -38,7 +38,7 @@ type DescribeRunIdDeductionsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.
+	// The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the `nextToken` value returned in the previous response.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeRunIdDeductionsResponseBody struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The Settings for the number of entries per page during paging in a paged query.
+	// The paging Settings for the number of entries per page in a paged query.
 	//
 	// example:
 	//
@@ -68,13 +68,13 @@ type DescribeRunIdDeductionsResponseBody struct {
 	//
 	// 100
 	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The total usage duration. Unit: seconds. Do not use this field in AI scenarios.
+	// The total usage duration. Unit: seconds. Do not use this field for AI scenarios.
 	//
 	// example:
 	//
 	// 100000
 	TotalUsedTime *int64 `json:"TotalUsedTime,omitempty" xml:"TotalUsedTime,omitempty"`
-	// The total used credits that meet the conditions.
+	// The total credits used that meet the specified conditions.
 	//
 	// example:
 	//
@@ -185,13 +185,13 @@ func (s *DescribeRunIdDeductionsResponseBody) Validate() error {
 }
 
 type DescribeRunIdDeductionsResponseBodyDeductions struct {
-	// The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.
+	// The agent type. Valid values: `CREDIT_PACKAGE`, `JVS_CLAW`, `OPEN_CLAW`, and `JVS_COPILOT`.
 	//
 	// example:
 	//
 	// OpenClaw
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
-	// The end time of the period. The time is in ISO 8601 format and displayed in UTC.
+	// The end time of the period. The time is in ISO 8601 format and UTC time zone.
 	//
 	// example:
 	//
@@ -215,7 +215,7 @@ type DescribeRunIdDeductionsResponseBodyDeductions struct {
 	//
 	// qwen-3.7
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The ID of the credit or package.
+	// The credit or package ID.
 	//
 	// example:
 	//
@@ -239,7 +239,7 @@ type DescribeRunIdDeductionsResponseBodyDeductions struct {
 	//
 	// run-szwB1fYHCTocjGkFAIf6V8A
 	RunId *string `json:"RunId,omitempty" xml:"RunId,omitempty"`
-	// The start time. The time is in ISO 8601 format and displayed in UTC.
+	// The start time. The time is in ISO 8601 format and UTC time zone.
 	//
 	// example:
 	//
@@ -251,7 +251,7 @@ type DescribeRunIdDeductionsResponseBodyDeductions struct {
 	//
 	// How is the weather today?
 	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
-	// The usage duration. Unit: seconds. Do not use this field in AI scenarios.
+	// The usage duration. Unit: seconds. Do not use this field for AI scenarios.
 	//
 	// example:
 	//

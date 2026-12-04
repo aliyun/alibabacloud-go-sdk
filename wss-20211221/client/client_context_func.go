@@ -9,15 +9,15 @@ import (
 
 // Summary:
 //
-// Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.
+// Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.
 //
 // Description:
 //
-// <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace before you call this operation.
+// <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace.
 //
-// <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560) of Wuying Workspace before you call this operation.
+// <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560) of Wuying Workspace.
 //
-// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.
+// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.
 //
 // @param tmpReq - CreateMultiOrderRequest
 //
@@ -83,27 +83,27 @@ func (client *Client) CreateMultiOrderWithContext(ctx context.Context, tmpReq *C
 
 // Summary:
 //
-// Performs a paging query for AI model invocation records based on specified conditions.
+// Performs a paging query for AI model invocation records that meet specified conditions.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation performs a paging query for AI model invocation details of the current Alibaba Cloud account within a specified business edition, region, and time range.
+// - This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.
 //
-// - You can filter results by model invocation request ID, requested model, and user ID.
+// - You can filter the results by model invocation request ID, requested model, and user ID.
 //
-// - Query results are returned in descending order of invocation time.
+// - Paging query results are returned in descending order of invocation time.
 //
-// - By default, this operation queries data from 00:00:00 (UTC+8) of the current day to the current time. The query time range cannot exceed 30 days and cannot start earlier than three calendar months before the current time.
+// - By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.
 //
-// - You can only query data for the primary account to which the current caller identity belongs. You cannot specify other accounts.
+// - The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.
 //
-// - The product of PageNumber and PageSize cannot exceed 1,000,000.
+// - The product of `PageNumber` and `PageSize` cannot exceed 1,000,000.
 //
-// - If BizType is not specified, the default value is Enterprise Edition.
+// - If `BizType` is not specified, the default value is Enterprise Edition.
 //
-// - If GatewayRegion is not specified, the default value is Shanghai for the China site and Singapore for the international site.
+// - If `GatewayRegion` is not specified, the default value is Shanghai for the China site and Singapore for the international site.
 //
 // @param request - DescribeAICallDetailsRequest
 //
@@ -179,21 +179,21 @@ func (client *Client) DescribeAICallDetailsWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the list of agents and usage summary information under the current username.
+// Queries the list of agents and usage summary information for the current user.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - **Paging**: Use the `NextToken` and `MaxResults` parameters for paging. Set `NextToken` to an empty character string for the first request.
+// - **Paging support**: Paging is implemented by using the `NextToken` and `MaxResults` parameters. For the first request, set `NextToken` to an empty string.
 //
-// - **Filtering**: Use the `AgentType` and `AgentIds` parameters to filter the returned agent list.
+// - **Filter conditions**: You can use the `AgentType` and `AgentIds` parameters to filter the returned list of agents.
 //
-// - **Status filtering**: Use the `Status` parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).
+// - **Status filtering**: You can use the `Status` parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).
 //
-// - **Sorting**: Results are sorted by `id` in ascending order by default.
+// - **Sorting**: By default, the results are sorted in ascending order by `id`.
 //
-// - **Additional parameter for anonymous edition**: The `FillInstance` parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.
+// - **Additional parameters for the anonymous version**: The `FillInstance` parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.
 //
 // @param request - DescribeCreditPackageAgentsRequest
 //
@@ -253,7 +253,7 @@ func (client *Client) DescribeCreditPackageAgentsWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the credit usage of users, credit packages, or agents based on a specified dimension.
+// Queries the credit usage of users, credit packages, or agents by specified dimension.
 //
 // Description:
 //
@@ -263,17 +263,17 @@ func (client *Client) DescribeCreditPackageAgentsWithContext(ctx context.Context
 //
 // - **User**: The user dimension. Returns the total used amount and remaining amount of all active credit packages for the current user.
 //
-// - **CreditPackage**: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of a specified credit package instance.
+// - **CreditPackage**: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of the specified credit package instance.
 //
-// - **Agent**: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for a specified agent.
+// - **Agent**: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for the specified agent.
 //
-// - **EndUser**: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of a Wuying user.
+// - **EndUser**: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.
 //
 // **Note**:
 //
-// - The `InstanceIds` parameter can be omitted when `UsageType` is set to `User`. Set it to the credit package instance ID when `UsageType` is `CreditPackage`, the agent ID when `UsageType` is `Agent`, and the Wuying ID when `UsageType` is `EndUser`.
+// - The `InstanceIds` parameter can be omitted when `UsageType=User`. Pass the credit package instance ID when `UsageType=CreditPackage`, the `AgentId` when `UsageType=Agent`, and the `WyId` when `UsageType=EndUser`.
 //
-// - Anonymous requests support the `FillInstance` parameter. If `InstanceIds` is not explicitly provided and `FillInstance` is set to `true`, the server automatically populates the bound `JVS_COPILOT` agent ID based on the currently logged-in `wyId`.
+// - Anonymous requests support the `FillInstance` parameter. If `InstanceIds` is not explicitly passed and `FillInstance=true`, the server automatically fills in the bound `JVS_COPILOT` AgentId based on the currently logged-in `wyId`.
 //
 // - Time window constants: The statistical window for `dayUsedCredit` is `now - ONE_DAY_MILLIS`, and the statistical window for `weekUsedCredit` is `now - ONE_WEEK_MILLIS`.
 //
@@ -333,23 +333,23 @@ func (client *Client) DescribeCreditUsageInfoWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves resource deduction and usage statistics based on specified conditions.
+// Retrieves statistics on resource deductions and usage under specified conditions.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation supports GET and POST methods.
+// - This operation supports the GET and POST methods.
 //
-// - The `periods` parameter is in JSON array format. Each element is a `PeriodParam` object that contains the `periodUnit` and `baseTime` fields.
+// - The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.
 //
-// - The `resourceTypes` parameter is in JSON array format and contains multiple resource type strings.
+// - The resourceTypes parameter is in JSON array format and contains multiple resource type strings.
 //
-// - The `startTime` and `endTime` parameters are in timestamp format and specify the time range for the query.
+// - The startTime and endTime parameters are in timestamp format and specify the time range for the query.
 //
-// - Pagination parameters include `nextToken`, `maxResults`, `pageNo`, and `pageSize`, which control the number and pagination of returned results.
+// - The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.
 //
-// - If the `resourceTypes` parameter contains invalid values or the `periods` parameter fails JSON parsing, a `SalesClientException` exception is thrown.
+// - If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.
 //
 // @param request - DescribeDeductionStatisticRequest
 //
@@ -409,11 +409,11 @@ func (client *Client) DescribeDeductionStatisticWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries deduction group information.
+// Queries the information about deduction groups.
 //
 // Description:
 //
-// <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Elastic Desktop Service.
+// <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying.
 //
 // @param request - DescribeGroupsRequest
 //
@@ -497,7 +497,7 @@ func (client *Client) DescribeGroupsWithContext(ctx context.Context, request *De
 //
 // Description:
 //
-// Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.
+// Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.
 //
 // @param request - DescribeInstanceAutoRenewalAttributeRequest
 //
@@ -573,11 +573,11 @@ func (client *Client) DescribeInstanceAutoRenewalAttributeWithContext(ctx contex
 
 // Summary:
 //
-// Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.
+// Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.
 //
 // Description:
 //
-// Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.
+// Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.
 //
 // @param request - DescribeInstancesRequest
 //
@@ -649,11 +649,11 @@ func (client *Client) DescribeInstancesWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.
+// Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.
 //
 // Description:
 //
-// <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Elastic Desktop Service.
+// <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product?#/gws/detail/gws) of Wuying Workspace.
 //
 // @param request - DescribeMultiPriceRequest
 //
@@ -845,15 +845,15 @@ func (client *Client) DescribePackageDeductionsWithContext(ctx context.Context, 
 //
 // - This operation supports the GET and POST methods.
 //
-// - The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.
+// - The `periods` parameter is in JSON array format. Each element is a `PeriodParam` object that contains the `periodUnit` and `baseTime` fields.
 //
-// - The resourceTypes parameter is in JSON array format and contains multiple resource type strings.
+// - The `resourceTypes` parameter is in JSON array format and contains multiple resource type strings.
 //
-// - The startTime and endTime parameters are in timestamp format and specify the time range for the query.
+// - The `startTime` and `endTime` parameters are in timestamp format and specify the time range for the query.
 //
-// - The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.
+// - The pagination parameters include `nextToken`, `maxResults`, `pageNo`, and `pageSize`, which are used to control the number of returned results and pagination.
 //
-// - If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.
+// - If the `resourceTypes` parameter contains invalid values or the JSON parsing of the `periods` parameter fails, a `SalesClientException` is thrown.
 //
 // @param request - DescribeRunIdDeductionsRequest
 //
@@ -1065,21 +1065,21 @@ func (client *Client) ModifyInstancePropertiesWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Sets the credit usage quota for a specified Agent.
+// Sets the credit quota for specified agents.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.
+// You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.
 //
-// ### Before you begin
+// ### Precautions
 //
-// - The `AgentType` parameter specifies the type of Agent for which you want to set the quota, such as `JVSClaw` or `OpenClaw`.
+// - The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.
 //
-// - The `AgentIds` parameter is an array that can contain up to 100 Agent IDs.
+// - The AgentIds parameter is an array that can contain up to 100 agent IDs.
 //
-// - The `CreditQuota` parameter specifies the credit usage quota for each Agent.
+// - The CreditQuota parameter specifies the credit quota for each agent.
 //
 // ### Examples
 //

@@ -28,13 +28,13 @@ type DescribeMultiPriceRequest struct {
 	//
 	// create
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	// The package code. You do not need to specify this parameter for non-package types.
+	// The package code. This parameter is not required for non-package types.
 	//
 	// example:
 	//
 	// pacakge
 	PackageCode *string `json:"PackageCode,omitempty" xml:"PackageCode,omitempty"`
-	// The user ID for resource ownership in the reseller pattern. You do not need to specify this parameter for non-reseller patterns.
+	// The user ID for resource ownership in the reseller pattern. This parameter is not required for non-reseller patterns.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type DescribeMultiPriceRequestOrderItems struct {
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
 	// The list of product modules.
 	Components []*DescribeMultiPriceRequestOrderItemsComponents `json:"Components,omitempty" xml:"Components,omitempty" type:"Repeated"`
-	// The extended data of the order item, which is passed as a JSON string. The structure varies based on the order scenario. For the billing method change scenario, you can pass the instance and the list of target billing methods. If no extended data is required, you can leave this parameter empty.
+	// The extended data of the order entry, passed as a JSON string. The structure varies depending on the order scenario. For the billing method conversion scenario, you can pass the instance and the list of target billing methods. If there is no extended data, you can leave this parameter empty.
 	//
 	// example:
 	//
@@ -118,9 +118,9 @@ type DescribeMultiPriceRequestOrderItems struct {
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The subscription period. Valid values:
 	//
-	// - When `PeriodUnit` is set to `Year`: 1, 2, and 3.
+	// - If `PeriodUnit` is set to `Year`, valid values are 1, 2, and 3.
 	//
-	// - When `PeriodUnit` is set to `Month`: 1, 2, 3, and 6.
+	// - If `PeriodUnit` is set to `Month`, valid values are 1, 2, 3, and 6.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type DescribeMultiPriceRequestOrderItems struct {
 	//
 	// 1Year
 	SavingPlanPeriod *string `json:"SavingPlanPeriod,omitempty" xml:"SavingPlanPeriod,omitempty"`
-	// The unified expiration date, which can be a day from the 1st to the 28th of a month. If you do not specify this parameter, the instance is renewed in the standard way.
+	// The unified expiration date, which can be a day from the 1st to the 28th of each month. If this parameter is not specified, the renewal is processed as a regular renewal.
 	//
 	// example:
 	//
@@ -291,19 +291,19 @@ type DescribeMultiPriceRequestOrderItemsComponents struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The value of the module.
 	//
-	// The following section describes the sample values and valid values of each key for the Enterprise Edition monthly package:
+	// The following list provides the sample values and valid values for each key of the Enterprise Edition monthly package:
 	//
 	// - RegionId: cn-shanghai
 	//
 	// - InstanceType: eds.enterprise_office.4c8g
 	//
-	// - DurationType (hours): Valid values:
+	// - DurationType (hours): [Enum]
 	//
 	//    - 120
 	//
 	//    - 250
 	//
-	// - OsType: Valid values:
+	// - OsType: [Enum]
 	//
 	//    - Windows
 	//
@@ -311,15 +311,15 @@ type DescribeMultiPriceRequestOrderItemsComponents struct {
 	//
 	// - RootDiskSize (GiB): 80
 	//
-	// - RootDiskCategory: Valid values:
+	// - RootDiskCategory: [Enum]
 	//
 	//    - cloud_efficiency (ultra cloud disk)
 	//
-	//    - cloud_auto (ESSD AutoPL cloud disk)
+	//    - cloud_auto (extreme cloud disk)
 	//
 	//    - cloud_essd (enhanced standard SSD, supported only by specific instance types)
 	//
-	// - RootPerformanceLevel: Valid values:
+	// - RootPerformanceLevel: [Enum]
 	//
 	//    - PL0
 	//
@@ -329,11 +329,11 @@ type DescribeMultiPriceRequestOrderItemsComponents struct {
 	//
 	//    - PL3
 	//
-	// - DataDiskSize (GiB): Same as RootDiskSize.
+	// - DataDiskSize (GiB): Same as RootDiskSize
 	//
-	// - DataDiskCategory: Same as RootDiskCategory.
+	// - DataDiskCategory: Same as RootDiskCategory
 	//
-	// - DataPerformanceLevel: Same as RootPerformanceLevel.
+	// - DataPerformanceLevel: Same as RootPerformanceLevel
 	//
 	// example:
 	//
