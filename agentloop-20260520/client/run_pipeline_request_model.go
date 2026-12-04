@@ -18,15 +18,15 @@ type iRunPipelineRequest interface {
 }
 
 type RunPipelineRequest struct {
-	// The start time of the data processing window, in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.
+	// The start time of the data processing window in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.
 	//
 	// example:
 	//
 	// 1735660800
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
-	// The output control settings. SQL pipelines support overriding these settings. WorkItem pipelines use the saved sink configuration and must retain the default values.
+	// The output control settings. SQL pipelines support overriding these settings. WorkItem pipelines use the saved sink configurations and must keep the default values.
 	Output *RunPipelineRequestOutput `json:"output,omitempty" xml:"output,omitempty" type:"Struct"`
-	// The end time of the data processing window, in UNIX seconds. When a time window is applicable, this parameter must be provided together with fromTime and must be greater than fromTime. It can be omitted for checkpoint-based WorkItem sources.
+	// The end time of the data processing window in UNIX seconds. This parameter must be provided together with fromTime and must be greater than fromTime when a time window is applicable. It can be omitted for checkpoint-based WorkItem sources.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ func (s *RunPipelineRequest) Validate() error {
 }
 
 type RunPipelineRequestOutput struct {
-	// Specifies whether to write data to the target dataset. Default value: true.
+	// Specifies whether to write data to the destination dataset. Default value: true.
 	//
 	// example:
 	//

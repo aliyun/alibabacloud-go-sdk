@@ -22,7 +22,7 @@ type iListEvaluatorSkillsResponseBody interface {
 }
 
 type ListEvaluatorSkillsResponseBody struct {
-	// The maximum number of results per page used in this request.
+	// The maximum number of items per page used in the current request.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListEvaluatorSkillsResponseBody struct {
 	//
 	// example:
 	//
-	// [{"skillName":"trace_context_loader","displayName":"Read trace context","enable":true}]
+	// [{"skillName":"trace_context_loader","displayName":"Trace context reader","enable":true}]
 	Skills []*ListEvaluatorSkillsResponseBodySkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
 	// The total number of skills.
 	//
@@ -127,19 +127,19 @@ type ListEvaluatorSkillsResponseBodySkills struct {
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The skill description.
+	// The description of the skill.
 	//
 	// example:
 	//
-	// Read trace context to assist evaluation
+	// Reads the trace context to assist in evaluation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
 	// example:
 	//
-	// Read trace context
+	// Trace context reader
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Specifies whether the skill is enabled.
+	// Indicates whether the skill is enabled.
 	//
 	// example:
 	//
@@ -151,7 +151,7 @@ type ListEvaluatorSkillsResponseBodySkills struct {
 	//
 	// 1782816000000
 	LatestVersion *string `json:"latestVersion,omitempty" xml:"latestVersion,omitempty"`
-	// The skill name.
+	// The name of the skill.
 	//
 	// example:
 	//

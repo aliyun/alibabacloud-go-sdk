@@ -46,7 +46,7 @@ type GetContextStoreResponseBody struct {
 	//
 	// my-context-store
 	ContextStoreName *string `json:"contextStoreName,omitempty" xml:"contextStoreName,omitempty"`
-	// The type of the context store, such as experience for experience store and memory for memory store.
+	// The type of the context store, such as experience (experience store) or memory (memory store).
 	//
 	// example:
 	//
@@ -66,19 +66,19 @@ type GetContextStoreResponseBody struct {
 	//
 	// My context store
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The region ID of the context store.
+	// The ID of the region where the context store is located.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The request ID, which is used to locate the request during troubleshooting.
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The status of the context store, such as ACTIVE, INITIALIZING, or FAILED.
+	// The status of the context store. Valid values include ACTIVE, INITIALIZING, and FAILED.
 	//
 	// example:
 	//
@@ -204,15 +204,15 @@ func (s *GetContextStoreResponseBody) Validate() error {
 type GetContextStoreResponseBodyConfig struct {
 	// The audit configuration.
 	Audit *GetContextStoreResponseBodyConfigAudit `json:"audit,omitempty" xml:"audit,omitempty" type:"Struct"`
-	// The location of the Simple Log Service (SLS) audit logs for the experience store, which is read by the console by using the existing GetLogs permission.
+	// The location of the Simple Log Service (SLS) audit logs for the experience store, which is read by the console by using the existing GetLogs permissions.
 	AuditLogStore *GetContextStoreResponseBodyConfigAuditLogStore `json:"auditLogStore,omitempty" xml:"auditLogStore,omitempty" type:"Struct"`
-	// The extraction policies. You can configure 1 to 10 policies. The strategyVersion indicates the snapshot version of the global configuration.
+	// The extraction policies, which can contain 1 to 10 items. The strategyVersion indicates the configuration snapshot version of the entire library.
 	ExtractionPolicies []*GetContextStoreResponseBodyConfigExtractionPolicies `json:"extractionPolicies,omitempty" xml:"extractionPolicies,omitempty" type:"Repeated"`
 	// The extraction policy for the memory type.
 	ExtractionPolicy *GetContextStoreResponseBodyConfigExtractionPolicy `json:"extractionPolicy,omitempty" xml:"extractionPolicy,omitempty" type:"Struct"`
 	// The coordinates of the system-assigned event Logstore for the memory type, which is located in the SLS project bound to the AgentSpace.
 	InnerSource *GetContextStoreResponseBodyConfigInnerSource `json:"innerSource,omitempty" xml:"innerSource,omitempty" type:"Struct"`
-	// The metadata field mapping. The key is the business field, and the value is the storage field.
+	// The metadata field mapping. The key is the business field and the value is the storage field.
 	//
 	// example:
 	//
@@ -224,7 +224,7 @@ type GetContextStoreResponseBodyConfig struct {
 	//
 	// 1d
 	MiningInterval *string `json:"miningInterval,omitempty" xml:"miningInterval,omitempty"`
-	// The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This name is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.
+	// The name of the internal running task associated with the server. Continuous databases use this for read-only viewing of consumption records, while manual databases can run limited mining. This value is not inferred by the client and cannot replace the ingestion and recall criteria of the native experience database.
 	//
 	// example:
 	//
@@ -244,7 +244,7 @@ type GetContextStoreResponseBodyConfig struct {
 	RuntimeRecallRevision *int64 `json:"runtimeRecallRevision,omitempty" xml:"runtimeRecallRevision,omitempty"`
 	// The scope constraint policy.
 	ScopePolicy *GetContextStoreResponseBodyConfigScopePolicy `json:"scopePolicy,omitempty" xml:"scopePolicy,omitempty" type:"Struct"`
-	// The list of service names, which are used together with source.agentSpace to locate the trace data source. The list cannot be changed in the current phase.
+	// The list of service names, which are used together with source.agentSpace to locate the trace data source. This value cannot be changed in the current phase.
 	//
 	// example:
 	//
@@ -509,13 +509,13 @@ func (s *GetContextStoreResponseBodyConfig) Validate() error {
 }
 
 type GetContextStoreResponseBodyConfigAudit struct {
-	// Specifies whether to write item events for candidates dropped during recall. Default value: false.
+	// Specifies whether to write item events for dropped candidates during recall. Default value: false.
 	//
 	// example:
 	//
 	// false
 	DroppedCandidates *bool `json:"droppedCandidates,omitempty" xml:"droppedCandidates,omitempty"`
-	// The recording method for recalled queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
+	// The method for recording recalled queries. Valid values: raw (plaintext) and hash (HMAC only). Default value: raw.
 	//
 	// example:
 	//
@@ -620,13 +620,13 @@ type GetContextStoreResponseBodyConfigExtractionPolicies struct {
 	//
 	// ["preference","profile"]
 	Categories []*string `json:"categories,omitempty" xml:"categories,omitempty" type:"Repeated"`
-	// The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
+	// The custom extraction instructions. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
 	//
 	// example:
 	//
 	// Extract only user product preferences
 	CustomInstructions *string `json:"customInstructions,omitempty" xml:"customInstructions,omitempty"`
-	// Specifies whether to execute this policy for new input. Default value: true. Disabling the policy does not delete historical memories.
+	// Specifies whether to execute this policy on new input. Default value: true. Disabling the policy does not delete historical memories.
 	//
 	// example:
 	//
@@ -652,9 +652,9 @@ type GetContextStoreResponseBodyConfigExtractionPolicies struct {
 	//
 	// fact
 	Preset *string `json:"preset,omitempty" xml:"preset,omitempty"`
-	// The independent storage rules for this policy. If omitted, the original value is retained. A new policy uses the default value. Repeatedly confirmed memories refresh the validity period by default.
+	// The independent storage rules for this policy. If omitted, the original value is retained. New policies use the default value. The validity period of repeatedly confirmed memories is refreshed by default.
 	StoragePolicy *GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy `json:"storagePolicy,omitempty" xml:"storagePolicy,omitempty" type:"Struct"`
-	// The stable ID of the extraction policy. The ID must start with a letter and can contain only letters, digits, underscores, and hyphens. It can be up to 64 characters in length. The ID is unique within the same context library and remains unchanged when the name or instructions are modified.
+	// The stable extraction policy ID. It must start with a letter and contain only letters, digits, underscores, or hyphens, with a maximum length of 64 characters. It is unique within the same context library and remains unchanged when the name or instructions are modified.
 	//
 	// This parameter is required.
 	//
@@ -768,7 +768,7 @@ func (s *GetContextStoreResponseBodyConfigExtractionPolicies) Validate() error {
 }
 
 type GetContextStoreResponseBodyConfigExtractionPoliciesModel struct {
-	// The name of the extraction model. Currently, only qwen3.8-flash is supported, and internal platform credentials are used.
+	// The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.
 	//
 	// example:
 	//
@@ -804,19 +804,19 @@ type GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy struct {
 	//
 	// ["ADD","UPDATE","MERGE","DELETE"]
 	AllowedActions []*string `json:"allowedActions,omitempty" xml:"allowedActions,omitempty" type:"Repeated"`
-	// Specifies whether to enable deduplication in event mode. Default value: true.
+	// Specifies whether to deduplicate in event mode. Default value: true.
 	//
 	// example:
 	//
 	// true
 	Dedupe *bool `json:"dedupe,omitempty" xml:"dedupe,omitempty"`
-	// Specifies whether to enable human edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.
+	// Specifies whether to enable manual edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.
 	//
 	// example:
 	//
 	// true
 	HumanEditProtection *bool `json:"humanEditProtection,omitempty" xml:"humanEditProtection,omitempty"`
-	// The merge key for the upsert mode. Valid values: factKey, semantic, and both. Default value: semantic.
+	// The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.
 	//
 	// example:
 	//
@@ -828,13 +828,13 @@ type GetContextStoreResponseBodyConfigExtractionPoliciesStoragePolicy struct {
 	//
 	// upsert
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The similarity threshold for semantic merging. Valid values: 0 to 1. Default value: 0.4.
+	// The similarity threshold for semantic merge. Valid values: 0 to 1. Default value: 0.4.
 	//
 	// example:
 	//
 	// 0.4
 	SimilarityThreshold *float64 `json:"similarityThreshold,omitempty" xml:"similarityThreshold,omitempty"`
-	// The number of days before memories expire. A value of 0 indicates that memories do not expire.
+	// The number of days before the memory expires. A value of 0 indicates that the memory does not expire.
 	//
 	// example:
 	//
@@ -924,7 +924,7 @@ type GetContextStoreResponseBodyConfigExtractionPolicy struct {
 	//
 	// ["preference","profile"]
 	Categories []*string `json:"categories,omitempty" xml:"categories,omitempty" type:"Repeated"`
-	// The custom extraction instruction. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
+	// The custom extraction instructions. This parameter is required when preset is set to custom. The length must be 1 to 8,000 characters.
 	//
 	// example:
 	//
@@ -1009,7 +1009,7 @@ func (s *GetContextStoreResponseBodyConfigExtractionPolicy) Validate() error {
 }
 
 type GetContextStoreResponseBodyConfigExtractionPolicyModel struct {
-	// The name of the extraction model. Currently, only qwen3.8-flash is supported, and internal platform credentials are used.
+	// The name of the extraction model. Currently, only qwen3.8-flash is supported, which uses internal platform credentials.
 	//
 	// example:
 	//
@@ -1096,7 +1096,7 @@ type GetContextStoreResponseBodyConfigObservability struct {
 	//
 	// memory_events_0a1b2c3d
 	EventsLogstore *string `json:"eventsLogstore,omitempty" xml:"eventsLogstore,omitempty"`
-	// The Simple Log Service (SLS) project where both resources are located, which is the project bound to the AgentSpace.
+	// The Simple Log Service (SLS) project where both resources are located. This is the project bound to the AgentSpace.
 	//
 	// example:
 	//
@@ -1162,7 +1162,7 @@ type GetContextStoreResponseBodyConfigOutputDataset struct {
 	//
 	// MemoryRecordV1
 	SchemaContract *string `json:"schemaContract,omitempty" xml:"schemaContract,omitempty"`
-	// The schema version.
+	// The version of the schema.
 	//
 	// example:
 	//
@@ -1249,7 +1249,7 @@ func (s *GetContextStoreResponseBodyConfigScopePolicy) Validate() error {
 }
 
 type GetContextStoreResponseBodyConfigSource struct {
-	// The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belonged upon creation.
+	// The AgentSpace where the trace data source is located, which is the same as the AgentSpace to which it belonged at creation.
 	//
 	// example:
 	//
@@ -1275,7 +1275,7 @@ type GetContextStoreResponseBodyConfigSource struct {
 	//
 	// atif
 	Format *string `json:"format,omitempty" xml:"format,omitempty"`
-	// The maximum number of records read in a single dataset read operation. Valid values: 1 to 1000.
+	// The maximum number of records read from the dataset at a time. Valid values: 1 to 1000.
 	//
 	// example:
 	//
@@ -1291,13 +1291,13 @@ type GetContextStoreResponseBodyConfigSource struct {
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
 	// The trajectory datasource config for the memory type. This parameter is required when the type is memory and source.type is trajectory.
 	Trajectory *GetContextStoreResponseBodyConfigSourceTrajectory `json:"trajectory,omitempty" xml:"trajectory,omitempty" type:"Struct"`
-	// The source type, which can be trajectory or dataset. For the experience type, if this parameter is not specified, trajectory is used. If dataset is used, the datasetName, format, and binding at this level are used. The default is manual. If versionPolicy.mode is set to follow, continuous processing is performed and automatically applied to the experience store. For the memory type, if this parameter is not specified, manual is used, meaning only AddContexts writes are allowed. Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.
+	// The source type, which can be trajectory or dataset. For the experience type, if this parameter is not specified, trajectory is used. If Dataset is used, the datasetName, format, and binding at this level are used. By default, it is manual. If versionPolicy.mode is set to follow, continuous processing is performed and automatically applied to the experience store. For the memory type, if this parameter is not specified, it indicates manual (only AddContexts writes). Otherwise, the trajectory or dataset sub-configuration with the same name is used. This parameter cannot be changed after creation.
 	//
 	// example:
 	//
 	// dataset
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The continuous consumption configuration for the native experience store dataset. The default is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This parameter cannot be changed after creation.
+	// The continuous consumption configuration for the native experience store dataset. The default value is manual. The follow mode only allows binding.selection.mode=all and consumes data by append sequence number. This configuration cannot be changed after creation.
 	VersionPolicy *GetContextStoreResponseBodyConfigSourceVersionPolicy `json:"versionPolicy,omitempty" xml:"versionPolicy,omitempty" type:"Struct"`
 }
 
@@ -1427,7 +1427,7 @@ type GetContextStoreResponseBodyConfigSourceDataset struct {
 	//
 	// trajectory-with-crm-profile
 	DatasetName *string `json:"datasetName,omitempty" xml:"datasetName,omitempty"`
-	// The row filter condition.
+	// The row filter conditions.
 	Filter *GetContextStoreResponseBodyConfigSourceDatasetFilter `json:"filter,omitempty" xml:"filter,omitempty" type:"Struct"`
 	// The polling interval in seconds. Valid values: 60 to 3600. Default value: 300.
 	//
@@ -1435,7 +1435,7 @@ type GetContextStoreResponseBodyConfigSourceDataset struct {
 	//
 	// 300
 	PollIntervalSeconds *int32 `json:"pollIntervalSeconds,omitempty" xml:"pollIntervalSeconds,omitempty"`
-	// The row schema contract of the Dataset. The value is fixed to MemorySourceV1 in the current phase.
+	// The row schema contract of the Dataset. Currently, this value is fixed as MemorySourceV1.
 	//
 	// example:
 	//
@@ -1549,13 +1549,13 @@ type GetContextStoreResponseBodyConfigSourceDatasetCustomFields struct {
 	//
 	// customerTier
 	SourceField *string `json:"sourceField,omitempty" xml:"sourceField,omitempty"`
-	// The target path for writing, such as metadata.customerTier.
+	// The target write path, such as metadata.customerTier.
 	//
 	// example:
 	//
 	// metadata.customerTier
 	Target *string `json:"target,omitempty" xml:"target,omitempty"`
-	// The usage of the field. Valid values: extraction-input: Participates in extraction. ignore: Ignored.
+	// The usage of the field. Valid values: extraction-input: participates in extraction. ignore: ignored.
 	//
 	// example:
 	//
@@ -1651,19 +1651,19 @@ func (s *GetContextStoreResponseBodyConfigSourceDatasetFilter) Validate() error 
 }
 
 type GetContextStoreResponseBodyConfigSourceDatasetVersionPolicy struct {
-	// The version consumption mode. Valid values: follow: Consumes data incrementally based on __dataset_seq. fixed: Consumes the specified ACTIVE version in full at once.
+	// The version consumption mode. Valid values: follow: consumes data incrementally based on __dataset_seq. fixed: consumes the specified ACTIVE version in full at once.
 	//
 	// example:
 	//
 	// follow
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The starting __dataset_seq for the follow mode.
+	// The starting __dataset_seq in follow mode.
 	//
 	// example:
 	//
 	// 0
 	StartSeq *int64 `json:"startSeq,omitempty" xml:"startSeq,omitempty"`
-	// The Dataset version specified for the fixed mode.
+	// The Dataset version specified in fixed mode.
 	//
 	// example:
 	//
@@ -1713,7 +1713,7 @@ func (s *GetContextStoreResponseBodyConfigSourceDatasetVersionPolicy) Validate()
 type GetContextStoreResponseBodyConfigSourceTrajectory struct {
 	// The trajectory filter conditions. Conditions are combined with AND, and items within a list are combined with OR.
 	Filter *GetContextStoreResponseBodyConfigSourceTrajectoryFilter `json:"filter,omitempty" xml:"filter,omitempty" type:"Struct"`
-	// The name of the trajectory Logstore. Default value: agent-trajectory. This parameter cannot be changed after creation.
+	// The name of the trajectory Logstore. The default value is agent-trajectory. This parameter cannot be changed after creation.
 	//
 	// example:
 	//
@@ -1725,15 +1725,15 @@ type GetContextStoreResponseBodyConfigSourceTrajectory struct {
 	//
 	// 300
 	PollIntervalSeconds *int32 `json:"pollIntervalSeconds,omitempty" xml:"pollIntervalSeconds,omitempty"`
-	// The scope field mapping. Dot paths, array subscripts, and quoted property keys are supported. An empty string indicates no mapping.
+	// The scope field mapping. Supports dot paths, array subscripts, and quoted property keys. An empty string indicates no mapping.
 	ScopeMapping *GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping `json:"scopeMapping,omitempty" xml:"scopeMapping,omitempty" type:"Struct"`
-	// The default mapping version for trajectory identity. A value of 1 retains legacy rules, and a value of 2 reads user.id or enduser.id from agent attributes. The version is frozen upon creation.
+	// The default mapping version for trajectory identity. Valid values: 1: Retains legacy rules. 2: Reads user.id or enduser.id from agent attributes. The version is frozen upon creation.
 	//
 	// example:
 	//
 	// 2
 	ScopeMappingVersion *int32 `json:"scopeMappingVersion,omitempty" xml:"scopeMappingVersion,omitempty"`
-	// The start time for trajectory consumption, in ISO 8601 UTC format. If not specified, the creation time is used by default.
+	// The start time for trajectory consumption, in ISO 8601 UTC format. If this parameter is not specified, the creation time is used by default.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -1826,7 +1826,7 @@ type GetContextStoreResponseBodyConfigSourceTrajectoryFilter struct {
 	//
 	// ["sales-copilot"]
 	AgentNames []*string `json:"agentNames,omitempty" xml:"agentNames,omitempty" type:"Repeated"`
-	// Specifies whether to exclude degraded trajectories. Default value: false, which indicates that degraded trajectories are included.
+	// Specifies whether to exclude degraded trajectories. The default value is false, which means degraded trajectories are included.
 	//
 	// example:
 	//
@@ -1922,7 +1922,7 @@ type GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping struct {
 	//
 	// $.service_names[0]
 	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
-	// The JSONPath of runId. By default, this field is not mapped to prevent memory isolation by a single trajectory.
+	// The JSONPath of runId. By default, this field is not mapped to avoid isolating memory by a single trajectory.
 	//
 	// example:
 	//
@@ -1985,13 +1985,13 @@ func (s *GetContextStoreResponseBodyConfigSourceTrajectoryScopeMapping) Validate
 }
 
 type GetContextStoreResponseBodyConfigSourceVersionPolicy struct {
-	// The continuous consumption mode, which is fixed to follow.
+	// The continuous consumption mode. The fixed value is follow.
 	//
 	// example:
 	//
 	// follow
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The initial consumed append sequence number, which is a decimal string of a non-negative int64 value. Default value: 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.
+	// The initial consumed append sequence number, which is a decimal string of a non-negative int64. The default value is 0. The __dataset_seq field is used, and the business timestamp is not used as the consumption checkpoint.
 	//
 	// example:
 	//
@@ -2030,11 +2030,11 @@ func (s *GetContextStoreResponseBodyConfigSourceVersionPolicy) Validate() error 
 }
 
 type GetContextStoreResponseBodyConfigSourceStatus struct {
-	// The processing progress. For memory trajectory, the format is {processTimeNs, watermarkMs}. For dataset, the format is {seq}. For manual, the format is {}. The seq for experience dataset follow uses an exact int64 decimal string.
+	// The processing progress. For memory trajectory, the value is {processTimeNs, watermarkMs}. For dataset, the value is {seq}. For manual, the value is {}. The seq for experience dataset follow uses an exact int64 decimal string.
 	Checkpoint map[string]interface{} `json:"checkpoint,omitempty" xml:"checkpoint,omitempty"`
-	// The current reserved sequence window for experience dataset follow, formatted as {after, until, runId}. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.
+	// The current reserved sequence window {after, until, runId} for experience dataset follow. All sequence numbers are decimal strings. A failure does not advance the submitted checkpoint.
 	CurrentWindow map[string]*string `json:"currentWindow,omitempty" xml:"currentWindow,omitempty"`
-	// The last desensitized error message. This field is empty when the status is normal.
+	// The desensitized last error message. This field is empty when the status is normal.
 	//
 	// example:
 	//
@@ -2148,19 +2148,19 @@ type GetContextStoreResponseBodyConfigStoragePolicy struct {
 	//
 	// ["ADD","UPDATE","MERGE","DELETE"]
 	AllowedActions []*string `json:"allowedActions,omitempty" xml:"allowedActions,omitempty" type:"Repeated"`
-	// Specifies whether to enable deduplication in event mode. Default value: true.
+	// Specifies whether to deduplicate in event mode. Default value: true.
 	//
 	// example:
 	//
 	// true
 	Dedupe *bool `json:"dedupe,omitempty" xml:"dedupe,omitempty"`
-	// Specifies whether to enable human edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.
+	// Specifies whether to enable manual edit protection. Default value: true. When enabled, automatic extraction does not overwrite manually modified memories.
 	//
 	// example:
 	//
 	// true
 	HumanEditProtection *bool `json:"humanEditProtection,omitempty" xml:"humanEditProtection,omitempty"`
-	// The merge key for the upsert mode. Valid values: factKey, semantic, and both. Default value: semantic.
+	// The merge key for upsert. Valid values: factKey, semantic, and both. Default value: semantic.
 	//
 	// example:
 	//
@@ -2172,13 +2172,13 @@ type GetContextStoreResponseBodyConfigStoragePolicy struct {
 	//
 	// upsert
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The similarity threshold for semantic merging. Valid values: 0 to 1. Default value: 0.4.
+	// The similarity threshold for semantic merge. Valid values: 0 to 1. Default value: 0.4.
 	//
 	// example:
 	//
 	// 0.4
 	SimilarityThreshold *float64 `json:"similarityThreshold,omitempty" xml:"similarityThreshold,omitempty"`
-	// The number of days before memories expire. A value of 0 indicates that memories do not expire.
+	// The number of days before the memory expires. A value of 0 indicates that the memory does not expire.
 	//
 	// example:
 	//

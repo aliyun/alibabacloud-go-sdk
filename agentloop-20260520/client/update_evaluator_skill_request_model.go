@@ -38,13 +38,13 @@ type UpdateEvaluatorSkillRequest struct {
 	//
 	// example:
 	//
-	// Read trace context to assist evaluation
+	// Reads trace context to assist evaluation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the skill.
 	//
 	// example:
 	//
-	// Read trace context
+	// Trace Context Reader
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// Specifies whether to enable the skill.
 	//
@@ -58,13 +58,13 @@ type UpdateEvaluatorSkillRequest struct {
 	//
 	// v2
 	EvaluatorVersion *string `json:"evaluatorVersion,omitempty" xml:"evaluatorVersion,omitempty"`
-	// The list of skill files. If specified, the content of the skill files is updated.
+	// The list of skill files. The content of the skill files is updated when this parameter is specified.
 	//
 	// example:
 	//
-	// [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Main skill description"}]
+	// [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Primary skill description"}]
 	Files []*UpdateEvaluatorSkillRequestFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
+	// The idempotency token. This query parameter is declared in CloudSpec, but the backend does not currently perform idempotency checks.
 	//
 	// example:
 	//
@@ -173,11 +173,11 @@ type UpdateEvaluatorSkillRequestFiles struct {
 	//
 	// SKILL.md
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The remark for the file.
+	// The remark of the file.
 	//
 	// example:
 	//
-	// Main skill description
+	// Primary skill description
 	Remark *string `json:"remark,omitempty" xml:"remark,omitempty"`
 }
 

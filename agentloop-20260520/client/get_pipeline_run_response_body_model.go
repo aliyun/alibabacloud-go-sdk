@@ -128,7 +128,7 @@ type GetPipelineRunResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The inline run results. This field is returned only when output.inline is set to true during triggering.
+	// The inline run results. This field is returned only when output.inline is set to true during the trigger.
 	//
 	// example:
 	//
@@ -160,7 +160,7 @@ type GetPipelineRunResponseBody struct {
 	//
 	// Succeeded
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The frozen task version number.
+	// The frozen node version number.
 	//
 	// example:
 	//
@@ -503,7 +503,7 @@ type GetPipelineRunResponseBodyAsyncNodes struct {
 	//
 	// 10
 	RecordCount *int64 `json:"recordCount,omitempty" xml:"recordCount,omitempty"`
-	// Specifies whether the node is routed to the downstream stage.
+	// Indicates whether the node has been routed to the downstream stage.
 	//
 	// example:
 	//
@@ -713,7 +713,7 @@ type GetPipelineRunResponseBodyNodeExecutions struct {
 	//
 	// 1
 	Attempt *int32 `json:"attempt,omitempty" xml:"attempt,omitempty"`
-	// The completion event ID.
+	// The completion event identifier.
 	//
 	// example:
 	//

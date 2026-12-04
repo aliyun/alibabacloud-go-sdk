@@ -38,13 +38,13 @@ type GetPipelineStatsResponseBody struct {
 	//
 	// Hour
 	Granularity *string `json:"granularity,omitempty" xml:"granularity,omitempty"`
-	// The name of the pipeline.
+	// The pipeline name.
 	//
 	// example:
 	//
 	// my-pipeline
 	PipelineName *string `json:"pipelineName,omitempty" xml:"pipelineName,omitempty"`
-	// The request ID used to locate the request during troubleshooting.
+	// The request ID, which is used to locate the request during troubleshooting.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type GetPipelineStatsResponseBodySummary struct {
 	//
 	// 2500
 	AvgElapsedMs *int64 `json:"avgElapsedMs,omitempty" xml:"avgElapsedMs,omitempty"`
-	// The number of cancelled runs.
+	// The number of canceled runs.
 	//
 	// example:
 	//
@@ -176,13 +176,13 @@ type GetPipelineStatsResponseBodySummary struct {
 	//
 	// 0
 	FailedRuns *int64 `json:"failedRuns,omitempty" xml:"failedRuns,omitempty"`
-	// The schedule lag in seconds, calculated as the current time minus the watermark.
+	// The scheduling lag in seconds, calculated as now minus the watermark.
 	//
 	// example:
 	//
 	// 120
 	ScheduleLagSeconds *int64 `json:"scheduleLagSeconds,omitempty" xml:"scheduleLagSeconds,omitempty"`
-	// The number of succeeded runs.
+	// The number of successful runs.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type GetPipelineStatsResponseBodySummary struct {
 	//
 	// 1500000
 	TotalProcessedRows *int64 `json:"totalProcessedRows,omitempty" xml:"totalProcessedRows,omitempty"`
-	// The total number of runs in the window.
+	// The total number of runs within the window.
 	//
 	// example:
 	//
@@ -383,7 +383,7 @@ type GetPipelineStatsResponseBodyTimeSeries struct {
 	//
 	// 5
 	Runs *int64 `json:"runs,omitempty" xml:"runs,omitempty"`
-	// The number of succeeded runs.
+	// The number of successful runs.
 	//
 	// example:
 	//

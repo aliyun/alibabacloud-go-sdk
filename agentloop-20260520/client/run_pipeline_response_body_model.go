@@ -34,7 +34,7 @@ type RunPipelineResponseBody struct {
 	//
 	// my-pipeline
 	PipelineName *string `json:"pipelineName,omitempty" xml:"pipelineName,omitempty"`
-	// The request ID, which is used to locate the request during troubleshooting.
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//

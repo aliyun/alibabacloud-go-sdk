@@ -20,7 +20,7 @@ type iListEvaluatorSkillsRequest interface {
 }
 
 type ListEvaluatorSkillsRequest struct {
-	// The AgentSpace name.
+	// The name of the AgentSpace.
 	//
 	// This parameter is required.
 	//
@@ -28,13 +28,13 @@ type ListEvaluatorSkillsRequest struct {
 	//
 	// prod-agentspace
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.
+	// The version number of the custom evaluator for which to query the skill list. If omitted, the latestVersion of the evaluator is used.
 	//
 	// example:
 	//
 	// v2
 	EvaluatorVersion *string `json:"evaluatorVersion,omitempty" xml:"evaluatorVersion,omitempty"`
-	// The maximum number of results per page.
+	// The maximum number of items per page.
 	//
 	// example:
 	//

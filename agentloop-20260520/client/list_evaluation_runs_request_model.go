@@ -20,7 +20,7 @@ type iListEvaluationRunsRequest interface {
 }
 
 type ListEvaluationRunsRequest struct {
-	// The number of entries per page. Default value: 20. Maximum value: 100.
+	// The maximum number of results to return per page. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type ListEvaluationRunsRequest struct {
 	//
 	// eyJsYXN0SWQiOjEwMX0=
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The run type filter condition.
+	// The run type filter.
 	//
 	// example:
 	//
 	// backfill
 	RunType *string `json:"runType,omitempty" xml:"runType,omitempty"`
-	// The run status filter condition.
+	// The run status filter.
 	//
 	// example:
 	//

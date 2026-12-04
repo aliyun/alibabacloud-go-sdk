@@ -20,7 +20,7 @@ type iListTagResourcesShrinkRequest interface {
 }
 
 type ListTagResourcesShrinkRequest struct {
-	// The pagination token. If no next page exists, this value is empty.
+	// The pagination token. An empty value indicates that no next page is available.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListTagResourcesShrinkRequest struct {
 	//
 	// agentspace
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The tag filter conditions. Multiple conditions are combined by using the AND operator. At least one of resourceId and tag must be specified.
+	// The tag filter conditions. Multiple conditions are combined with the AND operator. At least one of resourceId and tag must be specified.
 	TagShrink *string `json:"tag,omitempty" xml:"tag,omitempty"`
 }
 

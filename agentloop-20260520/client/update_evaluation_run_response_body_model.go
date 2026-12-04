@@ -14,7 +14,7 @@ type iUpdateEvaluationRunResponseBody interface {
 }
 
 type UpdateEvaluationRunResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -40,13 +40,13 @@ type UpdateEvaluatorRequest struct {
 	//
 	// ["__en"]
 	Annotations []*string `json:"annotations,omitempty" xml:"annotations,omitempty" type:"Repeated"`
-	// The configuration for the new version. This parameter is typically required when version is specified.
+	// The configuration for the new version. This parameter is typically required when `version` is specified.
 	//
 	// example:
 	//
-	// {"prompt":"Evaluate task completion more strictly"}
+	// {"prompt":"Please evaluate the task completion more strictly"}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-	// Specifies whether to create a new draft. Set to true to create a new draft, or false to update a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
+	// Specifies whether to create a new draft. A value of true creates a new draft, and a value of false updates a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.
 	//
 	// example:
 	//
@@ -56,13 +56,13 @@ type UpdateEvaluatorRequest struct {
 	//
 	// example:
 	//
-	// Determines whether the agent completes the user task
+	// Determines whether the agent has completed the user task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
 	// example:
 	//
-	// Pipeline task completion
+	// Pipeline Task Completion
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The evaluator properties.
 	//
@@ -74,7 +74,7 @@ type UpdateEvaluatorRequest struct {
 	//
 	// example:
 	//
-	// [{"skillName":"fact-check","files":[{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis."}]}]
+	// [{"skillName":"fact-check","files":[{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。"}]}]
 	Skills []*UpdateEvaluatorRequestSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
 	// The status of the evaluator version to be written. Only DRAFT is supported when explicitly specified. To publish a draft, call UpdateEvaluatorVersionStatus.
 	//
@@ -227,13 +227,13 @@ type UpdateEvaluatorRequestSkills struct {
 	//
 	// example:
 	//
-	// Verify factual basis in responses
+	// Verify the factual basis in the response
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the skill.
 	//
 	// example:
 	//
-	// Fact-checking
+	// Fact checking
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// Specifies whether to enable the skill. Default value: true.
 	//
@@ -245,9 +245,9 @@ type UpdateEvaluatorRequestSkills struct {
 	//
 	// example:
 	//
-	// [{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis."}]
+	// [{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。"}]
 	Files []*UpdateEvaluatorRequestSkillsFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The name of the skill, which must be unique in the list of skills submitted in this request.
+	// The name of the skill, which must be unique within the list of skills submitted in this request.
 	//
 	// example:
 	//
@@ -330,7 +330,7 @@ type UpdateEvaluatorRequestSkillsFiles struct {
 	//
 	// name: fact-check
 	//
-	// description: Verify factual basis in responses
+	// description: Verify the factual basis in the response
 	//
 	// ---
 	//

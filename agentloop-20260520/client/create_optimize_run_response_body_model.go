@@ -18,7 +18,7 @@ type iCreateOptimizeRunResponseBody interface {
 }
 
 type CreateOptimizeRunResponseBody struct {
-	// The details of the created run. You can call the GetOptimizeRun operation to query the subsequent status.
+	// The details of the created run. You can call GetOptimizeRun to query the subsequent status.
 	//
 	// example:
 	//

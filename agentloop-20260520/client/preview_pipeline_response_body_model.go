@@ -18,7 +18,7 @@ type iPreviewPipelineResponseBody interface {
 }
 
 type PreviewPipelineResponseBody struct {
-	// data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
+	// The `data` field is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
 	//
 	// example:
 	//
@@ -26,7 +26,7 @@ type PreviewPipelineResponseBody struct {
 	Data []map[string]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The query metadata.
 	Meta *PreviewPipelineResponseBodyMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The request ID, which is used to locate the request during troubleshooting.
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//
@@ -79,19 +79,19 @@ func (s *PreviewPipelineResponseBody) Validate() error {
 }
 
 type PreviewPipelineResponseBodyMeta struct {
-	// The Search Processing Language (SPL) statement for aggregation analysis.
+	// The SPL statement for aggregation analysis.
 	//
 	// example:
 	//
 	// 	- | SELECT status, count(*) AS cnt GROUP BY status
 	AggQuery *string `json:"aggQuery,omitempty" xml:"aggQuery,omitempty"`
-	// meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.
+	// The `meta.columnTypes` field provides a mapping from column names to data types, such as string, long, double, and json.
 	//
 	// example:
 	//
 	// ["long","string"]
 	ColumnTypes []*string `json:"columnTypes,omitempty" xml:"columnTypes,omitempty" type:"Repeated"`
-	// The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
+	// The number of matched log entries. For OSS sources, the actual number of sample rows is returned.
 	//
 	// example:
 	//
@@ -139,7 +139,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// ["status","method","path"]
 	Keys []*string `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
-	// The maximum number of returned result rows.
+	// The maximum number of rows returned in the result.
 	//
 	// example:
 	//
@@ -163,7 +163,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// 10000
 	ProcessedRows *int64 `json:"processedRows,omitempty" xml:"processedRows,omitempty"`
-	// The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
+	// The SLS query progress. A value of Complete indicates that the query is completed.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type PreviewPipelineResponseBodyMeta struct {
 	//
 	// 1048576
 	ScanBytes *int64 `json:"scanBytes,omitempty" xml:"scanBytes,omitempty"`
-	// The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
+	// The final output dataset schema of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is subject to keys.
 	//
 	// example:
 	//

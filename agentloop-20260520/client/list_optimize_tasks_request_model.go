@@ -20,7 +20,7 @@ type iListOptimizeTasksRequest interface {
 }
 
 type ListOptimizeTasksRequest struct {
-	// The maximum number of results to return. Default value: 20. Maximum value: 100.
+	// The maximum number of entries to return. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//

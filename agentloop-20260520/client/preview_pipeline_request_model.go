@@ -20,7 +20,7 @@ type iPreviewPipelineRequest interface {
 }
 
 type PreviewPipelineRequest struct {
-	// The start time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
+	// The start time of the preview data window, in UNIX seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type PreviewPipelineRequest struct {
 	//
 	// {"nodes":[{"id":"select-fields","type":"project","parameters":{"question":"user_query"}}]}
 	Pipeline *PreviewPipelineRequestPipeline `json:"pipeline,omitempty" xml:"pipeline,omitempty" type:"Struct"`
-	// The pipeline data source.
+	// The data source of the pipeline.
 	//
 	// example:
 	//
 	// {"type":"logstore","logstore":{"project":"my-sls-project","logstore":"agent-logs"},"inputFields":[{"name":"question","type":"text"}]}
 	Source *PreviewPipelineRequestSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
-	// The end time of the preview data window, in Unix seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
+	// The end time of the preview data window, in UNIX seconds. For OSS sources, the preview is based on objects or episodes, and the time window is ignored.
 	//
 	// example:
 	//
@@ -105,7 +105,7 @@ func (s *PreviewPipelineRequest) Validate() error {
 }
 
 type PreviewPipelineRequestPipeline struct {
-	// The node list. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.
+	// The list of nodes. For non-OSS sources, you must pass a non-empty array. For LeRobot sources, you can pass an empty array to preview directly. For MCAP sources, you must pass an empty array.
 	//
 	// example:
 	//
@@ -144,19 +144,19 @@ func (s *PreviewPipelineRequestPipeline) Validate() error {
 }
 
 type PreviewPipelineRequestPipelineNodes struct {
-	// The node ID.
+	// The ID of the node.
 	//
 	// example:
 	//
 	// node-1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The node parameters. This is a key-value structure that varies depending on the node type.
+	// The parameters of the node. This is a key-value structure that varies based on the node type.
 	//
 	// example:
 	//
 	// {"ID":"ID"}
 	Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
-	// The node type.
+	// The type of the node.
 	//
 	// example:
 	//
@@ -204,13 +204,13 @@ func (s *PreviewPipelineRequestPipelineNodes) Validate() error {
 }
 
 type PreviewPipelineRequestSource struct {
-	// The Dataset datasource config under the current AgentSpace.
+	// The Dataset datasource config in the current AgentSpace.
 	//
 	// example:
 	//
 	// {"dataset":"my-dataset","filter":"status = \"pending\""}
 	Dataset *PreviewPipelineRequestSourceDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
-	// The input fields and field types. For OSS sources, the server derives input fields from metadata. Omit `source.inputFields`.
+	// The input fields and field types. For OSS sources, the server derives the input fields from the metadata. Omit source.inputFields.
 	//
 	// example:
 	//
@@ -222,19 +222,19 @@ type PreviewPipelineRequestSource struct {
 	//
 	// {"project":"my-sls-project","logstore":"agent-logs"}
 	Logstore *PreviewPipelineRequestSourceLogstore `json:"logstore,omitempty" xml:"logstore,omitempty" type:"Struct"`
-	// The OSS data source configuration. When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. `formatOptions` can be omitted or passed as an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
+	// The OSS data source configuration. When source.type is set to oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error.
 	//
 	// example:
 	//
 	// {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
 	Oss *PipelineOssSource `json:"oss,omitempty" xml:"oss,omitempty"`
-	// The trajectory data configuration. This parameter is optional and takes effect when `type` is `trace`. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
+	// The trajectory data configuration. This parameter is optional and takes effect only when type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it by feature.
 	//
 	// example:
 	//
 	// {"enrich":{"enabled":true,"columns":["input","output"]}}
 	Trajectory *PreviewPipelineRequestSourceTrajectory `json:"trajectory,omitempty" xml:"trajectory,omitempty" type:"Struct"`
-	// The data source type. Valid values: `logstore`, `dataset`, `trace`, and `oss`. `trace` indicates the trajectory signal-driven processing mode. If `oss` is selected, specify `source.oss`.
+	// The type of the data source. Valid values: logstore, dataset, trace, and oss. trace indicates the trajectory signal-driven processing mode. If you select oss, specify source.oss.
 	//
 	// example:
 	//
@@ -338,19 +338,19 @@ func (s *PreviewPipelineRequestSource) Validate() error {
 }
 
 type PreviewPipelineRequestSourceDataset struct {
-	// The name of the source Dataset.
+	// The name of the source dataset.
 	//
 	// example:
 	//
 	// my-dataset
 	Dataset *string `json:"dataset,omitempty" xml:"dataset,omitempty"`
-	// The data filter condition for the Dataset.
+	// The data filter condition for the dataset.
 	//
 	// example:
 	//
 	// status = \"pending\"
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
-	// The version of the source Dataset.
+	// The version of the source dataset.
 	//
 	// example:
 	//
@@ -398,13 +398,13 @@ func (s *PreviewPipelineRequestSourceDataset) Validate() error {
 }
 
 type PreviewPipelineRequestSourceInputFields struct {
-	// The field name.
+	// The name of the field.
 	//
 	// example:
 	//
 	// question
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The field type. Valid values: text, long, double, and json.
+	// The type of the field. Valid values: text, long, double, and json.
 	//
 	// example:
 	//
@@ -503,7 +503,7 @@ func (s *PreviewPipelineRequestSourceLogstore) Validate() error {
 }
 
 type PreviewPipelineRequestSourceTrajectory struct {
-	// The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by `trace_id`. When writing to a dataset, it uses the fixed column `agent_trajectory` to carry the data, where the column value is the trajectory JSON content.
+	// The trajectory enrichment configuration. It mounts trajectory data into the cleaning result by trace_id. When writing to a dataset, it uses the fixed column agent_trajectory to store the trajectory JSON content.
 	//
 	// example:
 	//
@@ -538,7 +538,7 @@ func (s *PreviewPipelineRequestSourceTrajectory) Validate() error {
 }
 
 type PreviewPipelineRequestSourceTrajectoryEnrich struct {
-	// The enrichment column list. This parameter is retained for compatibility. The current implementation outputs a fixed single column `agent_trajectory`, and this parameter no longer affects the output.
+	// The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.
 	//
 	// example:
 	//

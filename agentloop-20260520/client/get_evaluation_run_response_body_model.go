@@ -44,31 +44,31 @@ type iGetEvaluationRunResponseBody interface {
 }
 
 type GetEvaluationRunResponseBody struct {
-	// The creation time. The value is a UNIX timestamp in seconds.
+	// The creation time, specified as a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The end time of the run data window. The value is a UNIX timestamp in seconds.
+	// The end time of the data window for the run, specified as a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782902400
 	DataEndTime *int64 `json:"dataEndTime,omitempty" xml:"dataEndTime,omitempty"`
-	// The start time of the run data window. The value is a UNIX timestamp in seconds.
+	// The start time of the data window for the run, specified as a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	DataStartTime *int64 `json:"dataStartTime,omitempty" xml:"dataStartTime,omitempty"`
-	// The progress list by evaluator dimension.
+	// The progress list for each evaluator.
 	//
 	// example:
 	//
 	// [{"evaluatorName":"Builtin.agent_task_completion","totalCount":100,"successCount":96,"failedCount":4}]
 	EvaluatorProgress []*GetEvaluationRunResponseBodyEvaluatorProgress `json:"evaluatorProgress,omitempty" xml:"evaluatorProgress,omitempty" type:"Repeated"`
-	// The snapshot of the evaluator configuration when the run is created. The value is a JSON string.
+	// The snapshot of the evaluator configuration when the run was created. The value is a JSON string.
 	//
 	// example:
 	//
@@ -80,37 +80,37 @@ type GetEvaluationRunResponseBody struct {
 	//
 	// 4
 	FailedCount *int32 `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
-	// The snapshot of the evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
+	// The snapshot of evaluator quality scores and coverage for the current run. This field is empty if the feature is not enabled.
 	//
 	// example:
 	//
 	// {}
 	QualityMetrics map[string]interface{} `json:"qualityMetrics,omitempty" xml:"qualityMetrics,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 3FE4CD1E-FF41-56BE-B590-7A021D9C1524
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the run.
+	// The run ID.
 	//
 	// example:
 	//
 	// eval-run-4fd47f3d7e684e15b1d3d178c6a5b81a
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The name of the run.
+	// The run name.
 	//
 	// example:
 	//
 	// trace_task_completion_eval-backfill
 	RunName *string `json:"runName,omitempty" xml:"runName,omitempty"`
-	// The type of the run.
+	// The run type.
 	//
 	// example:
 	//
 	// backfill
 	RunType *string `json:"runType,omitempty" xml:"runType,omitempty"`
-	// The status of the run.
+	// The run status.
 	//
 	// example:
 	//
@@ -122,19 +122,19 @@ type GetEvaluationRunResponseBody struct {
 	//
 	// 96
 	SuccessCount *int32 `json:"successCount,omitempty" xml:"successCount,omitempty"`
-	// The ID of the evaluation task.
+	// The evaluation task ID.
 	//
 	// example:
 	//
 	// eval-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The total number of evaluated items.
+	// The total number of evaluation items.
 	//
 	// example:
 	//
 	// 100
 	TotalCount *int32 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
-	// The update time. The value is a UNIX timestamp in seconds.
+	// The update time, specified as a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -308,7 +308,7 @@ func (s *GetEvaluationRunResponseBody) Validate() error {
 }
 
 type GetEvaluationRunResponseBodyEvaluatorProgress struct {
-	// The name of the evaluator.
+	// The evaluator name.
 	//
 	// example:
 	//

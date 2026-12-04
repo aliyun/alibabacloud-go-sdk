@@ -44,25 +44,25 @@ type CreateEvaluatorRequest struct {
 	//
 	// ["__en"]
 	Annotations []*string `json:"annotations,omitempty" xml:"annotations,omitempty" type:"Repeated"`
-	// The evaluator configuration. For LLM or AGENT evaluators, the configuration typically includes prompt, variables, and outputSchema. For CODE evaluators, it typically includes codeType, faasConfig, variables, and parameters.
+	// The evaluator configuration. LLM and AGENT evaluators typically include prompt, variables, and outputSchema. CODE evaluators typically include codeType, faasConfig, variables, and parameters.
 	//
 	// example:
 	//
-	// {"prompt":"Please evaluate the task completion","variables":[{"name":"input"}]}
+	// {"prompt":"Evaluate task completion","variables":[{"name":"input"}]}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-	// The description of the evaluator. The description can be up to 256 characters in length.
+	// The evaluator description. It can be up to 256 characters in length.
 	//
 	// example:
 	//
 	// Determines whether the agent completes the user task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name. The name can be up to 128 characters in length.
+	// The display name. It can be up to 128 characters in length.
 	//
 	// example:
 	//
 	// Trace task completion
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The name of the evaluation metric.
+	// The evaluation metric name.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type CreateEvaluatorRequest struct {
 	//
 	// agent_task_completion
 	MetricName *string `json:"metricName,omitempty" xml:"metricName,omitempty"`
-	// The name of the evaluator. The name cannot start with a system-reserved prefix and can be up to 128 characters in length.
+	// The evaluator name. It cannot start with a system-reserved prefix and can be up to 128 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type CreateEvaluatorRequest struct {
 	//
 	// example:
 	//
-	// [{"skillName":"fact-check","files":[{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: Verify the factual basis in the response\n---\nVerify the facts in the response item by item and list the evidence."}]}]
+	// [{"skillName":"fact-check","files":[{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。"}]}]
 	Skills []*CreateEvaluatorRequestSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
 	// The initial version status. Set this parameter to DRAFT to save the evaluator as a draft. If you omit this parameter, the initial version is directly published.
 	//
@@ -96,7 +96,7 @@ type CreateEvaluatorRequest struct {
 	//
 	// DRAFT
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The type of the evaluator. `LLM` indicates an inner join model evaluation tool for large language models, `AGENT` indicates a StarOps digital employee evaluator, and `CODE` indicates a code evaluator.
+	// The evaluator type. `LLM` indicates an inner join large model evaluation evaluator, `AGENT` indicates a StarOps digital employee evaluator, and `CODE` indicates a code evaluator.
 	//
 	// This parameter is required.
 	//
@@ -118,7 +118,7 @@ type CreateEvaluatorRequest struct {
 	//
 	// Initial version
 	VersionDescription *string `json:"versionDescription,omitempty" xml:"versionDescription,omitempty"`
-	// The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
+	// The idempotency token. CloudSpec declares this query parameter, but the backend does not perform idempotency checks.
 	//
 	// example:
 	//
@@ -287,9 +287,9 @@ type CreateEvaluatorRequestSkills struct {
 	//
 	// example:
 	//
-	// [{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: Verify the factual basis in the response\n---\nVerify the facts in the response item by item and list the evidence."}]
+	// [{"name":"SKILL.md","content":"---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。"}]
 	Files []*CreateEvaluatorRequestSkillsFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The name of the skill. The name must be unique in the list of skills submitted in this request.
+	// The skill name. It must be unique in the submitted skill list.
 	//
 	// example:
 	//
@@ -378,7 +378,7 @@ type CreateEvaluatorRequestSkillsFiles struct {
 	//
 	// Verify the facts in the response item by item and list the evidence
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The path of the file relative to the root directory of the skill.
+	// The path of the file relative to the skill root directory.
 	//
 	// example:
 	//

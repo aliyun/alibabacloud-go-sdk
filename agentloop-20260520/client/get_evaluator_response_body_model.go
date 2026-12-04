@@ -82,15 +82,15 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// example:
 	//
-	// {"prompt":"Evaluate the task completion"}
+	// {"prompt":"Evaluate the task completion rate"}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-	// The creation time. The value is a UNIX timestamp in seconds.
+	// The time when the evaluator was created. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The current version number.
+	// The currently returned version number.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// example:
 	//
-	// Determines whether the agent completed the user task
+	// Determines whether the agent completes the user task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
 	// example:
 	//
-	// Workflow task completion
+	// Workflow task completion rate
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The latest version number.
 	//
@@ -132,7 +132,7 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// {"agentEvaluatorMode":"raw_prompt"}
 	Properties map[string]interface{} `json:"properties,omitempty" xml:"properties,omitempty"`
-	// Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+	// Specifies whether this version can be selected when creating an evaluation task or experiment plan.
 	//
 	// example:
 	//
@@ -142,9 +142,9 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// example:
 	//
-	// [{"skillName":"fact-check","displayName":"Fact-checking","description":"Verify the factual basis in the response","enable":true,"currentVersion":"1770386951147366810"}]
+	// [{"skillName":"fact-check","displayName":"事实核查","description":"核对回答中的事实依据","enable":true,"currentVersion":"1770386951147366810"}]
 	Skills []*GetEvaluatorResponseBodyEvaluatorSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
-	// The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+	// The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
 	//
 	// example:
 	//
@@ -156,13 +156,13 @@ type GetEvaluatorResponseBodyEvaluator struct {
 	//
 	// AGENT
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The update time. The value is a UNIX timestamp in seconds.
+	// The time when the evaluator was last updated. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816600
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The list of versions.
+	// The version list.
 	//
 	// example:
 	//
@@ -360,19 +360,19 @@ type GetEvaluatorResponseBodyEvaluatorSkills struct {
 	//
 	// 1770386951147366810
 	CurrentVersion *string `json:"currentVersion,omitempty" xml:"currentVersion,omitempty"`
-	// The description of the skill purpose.
+	// The skill purpose description.
 	//
 	// example:
 	//
-	// Verify the factual basis in the response
+	// Verifies the factual basis in the response
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the skill.
 	//
 	// example:
 	//
-	// Fact-checking
+	// Fact checking
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Indicates whether the skill is enabled in the queried evaluator version.
+	// Specifies whether the skill is enabled in the queried evaluator version.
 	//
 	// example:
 	//
@@ -450,13 +450,13 @@ type GetEvaluatorResponseBodyEvaluatorVersions struct {
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Indicates whether this version can be selected when creating an evaluation task or an experiment plan.
+	// Specifies whether this version can be selected when creating an evaluation task or experiment plan.
 	//
 	// example:
 	//
 	// true
 	Selectable *bool `json:"selectable,omitempty" xml:"selectable,omitempty"`
-	// The version status. DRAFT indicates a draft. PUBLISHED indicates that the version is published. OFFLINE indicates that the version is offline.
+	// The version status. DRAFT indicates a draft, PUBLISHED indicates online, and OFFLINE indicates offline.
 	//
 	// example:
 	//

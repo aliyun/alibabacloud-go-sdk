@@ -24,7 +24,7 @@ type iPausePipelineResponseBody interface {
 }
 
 type PausePipelineResponseBody struct {
-	// The name of the AgentSpace where the pipeline is located.
+	// The name of the AgentSpace.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type PausePipelineResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The scheduling status, which is fixed to Paused.
+	// The scheduling status. The value is fixed to Paused.
 	//
 	// example:
 	//

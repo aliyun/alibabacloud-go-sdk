@@ -34,7 +34,7 @@ type TagResourcesRequest struct {
 	//
 	// agentspace
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The list of tags. You can specify up to 20 tag key-value pairs at a time.
+	// The list of tags. Up to 20 tag key-value pairs are supported at a time.
 	//
 	// example:
 	//
@@ -97,7 +97,7 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The tag key. Format requirements are as follows:
+	// The tag key. The format requirements are as follows:
 	//
 	// - The length must be 1 to 128 characters.
 	//
@@ -109,7 +109,7 @@ type TagResourcesRequestTag struct {
 	//
 	// key1
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The tag value. Format requirements are as follows:
+	// The tag value. The format requirements are as follows:
 	//
 	// - The length must be 1 to 128 characters.
 	//

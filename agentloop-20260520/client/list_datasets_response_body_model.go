@@ -30,9 +30,7 @@ type ListDatasetsResponseBody struct {
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token for the next page of query results.
-	//
-	// If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
+	// The token for the next page of query results. If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.
 	//
 	// example:
 	//
@@ -125,7 +123,7 @@ type ListDatasetsResponseBodyDatasets struct {
 	//
 	// sop-agent
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The time when the resource was created. The time follows the RFC 3339 format.
+	// The time when the resource was created, in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -163,7 +161,13 @@ type ListDatasetsResponseBodyDatasets struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The time when the resource was last updated. The time follows the RFC 3339 format.
+	// The data retention period in days.
+	//
+	// example:
+	//
+	// 7
+	TtlDays *int32 `json:"ttlDays,omitempty" xml:"ttlDays,omitempty"`
+	// The time when the resource was last updated, in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -209,6 +213,10 @@ func (s *ListDatasetsResponseBodyDatasets) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListDatasetsResponseBodyDatasets) GetTtlDays() *int32 {
+	return s.TtlDays
+}
+
 func (s *ListDatasetsResponseBodyDatasets) GetUpdateTime() *string {
 	return s.UpdateTime
 }
@@ -245,6 +253,11 @@ func (s *ListDatasetsResponseBodyDatasets) SetLabels(v map[string][]*string) *Li
 
 func (s *ListDatasetsResponseBodyDatasets) SetRegionId(v string) *ListDatasetsResponseBodyDatasets {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListDatasetsResponseBodyDatasets) SetTtlDays(v int32) *ListDatasetsResponseBodyDatasets {
+	s.TtlDays = &v
 	return s
 }
 

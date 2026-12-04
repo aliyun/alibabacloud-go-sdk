@@ -14,7 +14,7 @@ type iDeleteEvaluationRunResponseBody interface {
 }
 
 type DeleteEvaluationRunResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

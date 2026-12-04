@@ -32,7 +32,7 @@ type iGetOptimizeTaskResponseBody interface {
 }
 
 type GetOptimizeTaskResponseBody struct {
-	// The scheduling checkpoint that stores states such as the general scheduling watermark.
+	// The scheduling checkpoint, which stores states such as the general scheduling watermark.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetOptimizeTaskResponseBody struct {
 	//
 	// }
 	Checkpoint map[string]interface{} `json:"checkpoint,omitempty" xml:"checkpoint,omitempty"`
-	// The type-specific configuration. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown. The main text is stored in inputs.prompt.content, which must be non-empty UTF-8 and up to 16 KiB in size.
+	// The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetOptimizeTaskResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The task status. Valid values: Enabled and Disabled.
+	// The status of the task. Valid values: Enabled and Disabled.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type iListEvaluationTasksRequest interface {
 }
 
 type ListEvaluationTasksRequest struct {
-	// The name of the AgentSpace.
+	// The AgentSpace name.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListEvaluationTasksRequest struct {
 	//
 	// trace
 	DataType *string `json:"dataType,omitempty" xml:"dataType,omitempty"`
-	// The number of entries to return per page. The default value is 20, and the maximum value is 100.
+	// The number of entries to return per page. The backend default is 20, and the maximum is 100.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type ListEvaluationTasksRequest struct {
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The mode of the evaluation task. If not specified, the backend defaults to batch.
+	// The evaluation task mode. If not specified, the backend defaults to batch.
 	//
 	// example:
 	//

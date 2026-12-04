@@ -42,7 +42,7 @@ type ListOptimizeRunsResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total count.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ type ListOptimizeRunsResponseBodyOptimizeRuns struct {
 	//
 	// The optimize run failed.
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The execution summary and finite-state information. Complete result references, frozen outputs, and publish receipts can be obtained by calling GetOptimizeRun.
+	// The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type ListOptimizeRunsResponseBodyOptimizeRuns struct {
 	//
 	// Succeeded
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The number of analysis trajectories.
+	// The number of analyzed trajectories.
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type ListOptimizeRunsResponseBodyOptimizeRuns struct {
 	//
 	// Scheduled
 	TriggerType *string `json:"triggerType,omitempty" xml:"triggerType,omitempty"`
-	// The task type snapshot.
+	// The snapshot of the task type.
 	//
 	// example:
 	//

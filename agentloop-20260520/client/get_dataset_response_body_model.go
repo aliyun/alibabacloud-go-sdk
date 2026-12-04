@@ -27,6 +27,8 @@ type iGetDatasetResponseBody interface {
 	GetRequestId() *string
 	SetSchema(v map[string]*IndexKey) *GetDatasetResponseBody
 	GetSchema() map[string]*IndexKey
+	SetTtlDays(v int32) *GetDatasetResponseBody
+	GetTtlDays() *int32
 	SetUpdateTime(v string) *GetDatasetResponseBody
 	GetUpdateTime() *string
 }
@@ -38,7 +40,7 @@ type GetDatasetResponseBody struct {
 	//
 	// sop-agent
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The time when the resource was created, in RFC 3339 format.
+	// The time when the resource was created in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -80,7 +82,7 @@ type GetDatasetResponseBody struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -116,7 +118,13 @@ type GetDatasetResponseBody struct {
 	//
 	// }
 	Schema map[string]*IndexKey `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The time when the resource was last updated, in RFC 3339 format.
+	// The data retention period in days.
+	//
+	// example:
+	//
+	// 7
+	TtlDays *int32 `json:"ttlDays,omitempty" xml:"ttlDays,omitempty"`
+	// The time when the resource was last updated in RFC 3339 format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -170,6 +178,10 @@ func (s *GetDatasetResponseBody) GetSchema() map[string]*IndexKey {
 	return s.Schema
 }
 
+func (s *GetDatasetResponseBody) GetTtlDays() *int32 {
+	return s.TtlDays
+}
+
 func (s *GetDatasetResponseBody) GetUpdateTime() *string {
 	return s.UpdateTime
 }
@@ -216,6 +228,11 @@ func (s *GetDatasetResponseBody) SetRequestId(v string) *GetDatasetResponseBody 
 
 func (s *GetDatasetResponseBody) SetSchema(v map[string]*IndexKey) *GetDatasetResponseBody {
 	s.Schema = v
+	return s
+}
+
+func (s *GetDatasetResponseBody) SetTtlDays(v int32) *GetDatasetResponseBody {
+	s.TtlDays = &v
 	return s
 }
 

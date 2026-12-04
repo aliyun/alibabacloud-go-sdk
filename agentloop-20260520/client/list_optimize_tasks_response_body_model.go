@@ -22,7 +22,7 @@ type iListOptimizeTasksResponseBody interface {
 }
 
 type ListOptimizeTasksResponseBody struct {
-	// The maximum number of results returned per page.
+	// The maximum number of entries per page.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListOptimizeTasksResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of tasks.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListOptimizeTasksResponseBody) Validate() error {
 }
 
 type ListOptimizeTasksResponseBodyOptimizeTasks struct {
-	// The scheduling checkpoint, which stores states such as the general scheduling watermark.
+	// The scheduling checkpoint, which stores states such as the general scheduling progress.
 	//
 	// example:
 	//
@@ -135,19 +135,19 @@ type ListOptimizeTasksResponseBodyOptimizeTasks struct {
 	//
 	// }
 	Checkpoint map[string]interface{} `json:"checkpoint,omitempty" xml:"checkpoint,omitempty"`
-	// The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown, and the body is stored in inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+	// The type-specific configuration. For ExperienceMining and SkillOptimize, the optional prompt supports only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
 	//
 	// example:
 	//
 	// {"ioVersion":2,"inputs":{"experienceLibrary":{"type":"dataset","dataset":"experiences"},"trajectory":{"type":"sls","project":"my-project","logstore":"agent-trajectory","format":"atif"},"prompt":{"type":"inline","format":"markdown","content":"# Guidance\\nExtract evidence-backed tool contracts."}},"outputs":{"changePlan":{"type":"dataset","dataset":"experience-plans"}},"operators":["tool_contract"],"application":{"mode":"manual"}}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-	// The time when the task was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2026-08-12T10:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The next scheduled trigger time.
+	// The next scheduling trigger time.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type ListOptimizeTasksResponseBodyOptimizeTasks struct {
 	//
 	// EfficiencyAnalysis
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The time when the task was updated.
+	// The update time.
 	//
 	// example:
 	//

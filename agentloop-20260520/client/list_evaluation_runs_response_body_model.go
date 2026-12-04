@@ -28,7 +28,7 @@ type ListEvaluationRunsResponseBody struct {
 	//
 	// [{"runId":"eval-run-4fd47f3d7e684e15b1d3d178c6a5b81a","runType":"backfill","status":"Running","totalCount":100}]
 	EvaluationRuns []*ListEvaluationRunsResponseBodyEvaluationRuns `json:"evaluationRuns,omitempty" xml:"evaluationRuns,omitempty" type:"Repeated"`
-	// The number of entries per page used in this request.
+	// The maximum number of results per page used in this request.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListEvaluationRunsResponseBody struct {
 	//
 	// 3FE4CD1E-FF41-56BE-B590-7A021D9C1524
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of runs that match the filter conditions.
+	// The total number of runs that meet the conditions.
 	//
 	// example:
 	//
@@ -121,25 +121,25 @@ func (s *ListEvaluationRunsResponseBody) Validate() error {
 }
 
 type ListEvaluationRunsResponseBodyEvaluationRuns struct {
-	// The creation time, in seconds-level UNIX timestamp.
+	// The creation time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The end time of the data window for this run, in seconds-level UNIX timestamp.
+	// The end time of the data window for this run. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782902400
 	DataEndTime *int64 `json:"dataEndTime,omitempty" xml:"dataEndTime,omitempty"`
-	// The start time of the data window for this run, in seconds-level UNIX timestamp.
+	// The start time of the data window for this run. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	DataStartTime *int64 `json:"dataStartTime,omitempty" xml:"dataStartTime,omitempty"`
-	// The number of failed entries.
+	// The number of failed evaluations.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type ListEvaluationRunsResponseBodyEvaluationRuns struct {
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The number of successful entries.
+	// The number of successful evaluations.
 	//
 	// example:
 	//
@@ -181,13 +181,13 @@ type ListEvaluationRunsResponseBodyEvaluationRuns struct {
 	//
 	// eval-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The total number of evaluation entries.
+	// The total number of evaluations.
 	//
 	// example:
 	//
 	// 100
 	TotalCount *int32 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
-	// The update time, in seconds-level UNIX timestamp.
+	// The update time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

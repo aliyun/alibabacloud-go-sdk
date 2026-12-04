@@ -18,7 +18,7 @@ type iCreateEvaluatorResponseBody interface {
 }
 
 type CreateEvaluatorResponseBody struct {
-	// The name of the evaluator.
+	// The evaluator name.
 	//
 	// example:
 	//

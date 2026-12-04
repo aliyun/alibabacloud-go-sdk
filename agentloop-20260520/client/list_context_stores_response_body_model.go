@@ -22,13 +22,13 @@ type iListContextStoresResponseBody interface {
 }
 
 type ListContextStoresResponseBody struct {
-	// The maximum number of entries per page specified in the request. This value is echoed in the response.
+	// The maximum number of results per page specified in the request. This value is echoed in the response.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token for the next page. An empty string indicates that the current page is the last page.
+	// The token for the next page. An empty string indicates that the last page is reached.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type ListContextStoresResponseBodyResults struct {
 	//
 	// experience
 	ContextType *string `json:"contextType,omitempty" xml:"contextType,omitempty"`
-	// The time when the context store was created. The time is displayed in ISO 8601 UTC format.
+	// The time when the context store was created. The time is in ISO 8601 UTC format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -161,7 +161,7 @@ type ListContextStoresResponseBodyResults struct {
 	//
 	// ["order-service","payment-service"]
 	ServiceNames []*string `json:"serviceNames,omitempty" xml:"serviceNames,omitempty" type:"Repeated"`
-	// The memory data source type. Valid values: manual, trajectory, and dataset. This parameter has a value only for the memory type.
+	// The memory data source type, such as manual, trajectory, or dataset. This parameter has a value only for the memory type.
 	//
 	// example:
 	//
@@ -173,7 +173,7 @@ type ListContextStoresResponseBodyResults struct {
 	//
 	// ACTIVE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The memory storage mode. Valid values: event and upsert. This parameter has a value only for the memory type.
+	// The memory storage mode, such as event or upsert. This parameter has a value only for the memory type.
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ type ListContextStoresResponseBodyResults struct {
 	StorageMode *string `json:"storageMode,omitempty" xml:"storageMode,omitempty"`
 	// The actual storage modes of each policy. A hybrid store includes both event and upsert.
 	StorageModes []*string `json:"storageModes,omitempty" xml:"storageModes,omitempty" type:"Repeated"`
-	// The time when the context store was last updated. The time is displayed in ISO 8601 UTC format.
+	// The time when the context store was last updated. The time is in ISO 8601 UTC format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//

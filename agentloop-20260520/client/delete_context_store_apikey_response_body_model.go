@@ -14,7 +14,7 @@ type iDeleteContextStoreAPIKeyResponseBody interface {
 }
 
 type DeleteContextStoreAPIKeyResponseBody struct {
-	// The request ID used to locate the request for troubleshooting.
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//

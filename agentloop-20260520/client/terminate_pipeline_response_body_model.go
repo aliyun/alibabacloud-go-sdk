@@ -24,7 +24,7 @@ type iTerminatePipelineResponseBody interface {
 }
 
 type TerminatePipelineResponseBody struct {
-	// The name of the AgentSpace where the pipeline is located.
+	// The name of the AgentSpace.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type TerminatePipelineResponseBody struct {
 	//
 	// my-pipeline
 	PipelineName *string `json:"pipelineName,omitempty" xml:"pipelineName,omitempty"`
-	// The request ID, which is used to locate the request during troubleshooting.
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//

@@ -34,25 +34,25 @@ type iCreateEvaluationTaskRequest interface {
 }
 
 type CreateEvaluationTaskRequest struct {
-	// The task source. If not specified, the backend defaults to `default`.
+	// The source of the task. If this parameter is not specified, the backend defaults to default.
 	//
 	// example:
 	//
 	// default
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// The data source and execution configuration. When `dataType=trace`, the backend automatically populates the SLS Project and `storeName=logstore-tracing`. For trace-level Trace evaluation, set `dataScope=trace`.
+	// The data source and execution configuration. When dataType is set to trace, the backend automatically populates the SLS Project and sets storeName to logstore-tracing. For trace-level evaluation, set dataScope to trace.
 	//
 	// example:
 	//
 	// {"dataScope":"trace"}
 	Config map[string]*string `json:"config,omitempty" xml:"config,omitempty"`
-	// The evaluation data filter conditions. Supports a JSON object or JSON string. Common fields include `query`, `provided`, `maxRecords`, and `samplingRate`.
+	// The filter conditions for evaluation data. JSON objects or JSON strings are supported. Common fields include query, provided, maxRecords, and samplingRate.
 	//
 	// example:
 	//
 	// {"query":"serviceName=\"checkout-service\"","maxRecords":10,"samplingRate":100}
 	DataFilter *string `json:"dataFilter,omitempty" xml:"dataFilter,omitempty"`
-	// The data source type of the evaluation object. Use `trace` for trace-based evaluation.
+	// The data source type of the evaluation object. Set the value to trace for trace evaluation.
 	//
 	// example:
 	//
@@ -62,35 +62,35 @@ type CreateEvaluationTaskRequest struct {
 	//
 	// example:
 	//
-	// Evaluate the task completion of online Agent traces
+	// Evaluate the task completion rate of the online agent trace
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The list of evaluator configurations. This parameter cannot be empty. Within the same task, `evaluatorRef` takes precedence. Otherwise, `name` is used as the unique identifier.
+	// The list of evaluator configurations. This parameter cannot be empty. Within the same task, evaluatorRef takes precedence. Otherwise, name is used as the unique identifier.
 	//
 	// example:
 	//
 	// [{"evaluatorRef":"Builtin.agent_task_completion","resultName":"agent_task_completion","resultType":"score","variableMapping":{"input":"trace.input","output":"trace.output","agent_trajectory":"trace.agent_trajectory"}}]
 	Evaluators []*Evaluator `json:"evaluators,omitempty" xml:"evaluators,omitempty" type:"Repeated"`
-	// The task execution strategies. Supports a JSON object or JSON string. `backfill` is used for historical data backfill. `continuous` is used for continuous evaluation of new data.
+	// The execution strategies for the task. JSON objects or JSON strings are supported. Set the value to backfill for historical data backfill, or continuous for continuous evaluation of new data.
 	RunStrategies *RunStrategies `json:"runStrategies,omitempty" xml:"runStrategies,omitempty"`
-	// The task tag key-value pairs. No tags need to be specified by default. Specify tags only when you need to associate or filter tasks by business tags.
+	// The key-value pairs of task tags. This parameter is not required by default. Specify this parameter only when you need to associate or filter tasks by business tags.
 	//
 	// example:
 	//
 	// {"env":"prod","serviceId":"checkout-service","planId":"plan-20260703"}
 	Tags map[string]*string `json:"tags,omitempty" xml:"tags,omitempty"`
-	// The evaluation task mode. `batch` creates a persistent evaluation task.
+	// The mode of the evaluation task. A value of batch creates a persistent evaluation task.
 	//
 	// example:
 	//
 	// batch
 	TaskMode *string `json:"taskMode,omitempty" xml:"taskMode,omitempty"`
-	// The task name. The name must be unique among non-deleted tasks under the same user and AgentSpace. The name can be up to 256 characters in length.
+	// The name of the task. The name must be unique among all undeleted tasks within the same AgentSpace for the same user. The name can be up to 256 characters in length.
 	//
 	// example:
 	//
 	// trace_task_completion_eval
 	TaskName *string `json:"taskName,omitempty" xml:"taskName,omitempty"`
-	// The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency comparison.
+	// The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type CreateEvaluationTaskResponseBody struct {
 	//
 	// 3FE4CD1E-FF41-56BE-B590-7A021D9C1524
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The evaluation task status. After creation, the status is typically `Pending`. After asynchronous orchestration, the status may change to `Running` or `Scheduling`.
+	// The status of the evaluation task. After creation, the status is usually Pending. After asynchronous orchestration, the status may change to Running or Scheduling.
 	//
 	// example:
 	//
 	// Pending
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The evaluation task ID.
+	// The ID of the evaluation task.
 	//
 	// example:
 	//

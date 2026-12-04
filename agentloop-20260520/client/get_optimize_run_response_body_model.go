@@ -94,13 +94,13 @@ type GetOptimizeRunResponseBody struct {
 	//
 	// 3
 	MaxAttempts *int32 `json:"maxAttempts,omitempty" xml:"maxAttempts,omitempty"`
-	// The ID of the execution instance.
+	// The execution instance ID.
 	//
 	// example:
 	//
 	// or-20260812-0001
 	OptimizeRunId *string `json:"optimizeRunId,omitempty" xml:"optimizeRunId,omitempty"`
-	// The name of the optimization task.
+	// The optimization task name.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type GetOptimizeRunResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The initial start time.
+	// The first start time.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetOptimizeRunResponseBody struct {
 	//
 	// Succeeded
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The number of analysis trajectories.
+	// The number of analyzed trajectories.
 	//
 	// example:
 	//
@@ -144,13 +144,13 @@ type GetOptimizeRunResponseBody struct {
 	//
 	// EfficiencyAnalysis
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The end time of the analysis window, in UNIX seconds.
+	// The end time of the analysis window in UNIX seconds.
 	//
 	// example:
 	//
 	// 1786432690000
 	WindowEndTime *int64 `json:"windowEndTime,omitempty" xml:"windowEndTime,omitempty"`
-	// The start time of the analysis window, in UNIX seconds.
+	// The start time of the analysis window in UNIX seconds.
 	//
 	// example:
 	//

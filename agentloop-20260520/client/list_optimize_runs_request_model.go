@@ -22,7 +22,7 @@ type iListOptimizeRunsRequest interface {
 }
 
 type ListOptimizeRunsRequest struct {
-	// The maximum number of results to return. Default value: 20. Maximum value: 100.
+	// The maximum number of entries to return. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListOptimizeRunsRequest struct {
 	//
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The status used to filter the results.
+	// The status used to filter results.
 	//
 	// example:
 	//

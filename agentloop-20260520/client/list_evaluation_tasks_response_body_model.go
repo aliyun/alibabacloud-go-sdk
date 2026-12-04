@@ -34,7 +34,7 @@ type ListEvaluationTasksResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token for the next page. An empty value indicates that there is no next page.
+	// The pagination token for the next page. An empty value indicates that there are no more pages.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListEvaluationTasksResponseBody struct {
 	//
 	// 3FE4CD1E-FF41-56BE-B590-7A021D9C1524
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of records. The backend queries the total count only on the first page, so this field may be empty on subsequent pages.
+	// The total number of records. The backend queries the total count only on the first page, so it may be empty on subsequent pages.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type ListEvaluationTasksResponseBodyEvaluationTasks struct {
 	//
 	// {"storeName":"logstore-tracing","dataScope":"trace"}
 	Config map[string]*string `json:"config,omitempty" xml:"config,omitempty"`
-	// The creation time, represented as a UNIX timestamp in seconds.
+	// The creation time, in seconds as a UNIX timestamp.
 	//
 	// example:
 	//
@@ -187,7 +187,7 @@ type ListEvaluationTasksResponseBodyEvaluationTasks struct {
 	//
 	// trace_task_completion_eval
 	TaskName *string `json:"taskName,omitempty" xml:"taskName,omitempty"`
-	// The last update time, represented as a UNIX timestamp in seconds.
+	// The last update time, in seconds as a UNIX timestamp.
 	//
 	// example:
 	//

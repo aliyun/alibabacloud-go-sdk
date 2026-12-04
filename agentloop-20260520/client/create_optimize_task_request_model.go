@@ -22,7 +22,7 @@ type iCreateOptimizeTaskRequest interface {
 }
 
 type CreateOptimizeTaskRequest struct {
-	// The type-specific configurations. Optional prompts for ExperienceMining and SkillOptimize only support inline Markdown. The main text is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
+	// The type-specific configurations. For ExperienceMining and SkillOptimize, optional prompts only support inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
 	//
 	// example:
 	//
@@ -34,13 +34,13 @@ type CreateOptimizeTaskRequest struct {
 	//
 	// efficiency-analysis
 	OptimizeTaskName *string `json:"optimizeTaskName,omitempty" xml:"optimizeTaskName,omitempty"`
-	// The status of the task. Valid values: Enabled, Disabled.
+	// The status of the task. Valid values: Enabled and Disabled.
 	//
 	// example:
 	//
 	// Enabled
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining. The memory base uses the current ContextStore and the original Worker, and is not integrated with Mining.
+	// The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining. The memory store uses the current ContextStore and original Worker, and is not integrated with Mining.
 	//
 	// example:
 	//

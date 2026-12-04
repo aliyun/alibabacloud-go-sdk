@@ -28,7 +28,7 @@ type iCreateEvaluatorSkillRequest interface {
 }
 
 type CreateEvaluatorSkillRequest struct {
-	// The name of the AgentSpace.
+	// The AgentSpace name.
 	//
 	// This parameter is required.
 	//
@@ -36,17 +36,17 @@ type CreateEvaluatorSkillRequest struct {
 	//
 	// prod-agentspace
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// The description of the skill.
+	// The skill description.
 	//
 	// example:
 	//
-	// Read trace context to assist evaluation
+	// Reads trace context to assist evaluation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the skill.
 	//
 	// example:
 	//
-	// Read Trace Context
+	// Trace Context Loader
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// Specifies whether to enable the skill.
 	//
@@ -54,7 +54,7 @@ type CreateEvaluatorSkillRequest struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.
+	// The target evaluator version for creating the skill. If omitted, the latestVersion of the evaluator is used.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type CreateEvaluatorSkillRequest struct {
 	//
 	// [{"name":"SKILL.md","content":"# Trace Context Loader","remark":"Main skill description"}]
 	Files []*CreateEvaluatorSkillRequestFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The name of the skill.
+	// The skill name.
 	//
 	// This parameter is required.
 	//
@@ -178,7 +178,7 @@ func (s *CreateEvaluatorSkillRequest) Validate() error {
 }
 
 type CreateEvaluatorSkillRequestFiles struct {
-	// The content of the skill file.
+	// The skill file content.
 	//
 	// This parameter is required.
 	//
@@ -186,7 +186,7 @@ type CreateEvaluatorSkillRequestFiles struct {
 	//
 	// # Trace Context Loader
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The name of the skill file.
+	// The skill file name.
 	//
 	// This parameter is required.
 	//
@@ -194,7 +194,7 @@ type CreateEvaluatorSkillRequestFiles struct {
 	//
 	// SKILL.md
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The remark of the file.
+	// The file remark.
 	//
 	// example:
 	//

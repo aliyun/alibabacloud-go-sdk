@@ -22,19 +22,19 @@ type iListContextStoresRequest interface {
 }
 
 type ListContextStoresRequest struct {
-	// The name of the context store used to filter results. Exact match is supported. If you do not specify this parameter, no filtering is applied.
+	// The name of the context store to filter by. Exact match is supported. If this parameter is not specified, no filtering is applied.
 	//
 	// example:
 	//
 	// my-context-store
 	ContextStoreName *string `json:"contextStoreName,omitempty" xml:"contextStoreName,omitempty"`
-	// The type of the context store used to filter results, such as experience or memory. If you do not specify this parameter, no filtering is applied.
+	// The type of the context store to filter by, such as experience or memory. If this parameter is not specified, no filtering is applied.
 	//
 	// example:
 	//
 	// experience
 	ContextType *string `json:"contextType,omitempty" xml:"contextType,omitempty"`
-	// The maximum number of context stores to return in the current request. Default value: 20. Maximum value: 100.
+	// The maximum number of context stores to return in this request. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListContextStoresRequest struct {
 	//
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The memory data source type used to filter results. Valid values: manual, trajectory, and dataset. If you do not specify this parameter, no filtering is applied.
+	// The memory data source type to filter by, such as manual, trajectory, or dataset. If this parameter is not specified, no filtering is applied.
 	//
 	// example:
 	//

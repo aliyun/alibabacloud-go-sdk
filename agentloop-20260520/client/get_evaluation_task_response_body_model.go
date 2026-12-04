@@ -60,19 +60,19 @@ type GetEvaluationTaskResponseBody struct {
 	//
 	// default
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// The data source and execution configurations. Tasks with `dataType=trace` typically include the `project`, `storeName`, and `dataScope` fields populated by the backend.
+	// The data source and execution configurations. Tasks with dataType=trace typically include the project, storeName, and dataScope fields populated by the backend.
 	//
 	// example:
 	//
 	// {"project":"agentspace-project","storeName":"logstore-tracing","dataScope":"trace"}
 	Config map[string]*string `json:"config,omitempty" xml:"config,omitempty"`
-	// The creation time, represented as a UNIX timestamp in seconds.
+	// The creation time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1782816000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The filter conditions for evaluation data. The backend returns this value as a JSON string.
+	// The filter conditions for the evaluation data. The backend returns this value as a JSON string.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type GetEvaluationTaskResponseBody struct {
 	//
 	// [{"evaluatorRef":"Builtin.agent_task_completion","resultName":"agent_task_completion","resultType":"score","variableMapping":{"input":"trace.input","output":"trace.output","agent_trajectory":"trace.agent_trajectory"}}]
 	Evaluators []*Evaluator `json:"evaluators,omitempty" xml:"evaluators,omitempty" type:"Repeated"`
-	// The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is not enabled.
+	// The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is disabled.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetEvaluationTaskResponseBody struct {
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The key-value pairs of task tags. This field is empty when no tags are set.
+	// The key-value pairs of the task tags. This field is empty if no tags are set.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type GetEvaluationTaskResponseBody struct {
 	//
 	// trace_task_completion_eval
 	TaskName *string `json:"taskName,omitempty" xml:"taskName,omitempty"`
-	// The last update time, represented as a UNIX timestamp in seconds.
+	// The last update time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

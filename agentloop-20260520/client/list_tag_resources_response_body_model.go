@@ -18,7 +18,7 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The pagination token. If no next page exists, this value is empty.
+	// The pagination token. An empty value indicates that no next page is available.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ListTagResourcesResponseBody struct {
 	//
 	// EB27D183-8F6C-5C5A-A6A3-E0508AF54F78
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The list of tag information.
+	// The list of tag resources.
 	//
 	// example:
 	//
@@ -115,7 +115,7 @@ type ListTagResourcesResponseBodyTagResources struct {
 	//
 	// key1
 	TagKey *string `json:"tagKey,omitempty" xml:"tagKey,omitempty"`
-	// The tag value. If this parameter is omitted, the system matches resources that have the specified key. An empty string exactly matches an empty value. Null values are not allowed.
+	// The tag value.
 	//
 	// example:
 	//

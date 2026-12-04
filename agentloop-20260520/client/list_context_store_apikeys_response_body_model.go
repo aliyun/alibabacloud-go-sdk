@@ -28,7 +28,7 @@ type ListContextStoreAPIKeysResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token for the next page. An empty string indicates that the current page is the last page.
+	// The token for the next page. An empty string indicates that the last page is reached.
 	//
 	// example:
 	//

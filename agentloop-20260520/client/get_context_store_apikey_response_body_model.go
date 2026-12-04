@@ -26,7 +26,7 @@ type iGetContextStoreAPIKeyResponseBody interface {
 }
 
 type GetContextStoreAPIKeyResponseBody struct {
-	// The name of the associated AgentSpace.
+	// The name of the AgentSpace to which the API key belongs.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetContextStoreAPIKeyResponseBody struct {
 	//
 	// sk-abcd****
 	ApiKey *string `json:"apiKey,omitempty" xml:"apiKey,omitempty"`
-	// The name of the associated context store.
+	// The name of the context store to which the API key belongs.
 	//
 	// example:
 	//
@@ -58,13 +58,13 @@ type GetContextStoreAPIKeyResponseBody struct {
 	//
 	// my-api-key
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The region ID of the API key.
+	// The ID of the region where the API key resides.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The request ID, which is used to locate the request during troubleshooting.
+	// The request ID used to locate the request during troubleshooting.
 	//
 	// example:
 	//

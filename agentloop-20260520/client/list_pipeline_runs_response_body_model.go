@@ -22,7 +22,7 @@ type iListPipelineRunsResponseBody interface {
 }
 
 type ListPipelineRunsResponseBody struct {
-	// The maximum number of entries per page specified in the request. This is an echoed value.
+	// The maximum number of entries per page specified in the request.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListPipelineRunsResponseBody struct {
 	//
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The request ID, which is used to locate the request during troubleshooting.
+	// The request ID, which can be used to locate the request when you troubleshoot issues.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListPipelineRunsResponseBody) Validate() error {
 }
 
 type ListPipelineRunsResponseBodyRuns struct {
-	// The name of the AgentSpace where the run is located.
+	// The name of the AgentSpace to which the run belongs.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// ExpressionEvaluationError
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.
+	// The error message.
 	//
 	// example:
 	//
@@ -149,7 +149,7 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// 2026-01-01T00:00:10.000Z
 	FinishTime *string `json:"finishTime,omitempty" xml:"finishTime,omitempty"`
-	// The start time of the data window in UNIX seconds.
+	// The start time of the data window. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -189,9 +189,7 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// 2026-01-01T00:00:01.000Z
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).
-	//
-	// For OSS import row-level billing, `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped) are used. Package-level failures are billed separately. `work_failed` can be `0` only when there are package-level failures.
+	// The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens). For OSS import, row-level billing uses `work_total` (billed), `work_success` (successful), `work_failed` (failed), and `work_skipped` (skipped). Package-level failures are billed separately. The value of `work_failed` can be `0` only when package-level failures occur.
 	//
 	// example:
 	//
@@ -209,7 +207,7 @@ type ListPipelineRunsResponseBodyRuns struct {
 	//
 	// 1
 	TaskVersion *int32 `json:"taskVersion,omitempty" xml:"taskVersion,omitempty"`
-	// The end time of the data window in UNIX seconds.
+	// The end time of the data window. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

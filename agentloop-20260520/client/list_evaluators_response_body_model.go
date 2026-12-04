@@ -127,7 +127,7 @@ type ListEvaluatorsResponseBodyEvaluators struct {
 	//
 	// ["__en"]
 	Annotations []*string `json:"annotations,omitempty" xml:"annotations,omitempty" type:"Repeated"`
-	// The creation time, as a UNIX timestamp in seconds.
+	// The creation time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -137,13 +137,13 @@ type ListEvaluatorsResponseBodyEvaluators struct {
 	//
 	// example:
 	//
-	// Determines whether the agent completes the user task
+	// Determines whether the agent has completed the user task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
 	// example:
 	//
-	// Pipeline task completion rate
+	// Workflow task completion rate
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The latest version number.
 	//
@@ -169,7 +169,7 @@ type ListEvaluatorsResponseBodyEvaluators struct {
 	//
 	// {"agentEvaluatorMode":"raw_prompt"}
 	Properties map[string]interface{} `json:"properties,omitempty" xml:"properties,omitempty"`
-	// Specifies whether the evaluator has a default version available for selection in new evaluation tasks or experiment plans.
+	// Specifies whether the evaluator has a default version that can be selected for new evaluation tasks or experiment plans.
 	//
 	// example:
 	//
@@ -187,7 +187,7 @@ type ListEvaluatorsResponseBodyEvaluators struct {
 	//
 	// AGENT
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The update time, as a UNIX timestamp in seconds.
+	// The update time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

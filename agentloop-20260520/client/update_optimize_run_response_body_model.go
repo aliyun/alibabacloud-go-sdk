@@ -16,13 +16,13 @@ type iUpdateOptimizeRunResponseBody interface {
 }
 
 type UpdateOptimizeRunResponseBody struct {
-	// The ID of the execution instance.
+	// The ID of the run instance.
 	//
 	// example:
 	//
 	// or-20260812-0001
 	OptimizeRunId *string `json:"optimizeRunId,omitempty" xml:"optimizeRunId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
