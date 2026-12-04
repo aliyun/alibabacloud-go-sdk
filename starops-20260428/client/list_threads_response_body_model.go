@@ -34,15 +34,15 @@ type ListThreadsResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxxxxxxx
+	// OPqV5N0bjgAuAaDs5yTUQ9XcQ0YC8o1Nj6An4XifSiTaGL2vv-GzKgQ74QQilG_q
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
 	// CD8BA7D6-995D-578D-9941-xxxx
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The session ID.
+	// The thread ID.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListThreadsResponseBody struct {
 	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
 	// The sessions.
 	Threads []*ListThreadsResponseBodyThreads `json:"threads,omitempty" xml:"threads,omitempty" type:"Repeated"`
-	// The total number of sessions.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ func (s *ListThreadsResponseBody) Validate() error {
 type ListThreadsResponseBodyThreads struct {
 	// The properties.
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
-	// The creation time in RFC 3339 format, including the time zone offset.
+	// The creation time. The time follows the RFC 3339 standard and includes the time zone offset.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type ListThreadsResponseBodyThreads struct {
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The session ID.
+	// The thread ID.
 	//
 	// example:
 	//
@@ -166,13 +166,13 @@ type ListThreadsResponseBodyThreads struct {
 	//
 	// test
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The update time in RFC 3339 format, including the time zone offset.
+	// The update time. The time follows the RFC 3339 standard and includes the time zone offset.
 	//
 	// example:
 	//
 	// 2025-12-19T15:19:55.040403272+08:00
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The session properties.
+	// The session variables.
 	Variables *ListThreadsResponseBodyThreadsVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
 	// The version number.
 	//
@@ -281,7 +281,7 @@ func (s *ListThreadsResponseBodyThreads) Validate() error {
 }
 
 type ListThreadsResponseBodyThreadsVariables struct {
-	// SLS project。
+	// The SLS project.
 	//
 	// example:
 	//

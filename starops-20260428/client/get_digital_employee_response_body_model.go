@@ -56,7 +56,7 @@ type GetDigitalEmployeeResponseBody struct {
 	//
 	// default
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// The creation time in RFC 3339 format. The time zone is UTC.
+	// The creation time in RFC 3339 format and the UTC time zone.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -64,7 +64,7 @@ type GetDigitalEmployeeResponseBody struct {
 	//
 	// 2025-03-11T08:21:58Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The default rules of the digital employee.
+	// The default rule of the digital employee.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type GetDigitalEmployeeResponseBody struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The region ID of the resource.
+	// The resource property field that represents the region ID.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetDigitalEmployeeResponseBody struct {
 	//
 	// {"allowFqdns":["api.example.com"],"allowCidrs":["1.2.3.0/24","8.8.8.8"],"enableAcl":false}
 	SandboxNetworkPolicy *GetDigitalEmployeeResponseBodySandboxNetworkPolicy `json:"sandboxNetworkPolicy,omitempty" xml:"sandboxNetworkPolicy,omitempty" type:"Struct"`
-	// The status of the digital employee. Valid values: 0 (normal) and 1 (disabled).
+	// The status of the digital employee. Valid values: 0: Normal. 1: Disabled.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type GetDigitalEmployeeResponseBody struct {
 	//
 	// {"aliyun":{"enable":true,"statements":[{"decision":"user_ack","product":"Sls","apiVersion":"2020-12-30","actions":["log:GetProject","log:CreateDashboard"]}]}}
 	ToolPolicy *GetDigitalEmployeeResponseBodyToolPolicy `json:"toolPolicy,omitempty" xml:"toolPolicy,omitempty" type:"Struct"`
-	// The update time in RFC 3339 format. The time zone is UTC.
+	// The update time in RFC 3339 format and the UTC time zone.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -522,7 +522,7 @@ func (s *GetDigitalEmployeeResponseBodySandboxNetworkPolicy) Validate() error {
 }
 
 type GetDigitalEmployeeResponseBodyToolPolicy struct {
-	// The security policy configuration for Alibaba Cloud CLI tool invocation.
+	// The security policy configuration for Aliyun CLI tool invocation.
 	//
 	// example:
 	//
@@ -599,7 +599,7 @@ type GetDigitalEmployeeResponseBodyToolPolicyAliyun struct {
 	//
 	// ["log:Get*","log:List*"]
 	AutoPassPolicy []*string `json:"autoPassPolicy,omitempty" xml:"autoPassPolicy,omitempty" type:"Repeated"`
-	// The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are explicitly denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback.
+	// The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are actively denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback mechanism.
 	//
 	// example:
 	//
@@ -613,7 +613,7 @@ type GetDigitalEmployeeResponseBodyToolPolicyAliyun struct {
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
 	// Deprecated
 	//
-	// The list of policy statements for Alibaba Cloud CLI tools.
+	// The list of Aliyun CLI tool policy statements.
 	//
 	// example:
 	//

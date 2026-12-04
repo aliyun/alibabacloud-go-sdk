@@ -18,7 +18,7 @@ type iListArtifactsRequest interface {
 }
 
 type ListArtifactsRequest struct {
-	// The artifact path from which to list artifacts. If this parameter is not specified, artifacts are listed from the root directory.
+	// The artifact path.
 	//
 	// This parameter is required.
 	//
@@ -26,17 +26,17 @@ type ListArtifactsRequest struct {
 	//
 	// missions/mission-xxx/artifacts/2026-05/05-01/
 	ArtifactPath *string `json:"artifactPath,omitempty" xml:"artifactPath,omitempty"`
-	// The maximum number of results to return. If more results are available, the response includes a `nextToken` to retrieve the next page.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token used to retrieve the next page of results. You can obtain this token from the `nextToken` parameter of a previous response.
+	// The pagination token. Omit this parameter for the first query. To query the next page in the same directory, pass the `nextToken` value returned in the previous response as is.
 	//
 	// example:
 	//
-	// xxx
+	// agents/1234567890123456/test/home/starops/missions/mission-xxx/artifacts/2026-05/05-01/xxxx.md
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 }
 

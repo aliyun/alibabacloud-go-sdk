@@ -24,7 +24,7 @@ type iListDigitalEmployeesResponseBody interface {
 type ListDigitalEmployeesResponseBody struct {
 	// The list of digital employees.
 	DigitalEmployees []*ListDigitalEmployeesResponseBodyDigitalEmployees `json:"digitalEmployees,omitempty" xml:"digitalEmployees,omitempty" type:"Repeated"`
-	// The maximum number of results returned.
+	// The maximum number of returned results.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListDigitalEmployeesResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// OPqV5N0bjgAu****
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The request ID.
 	//
@@ -129,7 +129,7 @@ type ListDigitalEmployeesResponseBodyDigitalEmployees struct {
 	//
 	// default
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// The creation time in RFC 3339 format. The time zone is UTC.
+	// The creation time, in RFC 3339 format. The time zone is UTC.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -169,7 +169,7 @@ type ListDigitalEmployeesResponseBodyDigitalEmployees struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ type ListDigitalEmployeesResponseBodyDigitalEmployees struct {
 	//
 	// acs:ram::12345678912:role/testrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// The status of the digital employee. Valid values: 0: Normal. 1: Disabled.
+	// The status of the digital employee.
 	//
 	// example:
 	//
@@ -189,7 +189,7 @@ type ListDigitalEmployeesResponseBodyDigitalEmployees struct {
 	Status *int32 `json:"status,omitempty" xml:"status,omitempty"`
 	// The tags.
 	Tags []*Tag `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The update time in RFC 3339 format. The time zone is UTC.
+	// The update time, in RFC 3339 format. The time zone is UTC.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
 	//
@@ -404,7 +404,7 @@ type ListDigitalEmployeesResponseBodyDigitalEmployeesKnowledgesBailian struct {
 	//
 	// test
 	Attributes *string `json:"attributes,omitempty" xml:"attributes,omitempty"`
-	// The Model Studio index ID.
+	// The ID of the Model Studio index.
 	//
 	// example:
 	//
@@ -416,7 +416,7 @@ type ListDigitalEmployeesResponseBodyDigitalEmployeesKnowledgesBailian struct {
 	//
 	// cn-beijing
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The Model Studio workspace ID.
+	// The ID of the Model Studio workspace.
 	//
 	// example:
 	//

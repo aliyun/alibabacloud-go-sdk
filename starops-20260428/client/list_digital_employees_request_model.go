@@ -46,7 +46,7 @@ type ListDigitalEmployeesRequest struct {
 	//
 	// custom
 	EmployeeType *string `json:"employeeType,omitempty" xml:"employeeType,omitempty"`
-	// The number of entries to return per page. Default value: 20. Maximum value: 100.
+	// The number of entries per page. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type ListDigitalEmployeesRequest struct {
 	//
 	// example:
 	//
-	// xxxxxx
+	// OPqV5N0bjgAu****
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

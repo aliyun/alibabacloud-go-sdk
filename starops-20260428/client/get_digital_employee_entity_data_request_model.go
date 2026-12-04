@@ -32,7 +32,7 @@ type GetDigitalEmployeeEntityDataRequest struct {
 	//
 	// example:
 	//
-	// .entity with(type=\\"deployment\\", domain=\\"k8s\\") | limit 100
+	// .entity with(type=\"deployment\", domain=\"k8s\") | limit 100
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
 	// The UNIX timestamp, in seconds. The value must be greater than the value of from.
 	//

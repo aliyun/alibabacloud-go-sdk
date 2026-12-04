@@ -14,7 +14,7 @@ type iGetArtifactRequest interface {
 }
 
 type GetArtifactRequest struct {
-	// The path to the artifact.
+	// The artifact path.
 	//
 	// This parameter is required.
 	//

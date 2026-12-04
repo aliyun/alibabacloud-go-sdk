@@ -390,6 +390,140 @@ func (client *Client) CreateMcpServiceWithContext(ctx context.Context, name *str
 
 // Summary:
 //
+// Creates an environment agent.
+//
+// Description:
+//
+// Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+//
+// @param request - CreateSatelliteRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSatelliteResponse
+func (client *Client) CreateSatelliteWithContext(ctx context.Context, name *string, request *CreateSatelliteRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSatelliteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.SatelliteName) {
+		body["satelliteName"] = request.SatelliteName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSatellite"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSatelliteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an environment agent extension.
+//
+// Description:
+//
+// Creates an extension configuration, such as a private HTTP MCP server, and a tool execution policy under a specified environment agent.
+//
+// @param request - CreateSatelliteExtensionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSatelliteExtensionResponse
+func (client *Client) CreateSatelliteExtensionWithContext(ctx context.Context, name *string, satelliteId *string, request *CreateSatelliteExtensionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSatelliteExtensionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DefaultToolMode) {
+		body["defaultToolMode"] = request.DefaultToolMode
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		body["enabled"] = request.Enabled
+	}
+
+	if !dara.IsNil(request.ExtensionName) {
+		body["extensionName"] = request.ExtensionName
+	}
+
+	if !dara.IsNil(request.Mcp) {
+		body["mcp"] = request.Mcp
+	}
+
+	if !dara.IsNil(request.ToolPolicies) {
+		body["toolPolicies"] = request.ToolPolicies
+	}
+
+	if !dara.IsNil(request.Type) {
+		body["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSatelliteExtension"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/extensions"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSatelliteExtensionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a thread.
 //
 // Description:
@@ -672,6 +806,96 @@ func (client *Client) DeleteMcpServiceWithContext(ctx context.Context, name *str
 
 // Summary:
 //
+// Deletes an environment agent.
+//
+// Description:
+//
+// Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+//
+// @param request - DeleteSatelliteRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSatelliteResponse
+func (client *Client) DeleteSatelliteWithContext(ctx context.Context, name *string, satelliteId *string, request *DeleteSatelliteRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteSatelliteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteSatellite"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteSatelliteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an environment agent extension.
+//
+// Description:
+//
+// Deletes the extension configuration and tool policies under a specified environment agent.
+//
+// @param request - DeleteSatelliteExtensionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSatelliteExtensionResponse
+func (client *Client) DeleteSatelliteExtensionWithContext(ctx context.Context, name *string, satelliteId *string, extensionName *string, request *DeleteSatelliteExtensionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteSatelliteExtensionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteSatelliteExtension"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/extension/" + dara.PercentEncode(dara.StringValue(extensionName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteSatelliteExtensionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // This operation deletes a thread.
 //
 // Description:
@@ -762,6 +986,61 @@ func (client *Client) FetchRemoteMcpToolsWithContext(ctx context.Context, reques
 		BodyType:    dara.String("json"),
 	}
 	_result = &FetchRemoteMcpToolsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+//
+// Description:
+//
+// Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+//
+// @param request - FetchSatelliteExtensionToolsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return FetchSatelliteExtensionToolsResponse
+func (client *Client) FetchSatelliteExtensionToolsWithContext(ctx context.Context, name *string, satelliteId *string, request *FetchSatelliteExtensionToolsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *FetchSatelliteExtensionToolsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Mcp) {
+		body["mcp"] = request.Mcp
+	}
+
+	if !dara.IsNil(request.Type) {
+		body["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("FetchSatelliteExtensionTools"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/extensionTools"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &FetchSatelliteExtensionToolsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1132,6 +1411,96 @@ func (client *Client) GetMcpServiceWithContext(ctx context.Context, name *string
 
 // Summary:
 //
+// Queries the details of a specified environment agent.
+//
+// Description:
+//
+// Queries the configuration information and binding token of an environment agent under a specified digital worker.
+//
+// @param request - GetSatelliteRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSatelliteResponse
+func (client *Client) GetSatelliteWithContext(ctx context.Context, name *string, satelliteId *string, request *GetSatelliteRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSatelliteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSatellite"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSatelliteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a Satellite extension.
+//
+// Description:
+//
+// Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+//
+// @param request - GetSatelliteExtensionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSatelliteExtensionResponse
+func (client *Client) GetSatelliteExtensionWithContext(ctx context.Context, name *string, satelliteId *string, extensionName *string, request *GetSatelliteExtensionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSatelliteExtensionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSatelliteExtension"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/extension/" + dara.PercentEncode(dara.StringValue(extensionName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSatelliteExtensionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a session.
 //
 // Description:
@@ -1232,11 +1601,11 @@ func (client *Client) GetThreadDataWithContext(ctx context.Context, name *string
 
 // Summary:
 //
-// Lists artifacts.
+// Lists the artifacts.
 //
 // Description:
 //
-// Lists the artifacts for a specified digital employee.
+// Lists the artifacts.
 //
 // @param request - ListArtifactsRequest
 //
@@ -1535,6 +1904,161 @@ func (client *Client) ListMcpServicesWithContext(ctx context.Context, name *stri
 
 // Summary:
 //
+// Lists all extensions under the environment agent.
+//
+// Description:
+//
+// Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.
+//
+// @param request - ListSatelliteExtensionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSatelliteExtensionsResponse
+func (client *Client) ListSatelliteExtensionsWithContext(ctx context.Context, name *string, satelliteId *string, request *ListSatelliteExtensionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSatelliteExtensionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSatelliteExtensions"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/extensions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSatelliteExtensionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the machines bound to an environment agent.
+//
+// Description:
+//
+// Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+//
+// @param request - ListSatelliteMachinesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSatelliteMachinesResponse
+func (client *Client) ListSatelliteMachinesWithContext(ctx context.Context, name *string, satelliteId *string, request *ListSatelliteMachinesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSatelliteMachinesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSatelliteMachines"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/machines"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSatelliteMachinesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the environment agents of a digital worker.
+//
+// Description:
+//
+// Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+//
+// @param request - ListSatellitesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSatellitesResponse
+func (client *Client) ListSatellitesWithContext(ctx context.Context, name *string, request *ListSatellitesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSatellitesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSatellites"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSatellitesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Lists sessions.
 //
 // Description:
@@ -1602,6 +2126,96 @@ func (client *Client) ListThreadsWithContext(ctx context.Context, name *string, 
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListThreadsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Triggers a recheck of the environment agent extension.
+//
+// Description:
+//
+// Notifies the machine to immediately reconnect to the specified environment agent extension, refresh the tool catalog, and report the latest status.
+//
+// @param request - RecheckSatelliteExtensionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RecheckSatelliteExtensionResponse
+func (client *Client) RecheckSatelliteExtensionWithContext(ctx context.Context, name *string, satelliteId *string, extensionName *string, request *RecheckSatelliteExtensionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RecheckSatelliteExtensionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RecheckSatelliteExtension"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/extension/" + dara.PercentEncode(dara.StringValue(extensionName)) + "/recheck"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RecheckSatelliteExtensionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Dissociates a machine from an environment proxy.
+//
+// Description:
+//
+// Dissociates the specified machine from the environment proxy.
+//
+// @param request - UnbindSatelliteMachineRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UnbindSatelliteMachineResponse
+func (client *Client) UnbindSatelliteMachineWithContext(ctx context.Context, name *string, satelliteId *string, machineId *string, request *UnbindSatelliteMachineRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UnbindSatelliteMachineResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UnbindSatelliteMachine"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/machine/" + dara.PercentEncode(dara.StringValue(machineId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UnbindSatelliteMachineResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1866,6 +2480,140 @@ func (client *Client) UpdateMcpServiceWithContext(ctx context.Context, name *str
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateMcpServiceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the name and description of an environment agent.
+//
+// Description:
+//
+// Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+//
+// @param request - UpdateSatelliteRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateSatelliteResponse
+func (client *Client) UpdateSatelliteWithContext(ctx context.Context, name *string, satelliteId *string, request *UpdateSatelliteRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateSatelliteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.SatelliteName) {
+		body["satelliteName"] = request.SatelliteName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateSatellite"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateSatelliteResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Fully updates the configuration of an environment agent extension.
+//
+// Description:
+//
+// Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+//
+// @param request - UpdateSatelliteExtensionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateSatelliteExtensionResponse
+func (client *Client) UpdateSatelliteExtensionWithContext(ctx context.Context, name *string, satelliteId *string, extensionName *string, request *UpdateSatelliteExtensionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateSatelliteExtensionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DefaultToolMode) {
+		body["defaultToolMode"] = request.DefaultToolMode
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		body["enabled"] = request.Enabled
+	}
+
+	if !dara.IsNil(request.ExtensionName) {
+		body["extensionName"] = request.ExtensionName
+	}
+
+	if !dara.IsNil(request.Mcp) {
+		body["mcp"] = request.Mcp
+	}
+
+	if !dara.IsNil(request.ToolPolicies) {
+		body["toolPolicies"] = request.ToolPolicies
+	}
+
+	if !dara.IsNil(request.Type) {
+		body["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateSatelliteExtension"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/satellites/" + dara.PercentEncode(dara.StringValue(satelliteId)) + "/extension/" + dara.PercentEncode(dara.StringValue(extensionName))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateSatelliteExtensionResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

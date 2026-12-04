@@ -24,9 +24,9 @@ type iListThreadsShrinkRequest interface {
 }
 
 type ListThreadsShrinkRequest struct {
-	// The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.
+	// The filter conditions for the query. If you do not specify this parameter, all threads under the instance are queried.
 	FilterShrink *string `json:"filter,omitempty" xml:"filter,omitempty"`
-	// Specifies whether to include threads created by mission.
+	// Specifies whether to include threads created by missions.
 	IncludeMission *bool `json:"includeMission,omitempty" xml:"includeMission,omitempty"`
 	// The maximum number of results to return. Maximum value: 200.
 	//
@@ -38,7 +38,7 @@ type ListThreadsShrinkRequest struct {
 	//
 	// example:
 	//
-	// xxxxxx
+	// OPqV5N0bjgAu****
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The session status.
 	//
@@ -46,7 +46,7 @@ type ListThreadsShrinkRequest struct {
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The session ID.
+	// The thread ID.
 	//
 	// example:
 	//
