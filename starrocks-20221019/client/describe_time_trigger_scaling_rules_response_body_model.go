@@ -23,10 +23,12 @@ type iDescribeTimeTriggerScalingRulesResponseBody interface {
 	GetRequestId() *string
 	SetSuccess(v bool) *DescribeTimeTriggerScalingRulesResponseBody
 	GetSuccess() *bool
+	SetPreviewWindows(v []*DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) *DescribeTimeTriggerScalingRulesResponseBody
+	GetPreviewWindows() []*DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows
 }
 
 type DescribeTimeTriggerScalingRulesResponseBody struct {
-	// The details of the access denial.
+	// The details of the permission check failure.
 	//
 	// example:
 	//
@@ -46,7 +48,7 @@ type DescribeTimeTriggerScalingRulesResponseBody struct {
 	//
 	// Invalid params: [instance not exists].
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The HTTP status code of the request.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -58,12 +60,14 @@ type DescribeTimeTriggerScalingRulesResponseBody struct {
 	//
 	// 32A44F0D-BFF6-5664-999A-218BBDE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// false
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The list of preview windows returned in chronological order.
+	PreviewWindows []*DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows `json:"previewWindows,omitempty" xml:"previewWindows,omitempty" type:"Repeated"`
 }
 
 func (s DescribeTimeTriggerScalingRulesResponseBody) String() string {
@@ -102,6 +106,10 @@ func (s *DescribeTimeTriggerScalingRulesResponseBody) GetSuccess() *bool {
 	return s.Success
 }
 
+func (s *DescribeTimeTriggerScalingRulesResponseBody) GetPreviewWindows() []*DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows {
+	return s.PreviewWindows
+}
+
 func (s *DescribeTimeTriggerScalingRulesResponseBody) SetAccessDeniedDetail(v string) *DescribeTimeTriggerScalingRulesResponseBody {
 	s.AccessDeniedDetail = &v
 	return s
@@ -137,9 +145,23 @@ func (s *DescribeTimeTriggerScalingRulesResponseBody) SetSuccess(v bool) *Descri
 	return s
 }
 
+func (s *DescribeTimeTriggerScalingRulesResponseBody) SetPreviewWindows(v []*DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) *DescribeTimeTriggerScalingRulesResponseBody {
+	s.PreviewWindows = v
+	return s
+}
+
 func (s *DescribeTimeTriggerScalingRulesResponseBody) Validate() error {
 	if s.Data != nil {
 		for _, item := range s.Data {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.PreviewWindows != nil {
+		for _, item := range s.PreviewWindows {
 			if item != nil {
 				if err := item.Validate(); err != nil {
 					return err
@@ -167,7 +189,7 @@ type DescribeTimeTriggerScalingRulesResponseBodyData struct {
 	//
 	// r-d1775b776110****
 	ScalingRuleId *string `json:"ScalingRuleId,omitempty" xml:"ScalingRuleId,omitempty"`
-	// The name of the Auto Scaling policy.
+	// The elastic scaling policy name.
 	//
 	// example:
 	//
@@ -185,6 +207,38 @@ type DescribeTimeTriggerScalingRulesResponseBodyData struct {
 	//
 	// INACTIVE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The end time of the current scale-out window in UTC.
+	//
+	// example:
+	//
+	// 2026-12-03T09:10:00Z
+	CurrentWindowEnd *string `json:"currentWindowEnd,omitempty" xml:"currentWindowEnd,omitempty"`
+	// The start time of the current scale-out window in UTC.
+	//
+	// example:
+	//
+	// 2026-12-03T09:00:00Z
+	CurrentWindowStart *string `json:"currentWindowStart,omitempty" xml:"currentWindowStart,omitempty"`
+	// The end time of the next scale-out window in UTC.
+	//
+	// example:
+	//
+	// 2026-12-03T10:10:00Z
+	NextWindowEnd *string `json:"nextWindowEnd,omitempty" xml:"nextWindowEnd,omitempty"`
+	// The start time of the next scale-out window in UTC.
+	//
+	// example:
+	//
+	// 2026-12-03T10:00:00Z
+	NextWindowStart *string `json:"nextWindowStart,omitempty" xml:"nextWindowStart,omitempty"`
+	// The scheduling configuration of the scheduled rule.
+	Schedule *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule `json:"schedule,omitempty" xml:"schedule,omitempty" type:"Struct"`
+	// The protocol version of the scheduled scaling rule.
+	//
+	// example:
+	//
+	// 4
+	SchemaVersion *int32 `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
 }
 
 func (s DescribeTimeTriggerScalingRulesResponseBodyData) String() string {
@@ -219,6 +273,30 @@ func (s *DescribeTimeTriggerScalingRulesResponseBodyData) GetStatus() *string {
 	return s.Status
 }
 
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) GetCurrentWindowEnd() *string {
+	return s.CurrentWindowEnd
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) GetCurrentWindowStart() *string {
+	return s.CurrentWindowStart
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) GetNextWindowEnd() *string {
+	return s.NextWindowEnd
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) GetNextWindowStart() *string {
+	return s.NextWindowStart
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) GetSchedule() *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule {
+	return s.Schedule
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) GetSchemaVersion() *int32 {
+	return s.SchemaVersion
+}
+
 func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetNodeNumber(v string) *DescribeTimeTriggerScalingRulesResponseBodyData {
 	s.NodeNumber = &v
 	return s
@@ -249,6 +327,36 @@ func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetStatus(v string) *D
 	return s
 }
 
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetCurrentWindowEnd(v string) *DescribeTimeTriggerScalingRulesResponseBodyData {
+	s.CurrentWindowEnd = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetCurrentWindowStart(v string) *DescribeTimeTriggerScalingRulesResponseBodyData {
+	s.CurrentWindowStart = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetNextWindowEnd(v string) *DescribeTimeTriggerScalingRulesResponseBodyData {
+	s.NextWindowEnd = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetNextWindowStart(v string) *DescribeTimeTriggerScalingRulesResponseBodyData {
+	s.NextWindowStart = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetSchedule(v *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) *DescribeTimeTriggerScalingRulesResponseBodyData {
+	s.Schedule = v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyData) SetSchemaVersion(v int32) *DescribeTimeTriggerScalingRulesResponseBodyData {
+	s.SchemaVersion = &v
+	return s
+}
+
 func (s *DescribeTimeTriggerScalingRulesResponseBodyData) Validate() error {
 	if s.ScalingInRule != nil {
 		if err := s.ScalingInRule.Validate(); err != nil {
@@ -257,6 +365,11 @@ func (s *DescribeTimeTriggerScalingRulesResponseBodyData) Validate() error {
 	}
 	if s.ScalingOutRule != nil {
 		if err := s.ScalingOutRule.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Schedule != nil {
+		if err := s.Schedule.Validate(); err != nil {
 			return err
 		}
 	}
@@ -288,37 +401,37 @@ type DescribeTimeTriggerScalingRulesResponseBodyDataScalingInRule struct {
 	//
 	// 3
 	Month *int32 `json:"Month,omitempty" xml:"Month,omitempty"`
-	// The trigger interval. Its meaning depends on the RecurrenceType value:
+	// The trigger interval. The semantics vary based on the RecurrenceType:
 	//
-	// - DAILY: The interval in days.
+	// - DAILY: the execution interval in days
 	//
-	// - WEEKLY: The interval in weeks.
+	// - WEEKLY: the execution interval in weeks
 	//
-	// - MONTHLY: The interval in months.
+	// - MONTHLY: the execution interval in months
 	//
 	// example:
 	//
-	// WEEKLY
+	// 1
 	RecurrenceInterval *int32 `json:"RecurrenceInterval,omitempty" xml:"RecurrenceInterval,omitempty"`
 	// The trigger method. Valid values:
 	//
-	// - ONCE: One-time
+	// - ONCE: one-time
 	//
-	// - DAILY: Daily
+	// - DAILY: daily
 	//
-	// - WEEKLY: Weekly
+	// - WEEKLY: weekly
 	//
-	// - MONTHLY: Monthly
+	// - MONTHLY: monthly
 	//
 	// example:
 	//
 	// ONCE
 	RecurrenceType *string `json:"RecurrenceType,omitempty" xml:"RecurrenceType,omitempty"`
-	// The trigger values. Their meaning depends on the RecurrenceType value:
+	// The trigger values. The semantics vary based on the RecurrenceType:
 	//
-	// -WEEKLY: The days of the week for execution.
+	// - WEEKLY: the days of the week on which the rule is executed
 	//
-	// -MONTHLY: The days of the month for execution.
+	// - MONTHLY: the days of the month on which the rule is executed
 	RecurrenceValues []*string `json:"RecurrenceValues,omitempty" xml:"RecurrenceValues,omitempty" type:"Repeated"`
 	// The second of the execution time.
 	//
@@ -452,13 +565,13 @@ type DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule struct {
 	//
 	// 12
 	Month *int32 `json:"Month,omitempty" xml:"Month,omitempty"`
-	// The trigger interval. Its meaning depends on the RecurrenceType value:
+	// The trigger interval. The semantics vary based on the RecurrenceType:
 	//
-	// - DAILY: The interval in days.
+	// - DAILY: the execution interval in days
 	//
-	// - WEEKLY: The interval in weeks.
+	// - WEEKLY: the execution interval in weeks
 	//
-	// - MONTHLY: The interval in months.
+	// - MONTHLY: the execution interval in months
 	//
 	// example:
 	//
@@ -466,23 +579,23 @@ type DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule struct {
 	RecurrenceInterval *int32 `json:"RecurrenceInterval,omitempty" xml:"RecurrenceInterval,omitempty"`
 	// The trigger method. Valid values:
 	//
-	// - ONCE: One-time
+	// - ONCE: one-time
 	//
-	// - DAILY: Daily
+	// - DAILY: daily
 	//
-	// - WEEKLY: Weekly
+	// - WEEKLY: weekly
 	//
-	// - MONTHLY: Monthly
+	// - MONTHLY: monthly
 	//
 	// example:
 	//
 	// ONCE
 	RecurrenceType *string `json:"RecurrenceType,omitempty" xml:"RecurrenceType,omitempty"`
-	// The trigger values. Their meaning depends on the RecurrenceType value:
+	// The trigger values. The semantics vary based on the RecurrenceType:
 	//
-	// -WEEKLY: The days of the week for execution.
+	// - WEEKLY: the days of the week on which the rule is executed
 	//
-	// -MONTHLY: The days of the month for execution.
+	// - MONTHLY: the days of the month on which the rule is executed
 	RecurrenceValues []*string `json:"RecurrenceValues,omitempty" xml:"RecurrenceValues,omitempty" type:"Repeated"`
 	// The second of the execution time.
 	//
@@ -588,5 +701,310 @@ func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule) SetYear(
 }
 
 func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScalingOutRule) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeTimeTriggerScalingRulesResponseBodyDataSchedule struct {
+	// The duration of the scale-out window.
+	Duration *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration `json:"duration,omitempty" xml:"duration,omitempty" type:"Struct"`
+	// The execution frequency of the scheduled rule.
+	//
+	// example:
+	//
+	// ONCE
+	Frequency *string `json:"frequency,omitempty" xml:"frequency,omitempty"`
+	// The start condition of the schedule.
+	Start *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart `json:"start,omitempty" xml:"start,omitempty" type:"Struct"`
+	// The IANA time zone used for scheduling.
+	//
+	// example:
+	//
+	// Asia/Shanghai
+	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) GetDuration() *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration {
+	return s.Duration
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) GetFrequency() *string {
+	return s.Frequency
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) GetStart() *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	return s.Start
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) GetTimeZone() *string {
+	return s.TimeZone
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) SetDuration(v *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule {
+	s.Duration = v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) SetFrequency(v string) *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule {
+	s.Frequency = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) SetStart(v *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule {
+	s.Start = v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) SetTimeZone(v string) *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule {
+	s.TimeZone = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataSchedule) Validate() error {
+	if s.Duration != nil {
+		if err := s.Duration.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Start != nil {
+		if err := s.Start.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration struct {
+	// The unit of the duration.
+	//
+	// example:
+	//
+	// MINUTE
+	Unit *string `json:"unit,omitempty" xml:"unit,omitempty"`
+	// The value of the duration.
+	//
+	// example:
+	//
+	// 10
+	Value *int64 `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) GetUnit() *string {
+	return s.Unit
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) GetValue() *int64 {
+	return s.Value
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) SetUnit(v string) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration {
+	s.Unit = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) SetValue(v int64) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration {
+	s.Value = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleDuration) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart struct {
+	// The local date for one-time execution.
+	//
+	// example:
+	//
+	// 2026-12-03
+	Date *string `json:"date,omitempty" xml:"date,omitempty"`
+	// The day of the month for monthly execution.
+	//
+	// example:
+	//
+	// 15
+	DayOfMonth *int32 `json:"dayOfMonth,omitempty" xml:"dayOfMonth,omitempty"`
+	// The list of days of the month for monthly execution.
+	DaysOfMonth []*int32 `json:"daysOfMonth,omitempty" xml:"daysOfMonth,omitempty" type:"Repeated"`
+	// The day counted backwards from the end of the month, where 1 indicates the last day.
+	//
+	// example:
+	//
+	// 1
+	FromMonthEnd *int32 `json:"fromMonthEnd,omitempty" xml:"fromMonthEnd,omitempty"`
+	// The list of days counted backwards from the end of the month.
+	FromMonthEnds []*int32 `json:"fromMonthEnds,omitempty" xml:"fromMonthEnds,omitempty" type:"Repeated"`
+	// The UTC offset corresponding to the local time.
+	//
+	// example:
+	//
+	// +08:00
+	Offset *string `json:"offset,omitempty" xml:"offset,omitempty"`
+	// The local start time in the HH:mm format.
+	//
+	// example:
+	//
+	// 17:00
+	Time *string `json:"time,omitempty" xml:"time,omitempty"`
+	// The day of the week for weekly execution, where 1 indicates Monday.
+	//
+	// example:
+	//
+	// 1
+	Weekday *int32 `json:"weekday,omitempty" xml:"weekday,omitempty"`
+	// The list of days of the week for weekly execution.
+	Weekdays []*int32 `json:"weekdays,omitempty" xml:"weekdays,omitempty" type:"Repeated"`
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetDate() *string {
+	return s.Date
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetDayOfMonth() *int32 {
+	return s.DayOfMonth
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetDaysOfMonth() []*int32 {
+	return s.DaysOfMonth
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetFromMonthEnd() *int32 {
+	return s.FromMonthEnd
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetFromMonthEnds() []*int32 {
+	return s.FromMonthEnds
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetOffset() *string {
+	return s.Offset
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetTime() *string {
+	return s.Time
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetWeekday() *int32 {
+	return s.Weekday
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) GetWeekdays() []*int32 {
+	return s.Weekdays
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetDate(v string) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.Date = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetDayOfMonth(v int32) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.DayOfMonth = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetDaysOfMonth(v []*int32) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.DaysOfMonth = v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetFromMonthEnd(v int32) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.FromMonthEnd = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetFromMonthEnds(v []*int32) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.FromMonthEnds = v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetOffset(v string) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.Offset = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetTime(v string) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.Time = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetWeekday(v int32) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.Weekday = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) SetWeekdays(v []*int32) *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart {
+	s.Weekdays = v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyDataScheduleStart) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows struct {
+	// The end time of the preview window in UTC.
+	//
+	// example:
+	//
+	// 2026-12-03T09:10:00Z
+	End *string `json:"end,omitempty" xml:"end,omitempty"`
+	// The start time of the preview window in UTC.
+	//
+	// example:
+	//
+	// 2026-12-03T09:00:00Z
+	Start *string `json:"start,omitempty" xml:"start,omitempty"`
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) GetEnd() *string {
+	return s.End
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) GetStart() *string {
+	return s.Start
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) SetEnd(v string) *DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows {
+	s.End = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) SetStart(v string) *DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows {
+	s.Start = &v
+	return s
+}
+
+func (s *DescribeTimeTriggerScalingRulesResponseBodyPreviewWindows) Validate() error {
 	return dara.Validate(s)
 }

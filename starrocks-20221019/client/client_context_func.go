@@ -833,17 +833,17 @@ func (client *Client) DeleteInnerIpWhitelistGroupWithContext(ctx context.Context
 
 // Summary:
 //
-// Deletes an elastic scaling rule.
+// Deletes a scaling rule.
 //
 // Description:
 //
-// Make sure that you fully understand the billing methods and <props="china">[billable items](https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items)<props="intl">[billable items](https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P) of EMR Serverless StarRocks before you call this operation.
+// Before you call this operation, make sure that you fully understand the billing methods and <props="china">[billable items](https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items)<props="intl">[billable items](https://www.alibabacloud.com/help/en/emr/emr-serverless-starrocks/product-overview/billable-items?spm=a2c63.p38356.help-menu-28066.d_0_1_0.3aaf4b0b69jN1P) of EMR Serverless StarRocks.
 //
 // Take note of the following items when you call this operation:
 //
 // - Only Standard Standard instances support modifying the number of CUs in a compute group. Starter Standard instances do not support this feature.
 //
-// - Only instances with a Standard (standard) compute group specification type support increasing the number of disks.
+// - Only instances whose compute group specification type is Standard (standard) support adding disks.
 //
 // - The instance must be in the Running state.
 //
@@ -851,7 +851,7 @@ func (client *Client) DeleteInnerIpWhitelistGroupWithContext(ctx context.Context
 //
 // - Pay-as-you-go: You are billed based on the new number of CUs.
 //
-// - Subscription: Within the billing cycle, the additional fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).
+// - Subscription: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).
 //
 // @param request - DeleteScalingRuleRequest
 //
@@ -882,6 +882,10 @@ func (client *Client) DeleteScalingRuleWithContext(ctx context.Context, request 
 
 	if !dara.IsNil(request.TriggerType) {
 		query["TriggerType"] = request.TriggerType
+	}
+
+	if !dara.IsNil(request.SchemaVersion) {
+		query["schemaVersion"] = request.SchemaVersion
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1766,7 +1770,7 @@ func (client *Client) DescribeSystemTimezoneWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the details of time-triggered scaling rules.
+// Retrieves the information about time-triggered scaling rules.
 //
 // @param request - DescribeTimeTriggerScalingRulesRequest
 //
@@ -1785,6 +1789,18 @@ func (client *Client) DescribeTimeTriggerScalingRulesWithContext(ctx context.Con
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.NodeGroupId) {
 		query["NodeGroupId"] = request.NodeGroupId
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.PreviewRule) {
+		query["previewRule"] = request.PreviewRule
+	}
+
+	if !dara.IsNil(request.SchemaVersion) {
+		query["schemaVersion"] = request.SchemaVersion
 	}
 
 	req := &openapiutil.OpenApiRequest{

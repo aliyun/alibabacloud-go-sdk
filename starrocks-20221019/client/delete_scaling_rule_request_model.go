@@ -17,10 +17,12 @@ type iDeleteScalingRuleRequest interface {
 	GetScalingRuleId() *string
 	SetTriggerType(v string) *DeleteScalingRuleRequest
 	GetTriggerType() *string
+	SetSchemaVersion(v int32) *DeleteScalingRuleRequest
+	GetSchemaVersion() *int32
 }
 
 type DeleteScalingRuleRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -34,7 +36,7 @@ type DeleteScalingRuleRequest struct {
 	//
 	// ng-3d5ce6454354****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The ID of the scaling rule that you want to delete.
+	// The ID of the scaling rule to be deleted.
 	//
 	// This parameter is required.
 	//
@@ -50,6 +52,12 @@ type DeleteScalingRuleRequest struct {
 	//
 	// TIME_TRIGGER
 	TriggerType *string `json:"TriggerType,omitempty" xml:"TriggerType,omitempty"`
+	// The protocol version of the scheduled scaling rule.
+	//
+	// example:
+	//
+	// 4
+	SchemaVersion *int32 `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
 }
 
 func (s DeleteScalingRuleRequest) String() string {
@@ -76,6 +84,10 @@ func (s *DeleteScalingRuleRequest) GetTriggerType() *string {
 	return s.TriggerType
 }
 
+func (s *DeleteScalingRuleRequest) GetSchemaVersion() *int32 {
+	return s.SchemaVersion
+}
+
 func (s *DeleteScalingRuleRequest) SetInstanceId(v string) *DeleteScalingRuleRequest {
 	s.InstanceId = &v
 	return s
@@ -93,6 +105,11 @@ func (s *DeleteScalingRuleRequest) SetScalingRuleId(v string) *DeleteScalingRule
 
 func (s *DeleteScalingRuleRequest) SetTriggerType(v string) *DeleteScalingRuleRequest {
 	s.TriggerType = &v
+	return s
+}
+
+func (s *DeleteScalingRuleRequest) SetSchemaVersion(v int32) *DeleteScalingRuleRequest {
+	s.SchemaVersion = &v
 	return s
 }
 

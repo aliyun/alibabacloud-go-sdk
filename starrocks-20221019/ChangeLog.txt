@@ -1,3 +1,6 @@
+2026-12-04 Version: v1.6.8
+- Generated golang 2022-10-19 for starrocks.
+
 2026-12-03 Version: v1.6.7
 - Generated golang 2022-10-19 for starrocks.
 
