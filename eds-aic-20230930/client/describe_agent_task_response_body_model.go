@@ -154,6 +154,10 @@ type DescribeAgentTaskResponseBodyTasks struct {
 	// acp-anzzuho371azi44xr
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The reason for the task status.
+	//
+	// example:
+	//
+	// 任务已完成。
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The time when the task was created, in ISO 8601 format.
 	//

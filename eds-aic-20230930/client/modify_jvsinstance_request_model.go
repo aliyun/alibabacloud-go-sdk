@@ -15,6 +15,8 @@ type iModifyJVSInstanceRequest interface {
 	GetApplyToAll() *bool
 	SetCreditConfig(v []*ModifyJVSInstanceRequestCreditConfig) *ModifyJVSInstanceRequest
 	GetCreditConfig() []*ModifyJVSInstanceRequestCreditConfig
+	SetDisplayConfig(v *ModifyJVSInstanceRequestDisplayConfig) *ModifyJVSInstanceRequest
+	GetDisplayConfig() *ModifyJVSInstanceRequestDisplayConfig
 	SetImageId(v string) *ModifyJVSInstanceRequest
 	GetImageId() *string
 	SetInstanceIds(v []*string) *ModifyJVSInstanceRequest
@@ -36,8 +38,10 @@ type ModifyJVSInstanceRequest struct {
 	//
 	// true
 	ApplyToAll *bool `json:"ApplyToAll,omitempty" xml:"ApplyToAll,omitempty"`
-	// The credit limit configuration. Subsequent configurations overwrite previous ones.
+	// The Credit limit configuration. If you submit the configuration multiple times, the subsequent configurations overwrite the previous ones.
 	CreditConfig []*ModifyJVSInstanceRequestCreditConfig `json:"CreditConfig,omitempty" xml:"CreditConfig,omitempty" type:"Repeated"`
+	// The custom display configuration. This parameter is optional. If you do not specify this parameter, the display configuration remains unchanged. If you specify this parameter, it must contain at least one valid sub-field. Empty objects or null values are not accepted. Unspecified sub-fields retain their saved values for the node. ResolutionWidth and ResolutionHeight must be specified together. If you specify only one of them, the InvalidDisplayConfig error is returned. Valid values for Dpi range from 120 to 600. Dpi is supported only by matrix (CPS) nodes. If the target node contains an instance group (VM), specifying Dpi returns the InvalidDpi error for the entire batch. The effective time varies by node type. Modifications to an instance group (VM) take effect immediately. Modifications to a matrix (CPS) take effect after the next container creation, such as a restart or reset. This operation does not automatically restart the node.
+	DisplayConfig *ModifyJVSInstanceRequestDisplayConfig `json:"DisplayConfig,omitempty" xml:"DisplayConfig,omitempty" type:"Struct"`
 	// The image ID.
 	//
 	// example:
@@ -74,6 +78,10 @@ func (s *ModifyJVSInstanceRequest) GetCreditConfig() []*ModifyJVSInstanceRequest
 	return s.CreditConfig
 }
 
+func (s *ModifyJVSInstanceRequest) GetDisplayConfig() *ModifyJVSInstanceRequestDisplayConfig {
+	return s.DisplayConfig
+}
+
 func (s *ModifyJVSInstanceRequest) GetImageId() *string {
 	return s.ImageId
 }
@@ -98,6 +106,11 @@ func (s *ModifyJVSInstanceRequest) SetApplyToAll(v bool) *ModifyJVSInstanceReque
 
 func (s *ModifyJVSInstanceRequest) SetCreditConfig(v []*ModifyJVSInstanceRequestCreditConfig) *ModifyJVSInstanceRequest {
 	s.CreditConfig = v
+	return s
+}
+
+func (s *ModifyJVSInstanceRequest) SetDisplayConfig(v *ModifyJVSInstanceRequestDisplayConfig) *ModifyJVSInstanceRequest {
+	s.DisplayConfig = v
 	return s
 }
 
@@ -126,6 +139,11 @@ func (s *ModifyJVSInstanceRequest) Validate() error {
 			}
 		}
 	}
+	if s.DisplayConfig != nil {
+		if err := s.DisplayConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -136,7 +154,7 @@ type ModifyJVSInstanceRequestCreditConfig struct {
 	//
 	// 10
 	CreditLimit *int64 `json:"CreditLimit,omitempty" xml:"CreditLimit,omitempty"`
-	// The time dimension for the current credit.
+	// The dimension of the current credit.
 	//
 	// example:
 	//
@@ -171,5 +189,65 @@ func (s *ModifyJVSInstanceRequestCreditConfig) SetLimitPeriod(v string) *ModifyJ
 }
 
 func (s *ModifyJVSInstanceRequestCreditConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type ModifyJVSInstanceRequestDisplayConfig struct {
+	// The display density in DPI. Valid values: 120 to 600. The value must be an integer. This parameter is supported only by the matrix (CPS) form. The instance group (VM) form does not support display density. If you specify this parameter for an instance group, InvalidDpi is returned for the entire batch. The display density for the instance group form is derived from the resolution. If you do not specify this parameter, the saved value of the node is retained.
+	//
+	// example:
+	//
+	// 480
+	Dpi *int32 `json:"Dpi,omitempty" xml:"Dpi,omitempty"`
+	// The resolution height in pixels. The value must be an even number. The valid values vary by instance form: 300 to 3000 for an instance group (VM), and 480 to 2640 for a matrix (CPS). This parameter must be specified together with ResolutionWidth. If you do not specify this parameter, the saved height of the node is retained. The width and height are validated separately, and there are no restrictions on the aspect ratio or the size relationship between width and height.
+	//
+	// example:
+	//
+	// 1920
+	ResolutionHeight *int32 `json:"ResolutionHeight,omitempty" xml:"ResolutionHeight,omitempty"`
+	// The resolution width in pixels. The value must be an even number. The valid values vary by instance form: 300 to 3000 for an instance group (VM), and 480 to 2640 for a matrix (CPS). This parameter must be specified together with ResolutionHeight. If you do not specify this parameter, the saved width of the node is retained. If the value exceeds the valid range for the corresponding form, InvalidResolution is returned. The valid range for the matrix form is determined by the server configuration.
+	//
+	// example:
+	//
+	// 1080
+	ResolutionWidth *int32 `json:"ResolutionWidth,omitempty" xml:"ResolutionWidth,omitempty"`
+}
+
+func (s ModifyJVSInstanceRequestDisplayConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModifyJVSInstanceRequestDisplayConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ModifyJVSInstanceRequestDisplayConfig) GetDpi() *int32 {
+	return s.Dpi
+}
+
+func (s *ModifyJVSInstanceRequestDisplayConfig) GetResolutionHeight() *int32 {
+	return s.ResolutionHeight
+}
+
+func (s *ModifyJVSInstanceRequestDisplayConfig) GetResolutionWidth() *int32 {
+	return s.ResolutionWidth
+}
+
+func (s *ModifyJVSInstanceRequestDisplayConfig) SetDpi(v int32) *ModifyJVSInstanceRequestDisplayConfig {
+	s.Dpi = &v
+	return s
+}
+
+func (s *ModifyJVSInstanceRequestDisplayConfig) SetResolutionHeight(v int32) *ModifyJVSInstanceRequestDisplayConfig {
+	s.ResolutionHeight = &v
+	return s
+}
+
+func (s *ModifyJVSInstanceRequestDisplayConfig) SetResolutionWidth(v int32) *ModifyJVSInstanceRequestDisplayConfig {
+	s.ResolutionWidth = &v
+	return s
+}
+
+func (s *ModifyJVSInstanceRequestDisplayConfig) Validate() error {
 	return dara.Validate(s)
 }

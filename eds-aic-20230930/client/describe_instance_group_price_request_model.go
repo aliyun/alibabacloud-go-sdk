@@ -42,11 +42,11 @@ type DescribeInstanceGroupPriceRequest struct {
 	//
 	// 1
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// The ID of the bandwidth plan.
+	// The network bandwidth.
 	//
 	// example:
 	//
-	// np-shdbbkdubb****
+	// 5
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The region ID.
 	//
@@ -62,7 +62,7 @@ type DescribeInstanceGroupPriceRequest struct {
 	//
 	// imgc-0aae4rgm5umzo****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The instance group specifications.
+	// The instance group specification.
 	//
 	// This parameter is required.
 	//
@@ -100,7 +100,7 @@ type DescribeInstanceGroupPriceRequest struct {
 	//
 	// Month
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The ID of the promotion.
+	// The promotion ID.
 	//
 	// example:
 	//

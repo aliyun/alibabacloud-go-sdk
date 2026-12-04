@@ -84,13 +84,13 @@ func (s *DescribeInstanceGroupPriceResponseBody) Validate() error {
 }
 
 type DescribeInstanceGroupPriceResponseBodyPrice struct {
-	// The currency unit.
+	// The currency.
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The discounted price.
+	// The discount price.
 	//
 	// example:
 	//
@@ -179,17 +179,17 @@ func (s *DescribeInstanceGroupPriceResponseBodyPrice) Validate() error {
 }
 
 type DescribeInstanceGroupPriceResponseBodyPricePromotions struct {
-	// The coupon code.
+	// The option code.
 	//
 	// example:
 	//
 	// code
 	OptionCode *string `json:"OptionCode,omitempty" xml:"OptionCode,omitempty"`
-	// The coupon description.
+	// The promotion description.
 	//
 	// example:
 	//
-	// Regular promotion
+	// Daily promotion
 	PromotionDesc *string `json:"PromotionDesc,omitempty" xml:"PromotionDesc,omitempty"`
 	// The promotion ID.
 	//
@@ -197,13 +197,13 @@ type DescribeInstanceGroupPriceResponseBodyPricePromotions struct {
 	//
 	// 86744342****
 	PromotionId *string `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
-	// The coupon name.
+	// The promotion name.
 	//
 	// example:
 	//
-	// Regular promotion
+	// Daily promotion
 	PromotionName *string `json:"PromotionName,omitempty" xml:"PromotionName,omitempty"`
-	// Indicates whether the promotion is selected.
+	// Specifies whether the promotion is selected.
 	//
 	// example:
 	//
@@ -273,7 +273,7 @@ type DescribeInstanceGroupPriceResponseBodyRules struct {
 	//
 	// example:
 	//
-	// Regular promotion
+	// Daily promotion
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The rule ID.
 	//

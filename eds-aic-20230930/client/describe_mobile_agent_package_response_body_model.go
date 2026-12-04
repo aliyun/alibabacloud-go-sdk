@@ -147,7 +147,7 @@ type DescribeMobileAgentPackageResponseBodyPackageList struct {
 	//
 	// example:
 	//
-	// Flagship Edition (Custom)
+	// Ultimate Edition (Custom)
 	PackageSpecName *string `json:"PackageSpecName,omitempty" xml:"PackageSpecName,omitempty"`
 	// The package status.
 	//
@@ -169,7 +169,7 @@ type DescribeMobileAgentPackageResponseBodyPackageList struct {
 	PeriodStartTime *string `json:"PeriodStartTime,omitempty" xml:"PeriodStartTime,omitempty"`
 	// The tags.
 	Tags []*DescribeMobileAgentPackageResponseBodyPackageListTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The number of credits used.
+	// The number of used credits.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type CheckResourceStockRequest struct {
 	//
 	// acp.basic.small
 	AcpSpecId *string `json:"AcpSpecId,omitempty" xml:"AcpSpecId,omitempty"`
-	// The number of cloud phone instances.
+	// The number of Cloud Phone instances.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type CheckResourceStockRequest struct {
 	//
 	// false
 	GpuAcceleration *bool `json:"GpuAcceleration,omitempty" xml:"GpuAcceleration,omitempty"`
-	// The zone of the resource.
+	// The zone to which the resource belongs.
 	//
 	// example:
 	//

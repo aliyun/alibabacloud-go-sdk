@@ -34,7 +34,7 @@ type CreateScreenshotRequest struct {
 	//
 	// 	Notice:
 	//
-	// The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http\\:// or https\\://. Allowed characters include letters, digits, underscores (_), and hyphens (-).
+	// The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http\:// or https\://. Allowed characters include letters, digits, underscores (_), and hyphens (-).
 	//
 	// example:
 	//

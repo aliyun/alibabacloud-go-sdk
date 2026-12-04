@@ -82,7 +82,7 @@ type DescribeDisplayConfigResponseBodyDisplayConfigModel struct {
 	//
 	// example:
 	//
-	// null
+	// 60
 	Fps *int32 `json:"Fps,omitempty" xml:"Fps,omitempty"`
 	// Indicates whether the resolution is locked.
 	//

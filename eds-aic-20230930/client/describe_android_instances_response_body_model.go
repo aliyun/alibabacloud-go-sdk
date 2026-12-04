@@ -162,7 +162,7 @@ type DescribeAndroidInstancesResponseBodyInstanceModel struct {
 	//
 	// cbwp_ecd
 	BandwidthPackageType *string `json:"BandwidthPackageType,omitempty" xml:"BandwidthPackageType,omitempty"`
-	// The user to whom the instance is bound.
+	// The bound user.
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type DescribeAndroidInstancesResponseBodyInstanceModel struct {
 	BizTags []*DescribeAndroidInstancesResponseBodyInstanceModelBizTags `json:"BizTags,omitempty" xml:"BizTags,omitempty" type:"Repeated"`
 	// The order source. Valid values:
 	//
-	// - CLOUDPHONE (AI cloud phone)
+	// - CLOUDPHONE: AI cloud phone
 	//
 	// example:
 	//
@@ -196,6 +196,12 @@ type DescribeAndroidInstancesResponseBodyInstanceModel struct {
 	//
 	// 4
 	Cpu *string `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
+	// The mount status of the data cloud disk. Valid values: IDLE, ATTACHING, ATTACHED, and DETACHING. If the dual-disk feature is not enabled, this parameter is empty.
+	//
+	// example:
+	//
+	// ATTACHED
+	DiskStatus *string `json:"DiskStatus,omitempty" xml:"DiskStatus,omitempty"`
 	// The disk information.
 	Disks []*DescribeAndroidInstancesResponseBodyInstanceModelDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Repeated"`
 	// The display settings.
@@ -206,7 +212,7 @@ type DescribeAndroidInstancesResponseBodyInstanceModel struct {
 	//
 	// 30
 	DownBandwidthLimit *int32 `json:"DownBandwidthLimit,omitempty" xml:"DownBandwidthLimit,omitempty"`
-	// The error cause for data backup or restoration failures of the instance.
+	// The error cause for instance data backup and restoration failures.
 	//
 	// example:
 	//
@@ -250,13 +256,13 @@ type DescribeAndroidInstancesResponseBodyInstanceModel struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The network status. Valid values:
 	//
-	// - INIT: Creating.
+	// - INIT: The network is being created.
 	//
-	// - UPDATING: Updating.
+	// - UPDATING: The network is being updated.
 	//
-	// - AVAILABLE: Available.
+	// - AVAILABLE: The network is available.
 	//
-	// - UNAVAILABLE: Unavailable.
+	// - UNAVAILABLE: The network is unavailable.
 	//
 	// example:
 	//
@@ -338,7 +344,7 @@ type DescribeAndroidInstancesResponseBodyInstanceModel struct {
 	//
 	// qos-5605u0gelk200****
 	QosRuleId *string `json:"QosRuleId,omitempty" xml:"QosRuleId,omitempty"`
-	// The progress of data backup and restoration for the instance.
+	// The progress of instance data backup and restoration.
 	//
 	// example:
 	//
@@ -400,6 +406,12 @@ type DescribeAndroidInstancesResponseBodyInstanceModel struct {
 	//
 	// 5
 	UpBandwidthLimit *int32 `json:"UpBandwidthLimit,omitempty" xml:"UpBandwidthLimit,omitempty"`
+	// The ID of the mounted data cloud disk, which is prefixed with cpd-. This parameter is empty when no data cloud disk is mounted.
+	//
+	// example:
+	//
+	// cpd-xxxxxxxx
+	UserDiskId *string `json:"UserDiskId,omitempty" xml:"UserDiskId,omitempty"`
 	// The vSwitch ID in the virtual private cloud (VPC).
 	//
 	// example:
@@ -488,6 +500,10 @@ func (s *DescribeAndroidInstancesResponseBodyInstanceModel) GetChargeType() *str
 
 func (s *DescribeAndroidInstancesResponseBodyInstanceModel) GetCpu() *string {
 	return s.Cpu
+}
+
+func (s *DescribeAndroidInstancesResponseBodyInstanceModel) GetDiskStatus() *string {
+	return s.DiskStatus
 }
 
 func (s *DescribeAndroidInstancesResponseBodyInstanceModel) GetDisks() []*DescribeAndroidInstancesResponseBodyInstanceModelDisks {
@@ -626,6 +642,10 @@ func (s *DescribeAndroidInstancesResponseBodyInstanceModel) GetUpBandwidthLimit(
 	return s.UpBandwidthLimit
 }
 
+func (s *DescribeAndroidInstancesResponseBodyInstanceModel) GetUserDiskId() *string {
+	return s.UserDiskId
+}
+
 func (s *DescribeAndroidInstancesResponseBodyInstanceModel) GetVSwitchId() *string {
 	return s.VSwitchId
 }
@@ -716,6 +736,11 @@ func (s *DescribeAndroidInstancesResponseBodyInstanceModel) SetChargeType(v stri
 
 func (s *DescribeAndroidInstancesResponseBodyInstanceModel) SetCpu(v string) *DescribeAndroidInstancesResponseBodyInstanceModel {
 	s.Cpu = &v
+	return s
+}
+
+func (s *DescribeAndroidInstancesResponseBodyInstanceModel) SetDiskStatus(v string) *DescribeAndroidInstancesResponseBodyInstanceModel {
+	s.DiskStatus = &v
 	return s
 }
 
@@ -886,6 +911,11 @@ func (s *DescribeAndroidInstancesResponseBodyInstanceModel) SetTags(v []*Describ
 
 func (s *DescribeAndroidInstancesResponseBodyInstanceModel) SetUpBandwidthLimit(v int32) *DescribeAndroidInstancesResponseBodyInstanceModel {
 	s.UpBandwidthLimit = &v
+	return s
+}
+
+func (s *DescribeAndroidInstancesResponseBodyInstanceModel) SetUserDiskId(v string) *DescribeAndroidInstancesResponseBodyInstanceModel {
+	s.UserDiskId = &v
 	return s
 }
 

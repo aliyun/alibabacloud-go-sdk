@@ -68,7 +68,7 @@ type ModifyDisplayConfigRequestDisplayConfig struct {
 	//
 	// example:
 	//
-	// null
+	// 60
 	Fps *int32 `json:"Fps,omitempty" xml:"Fps,omitempty"`
 	// Specifies whether to lock the resolution.
 	//

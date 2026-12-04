@@ -1,3 +1,6 @@
+2026-12-04 Version: v4.33.3
+- Generated golang 2023-09-30 for eds-aic.
+
 2026-11-06 Version: v4.33.2
 - Update API BackupFile: add request parameters CustomScripts.
 - Update API DescribeJVSInstance: add response parameters Body.Data.$.InstanceName.

@@ -18,7 +18,7 @@ type iCreateMobileAgentPackageResponseBody interface {
 }
 
 type CreateMobileAgentPackageResponseBody struct {
-	// The list of resource plan IDs.
+	// The list of package IDs.
 	MobileAgentPackageIds []*string `json:"MobileAgentPackageIds,omitempty" xml:"MobileAgentPackageIds,omitempty" type:"Repeated"`
 	// The order ID.
 	//

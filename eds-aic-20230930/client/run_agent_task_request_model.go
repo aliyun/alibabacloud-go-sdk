@@ -52,7 +52,7 @@ type RunAgentTaskRequest struct {
 	//
 	// {"Skills":["sk-abc","sk-def"]}
 	RunConfig *RunAgentTaskRequestRunConfig `json:"RunConfig,omitempty" xml:"RunConfig,omitempty" type:"Struct"`
-	// Specifies whether to write the task artifacts to the user\\"s OSS.
+	// Specifies whether to write the task artifacts to the user\"s OSS.
 	//
 	// example:
 	//

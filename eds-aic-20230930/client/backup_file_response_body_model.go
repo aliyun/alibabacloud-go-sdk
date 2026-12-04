@@ -32,13 +32,13 @@ type BackupFileResponseBody struct {
 	//
 	// 6C8439B9-7DBF-57F4-92AE-55A9B9D3****
 	Data []*BackupFileResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 6C8439B9-7DBF-57F4-92AE-55A9B9D3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the batch task.
+	// The batch task ID.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ func (s *BackupFileResponseBody) Validate() error {
 }
 
 type BackupFileResponseBodyData struct {
-	// The Cloud Phone instance ID.
+	// The cloud phone instance ID.
 	//
 	// example:
 	//
 	// acp-34pqe4r0kd9kn****
 	AndroidInstanceId *string `json:"AndroidInstanceId,omitempty" xml:"AndroidInstanceId,omitempty"`
-	// The ID of the backup file.
+	// The backup file ID.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type BackupFileResponseBodyData struct {
 	//
 	// MyBackup
 	BackupFileName *string `json:"BackupFileName,omitempty" xml:"BackupFileName,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//

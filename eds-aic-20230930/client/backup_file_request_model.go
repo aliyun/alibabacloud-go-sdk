@@ -39,6 +39,10 @@ type BackupFileRequest struct {
 	// The list of instance IDs.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// acp-bhiqzl82zfebta****
 	AndroidInstanceIdList []*string `json:"AndroidInstanceIdList,omitempty" xml:"AndroidInstanceIdList,omitempty" type:"Repeated"`
 	// Specifies whether to back up the entire instance.
 	//
@@ -52,12 +56,14 @@ type BackupFileRequest struct {
 	//
 	// MyBackup
 	BackupFileName *string `json:"BackupFileName,omitempty" xml:"BackupFileName,omitempty"`
-	// The upload address of the backup file.
+	// The upload path for the backup file.
 	//
-	// > If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
+	// > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
 	//
 	// This parameter is required.
 	BackupFilePath *string `json:"BackupFilePath,omitempty" xml:"BackupFilePath,omitempty"`
+	// The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.
+	//
 	// example:
 	//
 	// [{"OssBucket":"my-bucket","OssObjectKey":"script/backup.sh","OssEndpoint":"oss-cn-hangzhou-internal.aliyuncs.com","OssRegion":"cn-hangzhou"}]
@@ -68,17 +74,33 @@ type BackupFileRequest struct {
 	//
 	// This is a request to back up /data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of application package names excluded from full instance backup. Matched applications only skip APK collection, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+	// The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
+	//
+	// example:
+	//
+	// com.android.chrome
 	ExcludeAppList []*string `json:"ExcludeAppList,omitempty" xml:"ExcludeAppList,omitempty" type:"Repeated"`
 	// The list of file paths in the Android container to exclude from the backup.
+	//
+	// example:
+	//
+	// /data/exclude.txt
 	ExcludeSourceFilePathList []*string `json:"ExcludeSourceFilePathList,omitempty" xml:"ExcludeSourceFilePathList,omitempty" type:"Repeated"`
-	// The list of package names of the applications to back up.
+	// The list of application package names to back up.
+	//
+	// example:
+	//
+	// com.example.xhs
 	SourceAppList []*string `json:"SourceAppList,omitempty" xml:"SourceAppList,omitempty" type:"Repeated"`
 	// The list of file paths to back up.
-	SourceFilePathList []*string `json:"SourceFilePathList,omitempty" xml:"SourceFilePathList,omitempty" type:"Repeated"`
-	// The domain name of the backup address.
 	//
-	// > If you upload the backup file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the Cloud Phone instance and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
+	// example:
+	//
+	// /data
+	SourceFilePathList []*string `json:"SourceFilePathList,omitempty" xml:"SourceFilePathList,omitempty" type:"Repeated"`
+	// The domain name of the backup endpoint.
+	//
+	// > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
 	//
 	// example:
 	//
@@ -222,22 +244,32 @@ func (s *BackupFileRequest) Validate() error {
 }
 
 type BackupFileRequestCustomScripts struct {
+	// The name of the user OSS bucket.
+	//
 	// example:
 	//
 	// my-bucket
 	OssBucket *string `json:"OssBucket,omitempty" xml:"OssBucket,omitempty"`
+	// The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.
+	//
 	// example:
 	//
 	// oss-cn-hangzhou-internal.aliyuncs.com
 	OssEndpoint *string `json:"OssEndpoint,omitempty" xml:"OssEndpoint,omitempty"`
+	// The objectKey of the user OSS, which is the path of the script in the bucket.
+	//
 	// example:
 	//
 	// script/backup.sh
 	OssObjectKey *string `json:"OssObjectKey,omitempty" xml:"OssObjectKey,omitempty"`
+	// The region of the user OSS bucket, which must be the same as the instance region.
+	//
 	// example:
 	//
 	// cn-hangzhou
 	OssRegion *string `json:"OssRegion,omitempty" xml:"OssRegion,omitempty"`
+	// Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.
+	//
 	// example:
 	//
 	// ["acp-0n4k52uiyon472rq0"]

@@ -22,7 +22,7 @@ type UpgradeAndroidInstanceGroupResponseBody struct {
 	//
 	// example:
 	//
-	// [\\"acp-2iowaqjyw9nrd****\\", \\"acp-2iowaqjyw9nrd****\\"]
+	// [\"acp-2iowaqjyw9nrd****\", \"acp-2iowaqjyw9nrd****\"]
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
 	// The ID of the order.
 	//

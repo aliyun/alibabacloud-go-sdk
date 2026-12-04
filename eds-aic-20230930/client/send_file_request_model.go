@@ -47,6 +47,10 @@ type SendFileRequest struct {
 	// 425F351C-3F8E-5218-A520-B6311D0D****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The MD5 value of the input file.
+	//
+	// example:
+	//
+	// cf0bee3e4dcbc0250d9df62c1492****
 	FileMd5 *string `json:"FileMd5,omitempty" xml:"FileMd5,omitempty"`
 	// The upload path inside the cloud phone to which the file is uploaded.
 	//

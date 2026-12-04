@@ -24,15 +24,19 @@ type iDescribeJVSInstanceResponseBody interface {
 }
 
 type DescribeJVSInstanceResponseBody struct {
-	// The response object.
+	// The response data object.
+	//
+	// example:
+	//
+	// []
 	Data []*DescribeJVSInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of data entries returned in the current request.
+	// The maximum number of results returned in the current request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.
+	// The token that indicates the starting position for the current read operation. An empty value indicates that the read starts from the beginning.
 	//
 	// example:
 	//
@@ -136,15 +140,21 @@ func (s *DescribeJVSInstanceResponseBody) Validate() error {
 type DescribeJVSInstanceResponseBodyData struct {
 	// The AI Engine version and upgrade status.
 	AgentVersion *DescribeJVSInstanceResponseBodyDataAgentVersion `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty" type:"Struct"`
-	// The creation time. The time is in UTC and follows the ISO 8601 standard.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard.
 	//
 	// example:
 	//
 	// 2026-04-10T01:31:32Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The credit limit configuration. Subsequent quota configurations overwrite previous ones.
+	// The credit limit configuration. If multiple configurations are delivered, subsequent configurations overwrite previous ones.
 	CreditConfig []*DescribeJVSInstanceResponseBodyDataCreditConfig `json:"CreditConfig,omitempty" xml:"CreditConfig,omitempty" type:"Repeated"`
-	// The expiration time. The time is in UTC and follows the ISO 8601 standard.
+	// The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which may differ from the current running value. Historical values are returned as is. The DPI for VMs (instance groups) is not persisted to the database and is therefore empty.
+	//
+	// example:
+	//
+	// {"Dpi":480,"ResolutionHeight":1280,"ResolutionWidth":720}
+	DisplayConfig *DescribeJVSInstanceResponseBodyDataDisplayConfig `json:"DisplayConfig,omitempty" xml:"DisplayConfig,omitempty" type:"Struct"`
+	// The expiration time. The time is displayed in UTC and follows the ISO 8601 standard.
 	//
 	// example:
 	//
@@ -170,7 +180,7 @@ type DescribeJVSInstanceResponseBodyData struct {
 	//
 	// null
 	JvsPackageId *string `json:"JvsPackageId,omitempty" xml:"JvsPackageId,omitempty"`
-	// The modification time. The time is in UTC and follows the ISO 8601 standard.
+	// The modification time. The time is displayed in UTC and follows the ISO 8601 standard.
 	//
 	// example:
 	//
@@ -182,7 +192,7 @@ type DescribeJVSInstanceResponseBodyData struct {
 	//
 	// RUNNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The used credit.
+	// The used credits.
 	UsedCredit []*DescribeJVSInstanceResponseBodyDataUsedCredit `json:"UsedCredit,omitempty" xml:"UsedCredit,omitempty" type:"Repeated"`
 }
 
@@ -204,6 +214,10 @@ func (s *DescribeJVSInstanceResponseBodyData) GetCreateTime() *string {
 
 func (s *DescribeJVSInstanceResponseBodyData) GetCreditConfig() []*DescribeJVSInstanceResponseBodyDataCreditConfig {
 	return s.CreditConfig
+}
+
+func (s *DescribeJVSInstanceResponseBodyData) GetDisplayConfig() *DescribeJVSInstanceResponseBodyDataDisplayConfig {
+	return s.DisplayConfig
 }
 
 func (s *DescribeJVSInstanceResponseBodyData) GetExpireTime() *string {
@@ -250,6 +264,11 @@ func (s *DescribeJVSInstanceResponseBodyData) SetCreateTime(v string) *DescribeJ
 
 func (s *DescribeJVSInstanceResponseBodyData) SetCreditConfig(v []*DescribeJVSInstanceResponseBodyDataCreditConfig) *DescribeJVSInstanceResponseBodyData {
 	s.CreditConfig = v
+	return s
+}
+
+func (s *DescribeJVSInstanceResponseBodyData) SetDisplayConfig(v *DescribeJVSInstanceResponseBodyDataDisplayConfig) *DescribeJVSInstanceResponseBodyData {
+	s.DisplayConfig = v
 	return s
 }
 
@@ -306,6 +325,11 @@ func (s *DescribeJVSInstanceResponseBodyData) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.DisplayConfig != nil {
+		if err := s.DisplayConfig.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.InstalledSkills != nil {
@@ -416,6 +440,66 @@ func (s *DescribeJVSInstanceResponseBodyDataCreditConfig) SetLimitPeriod(v strin
 }
 
 func (s *DescribeJVSInstanceResponseBodyDataCreditConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeJVSInstanceResponseBodyDataDisplayConfig struct {
+	// The saved display density of the node, in DPI. The display density is not saved for VMs (instance groups) and is always null. For matrix (CPS) deployments, this value is null if it was never specified.
+	//
+	// example:
+	//
+	// 480
+	Dpi *int32 `json:"Dpi,omitempty" xml:"Dpi,omitempty"`
+	// The saved resolution height of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null.
+	//
+	// example:
+	//
+	// 1280
+	ResolutionHeight *int32 `json:"ResolutionHeight,omitempty" xml:"ResolutionHeight,omitempty"`
+	// The saved resolution width of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null, which indicates the absence of a saved value and does not represent the current running value.
+	//
+	// example:
+	//
+	// 720
+	ResolutionWidth *int32 `json:"ResolutionWidth,omitempty" xml:"ResolutionWidth,omitempty"`
+}
+
+func (s DescribeJVSInstanceResponseBodyDataDisplayConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeJVSInstanceResponseBodyDataDisplayConfig) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeJVSInstanceResponseBodyDataDisplayConfig) GetDpi() *int32 {
+	return s.Dpi
+}
+
+func (s *DescribeJVSInstanceResponseBodyDataDisplayConfig) GetResolutionHeight() *int32 {
+	return s.ResolutionHeight
+}
+
+func (s *DescribeJVSInstanceResponseBodyDataDisplayConfig) GetResolutionWidth() *int32 {
+	return s.ResolutionWidth
+}
+
+func (s *DescribeJVSInstanceResponseBodyDataDisplayConfig) SetDpi(v int32) *DescribeJVSInstanceResponseBodyDataDisplayConfig {
+	s.Dpi = &v
+	return s
+}
+
+func (s *DescribeJVSInstanceResponseBodyDataDisplayConfig) SetResolutionHeight(v int32) *DescribeJVSInstanceResponseBodyDataDisplayConfig {
+	s.ResolutionHeight = &v
+	return s
+}
+
+func (s *DescribeJVSInstanceResponseBodyDataDisplayConfig) SetResolutionWidth(v int32) *DescribeJVSInstanceResponseBodyDataDisplayConfig {
+	s.ResolutionWidth = &v
+	return s
+}
+
+func (s *DescribeJVSInstanceResponseBodyDataDisplayConfig) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -531,7 +615,7 @@ type DescribeJVSInstanceResponseBodyDataUsedCredit struct {
 	//
 	// 5
 	Credit *int64 `json:"Credit,omitempty" xml:"Credit,omitempty"`
-	// The period of the current credit.
+	// The period to which the current credit belongs.
 	//
 	// example:
 	//

@@ -55,6 +55,8 @@ type iDescribeAndroidInstancesRequest interface {
 	GetStatus() *string
 	SetTag(v []*DescribeAndroidInstancesRequestTag) *DescribeAndroidInstancesRequest
 	GetTag() []*DescribeAndroidInstancesRequestTag
+	SetZoneId(v string) *DescribeAndroidInstancesRequest
+	GetZoneId() *string
 }
 
 type DescribeAndroidInstancesRequest struct {
@@ -72,13 +74,13 @@ type DescribeAndroidInstancesRequest struct {
 	//
 	// amp-shigvudbyeuib****
 	AppManagePolicyId *string `json:"AppManagePolicyId,omitempty" xml:"AppManagePolicyId,omitempty"`
-	// The ID of the user assigned to the instance, which is the Wuying convenience user ID.
+	// The ID of the user assigned to the instance, which is the Wuying convenience account ID.
 	//
 	// example:
 	//
 	// user
 	AuthorizedUserId *string `json:"AuthorizedUserId,omitempty" xml:"AuthorizedUserId,omitempty"`
-	// <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (instance edition and matrix edition) are available for purchase.
+	// <props="china">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where different versions of cloud phones (Instance Edition and Matrix Edition) are available for purchase.
 	//
 	// <props="intl">The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/2807298.html) operation to query the list of regions where cloud phones are available for purchase.
 	//
@@ -124,7 +126,7 @@ type DescribeAndroidInstancesRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the starting position for the next query. An empty value indicates that the query starts from the beginning.
+	// The token that specifies the starting position of the query. If you leave this parameter empty, the query starts from the beginning.
 	//
 	// example:
 	//
@@ -156,19 +158,13 @@ type DescribeAndroidInstancesRequest struct {
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
 	// The ID of the public network throttling rule group. This specifies the throttling rules for instances in the basic shared network.
 	QosRuleIds []*string `json:"QosRuleIds,omitempty" xml:"QosRuleIds,omitempty" type:"Repeated"`
-	// The sale mode.
+	// The sales mode.
 	//
 	// example:
 	//
 	// Instance
 	SaleMode *string `json:"SaleMode,omitempty" xml:"SaleMode,omitempty"`
-	// The sort key used when querying resources.
-	//
-	// This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime.
-	//
-	// If you set this parameter to CreationTime, the resources are sorted by creation time. If you set this parameter to ExpiredTime, the resources are sorted by expiration time.
-	//
-	// By default, resources are sorted in descending order of creation time.
+	// The sort key used when querying resources. This parameter must be used together with SortType. Valid values: CreationTime and ExpiredTime. A value of CreationTime sorts the results by creation time. A value of ExpiredTime sorts the results by expiration time. By default, the results are sorted in descending order of creation time.
 	//
 	// example:
 	//
@@ -176,9 +172,9 @@ type DescribeAndroidInstancesRequest struct {
 	SortKey *string `json:"SortKey,omitempty" xml:"SortKey,omitempty"`
 	// The sort order. Default value: DESC. Valid values:
 	//
-	// - ASC: ascending order
+	// - ASC: Ascending order.
 	//
-	// - DESC: descending order
+	// - DESC: Descending order.
 	//
 	// example:
 	//
@@ -192,6 +188,12 @@ type DescribeAndroidInstancesRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The tags of the resource.
 	Tag []*DescribeAndroidInstancesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The zone ID. This parameter is optional. If you specify this parameter, only instances in the specified zone are returned. If you leave this parameter empty, instances are not filtered by zone.
+	//
+	// example:
+	//
+	// cn-hangzhou-b
+	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 
 func (s DescribeAndroidInstancesRequest) String() string {
@@ -292,6 +294,10 @@ func (s *DescribeAndroidInstancesRequest) GetStatus() *string {
 
 func (s *DescribeAndroidInstancesRequest) GetTag() []*DescribeAndroidInstancesRequestTag {
 	return s.Tag
+}
+
+func (s *DescribeAndroidInstancesRequest) GetZoneId() *string {
+	return s.ZoneId
 }
 
 func (s *DescribeAndroidInstancesRequest) SetAndroidInstanceIds(v []*string) *DescribeAndroidInstancesRequest {
@@ -406,6 +412,11 @@ func (s *DescribeAndroidInstancesRequest) SetStatus(v string) *DescribeAndroidIn
 
 func (s *DescribeAndroidInstancesRequest) SetTag(v []*DescribeAndroidInstancesRequestTag) *DescribeAndroidInstancesRequest {
 	s.Tag = v
+	return s
+}
+
+func (s *DescribeAndroidInstancesRequest) SetZoneId(v string) *DescribeAndroidInstancesRequest {
+	s.ZoneId = &v
 	return s
 }
 

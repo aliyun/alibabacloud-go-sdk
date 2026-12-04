@@ -29,10 +29,12 @@ type iDescribeCreditDetailRequest interface {
 	GetStartTime() *int64
 	SetTaskIds(v []*string) *DescribeCreditDetailRequest
 	GetTaskIds() []*string
+	SetUserDiskIds(v []*string) *DescribeCreditDetailRequest
+	GetUserDiskIds() []*string
 }
 
 type DescribeCreditDetailRequest struct {
-	// The list of agent types. This parameter is used to filter credit change details by agent type.
+	// The list of agent types used to filter credit change records by agent type.
 	AgentTypes []*string `json:"AgentTypes,omitempty" xml:"AgentTypes,omitempty" type:"Repeated"`
 	// The end time. The time is a UNIX timestamp in milliseconds.
 	//
@@ -42,13 +44,13 @@ type DescribeCreditDetailRequest struct {
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The list of instance IDs.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The maximum number of entries to return for this request.
+	// The maximum number of entries to return in the current request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. If a query does not return all results, the returned NextToken is not empty. You can pass the returned NextToken in the next query to continue the query.
+	// The token for the next query. If the current query does not return all results, the returned NextToken is not empty. You can include the returned NextToken in the next request to continue the query.
 	//
 	// example:
 	//
@@ -74,8 +76,10 @@ type DescribeCreditDetailRequest struct {
 	//
 	// 1782819840000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The list of task IDs. This parameter is used to filter credit details by task.
+	// The list of task IDs used to filter credit details by task.
 	TaskIds []*string `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
+	// The list of user data cloud disk IDs. Credit details for dual-disk instances are aggregated by disk. This parameter can be used together with InstanceIds.
+	UserDiskIds []*string `json:"UserDiskIds,omitempty" xml:"UserDiskIds,omitempty" type:"Repeated"`
 }
 
 func (s DescribeCreditDetailRequest) String() string {
@@ -126,6 +130,10 @@ func (s *DescribeCreditDetailRequest) GetTaskIds() []*string {
 	return s.TaskIds
 }
 
+func (s *DescribeCreditDetailRequest) GetUserDiskIds() []*string {
+	return s.UserDiskIds
+}
+
 func (s *DescribeCreditDetailRequest) SetAgentTypes(v []*string) *DescribeCreditDetailRequest {
 	s.AgentTypes = v
 	return s
@@ -173,6 +181,11 @@ func (s *DescribeCreditDetailRequest) SetStartTime(v int64) *DescribeCreditDetai
 
 func (s *DescribeCreditDetailRequest) SetTaskIds(v []*string) *DescribeCreditDetailRequest {
 	s.TaskIds = v
+	return s
+}
+
+func (s *DescribeCreditDetailRequest) SetUserDiskIds(v []*string) *DescribeCreditDetailRequest {
+	s.UserDiskIds = v
 	return s
 }
 

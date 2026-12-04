@@ -188,7 +188,7 @@ type DescribeTasksResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"Success\\": True}
+	// {\"Success\": True}
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
 	// The total number of running child tasks.
 	//

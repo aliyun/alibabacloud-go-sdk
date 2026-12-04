@@ -21,10 +21,14 @@ type iCreateMobileAgentPackageRequest interface {
 	GetBizRegionId() *string
 	SetChannelCookie(v string) *CreateMobileAgentPackageRequest
 	GetChannelCookie() *string
+	SetCloudPhoneType(v string) *CreateMobileAgentPackageRequest
+	GetCloudPhoneType() *string
 	SetCreditAmount(v string) *CreateMobileAgentPackageRequest
 	GetCreditAmount() *string
 	SetCreditConfig(v string) *CreateMobileAgentPackageRequest
 	GetCreditConfig() *string
+	SetDisplayConfig(v *CreateMobileAgentPackageRequestDisplayConfig) *CreateMobileAgentPackageRequest
+	GetDisplayConfig() *CreateMobileAgentPackageRequestDisplayConfig
 	SetImageId(v string) *CreateMobileAgentPackageRequest
 	GetImageId() *string
 	SetInstanceName(v string) *CreateMobileAgentPackageRequest
@@ -43,10 +47,12 @@ type iCreateMobileAgentPackageRequest interface {
 	GetPromotionId() *string
 	SetTag(v []*CreateMobileAgentPackageRequestTag) *CreateMobileAgentPackageRequest
 	GetTag() []*CreateMobileAgentPackageRequestTag
+	SetZoneId(v string) *CreateMobileAgentPackageRequest
+	GetZoneId() *string
 }
 
 type CreateMobileAgentPackageRequest struct {
-	// The number of resource plans.
+	// The number of packages.
 	//
 	// example:
 	//
@@ -54,14 +60,11 @@ type CreateMobileAgentPackageRequest struct {
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// - **true**: Automatic payment. You must ensure that your account balance is sufficient.
+	// - **true**: enables automatic payment. Make sure that your account balance is sufficient.
 	//
-	// - **false*	- (default): Generates an order without deducting fees.
+	// - **false*	- (default): generates an order without deducting the fee.
 	//
-	//
-	//
-	//
-	// > If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order will be generated, and you can log on to the WUYING Cloud Phone console to pay the order.
+	// > If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.
 	//
 	// >
 	//
@@ -71,27 +74,36 @@ type CreateMobileAgentPackageRequest struct {
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// Specifies whether to enable auto-renewal for the instance. Valid values:
 	//
-	// 	- **true**: Yes.
+	// - **true**: yes.
 	//
-	// 	- **false*	- (default): No.
+	// - **false*	- (default): no.
 	//
 	// example:
 	//
 	// false
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The bandwidth package ID, which is used to associate an existing bandwidth package when creating an instance. The value must be prefixed with np- and followed by lowercase letters and digits. The bandwidth package must be an AI premium bandwidth package (CBWP_ECD) that belongs to the current account. If this parameter is left empty, the default bandwidth package allocation logic applies.
+	// The bandwidth plan ID.
 	//
 	// example:
 	//
 	// np-791ncq8qcuoop9hta
 	BandwidthPackageId *string `json:"BandwidthPackageId,omitempty" xml:"BandwidthPackageId,omitempty"`
-	// The region where the instance resides. Only cn-hangzhou is supported.
+	// The region where the instance is deployed. Only cn-hangzhou is supported.
 	//
 	// example:
 	//
 	// cn-hangzhou
-	BizRegionId   *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
+	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
+	// example:
+	//
+	// JYL02g1WNiOzMFtNd0wapOUP6zbrMSJxjY1qmGvwNI4Z****5M6ApO6PeZBRMsj1JY1QMgv4ni4zmFTndmW6pO%3E%3R
 	ChannelCookie *string `json:"ChannelCookie,omitempty" xml:"ChannelCookie,omitempty"`
+	// The order channel type, which is used to identify the actual product purchased in this package. The value is case-sensitive. Valid values: MobileAgent (default, uses the original order pipeline for MobileAgent packages) and CloudPhone (uses the traditional cloud phone instance group order pipeline, where aic-manager completes the order and provisioning). If an empty string or any other value is passed, a parameter error is returned instead of silently falling back to the default value.
+	//
+	// example:
+	//
+	// CloudPhone
+	CloudPhoneType *string `json:"CloudPhoneType,omitempty" xml:"CloudPhoneType,omitempty"`
 	// The credit amount.
 	//
 	// example:
@@ -104,6 +116,8 @@ type CreateMobileAgentPackageRequest struct {
 	//
 	// 1
 	CreditConfig *string `json:"CreditConfig,omitempty" xml:"CreditConfig,omitempty"`
+	// The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned, and the display density for this form is derived from the resolution.
+	DisplayConfig *CreateMobileAgentPackageRequestDisplayConfig `json:"DisplayConfig,omitempty" xml:"DisplayConfig,omitempty" type:"Struct"`
 	// The image ID.
 	//
 	// example:
@@ -116,7 +130,7 @@ type CreateMobileAgentPackageRequest struct {
 	//
 	// CloudPhone
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The specification of the resource plan.
+	// The specification of the package.
 	//
 	// example:
 	//
@@ -137,22 +151,28 @@ type CreateMobileAgentPackageRequest struct {
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
 	// The unit of the subscription duration. Valid values:
 	//
-	// - **Month**: Months.
+	// - **Month**: month.
 	//
-	// - **Year**: Years.
+	// - **Year**: year.
 	//
 	// example:
 	//
 	// Month
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The promotion ID.
+	// The ID of the promotion.
 	//
 	// example:
 	//
 	// 50003308011****
 	PromotionId *string `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
-	// The tags.
+	// The tag.
 	Tag []*CreateMobileAgentPackageRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The zone ID.
+	//
+	// example:
+	//
+	// cn-hangzhou-b
+	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 
 func (s CreateMobileAgentPackageRequest) String() string {
@@ -187,12 +207,20 @@ func (s *CreateMobileAgentPackageRequest) GetChannelCookie() *string {
 	return s.ChannelCookie
 }
 
+func (s *CreateMobileAgentPackageRequest) GetCloudPhoneType() *string {
+	return s.CloudPhoneType
+}
+
 func (s *CreateMobileAgentPackageRequest) GetCreditAmount() *string {
 	return s.CreditAmount
 }
 
 func (s *CreateMobileAgentPackageRequest) GetCreditConfig() *string {
 	return s.CreditConfig
+}
+
+func (s *CreateMobileAgentPackageRequest) GetDisplayConfig() *CreateMobileAgentPackageRequestDisplayConfig {
+	return s.DisplayConfig
 }
 
 func (s *CreateMobileAgentPackageRequest) GetImageId() *string {
@@ -231,6 +259,10 @@ func (s *CreateMobileAgentPackageRequest) GetTag() []*CreateMobileAgentPackageRe
 	return s.Tag
 }
 
+func (s *CreateMobileAgentPackageRequest) GetZoneId() *string {
+	return s.ZoneId
+}
+
 func (s *CreateMobileAgentPackageRequest) SetAmount(v string) *CreateMobileAgentPackageRequest {
 	s.Amount = &v
 	return s
@@ -261,6 +293,11 @@ func (s *CreateMobileAgentPackageRequest) SetChannelCookie(v string) *CreateMobi
 	return s
 }
 
+func (s *CreateMobileAgentPackageRequest) SetCloudPhoneType(v string) *CreateMobileAgentPackageRequest {
+	s.CloudPhoneType = &v
+	return s
+}
+
 func (s *CreateMobileAgentPackageRequest) SetCreditAmount(v string) *CreateMobileAgentPackageRequest {
 	s.CreditAmount = &v
 	return s
@@ -268,6 +305,11 @@ func (s *CreateMobileAgentPackageRequest) SetCreditAmount(v string) *CreateMobil
 
 func (s *CreateMobileAgentPackageRequest) SetCreditConfig(v string) *CreateMobileAgentPackageRequest {
 	s.CreditConfig = &v
+	return s
+}
+
+func (s *CreateMobileAgentPackageRequest) SetDisplayConfig(v *CreateMobileAgentPackageRequestDisplayConfig) *CreateMobileAgentPackageRequest {
+	s.DisplayConfig = v
 	return s
 }
 
@@ -316,7 +358,17 @@ func (s *CreateMobileAgentPackageRequest) SetTag(v []*CreateMobileAgentPackageRe
 	return s
 }
 
+func (s *CreateMobileAgentPackageRequest) SetZoneId(v string) *CreateMobileAgentPackageRequest {
+	s.ZoneId = &v
+	return s
+}
+
 func (s *CreateMobileAgentPackageRequest) Validate() error {
+	if s.DisplayConfig != nil {
+		if err := s.DisplayConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Tag != nil {
 		for _, item := range s.Tag {
 			if item != nil {
@@ -327,6 +379,66 @@ func (s *CreateMobileAgentPackageRequest) Validate() error {
 		}
 	}
 	return nil
+}
+
+type CreateMobileAgentPackageRequestDisplayConfig struct {
+	// The display density, in dpi. Valid values: 120 to 600. The value must be an integer. This parameter is supported only for the matrix (CPS) form. If this parameter is specified for the instance group (VM) form, InvalidDpi is returned and no order is generated. The display density for the VM form is derived from the resolution.
+	//
+	// example:
+	//
+	// 480
+	Dpi *int32 `json:"Dpi,omitempty" xml:"Dpi,omitempty"`
+	// The resolution height, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionWidth. The width and height are validated separately. There are no restrictions on the aspect ratio or the size relationship between width and height.
+	//
+	// example:
+	//
+	// 1920
+	ResolutionHeight *int32 `json:"ResolutionHeight,omitempty" xml:"ResolutionHeight,omitempty"`
+	// The resolution width, in pixels. The value must be an even number. The valid value range varies by fulfillment form: 300 to 3000 for the instance group (VM) form, and 480 to 2640 for the matrix (CPS) form. This parameter must be specified together with ResolutionHeight. If only one of them is specified, InvalidDisplayConfig is returned. If the value exceeds the valid range for the corresponding form, InvalidDisplayConfig is also returned and no order is generated.
+	//
+	// example:
+	//
+	// 1080
+	ResolutionWidth *int32 `json:"ResolutionWidth,omitempty" xml:"ResolutionWidth,omitempty"`
+}
+
+func (s CreateMobileAgentPackageRequestDisplayConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMobileAgentPackageRequestDisplayConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMobileAgentPackageRequestDisplayConfig) GetDpi() *int32 {
+	return s.Dpi
+}
+
+func (s *CreateMobileAgentPackageRequestDisplayConfig) GetResolutionHeight() *int32 {
+	return s.ResolutionHeight
+}
+
+func (s *CreateMobileAgentPackageRequestDisplayConfig) GetResolutionWidth() *int32 {
+	return s.ResolutionWidth
+}
+
+func (s *CreateMobileAgentPackageRequestDisplayConfig) SetDpi(v int32) *CreateMobileAgentPackageRequestDisplayConfig {
+	s.Dpi = &v
+	return s
+}
+
+func (s *CreateMobileAgentPackageRequestDisplayConfig) SetResolutionHeight(v int32) *CreateMobileAgentPackageRequestDisplayConfig {
+	s.ResolutionHeight = &v
+	return s
+}
+
+func (s *CreateMobileAgentPackageRequestDisplayConfig) SetResolutionWidth(v int32) *CreateMobileAgentPackageRequestDisplayConfig {
+	s.ResolutionWidth = &v
+	return s
+}
+
+func (s *CreateMobileAgentPackageRequestDisplayConfig) Validate() error {
+	return dara.Validate(s)
 }
 
 type CreateMobileAgentPackageRequestTag struct {

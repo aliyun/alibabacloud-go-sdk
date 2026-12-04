@@ -16,7 +16,7 @@ type iDescribeCreditDetailResponseBody interface {
 }
 
 type DescribeCreditDetailResponseBody struct {
-	// The response object.
+	// The result object.
 	Data *DescribeCreditDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -76,19 +76,19 @@ type DescribeCreditDetailResponseBodyData struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 100.
+	// The number of entries to return per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of detail records.
+	// The total number of records.
 	//
 	// example:
 	//
 	// 100
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The total amount of credit change.
+	// The total credit change.
 	//
 	// example:
 	//
@@ -172,13 +172,13 @@ func (s *DescribeCreditDetailResponseBodyData) Validate() error {
 }
 
 type DescribeCreditDetailResponseBodyDataDetails struct {
-	// The agent type. This field is populated only when you query by a single agent type.
+	// The agent type. This field is populated only when querying by a single agent type.
 	//
 	// example:
 	//
 	// cloudphone_enterprise
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
-	// The name of the API key.
+	// The API key name.
 	//
 	// example:
 	//
@@ -196,7 +196,7 @@ type DescribeCreditDetailResponseBodyDataDetails struct {
 	//
 	// 2026-06-30T08:14:02Z
 	ChangeTime *string `json:"ChangeTime,omitempty" xml:"ChangeTime,omitempty"`
-	// The amount of credit change.
+	// The credit change.
 	//
 	// example:
 	//
@@ -208,7 +208,7 @@ type DescribeCreditDetailResponseBodyDataDetails struct {
 	//
 	// Open Xiaohongshu
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The model inference duration in milliseconds.
+	// The model inference duration, in milliseconds.
 	//
 	// example:
 	//
@@ -274,6 +274,12 @@ type DescribeCreditDetailResponseBodyDataDetails struct {
 	//
 	// 500
 	TtftMs *int64 `json:"TtftMs,omitempty" xml:"TtftMs,omitempty"`
+	// The user data disk ID. This field is returned for dual-disk instances when details are aggregated by disk, and is empty for single-disk instances.
+	//
+	// example:
+	//
+	// cpd-5hh4a31emkt6u****
+	UserDiskId *string `json:"UserDiskId,omitempty" xml:"UserDiskId,omitempty"`
 }
 
 func (s DescribeCreditDetailResponseBodyDataDetails) String() string {
@@ -350,6 +356,10 @@ func (s *DescribeCreditDetailResponseBodyDataDetails) GetTotalTokens() *int64 {
 
 func (s *DescribeCreditDetailResponseBodyDataDetails) GetTtftMs() *int64 {
 	return s.TtftMs
+}
+
+func (s *DescribeCreditDetailResponseBodyDataDetails) GetUserDiskId() *string {
+	return s.UserDiskId
 }
 
 func (s *DescribeCreditDetailResponseBodyDataDetails) SetAgentType(v string) *DescribeCreditDetailResponseBodyDataDetails {
@@ -434,6 +444,11 @@ func (s *DescribeCreditDetailResponseBodyDataDetails) SetTotalTokens(v int64) *D
 
 func (s *DescribeCreditDetailResponseBodyDataDetails) SetTtftMs(v int64) *DescribeCreditDetailResponseBodyDataDetails {
 	s.TtftMs = &v
+	return s
+}
+
+func (s *DescribeCreditDetailResponseBodyDataDetails) SetUserDiskId(v string) *DescribeCreditDetailResponseBodyDataDetails {
+	s.UserDiskId = &v
 	return s
 }
 

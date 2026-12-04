@@ -52,7 +52,7 @@ type RunAgentTaskShrinkRequest struct {
 	//
 	// {"Skills":["sk-abc","sk-def"]}
 	RunConfigShrink *string `json:"RunConfig,omitempty" xml:"RunConfig,omitempty"`
-	// Specifies whether to write the task artifacts to the user\\"s OSS.
+	// Specifies whether to write the task artifacts to the user\"s OSS.
 	//
 	// example:
 	//

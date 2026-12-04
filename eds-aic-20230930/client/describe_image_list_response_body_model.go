@@ -139,6 +139,10 @@ type DescribeImageListResponseBodyData struct {
 	// IMAGE
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
 	// The image distribution information by region. The key is the region, and the value is the distribution information.
+	//
+	// example:
+	//
+	// {"cn-hangzhou":{"DistributeStatus":"AVAILABLE","Progress":"100%"}}
 	ImageRegionDistributeMap map[string]*DataImageRegionDistributeMapValue `json:"ImageRegionDistributeMap,omitempty" xml:"ImageRegionDistributeMap,omitempty"`
 	// The list of available regions.
 	ImageRegionList []*string `json:"ImageRegionList,omitempty" xml:"ImageRegionList,omitempty" type:"Repeated"`

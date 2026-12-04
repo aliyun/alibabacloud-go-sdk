@@ -42,7 +42,7 @@ type DescribeAppsRequest struct {
 	//
 	// example:
 	//
-	// -
+	// my-test
 	AppType *string `json:"AppType,omitempty" xml:"AppType,omitempty"`
 	// Region id.
 	//
