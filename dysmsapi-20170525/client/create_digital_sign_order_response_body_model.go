@@ -32,7 +32,7 @@ type CreateDigitalSignOrderResponseBody struct {
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
 	// The status code of the request.
 	//
-	// - A value of OK indicates that the request is successful.
+	// - A return value of OK indicates that the request was successful.
 	//
 	// - For other error codes, see [API error codes](https://help.aliyun.com/document_detail/101346.html).
 	//
@@ -42,19 +42,29 @@ type CreateDigitalSignOrderResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The response body of the API.
 	//
-	// - signName: the signature name, which is the name of the created signature.
+	// - signName: the signature name. The name of the created signature.
 	//
-	// - signOrderId: the order ID of the signature, which is the unique identifier of the associated signature order.
+	// - signOrderId: the signature order ID. The unique identifier of the associated signature order.
 	//
-	// - signCode: the signature code, which is the unique numeric ID of the signature in the system.
+	// - signCode: the signature code. The unique digital ID of the signature in the system.
 	//
-	// - signId: the signature ID, which is the unique numeric ID of the signature in the system.
+	// - signId: the signature ID. The unique digital ID of the signature in the system.
 	//
 	// example:
 	//
-	// {\"signId\": \"2006746****\", \"signCode\": \"SIGN_100000184736042_174416475****_hpMd1\", \"signOrderId\": 2246979****, \"signName\": u\"\u8d5b\u745e\u5a05\u808c\u80a4\u7ba1\u7406\"}
+	// {
+	//
+	//     "signName": "Test digital signature 202",
+	//
+	//     "signOrderId": 34001,
+	//
+	//     "signCode": "DIGSIGN_110000009310001_1762276397669_kL6eq",
+	//
+	//     "signId": 5376065
+	//
+	//   }
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The message that indicates whether the API call is successful.
+	// The message that indicates whether the API call was successful.
 	//
 	// example:
 	//
@@ -66,11 +76,11 @@ type CreateDigitalSignOrderResponseBody struct {
 	//
 	// 2D0133B9-6C0D-0BAE-8161-1EEF9E2D4069
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
+	// Specifies whether the API call was successful. Valid values:
 	//
-	// - **true**: The call is successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The call fails.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

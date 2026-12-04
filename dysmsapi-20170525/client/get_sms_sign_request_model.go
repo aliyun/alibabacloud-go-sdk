@@ -23,9 +23,9 @@ type GetSmsSignRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The name of the signature. The signature must be applied for by using the current account.
+	// The name of the signature. The signature must be a text message signature that has been applied for under the current account.
 	//
-	// - Obtain the name from the response parameters after you call the [CreateSmsSign](https://help.aliyun.com/document_detail/2807427.html) operation.
+	// - Obtain it from the response parameters after you call the [CreateSmsSign](https://help.aliyun.com/document_detail/2807427.html) operation.
 	//
 	// - View the signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
 	//

@@ -3678,7 +3678,7 @@ func (client *Client) GetSmsOcrOssInfo(request *GetSmsOcrOssInfoRequest) (_resul
 
 // Summary:
 //
-// Queries the review details of a signature after the application is submitted.
+// Queries the review details of a text message signature after the application is submitted.
 //
 // Description:
 //
@@ -3686,13 +3686,13 @@ func (client *Client) GetSmsOcrOssInfo(request *GetSmsOcrOssInfoRequest) (_resul
 //
 // - For more information about the changes to the new and original API operations, see [Announcement on updating the signature and template API operations of Short Message Service](https://help.aliyun.com/document_detail/2806975.html).
 //
-// - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.
+// - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.
 //
-// - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
+// - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling text message review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved text message signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
 //
 // - You can call the [QuerySmsSignList](~~QuerySmsSignList~~) operation to query all signatures under your account, including the signature review status, signature type, and signature name.
 //
-// - The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+// - The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
 //
 // @param request - GetSmsSignRequest
 //
@@ -3748,7 +3748,7 @@ func (client *Client) GetSmsSignWithOptions(request *GetSmsSignRequest, runtime 
 
 // Summary:
 //
-// Queries the review details of a signature after the application is submitted.
+// Queries the review details of a text message signature after the application is submitted.
 //
 // Description:
 //
@@ -3756,13 +3756,13 @@ func (client *Client) GetSmsSignWithOptions(request *GetSmsSignRequest, runtime 
 //
 // - For more information about the changes to the new and original API operations, see [Announcement on updating the signature and template API operations of Short Message Service](https://help.aliyun.com/document_detail/2806975.html).
 //
-// - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.
+// - Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.
 //
-// - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling SMS review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
+// - If a signature fails the review, the reason for the failure is returned. Refer to [Suggestions for handling text message review failures](https://help.aliyun.com/document_detail/65990.html), call the [UpdateSmsSign](https://help.aliyun.com/document_detail/2807428.html) operation, or modify the unapproved text message signature on the [Signature Management](https://dysms.console.aliyun.com/domestic/text/sign) page.
 //
 // - You can call the [QuerySmsSignList](~~QuerySmsSignList~~) operation to query all signatures under your account, including the signature review status, signature type, and signature name.
 //
-// - The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
+// - The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
 //
 // @param request - GetSmsSignRequest
 //
@@ -5341,6 +5341,116 @@ func (client *Client) QueryRCSMobileCapableTaskResult(request *QueryRCSMobileCap
 
 // Summary:
 //
+// Queries the sending details of 5G messages.
+//
+// @param request - QueryRCSSendRecordsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryRCSSendRecordsResponse
+func (client *Client) QueryRCSSendRecordsWithOptions(request *QueryRCSSendRecordsRequest, runtime *dara.RuntimeOptions) (_result *QueryRCSSendRecordsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PhoneNumber) {
+		query["PhoneNumber"] = request.PhoneNumber
+	}
+
+	if !dara.IsNil(request.RcsId) {
+		query["RcsId"] = request.RcsId
+	}
+
+	if !dara.IsNil(request.ReadStatus) {
+		query["ReadStatus"] = request.ReadStatus
+	}
+
+	if !dara.IsNil(request.SendStatus) {
+		query["SendStatus"] = request.SendStatus
+	}
+
+	if !dara.IsNil(request.SendTimeEnd) {
+		query["SendTimeEnd"] = request.SendTimeEnd
+	}
+
+	if !dara.IsNil(request.SendTimeStart) {
+		query["SendTimeStart"] = request.SendTimeStart
+	}
+
+	if !dara.IsNil(request.SendType) {
+		query["SendType"] = request.SendType
+	}
+
+	if !dara.IsNil(request.SignName) {
+		query["SignName"] = request.SignName
+	}
+
+	if !dara.IsNil(request.TemplateCode) {
+		query["TemplateCode"] = request.TemplateCode
+	}
+
+	if !dara.IsNil(request.TemplateFormat) {
+		query["TemplateFormat"] = request.TemplateFormat
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryRCSSendRecords"),
+		Version:     dara.String("2017-05-25"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryRCSSendRecordsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the sending details of 5G messages.
+//
+// @param request - QueryRCSSendRecordsRequest
+//
+// @return QueryRCSSendRecordsResponse
+func (client *Client) QueryRCSSendRecords(request *QueryRCSSendRecordsRequest) (_result *QueryRCSSendRecordsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &QueryRCSSendRecordsResponse{}
+	_body, _err := client.QueryRCSSendRecordsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of a 5G message template.
 //
 // Description:
@@ -5422,6 +5532,100 @@ func (client *Client) QueryRCSTemplate(request *QueryRCSTemplateRequest) (_resul
 	runtime := &dara.RuntimeOptions{}
 	_result = &QueryRCSTemplateResponse{}
 	_body, _err := client.QueryRCSTemplateWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of upstream 5G messages.
+//
+// @param request - QueryRCSUpRecordsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryRCSUpRecordsResponse
+func (client *Client) QueryRCSUpRecordsWithOptions(request *QueryRCSUpRecordsRequest, runtime *dara.RuntimeOptions) (_result *QueryRCSUpRecordsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.InReplyToRcsId) {
+		query["InReplyToRcsId"] = request.InReplyToRcsId
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PhoneNumber) {
+		query["PhoneNumber"] = request.PhoneNumber
+	}
+
+	if !dara.IsNil(request.SendTimeEnd) {
+		query["SendTimeEnd"] = request.SendTimeEnd
+	}
+
+	if !dara.IsNil(request.SendTimeStart) {
+		query["SendTimeStart"] = request.SendTimeStart
+	}
+
+	if !dara.IsNil(request.SignName) {
+		query["SignName"] = request.SignName
+	}
+
+	if !dara.IsNil(request.TemplateCode) {
+		query["TemplateCode"] = request.TemplateCode
+	}
+
+	if !dara.IsNil(request.UpType) {
+		query["UpType"] = request.UpType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryRCSUpRecords"),
+		Version:     dara.String("2017-05-25"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryRCSUpRecordsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of upstream 5G messages.
+//
+// @param request - QueryRCSUpRecordsRequest
+//
+// @return QueryRCSUpRecordsResponse
+func (client *Client) QueryRCSUpRecords(request *QueryRCSUpRecordsRequest) (_result *QueryRCSUpRecordsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &QueryRCSUpRecordsResponse{}
+	_body, _err := client.QueryRCSUpRecordsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7366,7 +7570,7 @@ func (client *Client) SendLogisticsSms(request *SendLogisticsSmsRequest) (_resul
 
 // Summary:
 //
-// Sends the first downstream 5G message.
+// Sends an initial outbound 5G message.
 //
 // Description:
 //
@@ -7380,37 +7584,37 @@ func (client *Client) SendLogisticsSms(request *SendLogisticsSmsRequest) (_resul
 //
 // - Supports sending 5G message templates such as plain text and rich media cards.
 //
-// - The first downstream message does not need to be associated with an upstream message ID.
+// - Initial outbound messages do not need to be associated with an inbound message ID.
 //
 // - If the terminal does not support 5G messages, the message automatically falls back to a text message.
 //
-// - The sending result is pushed through a receipt message, which carries the BizId and OutId.
+// - Delivery results are pushed through receipt messages, which carry the BizId and OutId.
 //
 // ### Supported scope
 //
 // - Supported carriers: China Mobile, China Unicom, and China Telecom.
 //
-// - Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:
+// - Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:
 //
-//   - iPhone 11 or later with iOS 18.1 or later.
+//   - iPhone 11 and later, with iOS 18.1 and later.
 //
-//   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.
+//   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.
 //
-//   - Xiaomi 2 to 15, with Messaging app version 12.3.2.7.
+//   - Xiaomi 2 to 15, with SMS app version 12.3.2.7.
 //
-//   - Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.
+//   - Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.
 //
-//   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.
+//   - vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.
 //
-//   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.
+//   - OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.
 //
-//   - Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.
+//   - Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.
 //
-// - Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.
+// - Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.
 //
 // ### QPS limits
 //
-// - The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+// - The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // - The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.
 //
@@ -7476,7 +7680,7 @@ func (client *Client) SendRCSWithOptions(request *SendRCSRequest, runtime *dara.
 
 // Summary:
 //
-// Sends the first downstream 5G message.
+// Sends an initial outbound 5G message.
 //
 // Description:
 //
@@ -7490,37 +7694,37 @@ func (client *Client) SendRCSWithOptions(request *SendRCSRequest, runtime *dara.
 //
 // - Supports sending 5G message templates such as plain text and rich media cards.
 //
-// - The first downstream message does not need to be associated with an upstream message ID.
+// - Initial outbound messages do not need to be associated with an inbound message ID.
 //
 // - If the terminal does not support 5G messages, the message automatically falls back to a text message.
 //
-// - The sending result is pushed through a receipt message, which carries the BizId and OutId.
+// - Delivery results are pushed through receipt messages, which carry the BizId and OutId.
 //
 // ### Supported scope
 //
 // - Supported carriers: China Mobile, China Unicom, and China Telecom.
 //
-// - Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:
+// - Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:
 //
-//   - iPhone 11 or later with iOS 18.1 or later.
+//   - iPhone 11 and later, with iOS 18.1 and later.
 //
-//   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.
+//   - Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.
 //
-//   - Xiaomi 2 to 15, with Messaging app version 12.3.2.7.
+//   - Xiaomi 2 to 15, with SMS app version 12.3.2.7.
 //
-//   - Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.
+//   - Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.
 //
-//   - vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.
+//   - vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.
 //
-//   - OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.
+//   - OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.
 //
-//   - Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.
+//   - Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.
 //
-// - Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.
+// - Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.
 //
 // ### QPS limits
 //
-// - The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+// - The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
 //
 // - The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.
 //

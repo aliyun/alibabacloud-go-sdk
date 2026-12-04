@@ -36,7 +36,7 @@ type SendRCSResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data. For more information, see the Data response data structure description below.
+	// The returned data. For more information, see the Data response structure description below.
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The description of the status code.
 	//
