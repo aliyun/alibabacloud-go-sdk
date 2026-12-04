@@ -20,7 +20,7 @@ type iDescribeCloudDriveUsersResponseBody interface {
 type DescribeCloudDriveUsersResponseBody struct {
 	// The list of user personal drives.
 	CloudDriveUsers []*DescribeCloudDriveUsersResponseBodyCloudDriveUsers `json:"CloudDriveUsers,omitempty" xml:"CloudDriveUsers,omitempty" type:"Repeated"`
-	// The pagination token for the next query. If `NextToken` is empty, no more results are available.
+	// The pagination token for the next query. If NextToken is empty, no more results are available.
 	//
 	// example:
 	//
@@ -95,6 +95,12 @@ type DescribeCloudDriveUsersResponseBodyCloudDriveUsers struct {
 	//
 	// alice
 	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
+	// The employee ID of the user.
+	//
+	// example:
+	//
+	// 12345
+	JobNumber *string `json:"JobNumber,omitempty" xml:"JobNumber,omitempty"`
 	// The status of the user personal drive.
 	//
 	// example:
@@ -107,7 +113,7 @@ type DescribeCloudDriveUsersResponseBodyCloudDriveUsers struct {
 	//
 	// 104857600
 	TotalSize *int64 `json:"TotalSize,omitempty" xml:"TotalSize,omitempty"`
-	// The size of the used storage space. Unit: bytes.
+	// The used storage space. Unit: bytes.
 	//
 	// example:
 	//
@@ -143,6 +149,10 @@ func (s *DescribeCloudDriveUsersResponseBodyCloudDriveUsers) GetEndUserId() *str
 	return s.EndUserId
 }
 
+func (s *DescribeCloudDriveUsersResponseBodyCloudDriveUsers) GetJobNumber() *string {
+	return s.JobNumber
+}
+
 func (s *DescribeCloudDriveUsersResponseBodyCloudDriveUsers) GetStatus() *string {
 	return s.Status
 }
@@ -170,6 +180,11 @@ func (s *DescribeCloudDriveUsersResponseBodyCloudDriveUsers) SetDriveId(v string
 
 func (s *DescribeCloudDriveUsersResponseBodyCloudDriveUsers) SetEndUserId(v string) *DescribeCloudDriveUsersResponseBodyCloudDriveUsers {
 	s.EndUserId = &v
+	return s
+}
+
+func (s *DescribeCloudDriveUsersResponseBodyCloudDriveUsers) SetJobNumber(v string) *DescribeCloudDriveUsersResponseBodyCloudDriveUsers {
+	s.JobNumber = &v
 	return s
 }
 

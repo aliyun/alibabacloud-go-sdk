@@ -1020,6 +1020,72 @@ func (client *Client) ApproveFotaUpdate(request *ApproveFotaUpdateRequest) (_res
 
 // Summary:
 //
+// 操作系统迁移
+//
+// @param request - ApproveOsMigrationRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ApproveOsMigrationResponse
+func (client *Client) ApproveOsMigrationWithOptions(request *ApproveOsMigrationRequest, runtime *dara.RuntimeOptions) (_result *ApproveOsMigrationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DesktopId) {
+		query["DesktopId"] = request.DesktopId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ApproveOsMigration"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ApproveOsMigrationResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 操作系统迁移
+//
+// @param request - ApproveOsMigrationRequest
+//
+// @return ApproveOsMigrationResponse
+func (client *Client) ApproveOsMigration(request *ApproveOsMigrationRequest) (_result *ApproveOsMigrationResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ApproveOsMigrationResponse{}
+	_body, _err := client.ApproveOsMigrationWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 实例绑定公网IP
 //
 // @param request - AssociateIpAddressRequest
@@ -1861,6 +1927,134 @@ func (client *Client) CancelCopyImage(request *CancelCopyImageRequest) (_result 
 	runtime := &dara.RuntimeOptions{}
 	_result = &CancelCopyImageResponse{}
 	_body, _err := client.CancelCopyImageWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Cancels the creation of a specified image based on the region ID and image ID.
+//
+// @param request - CancelCreateImageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CancelCreateImageResponse
+func (client *Client) CancelCreateImageWithOptions(request *CancelCreateImageRequest, runtime *dara.RuntimeOptions) (_result *CancelCreateImageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ImageId) {
+		query["ImageId"] = request.ImageId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CancelCreateImage"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CancelCreateImageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Cancels the creation of a specified image based on the region ID and image ID.
+//
+// @param request - CancelCreateImageRequest
+//
+// @return CancelCreateImageResponse
+func (client *Client) CancelCreateImage(request *CancelCreateImageRequest) (_result *CancelCreateImageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CancelCreateImageResponse{}
+	_body, _err := client.CancelCreateImageWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether Wuying Workspace in a specified region supports component disks.
+//
+// @param request - CheckDcdSupportRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CheckDcdSupportResponse
+func (client *Client) CheckDcdSupportWithOptions(request *CheckDcdSupportRequest, runtime *dara.RuntimeOptions) (_result *CheckDcdSupportResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CheckDcdSupport"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CheckDcdSupportResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether Wuying Workspace in a specified region supports component disks.
+//
+// @param request - CheckDcdSupportRequest
+//
+// @return CheckDcdSupportResponse
+func (client *Client) CheckDcdSupport(request *CheckDcdSupportRequest) (_result *CheckDcdSupportResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CheckDcdSupportResponse{}
+	_body, _err := client.CheckDcdSupportWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7663,7 +7857,7 @@ func (client *Client) CreateTemplate(request *CreateTemplateRequest) (_result *C
 
 // Summary:
 //
-// Creates user tags based on the region ID and tag list.
+// Creates user tags based on the region ID and a list of tags.
 //
 // @param request - CreateUserTagsRequest
 //
@@ -7711,7 +7905,7 @@ func (client *Client) CreateUserTagsWithOptions(request *CreateUserTagsRequest, 
 
 // Summary:
 //
-// Creates user tags based on the region ID and tag list.
+// Creates user tags based on the region ID and a list of tags.
 //
 // @param request - CreateUserTagsRequest
 //
@@ -11219,7 +11413,7 @@ func (client *Client) DescribeCloudDrivePermissions(request *DescribeCloudDriveP
 
 // Summary:
 //
-// Queries the list and basic information of all personal drives in an enterprise drive.
+// Queries the list and basic information of all user personal drives in an enterprise drive.
 //
 // @param request - DescribeCloudDriveUsersRequest
 //
@@ -11279,7 +11473,7 @@ func (client *Client) DescribeCloudDriveUsersWithOptions(request *DescribeCloudD
 
 // Summary:
 //
-// Queries the list and basic information of all personal drives in an enterprise drive.
+// Queries the list and basic information of all user personal drives in an enterprise drive.
 //
 // @param request - DescribeCloudDriveUsersRequest
 //
@@ -15153,6 +15347,72 @@ func (client *Client) DescribeOfficeSiteBridgeInfo(request *DescribeOfficeSiteBr
 
 // Summary:
 //
+// Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+//
+// @param request - DescribeOfficeSiteIpv6InfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeOfficeSiteIpv6InfoResponse
+func (client *Client) DescribeOfficeSiteIpv6InfoWithOptions(request *DescribeOfficeSiteIpv6InfoRequest, runtime *dara.RuntimeOptions) (_result *DescribeOfficeSiteIpv6InfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.OfficeSiteId) {
+		query["OfficeSiteId"] = request.OfficeSiteId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeOfficeSiteIpv6Info"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeOfficeSiteIpv6InfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+//
+// @param request - DescribeOfficeSiteIpv6InfoRequest
+//
+// @return DescribeOfficeSiteIpv6InfoResponse
+func (client *Client) DescribeOfficeSiteIpv6Info(request *DescribeOfficeSiteIpv6InfoRequest) (_result *DescribeOfficeSiteIpv6InfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeOfficeSiteIpv6InfoResponse{}
+	_body, _err := client.DescribeOfficeSiteIpv6InfoWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries all properties of an office network, including the ID, name, status, and creation time.
 //
 // @param request - DescribeOfficeSitesRequest
@@ -16853,6 +17113,68 @@ func (client *Client) DescribeResourceByCenterPolicyId(request *DescribeResource
 
 // Summary:
 //
+// Queries the total and used quotas of Wuying Workspace resource plans by region ID.
+//
+// @param request - DescribeResourcePackageQuotaRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeResourcePackageQuotaResponse
+func (client *Client) DescribeResourcePackageQuotaWithOptions(request *DescribeResourcePackageQuotaRequest, runtime *dara.RuntimeOptions) (_result *DescribeResourcePackageQuotaResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeResourcePackageQuota"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeResourcePackageQuotaResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the total and used quotas of Wuying Workspace resource plans by region ID.
+//
+// @param request - DescribeResourcePackageQuotaRequest
+//
+// @return DescribeResourcePackageQuotaResponse
+func (client *Client) DescribeResourcePackageQuota(request *DescribeResourcePackageQuotaRequest) (_result *DescribeResourcePackageQuotaResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeResourcePackageQuotaResponse{}
+	_body, _err := client.DescribeResourcePackageQuotaWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves resource count statistics by region.
 //
 // Description:
@@ -17684,6 +18006,80 @@ func (client *Client) DescribeTimerGroup(request *DescribeTimerGroupRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeTimerGroupResponse{}
 	_body, _err := client.DescribeTimerGroupWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+//
+// @param request - DescribeUnusualDesktopUserRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeUnusualDesktopUserResponse
+func (client *Client) DescribeUnusualDesktopUserWithOptions(request *DescribeUnusualDesktopUserRequest, runtime *dara.RuntimeOptions) (_result *DescribeUnusualDesktopUserResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["ResourceType"] = request.ResourceType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeUnusualDesktopUser"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeUnusualDesktopUserResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+//
+// @param request - DescribeUnusualDesktopUserRequest
+//
+// @return DescribeUnusualDesktopUserResponse
+func (client *Client) DescribeUnusualDesktopUser(request *DescribeUnusualDesktopUserRequest) (_result *DescribeUnusualDesktopUserResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeUnusualDesktopUserResponse{}
+	_body, _err := client.DescribeUnusualDesktopUserWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20151,6 +20547,68 @@ func (client *Client) GetOfficeSiteSsoStatus(request *GetOfficeSiteSsoStatusRequ
 
 // Summary:
 //
+// Queries the peripheral driver switch status based on the driver owner type.
+//
+// @param request - GetPeripheralDriverSwitchStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPeripheralDriverSwitchStatusResponse
+func (client *Client) GetPeripheralDriverSwitchStatusWithOptions(request *GetPeripheralDriverSwitchStatusRequest, runtime *dara.RuntimeOptions) (_result *GetPeripheralDriverSwitchStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DriverOwnerType) {
+		query["DriverOwnerType"] = request.DriverOwnerType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPeripheralDriverSwitchStatus"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPeripheralDriverSwitchStatusResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the peripheral driver switch status based on the driver owner type.
+//
+// @param request - GetPeripheralDriverSwitchStatusRequest
+//
+// @return GetPeripheralDriverSwitchStatusResponse
+func (client *Client) GetPeripheralDriverSwitchStatus(request *GetPeripheralDriverSwitchStatusRequest) (_result *GetPeripheralDriverSwitchStatusResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetPeripheralDriverSwitchStatusResponse{}
+	_body, _err := client.GetPeripheralDriverSwitchStatusWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Obtains the metadata of a Security Assertion Markup Language (SAML) 2.0-based service provider (SP).
 //
 // @param request - GetSpMetadataRequest
@@ -20212,6 +20670,72 @@ func (client *Client) GetSpMetadata(request *GetSpMetadataRequest) (_result *Get
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSpMetadataResponse{}
 	_body, _err := client.GetSpMetadataWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the URL for uploading blind watermark files.
+//
+// @param request - GetUploadBlindWatermarkLinkRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetUploadBlindWatermarkLinkResponse
+func (client *Client) GetUploadBlindWatermarkLinkWithOptions(request *GetUploadBlindWatermarkLinkRequest, runtime *dara.RuntimeOptions) (_result *GetUploadBlindWatermarkLinkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetUploadBlindWatermarkLink"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetUploadBlindWatermarkLinkResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the URL for uploading blind watermark files.
+//
+// @param request - GetUploadBlindWatermarkLinkRequest
+//
+// @return GetUploadBlindWatermarkLinkResponse
+func (client *Client) GetUploadBlindWatermarkLink(request *GetUploadBlindWatermarkLinkRequest) (_result *GetUploadBlindWatermarkLinkResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetUploadBlindWatermarkLinkResponse{}
+	_body, _err := client.GetUploadBlindWatermarkLinkWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25589,7 +26113,7 @@ func (client *Client) ModifyOfficeSiteMfaEnabled(request *ModifyOfficeSiteMfaEna
 
 // Summary:
 //
-// Modifies the Network Security Protection Settings for an office network.
+// Modifies the Network Security Protection Settings for office networks.
 //
 // @param request - ModifyOfficeSiteSecurityProtectionRequest
 //
@@ -25637,7 +26161,7 @@ func (client *Client) ModifyOfficeSiteSecurityProtectionWithOptions(request *Mod
 
 // Summary:
 //
-// Modifies the Network Security Protection Settings for an office network.
+// Modifies the Network Security Protection Settings for office networks.
 //
 // @param request - ModifyOfficeSiteSecurityProtectionRequest
 //
@@ -28106,6 +28630,72 @@ func (client *Client) ReleaseIpAddress(request *ReleaseIpAddressRequest) (_resul
 
 // Summary:
 //
+// Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+//
+// @param request - RemoveDesktopGroupConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveDesktopGroupConfigResponse
+func (client *Client) RemoveDesktopGroupConfigWithOptions(request *RemoveDesktopGroupConfigRequest, runtime *dara.RuntimeOptions) (_result *RemoveDesktopGroupConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConfigName) {
+		query["ConfigName"] = request.ConfigName
+	}
+
+	if !dara.IsNil(request.DesktopGroupId) {
+		query["DesktopGroupId"] = request.DesktopGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveDesktopGroupConfig"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveDesktopGroupConfigResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+//
+// @param request - RemoveDesktopGroupConfigRequest
+//
+// @return RemoveDesktopGroupConfigResponse
+func (client *Client) RemoveDesktopGroupConfig(request *RemoveDesktopGroupConfigRequest) (_result *RemoveDesktopGroupConfigResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &RemoveDesktopGroupConfigResponse{}
+	_body, _err := client.RemoveDesktopGroupConfigWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Unshares a folder in a cloud disk.
 //
 // @param tmpReq - RemoveFilePermissionRequest
@@ -30369,6 +30959,61 @@ func (client *Client) StopInvocation(request *StopInvocationRequest) (_result *S
 	runtime := &dara.RuntimeOptions{}
 	_result = &StopInvocationResponse{}
 	_body, _err := client.StopInvocationWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+//
+// @param request - StopPostTransferLogToSlsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return StopPostTransferLogToSlsResponse
+func (client *Client) StopPostTransferLogToSlsWithOptions(request *StopPostTransferLogToSlsRequest, runtime *dara.RuntimeOptions) (_result *StopPostTransferLogToSlsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("StopPostTransferLogToSls"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &StopPostTransferLogToSlsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+//
+// @param request - StopPostTransferLogToSlsRequest
+//
+// @return StopPostTransferLogToSlsResponse
+func (client *Client) StopPostTransferLogToSls(request *StopPostTransferLogToSlsRequest) (_result *StopPostTransferLogToSlsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &StopPostTransferLogToSlsResponse{}
+	_body, _err := client.StopPostTransferLogToSlsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -20,7 +20,7 @@ type ModifyOfficeSiteSecurityProtectionRequest struct {
 	//
 	// This parameter is required.
 	OfficeSiteIds []*string `json:"OfficeSiteIds,omitempty" xml:"OfficeSiteIds,omitempty" type:"Repeated"`
-	// The Network Security Protection Settings for an office network.
+	// The Network Security Protection Settings for the office network.
 	//
 	// This parameter is required.
 	//

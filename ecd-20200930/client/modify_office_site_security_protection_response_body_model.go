@@ -22,11 +22,7 @@ type ModifyOfficeSiteSecurityProtectionResponseBody struct {
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
-	//
-	// - true: The operation is successful.
-	//
-	// - false: The operation fails.
+	// Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
 	//
 	// example:
 	//

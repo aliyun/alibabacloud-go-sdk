@@ -22,7 +22,7 @@ type iDescribeCloudDriveUsersRequest interface {
 }
 
 type DescribeCloudDriveUsersRequest struct {
-	// The ID of the enterprise drive.
+	// The enterprise drive ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type DescribeCloudDriveUsersRequest struct {
 	//
 	// cn-hangzhou+cds-066224****
 	CdsId *string `json:"CdsId,omitempty" xml:"CdsId,omitempty"`
-	// The ID of the end user. If this parameter is not empty, only the personal drive of the specified user is queried. If this parameter is empty, the personal drives of all users are queried.
+	// The end user ID. If you specify this parameter, only the personal drive of the specified user is queried. If you leave this parameter empty, the personal drives of all users are queried.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type DescribeCloudDriveUsersRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set the value to the `NextToken` value returned in the last call to this operation. You do not need to specify this parameter for the first call.
+	// The pagination token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call.
 	//
 	// example:
 	//
 	// aGN4YzAxQGNuLWhhbmd6aG91LjExNzU5NTMyNjgzMTQ1****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Wuying Workspace.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
 	//
 	// This parameter is required.
 	//
