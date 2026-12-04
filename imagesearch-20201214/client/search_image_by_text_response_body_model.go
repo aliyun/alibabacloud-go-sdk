@@ -32,17 +32,17 @@ type SearchImageByTextResponseBody struct {
 	AccessDeniedDetail *SearchImageByTextResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The description information of all returned products.
 	Auctions []*SearchImageByTextResponseBodyAuctions `json:"Auctions,omitempty" xml:"Auctions,omitempty" type:"Repeated"`
-	// The error code. Valid values:
+	// The error code.
 	//
-	// - 0: successful.
+	// - 0: Success.
 	//
-	// - Non-zero value: failed.
+	// - Non-zero: Failure.
 	//
 	// example:
 	//
 	// 0
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The overview of the search results.
+	// The summary of the search results.
 	Head *SearchImageByTextResponseBodyHead `json:"Head,omitempty" xml:"Head,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -50,7 +50,7 @@ type SearchImageByTextResponseBody struct {
 	//
 	// success
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The category information.
+	// All category information.
 	PicInfo *SearchImageByTextResponseBodyPicInfo `json:"PicInfo,omitempty" xml:"PicInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -58,7 +58,7 @@ type SearchImageByTextResponseBody struct {
 	//
 	// B3137727-7D6E-488C-BA21-0E034C38A879
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -175,11 +175,11 @@ func (s *SearchImageByTextResponseBody) Validate() error {
 }
 
 type SearchImageByTextResponseBodyAccessDeniedDetail struct {
-	// The action for the authentication request.
+	// The action of the authentication request.
 	//
 	// example:
 	//
-	// xxx
+	// imagesearch:SearchImageByText
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
 	// The authentication principal information.
 	//
@@ -199,23 +199,23 @@ type SearchImageByTextResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted complete diagnostic message.
+	// The encoded full diagnostic message.
 	//
 	// example:
 	//
-	// xxxxxx
+	// Message
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// Valid values:
+	// The type of the no-permission error. Valid values:
 	//
-	// - ImplicitDeny: no policy is matched.
+	// - ImplicitDeny: No policy is matched.
 	//
-	// - ExplicitDeny: an explicit Deny policy is matched.
+	// - ExplicitDeny: A deny policy is explicitly matched.
 	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// The type of the policy that caused the access denial.
+	// The type of the policy that causes the access denial.
 	//
 	// example:
 	//
@@ -305,31 +305,31 @@ type SearchImageByTextResponseBodyAuctions struct {
 	//
 	// 8888888
 	CategoryId *int32 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
-	// The custom content defined by the user.
+	// The custom content.
 	//
 	// example:
 	//
 	// zidingyi
 	CustomContent *string `json:"CustomContent,omitempty" xml:"CustomContent,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr *int32 `json:"IntAttr,omitempty" xml:"IntAttr,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr2 *int32 `json:"IntAttr2,omitempty" xml:"IntAttr2,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr3 *int32 `json:"IntAttr3,omitempty" xml:"IntAttr3,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
@@ -349,35 +349,35 @@ type SearchImageByTextResponseBodyAuctions struct {
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
 	// The image similarity score. Valid values: 0 to 1.
 	//
-	// > You must upgrade the SDK to V3.1.1 to use this feature.
+	// > This field is available only after you upgrade the SDK to V3.1.1.
 	//
 	// example:
 	//
 	// 1
 	Score *float32 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
-	// xxxx
+	// Sample attribute value
 	StrAttr *string `json:"StrAttr,omitempty" xml:"StrAttr,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
-	// xxxx
+	// Sample attribute value
 	StrAttr2 *string `json:"StrAttr2,omitempty" xml:"StrAttr2,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
-	// xxxx
+	// Sample attribute value
 	StrAttr3 *string `json:"StrAttr3,omitempty" xml:"StrAttr3,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
-	// xxxx
+	// Sample attribute value
 	StrAttr4 *string `json:"StrAttr4,omitempty" xml:"StrAttr4,omitempty"`
 }
 
@@ -511,7 +511,7 @@ func (s *SearchImageByTextResponseBodyAuctions) Validate() error {
 }
 
 type SearchImageByTextResponseBodyHead struct {
-	// The number of results returned.
+	// The number of returned results.
 	//
 	// example:
 	//
@@ -519,11 +519,13 @@ type SearchImageByTextResponseBodyHead struct {
 	DocsFound *int32 `json:"DocsFound,omitempty" xml:"DocsFound,omitempty"`
 	// The number of matched results in the instance.
 	//
+	// > - **[Deprecated]*	- This field is deprecated.
+	//
 	// example:
 	//
 	// 10000
 	DocsReturn *int32 `json:"DocsReturn,omitempty" xml:"DocsReturn,omitempty"`
-	// The time consumed by the search, in milliseconds.
+	// The time taken for the search, in milliseconds.
 	//
 	// example:
 	//

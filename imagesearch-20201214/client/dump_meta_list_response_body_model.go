@@ -18,7 +18,7 @@ type iDumpMetaListResponseBody interface {
 type DumpMetaListResponseBody struct {
 	// The metadata export information.
 	Data *DumpMetaListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *DumpMetaListResponseBody) Validate() error {
 }
 
 type DumpMetaListResponseBodyData struct {
-	// The collection of metadata export tasks.
+	// The metadata export tasks.
 	DumpMetaList []*DumpMetaListResponseBodyDataDumpMetaList `json:"DumpMetaList,omitempty" xml:"DumpMetaList,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -70,7 +70,7 @@ type DumpMetaListResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned.
+	// The number of entries returned on each page.
 	//
 	// example:
 	//
@@ -144,21 +144,21 @@ func (s *DumpMetaListResponseBodyData) Validate() error {
 type DumpMetaListResponseBodyDataDumpMetaList struct {
 	// The error code. Valid values:
 	//
-	// - 0: Succeeded.
+	// - 0: The task is successful.
 	//
-	// - Non-zero: Failed.
+	// - Non-zero: The task failed.
 	//
 	// example:
 	//
 	// 0
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// 500
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The URL for downloading the result. The URL is valid for two hours.
+	// The download URL of the result. The URL is valid for 2 hours.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type DumpMetaListResponseBodyDataDumpMetaList struct {
 	//
 	// success
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The task status. Valid values:
+	// The status of the task. Valid values:
 	//
 	// - PROCESSING: The task is being processed.
 	//
@@ -188,7 +188,7 @@ type DumpMetaListResponseBodyDataDumpMetaList struct {
 	//
 	// 1629095713000
 	UtcCreate *string `json:"UtcCreate,omitempty" xml:"UtcCreate,omitempty"`
-	// The time when the task was last updated. Unit: milliseconds.
+	// The time when the task was updated. Unit: milliseconds.
 	//
 	// example:
 	//

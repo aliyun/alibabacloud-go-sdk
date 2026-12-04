@@ -24,13 +24,13 @@ type iCompareSimilarByImageResponseBody interface {
 }
 
 type CompareSimilarByImageResponseBody struct {
-	// The authentication response details.
+	// The access denied details.
 	AccessDeniedDetail *CompareSimilarByImageResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The error code. Valid values:
 	//
-	// - 0: success.
+	// - 0: The request is successful.
 	//
-	// - Non-zero: failure.
+	// - Non-zero: The request fails.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type CompareSimilarByImageResponseBody struct {
 	//
 	// B3137727-7D6E-488C-BA21-0E034C38A879
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The image similarity score. Valid values: 0 to 1.
+	// The similarity score of the images. Valid values: 0 to 1.
 	//
 	// example:
 	//
@@ -134,47 +134,47 @@ func (s *CompareSimilarByImageResponseBody) Validate() error {
 }
 
 type CompareSimilarByImageResponseBodyAccessDeniedDetail struct {
-	// The action for the authentication request.
+	// The action in the authorization request.
 	//
 	// example:
 	//
 	// xxx
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The authentication principal information.
+	// The display name of the principal.
 	//
 	// example:
 	//
 	// 111
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The Alibaba Cloud account ID of the authentication principal.
+	// The ID of the Alibaba Cloud account that owns the principal.
 	//
 	// example:
 	//
 	// 222
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The type of the authentication principal.
+	// The type of the principal.
 	//
 	// example:
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// xxxxxx
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// Valid values:
+	// The type of the no-permission error. Valid values:
 	//
-	// - ImplicitDeny: no policy is matched.
+	// - ImplicitDeny: No policy is matched.
 	//
-	// - ExplicitDeny: an explicit Deny policy is matched.
+	// - ExplicitDeny: A Deny policy is explicitly matched.
 	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// The type of the policy that caused the access denial.
+	// The type of the policy that causes the access denial.
 	//
 	// example:
 	//

@@ -22,11 +22,11 @@ type iDeleteImageResponseBody interface {
 }
 
 type DeleteImageResponseBody struct {
-	// The error code. Valid values:
+	// The error code.
 	//
-	// - 0: success.
+	// - 0: Success.
 	//
-	// - Non-zero value: failure.
+	// - Non-zero: Failure.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DeleteImageResponseBody struct {
 	//
 	// 0703956F-9BCC-48FA-99F7-96C0BF449C69
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *DeleteImageResponseBody) Validate() error {
 }
 
 type DeleteImageResponseBodyData struct {
-	// The deleted PicName.
+	// The names of the deleted images.
 	//
 	// example:
 	//

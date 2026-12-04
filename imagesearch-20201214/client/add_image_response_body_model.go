@@ -24,9 +24,9 @@ type iAddImageResponseBody interface {
 type AddImageResponseBody struct {
 	// The error code.
 	//
-	// - 0: success.
+	// - 0: The request is successful.
 	//
-	// - Non-zero: failure.
+	// - Non-zero: The request failed.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type AddImageResponseBody struct {
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The error message.
 	//
-	// > No data is returned for successful requests. Error messages are returned for failed requests.
+	// > No data is returned for a successful request. An error message is returned for a failed request.
 	//
 	// example:
 	//
@@ -119,9 +119,9 @@ func (s *AddImageResponseBody) Validate() error {
 }
 
 type AddImageResponseBodyPicInfo struct {
-	// The information about all categories supported by the system.
+	// All categories supported by the system.
 	AllCategories []*AddImageResponseBodyPicInfoAllCategories `json:"AllCategories,omitempty" xml:"AllCategories,omitempty" type:"Repeated"`
-	// The category prediction result. If the user specifies a category in the request, the specified category is used.
+	// The category prediction result. If a category is specified in the request, the specified category is used.
 	//
 	// example:
 	//
@@ -129,9 +129,9 @@ type AddImageResponseBodyPicInfo struct {
 	CategoryId *int32 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
 	// The collection of subject identification results.
 	//
-	// > Upgrade to V3.1.1 or later to use this feature.
+	// > You must upgrade the SDK to V3.1.1 or later to use this parameter.
 	MultiRegion []*AddImageResponseBodyPicInfoMultiRegion `json:"MultiRegion,omitempty" xml:"MultiRegion,omitempty" type:"Repeated"`
-	// The subject identification result. The subject region of the image, in the format of `x1,x2,y1,y2`, where `x1,y1` is the upper-left point and `x2,y2` is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+	// The subject identification result. The subject area of the image. The format is `x1,x2,y1,y2`, where `x1,y1` specifies the upper-left corner and `x2,y2` specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
 	//
 	// example:
 	//
@@ -251,7 +251,7 @@ func (s *AddImageResponseBodyPicInfoAllCategories) Validate() error {
 }
 
 type AddImageResponseBodyPicInfoMultiRegion struct {
-	// The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.
+	// The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 specifies the upper-left corner and x2,y2 specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
 	//
 	// example:
 	//

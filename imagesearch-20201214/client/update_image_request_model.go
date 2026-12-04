@@ -38,45 +38,97 @@ type iUpdateImageRequest interface {
 type UpdateImageRequest struct {
 	// The custom content. The content can be up to 4,096 characters in length.
 	//
-	// >This field is returned when you call the "<props="china">[SearchImageByPic](https://help.aliyun.com/document_detail/202282.html)<props="intl">[SearchImageByPic](https://www.alibabacloud.com/help/zh/image-search/latest/updateimage)" operation. For example, you can add text such as image descriptions.
+	// > This field is returned when you call the "<props="china">[Search by image](https://help.aliyun.com/document_detail/202282.html)<props="intl">[Search by image](https://www.alibabacloud.com/help/zh/image-search/latest/updateimage)" operation. For example, you can add text such as the image description.
+	//
+	// example:
+	//
+	// zidingyi
 	CustomContent *string `json:"CustomContent,omitempty" xml:"CustomContent,omitempty"`
 	// The name of the Image Search instance. The name can be up to 20 characters in length.
 	//
-	// If you have purchased an Image Search instance, go to the [Image Search console](https://imagesearch.console.aliyun.com/) to view the instance name.
+	// If you have purchased an Image Search instance, log on to the [Image Search console](https://imagesearch.console.aliyun.com/) to view the instance name.
 	//
-	// If you have not purchased an Image Search instance, see [Activate the service](https://help.aliyun.com/document_detail/179178.html) and [Create an instance](https://help.aliyun.com/document_detail/66569.html).
+	// If you have not purchased an Image Search instance, refer to [Activate the service](https://help.aliyun.com/document_detail/179178.html) and [Create an instance](https://help.aliyun.com/document_detail/66569.html).
 	//
-	// >The instance name is not the instance ID. Make sure to distinguish between them.
+	// > The instance name is not the instance ID. Distinguish between them when using this parameter.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// demoinstance1
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The integer attribute. This attribute can be used to filter query results. This field is returned in query results.
+	// The integer attribute. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// 2
 	IntAttr *int32 `json:"IntAttr,omitempty" xml:"IntAttr,omitempty"`
-	// The integer attribute. This attribute can be used to filter query results. This field is returned in query results.
+	// The integer attribute. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// 20
 	IntAttr2 *int32 `json:"IntAttr2,omitempty" xml:"IntAttr2,omitempty"`
-	// The integer attribute. This attribute can be used to filter query results. This field is returned in query results.
+	// The integer attribute. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// 33
 	IntAttr3 *int32 `json:"IntAttr3,omitempty" xml:"IntAttr3,omitempty"`
-	// The integer attribute. This attribute can be used to filter query results. This field is returned in query results.
+	// The integer attribute. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// 33
 	IntAttr4 *int32 `json:"IntAttr4,omitempty" xml:"IntAttr4,omitempty"`
 	// The image name. The name can be up to 256 characters in length.
 	//
-	// > - The combination of ProductId and PicName uniquely identifies an image.
+	// > - An image is uniquely identified by a ProductId and a PicName. The ProductId and PicName cannot be modified.
 	//
-	// - If you add an image multiple times with the same ProductId and PicName, the most recently added image takes effect and the previously added images are replaced.
+	// - If you add multiple images with the same ProductId and PicName, the last added image overwrites the previously added images.
+	//
+	// - If you do not specify PicName, the image information is modified based on the ProductId.
+	//
+	// - If you specify PicName, the image information is modified based on the ProductId and PicName.
+	//
+	// example:
+	//
+	// namexxx.jpg
 	PicName *string `json:"PicName,omitempty" xml:"PicName,omitempty"`
 	// The product ID. The ID can be up to 256 characters in length.
 	//
-	// >A product can have multiple images. You can customize the value of this parameter based on your business requirements. For example: top001, pants002.
+	// > A product can have multiple images. Customize the parameter value based on your business requirements. Examples: Shirt001 and Pants002.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 2092061_1
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The string attribute. The attribute can be up to 128 characters in length. It can be used to filter query results. This field is returned in query results.
+	// The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// ss
 	StrAttr *string `json:"StrAttr,omitempty" xml:"StrAttr,omitempty"`
-	// The string attribute. The attribute can be up to 128 characters in length. It can be used to filter query results. This field is returned in query results.
+	// The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// test
 	StrAttr2 *string `json:"StrAttr2,omitempty" xml:"StrAttr2,omitempty"`
-	// The string attribute. The attribute can be up to 128 characters in length. It can be used to filter query results. This field is returned in query results.
+	// The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// ss
 	StrAttr3 *string `json:"StrAttr3,omitempty" xml:"StrAttr3,omitempty"`
-	// The string attribute. The attribute can be up to 128 characters in length. It can be used to filter query results. This field is returned in query results.
+	// The string attribute. The attribute can be up to 128 characters in length. This attribute can be used to filter query results and is returned in the response.
+	//
+	// example:
+	//
+	// ss
 	StrAttr4 *string `json:"StrAttr4,omitempty" xml:"StrAttr4,omitempty"`
 }
 

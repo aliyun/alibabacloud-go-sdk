@@ -22,13 +22,13 @@ type iSearchImageByFilterResponseBody interface {
 }
 
 type SearchImageByFilterResponseBody struct {
-	// The product description information returned.
+	// The description information of all returned products.
 	Auctions []*SearchImageByFilterResponseBodyAuctions `json:"Auctions,omitempty" xml:"Auctions,omitempty" type:"Repeated"`
-	// The error code.
+	// The error code. Valid values:
 	//
-	// - 0: success.
+	// - 0: The request is successful.
 	//
-	// - Non-zero: failure.
+	// - Non-zero: The request fails.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type SearchImageByFilterResponseBody struct {
 	//
 	// success
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -127,31 +127,31 @@ type SearchImageByFilterResponseBodyAuctions struct {
 	//
 	// 8888888
 	CategoryId *int32 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
-	// The user-defined content.
+	// The custom content.
 	//
 	// example:
 	//
 	// zidingyi
 	CustomContent *string `json:"CustomContent,omitempty" xml:"CustomContent,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr *int32 `json:"IntAttr,omitempty" xml:"IntAttr,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr2 *int32 `json:"IntAttr2,omitempty" xml:"IntAttr2,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr3 *int32 `json:"IntAttr3,omitempty" xml:"IntAttr3,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
@@ -169,25 +169,25 @@ type SearchImageByFilterResponseBodyAuctions struct {
 	//
 	// 2092061_1
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
 	// test
 	StrAttr *string `json:"StrAttr,omitempty" xml:"StrAttr,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
 	// test
 	StrAttr2 *string `json:"StrAttr2,omitempty" xml:"StrAttr2,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
 	// test
 	StrAttr3 *string `json:"StrAttr3,omitempty" xml:"StrAttr3,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//

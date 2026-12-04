@@ -22,15 +22,31 @@ type iUpdateImageResponseBody interface {
 type UpdateImageResponseBody struct {
 	// The error code.
 	//
-	// - 0: The request was successful.
+	// - 0: Success.
 	//
-	// - Non-zero: The request failed.
+	// - Non-zero: Failure.
+	//
+	// example:
+	//
+	// 0
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The error message.
+	//
+	// example:
+	//
+	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
+	//
+	// example:
+	//
+	// E0845DE6-52AF-4B50-9F15-51ED4044E6AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
+	//
+	// example:
+	//
+	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

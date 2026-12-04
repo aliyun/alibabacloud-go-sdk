@@ -16,9 +16,9 @@ type iIncreaseListResponseBody interface {
 }
 
 type IncreaseListResponseBody struct {
-	// The batch task information.
+	// The returned batch task information.
 	Data *IncreaseListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -63,13 +63,13 @@ func (s *IncreaseListResponseBody) Validate() error {
 
 type IncreaseListResponseBodyData struct {
 	Increments *IncreaseListResponseBodyDataIncrements `json:"Increments,omitempty" xml:"Increments,omitempty" type:"Struct"`
-	// The current page number.
+	// The current page number of the returned results.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned.
+	// The number of returned entries.
 	//
 	// example:
 	//

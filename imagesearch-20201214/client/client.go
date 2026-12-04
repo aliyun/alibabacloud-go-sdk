@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,19 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("regional")
-	client.EndpointMap = map[string]*string{
-		"eu-central-1":   dara.String("imagesearch.eu-central-1.aliyuncs.com"),
-		"cn-shenzhen":    dara.String("imagesearch.cn-shenzhen.aliyuncs.com"),
-		"cn-shanghai":    dara.String("imagesearch.cn-shanghai.aliyuncs.com"),
-		"cn-hongkong":    dara.String("imagesearch.cn-hongkong.aliyuncs.com"),
-		"cn-hangzhou":    dara.String("imagesearch.cn-hangzhou.aliyuncs.com"),
-		"cn-beijing":     dara.String("imagesearch.cn-beijing.aliyuncs.com"),
-		"ap-southeast-2": dara.String("imagesearch.ap-southeast-2.aliyuncs.com"),
-		"ap-southeast-1": dara.String("imagesearch.ap-southeast-1.aliyuncs.com"),
-		"ap-south-1":     dara.String("imagesearch.ap-south-1.aliyuncs.com"),
-		"ap-northeast-1": dara.String("imagesearch.ap-northeast-1.aliyuncs.com"),
+	client.ProductId = dara.String("ImageSearch")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
 	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -151,19 +147,19 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.
+// Adds image information to an Image Search instance.
 //
 // Description:
 //
-// ## Description
+// ## Usage notes
 //
 // This operation adds image information to an Image Search instance.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
+// For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
 //
-// Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.
+// For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.
 //
 // @param request - AddImageRequest
 //
@@ -267,19 +263,19 @@ func (client *Client) AddImageWithOptions(request *AddImageRequest, runtime *dar
 
 // Summary:
 //
-// Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.
+// Adds image information to an Image Search instance.
 //
 // Description:
 //
-// ## Description
+// ## Usage notes
 //
 // This operation adds image information to an Image Search instance.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
+// For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
 //
-// Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.
+// For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.
 //
 // @param request - AddImageRequest
 //
@@ -378,7 +374,7 @@ func (client *Client) AddImageAdvance(request *AddImageAdvanceRequest, runtime *
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -386,7 +382,7 @@ func (client *Client) AddImageAdvance(request *AddImageAdvanceRequest, runtime *
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -404,21 +400,21 @@ func (client *Client) AddImageAdvance(request *AddImageAdvanceRequest, runtime *
 
 // Summary:
 //
-// # CheckImageExists
+// Checks whether an image exists.
 //
 // Description:
 //
-// ## How-To
+// ## Usage notes
 //
-// This API is used to query image information in an Image Search instance based on an image.
+// This operation queries image information in an Image Search instance based on an image.
 //
-// ## QPS Limit
+// ## QPS limits
 //
-// The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
 //
-// ### SDK Version Guide
+// ### SDK version notes
 //
-// Upgrade the Image SDK to version V3.1.1 to use the "subject identification" and "similarity score" features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+// The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
 //
 // @param request - CheckImageExistsRequest
 //
@@ -470,21 +466,21 @@ func (client *Client) CheckImageExistsWithOptions(request *CheckImageExistsReque
 
 // Summary:
 //
-// # CheckImageExists
+// Checks whether an image exists.
 //
 // Description:
 //
-// ## How-To
+// ## Usage notes
 //
-// This API is used to query image information in an Image Search instance based on an image.
+// This operation queries image information in an Image Search instance based on an image.
 //
-// ## QPS Limit
+// ## QPS limits
 //
-// The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
 //
-// ### SDK Version Guide
+// ### SDK version notes
 //
-// Upgrade the Image SDK to version V3.1.1 to use the "subject identification" and "similarity score" features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+// The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
 //
 // @param request - CheckImageExistsRequest
 //
@@ -502,7 +498,7 @@ func (client *Client) CheckImageExists(request *CheckImageExistsRequest) (_resul
 
 // Summary:
 //
-// Compares two images and returns a similarity score.
+// Compares the similarity between two images.
 //
 // @param request - CompareSimilarByImageRequest
 //
@@ -554,7 +550,7 @@ func (client *Client) CompareSimilarByImageWithOptions(request *CompareSimilarBy
 
 // Summary:
 //
-// Compares two images and returns a similarity score.
+// Compares the similarity between two images.
 //
 // @param request - CompareSimilarByImageRequest
 //
@@ -653,7 +649,7 @@ func (client *Client) CompareSimilarByImageAdvance(request *CompareSimilarByImag
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -661,7 +657,7 @@ func (client *Client) CompareSimilarByImageAdvance(request *CompareSimilarByImag
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -683,7 +679,7 @@ func (client *Client) CompareSimilarByImageAdvance(request *CompareSimilarByImag
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -691,7 +687,7 @@ func (client *Client) CompareSimilarByImageAdvance(request *CompareSimilarByImag
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -709,19 +705,19 @@ func (client *Client) CompareSimilarByImageAdvance(request *CompareSimilarByImag
 
 // Summary:
 //
-// This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.
+// Deletes image information from an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to delete image information from an Image Search instance.
+// This operation deletes image information from an Image Search instance.
 //
-// >- If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.
+// >- If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.
+// The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.
 //
 // @param request - DeleteImageRequest
 //
@@ -781,19 +777,19 @@ func (client *Client) DeleteImageWithOptions(request *DeleteImageRequest, runtim
 
 // Summary:
 //
-// This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.
+// Deletes image information from an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to delete image information from an Image Search instance.
+// This operation deletes image information from an Image Search instance.
 //
-// >- If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.
+// >- If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.
+// The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.
 //
 // @param request - DeleteImageRequest
 //
@@ -811,19 +807,19 @@ func (client *Client) DeleteImage(request *DeleteImageRequest) (_result *DeleteI
 
 // Summary:
 //
-// This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.
+// Queries the information about an Image Search instance by name.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation queries instance information from an Image Search instance.
+// This operation queries the information about an Image Search instance.
 //
-// > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
 // ## QPS limit
 //
-// The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.
 //
 // @param request - DetailRequest
 //
@@ -867,19 +863,19 @@ func (client *Client) DetailWithOptions(request *DetailRequest, runtime *dara.Ru
 
 // Summary:
 //
-// This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.
+// Queries the information about an Image Search instance by name.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation queries instance information from an Image Search instance.
+// This operation queries the information about an Image Search instance.
 //
-// > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
 // ## QPS limit
 //
-// The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.
 //
 // @param request - DetailRequest
 //
@@ -897,21 +893,21 @@ func (client *Client) Detail(request *DetailRequest) (_result *DetailResponse, _
 
 // Summary:
 //
-// This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.
+// Creates a metadata export task for an Image Search instance based on the instance name.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
 // This operation submits a metadata export task to an Image Search instance.
 //
-// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
 // ## QPS limit
 //
-// The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.
 //
-// > You cannot submit a new metadata export task while the previous metadata export task is still in progress.
+// > You cannot submit a new metadata export task until the previous one is completed.
 //
 // @param request - DumpMetaRequest
 //
@@ -955,21 +951,21 @@ func (client *Client) DumpMetaWithOptions(request *DumpMetaRequest, runtime *dar
 
 // Summary:
 //
-// This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.
+// Creates a metadata export task for an Image Search instance based on the instance name.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
 // This operation submits a metadata export task to an Image Search instance.
 //
-// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
 // ## QPS limit
 //
-// The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.
 //
-// > You cannot submit a new metadata export task while the previous metadata export task is still in progress.
+// > You cannot submit a new metadata export task until the previous one is completed.
 //
 // @param request - DumpMetaRequest
 //
@@ -987,19 +983,19 @@ func (client *Client) DumpMeta(request *DumpMetaRequest) (_result *DumpMetaRespo
 
 // Summary:
 //
-// Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.
+// Queries the metadata export tasks in an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
 // This operation queries metadata export tasks in an Image Search instance.
 //
-// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for query operations is 1. A maximum of one request can be processed per second.
 //
 // @param request - DumpMetaListRequest
 //
@@ -1055,19 +1051,19 @@ func (client *Client) DumpMetaListWithOptions(request *DumpMetaListRequest, runt
 
 // Summary:
 //
-// Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.
+// Queries the metadata export tasks in an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
 // This operation queries metadata export tasks in an Image Search instance.
 //
-// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for query operations is 1. A maximum of one request can be processed per second.
 //
 // @param request - DumpMetaListRequest
 //
@@ -1085,21 +1081,21 @@ func (client *Client) DumpMetaList(request *DumpMetaListRequest) (_result *DumpM
 
 // Summary:
 //
-// Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.
+// Creates a batch task for an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to submit a batch task to an Image Search instance.
+// This operation submits a batch task to an Image Search instance.
 //
-// > <props="china">For more information about the product or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us by using DingTalk group 35035130.
+// > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
 // Only one batch task can run at a time.
 //
-// > You cannot submit a new batch task until the previous batch task is complete.
+// > You cannot submit a new batch task if the previous batch task is not completed.
 //
 // @param request - IncreaseInstanceRequest
 //
@@ -1155,21 +1151,21 @@ func (client *Client) IncreaseInstanceWithOptions(request *IncreaseInstanceReque
 
 // Summary:
 //
-// Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.
+// Creates a batch task for an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to submit a batch task to an Image Search instance.
+// This operation submits a batch task to an Image Search instance.
 //
-// > <props="china">For more information about the product or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us by using DingTalk group 35035130.
+// > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
 // Only one batch task can run at a time.
 //
-// > You cannot submit a new batch task until the previous batch task is complete.
+// > You cannot submit a new batch task if the previous batch task is not completed.
 //
 // @param request - IncreaseInstanceRequest
 //
@@ -1187,19 +1183,19 @@ func (client *Client) IncreaseInstance(request *IncreaseInstanceRequest) (_resul
 
 // Summary:
 //
-// Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.
+// Queries the batch tasks in an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to query batch tasks in an Image Search instance.
+// This operation queries batch tasks in an Image Search instance.
 //
-// > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.
 //
 // @param request - IncreaseListRequest
 //
@@ -1263,19 +1259,19 @@ func (client *Client) IncreaseListWithOptions(request *IncreaseListRequest, runt
 
 // Summary:
 //
-// Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.
+// Queries the batch tasks in an Image Search instance.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to query batch tasks in an Image Search instance.
+// This operation queries batch tasks in an Image Search instance.
 //
-// > For more product details or technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.
+// The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.
 //
 // @param request - IncreaseListRequest
 //
@@ -1293,7 +1289,7 @@ func (client *Client) IncreaseList(request *IncreaseListRequest) (_result *Incre
 
 // Summary:
 //
-// This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.
+// This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.
 //
 // @param request - SearchImageByFilterRequest
 //
@@ -1349,7 +1345,7 @@ func (client *Client) SearchImageByFilterWithOptions(request *SearchImageByFilte
 
 // Summary:
 //
-// This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.
+// This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.
 //
 // @param request - SearchImageByFilterRequest
 //
@@ -1367,19 +1363,19 @@ func (client *Client) SearchImageByFilter(request *SearchImageByFilterRequest) (
 
 // Summary:
 //
-// This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.
+// Queries image information in an Image Search instance by name.
 //
 // Description:
 //
-// ### Operation description
+// ### Usage notes
 //
 // This operation queries image information in an Image Search instance by name (ProductId and PicName).
 //
-// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
 //
 // @param request - SearchImageByNameRequest
 //
@@ -1457,19 +1453,19 @@ func (client *Client) SearchImageByNameWithOptions(request *SearchImageByNameReq
 
 // Summary:
 //
-// This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.
+// Queries image information in an Image Search instance by name.
 //
 // Description:
 //
-// ### Operation description
+// ### Usage notes
 //
 // This operation queries image information in an Image Search instance by name (ProductId and PicName).
 //
-// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ### QPS limit
+// ### QPS limits
 //
-// The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.
 //
 // @param request - SearchImageByNameRequest
 //
@@ -1487,23 +1483,23 @@ func (client *Client) SearchImageByName(request *SearchImageByNameRequest) (_res
 
 // Summary:
 //
-// This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.
+// Queries the information about images in an Image Search instance based on a specified image.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to search for image information in an Image Search instance by image.
+// This operation queries the information about images in an Image Search instance based on a specified image.
 //
-// > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.
 //
-// ### SDK version description
+// ### SDK version notes
 //
-// Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+// The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
 //
 // @param request - SearchImageByPicRequest
 //
@@ -1585,23 +1581,23 @@ func (client *Client) SearchImageByPicWithOptions(request *SearchImageByPicReque
 
 // Summary:
 //
-// This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.
+// Queries the information about images in an Image Search instance based on a specified image.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to search for image information in an Image Search instance by image.
+// This operation queries the information about images in an Image Search instance based on a specified image.
 //
-// > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through DingTalk group (35035130).
+// > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.
 //
-// ### SDK version description
+// ### SDK version notes
 //
-// Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+// The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
 //
 // @param request - SearchImageByPicRequest
 //
@@ -1700,7 +1696,7 @@ func (client *Client) SearchImageByPicAdvance(request *SearchImageByPicAdvanceRe
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -1708,7 +1704,7 @@ func (client *Client) SearchImageByPicAdvance(request *SearchImageByPicAdvanceRe
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -1726,23 +1722,23 @@ func (client *Client) SearchImageByPicAdvance(request *SearchImageByPicAdvanceRe
 
 // Summary:
 //
-// This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.
+// Queries the image information in an Image Search instance based on text.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.
+// This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.
 //
 // > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.
 //
-// ### SDK version description
+// ### SDK version notes
 //
-// Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+// If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
 //
 // @param request - SearchImageByTextRequest
 //
@@ -1812,23 +1808,23 @@ func (client *Client) SearchImageByTextWithOptions(request *SearchImageByTextReq
 
 // Summary:
 //
-// This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.
+// Queries the image information in an Image Search instance based on text.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.
+// This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.
 //
 // > <props="china">For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
-// ## QPS limit
+// ## QPS limits
 //
-// You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.
+// You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.
 //
-// ### SDK version description
+// ### SDK version notes
 //
-// Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
+// If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see [Java SDK](https://help.aliyun.com/document_detail/179188.html).
 //
 // @param request - SearchImageByTextRequest
 //
@@ -1846,29 +1842,29 @@ func (client *Client) SearchImageByText(request *SearchImageByTextRequest) (_res
 
 // Summary:
 //
-// Updates the image information in an Image Search instance.
+// Modifies the image information in an Image Search instance.
 //
 // Description:
 //
 // ## Usage notes
 //
-// This operation updates the image information in an Image Search instance based on the product ID and image name.
+// This operation modifies image information in an Image Search instance based on the product ID and image name.
 //
-// > - The instance must meet the creation date requirements.
+// > - The instance must meet specific creation time requirements.
 //
 // <props="china">
 //
-// - Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+// - Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
 //
 // <props="intl">
 //
-// - Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.
+// - Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.
 //
-// - For more information about the product and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+// - For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
 // ## QPS limit
 //
-// The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.
+// The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.
 //
 // @param request - UpdateImageRequest
 //
@@ -1958,29 +1954,29 @@ func (client *Client) UpdateImageWithOptions(request *UpdateImageRequest, runtim
 
 // Summary:
 //
-// Updates the image information in an Image Search instance.
+// Modifies the image information in an Image Search instance.
 //
 // Description:
 //
 // ## Usage notes
 //
-// This operation updates the image information in an Image Search instance based on the product ID and image name.
+// This operation modifies image information in an Image Search instance based on the product ID and image name.
 //
-// > - The instance must meet the creation date requirements.
+// > - The instance must meet specific creation time requirements.
 //
 // <props="china">
 //
-// - Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+// - Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
 //
 // <props="intl">
 //
-// - Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.
+// - Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.
 //
-// - For more information about the product and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
+// - For more product details and technical support, click [Online Consultation](https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2) or contact us through the DingTalk group (35035130).
 //
 // ## QPS limit
 //
-// The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.
+// The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.
 //
 // @param request - UpdateImageRequest
 //
@@ -1989,6 +1985,28 @@ func (client *Client) UpdateImage(request *UpdateImageRequest) (_result *UpdateI
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateImageResponse{}
 	_body, _err := client.UpdateImageWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) _uploadOSSObject(bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := client._postOSSObject(bucketName, form, runtime)
 	if _err != nil {
 		return _result, _err
 	}

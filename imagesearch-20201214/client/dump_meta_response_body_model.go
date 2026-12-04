@@ -18,9 +18,9 @@ type iDumpMetaResponseBody interface {
 }
 
 type DumpMetaResponseBody struct {
-	// The returned result of the task execution.
+	// The task execution result.
 	Data *DumpMetaResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type DumpMetaResponseBodyData struct {
 	//
 	// PROCESSING
 	DumpMetaStatus *string `json:"DumpMetaStatus,omitempty" xml:"DumpMetaStatus,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

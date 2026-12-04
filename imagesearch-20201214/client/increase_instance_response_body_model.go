@@ -18,15 +18,15 @@ type iIncreaseInstanceResponseBody interface {
 }
 
 type IncreaseInstanceResponseBody struct {
-	// The returned result of the task.
+	// The task execution result.
 	Data *IncreaseInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 36C43E96-8F68-44AA-B1AF-B1F7AB94A6C1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ func (s *IncreaseInstanceResponseBody) Validate() error {
 }
 
 type IncreaseInstanceResponseBodyData struct {
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type IncreaseInstanceResponseBodyData struct {
 	//
 	// - FAIL: The task failed.
 	//
-	// - SUCCESS: The task is complete.
+	// - SUCCESS: The task is completed.
 	//
 	// example:
 	//

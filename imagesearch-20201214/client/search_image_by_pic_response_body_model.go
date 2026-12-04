@@ -26,19 +26,19 @@ type iSearchImageByPicResponseBody interface {
 }
 
 type SearchImageByPicResponseBody struct {
-	// The descriptions of all returned products.
+	// The description information of all returned products.
 	Auctions []*SearchImageByPicResponseBodyAuctions `json:"Auctions,omitempty" xml:"Auctions,omitempty" type:"Repeated"`
 	// The error code.
 	//
-	// - 0: successful.
+	// - 0: Success.
 	//
-	// - Non-zero: failed.
+	// - Non-zero: Failure.
 	//
 	// example:
 	//
 	// 0
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The overview of the search results.
+	// The summary of the search results.
 	Head *SearchImageByPicResponseBodyHead `json:"Head,omitempty" xml:"Head,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -46,7 +46,7 @@ type SearchImageByPicResponseBody struct {
 	//
 	// success
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The information such as category prediction and subject identification results.
+	// The information such as the category prediction and subject identification results.
 	PicInfo *SearchImageByPicResponseBodyPicInfo `json:"PicInfo,omitempty" xml:"PicInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -163,31 +163,31 @@ type SearchImageByPicResponseBodyAuctions struct {
 	//
 	// 8888888
 	CategoryId *int32 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
-	// The user-defined content.
+	// The custom content.
 	//
 	// example:
 	//
 	// zidingyi
 	CustomContent *string `json:"CustomContent,omitempty" xml:"CustomContent,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr *int32 `json:"IntAttr,omitempty" xml:"IntAttr,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 20
 	IntAttr2 *int32 `json:"IntAttr2,omitempty" xml:"IntAttr2,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
 	// 2
 	IntAttr3 *int32 `json:"IntAttr3,omitempty" xml:"IntAttr3,omitempty"`
-	// The integer type attribute.
+	// The integer attribute.
 	//
 	// example:
 	//
@@ -207,7 +207,7 @@ type SearchImageByPicResponseBodyAuctions struct {
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
 	// The image similarity score. Valid values: 0 to 1.
 	//
-	// > You must upgrade to V3.1.1 to use this feature.
+	// > To use this field, you must upgrade the SDK to V3.1.1.
 	//
 	// example:
 	//
@@ -215,37 +215,37 @@ type SearchImageByPicResponseBodyAuctions struct {
 	Score *float32 `json:"Score,omitempty" xml:"Score,omitempty"`
 	// The system scoring information.
 	//
-	// > - This field is deprecated. Use Score instead.
+	// > - **[Deprecated]*	- This field is deprecated. We recommend that you use Score.
 	//
-	// - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A higher value indicates higher relevance to the query image. The scoring varies depending on the algorithm model.
+	// - SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A larger value indicates a higher relevance to the queried image. This varies based on the algorithm model.
 	//
-	// - When the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
+	// - If the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.
 	//
-	// - For other category values, the value range of SortExprValues is 0 to 5.37633353624177e+24. This score reaches its maximum when two images are identical.
+	// - If the category is other values, the value range of SortExprValues is 0 to 5.37633353624177e+24. The score reaches the maximum value when the two images are exactly the same.
 	//
 	// example:
 	//
 	// 5.37633353624177e+24;0
 	SortExprValues *string `json:"SortExprValues,omitempty" xml:"SortExprValues,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
 	// test
 	StrAttr *string `json:"StrAttr,omitempty" xml:"StrAttr,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
 	// test
 	StrAttr2 *string `json:"StrAttr2,omitempty" xml:"StrAttr2,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
 	// test
 	StrAttr3 *string `json:"StrAttr3,omitempty" xml:"StrAttr3,omitempty"`
-	// The string type attribute.
+	// The string attribute.
 	//
 	// example:
 	//
@@ -392,19 +392,21 @@ func (s *SearchImageByPicResponseBodyAuctions) Validate() error {
 }
 
 type SearchImageByPicResponseBodyHead struct {
-	// The number of results returned.
+	// The number of returned results.
 	//
 	// example:
 	//
 	// 10
 	DocsFound *int32 `json:"DocsFound,omitempty" xml:"DocsFound,omitempty"`
-	// The number of results matched in the instance.
+	// The number of matched results in the instance.
+	//
+	// > - **[Deprecated]*	- This field is deprecated.
 	//
 	// example:
 	//
 	// 10000
 	DocsReturn *int32 `json:"DocsReturn,omitempty" xml:"DocsReturn,omitempty"`
-	// The search duration, in milliseconds.
+	// The time taken for the search, in milliseconds.
 	//
 	// example:
 	//
@@ -454,7 +456,7 @@ func (s *SearchImageByPicResponseBodyHead) Validate() error {
 type SearchImageByPicResponseBodyPicInfo struct {
 	// The information about all categories supported by the system.
 	AllCategories []*SearchImageByPicResponseBodyPicInfoAllCategories `json:"AllCategories,omitempty" xml:"AllCategories,omitempty" type:"Repeated"`
-	// The category prediction result. If the category is specified in the request, the value specified in the request is used.
+	// The category prediction result. If a category is specified in the request, the specified category is used.
 	//
 	// example:
 	//
@@ -462,9 +464,9 @@ type SearchImageByPicResponseBodyPicInfo struct {
 	CategoryId *int32 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
 	// The collection of subject identification results.
 	//
-	// > You must upgrade to V3.1.1 to use this feature.
+	// > To use this field, you must upgrade the SDK to V3.1.1.
 	MultiRegion []*SearchImageByPicResponseBodyPicInfoMultiRegion `json:"MultiRegion,omitempty" xml:"MultiRegion,omitempty" type:"Repeated"`
-	// The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.
+	// The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
 	//
 	// example:
 	//
@@ -584,7 +586,7 @@ func (s *SearchImageByPicResponseBodyPicInfoAllCategories) Validate() error {
 }
 
 type SearchImageByPicResponseBodyPicInfoMultiRegion struct {
-	// The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.
+	// The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.
 	//
 	// example:
 	//

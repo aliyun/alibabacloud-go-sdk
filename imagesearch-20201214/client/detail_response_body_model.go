@@ -26,7 +26,7 @@ type DetailResponseBody struct {
 	//
 	// 36C43E96-8F68-44AA-B1AF-B1F7AB94A6C1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ func (s *DetailResponseBody) Validate() error {
 }
 
 type DetailResponseBodyInstance struct {
-	// The maximum image capacity of the plan. Unit: 10,000.
+	// The capacity of the service plan. Unit: 10,000.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type DetailResponseBodyInstance struct {
 	//
 	// imagesearchName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The QPS of the plan.
+	// The QPS of the service plan.
 	//
 	// example:
 	//
@@ -105,9 +105,27 @@ type DetailResponseBodyInstance struct {
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
 	// The Image Search model.
 	//
-	// <props="intl">Valid values: 0: product image search. 1: generic image search.
+	// <props="intl">Valid values:
 	//
-	// <props="china">Valid values: 0: product image search. 1: generic image search. 2: fabric search. 3 and 7: trademark search. 4: copyright search. 5: furniture search. 6: hardware search..
+	// - 0: product image search.
+	//
+	// - 1: generic image search.
+	//
+	// <props="china">Valid values:
+	//
+	// - 0: product image search.
+	//
+	// - 1: generic image search.
+	//
+	// - 2: fabric search.
+	//
+	// - 3 and 7: trademark search.
+	//
+	// - 4: copyright search.
+	//
+	// - 5: furniture search.
+	//
+	// - 6: hardware search.
 	//
 	// example:
 	//
