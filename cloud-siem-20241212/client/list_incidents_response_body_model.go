@@ -28,19 +28,19 @@ type iListIncidentsResponseBody interface {
 type ListIncidentsResponseBody struct {
 	// The list of incidents.
 	Incidents []*ListIncidentsResponseBodyIncidents `json:"Incidents,omitempty" xml:"Incidents,omitempty" type:"Repeated"`
-	// The maximum number of entries to return in this call.
+	// The maximum number of entries to return in this request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.
+	// The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
 	//
 	// example:
 	//
 	// AAAAAUqcj6VO4E3ECWIrFczs****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number.
+	// The page number of the current page.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type ListIncidentsResponseBody struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request message ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type ListIncidentsResponseBodyIncidents struct {
 	//
 	// example:
 	//
-	// Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10 with the account example-user
+	// Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10. The account is example-user
 	IncidentDescription *string `json:"IncidentDescription,omitempty" xml:"IncidentDescription,omitempty"`
 	// The name of the incident.
 	//
@@ -209,13 +209,13 @@ type ListIncidentsResponseBodyIncidents struct {
 	IncidentRemark *string `json:"IncidentRemark,omitempty" xml:"IncidentRemark,omitempty"`
 	// The status of the incident. Valid values:
 	//
-	// - 0: Unprocessed.
+	// - 0: Unhandled.
 	//
 	// - 1: Processing.
 	//
 	// - 5: Processing failed.
 	//
-	// - 10: Processed.
+	// - 10: Handled.
 	//
 	// example:
 	//

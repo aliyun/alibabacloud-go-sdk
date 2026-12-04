@@ -42,9 +42,9 @@ type UpdateDataSetRecordRequest struct {
 	//
 	// example:
 	//
-	// [{\\"ip\\":\\"1.1.1.1\\",\\"userid\\":\\"1234\\",\\"name\\":\\"a12401\\"},
+	// [{\"ip\":\"1.1.1.1\",\"userid\":\"1234\",\"name\":\"a12401\"},
 	//
-	//  {\\"ip\\":\\"2.2.2.2\\",\\"userid\\":\\"33333\\",\\"name\\":\\"a12401\\"}]
+	//  {\"ip\":\"2.2.2.2\",\"userid\":\"33333\",\"name\":\"a12401\"}]
 	DataSetRecords *string `json:"DataSetRecords,omitempty" xml:"DataSetRecords,omitempty"`
 	// The language of the response message. Valid values:
 	//

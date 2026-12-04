@@ -80,13 +80,13 @@ type ListIncidentsShrinkRequest struct {
 	IncidentName *string `json:"IncidentName,omitempty" xml:"IncidentName,omitempty"`
 	// The status of the incident. Valid values:
 	//
-	// - 0: Unprocessed.
+	// - 0: Unhandled.
 	//
 	// - 1: Processing.
 	//
 	// - 5: Processing failed.
 	//
-	// - 10: Processed.
+	// - 10: Handled.
 	//
 	// example:
 	//
@@ -102,9 +102,9 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// example:
 	//
-	// [{\\"data_source\\":[\\"sas\\"]}]
+	// [{\"data_source\":[\"sas\"]}]
 	IncidentTags *string `json:"IncidentTags,omitempty" xml:"IncidentTags,omitempty"`
-	// The list of incident UUIDs. Separate multiple UUIDs with commas.
+	// The UUIDs of the incidents. Separate multiple UUIDs with commas (,).
 	IncidentUuidsShrink *string `json:"IncidentUuids,omitempty" xml:"IncidentUuids,omitempty"`
 	// The language of the response message. Valid values:
 	//
@@ -112,19 +112,19 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
+	// Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return in this call.
+	// The maximum number of entries to return in this request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.
+	// The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
 	//
 	// example:
 	//
@@ -140,9 +140,9 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// desc
 	OrderDirection *string `json:"OrderDirection,omitempty" xml:"OrderDirection,omitempty"`
-	// The name of the field used to sort the list. Valid values:
+	// The field used to sort the list. Valid values:
 	//
-	// - GmtModified: The time when the incident was updated. This is the default value.
+	// - GmtModified: The time when the incident was updated (default).
 	//
 	// - ThreatScore: The threat score.
 	//
@@ -152,7 +152,7 @@ type ListIncidentsShrinkRequest struct {
 	OrderFieldName *string `json:"OrderFieldName,omitempty" xml:"OrderFieldName,omitempty"`
 	// The UIDs of the accounts of the incident owners.
 	Owners []*string `json:"Owners,omitempty" xml:"Owners,omitempty" type:"Repeated"`
-	// The current page number.
+	// The page number of the current page.
 	//
 	// This parameter is required.
 	//
@@ -168,11 +168,11 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:
 	//
-	// - cn-hangzhou: The assets are located in the Chinese mainland.
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: The assets are located outside China.
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// b920ed22259f5412099e97dfda96****
 	RelateEntityId *string `json:"RelateEntityId,omitempty" xml:"RelateEntityId,omitempty"`
-	// The ID of the user whose view the administrator switches to.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// example:
 	//
-	// 5
+	// ["5","4"]
 	ThreatLevel []*string `json:"ThreatLevel,omitempty" xml:"ThreatLevel,omitempty" type:"Repeated"`
 }
 

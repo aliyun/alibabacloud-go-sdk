@@ -22,11 +22,46 @@ type iCreateProductRequest interface {
 }
 
 type CreateProductRequest struct {
-	Lang        *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The language of the response message. Valid values:
+	//
+	// - **zh*	- (default): Chinese.
+	//
+	// - **en**: English.
+	//
+	// Note: This parameter is required. If you do not specify this parameter, the service returns a 400 error with the message "The specified Lang can not be empty."
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The name of the product.
+	//
+	// example:
+	//
+	// alibaba_cloud_sas
 	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
-	RegionId    *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	RoleFor     *int64  `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	VendorName  *string `json:"VendorName,omitempty" xml:"VendorName,omitempty"`
+	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
+	//
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	//
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 173326*******
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The name of the vendor.
+	//
+	// example:
+	//
+	// 111
+	VendorName *string `json:"VendorName,omitempty" xml:"VendorName,omitempty"`
 }
 
 func (s CreateProductRequest) String() string {

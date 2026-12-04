@@ -34,7 +34,7 @@ type ListDetectionRulesResponseBody struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token used to start the next query.
+	// The token for the next query.
 	//
 	// example:
 	//
@@ -197,11 +197,11 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// - ALERT_ACTIVITY: other alerts
 	//
-	// - EDR_ALERT_ACTIVITY: endpoint detection and response alerts
+	// - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
 	//
 	// - FIREWALL_ALERT_ACTIVITY: firewall alerts
 	//
-	// - WAF_ALERT_ACTIVITY: web application firewall alerts
+	// - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
 	//
 	// example:
 	//
@@ -241,9 +241,9 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// example:
 	//
-	// 进程异常行为
+	// Abnormal process behavior
 	AlertTypeMapping *string `json:"AlertTypeMapping,omitempty" xml:"AlertTypeMapping,omitempty"`
-	// The creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -255,27 +255,27 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// *|set session mode=scan;SELECT 	- FROM log
 	//
-	// WHERE schema = \\"PROCESS_START_ACTIVITY\\"
+	// WHERE schema = \"PROCESS_START_ACTIVITY\"
 	//
 	// AND (
 	//
-	//     proc_path LIKE \\"%/groups\\"
+	//     proc_path LIKE \"%/groups\"
 	//
 	//     OR (
 	//
 	//         (
 	//
-	//             proc_path LIKE \\"%/cat\\"
+	//             proc_path LIKE \"%/cat\"
 	//
-	//             OR proc_path LIKE \\"%/head\\"
+	//             OR proc_path LIKE \"%/head\"
 	//
-	//             OR proc_path LIKE \\"%/tail\\"
+	//             OR proc_path LIKE \"%/tail\"
 	//
-	//             OR proc_path LIKE \\"%/more\\"
+	//             OR proc_path LIKE \"%/more\"
 	//
 	//         )
 	//
-	//         AND cmdline LIKE \\"%/etc/group%\\"
+	//         AND cmdline LIKE \"%/etc/group%\"
 	//
 	//     )
 	//
@@ -317,6 +317,24 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// enabled
 	DetectionRuleStatus *string `json:"DetectionRuleStatus,omitempty" xml:"DetectionRuleStatus,omitempty"`
+	// The ID of the detection rule template.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// cfw-out-ip_aegis-netstat
+	DetectionRuleTemplateId *string `json:"DetectionRuleTemplateId,omitempty" xml:"DetectionRuleTemplateId,omitempty"`
+	// The version of the detection rule template.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// v1.0.0
+	DetectionRuleTemplateVersion *string `json:"DetectionRuleTemplateVersion,omitempty" xml:"DetectionRuleTemplateVersion,omitempty"`
 	// The type of the detection rule. Valid values:
 	//
 	// - preset: preset detection rule
@@ -331,23 +349,23 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	DetectionRuleType *string `json:"DetectionRuleType,omitempty" xml:"DetectionRuleType,omitempty"`
 	// The entity mapping configuration.
 	EntityMappings []*ListDetectionRulesResponseBodyDetectionRulesEntityMappings `json:"EntityMappings,omitempty" xml:"EntityMappings,omitempty" type:"Repeated"`
-	// The event aggregation period configuration.
+	// The incident aggregation period configuration.
 	//
 	// example:
 	//
 	// 5m
 	IncidentAggregationExpression *string `json:"IncidentAggregationExpression,omitempty" xml:"IncidentAggregationExpression,omitempty"`
-	// The event aggregation type. Valid values:
+	// The incident aggregation type. Valid values:
 	//
-	// - none: no event generation
+	// - none: no event generated
 	//
-	// - graph_compute: graph computing (supported by predefined rules)
+	// - graph_compute: graph computing (supported by preset rules)
 	//
-	// - expert: expert rules
+	// - expert: expert rule
 	//
 	// - passthrough: alerting pass-through (one-to-one)
 	//
-	// - window: similar event aggregation (window)
+	// - window: homogeneous aggregation (window)
 	//
 	// example:
 	//
@@ -367,7 +385,7 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	LogSchemaId *string `json:"LogSchemaId,omitempty" xml:"LogSchemaId,omitempty"`
 	// The XML configuration of the playbook.
 	Playbook *ListDetectionRulesResponseBodyDetectionRulesPlaybook `json:"Playbook,omitempty" xml:"Playbook,omitempty" type:"Struct"`
-	// The custom parameters of the playbook.
+	// The user-defined parameters of the playbook.
 	//
 	// example:
 	//
@@ -387,7 +405,7 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// dde983ed-eb56-45ea-ac2e-3b12b2a9****
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The start time of the schedule. The value is a 13-digit timestamp.
+	// The start time of the schedule. The value is a 13-digit UNIX timestamp.
 	//
 	// example:
 	//
@@ -399,7 +417,7 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// 5m
 	ScheduleExpression *string `json:"ScheduleExpression,omitempty" xml:"ScheduleExpression,omitempty"`
-	// The maximum number of retries for a timeout. Valid values: 1 to 100.
+	// The maximum number of retries after a timeout. Valid values: 1 to 100.
 	//
 	// example:
 	//
@@ -411,7 +429,7 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// 60
 	ScheduleMaxTimeout *int32 `json:"ScheduleMaxTimeout,omitempty" xml:"ScheduleMaxTimeout,omitempty"`
-	// The schedule type. Valid values:
+	// The scheduling type. Valid values:
 	//
 	// - fixed_rate: fixed interval
 	//
@@ -421,13 +439,13 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// fixed_rate
 	ScheduleType *string `json:"ScheduleType,omitempty" xml:"ScheduleType,omitempty"`
-	// The length of the schedule window.
+	// The length of the scheduling window.
 	//
 	// example:
 	//
 	// 5m
 	ScheduleWindow *string `json:"ScheduleWindow,omitempty" xml:"ScheduleWindow,omitempty"`
-	// The update time.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -521,6 +539,14 @@ func (s *ListDetectionRulesResponseBodyDetectionRules) GetDetectionRuleName() *s
 
 func (s *ListDetectionRulesResponseBodyDetectionRules) GetDetectionRuleStatus() *string {
 	return s.DetectionRuleStatus
+}
+
+func (s *ListDetectionRulesResponseBodyDetectionRules) GetDetectionRuleTemplateId() *string {
+	return s.DetectionRuleTemplateId
+}
+
+func (s *ListDetectionRulesResponseBodyDetectionRules) GetDetectionRuleTemplateVersion() *string {
+	return s.DetectionRuleTemplateVersion
 }
 
 func (s *ListDetectionRulesResponseBodyDetectionRules) GetDetectionRuleType() *string {
@@ -684,6 +710,16 @@ func (s *ListDetectionRulesResponseBodyDetectionRules) SetDetectionRuleName(v st
 
 func (s *ListDetectionRulesResponseBodyDetectionRules) SetDetectionRuleStatus(v string) *ListDetectionRulesResponseBodyDetectionRules {
 	s.DetectionRuleStatus = &v
+	return s
+}
+
+func (s *ListDetectionRulesResponseBodyDetectionRules) SetDetectionRuleTemplateId(v string) *ListDetectionRulesResponseBodyDetectionRules {
+	s.DetectionRuleTemplateId = &v
+	return s
+}
+
+func (s *ListDetectionRulesResponseBodyDetectionRules) SetDetectionRuleTemplateVersion(v string) *ListDetectionRulesResponseBodyDetectionRules {
+	s.DetectionRuleTemplateVersion = &v
 	return s
 }
 

@@ -16,8 +16,18 @@ type iCreateVendorResponseBody interface {
 }
 
 type CreateVendorResponseBody struct {
+	// The ID of the request.
+	//
+	// example:
+	//
+	// 6276D891-*****-55B2-87B9-74D413F7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	VendorId  *string `json:"VendorId,omitempty" xml:"VendorId,omitempty"`
+	// The ID of the vendor.
+	//
+	// example:
+	//
+	// vd-qlsw5eocx94w9
+	VendorId *string `json:"VendorId,omitempty" xml:"VendorId,omitempty"`
 }
 
 func (s CreateVendorResponseBody) String() string {

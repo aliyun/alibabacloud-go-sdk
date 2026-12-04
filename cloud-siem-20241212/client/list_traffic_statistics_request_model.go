@@ -68,7 +68,7 @@ type ListTrafficStatisticsRequest struct {
 	//
 	// 1
 	RegionTag *int32 `json:"RegionTag,omitempty" xml:"RegionTag,omitempty"`
-	// The user ID that the administrator switches to when viewing from another member\\"s perspective.
+	// The user ID that the administrator switches to when viewing from another member\"s perspective.
 	//
 	// example:
 	//

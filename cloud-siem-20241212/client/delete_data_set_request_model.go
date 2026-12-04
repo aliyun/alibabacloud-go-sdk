@@ -20,11 +20,40 @@ type iDeleteDataSetRequest interface {
 }
 
 type DeleteDataSetRequest struct {
+	// The dataset ID.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// dataset-10iy8mbifnb4gniv****
 	DataSetId *string `json:"DataSetId,omitempty" xml:"DataSetId,omitempty"`
-	Lang      *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	RegionId  *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	RoleFor   *int64  `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The language of the response message. Valid values:
+	//
+	// - **zh*	- (default): Chinese
+	//
+	// - **en**: English
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	//
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	//
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 113091674488****
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 }
 
 func (s DeleteDataSetRequest) String() string {

@@ -96,7 +96,7 @@ type GetIncidentInvestigationResponseBodyIncidentInvestigation struct {
 	//
 	// example:
 	//
-	// {"investigation_report":"### Investigation results\\nA suspicious file was detected, but execution evidence is missing."}
+	// {"investigation_report":"### Investigation results\nA suspicious file was detected, but execution evidence is missing."}
 	IncidentInvestigationOutput *string `json:"IncidentInvestigationOutput,omitempty" xml:"IncidentInvestigationOutput,omitempty"`
 	// The content of the AI investigation report, which is a JSON-formatted string. It may contain fields such as judgement_category (judgment category), ai_judgement_conclusion (judgment conclusion), ai_summary (summary), attack process, and attack graph. The specific content may change with report versions.
 	//

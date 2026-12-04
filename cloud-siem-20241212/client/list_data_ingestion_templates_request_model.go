@@ -28,14 +28,72 @@ type iListDataIngestionTemplatesRequest interface {
 }
 
 type ListDataIngestionTemplatesRequest struct {
+	// The status of the data ingestion template. Valid values:
+	//
+	// - pending
+	//
+	// - running
+	//
+	// - success
+	//
+	// - failed
+	//
+	// example:
+	//
+	// running
 	DataIngestionTemplateStatus *string `json:"DataIngestionTemplateStatus,omitempty" xml:"DataIngestionTemplateStatus,omitempty"`
-	DataSourceTemplateIds       *string `json:"DataSourceTemplateIds,omitempty" xml:"DataSourceTemplateIds,omitempty"`
-	Lang                        *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	PageNumber                  *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize                    *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ProductId                   *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	RegionId                    *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	RoleFor                     *int64  `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The IDs of the data source templates.
+	//
+	// example:
+	//
+	// alibaba_cloud_sas_account_snapshot_log_173326*******
+	DataSourceTemplateIds *string `json:"DataSourceTemplateIds,omitempty" xml:"DataSourceTemplateIds,omitempty"`
+	// The language of the response message. Valid values:
+	//
+	// - **zh*	- (default): Chinese.
+	//
+	// - **en**: English.
+	//
+	// Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 10
+	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The product ID.
+	//
+	// example:
+	//
+	// alibaba_cloud_sas
+	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	//
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
+	//
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 173326*******
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 }
 
 func (s ListDataIngestionTemplatesRequest) String() string {

@@ -190,27 +190,27 @@ type CreateDetectionRuleRequest struct {
 	//
 	// *|set session mode=scan;SELECT 	- FROM log
 	//
-	// WHERE schema = \\"PROCESS_START_ACTIVITY\\"
+	// WHERE schema = \"PROCESS_START_ACTIVITY\"
 	//
 	// AND (
 	//
-	//     proc_path LIKE \\"%/groups\\"
+	//     proc_path LIKE \"%/groups\"
 	//
 	//     OR (
 	//
 	//         (
 	//
-	//             proc_path LIKE \\"%/cat\\"
+	//             proc_path LIKE \"%/cat\"
 	//
-	//             OR proc_path LIKE \\"%/head\\"
+	//             OR proc_path LIKE \"%/head\"
 	//
-	//             OR proc_path LIKE \\"%/tail\\"
+	//             OR proc_path LIKE \"%/tail\"
 	//
-	//             OR proc_path LIKE \\"%/more\\"
+	//             OR proc_path LIKE \"%/more\"
 	//
 	//         )
 	//
-	//         AND cmdline LIKE \\"%/etc/group%\\"
+	//         AND cmdline LIKE \"%/etc/group%\"
 	//
 	//     )
 	//
@@ -274,7 +274,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// example:
 	//
-	// [{\\"NormalizationSchemaId\\":\\"host\\",\\"NormalizationFieldMappings\\":[{\\"NormalizationFieldName\\":\\"uuid\\",\\"MappingFieldName\\":\\"host\\",\\"NormalizationFieldType\\":\\"varchar\\"}]}]
+	// [{\"NormalizationSchemaId\":\"host\",\"NormalizationFieldMappings\":[{\"NormalizationFieldName\":\"uuid\",\"MappingFieldName\":\"host\",\"NormalizationFieldType\":\"varchar\"}]}]
 	EntityMappings *string `json:"EntityMappings,omitempty" xml:"EntityMappings,omitempty"`
 	// The event aggregation period configuration.
 	//

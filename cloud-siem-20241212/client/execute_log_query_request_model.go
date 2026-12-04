@@ -44,7 +44,7 @@ type ExecuteLogQueryRequest struct {
   // 
   // 1733269771123
   EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-  // Specifies whether to pack non-standard fields into the extend_content field. Valid values:
+  // Specifies whether to pack non-standard fields into the extend_content extension field. Valid values:
   // 
   // - enabled: Enabled.
   // 
@@ -68,9 +68,9 @@ type ExecuteLogQueryRequest struct {
   // 
   // example:
   // 
-  // {\\"alert_level\\":[\\"5\\",\\"4\\",\\"3\\",\\"2\\",\\"1\\"]}
+  // {\"alert_level\":[\"5\",\"4\",\"3\",\"2\",\"1\"]}
   LogCondition *string `json:"LogCondition,omitempty" xml:"LogCondition,omitempty"`
-  // The name of the Simple Log Service project. This parameter is required when executing a log query.
+  // The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
   // 
   // example:
   // 
@@ -80,7 +80,7 @@ type ExecuteLogQueryRequest struct {
   // 
   // example:
   // 
-  // *
+  // src_ip: 192.0.2.10 and dst_ip: 198.51.100.20 | select count(*) as total
   LogQuery *string `json:"LogQuery,omitempty" xml:"LogQuery,omitempty"`
   // The ID of the log storage region. This parameter is actually required when you execute a log query.
   // 
@@ -88,7 +88,7 @@ type ExecuteLogQueryRequest struct {
   // 
   // cn-hangzhou
   LogRegionId *string `json:"LogRegionId,omitempty" xml:"LogRegionId,omitempty"`
-  // The name of the Simple Log Service project. This parameter is required when executing a log query.
+  // The name of the Simple Log Service project. This parameter is actually required when you execute a log query.
   // 
   // example:
   // 
@@ -100,7 +100,7 @@ type ExecuteLogQueryRequest struct {
   // 
   // 173326*******
   LogUserId *int64 `json:"LogUserId,omitempty" xml:"LogUserId,omitempty"`
-  // The normalization schema ID. This parameter is required if packing is enabled.
+  // The ID of the normalization schema. This parameter is required if packing is enabled.
   // 
   // example:
   // 
@@ -108,9 +108,9 @@ type ExecuteLogQueryRequest struct {
   NormalizationSchemaId *string `json:"NormalizationSchemaId,omitempty" xml:"NormalizationSchemaId,omitempty"`
   // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
   // 
-  // - cn-hangzhou: Assets are located in the Chinese mainland.
+  // - cn-hangzhou: The assets are located in the Chinese mainland.
   // 
-  // - ap-southeast-1: Assets are located outside the Chinese mainland.
+  // - ap-southeast-1: The assets are located outside the Chinese mainland.
   // 
   // example:
   // 

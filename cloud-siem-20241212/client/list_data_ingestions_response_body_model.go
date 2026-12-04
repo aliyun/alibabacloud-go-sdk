@@ -66,7 +66,7 @@ func (s *ListDataIngestionsResponseBody) Validate() error {
 }
 
 type ListDataIngestionsResponseBodyDataIngestions struct {
-	// The activation time. This value is a UNIX timestamp in milliseconds.
+	// The activation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// 3
 	CapacityCount *int32 `json:"CapacityCount,omitempty" xml:"CapacityCount,omitempty"`
-	// The creation time. This value is a UNIX timestamp in milliseconds.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// realtime
 	DataIngestionMode *string `json:"DataIngestionMode,omitempty" xml:"DataIngestionMode,omitempty"`
-	// Indicates whether the data ingestion mode is editable.
+	// Indicates whether the data ingestion mode can be edited.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// ingested
 	DataIngestionState *string `json:"DataIngestionState,omitempty" xml:"DataIngestionState,omitempty"`
-	// The error code for the data ingestion exception state.
+	// The data ingestion exception status code.
 	//
 	// example:
 	//
 	// UserUnauthorized
 	DataIngestionStateCode *string `json:"DataIngestionStateCode,omitempty" xml:"DataIngestionStateCode,omitempty"`
-	// The accessed state of data ingestion. Valid values:
+	// The data accessed state. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -150,7 +150,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// preset
 	DataIngestionType *string `json:"DataIngestionType,omitempty" xml:"DataIngestionType,omitempty"`
-	// Indicates whether the data source is editable.
+	// Indicates whether the data source can be edited.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// ds-scpfegri73oyoknbc90c
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// Indicates whether the normalization rule is editable.
+	// Indicates whether the normalization rule can be edited.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// 73a78aa245e3b1299d6ceed093de7bd8
 	StreamJobId *string `json:"StreamJobId,omitempty" xml:"StreamJobId,omitempty"`
-	// The update time. This value is a UNIX timestamp in milliseconds.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

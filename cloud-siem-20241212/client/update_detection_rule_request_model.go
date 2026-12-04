@@ -47,6 +47,10 @@ type iUpdateDetectionRuleRequest interface {
 	GetDetectionRuleName() *string
 	SetDetectionRuleStatus(v string) *UpdateDetectionRuleRequest
 	GetDetectionRuleStatus() *string
+	SetDetectionRuleTemplateId(v string) *UpdateDetectionRuleRequest
+	GetDetectionRuleTemplateId() *string
+	SetDetectionRuleTemplateVersion(v string) *UpdateDetectionRuleRequest
+	GetDetectionRuleTemplateVersion() *string
 	SetDetectionRuleType(v string) *UpdateDetectionRuleRequest
 	GetDetectionRuleType() *string
 	SetEntityMappings(v string) *UpdateDetectionRuleRequest
@@ -67,6 +71,8 @@ type iUpdateDetectionRuleRequest interface {
 	GetPlaybookUuid() *string
 	SetRegionId(v string) *UpdateDetectionRuleRequest
 	GetRegionId() *string
+	SetRoleFor(v int64) *UpdateDetectionRuleRequest
+	GetRoleFor() *int64
 	SetScheduleBeginTime(v int64) *UpdateDetectionRuleRequest
 	GetScheduleBeginTime() *int64
 	SetScheduleExpression(v string) *UpdateDetectionRuleRequest
@@ -113,6 +119,10 @@ type UpdateDetectionRuleRequest struct {
 	// 1
 	AlertLevel *string `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
 	// The alert level mapping.
+	//
+	// example:
+	//
+	// $alert_level$
 	AlertLevelMapping *string `json:"AlertLevelMapping,omitempty" xml:"AlertLevelMapping,omitempty"`
 	// The name of the alert. You can use $$ to reference query output fields.
 	//
@@ -138,7 +148,7 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 10
 	AlertThresholdCount *int32 `json:"AlertThresholdCount,omitempty" xml:"AlertThresholdCount,omitempty"`
-	// The list of fields for the alert threshold. Separate multiple fields with commas (,).
+	// The list of alert threshold fields, separated by commas.
 	//
 	// example:
 	//
@@ -157,6 +167,10 @@ type UpdateDetectionRuleRequest struct {
 	// siem_rule_type_alert_storm
 	AlertType *string `json:"AlertType,omitempty" xml:"AlertType,omitempty"`
 	// The alerting type mapping.
+	//
+	// example:
+	//
+	// Abnormal process behavior
 	AlertTypeMapping *string `json:"AlertTypeMapping,omitempty" xml:"AlertTypeMapping,omitempty"`
 	// The expression content of the detection rule.
 	//
@@ -164,27 +178,27 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// *|set session mode=scan;SELECT 	- FROM log
 	//
-	// WHERE schema = \\"PROCESS_START_ACTIVITY\\"
+	// WHERE schema = \"PROCESS_START_ACTIVITY\"
 	//
 	// AND (
 	//
-	//     proc_path LIKE \\"%/groups\\"
+	//     proc_path LIKE \"%/groups\"
 	//
 	//     OR (
 	//
 	//         (
 	//
-	//             proc_path LIKE \\"%/cat\\"
+	//             proc_path LIKE \"%/cat\"
 	//
-	//             OR proc_path LIKE \\"%/head\\"
+	//             OR proc_path LIKE \"%/head\"
 	//
-	//             OR proc_path LIKE \\"%/tail\\"
+	//             OR proc_path LIKE \"%/tail\"
 	//
-	//             OR proc_path LIKE \\"%/more\\"
+	//             OR proc_path LIKE \"%/more\"
 	//
 	//         )
 	//
-	//         AND cmdline LIKE \\"%/etc/group%\\"
+	//         AND cmdline LIKE \"%/etc/group%\"
 	//
 	//     )
 	//
@@ -222,6 +236,18 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// enabled
 	DetectionRuleStatus *string `json:"DetectionRuleStatus,omitempty" xml:"DetectionRuleStatus,omitempty"`
+	// The ID of the detection rule template.
+	//
+	// example:
+	//
+	// cfw-out-ip_aegis-netstat
+	DetectionRuleTemplateId *string `json:"DetectionRuleTemplateId,omitempty" xml:"DetectionRuleTemplateId,omitempty"`
+	// The version of the detection rule template.
+	//
+	// example:
+	//
+	// v1.0.0
+	DetectionRuleTemplateVersion *string `json:"DetectionRuleTemplateVersion,omitempty" xml:"DetectionRuleTemplateVersion,omitempty"`
 	// The type of the detection rule. Valid values:
 	//
 	// - preset: preset detection rule
@@ -240,7 +266,7 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// example:
 	//
-	// [{\\"NormalizationSchemaId\\":\\"host\\",\\"NormalizationFieldMappings\\":[{\\"NormalizationFieldName\\":\\"uuid\\",\\"MappingFieldName\\":\\"host\\",\\"NormalizationFieldType\\":\\"varchar\\"}]}]
+	// [{\"NormalizationSchemaId\":\"host\",\"NormalizationFieldMappings\":[{\"NormalizationFieldName\":\"uuid\",\"MappingFieldName\":\"host\",\"NormalizationFieldType\":\"varchar\"}]}]
 	EntityMappings *string `json:"EntityMappings,omitempty" xml:"EntityMappings,omitempty"`
 	// The event aggregation period configuration.
 	//
@@ -250,15 +276,15 @@ type UpdateDetectionRuleRequest struct {
 	IncidentAggregationExpression *string `json:"IncidentAggregationExpression,omitempty" xml:"IncidentAggregationExpression,omitempty"`
 	// The event summaries type. Valid values:
 	//
-	// - none: No event is generated.
+	// - none: No events are generated.
 	//
-	// - graph_compute: graph computing (supported by preset rules)
+	// - graph_compute: graph computing (supported by predefined rules)
 	//
 	// - expert: expert rule
 	//
 	// - passthrough: alerting pass-through (one-to-one)
 	//
-	// - window: homogeneous aggregation (window)
+	// - window: similar aggregation (window)
 	//
 	// example:
 	//
@@ -306,17 +332,23 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 31568394-7a86-487c-b8ec-b3f42b59****
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets reside. Valid values:
+	// The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
 	//
-	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	// - cn-hangzhou: Assets are deployed in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	// - ap-southeast-1: Assets are deployed outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The start time of the schedule. The value is a 13-digit timestamp.
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 113091674488****
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The start time of the scheduling. The value is a 13-digit timestamp.
 	//
 	// example:
 	//
@@ -442,6 +474,14 @@ func (s *UpdateDetectionRuleRequest) GetDetectionRuleStatus() *string {
 	return s.DetectionRuleStatus
 }
 
+func (s *UpdateDetectionRuleRequest) GetDetectionRuleTemplateId() *string {
+	return s.DetectionRuleTemplateId
+}
+
+func (s *UpdateDetectionRuleRequest) GetDetectionRuleTemplateVersion() *string {
+	return s.DetectionRuleTemplateVersion
+}
+
 func (s *UpdateDetectionRuleRequest) GetDetectionRuleType() *string {
 	return s.DetectionRuleType
 }
@@ -480,6 +520,10 @@ func (s *UpdateDetectionRuleRequest) GetPlaybookUuid() *string {
 
 func (s *UpdateDetectionRuleRequest) GetRegionId() *string {
 	return s.RegionId
+}
+
+func (s *UpdateDetectionRuleRequest) GetRoleFor() *int64 {
+	return s.RoleFor
 }
 
 func (s *UpdateDetectionRuleRequest) GetScheduleBeginTime() *int64 {
@@ -601,6 +645,16 @@ func (s *UpdateDetectionRuleRequest) SetDetectionRuleStatus(v string) *UpdateDet
 	return s
 }
 
+func (s *UpdateDetectionRuleRequest) SetDetectionRuleTemplateId(v string) *UpdateDetectionRuleRequest {
+	s.DetectionRuleTemplateId = &v
+	return s
+}
+
+func (s *UpdateDetectionRuleRequest) SetDetectionRuleTemplateVersion(v string) *UpdateDetectionRuleRequest {
+	s.DetectionRuleTemplateVersion = &v
+	return s
+}
+
 func (s *UpdateDetectionRuleRequest) SetDetectionRuleType(v string) *UpdateDetectionRuleRequest {
 	s.DetectionRuleType = &v
 	return s
@@ -648,6 +702,11 @@ func (s *UpdateDetectionRuleRequest) SetPlaybookUuid(v string) *UpdateDetectionR
 
 func (s *UpdateDetectionRuleRequest) SetRegionId(v string) *UpdateDetectionRuleRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *UpdateDetectionRuleRequest) SetRoleFor(v int64) *UpdateDetectionRuleRequest {
+	s.RoleFor = &v
 	return s
 }
 

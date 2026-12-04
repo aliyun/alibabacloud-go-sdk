@@ -28,7 +28,7 @@ type iGetExportTaskResponseBody interface {
 }
 
 type GetExportTaskResponseBody struct {
-	// The task status. Valid values:
+	// The status of the task. Valid values:
 	//
 	// - success: The export is successful.
 	//
@@ -40,13 +40,13 @@ type GetExportTaskResponseBody struct {
 	ExportStatus *string `json:"ExportStatus,omitempty" xml:"ExportStatus,omitempty"`
 	// The export type. Valid values:
 	//
-	// - incident_list: incident list.
+	// - incident_list: Event list.
 	//
 	// example:
 	//
 	// incident_list
 	ExportType *string `json:"ExportType,omitempty" xml:"ExportType,omitempty"`
-	// The file name.
+	// The name of the file.
 	//
 	// example:
 	//
@@ -58,13 +58,13 @@ type GetExportTaskResponseBody struct {
 	//
 	// 1605076118000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The export task ID.
+	// The ID of the export task.
 	//
 	// example:
 	//
 	// 400185
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The download URL of the exported Excel file.
+	// The download link for the exported Excel file.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type GetExportTaskResponseBody struct {
 	//
 	// 66
 	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

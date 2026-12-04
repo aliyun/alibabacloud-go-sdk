@@ -179,7 +179,7 @@ type ListDataConnectorsResponseBodyDataConnector struct {
 	//
 	// example:
 	//
-	// {\\"endpoint\\":\\"csrm-sentinel.s3.cn-north-1.amazonaws.com.cn_AKIARGUYUGSX6A6VUXQJ\\",\\"bucket\\":\\"csrm-sentinel\\",\\"prefix\\":\\"AliTest/\\",\\"format\\":{\\"type\\":\\"JSON\\"},\\"encoding\\":\\"UTF-8\\"}
+	// {\"endpoint\":\"csrm-sentinel.s3.cn-north-1.amazonaws.com.cn_AKIARGUYUGSX6A6VUXQJ\",\"bucket\":\"csrm-sentinel\",\"prefix\":\"AliTest/\",\"format\":{\"type\":\"JSON\"},\"encoding\":\"UTF-8\"}
 	DataConnectorConfig *string `json:"DataConnectorConfig,omitempty" xml:"DataConnectorConfig,omitempty"`
 	// The data connector ID.
 	//

@@ -209,7 +209,7 @@ type ListAlertAggregationsResponseBodyAlertAggregations struct {
 	SecondaryValue *string `json:"SecondaryValue,omitempty" xml:"SecondaryValue,omitempty"`
 	// The collection of event source codes.
 	//
-	// > Example: [\\\\\\"MRM\\\\\\"]
+	// > Example: [\\\"MRM\\\"]
 	SourceCodes []*string `json:"SourceCodes,omitempty" xml:"SourceCodes,omitempty" type:"Repeated"`
 	// The distribution of the number of alerts in the aggregation group, counted by alert status. Name is the alert status value, and Value is the corresponding number of alerts.
 	StatusCounts []*ListAlertAggregationsResponseBodyAlertAggregationsStatusCounts `json:"StatusCounts,omitempty" xml:"StatusCounts,omitempty" type:"Repeated"`

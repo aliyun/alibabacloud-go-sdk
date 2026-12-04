@@ -26,7 +26,7 @@ type GetDataStorageRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+	// Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
 	//
 	// example:
 	//
@@ -34,9 +34,9 @@ type GetDataStorageRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type GetDataStorageRequest struct {
 	//
 	// 113091674488****
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// Specifies whether to read the auto-discovered index configuration of each Logstore. This operation requires accessing Simple Log Service (SLS) for each Logstore. Default value: false. Set this parameter to true only on the storage management page.
+	// Specifies whether to read the auto-discovery index configuration of each Logstore. This operation requires accessing Simple Log Service for each Logstore. Default value: false. Set this parameter to true only on the storage management page.
 	WithAutoKeyDetect *bool `json:"WithAutoKeyDetect,omitempty" xml:"WithAutoKeyDetect,omitempty"`
 }
 

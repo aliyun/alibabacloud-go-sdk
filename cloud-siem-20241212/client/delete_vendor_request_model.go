@@ -22,10 +22,43 @@ type iDeleteVendorRequest interface {
 }
 
 type DeleteVendorRequest struct {
-	Lang       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	RegionId   *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	RoleFor    *int64  `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	VendorId   *string `json:"VendorId,omitempty" xml:"VendorId,omitempty"`
+	// The language of the response message. Valid values:
+	//
+	// - **zh*	- (default): Chinese.
+	//
+	// - **en**: English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	//
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	//
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 173326*******
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The vendor ID.
+	//
+	// example:
+	//
+	// vd-qlsw5eocx94w9
+	VendorId *string `json:"VendorId,omitempty" xml:"VendorId,omitempty"`
+	// The vendor name.
+	//
+	// example:
+	//
+	// 111
 	VendorName *string `json:"VendorName,omitempty" xml:"VendorName,omitempty"`
 }
 

@@ -146,7 +146,7 @@ type ListAlertsRequest struct {
 	//
 	// example:
 	//
-	// {\\"Type\\":\\"cost\\",\\"Max\\":\\"200\\"}
+	// {\"Type\":\"cost\",\"Max\":\"200\"}
 	QueryCondition *string `json:"QueryCondition,omitempty" xml:"QueryCondition,omitempty"`
 	// The unique identifier of the query view.
 	//

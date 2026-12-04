@@ -20,10 +20,38 @@ type iDeleteNormalizationRuleRequest interface {
 }
 
 type DeleteNormalizationRuleRequest struct {
-	Lang                *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The language of the response message. Valid values:
+	//
+	// - **zh*	- (default): Chinese.
+	//
+	// - **en**: English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the normalization rule.
+	//
+	// example:
+	//
+	// nr-z0b2ssjteut85uoh9nzp
 	NormalizationRuleId *string `json:"NormalizationRuleId,omitempty" xml:"NormalizationRuleId,omitempty"`
-	RegionId            *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	RoleFor             *int64  `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	//
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	//
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 173326*******
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 }
 
 func (s DeleteNormalizationRuleRequest) String() string {

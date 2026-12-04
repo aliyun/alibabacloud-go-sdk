@@ -22,10 +22,43 @@ type iEnableDataIngestionRequest interface {
 }
 
 type EnableDataIngestionRequest struct {
+  // The data ingestion ID.
+  // 
+  // example:
+  // 
+  // alibaba_cloud_sas_netstat_ingestion_173326*******
   DataIngestionId *string `json:"DataIngestionId,omitempty" xml:"DataIngestionId,omitempty"`
+  // The language of the returned message. Valid values:
+  // 
+  // - **zh*	- (default): Chinese.
+  // 
+  // - **en**: English.
+  // 
+  // example:
+  // 
+  // zh
   Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+  // The product ID.
+  // 
+  // example:
+  // 
+  // alibaba_cloud_sas
   ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+  // The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+  // 
+  // - cn-hangzhou: Assets are located in the Chinese mainland.
+  // 
+  // - ap-southeast-1: Assets are located outside China.
+  // 
+  // example:
+  // 
+  // cn-hangzhou
   RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+  // The ID of the user whose perspective the administrator switches to.
+  // 
+  // example:
+  // 
+  // 173326*******
   RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 }
 

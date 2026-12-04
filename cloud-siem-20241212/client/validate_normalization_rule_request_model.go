@@ -42,7 +42,7 @@ type ValidateNormalizationRuleRequest struct {
 	//
 	// 123456
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The storage mode for extended fields. Valid values: flat, pack, and reject.
+	// The storage mode of extended fields. Valid values: flat, pack, and reject.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ValidateNormalizationRuleRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+	// Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty.". Explicitly specify the language code.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ValidateNormalizationRuleRequest struct {
 	//
 	// example:
 	//
-	// *
+	// 	- | pack-fields -include=\"[\s\S]+\" as extend_content
 	NormalizationRuleExpression *string `json:"NormalizationRuleExpression,omitempty" xml:"NormalizationRuleExpression,omitempty"`
 	// The mode of the normalization rule. Valid values: both and realtime.
 	//
@@ -84,7 +84,7 @@ type ValidateNormalizationRuleRequest struct {
 	//
 	// realtime
 	NormalizationRuleMode *string `json:"NormalizationRuleMode,omitempty" xml:"NormalizationRuleMode,omitempty"`
-	// The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error.
+	// The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.
 	//
 	// example:
 	//

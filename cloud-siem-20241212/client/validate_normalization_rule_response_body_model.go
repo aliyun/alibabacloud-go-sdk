@@ -104,13 +104,17 @@ type ValidateNormalizationRuleResponseBodyValidateResult struct {
 	//
 	// - OperationDenied.TheValueNotMatchRegularExpression: The field value fails the regular expression match.
 	//
-	// - success: The validation passed.
+	// - success: Validation passed.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The source of the normalized field. Valid values: preset and custom.
+	// The source of the normalized field. Valid values:
+	//
+	// - preset: Built-in.
+	//
+	// - custom: Custom.
 	//
 	// example:
 	//
@@ -128,7 +132,7 @@ type ValidateNormalizationRuleResponseBodyValidateResult struct {
 	//
 	// true
 	NormalizationFieldRequired *bool `json:"NormalizationFieldRequired,omitempty" xml:"NormalizationFieldRequired,omitempty"`
-	// Indicates whether the normalized field name is built into the system.
+	// Specifies whether the normalized field name is a system built-in name.
 	NormalizationFieldReserved *bool `json:"NormalizationFieldReserved,omitempty" xml:"NormalizationFieldReserved,omitempty"`
 	// The type of the normalized field. Valid values: text, long, double, and json.
 	//
@@ -136,7 +140,7 @@ type ValidateNormalizationRuleResponseBodyValidateResult struct {
 	//
 	// text
 	NormalizationFieldType *string `json:"NormalizationFieldType,omitempty" xml:"NormalizationFieldType,omitempty"`
-	// The reason why the normalized field fails the validation.
+	// The reason why the normalized field fails validation.
 	//
 	// example:
 	//
@@ -150,11 +154,11 @@ type ValidateNormalizationRuleResponseBodyValidateResult struct {
 	NormalizationFieldValidationStatus *string `json:"NormalizationFieldValidationStatus,omitempty" xml:"NormalizationFieldValidationStatus,omitempty"`
 	// The validation result. Valid values:
 	//
-	// - 1: The validation passed.
+	// - 1: Validation passed.
 	//
-	// - 0: A warning is returned.
+	// - 0: Warning.
 	//
-	// - 1: The validation failed.
+	// - 1: Validation failed.
 	//
 	// example:
 	//

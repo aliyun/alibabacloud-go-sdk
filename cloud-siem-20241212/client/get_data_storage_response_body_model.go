@@ -16,13 +16,13 @@ type iGetDataStorageResponseBody interface {
 }
 
 type GetDataStorageResponseBody struct {
-	// The detailed response content.
+	// The detailed response data.
 	//
 	// example:
 	//
-	// {"DataStorageRegionId":"cn-shanghai","DataStorageTotalCapacity":1000,"DataStorageUsedCapacity":41.2,"LogProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","SasLogStores":[{"LogName":"Client events","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\\"__topic__\\":\\"aegis-log-client\\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3,"AccountDeliveries":[{"AccountId":1234567890123456,"AccountName":"1234567890123456","LogDeliveryStatus":"enable","LogDeliveryUpdateTime":"2026-10-19T14:00:00Z","IsDaAccount":true}]}],"NormalizationLogStores":[{"LogStoreName":"host-activity","LogStoreTtl":180,"UsedCapacity":10.3}],"UnusedLogStores":[{"LogStoreName":"cloud-siem","LogStoreTtl":180,"UsedCapacity":10.3}],"RecordLogStores":[{"LogStoreName":"alert-record","LogStoreTtl":180,"UsedCapacity":10.3}],"NormalizationLogViews":[{"CategoryName":"Endpoint security","ActivityName":"Host activity","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\\"SCHEMA\\":\\"host-activity\\"}]","LogViewExisted":true}],"ColdStorageUsedCapacity":0.0,"DataStorageUsedCapacityDetail":"{\\"purchasedHotStorageCapacity\\":1000,\\"usedHotStorageCapacity\\":41.2,\\"usedColdStorageCapacity\\":0.0,\\"usedHotStorageCapacityDetail\\":{\\"cn-shanghai\\":41.2},\\"usedColdStorageCapacityDetail\\":{\\"cn-shanghai\\":0.0}}","DataStorageRegionPermission":"allow","LogServiceDisabled":false,"LogProjectStateChangeAllowed":true,"LogProjectState":"ACTIVE","DeliverySettings":{"PrerequisiteEnabled":true,"CanConfigure":true,"Enabled":true,"Initialized":true,"DaAccountId":"1234567890123456","TargetProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","TargetRegion":"cn-shanghai","ConfigurationVersion":1,"Accounts":[{"AccountId":"1234567890123456","AccountName":"1234567890123456","DaAccount":true,"Authorized":true}],"Types":[{"LogCode":"aegis-log-client","SelectedAccountIds":["1234567890123456"],"AutoIncludeNewAccounts":true,"Executions":[]}]}}
+	// {"DataStorageRegionId":"cn-shanghai","DataStorageTotalCapacity":1000,"DataStorageUsedCapacity":41.2,"LogProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","SasLogStores":[{"LogName":"客户端事件","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\"__topic__\":\"aegis-log-client\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3,"AccountDeliveries":[{"AccountId":1234567890123456,"AccountName":"1234567890123456","LogDeliveryStatus":"enable","LogDeliveryUpdateTime":"2026-10-19T14:00:00Z","IsDaAccount":true}]}],"NormalizationLogStores":[{"LogStoreName":"host-activity","LogStoreTtl":180,"UsedCapacity":10.3}],"UnusedLogStores":[{"LogStoreName":"cloud-siem","LogStoreTtl":180,"UsedCapacity":10.3}],"RecordLogStores":[{"LogStoreName":"alert-record","LogStoreTtl":180,"UsedCapacity":10.3}],"NormalizationLogViews":[{"CategoryName":"终端安全","ActivityName":"主机活动","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\"SCHEMA\":\"host-activity\"}]","LogViewExisted":true}],"ColdStorageUsedCapacity":0.0,"DataStorageUsedCapacityDetail":"{\"purchasedHotStorageCapacity\":1000,\"usedHotStorageCapacity\":41.2,\"usedColdStorageCapacity\":0.0,\"usedHotStorageCapacityDetail\":{\"cn-shanghai\":41.2},\"usedColdStorageCapacityDetail\":{\"cn-shanghai\":0.0}}","DataStorageRegionPermission":"allow","LogServiceDisabled":false,"LogProjectStateChangeAllowed":true,"LogProjectState":"ACTIVE","DeliverySettings":{"PrerequisiteEnabled":true,"CanConfigure":true,"Enabled":true,"Initialized":true,"DaAccountId":"1234567890123456","TargetProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","TargetRegion":"cn-shanghai","ConfigurationVersion":1,"Accounts":[{"AccountId":"1234567890123456","AccountName":"1234567890123456","DaAccount":true,"Authorized":true}],"Types":[{"LogCode":"aegis-log-client","SelectedAccountIds":["1234567890123456"],"AutoIncludeNewAccounts":true,"Executions":[]}]}}
 	Data *GetDataStorageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request message ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ func (s *GetDataStorageResponseBody) Validate() error {
 }
 
 type GetDataStorageResponseBodyData struct {
-	// The amount of cold storage used for user logs.
+	// The used capacity of cold storage for user logs.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// cn-shanghai
 	DataStorageRegionId *string `json:"DataStorageRegionId,omitempty" xml:"DataStorageRegionId,omitempty"`
-	// Indicates whether the storage region can be modified. By default, modification is not allowed. Contact the product manager to reset the region. The region can be reset only once. Valid values:
+	// Indicates whether the storage region can be modified. By default, the storage region cannot be modified. You can contact the product manager to reset the region, and the region can be reset only once. Valid values:
 	//
 	// - allow: The storage region can be modified.
 	//
@@ -88,7 +88,7 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// deny
 	DataStorageRegionPermission *string `json:"DataStorageRegionPermission,omitempty" xml:"DataStorageRegionPermission,omitempty"`
-	// The storage capacity purchased in subscription scenarios.
+	// The storage capacity purchased for subscription resources.
 	//
 	// example:
 	//
@@ -100,19 +100,19 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// 100.0
 	DataStorageUsedCapacity *float64 `json:"DataStorageUsedCapacity,omitempty" xml:"DataStorageUsedCapacity,omitempty"`
-	// The details of storage usage by log management users.
+	// The storage usage details of the user in log management.
 	//
 	// example:
 	//
-	// {\\"purchasedHotStorageCapacity\\":1000,\\"usedHotStorageCapacity\\":4.2,\\"usedHotStorageCapacityDetail\\":{\\"ap-southeast-1\\":4.2,\\"cn-shenzhen\\":0.0,\\"cn-shanghai\\":0.0}}
+	// {\"purchasedHotStorageCapacity\":1000,\"usedHotStorageCapacity\":4.2,\"usedHotStorageCapacityDetail\":{\"ap-southeast-1\":4.2,\"cn-shenzhen\":0.0,\"cn-shanghai\":0.0}}
 	DataStorageUsedCapacityDetail *string `json:"DataStorageUsedCapacityDetail,omitempty" xml:"DataStorageUsedCapacityDetail,omitempty"`
-	// The multi-account delivery settings for the current storage resource. This parameter is returned when the query is successful. If the read operation fails, refer to DeliverySettingsError.
+	// The multi-account delivery settings for the current storage resource. Returned when the query succeeds. If the read operation fails, see DeliverySettingsError.
 	//
 	// example:
 	//
 	// {"PrerequisiteEnabled":true,"CanConfigure":true,"Enabled":true,"Initialized":true,"DaAccountId":"1234567890123456","TargetProject":"aliyun-cloudsiem-data-1234567890123456-cn-shanghai","TargetRegion":"cn-shanghai","ConfigurationVersion":1,"Accounts":[{"AccountId":"1234567890123456","AccountName":"1234567890123456","DaAccount":true,"Authorized":true}],"Types":[{"LogCode":"aegis-log-client","SelectedAccountIds":["1234567890123456"],"AutoIncludeNewAccounts":true,"Executions":[]}]}
 	DeliverySettings *GetDataStorageResponseBodyDataDeliverySettings `json:"DeliverySettings,omitempty" xml:"DeliverySettings,omitempty" type:"Struct"`
-	// The read fault code for optional multi-account delivery settings. If the read failed, DELIVERY_SETTINGS_UNAVAILABLE is returned. If the read is successful, this field is empty or not returned and does not affect other storage fields.
+	// The read error code for optional multi-account delivery settings. If the read operation fails, DELIVERY_SETTINGS_UNAVAILABLE is returned. If the read operation succeeds, this field is empty or not returned and does not affect other storage fields.
 	//
 	// example:
 	//
@@ -124,25 +124,25 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// aliyun-cloudsiem-data-171835723111****-cn-shanghai
 	LogProject *string `json:"LogProject,omitempty" xml:"LogProject,omitempty"`
-	// The status of the log project.
+	// The log project state.
 	//
 	// example:
 	//
 	// ACTIVE
 	LogProjectState *string `json:"LogProjectState,omitempty" xml:"LogProjectState,omitempty"`
-	// Indicates whether the status of the log project can be changed.
+	// Indicates whether the log project state can be changed.
 	//
 	// example:
 	//
 	// true
 	LogProjectStateChangeAllowed *bool `json:"LogProjectStateChangeAllowed,omitempty" xml:"LogProjectStateChangeAllowed,omitempty"`
-	// Indicates whether the log service is disabled.
+	// Indicates whether Simple Log Service is disabled.
 	//
 	// example:
 	//
 	// false
 	LogServiceDisabled *bool `json:"LogServiceDisabled,omitempty" xml:"LogServiceDisabled,omitempty"`
-	// The Logstore details for normalized data.
+	// The Logstore details of normalized data.
 	//
 	// example:
 	//
@@ -152,19 +152,19 @@ type GetDataStorageResponseBodyData struct {
 	//
 	// example:
 	//
-	// [{"CategoryName":"Endpoint security","ActivityName":"Host activity","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\\"SCHEMA\\":\\"host-activity\\"}]","LogViewExisted":true}]
+	// [{"CategoryName":"终端安全","ActivityName":"主机活动","LogViewName":"host_activity","LogStoreName":"host-activity","DetectionRuleReferenceCount":1,"DetectionRuleReferenceProductIds":["sas"],"LogSearchConditions":"[{\"SCHEMA\":\"host-activity\"}]","LogViewExisted":true}]
 	NormalizationLogViews []*GetDataStorageResponseBodyDataNormalizationLogViews `json:"NormalizationLogViews,omitempty" xml:"NormalizationLogViews,omitempty" type:"Repeated"`
-	// The list of record Logstores.
+	// The list of Record Logstores.
 	//
 	// example:
 	//
 	// [{"LogStoreName":"alert-record","LogStoreTtl":180,"UsedCapacity":10.3}]
 	RecordLogStores []*GetDataStorageResponseBodyDataRecordLogStores `json:"RecordLogStores,omitempty" xml:"RecordLogStores,omitempty" type:"Repeated"`
-	// The storage details of raw logs from Security Center.
+	// The storage details of raw logs in Security Center.
 	//
 	// example:
 	//
-	// [{"LogName":"Client events","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\\"__topic__\\":\\"aegis-log-client\\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3,"AccountDeliveries":[{"AccountId":1234567890123456,"AccountName":"1234567890123456","LogDeliveryStatus":"enable","LogDeliveryUpdateTime":"2026-10-19T14:00:00Z","IsDaAccount":true}]}]
+	// [{"LogName":"客户端事件","LogStoreName":"aegis-log-client","LogDeliveryStatus":"enable","LogStoreTtl":180,"LogDeliveryUpdateTime":"2026-10-19T14:00:00","LogDeliveryPermission":"allow","LogDeliveryGroup":"host","LogSearchConditions":"[{\"__topic__\":\"aegis-log-client\"}]","LogCode":"aegis-log-client","LogStoreExisted":true,"UsedCapacity":10.3,"AccountDeliveries":[{"AccountId":1234567890123456,"AccountName":"1234567890123456","LogDeliveryStatus":"enable","LogDeliveryUpdateTime":"2026-10-19T14:00:00Z","IsDaAccount":true}]}]
 	SasLogStores []*GetDataStorageResponseBodyDataSasLogStores `json:"SasLogStores,omitempty" xml:"SasLogStores,omitempty" type:"Repeated"`
 	// The list of legacy SIEM V1 Logstores.
 	//
@@ -390,77 +390,67 @@ func (s *GetDataStorageResponseBodyData) Validate() error {
 }
 
 type GetDataStorageResponseBodyDataDeliverySettings struct {
-	// The account directory of the current local account and managed members.
+	// The account directory of the current account and managed members.
 	//
 	// example:
 	//
 	// [{"AccountId":"1234567890123456","AccountName":"1234567890123456","DaAccount":true,"Authorized":true}]
 	Accounts []*GetDataStorageResponseBodyDataDeliverySettingsAccounts `json:"Accounts,omitempty" xml:"Accounts,omitempty" type:"Repeated"`
-	// Indicates whether the current account meets the conditions for configuring delivery settings. This is determined based on authorization, target project availability, capacity orders, and the current account identity. The PrerequisiteEnabled parameter must also be set to true.
+	// Indicates whether the current account meets the conditions for delivery settings operations. This is determined based on authorization, target project availability, capacity orders, and the current account identity. The PrerequisiteEnabled condition must also be met.
 	//
 	// example:
 	//
 	// true
 	CanConfigure *bool `json:"CanConfigure,omitempty" xml:"CanConfigure,omitempty"`
-	// The version of the current delivery settings. When you modify multi-account configurations or specify member delivery, pass this value back as the ConfigurationVersion parameter. Query this value again after each modification. Do not use a fixed sample value.
+	// The current version of the delivery settings. When you modify multi-account configurations or specify member delivery, pass this value back as ConfigurationVersion. You must query this value again after each modification and cannot use a fixed sample value.
 	//
 	// example:
 	//
 	// 1
 	ConfigurationVersion *int64 `json:"ConfigurationVersion,omitempty" xml:"ConfigurationVersion,omitempty"`
-	// The UID of the current management and delivery target account. The value is a decimal string. This account is also the fixed local account in the account selection list.
+	// The UID of the current management and delivery target account, represented as a decimal string. This is also the current account that is permanently retained in the account selection list.
 	//
 	// example:
 	//
 	// 1234567890123456
 	DaAccountId *string `json:"DaAccountId,omitempty" xml:"DaAccountId,omitempty"`
-	// The master switch for saved multi-account centralized delivery. A value of true indicates that the switch is turned on. A value of false indicates that the switch is turned off.
+	// The master switch for the saved multi-account centralized delivery. A value of true indicates that it is enabled. A value of false indicates that it is disabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// Indicates whether the initialization of the account scope and automatic inclusion settings upon the first enabling is complete.
+	// Indicates whether the initialization of the account scope and auto-inclusion settings during the first enablement is complete.
 	//
 	// example:
 	//
 	// true
 	Initialized *bool `json:"Initialized,omitempty" xml:"Initialized,omitempty"`
-	// Indicates whether the prerequisite of enabling multi-account security management in Security Center is met.
+	// Indicates whether the prerequisite for multi-account security management in Security Center is enabled.
 	//
 	// example:
 	//
 	// true
 	PrerequisiteEnabled *bool `json:"PrerequisiteEnabled,omitempty" xml:"PrerequisiteEnabled,omitempty"`
-	// The name of the current Simple Log Service project for centralized delivery. When you modify multi-account settings or specify member delivery, pass this value back as the TargetProject request parameter.
+	// The name of the current Simple Log Service (SLS) project for centralized delivery. When you modify multi-account settings or specify member delivery, pass this value back as the TargetProject request parameter.
 	//
 	// example:
 	//
 	// aliyun-cloudsiem-data-1234567890123456-cn-shanghai
 	TargetProject *string `json:"TargetProject,omitempty" xml:"TargetProject,omitempty"`
-	// The region ID of the current Simple Log Service project for centralized delivery.
+	// The region ID of the current target project for centralized delivery.
 	//
 	// example:
 	//
 	// cn-shanghai
 	TargetRegion *string `json:"TargetRegion,omitempty" xml:"TargetRegion,omitempty"`
-	// The account selection, automatic inclusion settings, and existing delivery status categorized by log type.
+	// The account selection, auto-inclusion settings, and existing delivery status categorized by log type.
 	//
 	// example:
 	//
 	// [{"LogCode":"aegis-log-client","SelectedAccountIds":["1234567890123456"],"AutoIncludeNewAccounts":true,"Executions":[]}]
 	Types []*GetDataStorageResponseBodyDataDeliverySettingsTypes `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`
-	// The reason code for why the configuration is unavailable. Valid values:
-	//
-	// - DA_UNAUTHORIZED: The management account is not authorized.
-	//
-	// - TARGET_PROJECT_UNAVAILABLE: The target project is unavailable.
-	//
-	// - LOG_CAPACITY_UNAVAILABLE: No valid capacity order exists.
-	//
-	// - NOT_CURRENT_ACCOUNT: The operation is not performed by the current account.
-	//
-	// If the conditions are met, this parameter is empty or not returned.
+	// The reason code for why the configuration is unavailable. Valid values: DA_UNAUTHORIZED: The management account is not authorized. TARGET_PROJECT_UNAVAILABLE: The target project is unavailable. LOG_CAPACITY_UNAVAILABLE: No valid capacity order exists. NOT_CURRENT_ACCOUNT: The operation is not performed by the current account. This field is empty or not returned when the conditions are met.
 	//
 	// example:
 	//
@@ -598,7 +588,7 @@ func (s *GetDataStorageResponseBodyDataDeliverySettings) Validate() error {
 }
 
 type GetDataStorageResponseBodyDataDeliverySettingsAccounts struct {
-	// The UID of the source cloud account. The value is a decimal string.
+	// The UID of the source cloud account, represented as a decimal string.
 	//
 	// example:
 	//
@@ -610,13 +600,13 @@ type GetDataStorageResponseBodyDataDeliverySettingsAccounts struct {
 	//
 	// 1234567890123456
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// Indicates whether the account has the authorization required for log delivery. This parameter must be set to true when you add a member.
+	// Indicates whether the account currently has the authorization required for log delivery. This value must be true when you add a selected member.
 	//
 	// example:
 	//
 	// true
 	Authorized *bool `json:"Authorized,omitempty" xml:"Authorized,omitempty"`
-	// Indicates whether the account is the current management and delivery target account, which is the local account.
+	// Indicates whether the account is the current management and delivery target account, which is the current account.
 	//
 	// example:
 	//
@@ -673,7 +663,7 @@ func (s *GetDataStorageResponseBodyDataDeliverySettingsAccounts) Validate() erro
 }
 
 type GetDataStorageResponseBodyDataDeliverySettingsTypes struct {
-	// Indicates whether to automatically add subsequent new and available managed members to the selection scope of this log type.
+	// Indicates whether to automatically add subsequent new and available managed members to the selection scope for this log type.
 	//
 	// example:
 	//
@@ -685,13 +675,13 @@ type GetDataStorageResponseBodyDataDeliverySettingsTypes struct {
 	//
 	// []
 	Executions []*GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions `json:"Executions,omitempty" xml:"Executions,omitempty" type:"Repeated"`
-	// The unique identifier of the log type. This corresponds to UpdateDataStorageDelivery.LogCode.
+	// The unique identifier of the log type, which corresponds to UpdateDataStorageDelivery.LogCode.
 	//
 	// example:
 	//
 	// aegis-log-client
 	LogCode *string `json:"LogCode,omitempty" xml:"LogCode,omitempty"`
-	// The array of UIDs of the source accounts selected for this log type, including the local account. The response is a JSON string array. When you write an array(simple) request, serialize the value as comma-separated values.
+	// The array of UIDs of the selected source accounts for this log type, including the current account. The response is a JSON string array. When you write an array(simple) request, you must serialize it into comma-separated values.
 	//
 	// example:
 	//
@@ -757,31 +747,25 @@ func (s *GetDataStorageResponseBodyDataDeliverySettingsTypes) Validate() error {
 }
 
 type GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions struct {
-	// The UID of the source account for this delivery record. The value is a decimal string.
+	// The UID of the source account for this delivery record, represented as a decimal string.
 	//
 	// example:
 	//
 	// 1234567890123457
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// A reserved compatibility field. The current implementation does not populate historical execution error codes. This field is usually empty or not returned. If execution fails, read the error code returned by the corresponding write operation.
+	// A reserved compatibility field. The current implementation does not populate historical execution error codes. This field is usually empty or not returned. If execution fails, read the error code returned by the corresponding write API operation.
 	//
 	// example:
 	//
 	// null
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The recorded delivery status. Valid values:
-	//
-	// - RUNNING: The delivery is recorded as enabled after the last successful operation.
-	//
-	// - STOPPED: The delivery is recorded as disabled.
-	//
-	// This field does not indicate real-time log arrival.
+	// The recorded delivery status. Valid values: RUNNING: Recorded as enabled after the last successful operation. STOPPED: Recorded as disabled. This field does not indicate real-time log arrival.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the delivery status was last updated. The value is a UNIX timestamp in milliseconds. If the record has no update time, this field is empty or not returned.
+	// The last update time of the delivery status, in Unix milliseconds. This field is empty or not returned if the record has no update time.
 	//
 	// example:
 	//
@@ -838,13 +822,13 @@ func (s *GetDataStorageResponseBodyDataDeliverySettingsTypesExecutions) Validate
 }
 
 type GetDataStorageResponseBodyDataNormalizationLogStores struct {
-	// Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request, and is not returned if the read operation fails.
+	// Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.
 	//
 	// example:
 	//
 	// true
 	AutoKeyDetect *bool `json:"AutoKeyDetect,omitempty" xml:"AutoKeyDetect,omitempty"`
-	// Indicates whether the corresponding Logstore in Simple Log Service exists. A value of true indicates that the Logstore exists. A value of false indicates that the Logstore is not created and delivery is not enabled. In this case, automatic index discovery cannot be configured. This field is returned only when WithAutoKeyDetect=true is specified in the request.
+	// Indicates whether the corresponding Logstore in Simple Log Service exists. A value of true indicates that the Logstore exists. A value of false indicates that the Logstore is not created and log delivery is not enabled. In this case, you cannot configure automatic index discovery. This field is returned only when WithAutoKeyDetect=true is specified in the request.
 	//
 	// example:
 	//
@@ -856,7 +840,7 @@ type GetDataStorageResponseBodyDataNormalizationLogStores struct {
 	//
 	// vulnerability-activity
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// The storage duration for normalized data.
+	// The storage duration of normalized data.
 	//
 	// example:
 	//
@@ -928,25 +912,25 @@ func (s *GetDataStorageResponseBodyDataNormalizationLogStores) Validate() error 
 }
 
 type GetDataStorageResponseBodyDataNormalizationLogViews struct {
-	// The log type of the normalized log.
+	// The log type of normalized logs.
 	//
 	// example:
 	//
 	// API security risk log
 	ActivityName *string `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
-	// The category of the normalized log.
+	// The category of normalized logs.
 	//
 	// example:
 	//
 	// Security Category
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
-	// The number of times the normalized dataset is referenced in the threat analysis integration center.
+	// The number of times the normalized dataset is referenced in Threat Analysis.
 	//
 	// example:
 	//
 	// 3
 	DetectionRuleReferenceCount *int32 `json:"DetectionRuleReferenceCount,omitempty" xml:"DetectionRuleReferenceCount,omitempty"`
-	// The list of products that reference the normalized dataset in the threat analysis integration center.
+	// The list of products that reference the normalized dataset in Threat Analysis.
 	//
 	// example:
 	//
@@ -956,9 +940,9 @@ type GetDataStorageResponseBodyDataNormalizationLogViews struct {
 	//
 	// example:
 	//
-	// [{\\"SCHEMA\\":\\"AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\\"}]
+	// [{\"SCHEMA\":\"AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\"}]
 	LogSearchConditions *string `json:"LogSearchConditions,omitempty" xml:"LogSearchConditions,omitempty"`
-	// The Logstore in threat analysis that stores normalized logs.
+	// The Logstore in Threat Analysis that stores normalized logs.
 	//
 	// example:
 	//
@@ -1127,13 +1111,13 @@ func (s *GetDataStorageResponseBodyDataRecordLogStores) Validate() error {
 }
 
 type GetDataStorageResponseBodyDataSasLogStores struct {
-	// The delivery records of the log type expanded by source account, including the current account and member accounts with existing records.
+	// The delivery records of this log type expanded by source account, including the current account and member accounts with existing records.
 	//
 	// example:
 	//
 	// [{"AccountId":1234567890123456,"AccountName":"1234567890123456","LogDeliveryStatus":"enable","LogDeliveryUpdateTime":"2026-10-19T14:00:00Z","IsDaAccount":true}]
 	AccountDeliveries []*GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries `json:"AccountDeliveries,omitempty" xml:"AccountDeliveries,omitempty" type:"Repeated"`
-	// Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request, and is not returned if the read operation fails.
+	// Indicates whether automatic index discovery is enabled for the full-text index of the Logstore in Simple Log Service. This field is returned only when WithAutoKeyDetect=true is specified in the request. It is not returned if the read operation fails.
 	//
 	// example:
 	//
@@ -1155,7 +1139,7 @@ type GetDataStorageResponseBodyDataSasLogStores struct {
 	//
 	// host
 	LogDeliveryGroup *string `json:"LogDeliveryGroup,omitempty" xml:"LogDeliveryGroup,omitempty"`
-	// Specifies whether you are allowed to toggle the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:
+	// Indicates whether you are allowed to toggle the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:
 	//
 	// - allow: Allowed.
 	//
@@ -1167,15 +1151,15 @@ type GetDataStorageResponseBodyDataSasLogStores struct {
 	LogDeliveryPermission *string `json:"LogDeliveryPermission,omitempty" xml:"LogDeliveryPermission,omitempty"`
 	// The log delivery status. Valid values:
 	//
-	// - enable: Delivery is enabled for the log.
+	// - enable: Log delivery is enabled.
 	//
-	// - disable: Delivery is disabled for the log.
+	// - disable: Log delivery is disabled.
 	//
 	// example:
 	//
 	// enable
 	LogDeliveryStatus *string `json:"LogDeliveryStatus,omitempty" xml:"LogDeliveryStatus,omitempty"`
-	// The time of the last log delivery operation. The format is YYYY-MM-DDTHH:mm:ss.
+	// The time when the log delivery was last modified. The time is in the YYYY-MM-DDTHH:mm:ss format.
 	//
 	// example:
 	//
@@ -1187,17 +1171,17 @@ type GetDataStorageResponseBodyDataSasLogStores struct {
 	//
 	// Process Snapshot
 	LogName *string `json:"LogName,omitempty" xml:"LogName,omitempty"`
-	// The default query conditions for the log. When multiple logs are stored in a single Logstore, you must use query conditions to perform a log query.
+	// The default query conditions for the log. When multiple logs are stored in the same Logstore, you must use query conditions to perform a log query for a specific log.
 	//
 	// example:
 	//
-	// [{\\"__topic__\\":\\"sas-net-block\\"}]
+	// [{\"__topic__\":\"sas-net-block\"}]
 	LogSearchConditions *string `json:"LogSearchConditions,omitempty" xml:"LogSearchConditions,omitempty"`
 	// Indicates whether the Logstore where the log is stored exists. Valid values:
 	//
-	// - true: Exists.
+	// - true: The Logstore exists.
 	//
-	// - false: Does not exist.
+	// - false: The Logstore does not exist.
 	//
 	// example:
 	//
@@ -1362,31 +1346,35 @@ func (s *GetDataStorageResponseBodyDataSasLogStores) Validate() error {
 }
 
 type GetDataStorageResponseBodyDataSasLogStoresAccountDeliveries struct {
-	// The UID of the source Alibaba Cloud account for the logs. This field is an int64 number.
+	// The UID of the source Alibaba Cloud account for the log. This field is an int64 number.
 	//
 	// example:
 	//
 	// 1234567890123456
 	AccountId *int64 `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The display name of the source account. If the name is unavailable, the account UID string is used.
+	// The display name of the source account. If the name is not obtained, the account UID string is used.
 	//
 	// example:
 	//
 	// 1234567890123456
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// Indicates whether the account is the current management or target account. A value of true indicates the current account, and a value of false indicates a member source account.
+	// Indicates whether the account is the current management or target account. A value of true indicates the current account. A value of false indicates a member source account.
 	//
 	// example:
 	//
 	// true
 	IsDaAccount *bool `json:"IsDaAccount,omitempty" xml:"IsDaAccount,omitempty"`
-	// The recorded delivery status for the source account. Valid values: enable (enabled) and disable (disabled).
+	// The recorded delivery status of the source account. Valid values:
+	//
+	// - enable: Enabled.
+	//
+	// - disable: Disabled.
 	//
 	// example:
 	//
 	// enable
 	LogDeliveryStatus *string `json:"LogDeliveryStatus,omitempty" xml:"LogDeliveryStatus,omitempty"`
-	// The last update time of the delivery status for the source account. This field is empty or not returned if no records are generated.
+	// The last update time of the delivery status for the source account. This field is empty or not returned if no record is generated.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//

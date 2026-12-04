@@ -20,10 +20,44 @@ type iDeleteDataSourceRequest interface {
 }
 
 type DeleteDataSourceRequest struct {
+	// The ID of the data source.
+	//
+	// Note: This parameter is the target identifier for the delete operation and is actually required. You can only delete data sources whose DataSourceType is custom. Data sources of the preset type cannot be deleted.
+	//
+	// example:
+	//
+	// ds-txejfbrh94k5cx58a4qh
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	Lang         *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	RegionId     *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	RoleFor      *int64  `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The language of the response message. Valid values:
+	//
+	// - **zh*	- (default): Chinese.
+	//
+	// - **en**: English.
+	//
+	// Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: "The specified Lang can not be empty.".
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+	//
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	//
+	// - ap-southeast-1: Assets are located outside China.
+	//
+	// - cn-shanghai: The actual data storage region.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 173326*******
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 }
 
 func (s DeleteDataSourceRequest) String() string {

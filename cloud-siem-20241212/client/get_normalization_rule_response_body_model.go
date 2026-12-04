@@ -110,7 +110,7 @@ type GetNormalizationRuleResponseBodyNormalizationRule struct {
 	//
 	// example:
 	//
-	// 	- | pack-fields -include=\\"[\\s\\S]+\\" as extend_content
+	// 	- | pack-fields -include=\"[\s\S]+\" as extend_content
 	NormalizationRuleExpression *string `json:"NormalizationRuleExpression,omitempty" xml:"NormalizationRuleExpression,omitempty"`
 	// The format of the normalization rule.
 	//

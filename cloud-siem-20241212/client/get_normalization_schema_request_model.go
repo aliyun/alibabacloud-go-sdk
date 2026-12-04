@@ -28,13 +28,13 @@ type GetNormalizationSchemaRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
+	// Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the normalized rule category.
+	// The ID of the normalization rule category.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type GetNormalizationSchemaRequest struct {
 	//
 	// - log: Log.
 	//
-	// - entity: Entity. This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error.
+	// - entity: Entity. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.
 	//
 	// example:
 	//
 	// log
 	NormalizationSchemaType *string `json:"NormalizationSchemaType,omitempty" xml:"NormalizationSchemaType,omitempty"`
-	// The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//

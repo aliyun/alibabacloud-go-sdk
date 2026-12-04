@@ -32,19 +32,19 @@ type DeleteLogStoreRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message "The specified Lang can not be empty.".
+	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified Lang can not be empty."
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the Simple Log Service project.
+	// The name of the Simple Log Service project. Only channel-type projects are supported. The format is aliyun-cloudsiem-channel-{user ID}-{region}. You can obtain the project name by calling ListLogProjects.
 	//
-	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message "SLS log project name is empty.".
+	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "SLS log project name is empty."
 	//
 	// example:
 	//
-	// aliyun-cloudsiem-data-173326*******-cn-hangzhou
+	// aliyun-cloudsiem-channel-173326*******-cn-hangzhou
 	LogProjectName *string `json:"LogProjectName,omitempty" xml:"LogProjectName,omitempty"`
 	// The ID of the log storage region.
 	//
@@ -64,11 +64,11 @@ type DeleteLogStoreRequest struct {
 	//
 	// 173326*******
 	LogUserId *int64 `json:"LogUserId,omitempty" xml:"LogUserId,omitempty"`
-	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Cloud Threat Detection and Response is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: The assets are located in the Chinese mainland.
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: The assets are located outside the Chinese mainland.
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// example:
 	//

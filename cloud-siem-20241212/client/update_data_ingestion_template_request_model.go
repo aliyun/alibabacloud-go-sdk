@@ -26,13 +26,60 @@ type iUpdateDataIngestionTemplateRequest interface {
 }
 
 type UpdateDataIngestionTemplateRequest struct {
-	DataIngestionStatus       *string `json:"DataIngestionStatus,omitempty" xml:"DataIngestionStatus,omitempty"`
-	DataIngestionTemplateId   *string `json:"DataIngestionTemplateId,omitempty" xml:"DataIngestionTemplateId,omitempty"`
+	// The data accessed state. Valid values:
+	//
+	// - enabled: Enabled.
+	//
+	// - disabled: Disabled.
+	//
+	// example:
+	//
+	// enabled
+	DataIngestionStatus *string `json:"DataIngestionStatus,omitempty" xml:"DataIngestionStatus,omitempty"`
+	// The ID of the data ingestion template.
+	//
+	// example:
+	//
+	// alibaba_cloud_actiontrail_event_ingestion_173326*******
+	DataIngestionTemplateId *string `json:"DataIngestionTemplateId,omitempty" xml:"DataIngestionTemplateId,omitempty"`
+	// The name of the data source template.
+	//
+	// example:
+	//
+	// alibaba_cloud_actiontrail_event_ingestion_173326*******
 	DataIngestionTemplateName *string `json:"DataIngestionTemplateName,omitempty" xml:"DataIngestionTemplateName,omitempty"`
-	Lang                      *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	NormalizationRuleId       *string `json:"NormalizationRuleId,omitempty" xml:"NormalizationRuleId,omitempty"`
-	RegionId                  *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	RoleFor                   *int64  `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
+	// The language of the response message. Valid values:
+	//
+	// - **zh*	- (default): Chinese.
+	//
+	// - **en**: English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the normalization rule.
+	//
+	// example:
+	//
+	// alibaba_cloud_actiontrail_event_rule
+	NormalizationRuleId *string `json:"NormalizationRuleId,omitempty" xml:"NormalizationRuleId,omitempty"`
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	//
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	//
+	// - ap-southeast-1: Assets are located outside China.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the user whose perspective the administrator switches to.
+	//
+	// example:
+	//
+	// 173326*******
+	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 }
 
 func (s UpdateDataIngestionTemplateRequest) String() string {

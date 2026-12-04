@@ -30,7 +30,7 @@ type iListDataIngestionsRequest interface {
 type ListDataIngestionsRequest struct {
 	// The list of data ingestion policy IDs.
 	DataIngestionIds []*string `json:"DataIngestionIds,omitempty" xml:"DataIngestionIds,omitempty" type:"Repeated"`
-	// The accessed state of data ingestion. Valid values:
+	// The data accessed state. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -42,11 +42,13 @@ type ListDataIngestionsRequest struct {
 	DataIngestionStatus *string `json:"DataIngestionStatus,omitempty" xml:"DataIngestionStatus,omitempty"`
 	// The list of data ingestion template IDs.
 	DataIngestionTemplateIds []*string `json:"DataIngestionTemplateIds,omitempty" xml:"DataIngestionTemplateIds,omitempty" type:"Repeated"`
-	// The language of the response. Valid values:
+	// The language of the response message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
 	// - **en**: English.
+	//
+	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error: "The specified Lang can not be empty.".
 	//
 	// example:
 	//
@@ -60,17 +62,17 @@ type ListDataIngestionsRequest struct {
 	//
 	// alibaba_cloud_sas
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The data management center of the threat analysis feature. Specify this parameter based on the region where your assets reside. Valid values:
+	// The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Your assets reside in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Your assets reside outside China.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of the member to which the administrator switches the view.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//

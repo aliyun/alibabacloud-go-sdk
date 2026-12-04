@@ -68,13 +68,13 @@ type GetNormalizationSchemaResponseBodyNormalizationSchema struct {
 	//
 	// 1733269771123
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID of the normalized rule category.
+	// The ID of the normalization rule category.
 	//
 	// example:
 	//
 	// NETWORK_CATEGORY
 	NormalizationCategoryId *string `json:"NormalizationCategoryId,omitempty" xml:"NormalizationCategoryId,omitempty"`
-	// The source of the field. Valid values: normalized: normalized field, native: native field.
+	// The field source. Valid values: normalized: Normalized field, native: Native field.
 	//
 	// example:
 	//
@@ -82,17 +82,13 @@ type GetNormalizationSchemaResponseBodyNormalizationSchema struct {
 	NormalizationFieldSource *string `json:"NormalizationFieldSource,omitempty" xml:"NormalizationFieldSource,omitempty"`
 	// The list of normalization fields.
 	NormalizationFields []*GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFields `json:"NormalizationFields,omitempty" xml:"NormalizationFields,omitempty" type:"Repeated"`
-	// The description of the normalization schema.
+	// The normalization schema description.
 	//
 	// example:
 	//
 	// Network 5-Tuple Logs
 	NormalizationSchemaDescription *string `json:"NormalizationSchemaDescription,omitempty" xml:"NormalizationSchemaDescription,omitempty"`
-	// The source of the normalization schema. Valid values:
-	//
-	// - preset: predefined.
-	//
-	// - custom: custom.
+	// The source of the normalization schema. Valid values: preset and custom.
 	//
 	// example:
 	//
@@ -366,17 +362,13 @@ type GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFields st
 	//
 	// 173326*******
 	NormalizationFieldExample *string `json:"NormalizationFieldExample,omitempty" xml:"NormalizationFieldExample,omitempty"`
-	// The source of the normalization field. Valid values:
-	//
-	// - preset: built-in.
-	//
-	// - custom: custom.
+	// The source of the normalization field. Valid values: preset and custom.
 	//
 	// example:
 	//
 	// preset
 	NormalizationFieldFrom *string `json:"NormalizationFieldFrom,omitempty" xml:"NormalizationFieldFrom,omitempty"`
-	// Specifies whether indexes are created for all keys of a JSON normalization field.
+	// Indicates whether indexes are created for all keys of a JSON normalization field.
 	NormalizationFieldJsonIndexAll *bool `json:"NormalizationFieldJsonIndexAll,omitempty" xml:"NormalizationFieldJsonIndexAll,omitempty"`
 	// The list of keys for a JSON normalization field.
 	NormalizationFieldJsonKeys []*GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFieldsNormalizationFieldJsonKeys `json:"NormalizationFieldJsonKeys,omitempty" xml:"NormalizationFieldJsonKeys,omitempty" type:"Repeated"`
@@ -386,21 +378,21 @@ type GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFields st
 	//
 	// cloud_user
 	NormalizationFieldName *string `json:"NormalizationFieldName,omitempty" xml:"NormalizationFieldName,omitempty"`
-	// Specifies whether the field is required.
+	// Indicates whether the field is required.
 	NormalizationFieldRequired *bool `json:"NormalizationFieldRequired,omitempty" xml:"NormalizationFieldRequired,omitempty"`
-	// Specifies whether the normalization field is required.
+	// Indicates whether the normalization field is required.
 	//
 	// example:
 	//
 	// true
 	NormalizationFieldRequirement *bool `json:"NormalizationFieldRequirement,omitempty" xml:"NormalizationFieldRequirement,omitempty"`
-	// Specifies whether the normalization field is reserved.
+	// Indicates whether the normalization field is reserved.
 	//
 	// example:
 	//
 	// true
 	NormalizationFieldReserved *bool `json:"NormalizationFieldReserved,omitempty" xml:"NormalizationFieldReserved,omitempty"`
-	// Specifies whether the normalization field is tokenized.
+	// Indicates whether the normalization field is tokenized.
 	NormalizationFieldTokenize *bool `json:"NormalizationFieldTokenize,omitempty" xml:"NormalizationFieldTokenize,omitempty"`
 	// The type of the normalization field. Valid values:
 	//
@@ -591,11 +583,11 @@ type GetNormalizationSchemaResponseBodyNormalizationSchemaNormalizationFieldsNor
 	//
 	// cloud_code
 	NormalizationFieldName *string `json:"NormalizationFieldName,omitempty" xml:"NormalizationFieldName,omitempty"`
-	// Specifies whether the key of a JSON normalization field is required.
+	// Indicates whether the key for a JSON normalization field is required.
 	NormalizationFieldRequired *bool `json:"NormalizationFieldRequired,omitempty" xml:"NormalizationFieldRequired,omitempty"`
-	// Specifies whether the normalization field name is a system built-in name.
+	// Indicates whether the key is a system built-in standard field name.
 	NormalizationFieldReserved *bool `json:"NormalizationFieldReserved,omitempty" xml:"NormalizationFieldReserved,omitempty"`
-	// Specifies whether the key of a JSON normalization field is tokenized.
+	// Indicates whether the key for a JSON normalization field is tokenized.
 	NormalizationFieldTokenize *bool `json:"NormalizationFieldTokenize,omitempty" xml:"NormalizationFieldTokenize,omitempty"`
 	// The type of the key for a JSON normalization field.
 	//
