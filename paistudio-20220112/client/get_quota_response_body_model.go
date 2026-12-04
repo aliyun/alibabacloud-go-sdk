@@ -88,13 +88,13 @@ type GetQuotaResponseBody struct {
 	//
 	// L20
 	GPUType *string `json:"GPUType,omitempty" xml:"GPUType,omitempty"`
-	// The time when the quota was created, in ISO 8601 format and UTC time zone.
+	// The time when the quota was created, in ISO 8601 format and UTC.
 	//
 	// example:
 	//
 	// 2023-06-22T00:00:00Z
 	GmtCreatedTime *string `json:"GmtCreatedTime,omitempty" xml:"GmtCreatedTime,omitempty"`
-	// The time when the quota was last modified, in ISO 8601 format and UTC time zone.
+	// The time when the quota was last modified, in ISO 8601 format and UTC.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type GetQuotaResponseBody struct {
 	//
 	// PaiStrategyIntelligent
 	QueueStrategy *string `json:"QueueStrategy,omitempty" xml:"QueueStrategy,omitempty"`
-	// The specifications and status of the cluster composed of resources in the quota.
+	// The specifications and status of the cluster composed of resources within the quota.
 	QuotaCluster *QuotaCluster `json:"QuotaCluster,omitempty" xml:"QuotaCluster,omitempty"`
 	// The configuration of the quota:
 	//
@@ -166,7 +166,7 @@ type GetQuotaResponseBody struct {
 	//
 	// 18D5A1C6-14B8-545E-8408-0A7DDB4C6B5E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource group information corresponding to the resource quota.
+	// The resource groups associated with the resource quota.
 	ResourceGroupIds []*string `json:"ResourceGroupIds,omitempty" xml:"ResourceGroupIds,omitempty" type:"Repeated"`
 	// The resource type of the quota.
 	//
@@ -180,9 +180,9 @@ type GetQuotaResponseBody struct {
 	//
 	// Ready
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of sub-quotas of the quota.
+	// The list of sub-quotas under the quota.
 	SubQuotas []*QuotaIdName `json:"SubQuotas,omitempty" xml:"SubQuotas,omitempty" type:"Repeated"`
-	// The version information. This parameter takes effect when the resource type is ECS.
+	// The version information. This takes effect when the resource type is ECS.
 	//
 	// example:
 	//

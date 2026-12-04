@@ -81,6 +81,10 @@ type SpotBidPreviewItem struct {
 	// preview-xxxx
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The phase.
+	//
+	// example:
+	//
+	// Pending
 	Phase *string `json:"phase,omitempty" xml:"phase,omitempty"`
 	// The number of replicas.
 	//

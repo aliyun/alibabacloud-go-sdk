@@ -45,6 +45,10 @@ type ResourceInfos struct {
 	// ecs.gn5-c8g1.2xlarge
 	EcsSpec *string `json:"EcsSpec,omitempty" xml:"EcsSpec,omitempty"`
 	// The GPU card type.
+	//
+	// example:
+	//
+	// V100
 	GpuCardType *string `json:"GpuCardType,omitempty" xml:"GpuCardType,omitempty"`
 	// The machine model.
 	MachineModel *string `json:"MachineModel,omitempty" xml:"MachineModel,omitempty"`
@@ -56,7 +60,7 @@ type ResourceInfos struct {
 	MaxQuota *int64 `json:"MaxQuota,omitempty" xml:"MaxQuota,omitempty"`
 	// The network pod ID.
 	NetworkPodId *string `json:"NetworkPodId,omitempty" xml:"NetworkPodId,omitempty"`
-	// The region ID.
+	// The region.
 	//
 	// example:
 	//

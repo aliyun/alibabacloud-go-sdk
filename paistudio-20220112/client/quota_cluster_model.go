@@ -30,7 +30,11 @@ type QuotaCluster struct {
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
 	// The datasource config.
 	DataSources []*DataSource `json:"DataSources,omitempty" xml:"DataSources,omitempty" type:"Repeated"`
-	// The service access endpoints.
+	// The service endpoints.
+	//
+	// example:
+	//
+	// {"key":"dlc16u8sndvcmu74-dashboard.cn-wulanchabu.aliyuncs.com"}
 	Endpoints map[string]*string `json:"Endpoints,omitempty" xml:"Endpoints,omitempty"`
 	// The container image address.
 	//

@@ -23,10 +23,18 @@ type iCredentialRole interface {
 
 type CredentialRole struct {
 	// The entity that uses the role credentials.
+	//
+	// example:
+	//
+	// 123456***
 	AssumeRoleFor *string `json:"AssumeRoleFor,omitempty" xml:"AssumeRoleFor,omitempty"`
 	// The user information for role assumption.
 	AssumeUserInfo *AssumeUserInfo `json:"AssumeUserInfo,omitempty" xml:"AssumeUserInfo,omitempty"`
 	// The access policy.
+	//
+	// example:
+	//
+	// {"Version":"1","Statement":[{"Effect":"Allow","Action":"oss:GetObject","Resource":"*"}]}
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
 	// The ARN of the RAM role.
 	//

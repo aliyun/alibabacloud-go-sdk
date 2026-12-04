@@ -103,6 +103,10 @@ type GetMachineGroupResponseBody struct {
 	// mg1
 	MachineGroupID *string `json:"MachineGroupID,omitempty" xml:"MachineGroupID,omitempty"`
 	// The order ID.
+	//
+	// example:
+	//
+	// 1234567890
 	OrderID *string `json:"OrderID,omitempty" xml:"OrderID,omitempty"`
 	// The order instance ID.
 	//
@@ -111,14 +115,18 @@ type GetMachineGroupResponseBody struct {
 	// 236553689400333
 	OrderInstanceId *string `json:"OrderInstanceId,omitempty" xml:"OrderInstanceId,omitempty"`
 	// The PAI resource ID.
+	//
+	// example:
+	//
+	// pai-resource-example
 	PAIResourceID *string `json:"PAIResourceID,omitempty" xml:"PAIResourceID,omitempty"`
-	// The billing type.
+	// The billing method.
 	//
 	// example:
 	//
 	// PrePay
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The pricing cycle.
+	// The billing cycle.
 	//
 	// example:
 	//

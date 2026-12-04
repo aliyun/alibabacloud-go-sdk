@@ -37,6 +37,10 @@ type TaskInstanceEvent struct {
 	// 2023-06-22T00:00:00Z
 	GmtStartTime *string `json:"GmtStartTime,omitempty" xml:"GmtStartTime,omitempty"`
 	// The message content.
+	//
+	// example:
+	//
+	// Task completed successfully.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The name of the pod involved in the task.
 	//

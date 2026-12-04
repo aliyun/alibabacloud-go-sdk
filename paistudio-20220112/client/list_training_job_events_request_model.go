@@ -20,7 +20,7 @@ type iListTrainingJobEventsRequest interface {
 }
 
 type ListTrainingJobEventsRequest struct {
-	// End UTC time (ISO8601 format). If empty, it is the current time.
+	// The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -28,19 +28,19 @@ type ListTrainingJobEventsRequest struct {
 	//
 	// 2020-11-08T16:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Page number (default is 1).
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// Page size (default is 100).
+	// The page size. Default value: 100.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Start UTC time (ISO8601 format). If empty, it is the task start time.
+	// The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the training job is used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//

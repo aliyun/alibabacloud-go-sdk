@@ -102,7 +102,7 @@ type iNode interface {
 }
 
 type Node struct {
-	// The accelerator type of the node specifications (CPU/GPU).
+	// The accelerator type of the resource node specifications (CPU/GPU).
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type Node struct {
 	//
 	// 4
 	CPU *string `json:"CPU,omitempty" xml:"CPU,omitempty"`
-	// The ID of the creator of the resource node.
+	// The creator ID of the resource node.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type Node struct {
 	//
 	// 0
 	DiskCapacity *int64 `json:"DiskCapacity,omitempty" xml:"DiskCapacity,omitempty"`
-	// The data cloud disk performance level.
+	// The data cloud disk specification.
 	//
 	// example:
 	//
@@ -184,25 +184,25 @@ type Node struct {
 	GPUType *string `json:"GPUType,omitempty" xml:"GPUType,omitempty"`
 	// Deprecated
 	//
-	// The creation time of the resource node.
+	// The time when the resource node was created.
 	//
 	// example:
 	//
 	// 2024-07-10T11:49:47Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The creation time of the resource node.
+	// The time when the resource node was created.
 	//
 	// example:
 	//
 	// 2023-06-22T00:00:00Z
 	GmtCreatedTime *string `json:"GmtCreatedTime,omitempty" xml:"GmtCreatedTime,omitempty"`
-	// The expiration time of the resource node.
+	// The time when the resource node expires.
 	//
 	// example:
 	//
 	// 2025-06-22T00:00:00Z
 	GmtExpiredTime *string `json:"GmtExpiredTime,omitempty" xml:"GmtExpiredTime,omitempty"`
-	// The update time of the resource node.
+	// The time when the resource node was updated.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type Node struct {
 	//
 	// C3
 	HyperZone *string `json:"HyperZone,omitempty" xml:"HyperZone,omitempty"`
-	// Indicates whether a quota is bound.
+	// Specifies whether a quota is bound.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type Node struct {
 	//
 	// 4
 	LimitCPU *string `json:"LimitCPU,omitempty" xml:"LimitCPU,omitempty"`
-	// The limit on the number of GPU cores.
+	// The limit on the number of GPUs.
 	//
 	// example:
 	//
@@ -274,7 +274,7 @@ type Node struct {
 	//
 	// Ready
 	NodeStatus *string `json:"NodeStatus,omitempty" xml:"NodeStatus,omitempty"`
-	// The type of node specifications of the resource node.
+	// The type of the resource node specifications.
 	//
 	// example:
 	//
@@ -310,7 +310,7 @@ type Node struct {
 	//
 	// 4
 	RequestCPU *string `json:"RequestCPU,omitempty" xml:"RequestCPU,omitempty"`
-	// The number of requested GPU cores.
+	// The number of requested GPUs.
 	//
 	// example:
 	//
@@ -334,7 +334,7 @@ type Node struct {
 	//
 	// test
 	ResourceGroupName *string `json:"ResourceGroupName,omitempty" xml:"ResourceGroupName,omitempty"`
-	// The number of workloads that use this quota.
+	// The number of workloads that use the current quota.
 	//
 	// example:
 	//
@@ -342,7 +342,7 @@ type Node struct {
 	SelfQuotaWorkloadNum *int64 `json:"SelfQuotaWorkloadNum,omitempty" xml:"SelfQuotaWorkloadNum,omitempty"`
 	// The names of the child nodes.
 	SubNodes []*string `json:"SubNodes,omitempty" xml:"SubNodes,omitempty" type:"Repeated"`
-	// The number of system-reserved CPU cores.
+	// The number of CPU cores reserved for the system.
 	//
 	// example:
 	//

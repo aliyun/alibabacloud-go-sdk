@@ -13,6 +13,8 @@ type iGPUMetric interface {
 	GetIndex() *int64
 	SetModel(v string) *GPUMetric
 	GetModel() *string
+	SetPodNum(v int32) *GPUMetric
+	GetPodNum() *int32
 	SetStatus(v int64) *GPUMetric
 	GetStatus() *int64
 	SetUsageRate(v float32) *GPUMetric
@@ -32,11 +34,21 @@ type GPUMetric struct {
 	//
 	// NVIDIA V100
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The card status.
+	// The number of pods on the node.
 	//
 	// example:
 	//
-	// 0：异常；1：正常
+	// 1
+	PodNum *int32 `json:"PodNum,omitempty" xml:"PodNum,omitempty"`
+	// The GPU status. Valid values:
+	//
+	// - 0: Abnormal.
+	//
+	// - 1: Normal.
+	//
+	// example:
+	//
+	// 0
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The GPU utilization.
 	//
@@ -62,6 +74,10 @@ func (s *GPUMetric) GetModel() *string {
 	return s.Model
 }
 
+func (s *GPUMetric) GetPodNum() *int32 {
+	return s.PodNum
+}
+
 func (s *GPUMetric) GetStatus() *int64 {
 	return s.Status
 }
@@ -77,6 +93,11 @@ func (s *GPUMetric) SetIndex(v int64) *GPUMetric {
 
 func (s *GPUMetric) SetModel(v string) *GPUMetric {
 	s.Model = &v
+	return s
+}
+
+func (s *GPUMetric) SetPodNum(v int32) *GPUMetric {
+	s.PodNum = &v
 	return s
 }
 

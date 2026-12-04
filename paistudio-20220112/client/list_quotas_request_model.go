@@ -84,7 +84,7 @@ type ListQuotasRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The number of the page to return. Minimum value: 1.
+	// The page number. Minimum value: 1.
 	//
 	// example:
 	//
@@ -98,23 +98,23 @@ type ListQuotasRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// Filters the results by ParentQuotaId.
 	//
-	// - If this parameter is not specified, all quotas under the tenant are listed, including root quotas and child quotas.
+	// - If this parameter is not specified, all quotas under the tenant are returned, including the root quota and child quotas.
 	//
-	// - If this parameter is left empty, all root quotas are listed.
+	// - If this parameter is left empty, all root quotas are returned.
 	//
-	// - If this parameter is specified, all child quotas of the specified ParentQuotaId are listed.
+	// - If this parameter is specified, all child quotas of the specified ParentQuotaId are returned.
 	//
 	// example:
 	//
 	// quotajradxh43rgb
 	ParentQuotaId *string `json:"ParentQuotaId,omitempty" xml:"ParentQuotaId,omitempty"`
-	// Filters the results by QuotaIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 100 IDs can be specified at a time.
+	// Filters the results by quota ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 100 IDs at a time.
 	//
 	// example:
 	//
 	// quota1ci8g793pgm,quotajradxh43rgb
 	QuotaIds *string `json:"QuotaIds,omitempty" xml:"QuotaIds,omitempty"`
-	// Filters the results by QuotaName. Fuzzy matching is supported.
+	// Filters the results by QuotaName. Fuzzy match is supported.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type ListQuotasRequest struct {
 	//
 	// status
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// Filters the results by quota statuses. Separate multiple statuses with commas (,). Only exact matching is supported.
+	// Filters the results by quota status. Separate multiple statuses with commas (,). Only exact match is supported.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type ListQuotasRequest struct {
 	//
 	// 1.0
 	Versions *string `json:"Versions,omitempty" xml:"Versions,omitempty"`
-	// Filters the results by WorkspaceIds. Separate multiple IDs with commas (,). Only exact matching is supported. A maximum of 10 IDs can be specified at a time.
+	// Filters the results by workspace ID. Separate multiple IDs with commas (,). Only exact match is supported. You can specify up to 10 IDs at a time.
 	//
 	// example:
 	//

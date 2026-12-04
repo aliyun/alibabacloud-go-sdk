@@ -30,7 +30,7 @@ type ListQuotaActiveUserUsagesResponseBody struct {
 	//
 	// E7C42CC7-2E85-508A-84F4-923B605FD10F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of instances that match the filter conditions.
+	// The number of instances that meet the filter conditions.
 	//
 	// example:
 	//

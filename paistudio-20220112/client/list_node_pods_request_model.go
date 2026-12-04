@@ -18,13 +18,13 @@ type iListNodePodsRequest interface {
 }
 
 type ListNodePodsRequest struct {
-	// The GPU index number.
+	// The GPU indexes.
 	//
 	// example:
 	//
 	// 1
 	GPUIndexes *string `json:"GPUIndexes,omitempty" xml:"GPUIndexes,omitempty"`
-	// The resource type used by the pod.
+	// The type of resources used by the pod.
 	//
 	// example:
 	//

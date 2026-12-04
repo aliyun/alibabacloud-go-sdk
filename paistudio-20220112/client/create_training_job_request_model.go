@@ -87,10 +87,14 @@ type CreateTrainingJobRequest struct {
 	// The credential configuration.
 	CredentialConfig *CredentialConfig `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
 	// The environment variables for the training job.
+	//
+	// example:
+	//
+	// {"key":"debug=true"}
 	Environments map[string]*string `json:"Environments,omitempty" xml:"Environments,omitempty"`
 	// The associated experiment configuration for the training job.
 	ExperimentConfig *CreateTrainingJobRequestExperimentConfig `json:"ExperimentConfig,omitempty" xml:"ExperimentConfig,omitempty" type:"Struct"`
-	// The training hyperparameter settings.
+	// The hyperparameter settings for training.
 	HyperParameters []*CreateTrainingJobRequestHyperParameters `json:"HyperParameters,omitempty" xml:"HyperParameters,omitempty" type:"Repeated"`
 	// The input data configuration for training.
 	InputChannels []*CreateTrainingJobRequestInputChannels `json:"InputChannels,omitempty" xml:"InputChannels,omitempty" type:"Repeated"`
@@ -655,7 +659,7 @@ func (s *CreateTrainingJobRequestComputeResourceInstanceSpec) Validate() error {
 }
 
 type CreateTrainingJobRequestComputeResourceSpotSpec struct {
-	// Sets the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
+	// Specifies the maximum hourly price discount for the instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
 	//
 	// example:
 	//
@@ -665,7 +669,7 @@ type CreateTrainingJobRequestComputeResourceSpotSpec struct {
 	//
 	// - SpotWithPriceLimit: Sets a maximum price for the spot instance.
 	//
-	// - SpotAsPriceGo: The system automatically bids and follows the actual market price.
+	// - SpotAsPriceGo: The system automatically bids based on the current market price.
 	//
 	// example:
 	//
@@ -1064,7 +1068,7 @@ func (s *CreateTrainingJobRequestScheduler) Validate() error {
 }
 
 type CreateTrainingJobRequestUserVpc struct {
-	// The default route interface. A value of eth0 indicates that the default route uses the PAI VPC. A value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
+	// The default route interface. A value of eth0 indicates that the default route uses the PAI VPC, and a value of eth1 indicates that the default route uses the user VPC. Default value: eth0.
 	//
 	// example:
 	//

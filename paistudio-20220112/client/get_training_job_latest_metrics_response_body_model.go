@@ -66,7 +66,7 @@ func (s *GetTrainingJobLatestMetricsResponseBody) Validate() error {
 }
 
 type GetTrainingJobLatestMetricsResponseBodyMetrics struct {
-	// The name of the metric.
+	// The names of the metrics.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type GetTrainingJobLatestMetricsResponseBodyMetrics struct {
 	//
 	// 2022-04-18T22:20:55Z
 	Timestamp *string `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//

@@ -38,23 +38,27 @@ type iWorkloadInfo interface {
 }
 
 type WorkloadInfo struct {
-	// Specifies whether the task is scheduled.
+	// The scheduling status of the task.
+	//
+	// example:
+	//
+	// true
 	IsScheduled *string `json:"IsScheduled,omitempty" xml:"IsScheduled,omitempty"`
-	// The task priority.
+	// The priority of the task.
 	//
 	// example:
 	//
 	// 0
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The information about the queue where the task resides.
+	// The information about the queue to which the task belongs.
 	QueueMetas []*QueueMeta `json:"QueueMetas,omitempty" xml:"QueueMetas,omitempty" type:"Repeated"`
-	// The ID of the Alibaba Cloud account that created the task.
+	// The Alibaba Cloud account ID of the task creator.
 	//
 	// example:
 	//
 	// 123456789
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The ID of the RAM user that created the task.
+	// The RAM user ID of the task creator.
 	//
 	// example:
 	//
@@ -66,43 +70,43 @@ type WorkloadInfo struct {
 	//
 	// test
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// The time when the task was created.
+	// The creation time of the task.
 	//
 	// example:
 	//
 	// 2023-06-22T00:00:00Z
 	WorkloadCreatedTime *string `json:"WorkloadCreatedTime,omitempty" xml:"WorkloadCreatedTime,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// dlcxxxx
 	WorkloadId *string `json:"WorkloadId,omitempty" xml:"WorkloadId,omitempty"`
-	// The task name.
+	// The name of the task.
 	//
 	// example:
 	//
 	// test-job
 	WorkloadName *string `json:"WorkloadName,omitempty" xml:"WorkloadName,omitempty"`
-	// The task status.
+	// The status of the task.
 	//
 	// example:
 	//
 	// Running
 	WorkloadStatus *string `json:"WorkloadStatus,omitempty" xml:"WorkloadStatus,omitempty"`
-	// The task type.
+	// The type of the task.
 	//
 	// example:
 	//
 	// dlc
 	WorkloadType *string `json:"WorkloadType,omitempty" xml:"WorkloadType,omitempty"`
-	// The ID of the workspace where the task resides.
+	// The ID of the workspace to which the task belongs.
 	//
 	// example:
 	//
 	// 12345
 	WorkspaceId *string `json:"WorkspaceId,omitempty" xml:"WorkspaceId,omitempty"`
-	// The name of the workspace where the task resides.
+	// The name of the workspace to which the task belongs.
 	//
 	// example:
 	//

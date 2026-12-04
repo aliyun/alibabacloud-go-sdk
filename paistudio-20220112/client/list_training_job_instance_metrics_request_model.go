@@ -22,7 +22,7 @@ type iListTrainingJobInstanceMetricsRequest interface {
 }
 
 type ListTrainingJobInstanceMetricsRequest struct {
-	// The end UTC time in ISO 8601 format. If left empty, the current time is used.
+	// The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -38,21 +38,21 @@ type ListTrainingJobInstanceMetricsRequest struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The metric type. Valid values:
 	//
-	// - GpuCoreUsage: POD GPU utilization.
+	// - GpuCoreUsage: the GPU utilization of the pod.
 	//
-	// - GpuMemoryUsage: POD GPU memory utilization.
+	// - GpuMemoryUsage: the GPU memory utilization of the pod.
 	//
-	// - CpuCoreUsage: POD CPU utilization.
+	// - CpuCoreUsage: the CPU utilization of the pod.
 	//
-	// - MemoryUsage: POD memory utilization.
+	// - MemoryUsage: the memory utilization of the pod.
 	//
-	// - NetworkInputRate: POD network write rate (TCP/IP) (MB/s).
+	// - NetworkInputRate: the network inbound rate (TCP/IP) of the pod (MB/s).
 	//
-	// - NetworkOutputRate: POD network read rate (TCP/IP) (MB/s).
+	// - NetworkOutputRate: the network outbound rate (TCP/IP) of the pod (MB/s).
 	//
-	// - DiskReadRate: POD disk read rate (MB/s).
+	// - DiskReadRate: the disk read rate of the pod (MB/s).
 	//
-	// - DiskWriteRate: POD disk write rate (MB/s).
+	// - DiskWriteRate: the disk write rate of the pod (MB/s).
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type ListTrainingJobInstanceMetricsRequest struct {
 	//
 	// GpuCoreUsage
 	MetricType *string `json:"MetricType,omitempty" xml:"MetricType,omitempty"`
-	// The start UTC time in ISO 8601 format. If left empty, the job start time is used.
+	// The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//

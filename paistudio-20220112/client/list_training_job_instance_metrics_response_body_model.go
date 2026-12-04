@@ -16,9 +16,9 @@ type iListTrainingJobInstanceMetricsResponseBody interface {
 }
 
 type ListTrainingJobInstanceMetricsResponseBody struct {
-	// The list of all monitoring metrics that match the filter conditions.
+	// The list of all monitoring metrics that meet the filter conditions.
 	InstanceMetrics []*ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics `json:"InstanceMetrics,omitempty" xml:"InstanceMetrics,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The list of instance monitoring metrics.
 	Metrics []*ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
-	// The node name.
+	// The name of the node.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ func (s *ListTrainingJobInstanceMetricsResponseBodyInstanceMetrics) Validate() e
 }
 
 type ListTrainingJobInstanceMetricsResponseBodyInstanceMetricsMetrics struct {
-	// The UTC time in ISO 8601 format.
+	// The time in UTC. The time is in the ISO 8601 format.
 	//
 	// example:
 	//

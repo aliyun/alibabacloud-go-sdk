@@ -52,9 +52,9 @@ type ListResourceGroupsRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The sort order. Valid values:
 	//
-	// - desc: descending order.
+	// - desc: descending order
 	//
-	// - asc: ascending order.
+	// - asc: ascending order
 	//
 	// example:
 	//
@@ -80,9 +80,9 @@ type ListResourceGroupsRequest struct {
 	ResourceGroupIDs *string `json:"ResourceGroupIDs,omitempty" xml:"ResourceGroupIDs,omitempty"`
 	// The list of resource types. Valid values:
 	//
-	// - ECS: general compute resources.
+	// - ECS: general compute resources
 	//
-	// - Lingjun: Lingjun AI compute resources.
+	// - Lingjun: Lingjun AI compute resources
 	//
 	// example:
 	//

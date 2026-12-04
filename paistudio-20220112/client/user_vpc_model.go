@@ -32,7 +32,7 @@ type UserVpc struct {
 	//
 	// - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
 	//
-	// - eth1: uses the user\\"s elastic network interfaces (ENIs) to access external networks through the private gateway.
+	// - eth1: uses the user\"s elastic network interfaces (ENIs) to access external networks through the private gateway.
 	//
 	// example:
 	//

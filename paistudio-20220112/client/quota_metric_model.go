@@ -26,7 +26,7 @@ type QuotaMetric struct {
 	//
 	// example:
 	//
-	// 23000
+	// [{"Value":"23000"}]
 	Metrics []*Metric `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
 }
 

@@ -24,7 +24,7 @@ type iListTrainingJobLogsRequest interface {
 }
 
 type ListTrainingJobLogsRequest struct {
-	// The end UTC time in ISO 8601 format. If empty, the current time is used.
+	// The end time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the current time is used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -44,13 +44,13 @@ type ListTrainingJobLogsRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start UTC time in ISO 8601 format. If empty, the task start time is used.
+	// The start time in UTC. The time must be in the ISO 8601 format. If this parameter is left empty, the start time of the job is used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -58,7 +58,7 @@ type ListTrainingJobLogsRequest struct {
 	//
 	// 2020-11-08T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The instance ID of the training task. This parameter is deprecated. Use InstanceId instead.
+	// The instance ID of the training node. **[Deprecated]*	- Use InstanceId instead.
 	//
 	// example:
 	//

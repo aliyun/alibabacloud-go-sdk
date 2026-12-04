@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("PaiStudio")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"cn-beijing":            dara.String("pai.cn-beijing.aliyuncs.com"),
@@ -350,7 +358,7 @@ func (client *Client) CreateInstanceWebTerminal(TrainingJobId *string, InstanceI
 
 // Summary:
 //
-// Creates a resource quota by calling the CreateQuota operation.
+// Creates a resource quota.
 //
 // @param request - CreateQuotaRequest
 //
@@ -437,7 +445,7 @@ func (client *Client) CreateQuotaWithOptions(request *CreateQuotaRequest, header
 
 // Summary:
 //
-// Creates a resource quota by calling the CreateQuota operation.
+// Creates a resource quota.
 //
 // @param request - CreateQuotaRequest
 //
@@ -1010,7 +1018,7 @@ func (client *Client) DeleteResourceGroupMachineGroup(MachineGroupID *string, Re
 
 // Summary:
 //
-// Deletes a training task.
+// Deletes a training job.
 //
 // @param headers - map
 //
@@ -1043,7 +1051,7 @@ func (client *Client) DeleteTrainingJobWithOptions(TrainingJobId *string, header
 
 // Summary:
 //
-// Deletes a training task.
+// Deletes a training job.
 //
 // @return DeleteTrainingJobResponse
 func (client *Client) DeleteTrainingJob(TrainingJobId *string) (_result *DeleteTrainingJobResponse, _err error) {
@@ -1937,7 +1945,7 @@ func (client *Client) GetTrainingJob(TrainingJobId *string) (_result *GetTrainin
 
 // Summary:
 //
-// Retrieves the runtime fault error message of a training node.
+// Retrieves the error message for a runtime fault of a training node.
 //
 // @param headers - map
 //
@@ -1970,7 +1978,7 @@ func (client *Client) GetTrainingJobErrorInfoWithOptions(TrainingJobId *string, 
 
 // Summary:
 //
-// Retrieves the runtime fault error message of a training node.
+// Retrieves the error message for a runtime fault of a training node.
 //
 // @return GetTrainingJobErrorInfoResponse
 func (client *Client) GetTrainingJobErrorInfo(TrainingJobId *string) (_result *GetTrainingJobErrorInfoResponse, _err error) {
@@ -1987,7 +1995,7 @@ func (client *Client) GetTrainingJobErrorInfo(TrainingJobId *string) (_result *G
 
 // Summary:
 //
-// Retrieves the latest metrics for a training task.
+// Retrieves the latest metrics of a training job.
 //
 // @param request - GetTrainingJobLatestMetricsRequest
 //
@@ -2034,7 +2042,7 @@ func (client *Client) GetTrainingJobLatestMetricsWithOptions(TrainingJobId *stri
 
 // Summary:
 //
-// Retrieves the latest metrics for a training task.
+// Retrieves the latest metrics of a training job.
 //
 // @param request - GetTrainingJobLatestMetricsRequest
 //
@@ -2304,17 +2312,17 @@ func (client *Client) ListAlgorithms(request *ListAlgorithmsRequest) (_result *L
 
 // Summary:
 //
-// Retrieves detailed information about all pods on a specified node.
+// Queries the details of all pods on a specified node.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.
+// - This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.
 //
-// - NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.
+// - `NodeName` and `ResourceGroupId` are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.
 //
-// - Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.
+// - Optional parameters include `OversoldTypes` and `GPUIndexes`, which are used to further filter or specify conditions.
 //
 // @param request - ListNodePodsRequest
 //
@@ -2369,17 +2377,17 @@ func (client *Client) ListNodePodsWithOptions(NodeId *string, request *ListNodeP
 
 // Summary:
 //
-// Retrieves detailed information about all pods on a specified node.
+// Queries the details of all pods on a specified node.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This feature is currently available only on the Lingjun AI Computing Service platform and is accessible to customers through a whitelist.
+// - This feature is currently available only on the Lingjun platform and is open to customers through a whitelist.
 //
-// - NodeName and ResourceGroupId are required parameters that represent the node name and the ID of the resource group to which the node belongs.
+// - `NodeName` and `ResourceGroupId` are required parameters, which specify the node name and the ID of the resource group to which the node belongs, respectively.
 //
-// - Optional parameters include OversoldTypes and GPUIndexes, which are used to further filter or specify conditions.
+// - Optional parameters include `OversoldTypes` and `GPUIndexes`, which are used to further filter or specify conditions.
 //
 // @param request - ListNodePodsRequest
 //
@@ -2398,19 +2406,19 @@ func (client *Client) ListNodePods(NodeId *string, request *ListNodePodsRequest)
 
 // Summary:
 //
-// Lists the available node types.
+// Retrieves a list of node specifications.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - Lists the node types that match the specified filter criteria.
+// - This API retrieves a list of resource node specifications that meet specific conditional filters.
 //
-// - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. The specified resource group IDs or quota ID must belong to the requesting user.
+// - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.
 //
-// - You can filter the results by using parameters such as accelerator type and GPU type.
+// - You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.
 //
-// - The response includes details and statistics for each node type, indicating the availability of your resources.
+// - The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.
 //
 // @param request - ListNodeTypesRequest
 //
@@ -2473,19 +2481,19 @@ func (client *Client) ListNodeTypesWithOptions(request *ListNodeTypesRequest, he
 
 // Summary:
 //
-// Lists the available node types.
+// Retrieves a list of node specifications.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - Lists the node types that match the specified filter criteria.
+// - This API retrieves a list of resource node specifications that meet specific conditional filters.
 //
-// - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. The specified resource group IDs or quota ID must belong to the requesting user.
+// - You must specify either the `ResourceGroupIds` or `QuotaId` parameter. Make sure that the passed resource group ID or quota ID matches the requesting user.
 //
-// - You can filter the results by using parameters such as accelerator type and GPU type.
+// - You can filter the results by using various parameters, such as the accelerator type and GPU type, to meet the requirements of different scenarios.
 //
-// - The response includes details and statistics for each node type, indicating the availability of your resources.
+// - The response includes the details and statistics information of resource node specifications to help you better understand the currently active resources.
 //
 // @param request - ListNodeTypesRequest
 //
@@ -2508,7 +2516,7 @@ func (client *Client) ListNodeTypes(request *ListNodeTypesRequest) (_result *Lis
 //
 // Description:
 //
-// You can call ListNodes to retrieve resource nodes that meet specified filter conditions.
+// You can use ListNodes to retrieve resource nodes that meet specified filter conditions.
 //
 // @param tmpReq - ListNodesRequest
 //
@@ -2689,7 +2697,7 @@ func (client *Client) ListNodesWithOptions(tmpReq *ListNodesRequest, headers map
 //
 // Description:
 //
-// You can call ListNodes to retrieve resource nodes that meet specified filter conditions.
+// You can use ListNodes to retrieve resource nodes that meet specified filter conditions.
 //
 // @param request - ListNodesRequest
 //
@@ -2708,11 +2716,11 @@ func (client *Client) ListNodes(request *ListNodesRequest) (_result *ListNodesRe
 
 // Summary:
 //
-// Retrieves the list of users in the current resource quota and the resources that they use.
+// Retrieves the list of users for the current resource quota and their resource usage.
 //
 // Description:
 //
-// Retrieves the resource usage of users for the specified QuotaId.
+// Retrieves the resource usage of users for a specified quota ID.
 //
 // @param request - ListQuotaActiveUserUsagesRequest
 //
@@ -2791,11 +2799,11 @@ func (client *Client) ListQuotaActiveUserUsagesWithOptions(QuotaId *string, requ
 
 // Summary:
 //
-// Retrieves the list of users in the current resource quota and the resources that they use.
+// Retrieves the list of users for the current resource quota and their resource usage.
 //
 // Description:
 //
-// Retrieves the resource usage of users for the specified QuotaId.
+// Retrieves the resource usage of users for a specified quota ID.
 //
 // @param request - ListQuotaActiveUserUsagesRequest
 //
@@ -2972,7 +2980,7 @@ func (client *Client) ListQuotaWorkloads(QuotaId *string, request *ListQuotaWork
 
 // Summary:
 //
-// Retrieves a list of resource quotas.
+// Queries a list of resource quotas.
 //
 // @param request - ListQuotasRequest
 //
@@ -3087,7 +3095,7 @@ func (client *Client) ListQuotasWithOptions(request *ListQuotasRequest, headers 
 
 // Summary:
 //
-// Retrieves a list of resource quotas.
+// Queries a list of resource quotas.
 //
 // @param request - ListQuotasRequest
 //
@@ -3342,6 +3350,96 @@ func (client *Client) ListResourceGroups(request *ListResourceGroupsRequest) (_r
 
 // Summary:
 //
+// Queries the storage access points that a specified role can mount.
+//
+// Description:
+//
+// Queries the storage access points for which a specified RAM role has the nas:ClientMount permission in a target BMCPFS file system. Returns the access point details and uses CanWrite to indicate whether the role has the nas:ClientWrite permission. Checks whether the caller has the pai:ListStorageAccessPoints permission. The RoleArn must belong to the current authenticated account. For each request, including cache hits and pagination, the system checks whether the caller has the ram:PassRole permission for the selected role. If the caller does not have the permission, a 403 error is returned. The AccessPointName parameter performs a case-insensitive literal inclusion match on both Description and AccessPointId. The results are filtered first and then paginated and sorted by AccessPointId. The default page number is 1 and the default page size is 100. The region is determined by the service configuration and the RegionId parameter is not accepted. The response contains only the defined NAS detail fields and write permissions, and does not contain role credentials.\\n\\nAfter an access point is created, deleted, or modified, the old access point list can be reused for up to 10 minutes by default from the time the changes are visible in NAS. The service refreshes the list of active file systems in the background approximately every 5 minutes. After the list content changes, the next query recalculates the access points visible to the role.\\n\\nAfter the nas:ClientMount or nas:ClientWrite permission of the selected role is adjusted, the old mountable list or CanWrite value can be reused for up to 3 minutes by default from the time the RAM authentication result is updated. This cache expires with the access point list, and the two cache periods do not stack. You can send a new request to obtain the updates. Actual permissions are still verified during mounting or writing.
+//
+// @param request - ListStorageAccessPointsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListStorageAccessPointsResponse
+func (client *Client) ListStorageAccessPointsWithOptions(request *ListStorageAccessPointsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListStorageAccessPointsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessPointName) {
+		query["AccessPointName"] = request.AccessPointName
+	}
+
+	if !dara.IsNil(request.FileSystemId) {
+		query["FileSystemId"] = request.FileSystemId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RoleArn) {
+		query["RoleArn"] = request.RoleArn
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListStorageAccessPoints"),
+		Version:     dara.String("2022-01-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/storageaccesspoints"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListStorageAccessPointsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the storage access points that a specified role can mount.
+//
+// Description:
+//
+// Queries the storage access points for which a specified RAM role has the nas:ClientMount permission in a target BMCPFS file system. Returns the access point details and uses CanWrite to indicate whether the role has the nas:ClientWrite permission. Checks whether the caller has the pai:ListStorageAccessPoints permission. The RoleArn must belong to the current authenticated account. For each request, including cache hits and pagination, the system checks whether the caller has the ram:PassRole permission for the selected role. If the caller does not have the permission, a 403 error is returned. The AccessPointName parameter performs a case-insensitive literal inclusion match on both Description and AccessPointId. The results are filtered first and then paginated and sorted by AccessPointId. The default page number is 1 and the default page size is 100. The region is determined by the service configuration and the RegionId parameter is not accepted. The response contains only the defined NAS detail fields and write permissions, and does not contain role credentials.\\n\\nAfter an access point is created, deleted, or modified, the old access point list can be reused for up to 10 minutes by default from the time the changes are visible in NAS. The service refreshes the list of active file systems in the background approximately every 5 minutes. After the list content changes, the next query recalculates the access points visible to the role.\\n\\nAfter the nas:ClientMount or nas:ClientWrite permission of the selected role is adjusted, the old mountable list or CanWrite value can be reused for up to 3 minutes by default from the time the RAM authentication result is updated. This cache expires with the access point list, and the two cache periods do not stack. You can send a new request to obtain the updates. Actual permissions are still verified during mounting or writing.
+//
+// @param request - ListStorageAccessPointsRequest
+//
+// @return ListStorageAccessPointsResponse
+func (client *Client) ListStorageAccessPoints(request *ListStorageAccessPointsRequest) (_result *ListStorageAccessPointsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListStorageAccessPointsResponse{}
+	_body, _err := client.ListStorageAccessPointsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Tag query API.
 //
 // Description:
@@ -3458,7 +3556,7 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Retrieve events for a specific training task to gain detailed insight into the training process.
+// Retrieves the events of a specified training job to provide detailed information about the training process.
 //
 // @param request - ListTrainingJobEventsRequest
 //
@@ -3517,7 +3615,7 @@ func (client *Client) ListTrainingJobEventsWithOptions(TrainingJobId *string, re
 
 // Summary:
 //
-// Retrieve events for a specific training task to gain detailed insight into the training process.
+// Retrieves the events of a specified training job to provide detailed information about the training process.
 //
 // @param request - ListTrainingJobEventsRequest
 //
@@ -3536,7 +3634,7 @@ func (client *Client) ListTrainingJobEvents(TrainingJobId *string, request *List
 
 // Summary:
 //
-// Retrieve events for a training job instance.
+// Retrieves the events of a training job instance.
 //
 // @param request - ListTrainingJobInstanceEventsRequest
 //
@@ -3595,7 +3693,7 @@ func (client *Client) ListTrainingJobInstanceEventsWithOptions(TrainingJobId *st
 
 // Summary:
 //
-// Retrieve events for a training job instance.
+// Retrieves the events of a training job instance.
 //
 // @param request - ListTrainingJobInstanceEventsRequest
 //
@@ -3696,7 +3794,7 @@ func (client *Client) ListTrainingJobInstanceMetrics(TrainingJobId *string, requ
 
 // Summary:
 //
-// Retrieves the logs for a training task.
+// Retrieves the logs of a training job.
 //
 // @param request - ListTrainingJobLogsRequest
 //
@@ -3763,7 +3861,7 @@ func (client *Client) ListTrainingJobLogsWithOptions(TrainingJobId *string, requ
 
 // Summary:
 //
-// Retrieves the logs for a training task.
+// Retrieves the logs of a training job.
 //
 // @param request - ListTrainingJobLogsRequest
 //
@@ -3868,7 +3966,7 @@ func (client *Client) ListTrainingJobMetrics(TrainingJobId *string, request *Lis
 
 // Summary:
 //
-// Retrieves information about the output models of a training job.
+// Retrieves the model information generated by a training job.
 //
 // @param headers - map
 //
@@ -3901,7 +3999,7 @@ func (client *Client) ListTrainingJobOutputModelsWithOptions(TrainingJobId *stri
 
 // Summary:
 //
-// Retrieves information about the output models of a training job.
+// Retrieves the model information generated by a training job.
 //
 // @return ListTrainingJobOutputModelsResponse
 func (client *Client) ListTrainingJobOutputModels(TrainingJobId *string) (_result *ListTrainingJobOutputModelsResponse, _err error) {
@@ -3918,7 +4016,7 @@ func (client *Client) ListTrainingJobOutputModels(TrainingJobId *string) (_resul
 
 // Summary:
 //
-// Retrieves a list of training jobs.
+// Lists training jobs.
 //
 // @param tmpReq - ListTrainingJobsRequest
 //
@@ -4023,7 +4121,7 @@ func (client *Client) ListTrainingJobsWithOptions(tmpReq *ListTrainingJobsReques
 
 // Summary:
 //
-// Retrieves a list of training jobs.
+// Lists training jobs.
 //
 // @param request - ListTrainingJobsRequest
 //

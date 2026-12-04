@@ -25,10 +25,12 @@ type iCacheService interface {
 	GetNetworkType() *string
 	SetQuotaId(v string) *CacheService
 	GetQuotaId() *string
+	SetSettings(v *CacheServiceSettings) *CacheService
+	GetSettings() *CacheServiceSettings
 	SetStatus(v string) *CacheService
 	GetStatus() *string
-	SetSupportRDMA(v string) *CacheService
-	GetSupportRDMA() *string
+	SetSupportRDMA(v bool) *CacheService
+	GetSupportRDMA() *bool
 	SetSupportedClientQuotaIds(v []*string) *CacheService
 	GetSupportedClientQuotaIds() []*string
 	SetTenantId(v string) *CacheService
@@ -40,15 +42,15 @@ type iCacheService interface {
 }
 
 type CacheService struct {
-	// The list of connected data source cache information for the cache service, where each element corresponds to a data source and its access port.
+	// The list of cache information for data sources connected to the cache service. Each element corresponds to a data source and its access port.
 	CacheInfos []*CacheInfo `json:"CacheInfos,omitempty" xml:"CacheInfos,omitempty" type:"Repeated"`
-	// The ID of the cache service, which is the unique identifier of the cache service.
+	// The ID of the cache service, which uniquely identifies the cache service.
 	//
 	// example:
 	//
 	// cachea1b2c3d4e5f
 	CacheServiceId *string `json:"CacheServiceId,omitempty" xml:"CacheServiceId,omitempty"`
-	// The ID of the cluster where the cache service is located.
+	// The ID of the cluster where the cache service is deployed.
 	//
 	// example:
 	//
@@ -60,15 +62,15 @@ type CacheService struct {
 	//
 	// quota1a2b3c4d5e6
 	CreatedBy *string `json:"CreatedBy,omitempty" xml:"CreatedBy,omitempty"`
-	// The time when the cache service was created, in UTC and ISO 8601 format.
+	// The creation time of the cache service, in UTC and ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-08-10T03:17:31Z
 	GmtCreated *string `json:"GmtCreated,omitempty" xml:"GmtCreated,omitempty"`
-	// Indicates whether the service discovery of the cache service uses the shard mode.
+	// Indicates whether the service discovery of the cache service is in shard mode.
 	IsSharded *bool `json:"IsSharded,omitempty" xml:"IsSharded,omitempty"`
-	// The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic: EIC NIC. mlx: Mellanox NIC. If RDMA is not enabled, this parameter is empty.
+	// The type of RDMA network interface controller (NIC) used by the cache service. This parameter is returned only when SupportRDMA is true. Valid values: eic for EIC NIC, and mlx for Mellanox NIC. If RDMA is disabled, this parameter is empty.
 	//
 	// example:
 	//
@@ -80,6 +82,8 @@ type CacheService struct {
 	//
 	// quota1a2b3c4d5e6
 	QuotaId *string `json:"QuotaId,omitempty" xml:"QuotaId,omitempty"`
+	// The cache service configuration.
+	Settings *CacheServiceSettings `json:"Settings,omitempty" xml:"Settings,omitempty" type:"Struct"`
 	// The current status of the cache service.
 	//
 	// example:
@@ -91,7 +95,7 @@ type CacheService struct {
 	// example:
 	//
 	// true
-	SupportRDMA *string `json:"SupportRDMA,omitempty" xml:"SupportRDMA,omitempty"`
+	SupportRDMA *bool `json:"SupportRDMA,omitempty" xml:"SupportRDMA,omitempty"`
 	// The list of client quota IDs that are allowed to access the cache service.
 	SupportedClientQuotaIds []*string `json:"SupportedClientQuotaIds,omitempty" xml:"SupportedClientQuotaIds,omitempty" type:"Repeated"`
 	// The ID of the tenant to which the cache service belongs, which is the Alibaba Cloud account ID.
@@ -106,7 +110,7 @@ type CacheService struct {
 	//
 	// 123456789012345678
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The user VPC network information of the cache service, including configurations such as the VPC, vSwitch, and security group.
+	// The user VPC network information where the cache service is deployed, including configurations such as the VPC, vSwitch, and security group.
 	UserVpc *UserVpc `json:"UserVpc,omitempty" xml:"UserVpc,omitempty"`
 }
 
@@ -150,11 +154,15 @@ func (s *CacheService) GetQuotaId() *string {
 	return s.QuotaId
 }
 
+func (s *CacheService) GetSettings() *CacheServiceSettings {
+	return s.Settings
+}
+
 func (s *CacheService) GetStatus() *string {
 	return s.Status
 }
 
-func (s *CacheService) GetSupportRDMA() *string {
+func (s *CacheService) GetSupportRDMA() *bool {
 	return s.SupportRDMA
 }
 
@@ -214,12 +222,17 @@ func (s *CacheService) SetQuotaId(v string) *CacheService {
 	return s
 }
 
+func (s *CacheService) SetSettings(v *CacheServiceSettings) *CacheService {
+	s.Settings = v
+	return s
+}
+
 func (s *CacheService) SetStatus(v string) *CacheService {
 	s.Status = &v
 	return s
 }
 
-func (s *CacheService) SetSupportRDMA(v string) *CacheService {
+func (s *CacheService) SetSupportRDMA(v bool) *CacheService {
 	s.SupportRDMA = &v
 	return s
 }
@@ -254,10 +267,41 @@ func (s *CacheService) Validate() error {
 			}
 		}
 	}
+	if s.Settings != nil {
+		if err := s.Settings.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.UserVpc != nil {
 		if err := s.UserVpc.Validate(); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+type CacheServiceSettings struct {
+	// Specifies whether the distributed metadata cache is enabled. Default value: false.
+	SupportMetadataCache *bool `json:"SupportMetadataCache,omitempty" xml:"SupportMetadataCache,omitempty"`
+}
+
+func (s CacheServiceSettings) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CacheServiceSettings) GoString() string {
+	return s.String()
+}
+
+func (s *CacheServiceSettings) GetSupportMetadataCache() *bool {
+	return s.SupportMetadataCache
+}
+
+func (s *CacheServiceSettings) SetSupportMetadataCache(v bool) *CacheServiceSettings {
+	s.SupportMetadataCache = &v
+	return s
+}
+
+func (s *CacheServiceSettings) Validate() error {
+	return dara.Validate(s)
 }

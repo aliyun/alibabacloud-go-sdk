@@ -40,49 +40,49 @@ type iResourceOperation interface {
 }
 
 type ResourceOperation struct {
-	// The ID of the creator of the resource change.
+	// The resource change initiator ID.
 	//
 	// example:
 	//
 	// 1884692****
 	CreatorId *string `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
-	// The time when the resource change was created.
+	// The resource change creation time.
 	//
 	// example:
 	//
 	// 2023-06-22T00:00:00Z
 	GmtCreatedTime *string `json:"GmtCreatedTime,omitempty" xml:"GmtCreatedTime,omitempty"`
-	// The time when the resource change ended.
+	// The resource change end time.
 	//
 	// example:
 	//
 	// 2023-06-22T00:02:00Z
 	GmtEndTime *string `json:"GmtEndTime,omitempty" xml:"GmtEndTime,omitempty"`
-	// The time when the resource change was updated.
+	// The resource change update time.
 	//
 	// example:
 	//
 	// 2024-07-10T11:49:47Z
 	GmtModifiedTime *string `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
-	// The time when the resource change started.
+	// The resource change start time.
 	//
 	// example:
 	//
 	// 2023-06-22T00:01:00Z
 	GmtStartTime *string `json:"GmtStartTime,omitempty" xml:"GmtStartTime,omitempty"`
-	// The object ID of the resource change.
+	// The resource change object ID.
 	//
 	// example:
 	//
 	// quotaxxx
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The object type of the resource change.
+	// The resource change object type.
 	//
 	// example:
 	//
 	// Quota
 	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The description of the resource change.
+	// The resource change description.
 	//
 	// example:
 	//
@@ -94,27 +94,31 @@ type ResourceOperation struct {
 	//
 	// operation-123
 	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
-	// The details of the resource change.
+	// The resource change details.
 	//
 	// example:
 	//
 	// {"ScaleQuota":{"Min":{"NodeSpecs":[{"Type":"ecs.gn6i-c8g1.2xlarge","Count":20,"IncludeNodes":["A","B","C"],"ExcludeNodes":["D"]}]}}}
 	OperationSpecJson *string `json:"OperationSpecJson,omitempty" xml:"OperationSpecJson,omitempty"`
-	// The type of the resource change.
+	// The resource change type.
 	//
 	// example:
 	//
 	// ScaleQuota
 	OperationType *string `json:"OperationType,omitempty" xml:"OperationType,omitempty"`
 	// The error code.
+	//
+	// example:
+	//
+	// ResourceCreating
 	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
 	// The error message.
 	//
 	// example:
 	//
-	// ""
+	// Creating Quota Cluster
 	ReasonMessage *string `json:"ReasonMessage,omitempty" xml:"ReasonMessage,omitempty"`
-	// The status of the resource change.
+	// The resource change status.
 	//
 	// example:
 	//

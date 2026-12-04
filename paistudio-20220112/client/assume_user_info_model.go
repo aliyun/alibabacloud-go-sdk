@@ -27,14 +27,22 @@ type AssumeUserInfo struct {
 	// STS.L4aBSCSJVMuKg5U1****
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
 	// The ID of the assumed user.
+	//
+	// example:
+	//
+	// 123456***
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The temporary security token.
 	//
 	// example:
 	//
-	// ********
+	// CAISggJ1q6Ft5B2yf***************aAaDf+bmceH2MNtNe9XtmTXJytadQ2T0RT8uOA+4kSypOPxSHjdjmnQjbdA/Q9MyNtTErQ/m45RNsg==
 	SecurityToken *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
 	// The identity type of the assumed user.
+	//
+	// example:
+	//
+	// C
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

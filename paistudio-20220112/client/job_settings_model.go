@@ -45,6 +45,10 @@ type iJobSettings interface {
 
 type JobSettings struct {
 	// The additional advanced parameter settings.
+	//
+	// example:
+	//
+	// {"test":"test","test2":1}
 	AdvancedSettings map[string]interface{} `json:"AdvancedSettings,omitempty" xml:"AdvancedSettings,omitempty"`
 	// The ID of the user associated with the job.
 	//
@@ -70,7 +74,7 @@ type JobSettings struct {
 	//
 	// false
 	EnableErrorMonitoringInAIMaster *bool `json:"EnableErrorMonitoringInAIMaster,omitempty" xml:"EnableErrorMonitoringInAIMaster,omitempty"`
-	// Specifies whether to enable OSS append writing.
+	// Specifies whether to run OSS append writes.
 	//
 	// example:
 	//
@@ -100,25 +104,25 @@ type JobSettings struct {
 	//
 	// --enable-log-hang-detection true
 	ErrorMonitoringArgs *string `json:"ErrorMonitoringArgs,omitempty" xml:"ErrorMonitoringArgs,omitempty"`
-	// The retention duration after the job ends, in minutes.
+	// The retention duration in minutes after the job is completed.
 	//
 	// example:
 	//
 	// 30
 	JobReservedMinutes *int32 `json:"JobReservedMinutes,omitempty" xml:"JobReservedMinutes,omitempty"`
-	// The retention policy after the job ends.
+	// The retention policy after the job is completed.
 	//
 	// example:
 	//
 	// Always
 	JobReservedPolicy *string `json:"JobReservedPolicy,omitempty" xml:"JobReservedPolicy,omitempty"`
-	// The oversold resource usage type for the job, which can be not accepted, accepted, or only accepted.
+	// The oversold resource usage mode for the job, which can be not accepted, acceptable, or only accepted.
 	//
 	// example:
 	//
 	// AcceptQuotaOverSold
 	OversoldType *string `json:"OversoldType,omitempty" xml:"OversoldType,omitempty"`
-	// The pipeline ID.
+	// The workflow ID.
 	//
 	// example:
 	//
@@ -131,6 +135,10 @@ type JobSettings struct {
 	// --sanity-check-timing=AfterJobFaultTolerant --sanity-check-timeout-ops=MarkJobFai
 	SanityCheckArgs *string `json:"SanityCheckArgs,omitempty" xml:"SanityCheckArgs,omitempty"`
 	// The custom labels.
+	//
+	// example:
+	//
+	// {"example":"1"}
 	Tags map[string]*string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 }
 

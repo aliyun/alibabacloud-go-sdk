@@ -70,7 +70,7 @@ type HyperParameterRange struct {
 	//
 	// example:
 	//
-	// ^\\+?[1-9][0-9]*$
+	// ^\+?[1-9][0-9]*$
 	Pattern *string `json:"Pattern,omitempty" xml:"Pattern,omitempty"`
 }
 

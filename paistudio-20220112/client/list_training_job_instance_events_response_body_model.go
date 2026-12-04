@@ -18,15 +18,15 @@ type iListTrainingJobInstanceEventsResponseBody interface {
 }
 
 type ListTrainingJobInstanceEventsResponseBody struct {
-	// List of events.
+	// The list of events.
 	Events []*string `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Total number of events.
+	// The total number of events.
 	//
 	// example:
 	//

@@ -46,19 +46,19 @@ type ListTrainingJobsShrinkRequest struct {
 	//
 	// llm_train
 	AlgorithmName *string `json:"AlgorithmName,omitempty" xml:"AlgorithmName,omitempty"`
-	// The algorithm provider.
+	// The provider of the algorithm.
 	//
 	// example:
 	//
 	// pai
 	AlgorithmProvider *string `json:"AlgorithmProvider,omitempty" xml:"AlgorithmProvider,omitempty"`
-	// The end time of the creation time range used to query jobs. Default value: the current time. The time is in ISO 8601 format and the UTC time zone.
+	// The end time of the time range for querying job creation times. The default value is the current time. The time is in ISO 8601 format and in the UTC time zone.
 	//
 	// example:
 	//
 	// 2023-12-27T02:10:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies whether the algorithm is temporary.
+	// Specifies whether the algorithm is a temporary algorithm.
 	//
 	// if can be null:
 	// true
@@ -81,7 +81,7 @@ type ListTrainingJobsShrinkRequest struct {
 	//
 	// example:
 	//
-	// DESC
+	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	// The page number for the paging query.
 	//
@@ -101,7 +101,7 @@ type ListTrainingJobsShrinkRequest struct {
 	//
 	// GmtModifiedTime
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The start time of the creation time range used to query jobs. Default value: 7 days ago. The time is in ISO 8601 format and the UTC time zone.
+	// The start time of the time range for querying job creation times. The default value is 7 days ago. The time is in ISO 8601 format and in the UTC time zone.
 	//
 	// example:
 	//

@@ -97,6 +97,10 @@ type CapacityLock struct {
 	// The billing method.
 	PaymentType *string `json:"paymentType,omitempty" xml:"paymentType,omitempty"`
 	// The ID of the private pool.
+	//
+	// example:
+	//
+	// pp-c6-6
 	PrivatePoolId *string `json:"privatePoolId,omitempty" xml:"privatePoolId,omitempty"`
 	// The number of requested instances.
 	//

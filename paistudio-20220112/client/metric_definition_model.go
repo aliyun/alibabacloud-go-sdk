@@ -38,7 +38,7 @@ type MetricDefinition struct {
 	//
 	// example:
 	//
-	// .*train:loss=([-+]?[0-9]*\\\\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*
+	// .*train:loss=([-+]?[0-9]*\\.?[0-9]+(?:[eE][-+]?[0-9]+)?).*
 	Regex *string `json:"Regex,omitempty" xml:"Regex,omitempty"`
 }
 

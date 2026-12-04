@@ -16,7 +16,7 @@ type iListNodePodsResponseBody interface {
 }
 
 type ListNodePodsResponseBody struct {
-	// The node pod information.
+	// **Node pod information**
 	NodePodInfos []*NodePodInfo `json:"NodePodInfos,omitempty" xml:"NodePodInfos,omitempty" type:"Repeated"`
 	// The request ID.
 	//

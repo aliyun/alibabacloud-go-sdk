@@ -34,7 +34,7 @@ type iCreateQuotaRequest interface {
 }
 
 type CreateQuotaRequest struct {
-	// The quota allocation strategy. Currently, only ByNodeSpecs is supported.
+	// The allocation strategy of the quota. Currently, only ByNodeSpecs is supported.
 	//
 	// example:
 	//
@@ -42,19 +42,19 @@ type CreateQuotaRequest struct {
 	AllocateStrategy *string `json:"AllocateStrategy,omitempty" xml:"AllocateStrategy,omitempty"`
 	// The specifications of the native cluster for the resource quota.
 	ClusterSpec *ClusterSpec `json:"ClusterSpec,omitempty" xml:"ClusterSpec,omitempty"`
-	// The quota description.
+	// The description of the quota.
 	//
 	// example:
 	//
 	// this is a test quota
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The quota labels.
+	// The labels of the quota.
 	Labels []*Label `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The minimum quota configuration. Valid options:
+	// The minimum quota configuration. Details:
 	//
-	// - ResourceAmount: specifies CPU, memory, or GPU details.
+	// - ResourceAmount: specifies the CPU, memory, and GPU details.
 	//
-	// - NodeSpecs: specifies the instance type and quantity.
+	// - NodeSpecs: specifies the machine specifications and quantity.
 	//
 	// Constraints:
 	//
@@ -62,27 +62,27 @@ type CreateQuotaRequest struct {
 	//
 	// - If the quota allocates resources from a parent quota, both strategies are allowed, but all child quotas must use the same strategy.
 	//
-	// - All GPU specifications within a quota must use the same GPU type.
+	// - All GPU specifications within a quota must use the same GPU model.
 	//
-	// - Resource quotas with the ECS or Lingjun resource type can only use the NodeSpecs strategy.
+	// - Resource quotas of the ECS or Lingjun resource type can only use the NodeSpecs strategy.
 	Min *ResourceSpec `json:"Min,omitempty" xml:"Min,omitempty"`
-	// The parent QuotaId:
+	// The ID of the parent quota.
 	//
-	// - If ParentQuotaId is empty, a root quota is created and machines are allocated from the dedicated resource group.
+	// - If this parameter is left empty, a root quota is created, and machines are allocated from the dedicated resource group.
 	//
-	// - If ParentQuotaId is not empty, a child quota is created and resources are allocated from the nodes bound to the root quota.
+	// - If this parameter is specified, a child quota is created, and resources are allocated from the nodes bound to the root quota.
 	//
 	// example:
 	//
 	// quota1ci8g793pgm
 	ParentQuotaId *string `json:"ParentQuotaId,omitempty" xml:"ParentQuotaId,omitempty"`
-	// Four queuing policies are supported for quotas.
+	// Four queuing policies are supported for the quota. Valid values:
 	//
 	// - PaiStrategyIntelligent: intelligent policies.
 	//
 	// - PaiStrategyBalance: balanced policy.
 	//
-	// - PaiStrategyRoundRobin: resource-priority policy.
+	// - PaiStrategyRoundRobin: resource-first policy.
 	//
 	// - PaiStrategyStrictFIFO: FIFO policy.
 	//
@@ -93,13 +93,13 @@ type CreateQuotaRequest struct {
 	//
 	// PaiStrategyIntelligent
 	QueueStrategy *string `json:"QueueStrategy,omitempty" xml:"QueueStrategy,omitempty"`
-	// QuotaConfig configuration constraints:
+	// The quota configuration constraints:
 	//
 	// - This configuration does not take effect when the ECS or Lingjun resource type is used.
 	//
 	// - When the ACS resource type is used, the user VPC information and ACS configuration take effect.
 	QuotaConfig *QuotaConfig `json:"QuotaConfig,omitempty" xml:"QuotaConfig,omitempty"`
-	// The quota name.
+	// The name of the quota.
 	//
 	// example:
 	//
@@ -107,11 +107,11 @@ type CreateQuotaRequest struct {
 	QuotaName *string `json:"QuotaName,omitempty" xml:"QuotaName,omitempty"`
 	// The list of dedicated resource groups. Constraints:
 	//
-	// - Only root quotas (where ParentQuotaId is empty) can allocate machines from resource groups.
+	// - Only root quotas (where the parent quota ID is empty) can allocate machines from resource groups.
 	//
 	// - The VPC configurations in the specified resource groups must be consistent.
 	ResourceGroupIds []*string `json:"ResourceGroupIds,omitempty" xml:"ResourceGroupIds,omitempty" type:"Repeated"`
-	// The quota resource type (Lingjun/ECS/ACS). Default value: ECS.
+	// The resource type of the quota. Valid values: Lingjun, ECS, and ACS. Default value: ECS.
 	//
 	// example:
 	//

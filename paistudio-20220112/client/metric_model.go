@@ -16,11 +16,11 @@ type iMetric interface {
 }
 
 type Metric struct {
-	// The UNIX timestamp.
+	// The timestamp.
 	//
 	// example:
 	//
-	// rg17tmvwiokh****
+	// 1675220407000
 	Time *int64 `json:"Time,omitempty" xml:"Time,omitempty"`
 	// The metric value.
 	//

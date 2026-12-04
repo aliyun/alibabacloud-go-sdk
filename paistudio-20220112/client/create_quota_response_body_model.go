@@ -16,7 +16,7 @@ type iCreateQuotaResponseBody interface {
 }
 
 type CreateQuotaResponseBody struct {
-	// The resource quota ID.
+	// The ID of the resource quota.
 	//
 	// example:
 	//

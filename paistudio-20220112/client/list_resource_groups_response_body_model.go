@@ -28,7 +28,7 @@ type ListResourceGroupsResponseBody struct {
 	//
 	// example:
 	//
-	// RG1
+	// [{"Name":"RG1"}]
 	ResourceGroups []*ResourceGroup `json:"ResourceGroups,omitempty" xml:"ResourceGroups,omitempty" type:"Repeated"`
 	// The total number of resource groups returned.
 	//

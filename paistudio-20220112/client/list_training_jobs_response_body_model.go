@@ -89,7 +89,7 @@ type ListTrainingJobsResponseBodyTrainingJobs struct {
 	//
 	// llm_train
 	AlgorithmName *string `json:"AlgorithmName,omitempty" xml:"AlgorithmName,omitempty"`
-	// The algorithm provider.
+	// The provider of the algorithm.
 	//
 	// example:
 	//
@@ -114,6 +114,10 @@ type ListTrainingJobsResponseBodyTrainingJobs struct {
 	// dlc11gyi2xrc5137
 	DlcJobId *string `json:"DlcJobId,omitempty" xml:"DlcJobId,omitempty"`
 	// The list of environment variables.
+	//
+	// example:
+	//
+	// {"key":"debug=true"}
 	Environments map[string]*string `json:"Environments,omitempty" xml:"Environments,omitempty"`
 	// The experiment configuration associated with the training job.
 	ExperimentConfig *ListTrainingJobsResponseBodyTrainingJobsExperimentConfig `json:"ExperimentConfig,omitempty" xml:"ExperimentConfig,omitempty" type:"Struct"`
@@ -1067,7 +1071,7 @@ func (s *ListTrainingJobsResponseBodyTrainingJobsOutputChannels) Validate() erro
 }
 
 type ListTrainingJobsResponseBodyTrainingJobsScheduler struct {
-	// The maximum training duration, in seconds. A value of 0 indicates that the maximum running time is not limited.
+	// The maximum training duration, in seconds. A value of 0 indicates that the maximum duration is not limited.
 	//
 	// example:
 	//

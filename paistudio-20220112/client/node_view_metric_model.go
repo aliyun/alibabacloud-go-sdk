@@ -128,25 +128,29 @@ type NodeViewMetric struct {
 	//
 	// ecs.g6.large
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The used CPU.
+	// The requested CPU.
 	//
 	// example:
 	//
 	// 100
 	RequestCPU *int64 `json:"RequestCPU,omitempty" xml:"RequestCPU,omitempty"`
-	// The used GPU.
+	// The requested GPU.
 	//
 	// example:
 	//
 	// 10
 	RequestGPU *int64 `json:"RequestGPU,omitempty" xml:"RequestGPU,omitempty"`
-	// The used memory.
+	// The requested memory.
 	//
 	// example:
 	//
 	// 102400000
 	RequestMemory *int64 `json:"RequestMemory,omitempty" xml:"RequestMemory,omitempty"`
 	// The node tasks.
+	//
+	// example:
+	//
+	// {"dlc":["dlcbt6j2b52k8b7v","dlc9ua96ri1kzj54"],"dsw":["dsw-16132"]}
 	TaskIdMap map[string]interface{} `json:"TaskIdMap,omitempty" xml:"TaskIdMap,omitempty"`
 	// The total CPU.
 	//

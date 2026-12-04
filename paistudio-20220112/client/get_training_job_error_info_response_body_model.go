@@ -16,7 +16,7 @@ type iGetTrainingJobErrorInfoResponseBody interface {
 }
 
 type GetTrainingJobErrorInfoResponseBody struct {
-	// The fault error message.
+	// The error message.
 	ErrorInfo *GetTrainingJobErrorInfoResponseBodyErrorInfo `json:"ErrorInfo,omitempty" xml:"ErrorInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -74,7 +74,7 @@ type GetTrainingJobErrorInfoResponseBodyErrorInfo struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The fault error message.
+	// The error message.
 	//
 	// example:
 	//

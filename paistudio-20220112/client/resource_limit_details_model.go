@@ -19,10 +19,14 @@ type iResourceLimitDetails interface {
 
 type ResourceLimitDetails struct {
 	// The GC level.
+	//
+	// example:
+	//
+	// GC3
 	GCLevel *string `json:"GCLevel,omitempty" xml:"GCLevel,omitempty"`
 	// The resource limit details.
 	ResourceLimit map[string]interface{} `json:"ResourceLimit,omitempty" xml:"ResourceLimit,omitempty"`
-	// Specifies whether to ignore the resource check.
+	// Specifies whether to ignore resource checks.
 	ShouldIgnoreResourceCheck *bool `json:"ShouldIgnoreResourceCheck,omitempty" xml:"ShouldIgnoreResourceCheck,omitempty"`
 }
 

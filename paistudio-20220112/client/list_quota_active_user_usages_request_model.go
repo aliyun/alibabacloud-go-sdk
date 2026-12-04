@@ -40,7 +40,7 @@ type ListQuotaActiveUserUsagesRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number of the page to return. Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListQuotaActiveUserUsagesRequest struct {
 	//
 	// false
 	SelfOnly *bool `json:"SelfOnly,omitempty" xml:"SelfOnly,omitempty"`
-	// The name of the field by which to sort the response. Valid values:
+	// The field by which to sort the returned results. Valid values:
 	//
 	// - QuotaId
 	//
@@ -92,7 +92,7 @@ type ListQuotaActiveUserUsagesRequest struct {
 	//
 	// test
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The number of workloads.
+	// The number of tasks.
 	//
 	// example:
 	//
