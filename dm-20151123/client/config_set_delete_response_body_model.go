@@ -14,11 +14,11 @@ type iConfigSetDeleteResponseBody interface {
 }
 
 type ConfigSetDeleteResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// xxx
+	// 01A012AB-BDE6-57FD-AE7D-74E8599D0DB0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

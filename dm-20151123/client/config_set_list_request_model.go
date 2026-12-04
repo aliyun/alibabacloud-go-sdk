@@ -26,13 +26,13 @@ type ConfigSetListRequest struct {
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The keyword for searching by name.
+	// The keyword used to search by name.
 	//
 	// example:
 	//
-	// xxx
+	// demo
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The page number, starting from 1. Required.
+	// The page number. Pages start from 1. Required.
 	//
 	// example:
 	//

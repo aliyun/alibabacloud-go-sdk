@@ -24,13 +24,13 @@ type DedicatedIpAutoRenewalRequest struct {
 	//
 	// false
 	AutoRenewal *string `json:"AutoRenewal,omitempty" xml:"AutoRenewal,omitempty"`
-	// The IDs of the purchased instances. Separate multiple IDs with commas.
+	// The purchased instance IDs. Separate multiple instance IDs with commas.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// xxx,xxx
+	// dmipsg15cdc5517xxxxxx696b25f47xxx86271,dmipsg15cdc5517xxxxxx696b25f47xxx86272
 	BuyResourceIds *string `json:"BuyResourceIds,omitempty" xml:"BuyResourceIds,omitempty"`
 }
 

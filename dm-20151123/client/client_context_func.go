@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// # Add IP Protection Information
+// Adds an IP address whitelist.
 //
 // @param request - AddIpfilterRequest
 //
@@ -65,7 +65,7 @@ func (client *Client) AddIpfilterWithContext(ctx context.Context, request *AddIp
 
 // Summary:
 //
-// # Verify Reply Address
+// Verifies a reply-to address.
 //
 // @param request - ApproveReplyMailAddressRequest
 //
@@ -121,7 +121,7 @@ func (client *Client) ApproveReplyMailAddressWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Sends emails in batches.
+// Sends bulk emails.
 //
 // @param tmpReq - BatchSendMailRequest
 //
@@ -324,6 +324,10 @@ func (client *Client) CheckDisposableWithContext(ctx context.Context, request *C
 		query["Email"] = request.Email
 	}
 
+	if !dara.IsNil(request.Timeout) {
+		query["Timeout"] = request.Timeout
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -349,7 +353,7 @@ func (client *Client) CheckDisposableWithContext(ctx context.Context, request *C
 
 // Summary:
 //
-// # Check Domain Status
+// Verifies a domain name.
 //
 // @param request - CheckDomainRequest
 //
@@ -403,9 +407,11 @@ func (client *Client) CheckDomainWithContext(ctx context.Context, request *Check
 	return _result, _err
 }
 
+// Deprecated: OpenAPI CheckReplyToMailAddress is deprecated
+//
 // Summary:
 //
-// # Validate Reply-To Address
+// Verifies a reply-to address by sending an email.
 //
 // @param request - CheckReplyToMailAddressRequest
 //
@@ -469,7 +475,7 @@ func (client *Client) CheckReplyToMailAddressWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Disassociates a sender address from a configuration set.
+// Dissociates a sender address from a configuration set.
 //
 // @param request - ConfigSetCancelRelationFromAddressRequest
 //
@@ -517,7 +523,7 @@ func (client *Client) ConfigSetCancelRelationFromAddressWithContext(ctx context.
 
 // Summary:
 //
-// Creates a configuration set. A maximum of 100 configuration sets can be created.
+// Creates a configuration set. The maximum number of configuration sets is 100.
 //
 // @param tmpReq - ConfigSetCreateRequest
 //
@@ -583,7 +589,7 @@ func (client *Client) ConfigSetCreateWithContext(ctx context.Context, tmpReq *Co
 
 // Summary:
 //
-// Deletes configuration sets.
+// Deletes one or more configuration sets.
 //
 // @param request - ConfigSetDeleteRequest
 //
@@ -675,7 +681,7 @@ func (client *Client) ConfigSetDetailWithContext(ctx context.Context, request *C
 
 // Summary:
 //
-// Lists configuration sets.
+// Lists the configuration sets.
 //
 // @param request - ConfigSetListRequest
 //
@@ -849,7 +855,7 @@ func (client *Client) ConfigSetUpdateWithContext(ctx context.Context, tmpReq *Co
 
 // Summary:
 //
-// # Create Domain
+// Creates a domain name.
 //
 // @param request - CreateDomainRequest
 //
@@ -977,7 +983,7 @@ func (client *Client) CreateMailAddressWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// # Create Receiver List
+// Creates a recipient list.
 //
 // @param request - CreateReceiverRequest
 //
@@ -1101,19 +1107,19 @@ func (client *Client) CreateTagWithContext(ctx context.Context, request *CreateT
 
 // Summary:
 //
-// Creates a new mail template in DirectMail.
+// Creates a new email template in DirectMail.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - Set the **templateType*	- parameter to `0` to create a mail template.
+// - The **templateType*	- field specifies the type of the template to create. A value of 0 indicates an email template.
 //
-// - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
+// - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
 //
-// - The template name (`templateName`) must be unique within an account.
+// - The template name (`templateName`) must be unique within the same account.
 //
-// - Newly created templates have a default status of `pending approval`.
+// - The default status of a newly created template is Pending Review.
 //
 // @param request - CreateTemplateRequest
 //
@@ -1257,7 +1263,7 @@ func (client *Client) CreateUserSuppressionWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Sets auto-renewal for a dedicated IP address.
+// Configures auto-renewal for an IP address.
 //
 // @param request - DedicatedIpAutoRenewalRequest
 //
@@ -1305,7 +1311,7 @@ func (client *Client) DedicatedIpAutoRenewalWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Updates the prefetch method for a dedicated IP address.
+// Updates the warm-up method for a purchased IP address.
 //
 // @param request - DedicatedIpChangeWarmupTypeRequest
 //
@@ -1353,7 +1359,7 @@ func (client *Client) DedicatedIpChangeWarmupTypeWithContext(ctx context.Context
 
 // Summary:
 //
-// Lists purchased IPs.
+// Lists the purchased IP addresses.
 //
 // @param request - DedicatedIpListRequest
 //
@@ -1405,7 +1411,7 @@ func (client *Client) DedicatedIpListWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Creates a dedicated IP pool.
+// Creates an IP address pool.
 //
 // @param request - DedicatedIpPoolCreateRequest
 //
@@ -1453,7 +1459,7 @@ func (client *Client) DedicatedIpPoolCreateWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Deletes a dedicated IP pool.
+// Deletes an IP pool.
 //
 // @param request - DedicatedIpPoolDeleteRequest
 //
@@ -1557,7 +1563,7 @@ func (client *Client) DedicatedIpPoolListWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Updates an IP pool.
+// Updates an IP address pool.
 //
 // @param request - DedicatedIpPoolUpdateRequest
 //
@@ -1721,7 +1727,7 @@ func (client *Client) DeleteInvalidAddressWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// # Delete IP Protection Information
+// Deletes IP protection information.
 //
 // @param request - DeleteIpfilterByEdmIdRequest
 //
@@ -2069,7 +2075,7 @@ func (client *Client) DeleteTemplateWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes the verification file after the verification process is complete.
+// Deletes the check file after the check is complete.
 //
 // @param request - DeleteValidateFileRequest
 //
@@ -2165,7 +2171,7 @@ func (client *Client) DescAccountSummaryWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Configure the domain name.
+// Configures a domain name.
 //
 // @param request - DescDomainRequest
 //
@@ -2545,7 +2551,7 @@ func (client *Client) GetSuppressionListLevelWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Email Tracking retrieves data on sent emails.
+// Retrieves sending data for email tracking.
 //
 // @param request - GetTrackListRequest
 //
@@ -2657,7 +2663,7 @@ func (client *Client) GetTrackListWithContext(ctx context.Context, request *GetT
 
 // Summary:
 //
-// Retrieves email tracking data that meets specified conditions.
+// Retrieves the sending data for email tracking under specified conditions.
 //
 // @param request - GetTrackListByMailFromAndTagNameRequest
 //
@@ -3409,11 +3415,11 @@ func (client *Client) QueryDomainByParamWithContext(ctx context.Context, request
 
 // Summary:
 //
-// # NextStart changed to string
+// Retrieves invalid address information.
 //
 // Description:
 //
-// Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+// Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
 //
 // @param request - QueryInvalidAddressRequest
 //
@@ -3689,7 +3695,7 @@ func (client *Client) QueryReceiverDetailWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Call QueryTagByParam to retrieve tags.
+// Retrieves tags.
 //
 // @param request - QueryTagByParamRequest
 //
@@ -3753,7 +3759,7 @@ func (client *Client) QueryTagByParamWithContext(ctx context.Context, request *Q
 
 // Summary:
 //
-// Queries tasks based on specified parameters.
+// Queries tasks.
 //
 // @param request - QueryTaskByParamRequest
 //
@@ -3821,11 +3827,11 @@ func (client *Client) QueryTaskByParamWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries template list information by paging.
+// Queries the template list information by using paging.
 //
 // Description:
 //
-// Queries template list information by paging.
+// Queries the template list information by using paging.
 //
 // @param request - QueryTemplateByParamRequest
 //
@@ -3897,7 +3903,7 @@ func (client *Client) QueryTemplateByParamWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Deletes system-identified and manually added addresses from the user-level suppression list.
+// Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
 //
 // @param request - RemoveUserSuppressionRequest
 //
@@ -3953,7 +3959,7 @@ func (client *Client) RemoveUserSuppressionWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Create a single recipient.
+// Creates a single recipient.
 //
 // @param request - SaveReceiverDetailRequest
 //
@@ -4249,7 +4255,7 @@ func (client *Client) SenderStatisticsByTagNameAndBatchIDWithContext(ctx context
 
 // Summary:
 //
-// Queries sending details.
+// Retrieves email sending details.
 //
 // @param request - SenderStatisticsDetailByParamRequest
 //

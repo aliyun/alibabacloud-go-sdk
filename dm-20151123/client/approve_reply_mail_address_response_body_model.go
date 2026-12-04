@@ -14,7 +14,7 @@ type iApproveReplyMailAddressResponseBody interface {
 }
 
 type ApproveReplyMailAddressResponseBody struct {
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//

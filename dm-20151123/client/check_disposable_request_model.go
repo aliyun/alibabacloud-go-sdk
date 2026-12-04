@@ -11,6 +11,8 @@ type iCheckDisposableRequest interface {
 	GoString() string
 	SetEmail(v string) *CheckDisposableRequest
 	GetEmail() *string
+	SetTimeout(v int64) *CheckDisposableRequest
+	GetTimeout() *int64
 }
 
 type CheckDisposableRequest struct {
@@ -18,6 +20,10 @@ type CheckDisposableRequest struct {
 	//
 	// Txxxxm@xxxx.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
+	// example:
+	//
+	// 5
+	Timeout *int64 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
 }
 
 func (s CheckDisposableRequest) String() string {
@@ -32,8 +38,17 @@ func (s *CheckDisposableRequest) GetEmail() *string {
 	return s.Email
 }
 
+func (s *CheckDisposableRequest) GetTimeout() *int64 {
+	return s.Timeout
+}
+
 func (s *CheckDisposableRequest) SetEmail(v string) *CheckDisposableRequest {
 	s.Email = &v
+	return s
+}
+
+func (s *CheckDisposableRequest) SetTimeout(v int64) *CheckDisposableRequest {
+	s.Timeout = &v
 	return s
 }
 

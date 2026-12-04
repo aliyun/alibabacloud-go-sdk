@@ -20,7 +20,7 @@ type iAddIpfilterRequest interface {
 }
 
 type AddIpfilterRequest struct {
-	// IP Address/IP Range/IP Segment
+	// The IP address, IP address range, or CIDR block.
 	//
 	// This parameter is required.
 	//

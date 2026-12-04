@@ -26,14 +26,14 @@ type iQueryMailAddressByParamRequest interface {
 }
 
 type QueryMailAddressByParamRequest struct {
-	// The email address. The value is 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).
+	// The email address. The value must be 1 to 60 characters in length and can contain digits, letters, periods (.), hyphens (-), and at signs (@).
 	//
 	// example:
 	//
-	// account+@+domain
+	// account@domain
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The current page number. Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
@@ -49,9 +49,9 @@ type QueryMailAddressByParamRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The type of the sender address. Valid values:
 	//
-	// - batch: batch email
+	// - batch: bulk email.
 	//
-	// - trigger: triggered email
+	// - trigger: triggered email.
 	//
 	// example:
 	//

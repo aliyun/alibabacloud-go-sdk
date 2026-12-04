@@ -28,17 +28,17 @@ type iGetTrackListResponseBody interface {
 }
 
 type GetTrackListResponseBody struct {
-	// Used for pagination. Do not set this parameter for the first request. For subsequent requests, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated.)
+	// **[Deprecated]*	- Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	OffsetCreateTime *string `json:"OffsetCreateTime,omitempty" xml:"OffsetCreateTime,omitempty"`
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	OffsetCreateTimeDesc *string `json:"OffsetCreateTimeDesc,omitempty" xml:"OffsetCreateTimeDesc,omitempty"`
 	// The current page number.
 	//
@@ -46,19 +46,19 @@ type GetTrackListResponseBody struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries returned per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique identifier for the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 10A1AD70-E48E-476D-98D9-39BD92193837
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of matching records.
+	// The total number of entries.
 	//
 	// example:
 	//

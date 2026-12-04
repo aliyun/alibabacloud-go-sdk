@@ -14,7 +14,7 @@ type iDeleteIpfilterByEdmIdResponseBody interface {
 }
 
 type DeleteIpfilterByEdmIdResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

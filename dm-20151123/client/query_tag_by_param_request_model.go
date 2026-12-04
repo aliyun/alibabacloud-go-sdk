@@ -24,20 +24,20 @@ type iQueryTagByParamRequest interface {
 }
 
 type QueryTagByParamRequest struct {
-	// Tag name, length 1-50, defaults to all tags if not specified.
+	// The tag name. The length must be 1 to 50 characters. Default value: all tags.
 	//
 	// example:
 	//
 	// 1aTag
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Page number
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// Page size
+	// The number of entries per page.
 	//
 	// example:
 	//

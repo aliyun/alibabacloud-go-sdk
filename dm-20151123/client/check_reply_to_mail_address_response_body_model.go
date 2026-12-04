@@ -14,7 +14,7 @@ type iCheckReplyToMailAddressResponseBody interface {
 }
 
 type CheckReplyToMailAddressResponseBody struct {
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//

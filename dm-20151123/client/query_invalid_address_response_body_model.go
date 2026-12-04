@@ -20,19 +20,19 @@ type iQueryInvalidAddressResponseBody interface {
 }
 
 type QueryInvalidAddressResponseBody struct {
-	// Next request starting position.
+	// The starting position for the next request.
 	//
 	// example:
 	//
 	// 2
 	NextStart *string `json:"NextStart,omitempty" xml:"NextStart,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 95A7D497-F8DD-4834-B81E-C1783236E55F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Total count.
+	// The total number of records.
 	//
 	// example:
 	//

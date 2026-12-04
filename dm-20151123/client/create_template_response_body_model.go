@@ -16,7 +16,7 @@ type iCreateTemplateResponseBody interface {
 }
 
 type CreateTemplateResponseBody struct {
-	// The request ID.
+	// idoftherequest
 	//
 	// example:
 	//

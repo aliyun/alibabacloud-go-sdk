@@ -16,13 +16,13 @@ type iCreateReceiverResponseBody interface {
 }
 
 type CreateReceiverResponseBody struct {
-	// Receiver list ID
+	// The ID of the recipient list.
 	//
 	// example:
 	//
 	// 7312e09b8fffc5c7b2e2fbf5b6dc2073
 	ReceiverId *string `json:"ReceiverId,omitempty" xml:"ReceiverId,omitempty"`
-	// Request ID
+	// The ID of the request.
 	//
 	// example:
 	//

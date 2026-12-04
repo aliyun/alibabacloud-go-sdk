@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,13 +25,16 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("Dm")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
-		"ap-southeast-1": dara.String("dm.ap-southeast-1.aliyuncs.com"),
-		"ap-southeast-2": dara.String("dm.ap-southeast-2.aliyuncs.com"),
-		"cn-hangzhou":    dara.String("dm.aliyuncs.com"),
-		"us-east-1":      dara.String("dm.us-east-1.aliyuncs.com"),
-		"eu-central-1":   dara.String("dm.eu-central-1.aliyuncs.com"),
+		"cn-hangzhou": dara.String("dm.aliyuncs.com"),
 	}
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -146,7 +150,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// # Add IP Protection Information
+// Adds an IP address whitelist.
 //
 // @param request - AddIpfilterRequest
 //
@@ -202,7 +206,7 @@ func (client *Client) AddIpfilterWithOptions(request *AddIpfilterRequest, runtim
 
 // Summary:
 //
-// # Add IP Protection Information
+// Adds an IP address whitelist.
 //
 // @param request - AddIpfilterRequest
 //
@@ -220,7 +224,7 @@ func (client *Client) AddIpfilter(request *AddIpfilterRequest) (_result *AddIpfi
 
 // Summary:
 //
-// # Verify Reply Address
+// Verifies a reply-to address.
 //
 // @param request - ApproveReplyMailAddressRequest
 //
@@ -276,7 +280,7 @@ func (client *Client) ApproveReplyMailAddressWithOptions(request *ApproveReplyMa
 
 // Summary:
 //
-// # Verify Reply Address
+// Verifies a reply-to address.
 //
 // @param request - ApproveReplyMailAddressRequest
 //
@@ -294,7 +298,7 @@ func (client *Client) ApproveReplyMailAddress(request *ApproveReplyMailAddressRe
 
 // Summary:
 //
-// Sends emails in batches.
+// Sends bulk emails.
 //
 // @param tmpReq - BatchSendMailRequest
 //
@@ -418,7 +422,7 @@ func (client *Client) BatchSendMailWithOptions(tmpReq *BatchSendMailRequest, run
 
 // Summary:
 //
-// Sends emails in batches.
+// Sends bulk emails.
 //
 // @param request - BatchSendMailRequest
 //
@@ -533,6 +537,10 @@ func (client *Client) CheckDisposableWithOptions(request *CheckDisposableRequest
 		query["Email"] = request.Email
 	}
 
+	if !dara.IsNil(request.Timeout) {
+		query["Timeout"] = request.Timeout
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -576,7 +584,7 @@ func (client *Client) CheckDisposable(request *CheckDisposableRequest) (_result 
 
 // Summary:
 //
-// # Check Domain Status
+// Verifies a domain name.
 //
 // @param request - CheckDomainRequest
 //
@@ -632,7 +640,7 @@ func (client *Client) CheckDomainWithOptions(request *CheckDomainRequest, runtim
 
 // Summary:
 //
-// # Check Domain Status
+// Verifies a domain name.
 //
 // @param request - CheckDomainRequest
 //
@@ -648,9 +656,11 @@ func (client *Client) CheckDomain(request *CheckDomainRequest) (_result *CheckDo
 	return _result, _err
 }
 
+// Deprecated: OpenAPI CheckReplyToMailAddress is deprecated
+//
 // Summary:
 //
-// # Validate Reply-To Address
+// Verifies a reply-to address by sending an email.
 //
 // @param request - CheckReplyToMailAddressRequest
 //
@@ -712,13 +722,16 @@ func (client *Client) CheckReplyToMailAddressWithOptions(request *CheckReplyToMa
 	return _result, _err
 }
 
+// Deprecated: OpenAPI CheckReplyToMailAddress is deprecated
+//
 // Summary:
 //
-// # Validate Reply-To Address
+// Verifies a reply-to address by sending an email.
 //
 // @param request - CheckReplyToMailAddressRequest
 //
 // @return CheckReplyToMailAddressResponse
+// Deprecated
 func (client *Client) CheckReplyToMailAddress(request *CheckReplyToMailAddressRequest) (_result *CheckReplyToMailAddressResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CheckReplyToMailAddressResponse{}
@@ -732,7 +745,7 @@ func (client *Client) CheckReplyToMailAddress(request *CheckReplyToMailAddressRe
 
 // Summary:
 //
-// Disassociates a sender address from a configuration set.
+// Dissociates a sender address from a configuration set.
 //
 // @param request - ConfigSetCancelRelationFromAddressRequest
 //
@@ -780,7 +793,7 @@ func (client *Client) ConfigSetCancelRelationFromAddressWithOptions(request *Con
 
 // Summary:
 //
-// Disassociates a sender address from a configuration set.
+// Dissociates a sender address from a configuration set.
 //
 // @param request - ConfigSetCancelRelationFromAddressRequest
 //
@@ -798,7 +811,7 @@ func (client *Client) ConfigSetCancelRelationFromAddress(request *ConfigSetCance
 
 // Summary:
 //
-// Creates a configuration set. A maximum of 100 configuration sets can be created.
+// Creates a configuration set. The maximum number of configuration sets is 100.
 //
 // @param tmpReq - ConfigSetCreateRequest
 //
@@ -864,7 +877,7 @@ func (client *Client) ConfigSetCreateWithOptions(tmpReq *ConfigSetCreateRequest,
 
 // Summary:
 //
-// Creates a configuration set. A maximum of 100 configuration sets can be created.
+// Creates a configuration set. The maximum number of configuration sets is 100.
 //
 // @param request - ConfigSetCreateRequest
 //
@@ -882,7 +895,7 @@ func (client *Client) ConfigSetCreate(request *ConfigSetCreateRequest) (_result 
 
 // Summary:
 //
-// Deletes configuration sets.
+// Deletes one or more configuration sets.
 //
 // @param request - ConfigSetDeleteRequest
 //
@@ -930,7 +943,7 @@ func (client *Client) ConfigSetDeleteWithOptions(request *ConfigSetDeleteRequest
 
 // Summary:
 //
-// Deletes configuration sets.
+// Deletes one or more configuration sets.
 //
 // @param request - ConfigSetDeleteRequest
 //
@@ -1010,7 +1023,7 @@ func (client *Client) ConfigSetDetail(request *ConfigSetDetailRequest) (_result 
 
 // Summary:
 //
-// Lists configuration sets.
+// Lists the configuration sets.
 //
 // @param request - ConfigSetListRequest
 //
@@ -1066,7 +1079,7 @@ func (client *Client) ConfigSetListWithOptions(request *ConfigSetListRequest, ru
 
 // Summary:
 //
-// Lists configuration sets.
+// Lists the configuration sets.
 //
 // @param request - ConfigSetListRequest
 //
@@ -1238,7 +1251,7 @@ func (client *Client) ConfigSetUpdate(request *ConfigSetUpdateRequest) (_result 
 
 // Summary:
 //
-// # Create Domain
+// Creates a domain name.
 //
 // @param request - CreateDomainRequest
 //
@@ -1298,7 +1311,7 @@ func (client *Client) CreateDomainWithOptions(request *CreateDomainRequest, runt
 
 // Summary:
 //
-// # Create Domain
+// Creates a domain name.
 //
 // @param request - CreateDomainRequest
 //
@@ -1402,7 +1415,7 @@ func (client *Client) CreateMailAddress(request *CreateMailAddressRequest) (_res
 
 // Summary:
 //
-// # Create Receiver List
+// Creates a recipient list.
 //
 // @param request - CreateReceiverRequest
 //
@@ -1466,7 +1479,7 @@ func (client *Client) CreateReceiverWithOptions(request *CreateReceiverRequest, 
 
 // Summary:
 //
-// # Create Receiver List
+// Creates a recipient list.
 //
 // @param request - CreateReceiverRequest
 //
@@ -1562,19 +1575,19 @@ func (client *Client) CreateTag(request *CreateTagRequest) (_result *CreateTagRe
 
 // Summary:
 //
-// Creates a new mail template in DirectMail.
+// Creates a new email template in DirectMail.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - Set the **templateType*	- parameter to `0` to create a mail template.
+// - The **templateType*	- field specifies the type of the template to create. A value of 0 indicates an email template.
 //
-// - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
+// - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
 //
-// - The template name (`templateName`) must be unique within an account.
+// - The template name (`templateName`) must be unique within the same account.
 //
-// - Newly created templates have a default status of `pending approval`.
+// - The default status of a newly created template is Pending Review.
 //
 // @param request - CreateTemplateRequest
 //
@@ -1662,19 +1675,19 @@ func (client *Client) CreateTemplateWithOptions(request *CreateTemplateRequest, 
 
 // Summary:
 //
-// Creates a new mail template in DirectMail.
+// Creates a new email template in DirectMail.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - Set the **templateType*	- parameter to `0` to create a mail template.
+// - The **templateType*	- field specifies the type of the template to create. A value of 0 indicates an email template.
 //
-// - For a mail template, specify `templateSubject` (email subject), `templateNickName` (sender name), and `templateText` (email HTML body).
+// - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
 //
-// - The template name (`templateName`) must be unique within an account.
+// - The template name (`templateName`) must be unique within the same account.
 //
-// - Newly created templates have a default status of `pending approval`.
+// - The default status of a newly created template is Pending Review.
 //
 // @param request - CreateTemplateRequest
 //
@@ -1766,7 +1779,7 @@ func (client *Client) CreateUserSuppression(request *CreateUserSuppressionReques
 
 // Summary:
 //
-// Sets auto-renewal for a dedicated IP address.
+// Configures auto-renewal for an IP address.
 //
 // @param request - DedicatedIpAutoRenewalRequest
 //
@@ -1814,7 +1827,7 @@ func (client *Client) DedicatedIpAutoRenewalWithOptions(request *DedicatedIpAuto
 
 // Summary:
 //
-// Sets auto-renewal for a dedicated IP address.
+// Configures auto-renewal for an IP address.
 //
 // @param request - DedicatedIpAutoRenewalRequest
 //
@@ -1832,7 +1845,7 @@ func (client *Client) DedicatedIpAutoRenewal(request *DedicatedIpAutoRenewalRequ
 
 // Summary:
 //
-// Updates the prefetch method for a dedicated IP address.
+// Updates the warm-up method for a purchased IP address.
 //
 // @param request - DedicatedIpChangeWarmupTypeRequest
 //
@@ -1880,7 +1893,7 @@ func (client *Client) DedicatedIpChangeWarmupTypeWithOptions(request *DedicatedI
 
 // Summary:
 //
-// Updates the prefetch method for a dedicated IP address.
+// Updates the warm-up method for a purchased IP address.
 //
 // @param request - DedicatedIpChangeWarmupTypeRequest
 //
@@ -1898,7 +1911,7 @@ func (client *Client) DedicatedIpChangeWarmupType(request *DedicatedIpChangeWarm
 
 // Summary:
 //
-// Lists purchased IPs.
+// Lists the purchased IP addresses.
 //
 // @param request - DedicatedIpListRequest
 //
@@ -1950,7 +1963,7 @@ func (client *Client) DedicatedIpListWithOptions(request *DedicatedIpListRequest
 
 // Summary:
 //
-// Lists purchased IPs.
+// Lists the purchased IP addresses.
 //
 // @param request - DedicatedIpListRequest
 //
@@ -1968,7 +1981,7 @@ func (client *Client) DedicatedIpList(request *DedicatedIpListRequest) (_result 
 
 // Summary:
 //
-// Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+// Lists the IP addresses that are not added to the IP pool for IP pool configuration.
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
@@ -1997,7 +2010,7 @@ func (client *Client) DedicatedIpNonePoolListWithOptions(runtime *dara.RuntimeOp
 
 // Summary:
 //
-// Lists the IP addresses that are not assigned to any IP pool. This operation is used for IP pool configuration.
+// Lists the IP addresses that are not added to the IP pool for IP pool configuration.
 //
 // @return DedicatedIpNonePoolListResponse
 func (client *Client) DedicatedIpNonePoolList() (_result *DedicatedIpNonePoolListResponse, _err error) {
@@ -2013,7 +2026,7 @@ func (client *Client) DedicatedIpNonePoolList() (_result *DedicatedIpNonePoolLis
 
 // Summary:
 //
-// Creates a dedicated IP pool.
+// Creates an IP address pool.
 //
 // @param request - DedicatedIpPoolCreateRequest
 //
@@ -2061,7 +2074,7 @@ func (client *Client) DedicatedIpPoolCreateWithOptions(request *DedicatedIpPoolC
 
 // Summary:
 //
-// Creates a dedicated IP pool.
+// Creates an IP address pool.
 //
 // @param request - DedicatedIpPoolCreateRequest
 //
@@ -2079,7 +2092,7 @@ func (client *Client) DedicatedIpPoolCreate(request *DedicatedIpPoolCreateReques
 
 // Summary:
 //
-// Deletes a dedicated IP pool.
+// Deletes an IP pool.
 //
 // @param request - DedicatedIpPoolDeleteRequest
 //
@@ -2123,7 +2136,7 @@ func (client *Client) DedicatedIpPoolDeleteWithOptions(request *DedicatedIpPoolD
 
 // Summary:
 //
-// Deletes a dedicated IP pool.
+// Deletes an IP pool.
 //
 // @param request - DedicatedIpPoolDeleteRequest
 //
@@ -2219,7 +2232,7 @@ func (client *Client) DedicatedIpPoolList(request *DedicatedIpPoolListRequest) (
 
 // Summary:
 //
-// Updates an IP pool.
+// Updates an IP address pool.
 //
 // @param request - DedicatedIpPoolUpdateRequest
 //
@@ -2271,7 +2284,7 @@ func (client *Client) DedicatedIpPoolUpdateWithOptions(request *DedicatedIpPoolU
 
 // Summary:
 //
-// Updates an IP pool.
+// Updates an IP address pool.
 //
 // @param request - DedicatedIpPoolUpdateRequest
 //
@@ -2437,7 +2450,7 @@ func (client *Client) DeleteInvalidAddress(request *DeleteInvalidAddressRequest)
 
 // Summary:
 //
-// # Delete IP Protection Information
+// Deletes IP protection information.
 //
 // @param request - DeleteIpfilterByEdmIdRequest
 //
@@ -2497,7 +2510,7 @@ func (client *Client) DeleteIpfilterByEdmIdWithOptions(request *DeleteIpfilterBy
 
 // Summary:
 //
-// # Delete IP Protection Information
+// Deletes IP protection information.
 //
 // @param request - DeleteIpfilterByEdmIdRequest
 //
@@ -2893,7 +2906,7 @@ func (client *Client) DeleteTemplate(request *DeleteTemplateRequest) (_result *D
 
 // Summary:
 //
-// Deletes the verification file after the verification process is complete.
+// Deletes the check file after the check is complete.
 //
 // @param request - DeleteValidateFileRequest
 //
@@ -2937,7 +2950,7 @@ func (client *Client) DeleteValidateFileWithOptions(request *DeleteValidateFileR
 
 // Summary:
 //
-// Deletes the verification file after the verification process is complete.
+// Deletes the check file after the check is complete.
 //
 // @param request - DeleteValidateFileRequest
 //
@@ -3025,7 +3038,7 @@ func (client *Client) DescAccountSummary(request *DescAccountSummaryRequest) (_r
 
 // Summary:
 //
-// Configure the domain name.
+// Configures a domain name.
 //
 // @param request - DescDomainRequest
 //
@@ -3085,7 +3098,7 @@ func (client *Client) DescDomainWithOptions(request *DescDomainRequest, runtime 
 
 // Summary:
 //
-// Configure the domain name.
+// Configures a domain name.
 //
 // @param request - DescDomainRequest
 //
@@ -3625,7 +3638,7 @@ func (client *Client) GetSuppressionListLevel(request *GetSuppressionListLevelRe
 
 // Summary:
 //
-// Email Tracking retrieves data on sent emails.
+// Retrieves sending data for email tracking.
 //
 // @param request - GetTrackListRequest
 //
@@ -3737,7 +3750,7 @@ func (client *Client) GetTrackListWithOptions(request *GetTrackListRequest, runt
 
 // Summary:
 //
-// Email Tracking retrieves data on sent emails.
+// Retrieves sending data for email tracking.
 //
 // @param request - GetTrackListRequest
 //
@@ -3755,7 +3768,7 @@ func (client *Client) GetTrackList(request *GetTrackListRequest) (_result *GetTr
 
 // Summary:
 //
-// Retrieves email tracking data that meets specified conditions.
+// Retrieves the sending data for email tracking under specified conditions.
 //
 // @param request - GetTrackListByMailFromAndTagNameRequest
 //
@@ -3863,7 +3876,7 @@ func (client *Client) GetTrackListByMailFromAndTagNameWithOptions(request *GetTr
 
 // Summary:
 //
-// Retrieves email tracking data that meets specified conditions.
+// Retrieves the sending data for email tracking under specified conditions.
 //
 // @param request - GetTrackListByMailFromAndTagNameRequest
 //
@@ -4844,11 +4857,11 @@ func (client *Client) QueryDomainByParam(request *QueryDomainByParamRequest) (_r
 
 // Summary:
 //
-// # NextStart changed to string
+// Retrieves invalid address information.
 //
 // Description:
 //
-// Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+// Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
 //
 // @param request - QueryInvalidAddressRequest
 //
@@ -4920,11 +4933,11 @@ func (client *Client) QueryInvalidAddressWithOptions(request *QueryInvalidAddres
 
 // Summary:
 //
-// # NextStart changed to string
+// Retrieves invalid address information.
 //
 // Description:
 //
-// Retrieve deduplicated invalid address information. If an email is sent to the same invalid address multiple times, only the first occurrence will be recorded. The query should be based on the time when the address was first classified as invalid.
+// Retrieves deduplicated invalid address information. If multiple emails are sent to the same invalid address, only the first occurrence is recorded. You must query based on the time when the address was first classified as invalid.
 //
 // @param request - QueryInvalidAddressRequest
 //
@@ -5200,7 +5213,7 @@ func (client *Client) QueryReceiverDetail(request *QueryReceiverDetailRequest) (
 
 // Summary:
 //
-// Call QueryTagByParam to retrieve tags.
+// Retrieves tags.
 //
 // @param request - QueryTagByParamRequest
 //
@@ -5264,7 +5277,7 @@ func (client *Client) QueryTagByParamWithOptions(request *QueryTagByParamRequest
 
 // Summary:
 //
-// Call QueryTagByParam to retrieve tags.
+// Retrieves tags.
 //
 // @param request - QueryTagByParamRequest
 //
@@ -5282,7 +5295,7 @@ func (client *Client) QueryTagByParam(request *QueryTagByParamRequest) (_result 
 
 // Summary:
 //
-// Queries tasks based on specified parameters.
+// Queries tasks.
 //
 // @param request - QueryTaskByParamRequest
 //
@@ -5350,7 +5363,7 @@ func (client *Client) QueryTaskByParamWithOptions(request *QueryTaskByParamReque
 
 // Summary:
 //
-// Queries tasks based on specified parameters.
+// Queries tasks.
 //
 // @param request - QueryTaskByParamRequest
 //
@@ -5368,11 +5381,11 @@ func (client *Client) QueryTaskByParam(request *QueryTaskByParamRequest) (_resul
 
 // Summary:
 //
-// Queries template list information by paging.
+// Queries the template list information by using paging.
 //
 // Description:
 //
-// Queries template list information by paging.
+// Queries the template list information by using paging.
 //
 // @param request - QueryTemplateByParamRequest
 //
@@ -5444,11 +5457,11 @@ func (client *Client) QueryTemplateByParamWithOptions(request *QueryTemplateByPa
 
 // Summary:
 //
-// Queries template list information by paging.
+// Queries the template list information by using paging.
 //
 // Description:
 //
-// Queries template list information by paging.
+// Queries the template list information by using paging.
 //
 // @param request - QueryTemplateByParamRequest
 //
@@ -5466,7 +5479,7 @@ func (client *Client) QueryTemplateByParam(request *QueryTemplateByParamRequest)
 
 // Summary:
 //
-// Deletes system-identified and manually added addresses from the user-level suppression list.
+// Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
 //
 // @param request - RemoveUserSuppressionRequest
 //
@@ -5522,7 +5535,7 @@ func (client *Client) RemoveUserSuppressionWithOptions(request *RemoveUserSuppre
 
 // Summary:
 //
-// Deletes system-identified and manually added addresses from the user-level suppression list.
+// Deletes invalid addresses from the individual-level suppression list (system-identified and manually entered).
 //
 // @param request - RemoveUserSuppressionRequest
 //
@@ -5540,7 +5553,7 @@ func (client *Client) RemoveUserSuppression(request *RemoveUserSuppressionReques
 
 // Summary:
 //
-// Create a single recipient.
+// Creates a single recipient.
 //
 // @param request - SaveReceiverDetailRequest
 //
@@ -5604,7 +5617,7 @@ func (client *Client) SaveReceiverDetailWithOptions(request *SaveReceiverDetailR
 
 // Summary:
 //
-// Create a single recipient.
+// Creates a single recipient.
 //
 // @param request - SaveReceiverDetailRequest
 //
@@ -5887,7 +5900,7 @@ func (client *Client) SendValidateFileAdvance(request *SendValidateFileAdvanceRe
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -5895,7 +5908,7 @@ func (client *Client) SendValidateFileAdvance(request *SendValidateFileAdvanceRe
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -6015,7 +6028,7 @@ func (client *Client) SenderStatisticsByTagNameAndBatchID(request *SenderStatist
 
 // Summary:
 //
-// Queries sending details.
+// Retrieves email sending details.
 //
 // @param request - SenderStatisticsDetailByParamRequest
 //
@@ -6107,7 +6120,7 @@ func (client *Client) SenderStatisticsDetailByParamWithOptions(request *SenderSt
 
 // Summary:
 //
-// Queries sending details.
+// Retrieves email sending details.
 //
 // @param request - SenderStatisticsDetailByParamRequest
 //
@@ -6441,7 +6454,7 @@ func (client *Client) SingleSendMailAdvance(request *SingleSendMailAdvanceReques
 					ContentType: dara.String(""),
 				}
 				ossHeader = map[string]interface{}{
-					"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+					"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 					"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 					"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 					"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -6449,7 +6462,7 @@ func (client *Client) SingleSendMailAdvance(request *SingleSendMailAdvanceReques
 					"file":                  fileObj,
 					"success_action_status": "201",
 				}
-				_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+				_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 				if _err != nil {
 					return _result, _err
 				}
@@ -6749,6 +6762,28 @@ func (client *Client) ValidateEmail(request *ValidateEmailRequest) (_result *Val
 	runtime := &dara.RuntimeOptions{}
 	_result = &ValidateEmailResponse{}
 	_body, _err := client.ValidateEmailWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) _uploadOSSObject(bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := client._postOSSObject(bucketName, form, runtime)
 	if _err != nil {
 		return _result, _err
 	}

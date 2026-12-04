@@ -18,7 +18,7 @@ type DedicatedIpPoolDeleteResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// 01A17B26-BE4F-59BA-BBDC-55ED3C2D9612
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

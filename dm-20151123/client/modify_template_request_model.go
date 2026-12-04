@@ -89,7 +89,7 @@ type ModifyTemplateRequest struct {
 	//
 	// example:
 	//
-	// REAL\\"EN OPEN TONNAGE
+	// REAL\"EN OPEN TONNAGE
 	TemplateSubject *string `json:"TemplateSubject,omitempty" xml:"TemplateSubject,omitempty"`
 	// The body content of the email. This parameter is required only when the templatetype is email. Maximum size: 1 MB.
 	//

@@ -16,7 +16,7 @@ type iCreateMailAddressResponseBody interface {
 }
 
 type CreateMailAddressResponseBody struct {
-	// The ID of the sender address.
+	// The sender address ID.
 	//
 	// example:
 	//

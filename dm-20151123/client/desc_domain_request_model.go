@@ -22,7 +22,7 @@ type iDescDomainRequest interface {
 }
 
 type DescDomainRequest struct {
-	// The domain ID. Call `QueryDomainByParam` to obtain it.
+	// The domain name ID. You can call the QueryDomainByParam operation to obtain the ID.
 	//
 	// This parameter is required.
 	//
@@ -31,7 +31,7 @@ type DescDomainRequest struct {
 	// 13464
 	DomainId *int32 `json:"DomainId,omitempty" xml:"DomainId,omitempty"`
 	OwnerId  *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to perform real-time DNS resolution.
+	// Specifies whether real-time DNS resolution is required.
 	//
 	// example:
 	//

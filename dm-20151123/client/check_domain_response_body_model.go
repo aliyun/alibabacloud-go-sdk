@@ -16,17 +16,17 @@ type iCheckDomainResponseBody interface {
 }
 
 type CheckDomainResponseBody struct {
-	// Domain status. Indicates whether the verification was successful, with values as follows:
+	// The domain name status. Indicates whether the verification is successful. Valid values:
 	//
-	// - **0**: Available, verified successfully
+	// - **1**: Unavailable. The verification failed.
 	//
-	// - **1**: Unavailable, verification failed
+	// - **Other than 1**: Available. The verification succeeded. For historical reasons, the actual returned value may be 0, 2, 3, or 4. Any value other than 1 indicates that the verification succeeded.
 	//
 	// example:
 	//
 	// 1
 	DomainStatus *int32 `json:"DomainStatus,omitempty" xml:"DomainStatus,omitempty"`
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//

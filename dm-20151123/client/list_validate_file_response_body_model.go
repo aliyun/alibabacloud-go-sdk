@@ -50,7 +50,7 @@ type ListValidateFileResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// 10A1AD70-E48E-476D-98D9-39BD92193837
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The total number of pages.
 	//
@@ -151,7 +151,7 @@ func (s *ListValidateFileResponseBody) Validate() error {
 }
 
 type ListValidateFileResponseBodyFiles struct {
-	// The number of addresses with the validation result \\"CatchAll\\".
+	// The number of addresses with the validation result \"CatchAll\".
 	//
 	// example:
 	//
@@ -163,7 +163,7 @@ type ListValidateFileResponseBodyFiles struct {
 	//
 	// 2000-01-01T00:00:00Z
 	CompleteTime *string `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The number of addresses with the validation result \\"DoNotMail\\".
+	// The number of addresses with the validation result \"DoNotMail\".
 	//
 	// example:
 	//
@@ -173,7 +173,7 @@ type ListValidateFileResponseBodyFiles struct {
 	//
 	// example:
 	//
-	// xxx
+	// 29c8d740-6a15-4e93-b057-f1025a7c9d36
 	FileId *string `json:"FileId,omitempty" xml:"FileId,omitempty"`
 	// The file name.
 	//
@@ -181,7 +181,7 @@ type ListValidateFileResponseBodyFiles struct {
 	//
 	// test.csv
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The number of addresses with the validation result \\"Invalid\\".
+	// The number of addresses with the validation result \"Invalid\".
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type ListValidateFileResponseBodyFiles struct {
 	//
 	// 10
 	TotalNum *string `json:"TotalNum,omitempty" xml:"TotalNum,omitempty"`
-	// The number of addresses with the validation result \\"Unknown\\".
+	// The number of addresses with the validation result \"Unknown\".
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type ListValidateFileResponseBodyFiles struct {
 	//
 	// 2000-01-01T00:00:00Z
 	UploadTime *string `json:"UploadTime,omitempty" xml:"UploadTime,omitempty"`
-	// The number of addresses with the validation result \\"Valid\\".
+	// The number of addresses with the validation result \"Valid\".
 	//
 	// example:
 	//

@@ -74,73 +74,89 @@ type iDescDomainResponseBody interface {
 }
 
 type DescDomainResponseBody struct {
-	// The CNAME verification status. Valid values: `0` (Success), `1` (Failure).
+	// The CNAME verification status. Valid values:
+	//
+	// - 0: Successful.
+	//
+	// - 1: Failed.
 	//
 	// example:
 	//
 	// 1
 	CnameAuthStatus *string `json:"CnameAuthStatus,omitempty" xml:"CnameAuthStatus,omitempty"`
-	// Indicates if the CNAME host record has been modified. A value of `1` indicates a change, including reverting to the original value. A value of `0` indicates no change.
+	// Indicates whether the host record of the CNAME record is modified. Valid values:
+	//
+	// - 1: Modified. Changing the value back to the original value is also considered a modification.
+	//
+	// - 0: Not modified.
 	//
 	// example:
 	//
 	// 0
 	CnameConfirmStatus *string `json:"CnameConfirmStatus,omitempty" xml:"CnameConfirmStatus,omitempty"`
-	// The CNAME host record.
+	// The custom part of the CNAME host record.
 	//
 	// example:
 	//
 	// dmtrace
 	CnameRecord *string `json:"CnameRecord,omitempty" xml:"CnameRecord,omitempty"`
-	// The time the domain name was created.
+	// The creation time in ISO 8601 UTC format, accurate to the minute.
 	//
 	// example:
 	//
 	// 2025-03-19T12:49Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates if this is the default domain name.
+	// Indicates whether the domain name is the default domain name. Valid values:
 	//
-	// This parameter is deprecated and always returns `0` (No).
+	// - 0: No. **[Deprecated]**
 	//
 	// example:
 	//
 	// 0
 	DefaultDomain *string `json:"DefaultDomain,omitempty" xml:"DefaultDomain,omitempty"`
-	// The DKIM verification status. Valid values: `0` (Verified), `1` (Not verified).
+	// The DKIM verification status, which indicates whether the DKIM record configured in DNS has passed the verification. Valid values:
+	//
+	// - 0: Passed.
+	//
+	// - 1: Failed.
 	//
 	// example:
 	//
 	// 0
 	DkimAuthStatus *string `json:"DkimAuthStatus,omitempty" xml:"DkimAuthStatus,omitempty"`
-	// The public key for the DKIM record.
+	// The DKIM public key value, which is the value of the DKIM record that you need to configure in DNS.
 	//
 	// example:
 	//
 	// v=DKIM1; k=rsa; p=MIGfMA0GCSqGSI...
 	DkimPublicKey *string `json:"DkimPublicKey,omitempty" xml:"DkimPublicKey,omitempty"`
-	// The DKIM host record.
+	// The DKIM host record, which is the key of the DKIM record that you need to configure in DNS.
 	//
 	// example:
 	//
 	// aliyun-cn-hangzhou._domainkey.hangzhou26
 	DkimRR *string `json:"DkimRR,omitempty" xml:"DkimRR,omitempty"`
-	// The length of the DKIM RSA key, such as `1024` or `2048`.
+	// The length of the RSA key used for DKIM, such as 1024 or 2048.
 	//
 	// example:
 	//
 	// 1024
 	DkimRsaLength *int32 `json:"DkimRsaLength,omitempty" xml:"DkimRsaLength,omitempty"`
-	// The DMARC verification status. Valid values: `0` (Verified), `1` (Not verified).
+	// The DMARC verification status, which indicates whether the DMARC record configured in DNS has passed the verification. Valid values:
+	//
+	// - 0: Passed.
+	//
+	// - 1: Failed.
 	//
 	// example:
 	//
 	// 1
 	DmarcAuthStatus *int32 `json:"DmarcAuthStatus,omitempty" xml:"DmarcAuthStatus,omitempty"`
-	// The DMARC host record.
+	// The DMARC host record value.
 	//
 	// example:
 	//
-	// _dmarc.xxx
+	// _dmarc.example
 	DmarcHostRecord *string `json:"DmarcHostRecord,omitempty" xml:"DmarcHostRecord,omitempty"`
 	// The DMARC record value.
 	//
@@ -148,31 +164,31 @@ type DescDomainResponseBody struct {
 	//
 	// v=DMARC1;p=none;rua=mailto:dmarc_report@service.aliyun.com
 	DmarcRecord *string `json:"DmarcRecord,omitempty" xml:"DmarcRecord,omitempty"`
-	// The DMARC record value resolved from public DNS.
+	// The DMARC record value resolved through the public domain name.
 	//
 	// example:
 	//
 	// v=DMARC1;p=none;rua=mailto:dmarc_report@service.aliyun.com
 	DnsDmarc *string `json:"DnsDmarc,omitempty" xml:"DnsDmarc,omitempty"`
-	// The MX record value resolved from public DNS.
+	// The MX record value resolved through the public domain name.
 	//
 	// example:
 	//
 	// mx01.dm.aliyun.com
 	DnsMx *string `json:"DnsMx,omitempty" xml:"DnsMx,omitempty"`
-	// The SPF record value resolved from public DNS.
+	// The SPF record value resolved through the public domain name.
 	//
 	// example:
 	//
-	// v=xxxx
+	// v=spf1 include:spf1.dm.aliyun.com -all
 	DnsSpf *string `json:"DnsSpf,omitempty" xml:"DnsSpf,omitempty"`
-	// The ownership record value resolved from public DNS.
+	// The ownership record value resolved through the public domain name.
 	//
 	// example:
 	//
 	// 0c40d5f125af4e42892a
 	DnsTxt *string `json:"DnsTxt,omitempty" xml:"DnsTxt,omitempty"`
-	// The domain ID.
+	// The domain name ID.
 	//
 	// example:
 	//
@@ -184,42 +200,51 @@ type DescDomainResponseBody struct {
 	//
 	// test.example.net
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The verification status of the domain name. Valid values:
+	// The domain name status, which indicates whether the verification is successful. Valid values:
 	//
-	// - **0**: Available. The domain name is verified.
+	// - **0**: Available. The verification is successful.
 	//
-	// - **1**: Unavailable. The domain name failed verification.
+	// - **1**: Unavailable. The verification fails.
 	//
 	// example:
 	//
 	// 1
 	DomainStatus *string `json:"DomainStatus,omitempty" xml:"DomainStatus,omitempty"`
-	// The required value for the domain ownership verification record, from the Direct Mail console.
+	// The ownership record provided by the DirectMail console.
 	//
 	// example:
 	//
 	// 0c40d5f125af4e42892a
-	DomainType    *string `json:"DomainType,omitempty" xml:"DomainType,omitempty"`
-	DomainVersion *int32  `json:"DomainVersion,omitempty" xml:"DomainVersion,omitempty"`
-	// The host record for domain ownership verification.
+	DomainType *string `json:"DomainType,omitempty" xml:"DomainType,omitempty"`
+	// The domain name version. A value of 0 indicates the legacy version, and a value of 1 indicates the new version. The configuration items required to pass the verification vary based on the version.
 	//
 	// example:
 	//
-	// xxx
+	// 0
+	DomainVersion *int32 `json:"DomainVersion,omitempty" xml:"DomainVersion,omitempty"`
+	// The host record.
+	//
+	// example:
+	//
+	// example
 	HostRecord *string `json:"HostRecord,omitempty" xml:"HostRecord,omitempty"`
-	// The ICP filing status. **1*	- indicates the filing is complete. **0*	- indicates no filing is found.
+	// The ICP filing status. A value of **1*	- indicates that the domain name is filed. A value of **0*	- indicates that the domain name is not filed.
 	//
 	// example:
 	//
 	// 1
 	IcpStatus *string `json:"IcpStatus,omitempty" xml:"IcpStatus,omitempty"`
-	// The MX verification status. Valid values: `0` (Success), `1` (Failure).
+	// The MX verification status. Valid values:
+	//
+	// - 0: Successful.
+	//
+	// - 1: Failed.
 	//
 	// example:
 	//
 	// 1
 	MxAuthStatus *string `json:"MxAuthStatus,omitempty" xml:"MxAuthStatus,omitempty"`
-	// The MX record value from the Direct Mail console.
+	// The MX record value provided by the DirectMail console.
 	//
 	// example:
 	//
@@ -231,31 +256,35 @@ type DescDomainResponseBody struct {
 	//
 	// 51B74264-46B4-43C8-A9A0-6B8E8BC04F34
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The SPF verification status. Valid values: `0` (Success), `1` (Failure).
+	// The SPF verification status. Valid values:
+	//
+	// - 0: Successful.
+	//
+	// - 1: Failed.
 	//
 	// example:
 	//
 	// 1
 	SpfAuthStatus *string `json:"SpfAuthStatus,omitempty" xml:"SpfAuthStatus,omitempty"`
-	// The SPF record value from the Direct Mail console.
+	// The SPF record value provided by the DirectMail console.
 	//
 	// example:
 	//
 	// include:spf1.dm.aliyun.com
 	SpfRecord *string `json:"SpfRecord,omitempty" xml:"SpfRecord,omitempty"`
-	// The complete SPF record. This parameter replaces `SpfRecord`. You can directly use the value of `SpfRecordV2` without constructing it from the value of `SpfRecord`.
+	// The SPF record. Previously, the SPF display content needed to be calculated by the client based on the spfRecord field in the response. The new spfRecordV2 field replaces spfRecord, and the client can directly display the value of this field.
 	//
 	// example:
 	//
 	// v=spf1 include:spf1.dm.aliyun.com -all
 	SpfRecordV2 *string `json:"SpfRecordV2,omitempty" xml:"SpfRecordV2,omitempty"`
-	// The root domain.
+	// The primary domain name.
 	//
 	// example:
 	//
 	// example.com
 	TlDomainName *string `json:"TlDomainName,omitempty" xml:"TlDomainName,omitempty"`
-	// The CNAME record value from the Direct Mail console.
+	// The CNAME record value provided by the DirectMail console.
 	//
 	// example:
 	//

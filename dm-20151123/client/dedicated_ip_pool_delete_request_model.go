@@ -14,11 +14,11 @@ type iDedicatedIpPoolDeleteRequest interface {
 }
 
 type DedicatedIpPoolDeleteRequest struct {
-	// The IP pool ID.
+	// The ID of the IP pool.
 	//
 	// example:
 	//
-	// xxx
+	// 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 }
 

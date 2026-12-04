@@ -14,11 +14,11 @@ type iConfigSetDetailRequest interface {
 }
 
 type ConfigSetDetailRequest struct {
-	// The configuration set ID. This parameter is required.
+	// The ID of the configuration set. This parameter is required.
 	//
 	// example:
 	//
-	// xxx
+	// a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 }
 

@@ -26,7 +26,7 @@ type iQueryTaskByParamRequest interface {
 }
 
 type QueryTaskByParamRequest struct {
-	// The keyword for the query. If you leave this blank, all tasks are returned.
+	// The keyword. Default value: all.
 	//
 	// example:
 	//
@@ -47,7 +47,7 @@ type QueryTaskByParamRequest struct {
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The task status. If you leave this blank, tasks in all states are returned.
+	// The status. Default value: all.
 	//
 	// example:
 	//

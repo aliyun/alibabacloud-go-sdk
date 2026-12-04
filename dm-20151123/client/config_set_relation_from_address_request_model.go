@@ -16,17 +16,17 @@ type iConfigSetRelationFromAddressRequest interface {
 }
 
 type ConfigSetRelationFromAddressRequest struct {
-	// The sender address. This parameter is required.
+	// The sender address. Required.
 	//
 	// example:
 	//
-	// xxx@xxx.com
+	// test@example.com
 	FromAddress *string `json:"FromAddress,omitempty" xml:"FromAddress,omitempty"`
-	// The ID of the configuration set. This parameter is required.
+	// The ID of the sender configuration. Required.
 	//
 	// example:
 	//
-	// xxx
+	// a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 }
 

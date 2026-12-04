@@ -16,17 +16,17 @@ type iConfigSetCreateResponseBody interface {
 }
 
 type ConfigSetCreateResponseBody struct {
-	// The configuration set ID.
+	// The ID of the configuration set.
 	//
 	// example:
 	//
-	// XXX
+	// a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// XXX
+	// 019F5E66-965D-5803-A16D-286C254A4B6E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

@@ -24,14 +24,14 @@ type iCreateReceiverRequest interface {
 }
 
 type CreateReceiverRequest struct {
-	// List description.
+	// The description of the list.
 	//
 	// example:
 	//
 	// Description
 	Desc    *string `json:"Desc,omitempty" xml:"Desc,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// List alias, an email address less than 30 characters long.
+	// The alias of the list. The alias must be an email address less than 30 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -39,7 +39,7 @@ type CreateReceiverRequest struct {
 	//
 	// a***@example.net
 	ReceiversAlias *string `json:"ReceiversAlias,omitempty" xml:"ReceiversAlias,omitempty"`
-	// List name, must be unique, with a length of 1-30 characters.
+	// The name of the list. The name must be unique and 1 to 30 characters in length.
 	//
 	// This parameter is required.
 	//

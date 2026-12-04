@@ -20,9 +20,9 @@ type ConfigSetRelationFromAddressResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// 136A0B50-E202-5C4F-8761-5E174C98F3B9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result of the operation.
+	// The operation result.
 	//
 	// example:
 	//

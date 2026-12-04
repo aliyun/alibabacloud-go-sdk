@@ -26,25 +26,25 @@ type iValidateEmailResponseBody interface {
 }
 
 type ValidateEmailResponseBody struct {
-	// The domain part of the email address parsed from syntax validation (converted to lowercase).
+	// The domain part of the email address parsed through syntax validation. The value is converted to lowercase.
 	//
 	// example:
 	//
 	// yyy.com
 	DomainPart *string `json:"DomainPart,omitempty" xml:"DomainPart,omitempty"`
-	// Indicates whether the address is a free mailbox.
+	// Indicates whether the address is a free email address.
 	//
 	// example:
 	//
 	// true
 	IsFreeMail *bool `json:"IsFreeMail,omitempty" xml:"IsFreeMail,omitempty"`
-	// The local part of the email address parsed from syntax validation (converted to lowercase with the plus-sign portion removed).
+	// The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.
 	//
 	// example:
 	//
 	// xxx
 	LocalPart *string `json:"LocalPart,omitempty" xml:"LocalPart,omitempty"`
-	// The email provider classification of the address.
+	// The email provider category of the address.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ValidateEmailResponseBody struct {
 	//
 	// xxxx-xxxx-xxxx-xxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The email address status obtained from validation.
+	// The status of the validated email address.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type ValidateEmailResponseBody struct {
 	//
 	// VALID
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The email address sub-status obtained from validation, which provides a detailed description of the status.
+	// The substatus of the validated email address, which provides a detailed description of the status.
 	//
 	// This parameter is required.
 	//

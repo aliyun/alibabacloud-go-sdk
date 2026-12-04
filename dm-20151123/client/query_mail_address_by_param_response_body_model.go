@@ -22,7 +22,7 @@ type iQueryMailAddressByParamResponseBody interface {
 }
 
 type QueryMailAddressByParamResponseBody struct {
-	// The current page number.
+	// The page number.
 	//
 	// example:
 	//

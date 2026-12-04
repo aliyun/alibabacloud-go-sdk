@@ -23,7 +23,7 @@ type ApproveReplyMailAddressRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Email address Ticket credential, part of the string in the verification email\\"s URL.
+	// The ticket credential for the email address, which is a partial string included in the URL of the verification email.
 	//
 	// This parameter is required.
 	//

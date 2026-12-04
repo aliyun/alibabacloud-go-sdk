@@ -16,17 +16,17 @@ type iDedicatedIpPoolUpdateResponseBody interface {
 }
 
 type DedicatedIpPoolUpdateResponseBody struct {
-	// The ID of the IP pool.
+	// The ID of the IP address pool.
 	//
 	// example:
 	//
-	// xxx
+	// 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The request ID.
 	//
 	// example:
 	//
-	// xxx
+	// A9724682-1A02-5B00-9644-E13F5FE95556
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

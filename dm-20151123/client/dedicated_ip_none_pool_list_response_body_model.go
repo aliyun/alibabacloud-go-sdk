@@ -16,13 +16,13 @@ type iDedicatedIpNonePoolListResponseBody interface {
 }
 
 type DedicatedIpNonePoolListResponseBody struct {
-	// The IP addresses that are not added to an IP pool.
+	// The information about the IP addresses that are not added to the IP pool.
 	Ips []*DedicatedIpNonePoolListResponseBodyIps `json:"Ips,omitempty" xml:"Ips,omitempty" type:"Repeated"`
 	// The request ID.
 	//
 	// example:
 	//
-	// xxx
+	// 53A4BD94-03B9-5D53-B8D7-19F200908C81
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -66,23 +66,23 @@ func (s *DedicatedIpNonePoolListResponseBody) Validate() error {
 }
 
 type DedicatedIpNonePoolListResponseBodyIps struct {
-	// The ID of the purchased instance.
+	// The instance ID of the purchased instance.
 	//
 	// example:
 	//
-	// xxx
+	// dmipsg15cdc5517xxxxxx696b25f47xxx8627f
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The IP address.
 	//
 	// example:
 	//
-	// xxx
+	// 172.20.2.246
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
 	// The zone ID.
 	//
 	// example:
 	//
-	// xxx
+	// ap-southeast-1a
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 

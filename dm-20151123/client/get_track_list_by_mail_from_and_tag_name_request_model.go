@@ -48,35 +48,35 @@ type iGetTrackListByMailFromAndTagNameRequest interface {
 type GetTrackListByMailFromAndTagNameRequest struct {
 	// The sender address.
 	//
-	// > If you leave this parameter empty, data for all addresses is returned. This parameter is required if you specify TagName.
+	// > If you do not specify this parameter, all addresses are queried. If TagName is specified, this parameter cannot be empty.
 	//
 	// example:
 	//
 	// e-service@amegroups.cn
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The configuration set ID.
+	// The ID of the configuration set.
 	//
 	// example:
 	//
-	// xxx
+	// a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
 	ConfigSetId *string `json:"ConfigSetId,omitempty" xml:"ConfigSetId,omitempty"`
-	// The dedicated IP address. This parameter is available only for users of dedicated IPs.
+	// The dedicated IP address. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP address.
 	//
-	// If you do not specify this parameter, data for all IPs is returned.
+	// If you do not specify this parameter, all data is queried by default.
 	//
 	// example:
 	//
-	// xxx.xxx.xxx.xxx
+	// 115.124.21.89
 	DedicatedIp *string `json:"DedicatedIp,omitempty" xml:"DedicatedIp,omitempty"`
-	// The ID of the dedicated IP pool. This parameter is available only for users of dedicated IPs.
+	// The ID of the dedicated IP pool. For users with dedicated IP addresses, this parameter is used to query data for a specific dedicated IP pool.
 	//
-	// If you do not specify this parameter, data for all IP pools is returned.
+	// If you do not specify this parameter, all data is queried by default.
 	//
 	// example:
 	//
-	// xxx
+	// 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
 	DedicatedIpPoolId *string `json:"DedicatedIpPoolId,omitempty" xml:"DedicatedIpPoolId,omitempty"`
-	// The end time. The time span between the start time and end time cannot exceed 15 days. The format is yyyy-MM-dd.
+	// The end time. The time span between the start time and the end time cannot exceed 15 days. Format: yyyy-MM-dd.
 	//
 	// This parameter is required.
 	//
@@ -84,7 +84,7 @@ type GetTrackListByMailFromAndTagNameRequest struct {
 	//
 	// 2019-09-29
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The Email Service Provider (ESP). This parameter is available only for users of dedicated IPs. Valid values:
+	// The Email Service Provider (ESP). For users with dedicated IP addresses, this parameter is used to query data for a specific ESP. Valid values:
 	//
 	// - gmail.com
 	//
@@ -94,31 +94,31 @@ type GetTrackListByMailFromAndTagNameRequest struct {
 	//
 	// - icloud.com
 	//
-	// - others (data for ESPs other than the ones listed above)
+	// - others: Data of ESPs other than the preceding ones.
 	//
-	// If you do not specify this parameter, data for all ESPs is returned.
+	// If you do not specify this parameter, all data is queried by default.
 	//
 	// example:
 	//
 	// gmail.com
 	Esp *string `json:"Esp,omitempty" xml:"Esp,omitempty"`
-	// The value is 0 for the first query and 1 for subsequent queries. A value of 1 indicates a paged query in chronological order. (This field is deprecated)
+	// **[Deprecated]*	- The value is 0 for the first query and fixed to 1 for subsequent queries. A value of 1 indicates a paging query in chronological order.
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	Offset *string `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)
+	// **[Deprecated]*	- Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	OffsetCreateTime *string `json:"OffsetCreateTime,omitempty" xml:"OffsetCreateTime,omitempty"`
-	// (This field is deprecated)
+	// **[Deprecated]**
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	OffsetCreateTimeDesc *string `json:"OffsetCreateTimeDesc,omitempty" xml:"OffsetCreateTimeDesc,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The current page number.
@@ -135,7 +135,7 @@ type GetTrackListByMailFromAndTagNameRequest struct {
 	PageSize             *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time. The time cannot be earlier than 30 days ago. The format is yyyy-MM-dd.
+	// The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
 	//
 	// This parameter is required.
 	//
@@ -143,17 +143,17 @@ type GetTrackListByMailFromAndTagNameRequest struct {
 	//
 	// 2019-09-29
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The email tag. If you leave this parameter empty, data for all tags is returned.
+	// The email tag. If you do not specify this parameter, all tags are queried.
 	//
 	// example:
 	//
 	// Subscription
 	TagName *string `json:"TagName,omitempty" xml:"TagName,omitempty"`
-	// (This field is deprecated)
+	// **[Deprecated]**
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	Total *string `json:"Total,omitempty" xml:"Total,omitempty"`
 }
 

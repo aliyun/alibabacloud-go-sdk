@@ -26,7 +26,7 @@ type DescTemplateRequest struct {
 	//
 	// example:
 	//
-	// Abandoned, historical reasons for compatibility
+	// 1
 	FromType             *int32  `json:"FromType,omitempty" xml:"FromType,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`

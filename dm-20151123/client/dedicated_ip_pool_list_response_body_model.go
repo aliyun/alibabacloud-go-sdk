@@ -30,27 +30,27 @@ type DedicatedIpPoolListResponseBody struct {
 	//
 	// 1
 	CurrentPage *string `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Indicates whether more results are available.
+	// Indicates whether more pages are available.
 	//
 	// example:
 	//
 	// false
 	HasMore *bool `json:"HasMore,omitempty" xml:"HasMore,omitempty"`
-	// A list of IP pools.
+	// The list of IP pools.
 	IpPools []*DedicatedIpPoolListResponseBodyIpPools `json:"IpPools,omitempty" xml:"IpPools,omitempty" type:"Repeated"`
-	// The number of entries on the current page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
-	// xxx
+	// 01A0AD1B-88B4-5A4F-88CE-110A1220F303
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that match the query.
+	// The total number of entries that match the query conditions.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *DedicatedIpPoolListResponseBody) Validate() error {
 }
 
 type DedicatedIpPoolListResponseBodyIpPools struct {
-	// The time when the IP pool was created.
+	// The time when the IP pool was created. The time follows the ISO 8601 standard in UTC and is accurate to seconds.
 	//
 	// example:
 	//
@@ -144,21 +144,21 @@ type DedicatedIpPoolListResponseBodyIpPools struct {
 	//
 	// example:
 	//
-	// xxx
+	// 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The number of source IP addresses in the IP pool.
+	// The number of source IP addresses.
 	//
 	// example:
 	//
 	// 1
 	IpCount *int32 `json:"IpCount,omitempty" xml:"IpCount,omitempty"`
-	// A list of IP addresses.
+	// The list of IP addresses.
 	Ips []*DedicatedIpPoolListResponseBodyIpPoolsIps `json:"Ips,omitempty" xml:"Ips,omitempty" type:"Repeated"`
 	// The name of the IP pool.
 	//
 	// example:
 	//
-	// xxx
+	// demo-ip-pool
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
@@ -229,23 +229,23 @@ func (s *DedicatedIpPoolListResponseBodyIpPools) Validate() error {
 }
 
 type DedicatedIpPoolListResponseBodyIpPoolsIps struct {
-	// The ID of the IP address instance.
+	// The instance ID.
 	//
 	// example:
 	//
-	// xxx
+	// dmipsg15cdc5517xxxxxx696b25f47xxx8627f
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The IP address.
 	//
 	// example:
 	//
-	// xxx
+	// 172.20.2.246
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The ID of the Availability Zone.
+	// The zone ID.
 	//
 	// example:
 	//
-	// xxx
+	// us-east-1b
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 

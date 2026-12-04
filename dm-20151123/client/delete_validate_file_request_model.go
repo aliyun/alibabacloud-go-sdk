@@ -14,7 +14,7 @@ type iDeleteValidateFileRequest interface {
 }
 
 type DeleteValidateFileRequest struct {
-	// The ID of the file that is returned after the task is submitted.
+	// The file ID returned by the submitted task.
 	//
 	// example:
 	//

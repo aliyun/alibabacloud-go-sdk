@@ -34,23 +34,19 @@ type iSenderStatisticsByTagNameAndBatchIDRequest interface {
 }
 
 type SenderStatisticsByTagNameAndBatchIDRequest struct {
-	// The sender address. If this parameter is not specified, data for all addresses is returned.
+	// The sender address. If you do not specify this parameter, all addresses are included.
 	//
 	// example:
 	//
 	// xxx
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// For dedicated IP users, specifies a dedicated IP address to query data for.
-	//
-	// If this parameter is not specified, data for all dedicated IP addresses is returned.
+	// For users with dedicated IP addresses, the dedicated IP address for which you want to query data. If you do not specify this parameter, data for all dedicated IP addresses is queried.
 	//
 	// example:
 	//
 	// xxx.xxx.xxx.xxx
 	DedicatedIp *string `json:"DedicatedIp,omitempty" xml:"DedicatedIp,omitempty"`
-	// For dedicated IP users, specifies the ID of a dedicated IP pool to query data for.
-	//
-	// If this parameter is not specified, data for all dedicated IP pools is returned.
+	// For users with dedicated IP addresses, the ID of the dedicated IP pool for which you want to query data. If you do not specify this parameter, data for all dedicated IP pools is queried.
 	//
 	// example:
 	//
@@ -62,7 +58,7 @@ type SenderStatisticsByTagNameAndBatchIDRequest struct {
 	//
 	// dmdomain.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end time. The time span between the start time and end time cannot exceed 31 days. Format: yyyy-MM-dd.
+	// The end time. The time span between the start time and the end time cannot exceed 31 days. Format: yyyy-MM-dd.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +66,7 @@ type SenderStatisticsByTagNameAndBatchIDRequest struct {
 	//
 	// 2019-09-29
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// For dedicated IP users, specifies a particular ESP to query data for. Valid values:
+	// For users with dedicated IP addresses, the email service provider (ESP) for which you want to query data. Valid values:
 	//
 	// - gmail.com
 	//
@@ -80,9 +76,9 @@ type SenderStatisticsByTagNameAndBatchIDRequest struct {
 	//
 	// - icloud.com
 	//
-	// - others: data for ESPs other than the ones listed above.
+	// - others: data for ESPs other than the preceding ones.
 	//
-	// If this parameter is not specified, data for all ESPs is returned.
+	// If you do not specify this parameter, data for all ESPs is queried.
 	//
 	// example:
 	//
@@ -91,7 +87,7 @@ type SenderStatisticsByTagNameAndBatchIDRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time. The time cannot be earlier than 90 days ago. Format: yyyy-MM-dd.
+	// The start time. The time cannot be more than 90 days in the past. Format: yyyy-MM-dd.
 	//
 	// This parameter is required.
 	//
@@ -99,7 +95,7 @@ type SenderStatisticsByTagNameAndBatchIDRequest struct {
 	//
 	// 2019-09-29
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The email tag. If this parameter is not specified, data for all tags is returned.
+	// The email tag. If you do not specify this parameter, all tags are included.
 	//
 	// example:
 	//

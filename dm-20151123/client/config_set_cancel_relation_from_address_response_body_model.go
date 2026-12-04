@@ -16,13 +16,13 @@ type iConfigSetCancelRelationFromAddressResponseBody interface {
 }
 
 type ConfigSetCancelRelationFromAddressResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
-	// xxx
+	// 01A1570A-760E-5A3A-9F97-89C2FCFCDC10
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result of the request.
+	// The request result.
 	//
 	// example:
 	//

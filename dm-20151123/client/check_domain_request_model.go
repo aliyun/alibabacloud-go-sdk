@@ -20,7 +20,7 @@ type iCheckDomainRequest interface {
 }
 
 type CheckDomainRequest struct {
-	// Domain ID.
+	// The domain name ID.
 	//
 	// This parameter is required.
 	//

@@ -28,17 +28,17 @@ type iGetTrackListByMailFromAndTagNameResponseBody interface {
 }
 
 type GetTrackListByMailFromAndTagNameResponseBody struct {
-	// Used for paging. Do not set this parameter for the first query. For subsequent queries, set this parameter to the OffsetCreateTime value from the previous response. (This field is deprecated)
+	// **[Deprecated]*	- Used for pagination. Do not set this parameter for the first query. For subsequent queries, set this parameter to the value of OffsetCreateTime in the previous response.
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	OffsetCreateTime *string `json:"OffsetCreateTime,omitempty" xml:"OffsetCreateTime,omitempty"`
-	// (This field is deprecated)
+	// **[Deprecated]**
 	//
 	// example:
 	//
-	// (This field is deprecated.)
+	// **[Deprecated]**
 	OffsetCreateTimeDesc *string `json:"OffsetCreateTimeDesc,omitempty" xml:"OffsetCreateTimeDesc,omitempty"`
 	// The current page number.
 	//
@@ -58,7 +58,7 @@ type GetTrackListByMailFromAndTagNameResponseBody struct {
 	//
 	// 10A1AD70-E48E-476D-98D9-39BD92193837
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// (This field is deprecated)
+	// **[Deprecated]**
 	//
 	// example:
 	//

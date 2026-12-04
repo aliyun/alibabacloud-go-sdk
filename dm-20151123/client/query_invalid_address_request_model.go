@@ -28,34 +28,34 @@ type iQueryInvalidAddressRequest interface {
 }
 
 type QueryInvalidAddressRequest struct {
-	// End time, with a span from the start time that cannot exceed 30 days, in the format yyyy-MM-dd.
+	// The end time. The time span between the start time and the end time cannot exceed 30 days. Format: yyyy-MM-dd.
 	//
 	// example:
 	//
 	// 2019-09-29
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Keyword. If not provided, it represents all invalid addresses.
+	// The keyword. If left empty, all invalid addresses are returned.
 	//
 	// example:
 	//
 	// info
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
-	// Number of items per request.
+	// The number of items to return per request.
 	//
 	// example:
 	//
 	// 100
 	Length *int32 `json:"Length,omitempty" xml:"Length,omitempty"`
-	// Request starting position.
+	// The starting position of the request.
 	//
 	// example:
 	//
-	// ***
+	// e2a6100001#102#1619601108#toaddress@example.com
 	NextStart            *string `json:"NextStart,omitempty" xml:"NextStart,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Start time, which cannot be earlier than 30 days ago, in the format yyyy-MM-dd.
+	// The start time. The time cannot be earlier than 30 days ago. Format: yyyy-MM-dd.
 	//
 	// example:
 	//

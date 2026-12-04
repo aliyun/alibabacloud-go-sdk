@@ -16,13 +16,13 @@ type iAddIpfilterResponseBody interface {
 }
 
 type AddIpfilterResponseBody struct {
-	// ID corresponding to the IP
+	// The ID of the IP filter.
 	//
 	// example:
 	//
 	// 10795
 	IpFilterId *string `json:"IpFilterId,omitempty" xml:"IpFilterId,omitempty"`
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//

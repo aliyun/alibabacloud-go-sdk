@@ -22,19 +22,19 @@ type iDedicatedIpPoolListRequest interface {
 }
 
 type DedicatedIpPoolListRequest struct {
-	// Specifies whether to return all entries.
+	// Specifies whether to query all data.
 	//
 	// example:
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The keyword to search for IP pools by name.
+	// The keyword used to search by name.
 	//
 	// example:
 	//
-	// xxx
+	// demo
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The page number to return, starting from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//
@@ -46,6 +46,8 @@ type DedicatedIpPoolListRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the IP pool.
+	//
 	// example:
 	//
 	// 44fb3ec8-1f87-42e4-866d-e23dad9e7c9a

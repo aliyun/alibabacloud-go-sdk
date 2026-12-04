@@ -20,7 +20,7 @@ type BatchSendMailResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// 600000353132708528
 	EnvId *string `json:"EnvId,omitempty" xml:"EnvId,omitempty"`
 	// The request ID.
 	//

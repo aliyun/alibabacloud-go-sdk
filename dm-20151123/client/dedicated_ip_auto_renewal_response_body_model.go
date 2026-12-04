@@ -18,7 +18,7 @@ type DedicatedIpAutoRenewalResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// 10A1AD70-E48E-476D-98D9-39BD92193837
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

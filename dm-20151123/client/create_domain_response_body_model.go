@@ -16,13 +16,13 @@ type iCreateDomainResponseBody interface {
 }
 
 type CreateDomainResponseBody struct {
-	// Domain ID
+	// The domain name ID.
 	//
 	// example:
 	//
 	// 158910
 	DomainId *string `json:"DomainId,omitempty" xml:"DomainId,omitempty"`
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//

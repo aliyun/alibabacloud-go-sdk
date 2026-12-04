@@ -30,15 +30,15 @@ type DedicatedIpListResponseBody struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Indicates whether another page of results is available.
+	// Indicates whether more pages are available.
 	//
 	// example:
 	//
 	// false
 	HasMore *bool `json:"HasMore,omitempty" xml:"HasMore,omitempty"`
-	// The list of IPs.
+	// The list of IP addresses.
 	Ips []*DedicatedIpListResponseBodyIps `json:"Ips,omitempty" xml:"Ips,omitempty" type:"Repeated"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type DedicatedIpListResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// 3F6950C8-BF20-5E72-9D01-3DF908520C01
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of purchased IPs.
+	// The total number of purchased IP addresses.
 	//
 	// example:
 	//
@@ -134,45 +134,45 @@ func (s *DedicatedIpListResponseBody) Validate() error {
 }
 
 type DedicatedIpListResponseBodyIps struct {
-	// The expiration time.
+	// The expiration time. The time is in the ISO 8601 standard in UTC and accurate to seconds.
 	//
 	// example:
 	//
 	// 2025-06-12T09:19:20Z
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The ID of the IP address, which is the same as the ID of the purchased instance.
+	// The IP address ID, which is the same as the purchased instance ID.
 	//
 	// example:
 	//
-	// xxx
+	// dmipsg15cdc5517xxxxxx696b25f47xxx8627f
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the purchased instance.
+	// The purchased instance ID.
 	//
 	// example:
 	//
-	// xxx
+	// dmipsg15cdc5517xxxxxx696b25f47xxx8627f
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The IP address.
+	// IP
 	//
 	// example:
 	//
-	// xxx
+	// 121.77.140.211
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// Extended properties.
+	// The extended information.
 	IpExt *DedicatedIpListResponseBodyIpsIpExt `json:"IpExt,omitempty" xml:"IpExt,omitempty" type:"Struct"`
-	// The name of the IP pool to which the IP belongs.
+	// The name of the IP pool to which the IP address belongs.
 	//
 	// example:
 	//
-	// xxx
+	// demo-ip-pool
 	IpPoolName *string `json:"IpPoolName,omitempty" xml:"IpPoolName,omitempty"`
-	// The time when the IP was purchased.
+	// The time when the IP address was purchased. The time is in the ISO 8601 standard in UTC and accurate to seconds.
 	//
 	// example:
 	//
 	// 2025-05-12T09:19:20Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the IP.
+	// The status of the IP address.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type DedicatedIpListResponseBodyIps struct {
 	//
 	// cusSelfManager
 	WarmupType *string `json:"WarmupType,omitempty" xml:"WarmupType,omitempty"`
-	// The ID of the zone where the IP address is located.
+	// The zone ID of the IP address.
 	//
 	// - ap-southeast-1a
 	//
@@ -337,13 +337,13 @@ type DedicatedIpListResponseBodyIpsIpExt struct {
 	//
 	// false
 	AutoRenewal *bool `json:"AutoRenewal,omitempty" xml:"AutoRenewal,omitempty"`
-	// Indicates whether an email has been sent.
+	// Indicates whether emails have been sent.
 	//
 	// example:
 	//
 	// true
 	HasSendMail *bool `json:"HasSendMail,omitempty" xml:"HasSendMail,omitempty"`
-	// The last time the warm-up status changed.
+	// The time when the warm-up status was changed. The time is in the ISO 8601 standard in UTC and accurate to milliseconds.
 	//
 	// example:
 	//

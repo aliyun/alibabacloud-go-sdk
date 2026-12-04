@@ -32,16 +32,20 @@ type CreateMailAddressRequest struct {
 	//
 	// example:
 	//
-	// Account+@+domain
+	// account@domain
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The type of the address to create. Valid values:
 	//
-	// EXTERNAL: The domain name of the address to create has not been created in this system.
+	// EXTERNAL: The domain name to which the address belongs is not created in the system.
 	//
-	// INTERNAL: The domain name of the address to create has already been created in this system.
+	// INTERNAL: The domain name to which the address belongs is already created in the system.
+	//
+	// example:
+	//
+	// EXTERNAL
 	AddressType *string `json:"AddressType,omitempty" xml:"AddressType,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The reply-to address.
+	// The reply address.
 	//
 	// example:
 	//
@@ -49,11 +53,11 @@ type CreateMailAddressRequest struct {
 	ReplyAddress         *string `json:"ReplyAddress,omitempty" xml:"ReplyAddress,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The type of email. Valid values:
+	// The sending type. Valid values:
 	//
-	// - batch: batch email
+	// - batch: Batch emails.
 	//
-	// - trigger: triggered email
+	// - trigger: Triggered emails.
 	//
 	// This parameter is required.
 	//

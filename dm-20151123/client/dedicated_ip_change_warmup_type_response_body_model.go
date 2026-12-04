@@ -18,7 +18,7 @@ type DedicatedIpChangeWarmupTypeResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// 265120FF-FA90-51D8-9C75-9F2498941A9E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

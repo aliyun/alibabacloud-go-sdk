@@ -24,15 +24,19 @@ type iCheckReplyToMailAddressRequest interface {
 }
 
 type CheckReplyToMailAddressRequest struct {
-	// Language.
+	// The language.
 	//
-	// en is English, and any other value or an empty value defaults to Chinese.
+	// Valid values:
+	//
+	// - en: English.
+	//
+	// - Empty or other values: Chinese.
 	//
 	// example:
 	//
-	// 无
+	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Sender Address ID
+	// The ID of the sender address.
 	//
 	// This parameter is required.
 	//
@@ -41,7 +45,9 @@ type CheckReplyToMailAddressRequest struct {
 	// 126545
 	MailAddressId *int32 `json:"MailAddressId,omitempty" xml:"MailAddressId,omitempty"`
 	OwnerId       *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Region
+	// The region ID.
+	//
+	// For more information about other regions, see [service registration endpoints](https://help.aliyun.com/document_detail/2862356.html).
 	//
 	// example:
 	//

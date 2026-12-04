@@ -32,11 +32,7 @@ type ConfigSetListResponseBody struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Indicates whether there is a next page. Valid values:
-	//
-	// - true: Yes.
-	//
-	// - false: No.
+	// Indicates whether a next page exists.
 	//
 	// example:
 	//
@@ -48,13 +44,13 @@ type ConfigSetListResponseBody struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// xxx
+	// 019FE96C-7299-5447-AAEA-AC5629849EEF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that match the request conditions.
+	// The total number of entries that meet the request conditions.
 	//
 	// example:
 	//
@@ -142,25 +138,35 @@ type ConfigSetListResponseBodyConfigSets struct {
 	//
 	// example:
 	//
-	// xxx
+	// This is a sample configuration set
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The list of associated sender addresses.
 	FromAddresses []*string `json:"FromAddresses,omitempty" xml:"FromAddresses,omitempty" type:"Repeated"`
-	// The configuration set ID.
+	// The ID of the configuration set.
 	//
 	// example:
 	//
-	// xxx
+	// a3xxxfee-f95e-459c-a15e-fd5xxxxxx1ba
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The IP pool.
-	IpPool                 *ConfigSetListResponseBodyConfigSetsIpPool `json:"IpPool,omitempty" xml:"IpPool,omitempty" type:"Struct"`
-	IsPublicChannelBackoff *bool                                      `json:"IsPublicChannelBackoff,omitempty" xml:"IsPublicChannelBackoff,omitempty"`
-	// The configuration set name.
+	IpPool *ConfigSetListResponseBodyConfigSetsIpPool `json:"IpPool,omitempty" xml:"IpPool,omitempty" type:"Struct"`
+	// Specifies whether to fall back to the public channel when an issue occurs with the associated dedicated IP pool.
+	//
+	// - true (fallback): During each delivery, the system excludes dedicated IPs that are throttled or blocklisted by the destination mailbox provider and prioritizes other available IPs in the pool. If all IPs in the pool are throttled or blocklisted by the provider, the system automatically switches to the public channel to ensure delivery success. The system automatically resumes using dedicated IPs after the throttling or blocklisting is lifted.
+	//
+	// - false (no fallback): The system uses only the associated dedicated IP pool. If IPs in the pool are throttled or blocklisted, the system continues to use them, which may cause delivery failures or delays but ensures that the sender IP is always your dedicated IP.
 	//
 	// example:
 	//
-	// xxx
-	Name             *string                                              `json:"Name,omitempty" xml:"Name,omitempty"`
+	// true
+	IsPublicChannelBackoff *bool `json:"IsPublicChannelBackoff,omitempty" xml:"IsPublicChannelBackoff,omitempty"`
+	// The name of the configuration set.
+	//
+	// example:
+	//
+	// demo-config
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The address validation feature options.
 	ValidationOption *ConfigSetListResponseBodyConfigSetsValidationOption `json:"ValidationOption,omitempty" xml:"ValidationOption,omitempty" type:"Struct"`
 }
 
@@ -250,17 +256,17 @@ func (s *ConfigSetListResponseBodyConfigSets) Validate() error {
 }
 
 type ConfigSetListResponseBodyConfigSetsIpPool struct {
-	// The associated IP pool ID.
+	// The ID of the associated IP pool.
 	//
 	// example:
 	//
-	// xxx
+	// 55xxxcff-ff22-4c00-854b-8997xxxxxx3a
 	IpPoolId *string `json:"IpPoolId,omitempty" xml:"IpPoolId,omitempty"`
-	// The associated IP pool name.
+	// The name of the associated IP pool.
 	//
 	// example:
 	//
-	// xxx
+	// demo-ip-pool
 	IpPoolName *string `json:"IpPoolName,omitempty" xml:"IpPoolName,omitempty"`
 }
 
@@ -295,8 +301,19 @@ func (s *ConfigSetListResponseBodyConfigSetsIpPool) Validate() error {
 }
 
 type ConfigSetListResponseBodyConfigSetsValidationOption struct {
-	Enabled                *bool     `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	ForbiddenStatusList    []*string `json:"ForbiddenStatusList,omitempty" xml:"ForbiddenStatusList,omitempty" type:"Repeated"`
+	// Specifies whether the address validation feature is enabled.
+	//
+	// - true: Enabled. This corresponds to the BASIC_ONLY mode of the ValidateEmail operation.
+	//
+	// - false: Disabled.
+	//
+	// example:
+	//
+	// true
+	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
+	// The list of primary recipient address validation statuses to block. Before sending, the system pre-validates the recipient address. Emails whose primary validation status matches a status in this list are rejected.
+	ForbiddenStatusList []*string `json:"ForbiddenStatusList,omitempty" xml:"ForbiddenStatusList,omitempty" type:"Repeated"`
+	// The list of secondary recipient address validation statuses to block. This provides finer-grained blocking control than primary statuses and takes effect as a union with ForbiddenStatusList. An email is blocked if its status matches any status in either list.
 	ForbiddenSubStatusList []*string `json:"ForbiddenSubStatusList,omitempty" xml:"ForbiddenSubStatusList,omitempty" type:"Repeated"`
 }
 

@@ -22,13 +22,13 @@ type iDeleteIpfilterByEdmIdRequest interface {
 }
 
 type DeleteIpfilterByEdmIdRequest struct {
-	// Deprecated, kept for historical compatibility.
+	// **[Deprecated]*	- Retained for backward compatibility.
 	//
 	// example:
 	//
-	// Deprecated. Kept for backward compatibility.
+	// 0
 	FromType *int32 `json:"FromType,omitempty" xml:"FromType,omitempty"`
-	// Record ID
+	// The record ID.
 	//
 	// example:
 	//

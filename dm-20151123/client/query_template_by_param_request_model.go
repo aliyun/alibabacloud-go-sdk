@@ -28,13 +28,13 @@ type iQueryTemplateByParamRequest interface {
 }
 
 type QueryTemplateByParamRequest struct {
-	// Deprecated. Retained for backward compatibility.
+	// **[Deprecated]*	- This parameter is deprecated and retained only for backward compatibility.
 	//
 	// example:
 	//
 	// Abandoned, historical reasons for compatibility
 	FromType *int32 `json:"FromType,omitempty" xml:"FromType,omitempty"`
-	// The keyword of the template name. By default, a paging query is performed on all templates.
+	// Specifies the keyword for the template name. By default, a paging query is performed for all templates.
 	//
 	// example:
 	//
@@ -55,7 +55,7 @@ type QueryTemplateByParamRequest struct {
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Deprecated. Retained for backward compatibility.
+	// **[Deprecated]*	- This parameter is deprecated and retained only for backward compatibility.
 	//
 	// example:
 	//

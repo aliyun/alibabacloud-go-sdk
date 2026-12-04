@@ -31,7 +31,7 @@ type CreateTagRequest struct {
 	//
 	// test description
 	TagDescription *string `json:"TagDescription,omitempty" xml:"TagDescription,omitempty"`
-	// The tag name. The name must be 1 to 128 characters long and can contain letters, digits, and underscores (_).
+	// The name of the tag. The name must be 1 to 128 characters in length and can contain letters, digits, and underscores.
 	//
 	// This parameter is required.
 	//
