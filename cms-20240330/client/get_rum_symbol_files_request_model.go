@@ -28,7 +28,7 @@ type iGetRumSymbolFilesRequest interface {
 }
 
 type GetRumSymbolFilesRequest struct {
-	// The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and differs from the fileKind dimension in the upload API GetRumSymbolFileParams: uploading dsym (.dSYM.zip) corresponds to artifactType=dsym; standard symbol-zip (.zip) is not currently supported for filtering by artifactType.
+	// The symbol file type filter. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type GetRumSymbolFilesRequest struct {
 	//
 	// ["new-app"]
 	Keywords []*string `json:"keywords,omitempty" xml:"keywords,omitempty" type:"Repeated"`
-	// The paging token. To query the next page, specify the nextToken value returned in the previous response. The example is for illustration purposes only and cannot be used for actual queries.
+	// The pagination token for a paged query. To query the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type GetRumSymbolFilesRequest struct {
 	//
 	// 20
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The filter for the platform type. Valid values: web, miniapp, minigame, uniapp, android, ios, harmonyos, windows, macos, and linux.
+	// The platform type filter. Valid values: web, miniapp, minigame, uniapp, android, ios, harmonyos, windows, macos, and linux.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type GetRumSymbolFilesRequest struct {
 	//
 	// a1b2c3d4e5@f67890
 	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	// The filter for the application version number.
+	// The application version filter.
 	//
 	// example:
 	//

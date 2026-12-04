@@ -30,7 +30,7 @@ type GetRumSymbolFileParamsRequest struct {
 	//
 	// 123e4567-e89b-12d3-a456-426614174000
 	DebugId *string `json:"debugId,omitempty" xml:"debugId,omitempty"`
-	// The type of the file to upload. Valid values: sourcemap (.map), dsym (.dSYM.zip), proguard (.txt), native-symbol (.so), name-cache (.json/.txt), pdb (.pdb), sym (.sym), and symbol-zip (.zip). This parameter is used to apply for upload signature parameters. The value dimension differs from the artifactType filter parameter in the GetRumSymbolFiles query operation. Specifically, dsym (.dSYM.zip) is classified as artifactType=dsym during queries. symbol-zip (.zip) files are directly uploaded and archived with their original file names, and the current query operation does not support filtering by zip for artifactType.
+	// The type of the file to upload. Valid values: sourcemap (.map), dsym (.dSYM.zip), proguard (.txt), native-symbol (.so), name-cache (.json/.txt), pdb (.pdb), sym (.sym), and symbol-zip (.zip). This parameter is used to apply for upload signature parameters. It differs from the artifactType filter parameter in the GetRumSymbolFiles query operation in terms of value dimensions. Specifically, dsym (.dSYM.zip) is classified as artifactType=dsym during queries. symbol-zip (.zip) is directly uploaded and archived using the original file name, and the current query operation does not support filtering by zip for artifactType.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type GetRumSymbolFileParamsRequest struct {
 	//
 	// proguard
 	FileKind *string `json:"fileKind,omitempty" xml:"fileKind,omitempty"`
-	// The name of the symbol file to upload. The file extension must match the fileKind.
+	// The name of the symbol file to be uploaded. The file name extension must match the fileKind value.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type GetRumSymbolFileParamsRequest struct {
 	//
 	// a1b2c3d4e5@f67890
 	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	// The version number of the application.
+	// The version of the application.
 	//
 	// This parameter is required.
 	//

@@ -62,7 +62,7 @@ func (s *GetPrometheusViewResponseBody) Validate() error {
 }
 
 type GetPrometheusViewResponseBodyPrometheusView struct {
-	// The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+	// The password-free read policy, which supports CIDR blocks and VPC IDs.
 	//
 	// example:
 	//
@@ -86,31 +86,31 @@ type GetPrometheusViewResponseBodyPrometheusView struct {
 	//
 	// }
 	AuthFreeReadPolicy *string `json:"authFreeReadPolicy,omitempty" xml:"authFreeReadPolicy,omitempty"`
-	// The authentication token string.
+	// The auth token string.
 	//
 	// example:
 	//
 	// eJxxxxxx
 	AuthToken *string `json:"authToken,omitempty" xml:"authToken,omitempty"`
-	// The time when the instance was created. The time is in UTC+0 and in the yyyy-MM-ddTHH:mmZ format.
+	// The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2025-08-10T02:07:53Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Indicates whether authentication-free read is enabled.
+	// Specifies whether password-free read is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableAuthFreeRead *bool `json:"enableAuthFreeRead,omitempty" xml:"enableAuthFreeRead,omitempty"`
-	// Indicates whether the authentication token is enabled.
+	// Specifies whether the auth token is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableAuthToken *bool `json:"enableAuthToken,omitempty" xml:"enableAuthToken,omitempty"`
-	// The dashboard URL.
+	// The URL of the observability dashboard.
 	//
 	// example:
 	//
@@ -122,7 +122,9 @@ type GetPrometheusViewResponseBodyPrometheusView struct {
 	//
 	// g-xxx
 	GrafanaInstanceId *string `json:"grafanaInstanceId,omitempty" xml:"grafanaInstanceId,omitempty"`
-	// The name of the associated managed Grafana instance.
+	// Deprecated
+	//
+	// The name of the associated Managed Service for Grafana instance.
 	//
 	// example:
 	//
@@ -146,13 +148,13 @@ type GetPrometheusViewResponseBodyPrometheusView struct {
 	//
 	// http://xxxxxxxx
 	HttpApiIntraUrl *string `json:"httpApiIntraUrl,omitempty" xml:"httpApiIntraUrl,omitempty"`
-	// The instance type. The value is fixed as prom-view.
+	// The instance type. Fixed value: prom-view.
 	//
 	// example:
 	//
 	// prom-view
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
-	// The billing type. The value is currently fixed as FREE.
+	// The billing method. Fixed value: FREE.
 	//
 	// example:
 	//
@@ -184,19 +186,19 @@ type GetPrometheusViewResponseBodyPrometheusView struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The public URL for remote read.
+	// The public URL for Remote Read.
 	//
 	// example:
 	//
 	// http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read
 	RemoteReadInterUrl *string `json:"remoteReadInterUrl,omitempty" xml:"remoteReadInterUrl,omitempty"`
-	// The internal endpoint for remote read.
+	// The internal URL for Remote Read.
 	//
 	// example:
 	//
 	// http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-internal.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read
 	RemoteReadInternalUrl *string `json:"remoteReadInternalUrl,omitempty" xml:"remoteReadInternalUrl,omitempty"`
-	// The internal URL for remote read.
+	// The internal URL for Remote Read.
 	//
 	// example:
 	//
@@ -208,13 +210,13 @@ type GetPrometheusViewResponseBodyPrometheusView struct {
 	//
 	// rg-acfm3gn5i6bigbi
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The resource type. The value is fixed as PrometheusView.
+	// The resource type. Fixed value: PrometheusView.
 	//
 	// example:
 	//
 	// RegistryModule
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The status of the backend data storage.
+	// The backend data storage status.
 	//
 	// example:
 	//
@@ -596,7 +598,7 @@ func (s *GetPrometheusViewResponseBodyPrometheusViewPrometheusInstances) Validat
 }
 
 type GetPrometheusViewResponseBodyPrometheusViewTags struct {
-	// The integration key of PagerDuty.
+	// The integration key for PagerDuty.
 	//
 	// example:
 	//

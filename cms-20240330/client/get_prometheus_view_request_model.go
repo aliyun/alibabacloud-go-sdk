@@ -16,7 +16,7 @@ type iGetPrometheusViewRequest interface {
 }
 
 type GetPrometheusViewRequest struct {
-	// The language. Default value: zh. Valid values: zh and en.
+	// The language environment. Default value: zh. Valid values: zh, en.
 	//
 	// example:
 	//

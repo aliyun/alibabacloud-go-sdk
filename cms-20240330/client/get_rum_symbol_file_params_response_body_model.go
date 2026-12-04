@@ -18,7 +18,7 @@ type iGetRumSymbolFileParamsResponseBody interface {
 }
 
 type GetRumSymbolFileParamsResponseBody struct {
-	// The collection of signature parameters required for form upload, including key, policy, x-oss-signature-version, x-oss-credential, x-oss-date, and x-oss-signature. The signatures in the examples are for illustration purposes only and cannot be used for actual uploads. Use the complete parameters returned by the API operation.
+	// The collection of signature parameters required for form upload, including key, policy, x-oss-signature-version, x-oss-credential, x-oss-date, and x-oss-signature. The signatures in the examples are for illustration purposes only and cannot be used for actual uploads. Use the complete parameters returned by the operation.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetRumSymbolFileParamsResponseBody struct {
 	//
 	// request-1
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The form upload URL for directly uploading symbol files to OSS.
+	// The form upload URL for directly uploading the symbol file to OSS.
 	//
 	// example:
 	//

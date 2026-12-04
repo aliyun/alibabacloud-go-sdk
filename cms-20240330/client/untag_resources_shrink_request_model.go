@@ -20,13 +20,11 @@ type iUntagResourcesShrinkRequest interface {
 }
 
 type UntagResourcesShrinkRequest struct {
-	// Specifies whether to unbind all tags from the specified resource. Valid values:
+	// Specifies whether to remove all tags from the specified resource. Valid values:
 	//
-	// - true: Unbinds all tags.
+	// - false: No. This is the default value.
 	//
-	// - false: Does not unbind all tags.
-	//
-	// Default value: false.
+	// - true: Yes.
 	//
 	// example:
 	//
@@ -44,7 +42,9 @@ type UntagResourcesShrinkRequest struct {
 	//
 	// Service
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The tag keys. You can unbind up to 20 tag keys.
+	// The tag keys.
+	//
+	// You can remove up to 20 tag keys.
 	TagKeyShrink *string `json:"tagKey,omitempty" xml:"tagKey,omitempty"`
 }
 

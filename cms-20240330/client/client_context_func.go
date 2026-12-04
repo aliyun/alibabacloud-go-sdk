@@ -3201,6 +3201,51 @@ func (client *Client) DeleteDeliveryTaskWithContext(ctx context.Context, taskId 
 
 // Summary:
 //
+// Deletes an architecture document from the entity portrait.
+//
+// Description:
+//
+// Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+//
+// @param request - DeleteEntityPortraitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteEntityPortraitResponse
+func (client *Client) DeleteEntityPortraitWithContext(ctx context.Context, workspace *string, entityType *string, entityId *string, dimension *string, docSlug *string, request *DeleteEntityPortraitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteEntityPortraitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteEntityPortrait"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/entities/" + dara.PercentEncode(dara.StringValue(entityType)) + "/" + dara.PercentEncode(dara.StringValue(entityId)) + "/portrait/" + dara.PercentEncode(dara.StringValue(dimension)) + "/" + dara.PercentEncode(dara.StringValue(docSlug))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteEntityPortraitResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes an EntityStore.
 //
 // @param request - DeleteEntityStoreRequest
@@ -3765,7 +3810,7 @@ func (client *Client) DeletePrometheusVirtualInstanceWithContext(ctx context.Con
 
 // Summary:
 //
-// Deletes RUM symbol files.
+// Deletes the RUM symbol files.
 //
 // @param request - DeleteRumSymbolFilesRequest
 //
@@ -5485,6 +5530,165 @@ func (client *Client) GetDeliveryTaskWithContext(ctx context.Context, taskId *st
 
 // Summary:
 //
+// Retrieves the profile of an entity.
+//
+// Description:
+//
+// Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+//
+// @param request - GetEntityPortraitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetEntityPortraitResponse
+func (client *Client) GetEntityPortraitWithContext(ctx context.Context, workspace *string, entityType *string, entityId *string, request *GetEntityPortraitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetEntityPortraitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Dims) {
+		query["dims"] = request.Dims
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetEntityPortrait"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/entities/" + dara.PercentEncode(dara.StringValue(entityType)) + "/" + dara.PercentEncode(dara.StringValue(entityId)) + "/portrait"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetEntityPortraitResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the fact graph of an entity profile.
+//
+// Description:
+//
+// Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+//
+// @param request - GetEntityPortraitGraphRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetEntityPortraitGraphResponse
+func (client *Client) GetEntityPortraitGraphWithContext(ctx context.Context, workspace *string, entityType *string, entityId *string, request *GetEntityPortraitGraphRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetEntityPortraitGraphResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Dimension) {
+		query["dimension"] = request.Dimension
+	}
+
+	if !dara.IsNil(request.FactType) {
+		query["factType"] = request.FactType
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.Q) {
+		query["q"] = request.Q
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetEntityPortraitGraph"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/entities/" + dara.PercentEncode(dara.StringValue(entityType)) + "/" + dara.PercentEncode(dara.StringValue(entityId)) + "/portrait/graph"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetEntityPortraitGraphResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the status of an entity portrait.
+//
+// Description:
+//
+// Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+//
+// @param request - GetEntityPortraitStatusRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetEntityPortraitStatusResponse
+func (client *Client) GetEntityPortraitStatusWithContext(ctx context.Context, workspace *string, entityType *string, entityId *string, request *GetEntityPortraitStatusRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetEntityPortraitStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetEntityPortraitStatus"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/entities/" + dara.PercentEncode(dara.StringValue(entityType)) + "/" + dara.PercentEncode(dara.StringValue(entityId)) + "/portrait/status"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetEntityPortraitStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the storage information of an EntityStore.
 //
 // @param request - GetEntityStoreRequest
@@ -6304,7 +6508,7 @@ func (client *Client) GetRumSymbolFileParamsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the symbol files uploaded by RUM users and supports filtering by platform, file type, version, and keywords.
+// Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.
 //
 // @param request - GetRumSymbolFilesRequest
 //
@@ -6379,7 +6583,7 @@ func (client *Client) GetRumSymbolFilesWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Retrieves the symbolicated stack for RUM.
+// Retrieves the symbolicated stack trace for Real User Monitoring (RUM).
 //
 // @param request - GetRumSymbolicStackRequest
 //
@@ -10143,7 +10347,7 @@ func (client *Client) PutWorkspaceWithContext(ctx context.Context, workspaceName
 //
 // Description:
 //
-// This topic provides an example of querying the alert template list. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
+// This topic provides an example of querying the list of alert templates. The response shows that the list contains two alert templates: `ECS_Template1` and `ECS_Template2`.
 //
 // @param tmpReq - QueryAlertRulesRequest
 //
@@ -10204,6 +10408,140 @@ func (client *Client) QueryAlertRulesWithContext(ctx context.Context, tmpReq *Qu
 		BodyType:    dara.String("json"),
 	}
 	_result = &QueryAlertRulesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries evidence for an entity profile.
+//
+// Description:
+//
+// Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+//
+// @param request - QueryEntityPortraitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryEntityPortraitResponse
+func (client *Client) QueryEntityPortraitWithContext(ctx context.Context, workspace *string, entityType *string, entityId *string, request *QueryEntityPortraitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *QueryEntityPortraitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Dimension) {
+		body["dimension"] = request.Dimension
+	}
+
+	if !dara.IsNil(request.LookbackDays) {
+		body["lookbackDays"] = request.LookbackDays
+	}
+
+	if !dara.IsNil(request.NeedRawEvidence) {
+		body["needRawEvidence"] = request.NeedRawEvidence
+	}
+
+	if !dara.IsNil(request.StrictTimeFilter) {
+		body["strictTimeFilter"] = request.StrictTimeFilter
+	}
+
+	if !dara.IsNil(request.Symptom) {
+		body["symptom"] = request.Symptom
+	}
+
+	if !dara.IsNil(request.TokenBudget) {
+		body["tokenBudget"] = request.TokenBudget
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryEntityPortrait"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/entities/" + dara.PercentEncode(dara.StringValue(entityType)) + "/" + dara.PercentEncode(dara.StringValue(entityId)) + "/portrait/query"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryEntityPortraitResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs inference based on an entity profile.
+//
+// Description:
+//
+// Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+//
+// @param request - ReflectEntityPortraitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ReflectEntityPortraitResponse
+func (client *Client) ReflectEntityPortraitWithContext(ctx context.Context, workspace *string, entityType *string, entityId *string, request *ReflectEntityPortraitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ReflectEntityPortraitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Dimension) {
+		body["dimension"] = request.Dimension
+	}
+
+	if !dara.IsNil(request.MaxTokens) {
+		body["maxTokens"] = request.MaxTokens
+	}
+
+	if !dara.IsNil(request.Question) {
+		body["question"] = request.Question
+	}
+
+	if !dara.IsNil(request.ResponseSchema) {
+		body["responseSchema"] = request.ResponseSchema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ReflectEntityPortrait"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/entities/" + dara.PercentEncode(dara.StringValue(entityType)) + "/" + dara.PercentEncode(dara.StringValue(entityId)) + "/portrait/reflect"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ReflectEntityPortraitResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -10476,7 +10814,7 @@ func (client *Client) TagResourcesWithContext(ctx context.Context, request *TagR
 
 // Summary:
 //
-// Unbinds tags from resources.
+// Removes tags.
 //
 // @param tmpReq - UntagResourcesRequest
 //
@@ -12578,6 +12916,85 @@ func (client *Client) ViewOncallScheduleWithContext(ctx context.Context, oncallS
 		BodyType:    dara.String("json"),
 	}
 	_result = &ViewOncallScheduleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Writes entity profile materials.
+//
+// Description:
+//
+// Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+//
+// @param request - WriteEntityPortraitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return WriteEntityPortraitResponse
+func (client *Client) WriteEntityPortraitWithContext(ctx context.Context, workspace *string, entityType *string, entityId *string, request *WriteEntityPortraitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *WriteEntityPortraitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Content) {
+		body["content"] = request.Content
+	}
+
+	if !dara.IsNil(request.Dimension) {
+		body["dimension"] = request.Dimension
+	}
+
+	if !dara.IsNil(request.DocSlug) {
+		body["docSlug"] = request.DocSlug
+	}
+
+	if !dara.IsNil(request.Kind) {
+		body["kind"] = request.Kind
+	}
+
+	if !dara.IsNil(request.OccurredAt) {
+		body["occurredAt"] = request.OccurredAt
+	}
+
+	if !dara.IsNil(request.Source) {
+		body["source"] = request.Source
+	}
+
+	if !dara.IsNil(request.SyncIngest) {
+		body["syncIngest"] = request.SyncIngest
+	}
+
+	if !dara.IsNil(request.Title) {
+		body["title"] = request.Title
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("WriteEntityPortrait"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/entities/" + dara.PercentEncode(dara.StringValue(entityType)) + "/" + dara.PercentEncode(dara.StringValue(entityId)) + "/portrait"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &WriteEntityPortraitResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

@@ -28,7 +28,7 @@ type ListTagResourcesShrinkRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token that is used to start the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListTagResourcesShrinkRequest struct {
 	//
 	// Service
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The tags. The filter conditions for the query.
+	// The tags used as filter conditions for the query.
 	//
 	// You can specify up to 20 tags.
 	TagShrink *string `json:"tag,omitempty" xml:"tag,omitempty"`

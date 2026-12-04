@@ -30,7 +30,7 @@ type GetRumSymbolFilesResponseBody struct {
 	//
 	// false
 	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
-	// The pagination token for the next page. The example is for illustration purposes only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.
+	// The pagination token for the next page. The example value is for illustration only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.
 	//
 	// example:
 	//
@@ -141,7 +141,7 @@ type GetRumSymbolFilesResponseBodyFiles struct {
 	//
 	// ["new-app"]
 	MatchedKeywords []*string `json:"matchedKeywords,omitempty" xml:"matchedKeywords,omitempty" type:"Repeated"`
-	// The platform type to which the file belongs.
+	// The platform type to which the symbol file belongs.
 	//
 	// example:
 	//
@@ -153,13 +153,13 @@ type GetRumSymbolFilesResponseBodyFiles struct {
 	//
 	// 512
 	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
-	// The source of the symbol file. This query API returns only symbol files uploaded by users, which is fixed to user. The value system is reserved for internal system symbols of the platform.
+	// The source of the symbol file. The current query API returns only symbol files uploaded by users, which is fixed to user. The value system is reserved for platform internal system symbol sources.
 	//
 	// example:
 	//
 	// user
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The timestamp of the last time the file was updated, in milliseconds.
+	// The timestamp when the file was last updated, in milliseconds.
 	//
 	// example:
 	//

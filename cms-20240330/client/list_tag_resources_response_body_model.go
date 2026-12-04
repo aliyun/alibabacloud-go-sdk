@@ -26,7 +26,7 @@ type ListTagResourcesResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token that is used to start the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//

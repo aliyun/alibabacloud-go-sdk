@@ -18,7 +18,7 @@ type iGetPrometheusInstanceResponseBody interface {
 type GetPrometheusInstanceResponseBody struct {
 	// The Prometheus instance details.
 	PrometheusInstance *GetPrometheusInstanceResponseBodyPrometheusInstance `json:"prometheusInstance,omitempty" xml:"prometheusInstance,omitempty" type:"Struct"`
-	// The unique request ID.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,15 +62,13 @@ func (s *GetPrometheusInstanceResponseBody) Validate() error {
 }
 
 type GetPrometheusInstanceResponseBodyPrometheusInstance struct {
-	// The access type. Valid values:
-	//
-	// readWrite, readOnly, httpReadOnly
+	// The access type. Valid values: readWrite, readOnly, and httpReadOnly.
 	//
 	// example:
 	//
 	// readOnly
 	AccessType *string `json:"accessType,omitempty" xml:"accessType,omitempty"`
-	// The number of days to automatically archive and retain data after the storage expires. A value of 0 indicates that data is not archived, and a value of 3650 indicates permanent retention.
+	// The number of days to automatically archive data after the storage period expires. A value of 0 indicates that data is not archived. A value of 3650 indicates that data is permanently archived.
 	//
 	// example:
 	//
@@ -124,13 +122,13 @@ type GetPrometheusInstanceResponseBodyPrometheusInstance struct {
 	//
 	// }
 	AuthFreeWritePolicy *string `json:"authFreeWritePolicy,omitempty" xml:"authFreeWritePolicy,omitempty"`
-	// The authentication token string.
+	// The authentication token.
 	//
 	// example:
 	//
 	// eJwixxxxx
 	AuthToken *string `json:"authToken,omitempty" xml:"authToken,omitempty"`
-	// The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+	// The time when the instance was created. The time is displayed in UTC+0 format: yyyy-MM-ddTHH:mmZ.
 	//
 	// example:
 	//
@@ -160,23 +158,25 @@ type GetPrometheusInstanceResponseBodyPrometheusInstance struct {
 	//
 	// {"key":"value"}
 	ExtraInfo map[string]*string `json:"extraInfo,omitempty" xml:"extraInfo,omitempty"`
-	// The URL of the visualization dashboard directory.
+	// The URL of the dashboard directory.
 	//
 	// example:
 	//
 	// https://gnew.console.aliyun.com/dashboards/f/c49a80d2a551d4a20a8c4b996b0be4e52/xxxxxxx
 	FolderUrl *string `json:"folderUrl,omitempty" xml:"folderUrl,omitempty"`
-	// The instance ID of the attached managed Grafana instance.
+	// The instance ID of the attached Managed Service for Grafana instance.
 	//
 	// example:
 	//
 	// SHARED
 	GrafanaInstanceId *string `json:"grafanaInstanceId,omitempty" xml:"grafanaInstanceId,omitempty"`
-	// The name of the bound managed Grafana instance.
+	// Deprecated
+	//
+	// The name of the bound Managed Service for Grafana instance.
 	//
 	// example:
 	//
-	// Shared Edition
+	// Shared edition
 	GrafanaInstanceName *string `json:"grafanaInstanceName,omitempty" xml:"grafanaInstanceName,omitempty"`
 	// The public HTTP endpoint.
 	//
@@ -204,9 +204,9 @@ type GetPrometheusInstanceResponseBodyPrometheusInstance struct {
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
 	// The billing method. Valid values:
 	//
-	// POSTPAY: Pay-as-you-go based on the number of reported metrics.
+	// - POSTPAY: pay-as-you-go based on the number of reported metrics.
 	//
-	// POSTPAY_GB: Pay-as-you-go based on the volume of written metrics.
+	// - POSTPAY_GB: pay-as-you-go based on the volume of written metrics.
 	//
 	// example:
 	//
@@ -260,37 +260,37 @@ type GetPrometheusInstanceResponseBodyPrometheusInstance struct {
 	//
 	// cn-heyuan
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The public read endpoint.
+	// The public remote read endpoint.
 	//
 	// example:
 	//
 	// http://workspace-default-cms-xxxxxxx
 	RemoteReadInterUrl *string `json:"remoteReadInterUrl,omitempty" xml:"remoteReadInterUrl,omitempty"`
-	// The internal RemoteRead endpoint.
+	// The internal remote read endpoint.
 	//
 	// example:
 	//
 	// https://workspace-default-cms-1xxxxxxxxxx
 	RemoteReadInternalUrl *string `json:"remoteReadInternalUrl,omitempty" xml:"remoteReadInternalUrl,omitempty"`
-	// The private read endpoint.
+	// The private remote read endpoint.
 	//
 	// example:
 	//
 	// https://workspace-default-cms-1xxxxxxxxxx
 	RemoteReadIntraUrl *string `json:"remoteReadIntraUrl,omitempty" xml:"remoteReadIntraUrl,omitempty"`
-	// The public write endpoint.
+	// The public remote write endpoint.
 	//
 	// example:
 	//
 	// https://workspace-default-cms-xxxxxxxxxx
 	RemoteWriteInterUrl *string `json:"remoteWriteInterUrl,omitempty" xml:"remoteWriteInterUrl,omitempty"`
-	// The internal RemoteWrite endpoint.
+	// The internal remote write endpoint.
 	//
 	// example:
 	//
 	// https://workspace-default-cms-xxxxxxxxxx
 	RemoteWriteInternalUrl *string `json:"remoteWriteInternalUrl,omitempty" xml:"remoteWriteInternalUrl,omitempty"`
-	// The private write endpoint.
+	// The private remote write endpoint.
 	//
 	// example:
 	//
@@ -302,7 +302,7 @@ type GetPrometheusInstanceResponseBodyPrometheusInstance struct {
 	//
 	// rg-acfm3gn5i6bigbi
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The resource type. Fixed value: PrometheusInstance.
+	// The resource type. The value is fixed as PrometheusInstance.
 	//
 	// example:
 	//

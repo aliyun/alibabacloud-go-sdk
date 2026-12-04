@@ -30,37 +30,37 @@ type iGetRumSymbolicStackResponseBody interface {
 }
 
 type GetRumSymbolicStackResponseBody struct {
-	// The column number restored by the JS SourceMap.
+	// The column number restored by the JavaScript SourceMap.
 	//
 	// example:
 	//
 	// 10
 	Column *int64 `json:"column,omitempty" xml:"column,omitempty"`
-	// The line number restored by the JS SourceMap.
+	// The line number restored by the JavaScript SourceMap.
 	//
 	// example:
 	//
 	// 42
 	Line *int64 `json:"line,omitempty" xml:"line,omitempty"`
-	// The list of symbolicated stack lines.
+	// The list of stack trace lines after symbolication.
 	//
 	// example:
 	//
 	// ["\\tat com.example.UserService.getUser(UserService.java:25)"]
 	Lines []*string `json:"lines,omitempty" xml:"lines,omitempty" type:"Repeated"`
-	// The symbol name restored by the JS SourceMap.
+	// The symbol name restored by the JavaScript SourceMap.
 	//
 	// example:
 	//
 	// handleClick
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// request-1
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The source file path restored by the JS SourceMap.
+	// The source file path restored by the JavaScript SourceMap.
 	//
 	// example:
 	//

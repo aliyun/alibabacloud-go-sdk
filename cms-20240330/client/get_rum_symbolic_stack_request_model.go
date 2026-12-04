@@ -28,13 +28,13 @@ type iGetRumSymbolicStackRequest interface {
 }
 
 type GetRumSymbolicStackRequest struct {
-	// The symbol file matching information, which varies based on stackType. For js, jvm, and android-native, it is a JSON string (js and jvm must contain both version and fileName, and optionally uuid/debugId; android-native supports a single module, a modules array, and il2cppMapping). For cocoa, it is a non-JSON format (module:objectKey;...) for historical compatibility only, and it is recommended to pass it through images in the new version. If matching information is missing, the symbol is not found, or parsing fails for js, an empty result is returned. If fileInfo is missing or the symbol is not found for jvm, an empty result is returned, and it falls back to the original stack only when downstream symbolication fails.
+	// The matching information of the symbol file, which varies based on stackType. For js, jvm, and android-native, it is a JSON string (js and jvm must contain both version and fileName, and optionally uuid or debugId; android-native supports a single module, a modules array, and il2cppMapping). For cocoa, it is a non-JSON format (module:objectKey;...) for historical compatibility only, and it is recommended to pass this information through images in the new version. If matching information is missing, the symbol is not found, or parsing fails for js, an empty result is returned. If fileInfo is missing or the symbol is not found for jvm, an empty result is returned, and it falls back to the original stack trace only when downstream symbolication fails.
 	//
 	// example:
 	//
 	// {"version":"1.0.0","fileName":"mapping.txt"}
 	FileInfo *string `json:"fileInfo,omitempty" xml:"fileInfo,omitempty"`
-	// The binary image information associated with Native/Cocoa crashes. The format varies based on stackType (only electron-native uses a JSON array). For cocoa, it is a line-by-line string (each line is module:arch;uuid;loadAddress). For electron-native, it is a JSON array string (elements contain name, debug_id/debugId, or code_id/codeId, and optionally load_address/loadAddress and arch). For windows-native, it is a semicolon-separated string of debugId and debugFile (.pdb file name). For macos-native, it is a semicolon-separated string of uuid and name. If matching information is missing, the symbol file is not found, or symbolication fails, Native/Cocoa types fall back to returning the original stack lines. The following example applies only to scenarios where stackType is electron-native and cannot be directly combined with stackType=jvm in a request.
+	// The binary image information associated with Native or Cocoa crashes. The format varies based on stackType (only electron-native uses a JSON array). For cocoa, it is a line-by-line string (each line is module:arch;uuid;loadAddress). For electron-native, it is a JSON array string (elements contain name, debug_id/debugId, or code_id/codeId, and optionally load_address/loadAddress and arch). For windows-native, it is a semicolon-separated string of debugId and debugFile (the .pdb file name). For macos-native, it is a semicolon-separated string of uuid and name. If matching information is missing, the symbol file is not found, or symbolication fails, Native and Cocoa types fall back to returning the original stack trace lines. The following example applies only to scenarios where stackType is electron-native and cannot be directly combined with stackType=jvm in a request.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type GetRumSymbolicStackRequest struct {
 	//
 	// a1b2c3d4e5@f67890
 	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	// The original exception stack content to be symbolicated. This parameter is required and cannot be an empty string. If stackType is js, the format is "line,column,rows". For other types, pass the original stack text of the corresponding platform.
+	// The content of the original exception stack trace to be symbolicated. This parameter is required and cannot be an empty string. If stackType is set to js, the format is "line,column,rows". For other types, pass the original stack trace text of the corresponding platform.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type GetRumSymbolicStackRequest struct {
 	//
 	// 	at com.example.Main.main(Main.java:10)
 	Stack *string `json:"stack,omitempty" xml:"stack,omitempty"`
-	// The stack type. This parameter is required and cannot be an empty string. Valid values: js, jvm, android-native, cocoa, electron-native, windows-native, and macos-native.
+	// The type of the stack trace. This parameter is required and cannot be an empty string. Valid values: js, jvm, android-native, cocoa, electron-native, windows-native, and macos-native.
 	//
 	// This parameter is required.
 	//
