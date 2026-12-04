@@ -50,7 +50,7 @@ type PreviewDataPipelineRequest struct {
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
 	// The named outputs.
 	Outputs []*PreviewDataPipelineRequestOutputs `json:"outputs,omitempty" xml:"outputs,omitempty" type:"Repeated"`
-	// The pipeline name.
+	// The name of the pipeline.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type PreviewDataPipelineRequest struct {
 	Sinks []*PreviewDataPipelineRequestSinks `json:"sinks,omitempty" xml:"sinks,omitempty" type:"Repeated"`
 	// The data source.
 	Source *PreviewDataPipelineRequestSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
-	// The end time for the preview, specified as a UNIX timestamp in seconds.
+	// The end time of the preview. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -246,15 +246,15 @@ func (s *PreviewDataPipelineRequestOutputs) Validate() error {
 }
 
 type PreviewDataPipelineRequestOutputsProcessors struct {
-	// The processor configuration.
+	// The configuration of the processor.
 	Config *PreviewDataPipelineRequestOutputsProcessorsConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The processor name.
+	// The name of the processor.
 	//
 	// example:
 	//
 	// drop-health-check
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The processor type.
+	// The type of the processor.
 	//
 	// example:
 	//
@@ -686,7 +686,7 @@ func (s *PreviewDataPipelineRequestOutputsProcessorsConfigRules) Validate() erro
 type PreviewDataPipelineRequestOutputsProcessorsConfigScope struct {
 	// The additional field conditions.
 	Conditions []*PreviewDataPipelineRequestOutputsProcessorsConfigScopeConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The metric name scope.
+	// The scope of the metric name.
 	MetricName *PreviewDataPipelineRequestOutputsProcessorsConfigScopeMetricName `json:"metricName,omitempty" xml:"metricName,omitempty" type:"Struct"`
 	// The service name scope.
 	ServiceName *PreviewDataPipelineRequestOutputsProcessorsConfigScopeServiceName `json:"serviceName,omitempty" xml:"serviceName,omitempty" type:"Struct"`
@@ -820,7 +820,7 @@ type PreviewDataPipelineRequestOutputsProcessorsConfigScopeConditionsField struc
 	//
 	// field
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The name of the field or dimension.
+	// The field or dimension name.
 	//
 	// example:
 	//
@@ -885,7 +885,7 @@ type PreviewDataPipelineRequestOutputsProcessorsConfigScopeMetricName struct {
 	//
 	// EXACT
 	MatchType *string `json:"matchType,omitempty" xml:"matchType,omitempty"`
-	// The metric names.
+	// The metric name.
 	//
 	// example:
 	//
@@ -965,7 +965,7 @@ func (s *PreviewDataPipelineRequestOutputsProcessorsConfigScopeServiceName) Vali
 }
 
 type PreviewDataPipelineRequestOutputsProcessorsConfigSelector struct {
-	// The service name list.
+	// The list of service names.
 	//
 	// example:
 	//
@@ -995,6 +995,24 @@ func (s *PreviewDataPipelineRequestOutputsProcessorsConfigSelector) Validate() e
 }
 
 type PreviewDataPipelineRequestOutputsProcessorsConfigTarget struct {
+	// The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	//
+	// example:
+	//
+	// target-license-key
+	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
+	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	//
+	// example:
+	//
+	// 1234567890123456
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 	// The target workspace.
 	//
 	// example:
@@ -1011,8 +1029,35 @@ func (s PreviewDataPipelineRequestOutputsProcessorsConfigTarget) GoString() stri
 	return s.String()
 }
 
+func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) GetLicenseKey() *string {
+	return s.LicenseKey
+}
+
+func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) GetUserId() *string {
+	return s.UserId
+}
+
 func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) GetWorkspace() *string {
 	return s.Workspace
+}
+
+func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) SetLicenseKey(v string) *PreviewDataPipelineRequestOutputsProcessorsConfigTarget {
+	s.LicenseKey = &v
+	return s
+}
+
+func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) SetRegionId(v string) *PreviewDataPipelineRequestOutputsProcessorsConfigTarget {
+	s.RegionId = &v
+	return s
+}
+
+func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) SetUserId(v string) *PreviewDataPipelineRequestOutputsProcessorsConfigTarget {
+	s.UserId = &v
+	return s
 }
 
 func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) SetWorkspace(v string) *PreviewDataPipelineRequestOutputsProcessorsConfigTarget {
@@ -1025,15 +1070,15 @@ func (s *PreviewDataPipelineRequestOutputsProcessorsConfigTarget) Validate() err
 }
 
 type PreviewDataPipelineRequestProcessors struct {
-	// The processor configuration.
+	// The configuration of the processor.
 	Config *PreviewDataPipelineRequestProcessorsConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The processor name.
+	// The name of the processor.
 	//
 	// example:
 	//
 	// drop-health-check
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The processor type.
+	// The type of the processor.
 	//
 	// example:
 	//
@@ -1465,7 +1510,7 @@ func (s *PreviewDataPipelineRequestProcessorsConfigRules) Validate() error {
 type PreviewDataPipelineRequestProcessorsConfigScope struct {
 	// The additional field conditions.
 	Conditions []*PreviewDataPipelineRequestProcessorsConfigScopeConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The metric name scope.
+	// The scope of the metric name.
 	MetricName *PreviewDataPipelineRequestProcessorsConfigScopeMetricName `json:"metricName,omitempty" xml:"metricName,omitempty" type:"Struct"`
 	// The service name scope.
 	ServiceName *PreviewDataPipelineRequestProcessorsConfigScopeServiceName `json:"serviceName,omitempty" xml:"serviceName,omitempty" type:"Struct"`
@@ -1599,7 +1644,7 @@ type PreviewDataPipelineRequestProcessorsConfigScopeConditionsField struct {
 	//
 	// field
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The name of the field or dimension.
+	// The field or dimension name.
 	//
 	// example:
 	//
@@ -1664,7 +1709,7 @@ type PreviewDataPipelineRequestProcessorsConfigScopeMetricName struct {
 	//
 	// EXACT
 	MatchType *string `json:"matchType,omitempty" xml:"matchType,omitempty"`
-	// The metric names.
+	// The metric name.
 	//
 	// example:
 	//
@@ -1744,7 +1789,7 @@ func (s *PreviewDataPipelineRequestProcessorsConfigScopeServiceName) Validate() 
 }
 
 type PreviewDataPipelineRequestProcessorsConfigSelector struct {
-	// The service name list.
+	// The list of service names.
 	//
 	// example:
 	//
@@ -1774,6 +1819,24 @@ func (s *PreviewDataPipelineRequestProcessorsConfigSelector) Validate() error {
 }
 
 type PreviewDataPipelineRequestProcessorsConfigTarget struct {
+	// The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	//
+	// example:
+	//
+	// target-license-key
+	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
+	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	//
+	// example:
+	//
+	// 1234567890123456
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 	// The target workspace.
 	//
 	// example:
@@ -1790,8 +1853,35 @@ func (s PreviewDataPipelineRequestProcessorsConfigTarget) GoString() string {
 	return s.String()
 }
 
+func (s *PreviewDataPipelineRequestProcessorsConfigTarget) GetLicenseKey() *string {
+	return s.LicenseKey
+}
+
+func (s *PreviewDataPipelineRequestProcessorsConfigTarget) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *PreviewDataPipelineRequestProcessorsConfigTarget) GetUserId() *string {
+	return s.UserId
+}
+
 func (s *PreviewDataPipelineRequestProcessorsConfigTarget) GetWorkspace() *string {
 	return s.Workspace
+}
+
+func (s *PreviewDataPipelineRequestProcessorsConfigTarget) SetLicenseKey(v string) *PreviewDataPipelineRequestProcessorsConfigTarget {
+	s.LicenseKey = &v
+	return s
+}
+
+func (s *PreviewDataPipelineRequestProcessorsConfigTarget) SetRegionId(v string) *PreviewDataPipelineRequestProcessorsConfigTarget {
+	s.RegionId = &v
+	return s
+}
+
+func (s *PreviewDataPipelineRequestProcessorsConfigTarget) SetUserId(v string) *PreviewDataPipelineRequestProcessorsConfigTarget {
+	s.UserId = &v
+	return s
 }
 
 func (s *PreviewDataPipelineRequestProcessorsConfigTarget) SetWorkspace(v string) *PreviewDataPipelineRequestProcessorsConfigTarget {
@@ -1804,7 +1894,7 @@ func (s *PreviewDataPipelineRequestProcessorsConfigTarget) Validate() error {
 }
 
 type PreviewDataPipelineRequestSinks struct {
-	// The dataset list.
+	// The list of datasets.
 	Datasets []*string `json:"datasets,omitempty" xml:"datasets,omitempty" type:"Repeated"`
 	// SLS Logstore
 	//
@@ -1812,7 +1902,7 @@ type PreviewDataPipelineRequestSinks struct {
 	//
 	// error-spans
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The output destination name.
+	// The name of the output destination.
 	//
 	// example:
 	//
@@ -1824,7 +1914,7 @@ type PreviewDataPipelineRequestSinks struct {
 	//
 	// customer-project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The output destination type.
+	// The type of the output destination.
 	//
 	// example:
 	//
@@ -1892,7 +1982,7 @@ func (s *PreviewDataPipelineRequestSinks) Validate() error {
 type PreviewDataPipelineRequestSource struct {
 	// The datasource config.
 	Config *PreviewDataPipelineRequestSourceConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The data source type.
+	// The type of the data source.
 	//
 	// example:
 	//
@@ -1942,7 +2032,7 @@ type PreviewDataPipelineRequestSourceConfig struct {
 	//
 	// continuous
 	RunMode *string `json:"runMode,omitempty" xml:"runMode,omitempty"`
-	// The read start position.
+	// The read start point.
 	//
 	// example:
 	//

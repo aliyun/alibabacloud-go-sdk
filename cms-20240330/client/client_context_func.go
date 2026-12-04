@@ -8072,11 +8072,11 @@ func (client *Client) ListContextStoresWithContext(ctx context.Context, workspac
 
 // Summary:
 //
-// Queries a list of data pipelines.
+// Queries the list of DataPipelines.
 //
 // Description:
 //
-// Performs a paged query of data streams in a specified workspace. Supports paging.
+// Queries data pipelines in a specified workspace by using paging.
 //
 // @param request - ListDataPipelinesRequest
 //
@@ -11673,7 +11673,7 @@ func (client *Client) UpdateContextStoreWithContext(ctx context.Context, workspa
 //
 // Description:
 //
-// Modifies the specified data pipeline by using a complete candidate configuration.
+// Updates the specified data pipeline with the full candidate configuration.
 //
 // @param request - UpdateDataPipelineRequest
 //

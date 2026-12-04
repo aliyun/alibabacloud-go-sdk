@@ -11156,11 +11156,11 @@ func (client *Client) ListContextStores(workspace *string, request *ListContextS
 
 // Summary:
 //
-// Queries a list of data pipelines.
+// Queries the list of DataPipelines.
 //
 // Description:
 //
-// Performs a paged query of data streams in a specified workspace. Supports paging.
+// Queries data pipelines in a specified workspace by using paging.
 //
 // @param request - ListDataPipelinesRequest
 //
@@ -11211,11 +11211,11 @@ func (client *Client) ListDataPipelinesWithOptions(workspace *string, request *L
 
 // Summary:
 //
-// Queries a list of data pipelines.
+// Queries the list of DataPipelines.
 //
 // Description:
 //
-// Performs a paged query of data streams in a specified workspace. Supports paging.
+// Queries data pipelines in a specified workspace by using paging.
 //
 // @param request - ListDataPipelinesRequest
 //
@@ -15862,7 +15862,7 @@ func (client *Client) UpdateContextStore(workspace *string, contextStoreName *st
 //
 // Description:
 //
-// Modifies the specified data pipeline by using a complete candidate configuration.
+// Updates the specified data pipeline with the full candidate configuration.
 //
 // @param request - UpdateDataPipelineRequest
 //
@@ -15937,7 +15937,7 @@ func (client *Client) UpdateDataPipelineWithOptions(workspace *string, pipelineN
 //
 // Description:
 //
-// Modifies the specified data pipeline by using a complete candidate configuration.
+// Updates the specified data pipeline with the full candidate configuration.
 //
 // @param request - UpdateDataPipelineRequest
 //

@@ -62,7 +62,7 @@ func (s *CreateDataPipelineResponseBody) Validate() error {
 }
 
 type CreateDataPipelineResponseBodyPipeline struct {
-	// The creation time in UTC, following the ISO 8601 format. Example: 2026-08-10T05:00:00Z.
+	// The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
 	//
 	// This parameter is required.
 	//
@@ -72,13 +72,13 @@ type CreateDataPipelineResponseBodyPipeline struct {
 	//
 	// 2026-08-10T05:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the pipeline.
+	// The pipeline description.
 	//
 	// example:
 	//
 	// Export selected trace services to the target workspace.
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The type of the pipeline.
+	// The pipeline type.
 	//
 	// This parameter is required.
 	//
@@ -90,7 +90,7 @@ type CreateDataPipelineResponseBodyPipeline struct {
 	//
 	// This parameter is required.
 	Outputs []*CreateDataPipelineResponseBodyPipelineOutputs `json:"outputs,omitempty" xml:"outputs,omitempty" type:"Repeated"`
-	// The name of the pipeline.
+	// The pipeline name.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +110,7 @@ type CreateDataPipelineResponseBodyPipeline struct {
 	//
 	// traces
 	SignalType *string `json:"signalType,omitempty" xml:"signalType,omitempty"`
-	// The output destinations.
+	// The output destination.
 	//
 	// This parameter is required.
 	Sinks []*CreateDataPipelineResponseBodyPipelineSinks `json:"sinks,omitempty" xml:"sinks,omitempty" type:"Repeated"`
@@ -132,7 +132,7 @@ type CreateDataPipelineResponseBodyPipeline struct {
 	//
 	// Pipeline is running.
 	StatusMessage *string `json:"statusMessage,omitempty" xml:"statusMessage,omitempty"`
-	// The update time in UTC, following the ISO 8601 format. Example: 2026-08-10T05:10:00Z.
+	// The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
 	//
 	// This parameter is required.
 	//
@@ -314,7 +314,7 @@ func (s *CreateDataPipelineResponseBodyPipeline) Validate() error {
 }
 
 type CreateDataPipelineResponseBodyPipelineOutputs struct {
-	// The output name.
+	// The name of the output.
 	//
 	// example:
 	//
@@ -437,7 +437,7 @@ type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfig struct {
 	Expression *string `json:"expression,omitempty" xml:"expression,omitempty"`
 	// The list of fields.
 	Fields []*string `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
-	// The extension parameters.
+	// The extended parameters.
 	//
 	// example:
 	//
@@ -705,13 +705,13 @@ func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigProjection
 }
 
 type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules struct {
-	// The length of the retained prefix.
+	// The length of the prefix to retain.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the retained suffix.
+	// The length of the suffix to retain.
 	//
 	// example:
 	//
@@ -725,7 +725,7 @@ type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules struct {
 	//
 	// #
 	MaskChar *string `json:"maskChar,omitempty" xml:"maskChar,omitempty"`
-	// The masking mode.
+	// The data masking mode.
 	//
 	// example:
 	//
@@ -804,7 +804,7 @@ func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules) Val
 type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScope struct {
 	// The additional field conditions.
 	Conditions []*CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The metric name scope.
+	// The scope of metric names.
 	MetricName *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricName `json:"metricName,omitempty" xml:"metricName,omitempty" type:"Struct"`
 	// The service name scope.
 	ServiceName *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeServiceName `json:"serviceName,omitempty" xml:"serviceName,omitempty" type:"Struct"`
@@ -1003,7 +1003,7 @@ type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigScopeMetricNam
 	//
 	// EXACT
 	MatchType *string `json:"matchType,omitempty" xml:"matchType,omitempty"`
-	// The metric names.
+	// The metric name.
 	//
 	// example:
 	//
@@ -1113,6 +1113,24 @@ func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelector) 
 }
 
 type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget struct {
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	//
+	// example:
+	//
+	// target-license-key
+	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
+	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	//
+	// example:
+	//
+	// 1234567890123456
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 	// The target workspace.
 	//
 	// example:
@@ -1129,8 +1147,35 @@ func (s CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GoS
 	return s.String()
 }
 
+func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetLicenseKey() *string {
+	return s.LicenseKey
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetUserId() *string {
+	return s.UserId
+}
+
 func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetWorkspace() *string {
 	return s.Workspace
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetLicenseKey(v string) *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
+	s.LicenseKey = &v
+	return s
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetRegionId(v string) *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
+	s.RegionId = &v
+	return s
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetUserId(v string) *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
+	s.UserId = &v
+	return s
 }
 
 func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetWorkspace(v string) *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
@@ -1216,7 +1261,7 @@ type CreateDataPipelineResponseBodyPipelineProcessorsConfig struct {
 	Expression *string `json:"expression,omitempty" xml:"expression,omitempty"`
 	// The list of fields.
 	Fields []*string `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
-	// The extension parameters.
+	// The extended parameters.
 	//
 	// example:
 	//
@@ -1484,13 +1529,13 @@ func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigProjections) Vali
 }
 
 type CreateDataPipelineResponseBodyPipelineProcessorsConfigRules struct {
-	// The length of the retained prefix.
+	// The length of the prefix to retain.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the retained suffix.
+	// The length of the suffix to retain.
 	//
 	// example:
 	//
@@ -1504,7 +1549,7 @@ type CreateDataPipelineResponseBodyPipelineProcessorsConfigRules struct {
 	//
 	// #
 	MaskChar *string `json:"maskChar,omitempty" xml:"maskChar,omitempty"`
-	// The masking mode.
+	// The data masking mode.
 	//
 	// example:
 	//
@@ -1583,7 +1628,7 @@ func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigRules) Validate()
 type CreateDataPipelineResponseBodyPipelineProcessorsConfigScope struct {
 	// The additional field conditions.
 	Conditions []*CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The metric name scope.
+	// The scope of metric names.
 	MetricName *CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName `json:"metricName,omitempty" xml:"metricName,omitempty" type:"Struct"`
 	// The service name scope.
 	ServiceName *CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeServiceName `json:"serviceName,omitempty" xml:"serviceName,omitempty" type:"Struct"`
@@ -1782,7 +1827,7 @@ type CreateDataPipelineResponseBodyPipelineProcessorsConfigScopeMetricName struc
 	//
 	// EXACT
 	MatchType *string `json:"matchType,omitempty" xml:"matchType,omitempty"`
-	// The metric names.
+	// The metric name.
 	//
 	// example:
 	//
@@ -1892,6 +1937,24 @@ func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigSelector) Validat
 }
 
 type CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget struct {
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	//
+	// example:
+	//
+	// target-license-key
+	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
+	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	//
+	// example:
+	//
+	// 1234567890123456
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 	// The target workspace.
 	//
 	// example:
@@ -1908,8 +1971,35 @@ func (s CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) GoString()
 	return s.String()
 }
 
+func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetLicenseKey() *string {
+	return s.LicenseKey
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetUserId() *string {
+	return s.UserId
+}
+
 func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetWorkspace() *string {
 	return s.Workspace
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetLicenseKey(v string) *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget {
+	s.LicenseKey = &v
+	return s
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetRegionId(v string) *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget {
+	s.RegionId = &v
+	return s
+}
+
+func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetUserId(v string) *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget {
+	s.UserId = &v
+	return s
 }
 
 func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetWorkspace(v string) *CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget {
@@ -2010,7 +2100,7 @@ func (s *CreateDataPipelineResponseBodyPipelineSinks) Validate() error {
 type CreateDataPipelineResponseBodyPipelineSource struct {
 	// The datasource config.
 	Config *CreateDataPipelineResponseBodyPipelineSourceConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// The type of the data source.
+	// The data source type.
 	//
 	// example:
 	//

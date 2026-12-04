@@ -62,7 +62,7 @@ func (s *GetDataPipelineResponseBody) Validate() error {
 }
 
 type GetDataPipelineResponseBodyPipeline struct {
-	// The creation time in UTC, following the ISO 8601 format, such as 2026-08-10T05:00:00Z.
+	// The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
 	//
 	// This parameter is required.
 	//
@@ -86,7 +86,7 @@ type GetDataPipelineResponseBodyPipeline struct {
 	//
 	// export
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The named outputs.
+	// The named output.
 	//
 	// This parameter is required.
 	Outputs []*GetDataPipelineResponseBodyPipelineOutputs `json:"outputs,omitempty" xml:"outputs,omitempty" type:"Repeated"`
@@ -132,7 +132,7 @@ type GetDataPipelineResponseBodyPipeline struct {
 	//
 	// Pipeline is running.
 	StatusMessage *string `json:"statusMessage,omitempty" xml:"statusMessage,omitempty"`
-	// The update time in UTC, following the ISO 8601 format, such as 2026-08-10T05:10:00Z.
+	// The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
 	//
 	// This parameter is required.
 	//
@@ -731,7 +731,7 @@ type GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules struct {
 	//
 	// keyword
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The built-in sensitive data type.
+	// The built-in sensitive types.
 	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 
@@ -1113,6 +1113,24 @@ func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelector) Val
 }
 
 type GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget struct {
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+	//
+	// example:
+	//
+	// target-license-key
+	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
+	// The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+	//
+	// example:
+	//
+	// 1234567890123456
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 	// The target workspace.
 	//
 	// example:
@@ -1129,8 +1147,35 @@ func (s GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GoStri
 	return s.String()
 }
 
+func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetLicenseKey() *string {
+	return s.LicenseKey
+}
+
+func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetUserId() *string {
+	return s.UserId
+}
+
 func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) GetWorkspace() *string {
 	return s.Workspace
+}
+
+func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetLicenseKey(v string) *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
+	s.LicenseKey = &v
+	return s
+}
+
+func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetRegionId(v string) *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
+	s.RegionId = &v
+	return s
+}
+
+func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetUserId(v string) *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
+	s.UserId = &v
+	return s
 }
 
 func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget) SetWorkspace(v string) *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget {
@@ -1226,7 +1271,7 @@ type GetDataPipelineResponseBodyPipelineProcessorsConfig struct {
 	Projections []*GetDataPipelineResponseBodyPipelineProcessorsConfigProjections `json:"projections,omitempty" xml:"projections,omitempty" type:"Repeated"`
 	// The data masking rule list.
 	Rules []*GetDataPipelineResponseBodyPipelineProcessorsConfigRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
-	// The effective scope of pipeline processing.
+	// The effective scope of the pipeline processing.
 	Scope *GetDataPipelineResponseBodyPipelineProcessorsConfigScope `json:"scope,omitempty" xml:"scope,omitempty" type:"Struct"`
 	// The SPL script.
 	//
@@ -1510,7 +1555,7 @@ type GetDataPipelineResponseBodyPipelineProcessorsConfigRules struct {
 	//
 	// keyword
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The built-in sensitive data type.
+	// The built-in sensitive types.
 	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 
@@ -1892,6 +1937,24 @@ func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigSelector) Validate()
 }
 
 type GetDataPipelineResponseBodyPipelineProcessorsConfigTarget struct {
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+	//
+	// example:
+	//
+	// target-license-key
+	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
+	// The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+	//
+	// example:
+	//
+	// 1234567890123456
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 	// The target workspace.
 	//
 	// example:
@@ -1908,8 +1971,35 @@ func (s GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) GoString() st
 	return s.String()
 }
 
+func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetLicenseKey() *string {
+	return s.LicenseKey
+}
+
+func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetUserId() *string {
+	return s.UserId
+}
+
 func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) GetWorkspace() *string {
 	return s.Workspace
+}
+
+func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetLicenseKey(v string) *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget {
+	s.LicenseKey = &v
+	return s
+}
+
+func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetRegionId(v string) *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget {
+	s.RegionId = &v
+	return s
+}
+
+func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetUserId(v string) *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget {
+	s.UserId = &v
+	return s
 }
 
 func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget) SetWorkspace(v string) *GetDataPipelineResponseBodyPipelineProcessorsConfigTarget {
