@@ -24,7 +24,7 @@ type iListIpamResourceCidrsResponseBody interface {
 }
 
 type ListIpamResourceCidrsResponseBody struct {
-	// The number of entries returned per page.
+	// The number of entries returned for the paginated query.
 	//
 	// example:
 	//
@@ -32,29 +32,29 @@ type ListIpamResourceCidrsResponseBody struct {
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The list of resource information.
 	IpamResourceCidrs []*ListIpamResourceCidrsResponseBodyIpamResourceCidrs `json:"IpamResourceCidrs,omitempty" xml:"IpamResourceCidrs,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no more results exist.
+	// - If **NextToken*	- is empty, no subsequent query is required.
 	//
-	// - If **NextToken*	- is returned, the value indicates the token for the next query.
+	// - If **NextToken*	- has a return value, the value is the token for the next query.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 49A9DE56-B68C-5FFC-BC06-509D086F287C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned under the current query conditions.
+	// The total number of entries that meet the request conditions.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ func (s *ListIpamResourceCidrsResponseBody) Validate() error {
 }
 
 type ListIpamResourceCidrsResponseBodyIpamResourceCidrs struct {
-	// The Alibaba Cloud account ID.
+	// The ID of the Alibaba Cloud account.
 	//
 	// example:
 	//
@@ -150,29 +150,29 @@ type ListIpamResourceCidrsResponseBodyIpamResourceCidrs struct {
 	//
 	// 192.168.1.0/24
 	Cidr *string `json:"Cidr,omitempty" xml:"Cidr,omitempty"`
-	// The compliance status of the resource.
+	// The compliance status of the resource. Valid values:
 	//
 	// - **Compliant**: The CIDR block of the managed resource complies with the allocation rules of the IPAM pool.
 	//
 	// - **Noncompliant**: The CIDR block of the managed resource does not comply with one or more allocation rules of the IPAM pool.
 	//
-	// - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
+	// - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
 	//
-	// - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlap.
+	// - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM does not monitor whether the CIDR block of the resource complies with the allocation rules of the pool, but monitors the CIDR block for overlaps.
 	//
 	// example:
 	//
 	// Compliant
 	ComplianceStatus *string `json:"ComplianceStatus,omitempty" xml:"ComplianceStatus,omitempty"`
-	// The details of the resource IP address count.
+	// The details of the IP address count for the resource.
 	IpCountDetail *ListIpamResourceCidrsResponseBodyIpamResourceCidrsIpCountDetail `json:"IpCountDetail,omitempty" xml:"IpCountDetail,omitempty" type:"Struct"`
-	// The IP utilization rate, expressed as a decimal.
+	// The IP address utilization rate, in decimal format.
 	//
 	// example:
 	//
 	// 0
 	IpUsage *string `json:"IpUsage,omitempty" xml:"IpUsage,omitempty"`
-	// The instance ID of the IPAM pool CIDR allocation.
+	// The instance ID used to allocate the IPAM pool CIDR.
 	//
 	// example:
 	//
@@ -196,13 +196,13 @@ type ListIpamResourceCidrsResponseBodyIpamResourceCidrs struct {
 	//
 	// ipam-scope-glfmcyldpm8lsy****
 	IpamScopeId *string `json:"IpamScopeId,omitempty" xml:"IpamScopeId,omitempty"`
-	// The management status of the resource.
+	// The management status of the resource. Valid values:
 	//
-	// - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlap and compliance with pool allocation rules.
+	// - **Managed**: The resource has a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR overlaps and compliance with pool allocation rules.
 	//
-	// - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDRs that comply with pool allocation rules and monitors CIDRs for overlap.
+	// - **Unmanaged**: The resource does not have a CIDR block allocated from an IPAM pool. IPAM monitors the resource for potential CIDR blocks that comply with pool allocation rules and checks for CIDR overlaps.
 	//
-	// - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance. When a resource is ignored, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if an automatic import allocation rule is configured for the pool).
+	// - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance. When you ignore a resource, any space allocated to it from an IPAM pool is returned to the pool, and the resource is not re-imported through automatic import (if automatic import allocation rules are configured for the pool).
 	//
 	// example:
 	//
@@ -210,43 +210,47 @@ type ListIpamResourceCidrsResponseBodyIpamResourceCidrs struct {
 	ManagementStatus *string `json:"ManagementStatus,omitempty" xml:"ManagementStatus,omitempty"`
 	// The list of resources that overlap with the current resource.
 	OverlapDetail []*ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail `json:"OverlapDetail,omitempty" xml:"OverlapDetail,omitempty" type:"Repeated"`
-	// The overlap status of the resource.
+	// The overlap status of the resource. Valid values:
 	//
 	// - **Nonoverlapping**: The CIDR block of the resource does not overlap with other CIDR blocks within the same scope.
 	//
 	// - **Overlapping**: The CIDR block of the resource overlaps with another CIDR block within the same scope.
 	//
-	// - **Ignored**: The resource has been excluded from monitoring. Ignored resources are not evaluated for overlap or allocation rule compliance.
+	// - **Ignored**: The resource is excluded from monitoring. IPAM does not evaluate ignored resources for overlaps or allocation rule compliance.
 	//
 	// example:
 	//
 	// Nonoverlapping
 	OverlapStatus *string `json:"OverlapStatus,omitempty" xml:"OverlapStatus,omitempty"`
-	// The resource ID.
+	// The ID of the resource.
 	//
 	// example:
 	//
 	// vpc-bp16qjewdsunr41m1****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource name.
+	// The name of the resource.
+	//
+	// example:
+	//
+	// Vpc-1
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
-	// The Alibaba Cloud account ID of the resource ownership.
+	// The ID of the Alibaba Cloud account that holds the resource ownership.
 	//
 	// example:
 	//
 	// 132193271328****
 	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the region where the resource takes effect.
+	// The ID of the region where the resource is effective.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	ResourceRegionId *string `json:"ResourceRegionId,omitempty" xml:"ResourceRegionId,omitempty"`
-	// The resource type. Valid values:
+	// The type of the resource. Valid values:
 	//
-	// - **VPC**: The resource type is VPC.
+	// - **VPC**: VPC.
 	//
-	// - **VSwitch**: The resource type is vSwitch.
+	// - **VSwitch**: vSwitch.
 	//
 	// example:
 	//
@@ -260,9 +264,9 @@ type ListIpamResourceCidrsResponseBodyIpamResourceCidrs struct {
 	SourceCidr *string `json:"SourceCidr,omitempty" xml:"SourceCidr,omitempty"`
 	// The status of the resource in the IPAM pool. Valid values:
 	//
-	// - **Created**: created.
+	// - **Created**: The resource is created.
 	//
-	// - **Deleted**: deleted.
+	// - **Deleted**: The resource is deleted.
 	//
 	// example:
 	//
@@ -543,19 +547,19 @@ func (s *ListIpamResourceCidrsResponseBodyIpamResourceCidrsIpCountDetail) Valida
 }
 
 type ListIpamResourceCidrsResponseBodyIpamResourceCidrsOverlapDetail struct {
-	// The CIDR block of the resource that overlaps with the current resource.
+	// The CIDR block information of the resource that overlaps with the current resource.
 	//
 	// example:
 	//
 	// 192.168.1.0/24
 	OverlapResourceCidr *string `json:"OverlapResourceCidr,omitempty" xml:"OverlapResourceCidr,omitempty"`
-	// The instance ID of the resource that overlaps with the current resource.
+	// The instance ID that overlaps with the current resource.
 	//
 	// example:
 	//
 	// vpc-aq3fjgnig5av6jb8d****
 	OverlapResourceId *string `json:"OverlapResourceId,omitempty" xml:"OverlapResourceId,omitempty"`
-	// The region of the instance that overlaps with the current resource.
+	// The region information of the instance that overlaps with the current resource.
 	//
 	// example:
 	//

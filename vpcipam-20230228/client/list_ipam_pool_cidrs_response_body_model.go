@@ -24,25 +24,25 @@ type iListIpamPoolCidrsResponseBody interface {
 }
 
 type ListIpamPoolCidrsResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned for a paginated query.
 	//
 	// example:
 	//
 	// 10
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// A list of provisioned CIDR blocks of the IPAM pool.
+	// The list of provisioned CIDR blocks for the IPAM pool.
 	IpamPoolCidrs []*ListIpamPoolCidrsResponseBodyIpamPoolCidrs `json:"IpamPoolCidrs,omitempty" xml:"IpamPoolCidrs,omitempty" type:"Repeated"`
-	// The maximum number of entries returned per page.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results.
+	// The token for the next query. Valid values:
 	//
-	// - If this parameter is empty, no more results are to be returned.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// - If a value is returned, the value is the token that is used for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListIpamPoolCidrsResponseBody struct {
 	//
 	// 9E7CCB95-62E0-534D-9B9A-71F27E8B71B1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that match the query.
+	// The total number of queried entries.
 	//
 	// example:
 	//
@@ -150,9 +150,9 @@ type ListIpamPoolCidrsResponseBodyIpamPoolCidrs struct {
 	//
 	// ipam-pool-6rcq3tobayc20t****
 	IpamPoolId *string `json:"IpamPoolId,omitempty" xml:"IpamPoolId,omitempty"`
-	// The instance status of the provisioned CIDR block of the IPAM pool. Valid values:
+	// The instance status of the provisioned CIDR block for the IPAM pool. Valid values:
 	//
-	// - **Created**: The CIDR block is created.
+	// - **Created**: The creation is complete.
 	//
 	// - **Deleted**: The CIDR block is deleted.
 	//

@@ -34,7 +34,7 @@ type iListIpamsRequest interface {
 }
 
 type ListIpamsRequest struct {
-	// The IDs of the IPAMs. You can specify up to 100 IPAM IDs.
+	// The list of IPAM instance IDs. Valid values of N: 1 to 100. You can query up to 100 IPAM instances at a time.
 	IpamIds []*string `json:"IpamIds,omitempty" xml:"IpamIds,omitempty" type:"Repeated"`
 	// The name of the IPAM.
 	//
@@ -44,17 +44,17 @@ type ListIpamsRequest struct {
 	//
 	// test
 	IpamName *string `json:"IpamName,omitempty" xml:"IpamName,omitempty"`
-	// The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - You do not need to specify this parameter for the first request or when no next page exists.
+	// - If this is the first query or no next query is to be sent, you do not need to specify this parameter.
 	//
-	// - If a next page exists, set the value to the NextToken value returned in the last API call.
+	// - If a next query is to be sent, set the value to the NextToken value returned from the last API call.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListIpamsRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the hosted region of the IPAM. You can call [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) to get the region ID.
+	// The ID of the hosted region for the IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -78,7 +78,7 @@ type ListIpamsRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tags []*ListIpamsRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
@@ -203,17 +203,17 @@ func (s *ListIpamsRequest) Validate() error {
 }
 
 type ListIpamsRequestTags struct {
-	// The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+	// The tag key. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length. It must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. You can specify up to 20 tag values. The tag value can be an empty string.
+	// The tag value. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+	// A tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

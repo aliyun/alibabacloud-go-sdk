@@ -24,25 +24,25 @@ type iListIpamResourceDiscoveriesResponseBody interface {
 }
 
 type ListIpamResourceDiscoveriesResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned for the current request.
 	//
 	// example:
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The list of resource discovery instances.
+	// The resource discovery instances.
 	IpamResourceDiscoveries []*ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries `json:"IpamResourceDiscoveries,omitempty" xml:"IpamResourceDiscoveries,omitempty" type:"Repeated"`
-	// The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next page of results. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no more results are available.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+	// - If **NextToken*	- returns a value, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListIpamResourceDiscoveriesResponseBody struct {
 	//
 	// 86137597-443F-5B66-B9B6-8514E0C50B8F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that match the query conditions.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ func (s *ListIpamResourceDiscoveriesResponseBody) Validate() error {
 }
 
 type ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries struct {
-	// The time when the resource discovery was created.
+	// The time when the resource discovery was created. The time is displayed in the ISO 8601 standard in the UTC time zone.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries struct {
 	//
 	// test description
 	IpamResourceDiscoveryDescription *string `json:"IpamResourceDiscoveryDescription,omitempty" xml:"IpamResourceDiscoveryDescription,omitempty"`
-	// The ID of the resource discovery instance.
+	// The instance ID of the resource discovery.
 	//
 	// example:
 	//
@@ -178,39 +178,39 @@ type ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveries struct {
 	//
 	// Created
 	IpamResourceDiscoveryStatus *string `json:"IpamResourceDiscoveryStatus,omitempty" xml:"IpamResourceDiscoveryStatus,omitempty"`
-	// The list of operating regions of the resource discovery.
+	// The operating regions of the resource discovery.
 	OperatingRegionList []*string `json:"OperatingRegionList,omitempty" xml:"OperatingRegionList,omitempty" type:"Repeated"`
-	// The Alibaba Cloud account of the owner of the resource discovery instance.
+	// The Alibaba Cloud account ID of the owner of the resource discovery instance.
 	//
 	// example:
 	//
 	// 1210123456******
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the region where the resource discovery instance is located.
+	// The region ID of the queried resource discovery instance.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the resource discovery belongs.
+	// The resource group ID of the resource discovery.
 	//
 	// example:
 	//
 	// rg-aek2sermdd6****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The sharing status of the resource.
+	// The sharing status of the resource discovery.
 	//
-	// - If this parameter is empty, the resource discovery is a regular instance.
+	// - If the value is empty, the resource discovery is a regular instance.
 	//
-	// - If this parameter is set to Shared, the resource discovery is a shared resource.
+	// - If the value is Shared, the resource discovery is obtained through sharing.
 	//
-	// - If this parameter is set to Sharing, the resource discovery is being shared.
+	// - If the value is Sharing, the resource discovery is being shared.
 	//
 	// example:
 	//
 	// Shared
 	ShareType *string `json:"ShareType,omitempty" xml:"ShareType,omitempty"`
-	// The list of tags.
+	// The tags.
 	Tags []*ListIpamResourceDiscoveriesResponseBodyIpamResourceDiscoveriesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The type of the resource discovery.
 	//

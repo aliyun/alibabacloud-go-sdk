@@ -24,7 +24,7 @@ type iListIpamDiscoveredResourceRequest interface {
 }
 
 type ListIpamDiscoveredResourceRequest struct {
-	// The resource discovery instance ID.
+	// The instance ID of the resource discovery.
 	//
 	// This parameter is required.
 	//
@@ -32,17 +32,17 @@ type ListIpamDiscoveredResourceRequest struct {
 	//
 	// ipam-res-disco-jt5f2af2u6nk2z321****
 	IpamResourceDiscoveryId *string `json:"IpamResourceDiscoveryId,omitempty" xml:"IpamResourceDiscoveryId,omitempty"`
-	// The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If this is the first query or no subsequent query exists, leave this parameter empty.
+	// - You do not need to specify this parameter for the first query or when no subsequent queries are required.
 	//
-	// - If a subsequent query exists, set this parameter to the **NextToken*	- value returned in the previous API call.
+	// - If a subsequent query is required, set this parameter to the **NextToken*	- value returned from the previous API call.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListIpamDiscoveredResourceRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The hosted region ID of the resource discovery instance.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type ListIpamDiscoveredResourceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The operating region of the resource discovery.
+	// The operation region for resource discovery.
 	//
 	// This parameter is required.
 	//
@@ -68,9 +68,9 @@ type ListIpamDiscoveredResourceRequest struct {
 	ResourceRegionId *string `json:"ResourceRegionId,omitempty" xml:"ResourceRegionId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - **VPC**: VPC.
+	// - **VPC**: VPC
 	//
-	// - **VSwitch**: vSwitch.
+	// - **VSwitch**: vSwitch
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iRemoveIpamMembersResponseBody interface {
 }
 
 type RemoveIpamMembersResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

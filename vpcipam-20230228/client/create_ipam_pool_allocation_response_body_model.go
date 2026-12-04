@@ -20,13 +20,13 @@ type iCreateIpamPoolAllocationResponseBody interface {
 }
 
 type CreateIpamPoolAllocationResponseBody struct {
-	// The allocated CIDR block.
+	// The created custom reserved CIDR block.
 	//
 	// example:
 	//
 	// 192.168.1.0/24
 	Cidr *string `json:"Cidr,omitempty" xml:"Cidr,omitempty"`
-	// The ID of the custom reserved CIDR block.
+	// The instance ID of the created custom reserved CIDR block.
 	//
 	// example:
 	//

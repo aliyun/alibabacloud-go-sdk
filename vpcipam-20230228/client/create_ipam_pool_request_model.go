@@ -52,55 +52,55 @@ type iCreateIpamPoolRequest interface {
 }
 
 type CreateIpamPoolRequest struct {
-	// The default CIDR mask for allocations from the IPAM address pool.
+	// The default network mask to allocate from the IPAM pool.
 	//
-	// > The IPv4 CIDR mask ranges from **0*	- to **32*	- bits. The IPv6 CIDR mask ranges from **0*	- to **128*	- bits.
+	// > Valid values for an IPv4 network mask: **0*	- to **32**. Valid values for an IPv6 network mask: **0*	- to **128**.
 	//
 	// example:
 	//
 	// 28
 	AllocationDefaultCidrMask *int32 `json:"AllocationDefaultCidrMask,omitempty" xml:"AllocationDefaultCidrMask,omitempty"`
-	// The maximum CIDR mask for allocations from the IPAM address pool.
+	// The maximum network mask to allocate from the IPAM pool.
 	//
-	// > The IPv4 CIDR mask ranges from **0*	- to **32*	- bits. The IPv6 CIDR mask ranges from **0*	- to **128*	- bits.
+	// > Valid values for an IPv4 network mask: **0*	- to **32**. Valid values for an IPv6 network mask: **0*	- to **128**.
 	//
 	// example:
 	//
 	// 32
 	AllocationMaxCidrMask *int32 `json:"AllocationMaxCidrMask,omitempty" xml:"AllocationMaxCidrMask,omitempty"`
-	// The minimum CIDR mask for allocations from the IPAM address pool.
+	// The minimum network mask to allocate from the IPAM pool.
 	//
-	// > The IPv4 CIDR mask ranges from **0*	- to **32*	- bits. The IPv6 CIDR mask ranges from **0*	- to **128*	- bits.
+	// > Valid values for an IPv4 network mask: **0*	- to **32**. Valid values for an IPv6 network mask: **0*	- to **128**.
 	//
 	// example:
 	//
 	// 8
 	AllocationMinCidrMask *int32 `json:"AllocationMinCidrMask,omitempty" xml:"AllocationMinCidrMask,omitempty"`
-	// Specifies whether to enable the auto-import feature for the address pool.
+	// Specifies whether to enable the automatic import feature for the pool.
 	//
 	// example:
 	//
 	// true
 	AutoImport *bool `json:"AutoImport,omitempty" xml:"AutoImport,omitempty"`
-	// The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may be different for each API request.
+	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: performs only a dry run. The system checks the request for potential issues, including missing required parameters, request format, and instance status. If the request fails the dry run, an error message is returned. If the request passes the dry run, DryRunOperation is returned.
+	// - **true**: prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, an error message is returned. If the request passes the precheck, the DryRunOperation error code is returned.
 	//
-	// - **false*	- (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is directly performed.
+	// - **false*	- (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The IP address protocol version. Valid values:
+	// The IP version. Valid values:
 	//
 	// - **IPv4**: IPv4.
 	//
@@ -110,15 +110,15 @@ type CreateIpamPoolRequest struct {
 	//
 	// IPv4
 	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
-	// The description of the IPAM address pool.
+	// The description of the IPAM pool.
 	//
-	// The description must be 1 to 256 characters in length and must start with an uppercase or lowercase English letter or a Chinese character. It cannot start with `http://` or `https://`. If this parameter is not specified, the description is empty by default.
+	// The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
 	//
 	// example:
 	//
 	// test description
 	IpamPoolDescription *string `json:"IpamPoolDescription,omitempty" xml:"IpamPoolDescription,omitempty"`
-	// The name of the IPAM address pool.
+	// The name of the IPAM pool.
 	//
 	// The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
 	//
@@ -134,17 +134,17 @@ type CreateIpamPoolRequest struct {
 	//
 	// ipam-scope-glfmcyldpm8lsy****
 	IpamScopeId *string `json:"IpamScopeId,omitempty" xml:"IpamScopeId,omitempty"`
-	// The type of IPv6 CIDR block. This parameter takes effect only for public IPv6 address pools. Valid values:
+	// The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:
 	//
 	// - **BGP*	- (default): Alibaba Cloud BGP IPv6.
 	//
-	// - **ChinaMobile**: China Mobile (single-line).
+	// - **ChinaMobile**: China Mobile (single line).
 	//
-	// - **ChinaUnicom**: China Unicom (single-line).
+	// - **ChinaUnicom**: China Unicom (single line).
 	//
-	// - **ChinaTelecom**: China Telecom (single-line).
+	// - **ChinaTelecom**: China Telecom (single line).
 	//
-	// > If you are a user who has activated the single-line bandwidth whitelist, this field can be set to **ChinaTelecom*	- (China Telecom), **ChinaUnicom*	- (China Unicom), or **ChinaMobile*	- (China Mobile).
+	// > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
 	//
 	// example:
 	//
@@ -152,13 +152,13 @@ type CreateIpamPoolRequest struct {
 	Ipv6Isp      *string `json:"Ipv6Isp,omitempty" xml:"Ipv6Isp,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region where the IPAM address pool takes effect.
+	// The region where the IPAM pool takes effect.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	PoolRegionId *string `json:"PoolRegionId,omitempty" xml:"PoolRegionId,omitempty"`
-	// The region ID of the IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) API to obtain the region ID.
+	// The ID of the hosted region for IPAM. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -166,7 +166,7 @@ type CreateIpamPoolRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID of the IPAM address pool.
+	// The ID of the resource group to which the IPAM pool belongs.
 	//
 	// example:
 	//
@@ -174,15 +174,15 @@ type CreateIpamPoolRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The instance ID of the source IPAM address pool.
+	// The instance ID of the source IPAM pool.
 	//
-	// > If this parameter is not specified, the created address pool is a parent address pool.
+	// > If you do not specify this parameter, the pool to be created is a parent pool.
 	//
 	// example:
 	//
 	// ipam-pool-6rcq3tobayc20t****
 	SourceIpamPoolId *string `json:"SourceIpamPoolId,omitempty" xml:"SourceIpamPoolId,omitempty"`
-	// The tag list.
+	// The tags.
 	Tag []*CreateIpamPoolRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -388,9 +388,9 @@ func (s *CreateIpamPoolRequest) Validate() error {
 }
 
 type CreateIpamPoolRequestTag struct {
-	// The tag key of the resource. A maximum of 20 tag keys are supported. Once this value is specified, it cannot be an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// > You must specify at least one of the **ResourceId.N*	- and **Tag.N*	- (**Tag.N.Key*	- and **Tag.N.Value**) parameters.
 	//
@@ -398,7 +398,7 @@ type CreateIpamPoolRequestTag struct {
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. A maximum of 20 tag values are supported. Once this value is specified, it can be an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
 	// The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
 	//

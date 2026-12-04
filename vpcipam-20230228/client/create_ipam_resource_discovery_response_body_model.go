@@ -16,13 +16,13 @@ type iCreateIpamResourceDiscoveryResponseBody interface {
 }
 
 type CreateIpamResourceDiscoveryResponseBody struct {
-	// The ID of the resource discovery instance.
+	// The instance ID of the resource discovery.
 	//
 	// example:
 	//
 	// ipam-res-disco-jt5f2af2u6nk2z321****
 	IpamResourceDiscoveryId *string `json:"IpamResourceDiscoveryId,omitempty" xml:"IpamResourceDiscoveryId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

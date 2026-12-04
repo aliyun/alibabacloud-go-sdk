@@ -35,12 +35,14 @@ type iCreateIpamScopeRequest interface {
 	GetResourceOwnerId() *int64
 	SetTag(v []*CreateIpamScopeRequestTag) *CreateIpamScopeRequest
 	GetTag() []*CreateIpamScopeRequestTag
+	SetVSwitchConflictDetection(v bool) *CreateIpamScopeRequest
+	GetVSwitchConflictDetection() *bool
 }
 
 type CreateIpamScopeRequest struct {
-	// A client token that is used to ensure the idempotence of the request. Generate a unique value from your client. The token can contain only ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the RequestId of the request as the ClientToken. The RequestId of each API request may be different.
+	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
 	//
 	// example:
 	//
@@ -48,15 +50,15 @@ type CreateIpamScopeRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: Sends a check request but does not create the IPAM scope. The request is checked for valid AccessKeys, RAM user permissions, and required parameters. If the check fails, a corresponding error is returned. If the check passes, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run without creating the IPAM scope. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): Sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and the IPAM scope is created.
+	// - **false*	- (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the IPAM scope is created.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The ID of the IPAM instance.
+	// The instance ID of the IPAM.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +68,7 @@ type CreateIpamScopeRequest struct {
 	IpamId *string `json:"IpamId,omitempty" xml:"IpamId,omitempty"`
 	// The description of the IPAM scope.
 	//
-	// The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. The default value is an empty string.
+	// The description must be 1 to 256 characters in length and must start with a letter. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
 	//
 	// example:
 	//
@@ -80,9 +82,11 @@ type CreateIpamScopeRequest struct {
 	//
 	// test
 	IpamScopeName *string `json:"IpamScopeName,omitempty" xml:"IpamScopeName,omitempty"`
-	// The type of the IPAM scope: **private**.
+	// The type of the IPAM scope. Valid value:
 	//
-	// > Currently, you can create only private scopes.
+	// **private**.
+	//
+	// > Only private scopes can be created.
 	//
 	// example:
 	//
@@ -90,7 +94,7 @@ type CreateIpamScopeRequest struct {
 	IpamScopeType *string `json:"IpamScopeType,omitempty" xml:"IpamScopeType,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the region where the IPAM instance is hosted. Call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to get the region ID.
+	// The ID of the region where the IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -108,6 +112,12 @@ type CreateIpamScopeRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The tags.
 	Tag []*CreateIpamScopeRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// Specifies whether to enable vSwitch CIDR block conflict detection within a custom scope.
+	//
+	// example:
+	//
+	// false
+	VSwitchConflictDetection *bool `json:"VSwitchConflictDetection,omitempty" xml:"VSwitchConflictDetection,omitempty"`
 }
 
 func (s CreateIpamScopeRequest) String() string {
@@ -168,6 +178,10 @@ func (s *CreateIpamScopeRequest) GetResourceOwnerId() *int64 {
 
 func (s *CreateIpamScopeRequest) GetTag() []*CreateIpamScopeRequestTag {
 	return s.Tag
+}
+
+func (s *CreateIpamScopeRequest) GetVSwitchConflictDetection() *bool {
+	return s.VSwitchConflictDetection
 }
 
 func (s *CreateIpamScopeRequest) SetClientToken(v string) *CreateIpamScopeRequest {
@@ -235,6 +249,11 @@ func (s *CreateIpamScopeRequest) SetTag(v []*CreateIpamScopeRequestTag) *CreateI
 	return s
 }
 
+func (s *CreateIpamScopeRequest) SetVSwitchConflictDetection(v bool) *CreateIpamScopeRequest {
+	s.VSwitchConflictDetection = &v
+	return s
+}
+
 func (s *CreateIpamScopeRequest) Validate() error {
 	if s.Tag != nil {
 		for _, item := range s.Tag {
@@ -251,7 +270,7 @@ func (s *CreateIpamScopeRequest) Validate() error {
 type CreateIpamScopeRequestTag struct {
 	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length. It must start with a letter and can contain digits, periods (.), underscores (_), and hyphens (-). The tag key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

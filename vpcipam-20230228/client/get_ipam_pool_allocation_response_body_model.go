@@ -46,43 +46,43 @@ type GetIpamPoolAllocationResponseBody struct {
 	//
 	// 192.168.1.0/24
 	Cidr *string `json:"Cidr,omitempty" xml:"Cidr,omitempty"`
-	// The time when the allocation was created.
+	// The time when the instance was created.
 	//
 	// example:
 	//
 	// 2024-10-15T10:24:19+08:00
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The description of the IPAM pool allocation.
+	// The description of the IPAM pool CIDR allocation.
 	//
-	// The description must be 1 to 256 characters long. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty.
+	// The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. Default value: empty.
 	//
 	// example:
 	//
 	// ipam pool allocation description
 	IpamPoolAllocationDescription *string `json:"IpamPoolAllocationDescription,omitempty" xml:"IpamPoolAllocationDescription,omitempty"`
-	// The ID of the IPAM pool allocation.
+	// The instance ID used to allocate the IPAM pool CIDR.
 	//
 	// example:
 	//
 	// ipam-pool-alloc-112za33e4****
 	IpamPoolAllocationId *string `json:"IpamPoolAllocationId,omitempty" xml:"IpamPoolAllocationId,omitempty"`
-	// The name of the IPAM pool allocation.
+	// The name of the IPAM pool CIDR allocation.
 	//
-	// The name must be 1 to 128 characters long and cannot start with `http://` or `https://`.
+	// The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// ipam pool allocation name
 	IpamPoolAllocationName *string `json:"IpamPoolAllocationName,omitempty" xml:"IpamPoolAllocationName,omitempty"`
-	// The ID of the IPAM pool.
+	// The instance ID of the IPAM pool.
 	//
 	// example:
 	//
 	// ipam-pool-6rcq3tobayc20t****
 	IpamPoolId *string `json:"IpamPoolId,omitempty" xml:"IpamPoolId,omitempty"`
-	// The region of the IPAM pool to which the CIDR block allocation belongs.
+	// The region of the IPAM pool to which the IPAM pool CIDR allocation belongs.
 	//
-	// > If the IPAM pool has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the managed region of IPAM.
+	// > If the IPAM pool to which the IPAM pool CIDR allocation belongs has a region attribute, this parameter specifies the region of the IPAM pool. If the IPAM pool does not have a region attribute, this parameter specifies the hosted region of the IPAM.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ type GetIpamPoolAllocationResponseBody struct {
 	//
 	// vpc-bp16qjewdsunr41m1****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The ID of the Alibaba Cloud account to which the resource belongs.
+	// The ID of the Alibaba Cloud account with resource ownership.
 	//
 	// example:
 	//
 	// 1616080591216318
 	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the region where the resource is deployed.
+	// The ID of the region where the resource takes effect.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type GetIpamPoolAllocationResponseBody struct {
 	//
 	// - **VPC**: The resource is a VPC.
 	//
-	// - **IpamPool**: The resource is a sub-pool.
+	// - **IpamPool**: The resource is a subpool.
 	//
 	// - **Custom**: The resource is a custom reserved CIDR block.
 	//
@@ -130,11 +130,11 @@ type GetIpamPoolAllocationResponseBody struct {
 	//
 	// 192.168.0.0/16
 	SourceCidr *string `json:"SourceCidr,omitempty" xml:"SourceCidr,omitempty"`
-	// The status of the allocation. Valid values:
+	// The status of the instance. Valid values:
 	//
-	// - **Created**
+	// - **Created**: The instance is created.
 	//
-	// - **Deleted**
+	// - **Deleted**: The instance is deleted.
 	//
 	// example:
 	//

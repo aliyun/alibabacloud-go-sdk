@@ -24,37 +24,37 @@ type iListIpamDiscoveredResourceResponseBody interface {
 }
 
 type ListIpamDiscoveredResourceResponseBody struct {
-	// The number of entries returned per page.
+	// The number of entries returned in the current response.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The resources.
+	// The list of resources.
 	IpamDiscoveredResources []*ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources `json:"IpamDiscoveredResources,omitempty" xml:"IpamDiscoveredResources,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a single request. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no subsequent query exists.
+	// - If **NextToken*	- is empty, no subsequent query is required.
 	//
-	// - If **NextToken*	- has a return value, the value indicates the token for the next query.
+	// - If **NextToken*	- is returned, the value is the token for the next query.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 3748DEFF-68BE-5EED-9937-7C1D0C21BAB4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that match the query conditions.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ func (s *ListIpamDiscoveredResourceResponseBody) Validate() error {
 }
 
 type ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources struct {
-	// The Alibaba Cloud account ID.
+	// The ID of the Alibaba Cloud account.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources struct {
 	//
 	// 192.168.1.0/32
 	Cidr *string `json:"Cidr,omitempty" xml:"Cidr,omitempty"`
-	// The time when the resource was discovered.
+	// The time when the resource was discovered. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// > If the resource has not been modified since it was created, the discovery time remains unchanged.
 	//
@@ -158,35 +158,39 @@ type ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources struct {
 	//
 	// 2024-01-01 00:00:00
 	DiscoveryTime *string `json:"DiscoveryTime,omitempty" xml:"DiscoveryTime,omitempty"`
-	// The details of the resource IP address count.
+	// The details about the IP address count of the resource.
 	IpCountDetail *ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCountDetail `json:"IpCountDetail,omitempty" xml:"IpCountDetail,omitempty" type:"Struct"`
-	// The IP utilization rate, in decimal format.
+	// The IP address utilization, in decimal format.
 	//
 	// example:
 	//
 	// 0
 	IpUsage *string `json:"IpUsage,omitempty" xml:"IpUsage,omitempty"`
-	// The resource discovery instance ID.
+	// The instance ID of the resource discovery.
 	//
 	// example:
 	//
 	// ipam-res-disco-jt5f2af2u6nk2z321****
 	IpamResourceDiscoveryId *string `json:"IpamResourceDiscoveryId,omitempty" xml:"IpamResourceDiscoveryId,omitempty"`
-	// The resource ID.
+	// The ID of the resource.
 	//
 	// example:
 	//
 	// vpc-uf611fp465c7dyb4z****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource name.
+	// The name of the resource.
+	//
+	// example:
+	//
+	// Vpc-1
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
-	// The Alibaba Cloud account ID of the resource ownership.
+	// The Alibaba Cloud account ID for resource ownership.
 	//
 	// example:
 	//
 	// 132193271328****
 	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The region ID of the resource ownership.
+	// The region ID for resource ownership.
 	//
 	// example:
 	//
@@ -194,9 +198,9 @@ type ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources struct {
 	ResourceRegionId *string `json:"ResourceRegionId,omitempty" xml:"ResourceRegionId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - **VPC**: VPC.
+	// - **VPC**: VPC
 	//
-	// - **VSwitch**: vSwitch.
+	// - **VSwitch**: vSwitch
 	//
 	// example:
 	//
@@ -352,10 +356,22 @@ func (s *ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResources) Validate
 
 type ListIpamDiscoveredResourceResponseBodyIpamDiscoveredResourcesIpCountDetail struct {
 	// The number of available IP addresses.
+	//
+	// example:
+	//
+	// 252
 	FreeIpCount *string `json:"FreeIpCount,omitempty" xml:"FreeIpCount,omitempty"`
 	// The total number of IP addresses.
+	//
+	// example:
+	//
+	// 256
 	TotalIpCount *string `json:"TotalIpCount,omitempty" xml:"TotalIpCount,omitempty"`
-	// The number of allocated IP addresses.
+	// The number of assigned IP addresses.
+	//
+	// example:
+	//
+	// 4
 	UsedIpCount *string `json:"UsedIpCount,omitempty" xml:"UsedIpCount,omitempty"`
 }
 

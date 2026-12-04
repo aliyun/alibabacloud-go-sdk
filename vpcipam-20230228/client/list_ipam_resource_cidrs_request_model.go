@@ -30,9 +30,9 @@ type iListIpamResourceCidrsRequest interface {
 }
 
 type ListIpamResourceCidrsRequest struct {
-	// The instance ID of the IPAM pool.
+	// Instance ID of the IPAM pool.
 	//
-	// > **IpamPoolId*	- cannot be the instance ID of a shared IPAM pool.
+	// > **IpamPoolId*	- cannot be instance ID of a shared pool.
 	//
 	// example:
 	//
@@ -44,17 +44,17 @@ type ListIpamResourceCidrsRequest struct {
 	//
 	// ipam-scope-glfmcyldpm8lsy****
 	IpamScopeId *string `json:"IpamScopeId,omitempty" xml:"IpamScopeId,omitempty"`
-	// The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// - If this is the first request or no more results exist, leave this parameter empty.
+	// - Leave this parameter empty for the first query or when no subsequent query is required.
 	//
-	// - If more results exist, set this parameter to the NextToken value returned in the previous API call.
+	// - For subsequent queries, set this parameter to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListIpamResourceCidrsRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The ID of the region where IPAM is hosted.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -70,18 +70,18 @@ type ListIpamResourceCidrsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource ID.
+	// The ID of the resource.
 	//
 	// example:
 	//
 	// vpc-bp16qjewdsunr41m1****
 	ResourceId      *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The resource type. Valid values:
+	// The type of the resource. Valid values:
 	//
-	// - **VPC**: The resource type is VPC.
+	// - **VPC**: VPC.
 	//
-	// - **VSwitch**: The resource type is vSwitch.
+	// - **VSwitch**: vSwitch.
 	//
 	// example:
 	//

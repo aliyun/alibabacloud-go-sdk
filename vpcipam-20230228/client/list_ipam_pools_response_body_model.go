@@ -24,25 +24,25 @@ type iListIpamPoolsResponseBody interface {
 }
 
 type ListIpamPoolsResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned for the paginated query.
 	//
 	// example:
 	//
 	// 10
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// A list of IPAM pools.
+	// The IPAM pools.
 	IpamPools []*ListIpamPoolsResponseBodyIpamPools `json:"IpamPools,omitempty" xml:"IpamPools,omitempty" type:"Repeated"`
-	// The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query is required.
 	//
-	// - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+	// - If **NextToken*	- returns a value, the value is the token for the next query.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListIpamPoolsResponseBody struct {
 	//
 	// B54867DE-83DC-56B4-A57E-69A03119D0B1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of queried entries.
 	//
 	// example:
 	//
@@ -138,43 +138,43 @@ func (s *ListIpamPoolsResponseBody) Validate() error {
 }
 
 type ListIpamPoolsResponseBodyIpamPools struct {
-	// The default subnet mask for the IPAM pool.
+	// The default network mask to allocate from the IPAM pool.
 	//
 	// example:
 	//
 	// 28
 	AllocationDefaultCidrMask *int32 `json:"AllocationDefaultCidrMask,omitempty" xml:"AllocationDefaultCidrMask,omitempty"`
-	// The maximum subnet mask for the IPAM pool.
+	// The maximum network mask to allocate from the IPAM pool.
 	//
 	// example:
 	//
 	// 32
 	AllocationMaxCidrMask *int32 `json:"AllocationMaxCidrMask,omitempty" xml:"AllocationMaxCidrMask,omitempty"`
-	// The minimum subnet mask for the IPAM pool.
+	// The minimum network mask to allocate from the IPAM pool.
 	//
 	// example:
 	//
 	// 8
 	AllocationMinCidrMask *int32 `json:"AllocationMinCidrMask,omitempty" xml:"AllocationMinCidrMask,omitempty"`
-	// Indicates whether auto import is enabled for the address pool.
+	// Indicates whether the automatic import feature is enabled for the IPAM pool.
 	//
 	// example:
 	//
 	// true
 	AutoImport *bool `json:"AutoImport,omitempty" xml:"AutoImport,omitempty"`
-	// The CIDR blocks that are provisioned for the address pool.
+	// The preset CIDR blocks of the IPAM pool.
 	Cidrs []*string `json:"Cidrs,omitempty" xml:"Cidrs,omitempty" type:"Repeated"`
-	// The time when the IPAM pool was created.
+	// The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
 	//
 	// example:
 	//
 	// 2023-04-19T16:49:01Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether the IPAM pool has sub-pools. Valid values:
+	// Indicates whether the IPAM pool has subpools. Valid values:
 	//
-	// - **true**
+	// - **true**: yes.
 	//
-	// - **false**
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	//
 	// IPv4
 	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
-	// The ID of the IPAM instance.
+	// The instance ID of the IPAM.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	//
 	// test description
 	IpamPoolDescription *string `json:"IpamPoolDescription,omitempty" xml:"IpamPoolDescription,omitempty"`
-	// The ID of the IPAM pool.
+	// The instance ID of the IPAM pool.
 	//
 	// example:
 	//
@@ -210,35 +210,35 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	//
 	// test
 	IpamPoolName *string `json:"IpamPoolName,omitempty" xml:"IpamPoolName,omitempty"`
-	// The managed region of the IPAM instance to which the IPAM pool belongs.
+	// The hosted region of the IPAM instance to which the queried IPAM pool belongs.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	IpamRegionId *string `json:"IpamRegionId,omitempty" xml:"IpamRegionId,omitempty"`
-	// The ID of the IPAM scope.
+	// The instance ID of the IPAM scope.
 	//
 	// example:
 	//
 	// ipam-scope-glfmcyldpm8lsy****
 	IpamScopeId *string `json:"IpamScopeId,omitempty" xml:"IpamScopeId,omitempty"`
-	// The type of the IPAM scope. Valid values:
+	// The scope type of the IPAM scope. Valid values:
 	//
-	// - **public**: the public network.
+	// - **public**: public network.
 	//
-	// - **private**: the private network.
+	// - **private**: private network.
 	//
 	// example:
 	//
 	// private
 	IpamScopeType *string `json:"IpamScopeType,omitempty" xml:"IpamScopeType,omitempty"`
-	// The line type of the IPv6 CIDR block.
+	// The ISP type of the IPv6 CIDR block.
 	//
 	// example:
 	//
 	// BGP
 	Ipv6Isp *string `json:"Ipv6Isp,omitempty" xml:"Ipv6Isp,omitempty"`
-	// Indicates whether the address pool is a shared pool.
+	// Specifies whether the IPAM pool is shared.
 	//
 	// example:
 	//
@@ -250,19 +250,19 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	//
 	// 1210123456******
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The depth of the IPAM pool. Valid values: 0 to **10**.
+	// The depth of the IPAM pool. Valid values: **0*	- to **10**.
 	//
 	// example:
 	//
 	// 2
 	PoolDepth *int32 `json:"PoolDepth,omitempty" xml:"PoolDepth,omitempty"`
-	// The ID of the region where the IPAM pool is available.
+	// The ID of the region where the queried IPAM pool takes effect.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	PoolRegionId *string `json:"PoolRegionId,omitempty" xml:"PoolRegionId,omitempty"`
-	// The ID of the region.
+	// The ID of the current region for the query request.
 	//
 	// example:
 	//
@@ -274,7 +274,7 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	//
 	// rg-acfmxazb4ph6aiy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The ID of the source IPAM pool.
+	// The instance ID of the source IPAM pool.
 	//
 	// example:
 	//
@@ -282,15 +282,15 @@ type ListIpamPoolsResponseBodyIpamPools struct {
 	SourceIpamPoolId *string `json:"SourceIpamPoolId,omitempty" xml:"SourceIpamPoolId,omitempty"`
 	// The status of the IPAM pool. Valid values:
 	//
-	// - **Creating**
+	// - **Creating**: The IPAM pool is being created.
 	//
-	// - **Created**
+	// - **Created**: The IPAM pool is created.
 	//
-	// - **Modifying**
+	// - **Modifying**: The IPAM pool is being modified.
 	//
-	// - **Deleting**
+	// - **Deleting**: The IPAM pool is being deleted.
 	//
-	// - **Deleted**
+	// - **Deleted**: The IPAM pool is deleted.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iAddIpamPoolCidrResponseBody interface {
 }
 
 type AddIpamPoolCidrResponseBody struct {
-	// The CIDR block that is successfully provisioned for the IPAM pool.
+	// The CIDR block that is successfully provisioned for the pool.
 	//
 	// example:
 	//

@@ -24,25 +24,25 @@ type iListIpamScopesResponseBody interface {
 }
 
 type ListIpamScopesResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned for the paginated query.
 	//
 	// example:
 	//
 	// 10
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// A list of IPAM scopes.
+	// The list of IPAM scopes.
 	IpamScopes []*ListIpamScopesResponseBodyIpamScopes `json:"IpamScopes,omitempty" xml:"IpamScopes,omitempty" type:"Repeated"`
-	// The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used for the next page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query is required.
 	//
-	// - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+	// - If **NextToken*	- has a return value, the value is the token for the next query.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListIpamScopesResponseBody struct {
 	//
 	// 8859C501-97E7-53D4-B94B-2A9E16003B22
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of queried entries.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ func (s *ListIpamScopesResponseBody) Validate() error {
 }
 
 type ListIpamScopesResponseBodyIpamScopes struct {
-	// The time when the IPAM scope was created.
+	// The time when the IPAM scope was created. The time is displayed in the ISO 8601 standard in the UTC time zone.
 	//
 	// example:
 	//
@@ -168,27 +168,29 @@ type ListIpamScopesResponseBodyIpamScopes struct {
 	//
 	// test
 	IpamScopeName *string `json:"IpamScopeName,omitempty" xml:"IpamScopeName,omitempty"`
-	// The type of the IPAM scope. Valid values:
+	// The scope type of the IPAM scope. Valid values:
 	//
-	// - **public**: the public scope.
+	// - **public**: Indicates the public network type.
 	//
-	// - **private**: the private scope.
+	// - **private**: Indicates the private network type.
 	//
 	// example:
 	//
 	// private
 	IpamScopeType *string `json:"IpamScopeType,omitempty" xml:"IpamScopeType,omitempty"`
-	// Indicates whether the scope is the default scope. Valid values:
+	// Indicates whether the IPAM scope is the default scope. Valid values:
 	//
-	// - **true**: The scope is the default scope.
 	//
-	// - **false**: The scope is not the default scope.
+	//
+	// - **true**: The IPAM scope is the default scope.
+	//
+	// - **false**: The IPAM scope is not the default scope.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The ID of the Alibaba Cloud account to which the IPAM scope belongs.
+	// The Alibaba Cloud account of the resource owner of the IPAM scope.
 	//
 	// example:
 	//
@@ -200,7 +202,7 @@ type ListIpamScopesResponseBodyIpamScopes struct {
 	//
 	// 2
 	PoolCount *int32 `json:"PoolCount,omitempty" xml:"PoolCount,omitempty"`
-	// The region ID of the IPAM scope.
+	// The region ID of the queried IPAM scope.
 	//
 	// example:
 	//
@@ -226,8 +228,14 @@ type ListIpamScopesResponseBodyIpamScopes struct {
 	//
 	// Created
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tags []*ListIpamScopesResponseBodyIpamScopesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// Indicates whether the vSwitch CIDR conflict detection feature is enabled in the custom scope.
+	//
+	// example:
+	//
+	// false
+	VSwitchConflictDetection *bool `json:"VSwitchConflictDetection,omitempty" xml:"VSwitchConflictDetection,omitempty"`
 }
 
 func (s ListIpamScopesResponseBodyIpamScopes) String() string {
@@ -288,6 +296,10 @@ func (s *ListIpamScopesResponseBodyIpamScopes) GetStatus() *string {
 
 func (s *ListIpamScopesResponseBodyIpamScopes) GetTags() []*ListIpamScopesResponseBodyIpamScopesTags {
 	return s.Tags
+}
+
+func (s *ListIpamScopesResponseBodyIpamScopes) GetVSwitchConflictDetection() *bool {
+	return s.VSwitchConflictDetection
 }
 
 func (s *ListIpamScopesResponseBodyIpamScopes) SetCreateTime(v string) *ListIpamScopesResponseBodyIpamScopes {
@@ -352,6 +364,11 @@ func (s *ListIpamScopesResponseBodyIpamScopes) SetStatus(v string) *ListIpamScop
 
 func (s *ListIpamScopesResponseBodyIpamScopes) SetTags(v []*ListIpamScopesResponseBodyIpamScopesTags) *ListIpamScopesResponseBodyIpamScopes {
 	s.Tags = v
+	return s
+}
+
+func (s *ListIpamScopesResponseBodyIpamScopes) SetVSwitchConflictDetection(v bool) *ListIpamScopesResponseBodyIpamScopes {
+	s.VSwitchConflictDetection = &v
 	return s
 }
 

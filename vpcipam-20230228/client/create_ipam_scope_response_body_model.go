@@ -16,13 +16,13 @@ type iCreateIpamScopeResponseBody interface {
 }
 
 type CreateIpamScopeResponseBody struct {
-	// The ID of the IPAM scope.
+	// The instance ID of the IPAM scope.
 	//
 	// example:
 	//
 	// ipam-scope-glfmcyldpm8lsy****
 	IpamScopeId *string `json:"IpamScopeId,omitempty" xml:"IpamScopeId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

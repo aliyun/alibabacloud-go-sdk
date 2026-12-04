@@ -28,19 +28,19 @@ type iListIpamMembersRequest interface {
 }
 
 type ListIpamMembersRequest struct {
-	// The maximum number of entries to return on each page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A list of IDs of members managed by the IPAM trusted service.
+	// The IDs of the members managed by the IPAM trusted service.
 	MemberIds []*string `json:"MemberIds,omitempty" xml:"MemberIds,omitempty" type:"Repeated"`
-	// The token that is used to retrieve the next page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no more results are available.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// - If **NextToken*	- has a value, the value is the token for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListIpamMembersRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the hosted region of the IPAM. Call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to get the region ID.
+	// The ID of the region where IPAM is hosted. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//

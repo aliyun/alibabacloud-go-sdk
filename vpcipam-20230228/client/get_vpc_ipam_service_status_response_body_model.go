@@ -16,11 +16,11 @@ type iGetVpcIpamServiceStatusResponseBody interface {
 }
 
 type GetVpcIpamServiceStatusResponseBody struct {
-	// Indicates whether the IPAM service is enabled.
+	// Indicates whether IPAM is activated.
 	//
-	// - **true**: The service is enabled.
+	// - **true**: Activated.
 	//
-	// - **false**: The service is not enabled.
+	// - **false**: Not activated.
 	//
 	// example:
 	//

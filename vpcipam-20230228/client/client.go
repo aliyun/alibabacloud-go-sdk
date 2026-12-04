@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,42 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("regional")
-	client.EndpointMap = map[string]*string{
-		"us-west-1":             dara.String("vpcipam.us-west-1.aliyuncs.com"),
-		"us-east-1":             dara.String("vpcipam.us-east-1.aliyuncs.com"),
-		"me-east-1":             dara.String("vpcipam.me-east-1.aliyuncs.com"),
-		"me-central-1":          dara.String("vpcipam.me-central-1.aliyuncs.com"),
-		"eu-west-1":             dara.String("vpcipam.eu-west-1.aliyuncs.com"),
-		"eu-central-1":          dara.String("vpcipam.eu-central-1.aliyuncs.com"),
-		"cn-zhangjiakou":        dara.String("vpcipam.cn-zhangjiakou.aliyuncs.com"),
-		"cn-wulanchabu":         dara.String("vpcipam.cn-wulanchabu.aliyuncs.com"),
-		"cn-wuhan-lr":           dara.String("vpcipam.cn-wuhan-lr.aliyuncs.com"),
-		"cn-shenzhen-finance-1": dara.String("vpcipam.cn-shenzhen-finance-1.aliyuncs.com"),
-		"cn-shenzhen":           dara.String("vpcipam.cn-shenzhen.aliyuncs.com"),
-		"cn-shanghai-finance-1": dara.String("vpcipam.cn-shanghai-finance-1.aliyuncs.com"),
-		"cn-shanghai":           dara.String("vpcipam.cn-shanghai.aliyuncs.com"),
-		"cn-qingdao":            dara.String("vpcipam.cn-qingdao.aliyuncs.com"),
-		"cn-nanjing":            dara.String("vpcipam.cn-nanjing.aliyuncs.com"),
-		"cn-huhehaote":          dara.String("vpcipam.cn-huhehaote.aliyuncs.com"),
-		"cn-hongkong":           dara.String("vpcipam.cn-hongkong.aliyuncs.com"),
-		"cn-heyuan":             dara.String("vpcipam.cn-heyuan.aliyuncs.com"),
-		"cn-hangzhou-finance":   dara.String("vpcipam.cn-hangzhou-finance.aliyuncs.com"),
-		"cn-hangzhou":           dara.String("vpcipam.cn-hangzhou.aliyuncs.com"),
-		"cn-guangzhou":          dara.String("vpcipam.cn-guangzhou.aliyuncs.com"),
-		"cn-fuzhou":             dara.String("vpcipam.cn-fuzhou.aliyuncs.com"),
-		"cn-chengdu":            dara.String("vpcipam.cn-chengdu.aliyuncs.com"),
-		"cn-beijing-finance-1":  dara.String("vpcipam.cn-beijing-finance-1.aliyuncs.com"),
-		"cn-beijing":            dara.String("vpcipam.cn-beijing.aliyuncs.com"),
-		"ap-southeast-7":        dara.String("vpcipam.ap-southeast-7.aliyuncs.com"),
-		"ap-southeast-6":        dara.String("vpcipam.ap-southeast-6.aliyuncs.com"),
-		"ap-southeast-5":        dara.String("vpcipam.ap-southeast-5.aliyuncs.com"),
-		"ap-southeast-3":        dara.String("vpcipam.ap-southeast-3.aliyuncs.com"),
-		"ap-southeast-2":        dara.String("vpcipam.ap-southeast-2.aliyuncs.com"),
-		"ap-southeast-1":        dara.String("vpcipam.ap-southeast-1.aliyuncs.com"),
-		"ap-northeast-2":        dara.String("vpcipam.ap-northeast-2.aliyuncs.com"),
-		"ap-northeast-1":        dara.String("vpcipam.ap-northeast-1.aliyuncs.com"),
+	client.ProductId = dara.String("VpcIpam")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
 	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -93,27 +66,25 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Adds members to an IP Address Manager (IPAM).
+// Adds members to be managed by the IPAM trusted service.
 //
 // Description:
 //
-// - Only the delegated administrator of an IPAM instance in a resource directory can perform multi-account management.
+// - Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.
 //
-// - An IPAM delegated administrator can use an IPAM instance in only one region for multi-account management. A maximum of 1,000 member accounts can be added.
+// - The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
 //
-//		Notice:
+// <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice>
 //
-//	If you add a folder as a member, the system counts all member accounts of the resource directory that are in the folder.
+// - The types of managed members include Folder and Account:
 //
-// - Members can be of the Folder or Account type.
+//   - Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.
 //
-//   - Folder: The delegated IPAM administrator can view IP usage in the IPAM effective region for all resource directory member accounts in the folder.
+//   - Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.
 //
-//   - Account: The delegated IPAM administrator can view IP usage in the IPAM effective region for the specified resource directory member account.
+// - Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.
 //
-// - A managed member cannot share its resource discovery with the IPAM delegated administrator. The IPAM delegated administrator cannot add a member if that member has already shared its resource discovery.
-//
-// - Adding the first member enables the IPAM trusted service for the resource directory.
+// - After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.
 //
 // @param request - AddIpamMembersRequest
 //
@@ -185,27 +156,25 @@ func (client *Client) AddIpamMembersWithOptions(request *AddIpamMembersRequest, 
 
 // Summary:
 //
-// Adds members to an IP Address Manager (IPAM).
+// Adds members to be managed by the IPAM trusted service.
 //
 // Description:
 //
-// - Only the delegated administrator of an IPAM instance in a resource directory can perform multi-account management.
+// - Multi-account management in IPAM can only be performed by the IPAM delegated administrator of a resource directory.
 //
-// - An IPAM delegated administrator can use an IPAM instance in only one region for multi-account management. A maximum of 1,000 member accounts can be added.
+// - The IPAM delegated administrator can select an IPAM instance in only one region for multi-account management. The total number of managed member accounts cannot exceed 1,000.
 //
-//		Notice:
+// <notice>When the managed member is of the Folder type, the number of managed member accounts is calculated based on the number of resource directory member accounts contained in the folder.</notice>
 //
-//	If you add a folder as a member, the system counts all member accounts of the resource directory that are in the folder.
+// - The types of managed members include Folder and Account:
 //
-// - Members can be of the Folder or Account type.
+//   - Folder: The IPAM delegated administrator can view the IP address usage of all resource directory member accounts under the folder in the region where IPAM takes effect.
 //
-//   - Folder: The delegated IPAM administrator can view IP usage in the IPAM effective region for all resource directory member accounts in the folder.
+//   - Account: The IPAM delegated administrator can view the IP address usage of a specified resource directory account in the region where IPAM takes effect.
 //
-//   - Account: The delegated IPAM administrator can view IP usage in the IPAM effective region for the specified resource directory member account.
+// - Managed members are not allowed to share resource discovery with the IPAM delegated administrator. The IPAM delegated administrator is also not allowed to manage members that have already shared their resource discovery with the administrator.
 //
-// - A managed member cannot share its resource discovery with the IPAM delegated administrator. The IPAM delegated administrator cannot add a member if that member has already shared its resource discovery.
-//
-// - Adding the first member enables the IPAM trusted service for the resource directory.
+// - After the IPAM delegated administrator adds a managed member for the first time, the IPAM trusted service for the resource directory is enabled.
 //
 // @param request - AddIpamMembersRequest
 //
@@ -227,19 +196,19 @@ func (client *Client) AddIpamMembers(request *AddIpamMembersRequest) (_result *A
 //
 // Description:
 //
-// - Before provisioning a CIDR block, make sure that you have created an IPAM pool. You can call **CreateIpamPool*	- to create an IPAM pool.
+// - Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call **CreateIpamPool*	- to create a pool.
 //
-// - If the parent pool does not have a provisioned CIDR block, the subpool does not support CIDR block provisioning.
+// - If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.
 //
-// - If the parent pool has a provisioned CIDR block, the subpool can have a provisioned CIDR block, and the provisioned CIDR block must be a subset of the parent pool\\"s provisioned CIDR block.
+// - If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.
 //
-// - If the parent pool has a provisioned CIDR block and also has CIDR allocations, the CIDR block provisioned for the subpool must not conflict with the existing CIDR allocations.
+// - If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.
 //
-// - The request to provision a CIDR block for an IPAM pool must be initiated from the IPAM hosted region.
+// - Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.
 //
-// - The CIDR block provisioned for an IPAM pool must not conflict with CIDR blocks provisioned for other pools within the same scope.
+// - The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.
 //
-// - The number of CIDR blocks that can be provisioned for a pool is limited. The default maximum for a public IPv6 top-level pool is 1. The default maximum for other types of pools is 50.
+// - The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.
 //
 // @param request - AddIpamPoolCidrRequest
 //
@@ -307,19 +276,19 @@ func (client *Client) AddIpamPoolCidrWithOptions(request *AddIpamPoolCidrRequest
 //
 // Description:
 //
-// - Before provisioning a CIDR block, make sure that you have created an IPAM pool. You can call **CreateIpamPool*	- to create an IPAM pool.
+// - Before provisioning a CIDR block, ensure that you have created an IPAM pool. You can call **CreateIpamPool*	- to create a pool.
 //
-// - If the parent pool does not have a provisioned CIDR block, the subpool does not support CIDR block provisioning.
+// - If the parent pool does not have a provisioned CIDR block, you cannot provision a CIDR block for the child pool.
 //
-// - If the parent pool has a provisioned CIDR block, the subpool can have a provisioned CIDR block, and the provisioned CIDR block must be a subset of the parent pool\\"s provisioned CIDR block.
+// - If the parent pool has a provisioned CIDR block, you can provision a CIDR block for the child pool. The provisioned CIDR block must be a subset of the CIDR block provisioned for the parent pool.
 //
-// - If the parent pool has a provisioned CIDR block and also has CIDR allocations, the CIDR block provisioned for the subpool must not conflict with the existing CIDR allocations.
+// - If the parent pool has a provisioned CIDR block and a CIDR allocation, the CIDR block provisioned for the child pool cannot conflict with the existing CIDR allocation.
 //
-// - The request to provision a CIDR block for an IPAM pool must be initiated from the IPAM hosted region.
+// - Requests to provision a CIDR block for a pool must be initiated from the IPAM hosted region.
 //
-// - The CIDR block provisioned for an IPAM pool must not conflict with CIDR blocks provisioned for other pools within the same scope.
+// - The CIDR block provisioned for an IPAM pool cannot conflict with the CIDR blocks provisioned for other pools within the same scope.
 //
-// - The number of CIDR blocks that can be provisioned for a pool is limited. The default maximum for a public IPv6 top-level pool is 1. The default maximum for other types of pools is 50.
+// - The number of CIDR blocks that can be provisioned for a pool is limited. By default, a public IPv6 top-level pool supports up to 1 CIDR block, and other types of pools support up to 50 CIDR blocks.
 //
 // @param request - AddIpamPoolCidrRequest
 //
@@ -337,11 +306,11 @@ func (client *Client) AddIpamPoolCidr(request *AddIpamPoolCidrRequest) (_result 
 
 // Summary:
 //
-// Associates a resource discovery with an IPAM instance.
+// Associates resource discovery with an IPAM instance.
 //
 // Description:
 //
-// - You can associate a resource discovery instance with an IPAM instance only once.
+// - A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.
 //
 // @param request - AssociateIpamResourceDiscoveryRequest
 //
@@ -417,11 +386,11 @@ func (client *Client) AssociateIpamResourceDiscoveryWithOptions(request *Associa
 
 // Summary:
 //
-// Associates a resource discovery with an IPAM instance.
+// Associates resource discovery with an IPAM instance.
 //
 // Description:
 //
-// - You can associate a resource discovery instance with an IPAM instance only once.
+// - A specified resource discovery instance and an IPAM instance can have only one association. Duplicate associations are not allowed.
 //
 // @param request - AssociateIpamResourceDiscoveryRequest
 //
@@ -439,7 +408,7 @@ func (client *Client) AssociateIpamResourceDiscovery(request *AssociateIpamResou
 
 // Summary:
 //
-// Changes the resource group of an IPAM resource.
+// Modifies the resource group to which an IPAM resource belongs.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -511,7 +480,7 @@ func (client *Client) ChangeResourceGroupWithOptions(request *ChangeResourceGrou
 
 // Summary:
 //
-// Changes the resource group of an IPAM resource.
+// Modifies the resource group to which an IPAM resource belongs.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -529,19 +498,21 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// Creates an IP Address Manager (IPAM).
+// Creates an IPAM instance.
 //
 // Description:
 //
-// - You can create only one IPAM with each Alibaba Cloud account in each region.
+// ## Operation description
 //
-// - Only IPv4 IP addresses can be allocated.
+// - Each Alibaba Cloud account can create only one IPAM instance in each region.
+//
+// - Currently, IPAM supports only the allocation of IPv4 addresses.
 //
 // - When you create an IPAM instance:
 //
-//   - If there is no custom resource discovery in the region, the system creates a default resource discovery associated with the IPAM instance.
+//   - If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.
 //
-//   - If there is a custom resource discovery in the region, the system converts it to a default resource discovery and associates it with the IPAM instance.
+//   - If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.
 //
 // @param request - CreateIpamRequest
 //
@@ -629,19 +600,21 @@ func (client *Client) CreateIpamWithOptions(request *CreateIpamRequest, runtime 
 
 // Summary:
 //
-// Creates an IP Address Manager (IPAM).
+// Creates an IPAM instance.
 //
 // Description:
 //
-// - You can create only one IPAM with each Alibaba Cloud account in each region.
+// ## Operation description
 //
-// - Only IPv4 IP addresses can be allocated.
+// - Each Alibaba Cloud account can create only one IPAM instance in each region.
+//
+// - Currently, IPAM supports only the allocation of IPv4 addresses.
 //
 // - When you create an IPAM instance:
 //
-//   - If there is no custom resource discovery in the region, the system creates a default resource discovery associated with the IPAM instance.
+//   - If no custom resource discovery instance exists in the current region, the system automatically creates a default resource discovery instance and associates it with the IPAM instance.
 //
-//   - If there is a custom resource discovery in the region, the system converts it to a default resource discovery and associates it with the IPAM instance.
+//   - If a custom resource discovery instance already exists in the current region, the system converts it into a default resource discovery instance and associates it with the IPAM instance.
 //
 // @param request - CreateIpamRequest
 //
@@ -659,11 +632,11 @@ func (client *Client) CreateIpam(request *CreateIpamRequest) (_result *CreateIpa
 
 // Summary:
 //
-// Create an IPAM address pool.
+// Creates an IPAM pool.
 //
 // Description:
 //
-// - The default maximum number of public IPv6 top-level pools per ISP type per region is 1.
+// - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
 //
 // @param request - CreateIpamPoolRequest
 //
@@ -783,11 +756,11 @@ func (client *Client) CreateIpamPoolWithOptions(request *CreateIpamPoolRequest, 
 
 // Summary:
 //
-// Create an IPAM address pool.
+// Creates an IPAM pool.
 //
 // Description:
 //
-// - The default maximum number of public IPv6 top-level pools per ISP type per region is 1.
+// - By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.
 //
 // @param request - CreateIpamPoolRequest
 //
@@ -809,13 +782,13 @@ func (client *Client) CreateIpamPool(request *CreateIpamPoolRequest) (_result *C
 //
 // Description:
 //
-// - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to it. You can call the **CreateIpamPool*	- operation to create an IPAM pool and the **AddIpamPoolCidr*	- operation to add a CIDR block to the pool.
+// - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the **CreateIpamPool*	- and **AddIpamPoolCidr*	- operations to create an IPAM pool and add a CIDR block to the pool, respectively.
 //
-// - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the mask must be within the range specified for the IPAM pool.
+// - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.
 //
-// - If an IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool is located.
+// - If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.
 //
-// - The custom reserved CIDR block must not conflict with existing CIDR block allocations in the IPAM pool.
+// - The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.
 //
 // @param request - CreateIpamPoolAllocationRequest
 //
@@ -891,13 +864,13 @@ func (client *Client) CreateIpamPoolAllocationWithOptions(request *CreateIpamPoo
 //
 // Description:
 //
-// - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to it. You can call the **CreateIpamPool*	- operation to create an IPAM pool and the **AddIpamPoolCidr*	- operation to add a CIDR block to the pool.
+// - Before you create a custom reserved CIDR block, ensure that you have created an IPAM pool and added a CIDR block to the pool. You can call the **CreateIpamPool*	- and **AddIpamPoolCidr*	- operations to create an IPAM pool and add a CIDR block to the pool, respectively.
 //
-// - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the mask must be within the range specified for the IPAM pool.
+// - When you specify the Cidr or CidrMask parameter to create a custom reserved CIDR block, the corresponding mask must fall within the range specified for the IPAM pool.
 //
-// - If an IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool is located.
+// - If the IPAM pool has a region attribute, the request to create a custom reserved CIDR block must be initiated from the region where the pool resides.
 //
-// - The custom reserved CIDR block must not conflict with existing CIDR block allocations in the IPAM pool.
+// - The custom reserved CIDR block to be created must not conflict with existing CIDR allocations in the IPAM pool.
 //
 // @param request - CreateIpamPoolAllocationRequest
 //
@@ -915,13 +888,13 @@ func (client *Client) CreateIpamPoolAllocation(request *CreateIpamPoolAllocation
 
 // Summary:
 //
-// Creates a resource discovery instance of a custom type.
+// Creates a custom resource discovery instance.
 //
 // Description:
 //
-// - Each Alibaba Cloud account can have only one resource discovery instance in each region.
+// - Each Alibaba Cloud account supports only one resource discovery instance per region.
 //
-// - This operation creates only resource discovery instances of a custom type.
+// - This API operation only supports creating custom resource discovery instances.
 //
 // @param request - CreateIpamResourceDiscoveryRequest
 //
@@ -1009,13 +982,13 @@ func (client *Client) CreateIpamResourceDiscoveryWithOptions(request *CreateIpam
 
 // Summary:
 //
-// Creates a resource discovery instance of a custom type.
+// Creates a custom resource discovery instance.
 //
 // Description:
 //
-// - Each Alibaba Cloud account can have only one resource discovery instance in each region.
+// - Each Alibaba Cloud account supports only one resource discovery instance per region.
 //
-// - This operation creates only resource discovery instances of a custom type.
+// - This API operation only supports creating custom resource discovery instances.
 //
 // @param request - CreateIpamResourceDiscoveryRequest
 //
@@ -1033,7 +1006,7 @@ func (client *Client) CreateIpamResourceDiscovery(request *CreateIpamResourceDis
 
 // Summary:
 //
-// Creates scopes for IPAM to manage private and public IP addresses.
+// Creates private and public IPAM scopes to manage private and public IP addresses, respectively.
 //
 // @param request - CreateIpamScopeRequest
 //
@@ -1100,6 +1073,10 @@ func (client *Client) CreateIpamScopeWithOptions(request *CreateIpamScopeRequest
 		query["Tag"] = request.Tag
 	}
 
+	if !dara.IsNil(request.VSwitchConflictDetection) {
+		query["VSwitchConflictDetection"] = request.VSwitchConflictDetection
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -1125,7 +1102,7 @@ func (client *Client) CreateIpamScopeWithOptions(request *CreateIpamScopeRequest
 
 // Summary:
 //
-// Creates scopes for IPAM to manage private and public IP addresses.
+// Creates private and public IPAM scopes to manage private and public IP addresses, respectively.
 //
 // @param request - CreateIpamScopeRequest
 //
@@ -1147,15 +1124,15 @@ func (client *Client) CreateIpamScope(request *CreateIpamScopeRequest) (_result 
 //
 // Description:
 //
-// ## Prerequisites
+// ## Before you begin
 //
-// - Before you delete an IPAM instance, ensure that all IPAM pools in the instance are deleted. You can call the **DeleteIpamPool*	- operation to delete the IPAM pools.
+// - Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the **DeleteIpamPool*	- operation to delete IPAM pools.
 //
-// - Before you delete an IPAM instance, ensure that all custom IPAM scopes in the instance are deleted. You can call the **DeleteIpamScope*	- operation to delete the IPAM scopes.
+// - Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the **DeleteIpamScope*	- operation to delete IPAM scopes.
 //
-// - Before you delete an IPAM instance, ensure that the default resource discovery instance is not shared.
+// - Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.
 //
-// - Before you delete an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
+// - Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
 //
 // @param request - DeleteIpamRequest
 //
@@ -1231,15 +1208,15 @@ func (client *Client) DeleteIpamWithOptions(request *DeleteIpamRequest, runtime 
 //
 // Description:
 //
-// ## Prerequisites
+// ## Before you begin
 //
-// - Before you delete an IPAM instance, ensure that all IPAM pools in the instance are deleted. You can call the **DeleteIpamPool*	- operation to delete the IPAM pools.
+// - Before deleting an IPAM instance, ensure that all IPAM pools under the IPAM instance are deleted. You can call the **DeleteIpamPool*	- operation to delete IPAM pools.
 //
-// - Before you delete an IPAM instance, ensure that all custom IPAM scopes in the instance are deleted. You can call the **DeleteIpamScope*	- operation to delete the IPAM scopes.
+// - Before deleting an IPAM instance, ensure that all newly created IPAM scopes under the IPAM instance are deleted. You can call the **DeleteIpamScope*	- operation to delete IPAM scopes.
 //
-// - Before you delete an IPAM instance, ensure that the default resource discovery instance is not shared.
+// - Before deleting an IPAM instance, ensure that the default resource discovery instance under the IPAM instance is not shared.
 //
-// - Before you delete an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
+// - Before deleting an IPAM instance, ensure that no shared resource discovery instances are associated with the IPAM instance.
 //
 // @param request - DeleteIpamRequest
 //
@@ -1263,13 +1240,13 @@ func (client *Client) DeleteIpam(request *DeleteIpamRequest) (_result *DeleteIpa
 //
 // ### Usage notes
 //
-// - Before deleting a parent pool, make sure that all subpools under the parent pool have been deleted.
+// - Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.
 //
-// - When a parent pool has an effective region configured and has addresses that have already been allocated, the parent pool cannot be deleted.
+// - You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.
 //
-// - When a subpool has an effective region configured and has addresses that have already been allocated, the subpool cannot be deleted.
+// - You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.
 //
-// - When a pool has a sharing relationship, the pool cannot be deleted.
+// - You cannot delete a pool if the pool is shared.
 //
 // @param request - DeleteIpamPoolRequest
 //
@@ -1347,13 +1324,13 @@ func (client *Client) DeleteIpamPoolWithOptions(request *DeleteIpamPoolRequest, 
 //
 // ### Usage notes
 //
-// - Before deleting a parent pool, make sure that all subpools under the parent pool have been deleted.
+// - Before deleting a parent pool, ensure that all subpools under the parent pool have been deleted.
 //
-// - When a parent pool has an effective region configured and has addresses that have already been allocated, the parent pool cannot be deleted.
+// - You cannot delete a parent pool if an effective region is configured for the parent pool and the parent pool has allocated IP addresses.
 //
-// - When a subpool has an effective region configured and has addresses that have already been allocated, the subpool cannot be deleted.
+// - You cannot delete a subpool if an effective region is configured for the subpool and the subpool has allocated IP addresses.
 //
-// - When a pool has a sharing relationship, the pool cannot be deleted.
+// - You cannot delete a pool if the pool is shared.
 //
 // @param request - DeleteIpamPoolRequest
 //
@@ -1445,17 +1422,17 @@ func (client *Client) DeleteIpamPoolAllocation(request *DeleteIpamPoolAllocation
 
 // Summary:
 //
-// Deletes a provisioned CIDR block from an IP Address Manager (IPAM) pool.
+// Deletes a preset CIDR block from an IPAM pool.
 //
 // Description:
 //
-// - If CIDR blocks are provisioned in both a parent pool and its sub-pools, delete the CIDR blocks from the sub-pools before you delete the CIDR block from the parent pool.
+// - If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.
 //
-// - If a CIDR block is provisioned only in a parent pool, you can delete the CIDR block directly from the parent pool.
+// - If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.
 //
-// - If allocations exist from the provisioned CIDR block, delete the allocations before you delete the CIDR block.
+// - If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.
 //
-// - Requests to delete a provisioned CIDR block from an IPAM pool must be sent from the region where the IPAM is deployed.
+// - Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.
 //
 // @param request - DeleteIpamPoolCidrRequest
 //
@@ -1515,17 +1492,17 @@ func (client *Client) DeleteIpamPoolCidrWithOptions(request *DeleteIpamPoolCidrR
 
 // Summary:
 //
-// Deletes a provisioned CIDR block from an IP Address Manager (IPAM) pool.
+// Deletes a preset CIDR block from an IPAM pool.
 //
 // Description:
 //
-// - If CIDR blocks are provisioned in both a parent pool and its sub-pools, delete the CIDR blocks from the sub-pools before you delete the CIDR block from the parent pool.
+// - If CIDR blocks are preset in both the parent pool and the child pool, you must delete the CIDR block from the child pool before you delete the CIDR block from the parent pool.
 //
-// - If a CIDR block is provisioned only in a parent pool, you can delete the CIDR block directly from the parent pool.
+// - If a CIDR block is preset only in the parent pool, you can directly delete the CIDR block from the parent pool.
 //
-// - If allocations exist from the provisioned CIDR block, delete the allocations before you delete the CIDR block.
+// - If allocations are created under the preset CIDR block, you must delete the allocations before you delete the CIDR block.
 //
-// - Requests to delete a provisioned CIDR block from an IPAM pool must be sent from the region where the IPAM is deployed.
+// - Requests to delete a preset CIDR block from an IPAM pool must be initiated from the IPAM hosted region.
 //
 // @param request - DeleteIpamPoolCidrRequest
 //
@@ -1543,11 +1520,11 @@ func (client *Client) DeleteIpamPoolCidr(request *DeleteIpamPoolCidrRequest) (_r
 
 // Summary:
 //
-// Deletes a resource discovery instance.
+// Deletes a custom resource discovery instance.
 //
 // Description:
 //
-// - A resource discovery instance cannot be deleted if it is shared.
+// - You cannot delete a resource discovery instance that is shared.
 //
 // @param request - DeleteIpamResourceDiscoveryRequest
 //
@@ -1619,11 +1596,11 @@ func (client *Client) DeleteIpamResourceDiscoveryWithOptions(request *DeleteIpam
 
 // Summary:
 //
-// Deletes a resource discovery instance.
+// Deletes a custom resource discovery instance.
 //
 // Description:
 //
-// - A resource discovery instance cannot be deleted if it is shared.
+// - You cannot delete a resource discovery instance that is shared.
 //
 // @param request - DeleteIpamResourceDiscoveryRequest
 //
@@ -1647,9 +1624,9 @@ func (client *Client) DeleteIpamResourceDiscovery(request *DeleteIpamResourceDis
 //
 // ### Usage notes
 //
-// - You cannot delete the two default IPAM scopes that the system automatically creates.
+// - You cannot delete the two default IPAM scopes created by the system.
 //
-// - Before you delete a custom IPAM scope, ensure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool*	- operation to delete an IPAM pool.
+// - Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool*	- operation to delete IPAM pools.
 //
 // @param request - DeleteIpamScopeRequest
 //
@@ -1727,9 +1704,9 @@ func (client *Client) DeleteIpamScopeWithOptions(request *DeleteIpamScopeRequest
 //
 // ### Usage notes
 //
-// - You cannot delete the two default IPAM scopes that the system automatically creates.
+// - You cannot delete the two default IPAM scopes created by the system.
 //
-// - Before you delete a custom IPAM scope, ensure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool*	- operation to delete an IPAM pool.
+// - Before you delete a custom IPAM scope, make sure that all IPAM pools in the scope are deleted. You can call the **DeleteIpamPool*	- operation to delete IPAM pools.
 //
 // @param request - DeleteIpamScopeRequest
 //
@@ -1841,7 +1818,7 @@ func (client *Client) DissociateIpamResourceDiscovery(request *DissociateIpamRes
 
 // Summary:
 //
-// Queries a specified CIDR block allocation in an IPAM pool.
+// Queries the details of a specified IPAM pool CIDR allocation.
 //
 // @param request - GetIpamPoolAllocationRequest
 //
@@ -1881,7 +1858,7 @@ func (client *Client) GetIpamPoolAllocationWithOptions(request *GetIpamPoolAlloc
 
 // Summary:
 //
-// Queries a specified CIDR block allocation in an IPAM pool.
+// Queries the details of a specified IPAM pool CIDR allocation.
 //
 // @param request - GetIpamPoolAllocationRequest
 //
@@ -1957,7 +1934,7 @@ func (client *Client) GetIpamPoolNextAvailableCidr(request *GetIpamPoolNextAvail
 
 // Summary:
 //
-// Retrieves the status of the IPAM service.
+// Queries the activation status of the IPAM feature.
 //
 // @param request - GetVpcIpamServiceStatusRequest
 //
@@ -2021,7 +1998,7 @@ func (client *Client) GetVpcIpamServiceStatusWithOptions(request *GetVpcIpamServ
 
 // Summary:
 //
-// Retrieves the status of the IPAM service.
+// Queries the activation status of the IPAM feature.
 //
 // @param request - GetVpcIpamServiceStatusRequest
 //
@@ -2161,7 +2138,7 @@ func (client *Client) ListIpamDiscoveredIpAddresses(request *ListIpamDiscoveredI
 
 // Summary:
 //
-// Queries resource information under a resource discovery.
+// Queries the information about resources in resource discovery.
 //
 // @param request - ListIpamDiscoveredResourceRequest
 //
@@ -2225,7 +2202,7 @@ func (client *Client) ListIpamDiscoveredResourceWithOptions(request *ListIpamDis
 
 // Summary:
 //
-// Queries resource information under a resource discovery.
+// Queries the information about resources in resource discovery.
 //
 // @param request - ListIpamDiscoveredResourceRequest
 //
@@ -2243,7 +2220,7 @@ func (client *Client) ListIpamDiscoveredResource(request *ListIpamDiscoveredReso
 
 // Summary:
 //
-// Lists the members managed by the IPAM trusted service.
+// Queries the members managed by the IPAM trusted service.
 //
 // @param request - ListIpamMembersRequest
 //
@@ -2315,7 +2292,7 @@ func (client *Client) ListIpamMembersWithOptions(request *ListIpamMembersRequest
 
 // Summary:
 //
-// Lists the members managed by the IPAM trusted service.
+// Queries the members managed by the IPAM trusted service.
 //
 // @param request - ListIpamMembersRequest
 //
@@ -2333,7 +2310,7 @@ func (client *Client) ListIpamMembers(request *ListIpamMembersRequest) (_result 
 
 // Summary:
 //
-// Queries CIDR block allocations in an IPAM pool.
+// Queries the CIDR allocations of an IPAM pool.
 //
 // @param request - ListIpamPoolAllocationsRequest
 //
@@ -2401,7 +2378,7 @@ func (client *Client) ListIpamPoolAllocationsWithOptions(request *ListIpamPoolAl
 
 // Summary:
 //
-// Queries CIDR block allocations in an IPAM pool.
+// Queries the CIDR allocations of an IPAM pool.
 //
 // @param request - ListIpamPoolAllocationsRequest
 //
@@ -2497,7 +2474,7 @@ func (client *Client) ListIpamPoolCidrs(request *ListIpamPoolCidrsRequest) (_res
 
 // Summary:
 //
-// Queries IPAM pools.
+// Queries IPAM pool information.
 //
 // @param request - ListIpamPoolsRequest
 //
@@ -2605,7 +2582,7 @@ func (client *Client) ListIpamPoolsWithOptions(request *ListIpamPoolsRequest, ru
 
 // Summary:
 //
-// Queries IPAM pools.
+// Queries IPAM pool information.
 //
 // @param request - ListIpamPoolsRequest
 //
@@ -2717,7 +2694,7 @@ func (client *Client) ListIpamResourceCidrs(request *ListIpamResourceCidrsReques
 
 // Summary:
 //
-// Retrieves a list of IPAM resource discovery instances.
+// Queries IPAM resource discovery instances.
 //
 // @param request - ListIpamResourceDiscoveriesRequest
 //
@@ -2809,7 +2786,7 @@ func (client *Client) ListIpamResourceDiscoveriesWithOptions(request *ListIpamRe
 
 // Summary:
 //
-// Retrieves a list of IPAM resource discovery instances.
+// Queries IPAM resource discovery instances.
 //
 // @param request - ListIpamResourceDiscoveriesRequest
 //
@@ -2921,7 +2898,7 @@ func (client *Client) ListIpamResourceDiscoveryAssociations(request *ListIpamRes
 
 // Summary:
 //
-// Queries IPAM scopes.
+// Queries the details of IPAM scopes.
 //
 // @param request - ListIpamScopesRequest
 //
@@ -3013,7 +2990,7 @@ func (client *Client) ListIpamScopesWithOptions(request *ListIpamScopesRequest, 
 
 // Summary:
 //
-// Queries IPAM scopes.
+// Queries the details of IPAM scopes.
 //
 // @param request - ListIpamScopesRequest
 //
@@ -3031,7 +3008,7 @@ func (client *Client) ListIpamScopes(request *ListIpamScopesRequest) (_result *L
 
 // Summary:
 //
-// Queries one or more IPAMs.
+// Queries IPAM instances.
 //
 // @param request - ListIpamsRequest
 //
@@ -3115,7 +3092,7 @@ func (client *Client) ListIpamsWithOptions(request *ListIpamsRequest, runtime *d
 
 // Summary:
 //
-// Queries one or more IPAMs.
+// Queries IPAM instances.
 //
 // @param request - ListIpamsRequest
 //
@@ -3337,11 +3314,11 @@ func (client *Client) OpenVpcIpamService(request *OpenVpcIpamServiceRequest) (_r
 
 // Summary:
 //
-// Removes members from the IPAM trusted service.
+// Removes members managed by the IPAM trusted service.
 //
 // Description:
 //
-// - If the delegated IPAM administrator removes the last member, the IPAM trusted service is disabled for the resource directory.
+// - After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.
 //
 // @param request - RemoveIpamMembersRequest
 //
@@ -3413,11 +3390,11 @@ func (client *Client) RemoveIpamMembersWithOptions(request *RemoveIpamMembersReq
 
 // Summary:
 //
-// Removes members from the IPAM trusted service.
+// Removes members managed by the IPAM trusted service.
 //
 // Description:
 //
-// - If the delegated IPAM administrator removes the last member, the IPAM trusted service is disabled for the resource directory.
+// - After the IPAM delegated administrator removes the last managed member, the IPAM trusted service for the resource directory is disabled.
 //
 // @param request - RemoveIpamMembersRequest
 //
@@ -3957,6 +3934,104 @@ func (client *Client) UpdateIpamPoolAllocation(request *UpdateIpamPoolAllocation
 
 // Summary:
 //
+// Moves resources from the current IPAM scope to a destination IPAM scope.
+//
+// @param request - UpdateIpamResourceCidrRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateIpamResourceCidrResponse
+func (client *Client) UpdateIpamResourceCidrWithOptions(request *UpdateIpamResourceCidrRequest, runtime *dara.RuntimeOptions) (_result *UpdateIpamResourceCidrResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.CurrentIpamScopeId) {
+		query["CurrentIpamScopeId"] = request.CurrentIpamScopeId
+	}
+
+	if !dara.IsNil(request.DestinationIpamScopeId) {
+		query["DestinationIpamScopeId"] = request.DestinationIpamScopeId
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.OwnerAccount) {
+		query["OwnerAccount"] = request.OwnerAccount
+	}
+
+	if !dara.IsNil(request.OwnerId) {
+		query["OwnerId"] = request.OwnerId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Resource) {
+		query["Resource"] = request.Resource
+	}
+
+	if !dara.IsNil(request.ResourceOwnerAccount) {
+		query["ResourceOwnerAccount"] = request.ResourceOwnerAccount
+	}
+
+	if !dara.IsNil(request.ResourceOwnerId) {
+		query["ResourceOwnerId"] = request.ResourceOwnerId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateIpamResourceCidr"),
+		Version:     dara.String("2023-02-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateIpamResourceCidrResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Moves resources from the current IPAM scope to a destination IPAM scope.
+//
+// @param request - UpdateIpamResourceCidrRequest
+//
+// @return UpdateIpamResourceCidrResponse
+func (client *Client) UpdateIpamResourceCidr(request *UpdateIpamResourceCidrRequest) (_result *UpdateIpamResourceCidrResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateIpamResourceCidrResponse{}
+	_body, _err := client.UpdateIpamResourceCidrWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies a resource discovery instance.
 //
 // Description:
@@ -4128,6 +4203,10 @@ func (client *Client) UpdateIpamScopeWithOptions(request *UpdateIpamScopeRequest
 
 	if !dara.IsNil(request.ResourceOwnerId) {
 		query["ResourceOwnerId"] = request.ResourceOwnerId
+	}
+
+	if !dara.IsNil(request.VSwitchConflictDetection) {
+		query["VSwitchConflictDetection"] = request.VSwitchConflictDetection
 	}
 
 	req := &openapiutil.OpenApiRequest{

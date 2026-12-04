@@ -14,7 +14,7 @@ type iAddIpamMembersResponseBody interface {
 }
 
 type AddIpamMembersResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

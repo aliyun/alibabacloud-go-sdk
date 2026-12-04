@@ -24,25 +24,25 @@ type iListIpamsResponseBody interface {
 }
 
 type ListIpamsResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned for the paginated query.
 	//
 	// example:
 	//
 	// 10
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// A list of IPAM instances.
+	// The list of IPAM instances.
 	Ipams []*ListIpamsResponseBodyIpams `json:"Ipams,omitempty" xml:"Ipams,omitempty" type:"Repeated"`
-	// The maximum number of entries returned per page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query is to be sent.
 	//
-	// - If a value is returned for **NextToken**, the value is the token that is used for the next query.
+	// - If **NextToken*	- has a return value, the value indicates the token used to start the next query.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ func (s *ListIpamsResponseBody) Validate() error {
 }
 
 type ListIpamsResponseBodyIpams struct {
-	// The time when the IPAM was created.
+	// The time when the IPAM was created. The time follows the ISO 8601 standard and is in the UTC time zone.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ListIpamsResponseBodyIpams struct {
 	//
 	// ipam-res-disco-assoc-jt5fac8twugdbbgip****
 	DefaultResourceDiscoveryAssociationId *string `json:"DefaultResourceDiscoveryAssociationId,omitempty" xml:"DefaultResourceDiscoveryAssociationId,omitempty"`
-	// The ID of the default resource discovery.
+	// The instance ID of the default resource discovery.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type ListIpamsResponseBodyIpams struct {
 	//
 	// test description
 	IpamDescription *string `json:"IpamDescription,omitempty" xml:"IpamDescription,omitempty"`
-	// The ID of the IPAM.
+	// The instance ID of the IPAM.
 	//
 	// example:
 	//
@@ -174,47 +174,47 @@ type ListIpamsResponseBodyIpams struct {
 	//
 	// test
 	IpamName *string `json:"IpamName,omitempty" xml:"IpamName,omitempty"`
-	// The status of the IPAM. Valid values:
+	// The status of the IPAM instance. Valid values:
 	//
-	// - **Creating**: The IPAM is being created.
+	// - **Creating**: The instance is being created.
 	//
-	// - **Created**: The IPAM is created.
+	// - **Created**: The instance is created.
 	//
-	// - **Deleting**: The IPAM is being deleted.
+	// - **Deleting**: The instance is being deleted.
 	//
-	// - **Deleted**: The IPAM is deleted.
+	// - **Deleted**: The instance is deleted.
 	//
 	// example:
 	//
 	// Created
 	IpamStatus *string `json:"IpamStatus,omitempty" xml:"IpamStatus,omitempty"`
-	// The list of operating regions of the IPAM.
+	// The list of effective regions for the IPAM.
 	OperatingRegionList []*string `json:"OperatingRegionList,omitempty" xml:"OperatingRegionList,omitempty" type:"Repeated"`
-	// The ID of the Alibaba Cloud account to which the IPAM belongs.
+	// The Alibaba Cloud account of the resource owner of the IPAM instance.
 	//
 	// example:
 	//
 	// 1210123456******
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the default private scope that is automatically created when you create the IPAM.
+	// The ID of the default private IPAM scope created by the system after the IPAM is created.
 	//
 	// example:
 	//
 	// ipam-scope-okoerbco6unqfr****
 	PrivateDefaultScopeId *string `json:"PrivateDefaultScopeId,omitempty" xml:"PrivateDefaultScopeId,omitempty"`
-	// The ID of the default public scope that is automatically created when you create the IPAM.
+	// The ID of the default public IPAM scope created by the system after the IPAM is created.
 	//
 	// example:
 	//
 	// ipam-scope-ovb76p1g1m19dr****
 	PublicDefaultScopeId *string `json:"PublicDefaultScopeId,omitempty" xml:"PublicDefaultScopeId,omitempty"`
-	// The ID of the region where the IPAM is created.
+	// The region ID of the queried IPAM instance.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The number of resource discovery associations.
+	// The number of resource discovery.
 	//
 	// example:
 	//
@@ -226,13 +226,13 @@ type ListIpamsResponseBodyIpams struct {
 	//
 	// rg-aek2dbprgpt****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The number of scopes in the IPAM. Valid values: 2 to **5**.
+	// The number of IPAM scopes. Valid values: **2 to 5**.
 	//
 	// example:
 	//
 	// 2
 	ScopeCount *int32 `json:"ScopeCount,omitempty" xml:"ScopeCount,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tags []*ListIpamsResponseBodyIpamsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

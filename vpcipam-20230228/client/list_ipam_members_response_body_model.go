@@ -24,37 +24,37 @@ type iListIpamMembersResponseBody interface {
 }
 
 type ListIpamMembersResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned in the paginated query.
 	//
 	// example:
 	//
 	// 6
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The maximum number of entries returned on each page. Valid values: 1 to 100. Default value: 10.
+	// The maximum number of entries to return for a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A list of members managed by the IPAM trusted service.
+	// The information about the members managed by the IPAM trusted service.
 	MemberInfos []*ListIpamMembersResponseBodyMemberInfos `json:"MemberInfos,omitempty" xml:"MemberInfos,omitempty" type:"Repeated"`
-	// The token that is used to retrieve the next page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no more results are available.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// - If **NextToken*	- has a value, the value is the token for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// B90776C8-F703-51D5-893A-AD1CA699D535
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that match the query.
+	// The total number of entries queried.
 	//
 	// example:
 	//
@@ -138,17 +138,17 @@ func (s *ListIpamMembersResponseBody) Validate() error {
 }
 
 type ListIpamMembersResponseBodyMemberInfos struct {
-	// The time when the member was added.
+	// The time when the member was added. The time is in the ISO 8601 format and the UTC time zone.
 	//
 	// example:
 	//
 	// 2025-07-11T07:18:07Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The member ID.
+	// The ID of the member.
 	//
-	// - **Folder ID**: The ID of the folder.
+	// - **Folder ID**: the ID of the folder.
 	//
-	// - **Account UID**: The UID of the member account in the resource directory.
+	// - **Account UID**: the UID of member accounts in the resource directory.
 	//
 	// example:
 	//
@@ -156,9 +156,9 @@ type ListIpamMembersResponseBodyMemberInfos struct {
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
 	// The type of the member. Valid values:
 	//
-	// - **Folder**: The member is a folder.
+	// - **Folder**: folder.
 	//
-	// - **Account**: The member is a member account in the resource directory.
+	// - **Account**: member accounts in the resource directory.
 	//
 	// example:
 	//

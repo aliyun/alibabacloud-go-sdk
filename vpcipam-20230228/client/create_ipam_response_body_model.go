@@ -32,37 +32,37 @@ type CreateIpamResponseBody struct {
 	//
 	// ipam-res-disco-assoc-jt5fac8twugdbbgip****
 	DefaultResourceDiscoveryAssociationId *string `json:"DefaultResourceDiscoveryAssociationId,omitempty" xml:"DefaultResourceDiscoveryAssociationId,omitempty"`
-	// The ID of the default resource discovery instance.
+	// The instance ID of the default resource discovery.
 	//
 	// example:
 	//
 	// ipam-res-disco-jt5f2af2u6nk2z321****
 	DefaultResourceDiscoveryId *string `json:"DefaultResourceDiscoveryId,omitempty" xml:"DefaultResourceDiscoveryId,omitempty"`
-	// The ID of the IPAM.
+	// The instance ID of the IPAM.
 	//
 	// example:
 	//
 	// ipam-ccxbnsbhew0d6t****
 	IpamId *string `json:"IpamId,omitempty" xml:"IpamId,omitempty"`
-	// The default private scope created by the system after the IPAM is created.
+	// The ID of the default private IPAM scope created by the system after the IPAM instance is created.
 	//
 	// example:
 	//
 	// ipam-scope-8wiontzmiy6cg0****
 	PrivateDefaultScopeId *string `json:"PrivateDefaultScopeId,omitempty" xml:"PrivateDefaultScopeId,omitempty"`
-	// The default public scope created by the system after the IPAM is created.
+	// The ID of the default public IPAM scope created by the system after the IPAM instance is created.
 	//
 	// example:
 	//
 	// ipam-scope-r5c5c7bmym1brc****
 	PublicDefaultScopeId *string `json:"PublicDefaultScopeId,omitempty" xml:"PublicDefaultScopeId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED39DCAC0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of discovered resources.
+	// The number of resource discovery associations.
 	//
 	// example:
 	//
