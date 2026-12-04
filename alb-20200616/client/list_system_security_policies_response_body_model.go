@@ -20,7 +20,7 @@ type ListSystemSecurityPoliciesResponseBody struct {
 	//
 	// example:
 	//
-	// 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+	// 593B0448-D13E-4C56-AC0D-FDF0F******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The security policies.
 	SecurityPolicies []*ListSystemSecurityPoliciesResponseBodySecurityPolicies `json:"SecurityPolicies,omitempty" xml:"SecurityPolicies,omitempty" type:"Repeated"`
@@ -72,7 +72,7 @@ type ListSystemSecurityPoliciesResponseBodySecurityPolicies struct {
 	//
 	// example:
 	//
-	// spy-n0kn923****
+	// tls_cipher_policy_1_0
 	SecurityPolicyId *string `json:"SecurityPolicyId,omitempty" xml:"SecurityPolicyId,omitempty"`
 	// The supported TLS protocol versions.
 	TLSVersions []*string `json:"TLSVersions,omitempty" xml:"TLSVersions,omitempty" type:"Repeated"`

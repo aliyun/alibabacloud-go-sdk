@@ -32,9 +32,9 @@ type RemoveServersFromServerGroupRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	//
-	// 	- **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+	// - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// 	- **false*	- (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+	// - **false*	- (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ func (s *RemoveServersFromServerGroupRequest) Validate() error {
 type RemoveServersFromServerGroupRequestServers struct {
 	// The port that is used by the backend server. Valid values: **1*	- to **65535**.
 	//
-	// >  This parameter is required when you set **ServerType*	- to **Ecs**, **Eni**, **Eci**, or **Ip**.
+	// > This parameter is required when you set **ServerType*	- to **Ecs**, **Eni**, **Eci**, or **Ip**.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type RemoveServersFromServerGroupRequestServers struct {
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
 	// The backend server ID.
 	//
-	// 	- If the server group is of the **Instance*	- type, set ServerId to the ID of a resource of the **Ecs**, **Eni**, or **Eci*	- type.
+	// - If the server group is of the **Instance*	- type, set ServerId to the ID of a resource of the **Ecs**, **Eni**, or **Eci*	- type.
 	//
-	// 	- If the server group is of the **Ip*	- type, set this parameter to IP addresses.
+	// - If the server group is of the **Ip*	- type, set this parameter to IP addresses.
 	//
-	// 	- If the server group is of the **Fc*	- type, set ServerId to the Alibaba Cloud Resource Name (ARN) of a function.
+	// - If the server group is of the **Fc*	- type, set ServerId to the Alibaba Cloud Resource Name (ARN) of a function.
 	//
-	// >  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) operation to query information about the server group type so that you can set ServerId to a proper value.
+	// > You can call the [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) operation to query information about the server group type so that you can set ServerId to a proper value.
 	//
 	// This parameter is required.
 	//
@@ -144,15 +144,15 @@ type RemoveServersFromServerGroupRequestServers struct {
 	ServerIp *string `json:"ServerIp,omitempty" xml:"ServerIp,omitempty"`
 	// The type of the backend server. Valid values:
 	//
-	// 	- **Ecs**: Elastic Compute Service (ECS) instance
+	// - **Ecs**: Elastic Compute Service (ECS) instance
 	//
-	// 	- **Eni**: ENI
+	// - **Eni**: ENI
 	//
-	// 	- **Eci**: elastic container instance
+	// - **Eci**: elastic container instance
 	//
-	// 	- **Ip**: IP address
+	// - **Ip**: IP address
 	//
-	// 	- **Fc**: Function Compute instance
+	// - **Fc**: Function Compute instance
 	//
 	// This parameter is required.
 	//

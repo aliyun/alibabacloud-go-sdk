@@ -22,19 +22,19 @@ type iListLoadBalancersResponseBody interface {
 }
 
 type ListLoadBalancersResponseBody struct {
-	// A list of ALB instances.
+	// The list of Application Load Balancing instances.
 	LoadBalancers []*ListLoadBalancersResponseBodyLoadBalancers `json:"LoadBalancers,omitempty" xml:"LoadBalancers,omitempty" type:"Repeated"`
-	// The number of entries returned per page.
+	// The maximum number of entries returned per request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
+	// Indicates whether a next token is returned for subsequent queries. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// 	- If a value is returned for **NextToken**, the value is used to retrieve a new page of results.
+	// - If **NextToken*	- is returned, the value indicates the token used to start the next query.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListLoadBalancersResponseBody struct {
 	//
 	// 365F4154-92F6-4AE4-92F8-7FF34B540710
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ func (s *ListLoadBalancersResponseBody) Validate() error {
 }
 
 type ListLoadBalancersResponseBodyLoadBalancers struct {
-	// The configurations of access logs.
+	// The access log configuration structure.
 	AccessLogConfig *ListLoadBalancersResponseBodyLoadBalancersAccessLogConfig `json:"AccessLogConfig,omitempty" xml:"AccessLogConfig,omitempty" type:"Struct"`
-	// The mode in which IP addresses are allocated. Valid values:
+	// The address mode. Valid values:
 	//
-	// 	- **Fixed**: The ALB instance uses a static IP address.
+	// - **Fixed**: Fixed IP mode. Indicates that a fixed IP address is used.
 	//
-	// 	- **Dynamic**: dynamically allocates an IP address to each zone of the ALB instance.
+	// - **Dynamic**: Dynamic IP mode. Indicates that an IP address is dynamically allocated to each zone.
 	//
 	// example:
 	//
@@ -135,125 +135,128 @@ type ListLoadBalancersResponseBodyLoadBalancers struct {
 	AddressAllocatedMode *string `json:"AddressAllocatedMode,omitempty" xml:"AddressAllocatedMode,omitempty"`
 	// The IP version. Valid values:
 	//
-	// 	- **IPv4**
+	// - **IPv4**: IPv4.
 	//
-	// 	- **DualStack**
+	// - **DualStack**: Dual-stack.
 	//
 	// example:
 	//
 	// DualStack
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
-	// The type of IP address that the ALB instance uses to provide services. Valid values:
+	// The address type of the load balancing instance. Valid values:
 	//
-	// 	- **Internet**: The ALB instance is assigned a public IP address. The domain name is resolved to the public IP address. The ALB instance is accessible over the Internet.
+	// - **Internet**: The load balancing instance has a public IP address. The DNS domain name is parsed to the public IP address, so it can be accessed in the public network environment.
 	//
-	// 	- **Intranet**: The ALB instance is assigned only a private IP address. The domain name is resolved to the private IP address. The ALB instance is accessible only within the VPC of the ALB instance.
+	// - **Intranet**: The load balancing instance has only a private IP address. The DNS domain name is parsed to the private IP address, so it can only be accessed in the internal network environment of the VPC where the load balancing instance is deployed.
 	//
 	// example:
 	//
 	// Intranet
 	AddressType *string `json:"AddressType,omitempty" xml:"AddressType,omitempty"`
-	// The ID of the Internet Shared Bandwidth instance that is associated with the Internet-facing ALB instance.
+	// The ID of the Internet Shared Bandwidth plan associated with the Internet-facing instance.
 	//
 	// example:
 	//
 	// cbwp-bp1vevu8h3ieh****
 	BandwidthPackageId *string `json:"BandwidthPackageId,omitempty" xml:"BandwidthPackageId,omitempty"`
-	// The time when the resource was created.
+	// The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-07-02T02:49:05Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The domain name.
+	// The DNS domain name.
 	//
 	// example:
 	//
 	// alb-95qnr2itwu9orb****.cn-hangzhou.alb.aliyuncs.com
 	DNSName *string `json:"DNSName,omitempty" xml:"DNSName,omitempty"`
-	// The configuration of the deletion protection feature.
+	// The deletion protection configuration.
 	DeletionProtectionConfig *ListLoadBalancersResponseBodyLoadBalancersDeletionProtectionConfig `json:"DeletionProtectionConfig,omitempty" xml:"DeletionProtectionConfig,omitempty" type:"Struct"`
-	// The type of IPv6 address used by the ALB instance. Valid values:
+	// The IPv6 network address type of the Application Load Balancing instance. Valid values:
 	//
-	// 	- **Internet*	- The ALB instance is assigned a public IP address. The domain name is resolved to the public IP address. The ALB instance is accessible over the Internet.
+	// - **Internet**: Internet. The load balancing instance has a public IP address. The DNS domain name is parsed to the public IP address, so it can be accessed in the public network environment.
 	//
-	// 	- **Intranet*	- The ALB instance is assigned only a private IP address. The domain name is resolved to the private IP address. The ALB instance is accessible only within the VPC of the ALB instance.
+	// - **Intranet**: Private network. The load balancing instance has only a private IP address. The DNS domain name is parsed to the private IP address, so it can only be accessed in the internal network environment of the VPC where the load balancing instance is deployed.
 	//
 	// example:
 	//
 	// Intranet
 	Ipv6AddressType *string `json:"Ipv6AddressType,omitempty" xml:"Ipv6AddressType,omitempty"`
-	// The billing information about the ALB instance.
+	// The billing configuration of the load balancing instance.
 	LoadBalancerBillingConfig *ListLoadBalancersResponseBodyLoadBalancersLoadBalancerBillingConfig `json:"LoadBalancerBillingConfig,omitempty" xml:"LoadBalancerBillingConfig,omitempty" type:"Struct"`
-	// The status of the ALB instance. Valid values:
+	// The business status of the load balancing instance. Valid values:
 	//
-	// 	- **Abnormal**
+	// - **Abnormal**: Abnormal.
 	//
-	// 	- **Normal**
+	// - **Normal**: Normal.
 	//
 	// example:
 	//
 	// Normal
 	LoadBalancerBussinessStatus *string `json:"LoadBalancerBussinessStatus,omitempty" xml:"LoadBalancerBussinessStatus,omitempty"`
-	// The edition of the ALB instance. The features and billing rules vary based on the edition. Valid values:
+	// The edition of the load balancing instance. Different editions have different feature limits and billing policy. Valid values:
 	//
-	// 	- **Basic**
+	// - **Basic**: Basic Edition.
 	//
-	// 	- **Standard**
+	// - **Standard**: Standard Edition.
 	//
-	// 	- **StandardWithWaf**
+	// - **StandardWithWaf**: WAF-enhanced Edition.
 	//
 	// example:
 	//
 	// Standard
 	LoadBalancerEdition *string `json:"LoadBalancerEdition,omitempty" xml:"LoadBalancerEdition,omitempty"`
-	// The ID of the ALB instance.
+	// The instance ID of the Application Load Balancing instance.
 	//
 	// example:
 	//
 	// alb-o9ulmq5hgn68jk****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The name of the ALB instance.
+	// The name of the load balancing instance.
 	//
 	// example:
 	//
 	// alb-instance-test
 	LoadBalancerName *string `json:"LoadBalancerName,omitempty" xml:"LoadBalancerName,omitempty"`
-	// The configuration of the operation lock.
+	// The operation lock configuration of the load balancing instance.
 	LoadBalancerOperationLocks []*ListLoadBalancersResponseBodyLoadBalancersLoadBalancerOperationLocks `json:"LoadBalancerOperationLocks,omitempty" xml:"LoadBalancerOperationLocks,omitempty" type:"Repeated"`
-	// The status of the ALB instance. Valid values:
+	// The instance status of the Application Load Balancing instance. Valid values:
 	//
-	// 	- **Inactive**: The ALB instance is disabled. ALB instances in the Inactive state do not forward traffic.
+	// - **Inactive**: Stopped. Indicates that the listeners of the instance no longer forward traffic.
 	//
-	// 	- **Active**: The ALB instance is running.
+	// - **Active**: Running.
 	//
-	// 	- **Provisioning**: The ALB instance is being created.
+	// - **Provisioning**: Creating.
 	//
-	// 	- **Configuring**: The ALB instance is being modified.
+	// - **Configuring**: Upgrade/Downgrade.
 	//
-	// 	- **CreateFailed**: The system failed to create the ALB instance.
+	// - **CreateFailed**: Creation failed.
 	//
 	// example:
 	//
 	// Active
 	LoadBalancerStatus *string `json:"LoadBalancerStatus,omitempty" xml:"LoadBalancerStatus,omitempty"`
-	// The configuration read-only mode settings.
+	// The modification protection configuration.
 	ModificationProtectionConfig *ListLoadBalancersResponseBodyLoadBalancersModificationProtectionConfig `json:"ModificationProtectionConfig,omitempty" xml:"ModificationProtectionConfig,omitempty" type:"Struct"`
 	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-atstuj3rtop****
-	ResourceGroupId  *string   `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The security groups to which the Application Load Balancing instance is added.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The information about the tags.
+	// The list of tags.
 	Tags []*ListLoadBalancersResponseBodyLoadBalancersTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The ID of the VPC in which the ALB instance is deployed.
+	// The ID of the virtual private cloud (VPC) where the Application Load Balancing instance is deployed.
 	//
 	// example:
 	//
-	// vpc-bp1b49rqrybk45nio****
+	// vpc-bp1b49rqryhk45nio****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
+	// The list of zone and vSwitch mappings. A maximum of 10 zones can be returned. If the current region supports two or more zones, at least two zones are returned.
+	ZoneMappings []*ListLoadBalancersResponseBodyLoadBalancersZoneMappings `json:"ZoneMappings,omitempty" xml:"ZoneMappings,omitempty" type:"Repeated"`
 }
 
 func (s ListLoadBalancersResponseBodyLoadBalancers) String() string {
@@ -346,6 +349,10 @@ func (s *ListLoadBalancersResponseBodyLoadBalancers) GetTags() []*ListLoadBalanc
 
 func (s *ListLoadBalancersResponseBodyLoadBalancers) GetVpcId() *string {
 	return s.VpcId
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancers) GetZoneMappings() []*ListLoadBalancersResponseBodyLoadBalancersZoneMappings {
+	return s.ZoneMappings
 }
 
 func (s *ListLoadBalancersResponseBodyLoadBalancers) SetAccessLogConfig(v *ListLoadBalancersResponseBodyLoadBalancersAccessLogConfig) *ListLoadBalancersResponseBodyLoadBalancers {
@@ -453,6 +460,11 @@ func (s *ListLoadBalancersResponseBodyLoadBalancers) SetVpcId(v string) *ListLoa
 	return s
 }
 
+func (s *ListLoadBalancersResponseBodyLoadBalancers) SetZoneMappings(v []*ListLoadBalancersResponseBodyLoadBalancersZoneMappings) *ListLoadBalancersResponseBodyLoadBalancers {
+	s.ZoneMappings = v
+	return s
+}
+
 func (s *ListLoadBalancersResponseBodyLoadBalancers) Validate() error {
 	if s.AccessLogConfig != nil {
 		if err := s.AccessLogConfig.Validate(); err != nil {
@@ -492,17 +504,26 @@ func (s *ListLoadBalancersResponseBodyLoadBalancers) Validate() error {
 			}
 		}
 	}
+	if s.ZoneMappings != nil {
+		for _, item := range s.ZoneMappings {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	return nil
 }
 
 type ListLoadBalancersResponseBodyLoadBalancersAccessLogConfig struct {
-	// The Simple Log Service project.
+	// The log project.
 	//
 	// example:
 	//
 	// sls-setter
 	LogProject *string `json:"LogProject,omitempty" xml:"LogProject,omitempty"`
-	// The Logstore.
+	// The log store.
 	//
 	// example:
 	//
@@ -541,17 +562,17 @@ func (s *ListLoadBalancersResponseBodyLoadBalancersAccessLogConfig) Validate() e
 }
 
 type ListLoadBalancersResponseBodyLoadBalancersDeletionProtectionConfig struct {
-	// Indicates whether deletion protection is enabled. Valid values:
+	// The deletion protection status. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The time when deletion protection is enabled.
+	// The time when deletion protection was enabled. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -590,9 +611,9 @@ func (s *ListLoadBalancersResponseBodyLoadBalancersDeletionProtectionConfig) Val
 }
 
 type ListLoadBalancersResponseBodyLoadBalancersLoadBalancerBillingConfig struct {
-	// The billing method. Valid value:
+	// The billing method. Valid values:
 	//
-	// **PostPay**: You are charged for the ALB instance on a pay-as-you-go basis.
+	// - **PostPay**: pay-as-you-go billing method.
 	//
 	// example:
 	//
@@ -622,21 +643,21 @@ func (s *ListLoadBalancersResponseBodyLoadBalancersLoadBalancerBillingConfig) Va
 }
 
 type ListLoadBalancersResponseBodyLoadBalancersLoadBalancerOperationLocks struct {
-	// The reason why the ALB instance is locked. This parameter is valid only if **LoadBalancerBussinessStatus*	- is set to **Abnormal**.
+	// The reason for the lock. This parameter is valid only when **LoadBalancerBussinessStatus*	- is set to **Abnormal**.
 	//
 	// example:
 	//
-	// Test LockReason
+	// Overdue payment
 	LockReason *string `json:"LockReason,omitempty" xml:"LockReason,omitempty"`
-	// The lock type. Valid values:
+	// The type of the lock. Valid values:
 	//
-	// 	- **SecurityLocked**: The ALB instance is locked due to security risks.
+	// - **SecurityLocked**: Security lock.
 	//
-	// 	- **RelatedResourceLocked**: The ALB instance is locked due to other resources associated with the ALB instance.
+	// - **RelatedResourceLocked**: Associated resource lock.
 	//
-	// 	- **FinancialLocked**: The ALB instance is locked due to overdue payments.
+	// - **FinancialLocked**: Financial lock.
 	//
-	// 	- **ResidualLocked**: The ALB instance is locked because the associated resources have overdue payments and the resources are released.
+	// - **ResidualLocked**: Residual lock.
 	//
 	// example:
 	//
@@ -675,23 +696,23 @@ func (s *ListLoadBalancersResponseBodyLoadBalancersLoadBalancerOperationLocks) V
 }
 
 type ListLoadBalancersResponseBodyLoadBalancersModificationProtectionConfig struct {
-	// The reason why the configuration read-only mode is enabled.
+	// The reason for enabling modification protection.
 	//
-	// The reason must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
+	// The value must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
 	//
-	// This parameter takes effect only if **Status*	- is set to **ConsoleProtection**.
+	// This parameter is returned only when **Status*	- is set to **ConsoleProtection**.
 	//
 	// example:
 	//
-	// Test Reason
+	// Managed Instance
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// Indicates whether the configuration read-only mode is enabled. Valid values:
+	// The modification protection status of the Application Load Balancing instance. Valid values:
 	//
-	// 	- **NonProtection**: The configuration read-only mode is disabled. In this case, **Reason*	- is not returned. If **Reason*	- is set, the value is cleared.
+	// - **NonProtection**: Modification protection is disabled. If **Reason*	- is configured, **Reason*	- is forcibly cleared.
 	//
-	// 	- **ConsoleProtection**: The configuration read-only mode is enabled. In this case, **Reason*	- is returned.****
+	// - **ConsoleProtection**: Console modification protection is enabled. If **Reason*	- is configured, **Reason*	- takes effect.
 	//
-	// >  If the value is **ConsoleProtection**, the configuration read-only mode is enabled. You cannot modify the configurations of the ALB instance in the ALB console. However, you can call API operations to modify the configurations of the ALB instance.
+	// > When this parameter is set to **ConsoleProtection**, modification protection is enabled. Users cannot modify the instance configuration in the load balancing console, but can invoke API operations to modify the instance configuration.
 	//
 	// example:
 	//
@@ -730,13 +751,13 @@ func (s *ListLoadBalancersResponseBodyLoadBalancersModificationProtectionConfig)
 }
 
 type ListLoadBalancersResponseBodyLoadBalancersTags struct {
-	// The tag key of the ALB instance.
+	// The tag key of the instance.
 	//
 	// example:
 	//
 	// KeyTest
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the ALB instance.
+	// The tag value of the instance.
 	//
 	// example:
 	//
@@ -771,5 +792,205 @@ func (s *ListLoadBalancersResponseBodyLoadBalancersTags) SetValue(v string) *Lis
 }
 
 func (s *ListLoadBalancersResponseBodyLoadBalancersTags) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListLoadBalancersResponseBodyLoadBalancersZoneMappings struct {
+	// The instance addresses.
+	LoadBalancerAddresses []*ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses `json:"LoadBalancerAddresses,omitempty" xml:"LoadBalancerAddresses,omitempty" type:"Repeated"`
+	// The status of the zone.
+	//
+	// example:
+	//
+	// Active
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The ID of the vSwitch in the zone. Each zone supports only one vSwitch and one subnet.
+	//
+	// example:
+	//
+	// vsw-bp12mw1f8k3jgy****
+	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
+	// The zone ID of the Application Load Balancer instance.
+	//
+	// example:
+	//
+	// cn-hangzhou-a
+	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
+}
+
+func (s ListLoadBalancersResponseBodyLoadBalancersZoneMappings) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListLoadBalancersResponseBodyLoadBalancersZoneMappings) GoString() string {
+	return s.String()
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) GetLoadBalancerAddresses() []*ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	return s.LoadBalancerAddresses
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) GetVSwitchId() *string {
+	return s.VSwitchId
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) GetZoneId() *string {
+	return s.ZoneId
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) SetLoadBalancerAddresses(v []*ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) *ListLoadBalancersResponseBodyLoadBalancersZoneMappings {
+	s.LoadBalancerAddresses = v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) SetStatus(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappings {
+	s.Status = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) SetVSwitchId(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappings {
+	s.VSwitchId = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) SetZoneId(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappings {
+	s.ZoneId = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappings) Validate() error {
+	if s.LoadBalancerAddresses != nil {
+		for _, item := range s.LoadBalancerAddresses {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses struct {
+	// The IPv4 address.
+	//
+	// example:
+	//
+	// 10.1.0.61
+	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
+	// The allocation ID of the elastic IP address (EIP).
+	//
+	// example:
+	//
+	// eip-uf6wm****1zj9
+	AllocationId *string `json:"AllocationId,omitempty" xml:"AllocationId,omitempty"`
+	// The type of the EIP.
+	//
+	// example:
+	//
+	// Common
+	EipType *string `json:"EipType,omitempty" xml:"EipType,omitempty"`
+	// The IPv4 private network address.
+	//
+	// example:
+	//
+	// 10.1.0.61
+	IntranetAddress *string `json:"IntranetAddress,omitempty" xml:"IntranetAddress,omitempty"`
+	// The health check status of the private network IPv4 address for the Application Load Balancer instance.
+	//
+	// example:
+	//
+	// Healthy
+	IntranetAddressHcStatus *string `json:"IntranetAddressHcStatus,omitempty" xml:"IntranetAddressHcStatus,omitempty"`
+	// The IPv6 address.
+	//
+	// example:
+	//
+	// 2408:xxxx:249:dd01:6f4:750f:xxxx:bcd9
+	Ipv6Address *string `json:"Ipv6Address,omitempty" xml:"Ipv6Address,omitempty"`
+	// The health check status of the IPv6 address for the Application Load Balancer instance.
+	//
+	// example:
+	//
+	// Healthy
+	Ipv6AddressHcStatus *string `json:"Ipv6AddressHcStatus,omitempty" xml:"Ipv6AddressHcStatus,omitempty"`
+}
+
+func (s ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GoString() string {
+	return s.String()
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GetAddress() *string {
+	return s.Address
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GetAllocationId() *string {
+	return s.AllocationId
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GetEipType() *string {
+	return s.EipType
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GetIntranetAddress() *string {
+	return s.IntranetAddress
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GetIntranetAddressHcStatus() *string {
+	return s.IntranetAddressHcStatus
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GetIpv6Address() *string {
+	return s.Ipv6Address
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) GetIpv6AddressHcStatus() *string {
+	return s.Ipv6AddressHcStatus
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) SetAddress(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	s.Address = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) SetAllocationId(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	s.AllocationId = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) SetEipType(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	s.EipType = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) SetIntranetAddress(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	s.IntranetAddress = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) SetIntranetAddressHcStatus(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	s.IntranetAddressHcStatus = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) SetIpv6Address(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	s.Ipv6Address = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) SetIpv6AddressHcStatus(v string) *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses {
+	s.Ipv6AddressHcStatus = &v
+	return s
+}
+
+func (s *ListLoadBalancersResponseBodyLoadBalancersZoneMappingsLoadBalancerAddresses) Validate() error {
 	return dara.Validate(s)
 }

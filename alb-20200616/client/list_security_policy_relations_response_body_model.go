@@ -20,7 +20,7 @@ type ListSecurityPolicyRelationsResponseBody struct {
 	//
 	// example:
 	//
-	// 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+	// 593B0448-D13E-4C56-AC0D-FDF******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The security policies and the listeners that are associated with the security policies.
 	SecrityPolicyRelations []*ListSecurityPolicyRelationsResponseBodySecrityPolicyRelations `json:"SecrityPolicyRelations,omitempty" xml:"SecrityPolicyRelations,omitempty" type:"Repeated"`
@@ -72,7 +72,7 @@ type ListSecurityPolicyRelationsResponseBodySecrityPolicyRelations struct {
 	//
 	// example:
 	//
-	// scp-bp1bpn0kn9****
+	// sp-bp1bpn0kn9****
 	SecurityPolicyId *string `json:"SecurityPolicyId,omitempty" xml:"SecurityPolicyId,omitempty"`
 }
 
@@ -138,7 +138,7 @@ type ListSecurityPolicyRelationsResponseBodySecrityPolicyRelationsRelatedListene
 	//
 	// example:
 	//
-	// lb-bp1o94dp5i6ea****
+	// alb-umwzbz6******
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
 }
 

@@ -24,37 +24,37 @@ type iListListenersRequest interface {
 }
 
 type ListListenersRequest struct {
-	// The listener IDs. You can specify at most 20 listener IDs.
+	// The listener instance IDs. You can specify up to 20 listener instance IDs.
 	ListenerIds []*string `json:"ListenerIds,omitempty" xml:"ListenerIds,omitempty" type:"Repeated"`
-	// The listener protocol. Valid values:
+	// The listener protocol used for filtering. Valid values:
 	//
-	// 	- **HTTP**
+	// - **HTTP**: The protocol type is HTTP.
 	//
-	// 	- **HTTPS**
+	// - **HTTPS**: The protocol type is HTTPS.
 	//
-	// 	- **QUIC**
+	// - **QUIC**: The protocol type is QUIC.
 	//
 	// example:
 	//
 	// HTTP
 	ListenerProtocol *string `json:"ListenerProtocol,omitempty" xml:"ListenerProtocol,omitempty"`
-	// The ALB instance ID. You can specify at most 20 instance IDs.
+	// The Application Load Balancing instance IDs. You can specify up to 20 instance IDs.
 	LoadBalancerIds []*string `json:"LoadBalancerIds,omitempty" xml:"LoadBalancerIds,omitempty" type:"Repeated"`
-	// The maximum number of entries to return. This parameter is optional. Valid values: **1 to 100**. If you do not specify this parameter, the default value **20*	- is used.
+	// The maximum number of entries to return in a single call. This parameter is optional. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The token that indicates whether a subsequent query is available. Valid values:
 	//
-	// 	- You do not need to specify this parameter for the first request.
+	// - Leave this parameter empty for the first query or when no subsequent query is required.
 	//
-	// 	- If a value is returned for NextToken, you must specify the token that is obtained from the previous query as the value of **NextToken**.
+	// - For a subsequent query, set this parameter to the **NextToken*	- value returned by the previous API call.
 	//
 	// example:
 	//
-	// FFmyTO70tTpLG6I3FmYAXGKPd****
+	// FFmyTO70tTpLG6I4FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The tags.
 	Tag []*ListListenersRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
@@ -136,13 +136,13 @@ func (s *ListListenersRequest) Validate() error {
 }
 
 type ListListenersRequestTag struct {
-	// The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//

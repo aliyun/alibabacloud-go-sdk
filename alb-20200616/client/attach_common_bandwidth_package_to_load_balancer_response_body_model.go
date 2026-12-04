@@ -16,7 +16,7 @@ type iAttachCommonBandwidthPackageToLoadBalancerResponseBody interface {
 }
 
 type AttachCommonBandwidthPackageToLoadBalancerResponseBody struct {
-	// The asynchronous task ID.
+	// The ID of the asynchronous task.
 	//
 	// example:
 	//
@@ -26,7 +26,7 @@ type AttachCommonBandwidthPackageToLoadBalancerResponseBody struct {
 	//
 	// example:
 	//
-	// 2EF39708-974B-5E74-AFF5-3445263035A8
+	// 2EF39708-974B-5E74-AFF5-3445******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

@@ -16,13 +16,13 @@ type iCreateLoadBalancerResponseBody interface {
 }
 
 type CreateLoadBalancerResponseBody struct {
-	// The ALB instance ID.
+	// The instance ID of the Application Load Balancing (ALB) instance.
 	//
 	// example:
 	//
-	// alb-o9ulmq5hgn68jk****
+	// alb-o9ulmq5hqn68jk****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

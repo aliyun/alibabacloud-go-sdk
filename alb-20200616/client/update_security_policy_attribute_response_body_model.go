@@ -16,17 +16,17 @@ type iUpdateSecurityPolicyAttributeResponseBody interface {
 }
 
 type UpdateSecurityPolicyAttributeResponseBody struct {
-	// The asynchronous task ID.
+	// The ID of the asynchronous task.
 	//
 	// example:
 	//
 	// 72dcd26b-f12d-4c27-b3af-18f6aed5****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+	// 593B0448-D13E-4C56-AC0D-FDF0******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

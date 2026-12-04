@@ -32,9 +32,9 @@ type ListAclEntriesResponseBody struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next page exists.
 	//
-	// 	- If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+	// - If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListAclEntriesResponseBody struct {
 	//
 	// example:
 	//
-	// CEF72CEB-54B6-4AE8-B225-F876FF7BA984
+	// CEF72CEB-54B6-4AE8-B225-F87******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The total number of entries returned.
 	//
@@ -135,11 +135,11 @@ type ListAclEntriesResponseBodyAclEntries struct {
 	Entry *string `json:"Entry,omitempty" xml:"Entry,omitempty"`
 	// The status of the ACL entry. Valid values:
 	//
-	// 	- **Adding**: The ACL entry is being added.
+	// - **Adding**: The ACL entry is being added.
 	//
-	// 	- **Available**: The ACL entry is added and available.
+	// - **Available**: The ACL entry is added and available.
 	//
-	// 	- **Removing**: The ACL entry is being removed.
+	// - **Removing**: The ACL entry is being removed.
 	//
 	// example:
 	//

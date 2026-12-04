@@ -42,7 +42,7 @@ type LoadBalancerLeaveSecurityGroupRequest struct {
 	//
 	// example:
 	//
-	// alb-iv9gj3lpak6fbj****
+	// alb-iv9gj3spak6fbj****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
 	// The security group IDs.
 	//

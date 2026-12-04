@@ -30,7 +30,7 @@ type CreateRuleResponseBody struct {
 	//
 	// 365F4154-92F6-4AE4-92F8-7FF34B540750
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The forwarding rule ID.
+	// The ID of the forwarding rule.
 	//
 	// example:
 	//

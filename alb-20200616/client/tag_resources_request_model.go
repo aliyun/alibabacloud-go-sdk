@@ -18,7 +18,7 @@ type iTagResourcesRequest interface {
 }
 
 type TagResourcesRequest struct {
-	// The resource IDs.
+	// The resource ID.
 	//
 	// This parameter is required.
 	//
@@ -26,15 +26,15 @@ type TagResourcesRequest struct {
 	//
 	// acl-123
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// 	- **acl**: an access control list (ACL)
+	// - **acl**: Access control.
 	//
-	// 	- **loadbalancer**: an Application Load Balancer (ALB) instance
+	// - **loadbalancer**: Application Load Balancing instance.
 	//
-	// 	- **securitypolicy**: a security policy
+	// - **securitypolicy**: Security policy.
 	//
-	// 	- **servergroup**: a server group
+	// - **servergroup**: Server group.
 	//
 	// This parameter is required.
 	//
@@ -101,13 +101,13 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag key. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag value. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

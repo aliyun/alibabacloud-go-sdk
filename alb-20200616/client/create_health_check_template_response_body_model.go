@@ -20,13 +20,13 @@ type CreateHealthCheckTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// hct-1224334
+	// hct-pno8sisi******
 	HealthCheckTemplateId *string `json:"HealthCheckTemplateId,omitempty" xml:"HealthCheckTemplateId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// 365F4154-92F6-4AE4-92F8-7FF34B540710
+	// 365F4154-92F6-4AE4-92F8-7FF34******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

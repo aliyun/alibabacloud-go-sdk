@@ -20,13 +20,13 @@ type iGetListenerHealthStatusResponseBody interface {
 }
 
 type GetListenerHealthStatusResponseBody struct {
-	// The health check status of the server groups associated with the listener.
+	// The health check status list of server groups associated with the listener.
 	ListenerHealthStatus []*GetListenerHealthStatusResponseBodyListenerHealthStatus `json:"ListenerHealthStatus,omitempty" xml:"ListenerHealthStatus,omitempty" type:"Repeated"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// Indicates whether a next query token exists. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query exists.
 	//
-	// 	- If **NextToken*	- was returned in the previous query, specify the value to obtain the next set of results.
+	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -36,9 +36,9 @@ type GetListenerHealthStatusResponseBody struct {
 	//
 	// example:
 	//
-	// CEF72CEB-54B6-4AE8-B225-F876FF7BA984
+	// CEF72CEB-54B6-4AE8-B225-F876F******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The health check status of the forwarding rules.
+	// The health status list of forwarding rules.
 	RuleHealthStatus []*GetListenerHealthStatusResponseBodyRuleHealthStatus `json:"RuleHealthStatus,omitempty" xml:"RuleHealthStatus,omitempty" type:"Repeated"`
 }
 
@@ -109,11 +109,11 @@ func (s *GetListenerHealthStatusResponseBody) Validate() error {
 }
 
 type GetListenerHealthStatusResponseBodyListenerHealthStatus struct {
-	// The listener ID.
+	// The listener ID of the instance.
 	//
 	// example:
 	//
-	// lsr-bp1bpn0kn908w4nbw****
+	// lsn-o4u54y73wq7b******
 	ListenerId *string `json:"ListenerId,omitempty" xml:"ListenerId,omitempty"`
 	// The listener port.
 	//
@@ -127,7 +127,7 @@ type GetListenerHealthStatusResponseBodyListenerHealthStatus struct {
 	//
 	// http
 	ListenerProtocol *string `json:"ListenerProtocol,omitempty" xml:"ListenerProtocol,omitempty"`
-	// The information about the server group.
+	// The server group information.
 	ServerGroupInfos []*GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos `json:"ServerGroupInfos,omitempty" xml:"ServerGroupInfos,omitempty" type:"Repeated"`
 }
 
@@ -189,29 +189,35 @@ func (s *GetListenerHealthStatusResponseBodyListenerHealthStatus) Validate() err
 }
 
 type GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos struct {
-	// The action specified for the server group. Valid values:
+	// The server group usage type. Valid values:
 	//
-	// 	- **ForwardGroup**: distributes requests to server groups.
+	// - **ForwardGroup**: Forward to the server group.
 	//
-	// 	- **TrafficMirror**: mirrors requests to server groups.
+	// - **TrafficMirror**: Mirror traffic to the server group.
 	//
 	// example:
 	//
 	// TrafficMirror
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
-	// Indicates whether health checks are enabled. If **on*	- is returned, it indicates that health checks are enabled.
+	// The health check status. Valid values: **on**: Health check is enabled.
 	//
 	// example:
 	//
 	// on
 	HealthCheckEnabled *string `json:"HealthCheckEnabled,omitempty" xml:"HealthCheckEnabled,omitempty"`
-	// A list of unhealthy backend servers.
+	// The list of backend servers in abnormal state.
 	NonNormalServers []*GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNonNormalServers `json:"NonNormalServers,omitempty" xml:"NonNormalServers,omitempty" type:"Repeated"`
-	// The ID of the server group that is associated with the listener.
+	// The number of servers in the server group.
 	//
 	// example:
 	//
-	// vsp-bp1qjwo61pqz3ahltv****
+	// 1
+	ServerCount *int32 `json:"ServerCount,omitempty" xml:"ServerCount,omitempty"`
+	// The associated server group ID.
+	//
+	// example:
+	//
+	// sgp-8ilqs4axp6******
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
 }
 
@@ -235,6 +241,10 @@ func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos
 	return s.NonNormalServers
 }
 
+func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos) GetServerCount() *int32 {
+	return s.ServerCount
+}
+
 func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos) GetServerGroupId() *string {
 	return s.ServerGroupId
 }
@@ -251,6 +261,11 @@ func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos
 
 func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos) SetNonNormalServers(v []*GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNonNormalServers) *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos {
 	s.NonNormalServers = v
+	return s
+}
+
+func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos) SetServerCount(v int32) *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos {
+	s.ServerCount = &v
 	return s
 }
 
@@ -273,35 +288,35 @@ func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos
 }
 
 type GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNonNormalServers struct {
-	// The backend port.
+	// The backend server port.
 	//
 	// example:
 	//
 	// 90
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The cause for the unhealthy state of the backend servers.
+	// The reason for the abnormal state.
 	Reason *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNonNormalServersReason `json:"Reason,omitempty" xml:"Reason,omitempty" type:"Struct"`
-	// The ID of the backend server.
+	// The backend server ID.
 	//
 	// example:
 	//
-	// rg-bp1bfa08ex*****
+	// i-uf62h8v******
 	ServerId *string `json:"ServerId,omitempty" xml:"ServerId,omitempty"`
-	// The IP address of the backend server.
+	// The backend server IP address.
 	//
 	// example:
 	//
 	// 192.168.8.10
 	ServerIp *string `json:"ServerIp,omitempty" xml:"ServerIp,omitempty"`
-	// The status of the health check. Valid values: Valid values:
+	// The health check status. Valid values:
 	//
-	// 	- **Initial**: indicates that health checks are configured for the NLB instance, but no data was found.
+	// - **Initial**: Initializing. The SLB instance has health check configured, but no data is available.
 	//
-	// 	- **Unhealthy**: indicates that the backend server consecutively fails health checks.
+	// - **Unhealthy**: Unhealthy. The backend server has continuously reported an unhealthy state.
 	//
-	// 	- **Unused**: indicates that the weight of the backend server is 0.
+	// - **Unused**: Not in use. The weight of the backend server is 0, or cross-zone load balancing is disabled and the backend server is not in the same zone as the Application Load Balancer (ALB) instance.
 	//
-	// 	- **Unavailable**: indicates that health checks are disabled.
+	// - **Unavailable**: Not enabled. Health check is not enabled.
 	//
 	// example:
 	//
@@ -372,41 +387,43 @@ func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos
 }
 
 type GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfosNonNormalServersReason struct {
-	// The HTTP status code returned from the server, for example, **302**.
+	// The actual response code returned by the backend server, such as **302**.
 	//
-	// > A value is returned only if `ReasonCode` is set to **RESPONSE_MISMATCH**.
+	// > This value is returned only when **ReasonCode*	- is **RESPONSE_MISMATCH**.
 	//
 	// example:
 	//
 	// 302
 	ActualResponse *string `json:"ActualResponse,omitempty" xml:"ActualResponse,omitempty"`
-	// The HTTP status code returned after backend servers pass health checks.
+	// The expected response code from the backend server.
 	//
-	// Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple status codes are separated by commas (,).
+	// Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple response codes are separated by commas (,).
 	//
-	// > This value is returned only if **ReasonCode*	- is set to **RESPONSE_MISMATCH**.
+	// > This value is returned only when **ReasonCode*	- is **RESPONSE_MISMATCH**.
 	//
 	// example:
 	//
 	// HTTP_2xx
 	ExpectedResponse *string `json:"ExpectedResponse,omitempty" xml:"ExpectedResponse,omitempty"`
-	// The reason why the value of **Status*	- is Unhealthy. Only HTTP and HTTPS listeners support this parameter.
+	// The detailed reason when **Status*	- is abnormal.
 	//
-	// 	- **CONNECT_TIMEOUT**: ALB failed to connect to the backend server within the specified period of time.
+	// Currently, only HTTP and HTTPS listeners and forwarding rules support viewing abnormal status reasons:
 	//
-	// 	- **CONNECT_FAILED**: ALB failed to connect to the backend server.
+	// - **CONNECT_TIMEOUT**: The Server Load Balancer (SLB) health check timed out when establishing a connection to the backend server.
 	//
-	// 	- **RECV_RESPONSE_FAILED**: ALB failed to receive a response from the backend server.
+	// - **CONNECT_FAILED**: The SLB health check failed to establish a connection to the backend server.
 	//
-	// 	- **RECV_RESPONSE_TIMEOUT**: ALB failed to receive a response from the backend server within the specified period of time.
+	// - **RECV_RESPONSE_FAILED**: The SLB health check failed to receive a response from the backend server.
 	//
-	// 	- **SEND_REQUEST_FAILED**: ALB failed to send a request to the backend server.
+	// - **RECV_RESPONSE_TIMEOUT**: The SLB health check timed out when receiving a response from the backend server.
 	//
-	// 	- **SEND_REQUEST_TIMEOUT**: ALB failed to send a request to the backend server within the specified period of time.
+	// - **SEND_REQUEST_FAILED**: The SLB health check failed to send a request to the backend server.
 	//
-	// 	- **RESPONSE_FORMAT_ERROR**: The format of the response from the backend server is invalid.
+	// - **SEND_REQUEST_TIMEOUT**: The SLB health check timed out when sending a request to the backend server.
 	//
-	// 	- **RESPONSE_MISMATCH**: The HTTP status code returned from the backend server is not the expected one.
+	// - **RESPONSE_FORMAT_ERROR**: The SLB health check received a response in an incorrect format from the backend server.
+	//
+	// - **RESPONSE_MISMATCH**: The response code received from the backend server during the SLB health check did not match the expected response code.
 	//
 	// example:
 	//
@@ -454,13 +471,13 @@ func (s *GetListenerHealthStatusResponseBodyListenerHealthStatusServerGroupInfos
 }
 
 type GetListenerHealthStatusResponseBodyRuleHealthStatus struct {
-	// The ID of the forwarding rule.
+	// The forwarding rule ID.
 	//
 	// example:
 	//
 	// rule-hp34s2h0xx1ht4nwo****
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The server groups.
+	// The list of server groups.
 	ServerGroupInfos []*GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos `json:"ServerGroupInfos,omitempty" xml:"ServerGroupInfos,omitempty" type:"Repeated"`
 }
 
@@ -504,25 +521,31 @@ func (s *GetListenerHealthStatusResponseBodyRuleHealthStatus) Validate() error {
 }
 
 type GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos struct {
-	// The action specified for the server group.
+	// The server group usage type.
 	//
 	// example:
 	//
 	// TrafficMirror
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
-	// Indicates whether health checks are enabled. If **on*	- is returned, it indicates that health checks are enabled.
+	// The health check status. Valid values: **on**: Health check is enabled.
 	//
 	// example:
 	//
 	// on
 	HealthCheckEnabled *string `json:"HealthCheckEnabled,omitempty" xml:"HealthCheckEnabled,omitempty"`
-	// A list of unhealthy backend servers.
+	// The list of backend servers in abnormal state.
 	NonNormalServers []*GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNormalServers `json:"NonNormalServers,omitempty" xml:"NonNormalServers,omitempty" type:"Repeated"`
-	// The ID of the server group that is associated with the listener.
+	// The number of servers in the server group.
 	//
 	// example:
 	//
-	// vsp-bp1qjwo61pqz3ahlt****
+	// 1
+	ServerCount *int64 `json:"ServerCount,omitempty" xml:"ServerCount,omitempty"`
+	// The associated server group ID.
+	//
+	// example:
+	//
+	// sgp-8ilqs4axp6******
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
 }
 
@@ -546,6 +569,10 @@ func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos) Ge
 	return s.NonNormalServers
 }
 
+func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos) GetServerCount() *int64 {
+	return s.ServerCount
+}
+
 func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos) GetServerGroupId() *string {
 	return s.ServerGroupId
 }
@@ -562,6 +589,11 @@ func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos) Se
 
 func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos) SetNonNormalServers(v []*GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNormalServers) *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos {
 	s.NonNormalServers = v
+	return s
+}
+
+func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos) SetServerCount(v int64) *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos {
+	s.ServerCount = &v
 	return s
 }
 
@@ -584,35 +616,35 @@ func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfos) Va
 }
 
 type GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNormalServers struct {
-	// The backend port.
+	// The backend server port.
 	//
 	// example:
 	//
 	// 90
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The cause for the unhealthy state of the backend servers.
+	// The reason for the abnormal state.
 	Reason *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNormalServersReason `json:"Reason,omitempty" xml:"Reason,omitempty" type:"Struct"`
-	// The ID of the backend server.
+	// The backend server ID.
 	//
 	// example:
 	//
-	// rg-bp1bfa08ex****
+	// i-uf62h8v******
 	ServerId *string `json:"ServerId,omitempty" xml:"ServerId,omitempty"`
-	// The IP address of the server group.
+	// The backend server group IP address.
 	//
 	// example:
 	//
 	// 192.168.2.11
 	ServerIp *string `json:"ServerIp,omitempty" xml:"ServerIp,omitempty"`
-	// The status of the health check. Valid values: Valid values:
+	// The health check status. Valid values:
 	//
-	// 	- **Initial**: indicates that health checks are configured for the NLB instance, but no data was found.
+	// - **Initial**: Initializing. The SLB instance has health check configured, but no data is available.
 	//
-	// 	- **Unhealthy**: indicates that the backend server consecutively fails health checks.
+	// - **Unhealthy**: Unhealthy. The backend server has continuously reported an unhealthy state.
 	//
-	// 	- **Unused**: indicates that the weight of the backend server is 0.
+	// - **Unused**: Not in use. The weight of the backend server is 0, or cross-zone load balancing is disabled and the backend server is not in the same zone as the ALB instance.
 	//
-	// 	- **Unavailable**: indicates that health checks are disabled.
+	// - **Unavailable**: Not enabled. Health check is not enabled.
 	//
 	// example:
 	//
@@ -683,41 +715,43 @@ func (s *GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonN
 }
 
 type GetListenerHealthStatusResponseBodyRuleHealthStatusServerGroupInfosNonNormalServersReason struct {
-	// The HTTP status code returned from the server, for example, **302**.
+	// The actual response code returned by the backend server, such as **302**.
 	//
-	// > A value is returned only if **ReasonCode*	- is set to **RESPONSE_MISMATCH**.
+	// > This value is returned only when **ReasonCode*	- is **RESPONSE_MISMATCH**.
 	//
 	// example:
 	//
 	// 302
 	ActualResponse *string `json:"ActualResponse,omitempty" xml:"ActualResponse,omitempty"`
-	// The HTTP status code returned after backend servers pass health checks.
+	// The expected response code from the backend server.
 	//
-	// Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple status codes are separated by commas (,).
+	// Valid values: **HTTP_2xx**, **HTTP_3xx**, **HTTP_4xx**, and **HTTP_5xx**. Multiple response codes are separated by commas (,).
 	//
-	// > A value is returned only if **ReasonCode*	- is set to **RESPONSE_MISMATCH**.
+	// > This value is returned only when **ReasonCode*	- is **RESPONSE_MISMATCH**.
 	//
 	// example:
 	//
 	// HTTP_2xx
 	ExpectedResponse *string `json:"ExpectedResponse,omitempty" xml:"ExpectedResponse,omitempty"`
-	// The reason why the value of **Status*	- is Unhealthy. Only forwarding rules for HTTP and HTTPS listeners support this parameter.
+	// The detailed reason when **Status*	- is abnormal.
 	//
-	// 	- **CONNECT_TIMEOUT**: ALB failed to connect to the backend server within the specified period of time.
+	// Currently, only HTTP and HTTPS listeners and forwarding rules support viewing abnormal status reasons:
 	//
-	// 	- **CONNECT_FAILED**: ALB failed to connect to the backend server.
+	// - **CONNECT_TIMEOUT**: The Server Load Balancer (SLB) health check timed out when establishing a connection to the backend server.
 	//
-	// 	- **RECV_RESPONSE_FAILED**: ALB failed to receive a response from the backend server.
+	// - **CONNECT_FAILED**: The SLB health check failed to establish a connection to the backend server.
 	//
-	// 	- **RECV_RESPONSE_TIMEOUT**: ALB failed to receive a response from the backend server within the specified period of time.
+	// - **RECV_RESPONSE_FAILED**: The SLB health check failed to receive a response from the backend server.
 	//
-	// 	- **SEND_REQUEST_FAILED**: ALB failed to send a request to the backend server.
+	// - **RECV_RESPONSE_TIMEOUT**: The SLB health check timed out when receiving a response from the backend server.
 	//
-	// 	- **SEND_REQUEST_TIMEOUT**: ALB failed to send a request to the backend server within the specified period of time.
+	// - **SEND_REQUEST_FAILED**: The SLB health check failed to send a request to the backend server.
 	//
-	// 	- **RESPONSE_FORMAT_ERROR**: The format of the response from the backend server is invalid.
+	// - **SEND_REQUEST_TIMEOUT**: The SLB health check timed out when sending a request to the backend server.
 	//
-	// 	- **RESPONSE_MISMATCH**: The HTTP status code returned from the backend server is not the expected one.
+	// - **RESPONSE_FORMAT_ERROR**: The SLB health check received a response in an incorrect format from the backend server.
+	//
+	// - **RESPONSE_MISMATCH**: The response code received from the backend server during the SLB health check did not match the expected response code.
 	//
 	// example:
 	//

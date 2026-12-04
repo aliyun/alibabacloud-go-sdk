@@ -30,9 +30,7 @@ type CreateRulesResponseBody struct {
 	//
 	// 365F4154-92F6-4AE4-92F8-7FF34B540710
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The priority of the forwarding rule. Valid values: **1 to 10000**. A lower value specifies a higher priority.
-	//
-	// > The priorities of the forwarding rules created for the same listener is unique.
+	// The list of forwarding rules.
 	RuleIds []*CreateRulesResponseBodyRuleIds `json:"RuleIds,omitempty" xml:"RuleIds,omitempty" type:"Repeated"`
 }
 
@@ -87,13 +85,13 @@ func (s *CreateRulesResponseBody) Validate() error {
 type CreateRulesResponseBodyRuleIds struct {
 	// The priority of the forwarding rule. Valid values: **1 to 10000**. A smaller value indicates a higher priority.
 	//
-	// > The priorities of the forwarding rules created for the same listener must be unique.
+	// > The priority of each rule within the same listener must be unique.
 	//
 	// example:
 	//
 	// 10
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The forwarding rule ID.
+	// The ID of the forwarding rule.
 	//
 	// example:
 	//

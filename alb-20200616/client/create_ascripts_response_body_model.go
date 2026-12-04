@@ -18,7 +18,7 @@ type iCreateAScriptsResponseBody interface {
 }
 
 type CreateAScriptsResponseBody struct {
-	// The AScript rule IDs.
+	// The list of programmable script IDs.
 	AScriptIds []*CreateAScriptsResponseBodyAScriptIds `json:"AScriptIds,omitempty" xml:"AScriptIds,omitempty" type:"Repeated"`
 	// The asynchronous task ID.
 	//
@@ -30,7 +30,7 @@ type CreateAScriptsResponseBody struct {
 	//
 	// example:
 	//
-	// BF0FE763-9603-558F-A55B-0F4B9A3E3C02
+	// BF0FE763-9603-558F-A55B-0F4******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -83,7 +83,7 @@ func (s *CreateAScriptsResponseBody) Validate() error {
 }
 
 type CreateAScriptsResponseBodyAScriptIds struct {
-	// The AScript rule ID.
+	// The programmable script ID.
 	//
 	// example:
 	//

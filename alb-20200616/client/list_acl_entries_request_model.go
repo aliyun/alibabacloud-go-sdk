@@ -24,7 +24,7 @@ type ListAclEntriesRequest struct {
 	//
 	// example:
 	//
-	// nacl-hp34s2h0xx1ht4nwo****
+	// acl-hp34s2h0xx1ht4nwo****
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
 	// The number of entries per page. Valid values: **1*	- to **100**. Default value: **20**.
 	//
@@ -34,9 +34,9 @@ type ListAclEntriesRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
 	//
-	// 	- You do not need to specify this parameter for the first request.
+	// - You do not need to specify this parameter for the first request.
 	//
-	// 	- You must specify the token that is obtained from the previous query as the value of **NextToken**.
+	// - You must specify the token that is obtained from the previous query as the value of **NextToken**.
 	//
 	// example:
 	//

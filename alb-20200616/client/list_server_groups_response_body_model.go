@@ -22,17 +22,17 @@ type iListServerGroupsResponseBody interface {
 }
 
 type ListServerGroupsResponseBody struct {
-	// The number of entries returned per page.
+	// The number of entries returned per request in a paginated query.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The token used to retrieve the next page of results. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no more results are available.
 	//
-	// 	- If **NextToken*	- is not empty, the value of NextToken can be used in the next request to retrieve a new page of results.
+	// - If **NextToken*	- is returned, the value is the token for the next query.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type ListServerGroupsResponseBody struct {
 	//
 	// example:
 	//
-	// CEF72CEB-54B6-4AE8-B225-F876FF7BA984
+	// CEF72CEB-54B6-4AE8-B225-F876******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The server groups.
+	// The list of backend server groups.
 	ServerGroups []*ListServerGroupsResponseBodyServerGroups `json:"ServerGroups,omitempty" xml:"ServerGroups,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -123,71 +123,79 @@ func (s *ListServerGroupsResponseBody) Validate() error {
 type ListServerGroupsResponseBodyServerGroups struct {
 	// Indicates whether configuration management is enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// false
 	ConfigManagedEnabled *bool `json:"ConfigManagedEnabled,omitempty" xml:"ConfigManagedEnabled,omitempty"`
-	// The configurations of connection draining.
+	// The graceful connection break configuration.
 	//
-	// After connection draining is enabled, ALB maintains data transmission for a period of time after the backend server is removed or declared unhealthy.
+	// When graceful connection break is enabled, load balancing allows existing connections to be transmitted normally within a specified period after a backend server is removed or a health check failed.
 	//
 	// >
 	//
-	// > - Basic ALB instances do not support connection draining. Standard and WAF-enabled ALB instances support connection draining.
+	// > - Graceful connection break is not supported by Basic Edition instances. Only Standard Edition and WAF Enhanced Edition instances support this feature.
 	//
-	// > -  Server groups of the instance and IP types support connection draining. Server groups of the Function Compute type do not support connection draining.
+	// > - Graceful connection break is supported by server groups of the server type and IP type, but not by server groups of the Function Compute type.
 	ConnectionDrainConfig *ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig `json:"ConnectionDrainConfig,omitempty" xml:"ConnectionDrainConfig,omitempty" type:"Struct"`
-	// The time when the resource was created.
+	// The time when the resource was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-07-02T02:49:05Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether cross-zone load balancing is enabled. Valid values:
+	// Specifies whether to enable cross-zone load balancing for the server group. Valid values:
 	//
-	// 	- **true*	- (default)
+	// - **true**: Enabled. This is the default value.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	CrossZoneEnabled *bool `json:"CrossZoneEnabled,omitempty" xml:"CrossZoneEnabled,omitempty"`
-	// The health check configurations.
+	// The health check configuration.
 	HealthCheckConfig *ListServerGroupsResponseBodyServerGroupsHealthCheckConfig `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty" type:"Struct"`
+	// The IP version affinity mode. Valid values:
+	//
+	// - NonAffinity: No affinity mode. This is the default value.
+	//
+	// - Affinity: Affinity mode.
+	//
+	// This parameter takes effect only when Ipv6Enabled is set to true.
+	//
 	// example:
 	//
 	// Affinity
 	IpVersionAffinityMode *string `json:"IpVersionAffinityMode,omitempty" xml:"IpVersionAffinityMode,omitempty"`
-	// Indicates whether IPv6 is supported. Valid values:
+	// Indicates whether the IP protocol version used by the load balancing to forward traffic to the backend server group supports IPv6. Valid values:
 	//
-	// 	- **true**
+	// - **false*	- (default): IPv6 is not supported. For the IPv4 type, only IPv4 backend servers can be added.
 	//
-	// 	- **false**
+	// - **true**: Dual-stack type. Both IPv4 and IPv6 backend servers can be added.
 	//
 	// example:
 	//
 	// false
 	Ipv6Enabled *bool `json:"Ipv6Enabled,omitempty" xml:"Ipv6Enabled,omitempty"`
-	// The backend protocol. Valid values:
+	// The backend protocol type. Valid values:
 	//
-	// 	- **HTTP**: allows you to associate HTTPS, HTTP, or QUIC listeners with backend servers.
+	// - **HTTP**: Supports association with HTTPS, HTTP, and QUIC listeners.
 	//
-	// 	- **HTTPS**: allows you to associate HTTPS listeners with backend servers.
+	// - **HTTPS**: Supports association with HTTPS listeners.
 	//
-	// 	- **GRPC**: allows you to associate HTTPS and QUIC listeners with backend servers.
+	// - **GRPC**: Supports association with HTTPS and QUIC listeners.
 	//
 	// example:
 	//
 	// HTTP
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The ID of the ALB instance associated with the server group.
+	// The IDs of the associated instances.
 	RelatedLoadBalancerIds []*string `json:"RelatedLoadBalancerIds,omitempty" xml:"RelatedLoadBalancerIds,omitempty" type:"Repeated"`
-	// The ID of the resource group to which the instance belongs.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -195,29 +203,29 @@ type ListServerGroupsResponseBodyServerGroups struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The scheduling algorithm. Valid values:
 	//
-	// 	- **Wrr**: weighted round-robin. Backend servers with higher weights receive more requests than backend servers with lower weights.
+	// - **Wrr**: Weighted round-robin. Backend servers with higher weights are more likely to be polled.
 	//
-	// 	- **Wlc**: weighted least connections. Requests are distributed based on the weight and load of each backend server. The load refers to the number of connections on a backend server. If multiple backend servers have the same weight, requests are forwarded to the backend server with the least number of connections.
+	// - **Wlc**: Weighted least connections. In addition to the weight of each backend server, the actual load (number of connections) is also considered. When weights are the same, backend servers with fewer current connections are more likely to be polled.
 	//
-	// 	- **Sch**: consistent hashing. Requests that have the same hash factors are distributed to the same backend server. If you do not specify the UchConfig parameter, the source IP address is used as the hash factor by default. Requests that are from the same IP address are distributed to the same backend server. If you specify the UchConfig parameter, the URL string is used as the hash factor. Requests that have the same URL string are distributed to the same backend server.
+	// - **Sch**: Consistent hashing. Requests with the same hash factor calculation result are scheduled to the same backend server. If the UchConfig parameter is not configured, the default hash factor is the source IP address, and requests from the same source IP address are distributed to the same backend server. If the UchConfig parameter is configured, the hash factor is the URL parameter, and requests with the same URL parameter are distributed to the same backend server.
 	//
 	// example:
 	//
 	// Wrr
 	Scheduler *string `json:"Scheduler,omitempty" xml:"Scheduler,omitempty"`
-	// The number of backend servers in the server group.
+	// The number of servers in the server group.
 	//
 	// example:
 	//
 	// 1
 	ServerCount *int32 `json:"ServerCount,omitempty" xml:"ServerCount,omitempty"`
-	// The server group ID.
+	// The ID of the server group.
 	//
 	// example:
 	//
 	// sgp-cige6j****
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
-	// The server group name.
+	// The name of the server group.
 	//
 	// example:
 	//
@@ -225,63 +233,63 @@ type ListServerGroupsResponseBodyServerGroups struct {
 	ServerGroupName *string `json:"ServerGroupName,omitempty" xml:"ServerGroupName,omitempty"`
 	// The status of the server group. Valid values:
 	//
-	// 	- **Creating**.
+	// - **Creating**: The server group is being created.
 	//
-	// 	- **Available**
+	// - **Available**: The server group is available.
 	//
-	// 	- **Configuring**
+	// - **Configuring**: The server group is being reconfigured.
 	//
 	// example:
 	//
 	// Available
 	ServerGroupStatus *string `json:"ServerGroupStatus,omitempty" xml:"ServerGroupStatus,omitempty"`
-	// The server group type. Valid values:
+	// The type of the server group. Valid values:
 	//
-	// 	- **Instance**: instances, including ECS instances, ENIs, and elastic container instances.
+	// - **Instance**: Server type, including ECS, ENI, and ECI instances.
 	//
-	// 	- **Ip**: IP addresses.
+	// - **Ip**: IP address type.
 	//
-	// 	- **Fc**: Function Compute
+	// - **Fc**: Function Compute type.
 	//
 	// example:
 	//
 	// Instance
 	ServerGroupType *string `json:"ServerGroupType,omitempty" xml:"ServerGroupType,omitempty"`
-	// The name of the server group.
+	// The service name.
 	//
 	// example:
 	//
 	// test
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The configurations of slow starts.
+	// The slow start configuration.
 	//
-	// After slow starts are enabled, ALB prefetches data to newly added backend servers. Requests distributed to the backend servers gradually increase.
+	// After slow start is enabled, newly added backend servers in the backend server group are warmed up within a specified period, and the number of requests forwarded to the servers increases linearly.
 	//
 	// >
 	//
-	// > - Basic ALB instances do not support slow starts. Standard and WAF-enabled ALB instances support slow starts.
+	// > - Slow start is not supported by Basic Edition instances. Only Standard Edition and WAF Enhanced Edition instances support this feature.
 	//
-	// > - Server groups of the instance and IP types support slow starts. Server groups of the Function Compute type do not support slow starts.
+	// > - Slow start can be configured for server groups of the server type and IP type, but not for server groups of the Function Compute type.
 	//
-	// > - Slow start is supported only by the weighted round-robin scheduling algorithm.
+	// > - Slow start can be enabled only when the backend scheduling algorithm is set to the weighted polling algorithm.
 	SlowStartConfig *ListServerGroupsResponseBodyServerGroupsSlowStartConfig `json:"SlowStartConfig,omitempty" xml:"SlowStartConfig,omitempty" type:"Struct"`
-	// The configuration of session persistence.
+	// The session persistence configuration.
 	StickySessionConfig *ListServerGroupsResponseBodyServerGroupsStickySessionConfig `json:"StickySessionConfig,omitempty" xml:"StickySessionConfig,omitempty" type:"Struct"`
-	// The tags that are added to the server group.
+	// The list of tags bound to the server group.
 	Tags []*ListServerGroupsResponseBodyServerGroupsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The configuration of consistent hashing based on URLs.
+	// The URL consistent hash parameter settings.
 	UchConfig *ListServerGroupsResponseBodyServerGroupsUchConfig `json:"UchConfig,omitempty" xml:"UchConfig,omitempty" type:"Struct"`
-	// Indicates whether persistent TCP connections are enabled. Valid values:
+	// Indicates whether upstream keep-alive is enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// false
 	UpstreamKeepaliveEnabled *bool `json:"UpstreamKeepaliveEnabled,omitempty" xml:"UpstreamKeepaliveEnabled,omitempty"`
-	// The ID of the VPC to which the ALB instance belongs.
+	// The VPC-connected instance ID.
 	//
 	// example:
 	//
@@ -543,17 +551,17 @@ func (s *ListServerGroupsResponseBodyServerGroups) Validate() error {
 }
 
 type ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig struct {
-	// Indicates whether connection draining is enabled. Valid values:
+	// Specifies whether to enable connection draining.
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// false
 	ConnectionDrainEnabled *bool `json:"ConnectionDrainEnabled,omitempty" xml:"ConnectionDrainEnabled,omitempty"`
-	// The timeout period of connection draining.
+	// The timeout period for connection draining.
 	//
 	// example:
 	//
@@ -592,113 +600,112 @@ func (s *ListServerGroupsResponseBodyServerGroupsConnectionDrainConfig) Validate
 }
 
 type ListServerGroupsResponseBodyServerGroupsHealthCheckConfig struct {
-	// The HTTP status codes that indicate healthy backend servers.
+	// The list of status codes that indicate a successful health check.
 	HealthCheckCodes []*string `json:"HealthCheckCodes,omitempty" xml:"HealthCheckCodes,omitempty" type:"Repeated"`
-	// The backend port that is used for health checks. Valid values: **0*	- to **65535**.
-	//
-	// A value of **0*	- indicates that the port of a backend server is used for health checks.
+	// The port of the backend server used for health checks. Valid values: **0*	- to **65535**. A value of **0*	- indicates that the port of the backend server is used for health checks.
 	//
 	// example:
 	//
 	// 80
 	HealthCheckConnectPort *int32 `json:"HealthCheckConnectPort,omitempty" xml:"HealthCheckConnectPort,omitempty"`
-	// Indicates whether the health check feature is enabled. Valid values:
+	// Indicates whether health checks are enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	HealthCheckEnabled *bool `json:"HealthCheckEnabled,omitempty" xml:"HealthCheckEnabled,omitempty"`
-	// The domain name that is used for health checks.
+	// The domain name used for health checks.
 	//
-	// 	- **Backend Server Internal IP*	- (default): Use the internal IP address of backend servers as the health check domain name.
+	// - **Use the internal IP address of the backend server*	- (default): The internal IP address of the backend server is used as the domain name for health checks.
 	//
-	// 	- **Custom Domain Name**: Enter a domain name.
+	// - **Specify a domain name**: Enter a domain name.
 	//
-	//     	- The domain name is 1 to 80 characters in length.
+	//   - The domain name must be 1 to 80 characters in length.
 	//
-	//     	- The domain name contains lowercase letters, digits, hyphens (-), and periods (.).
+	//   - It can contain lowercase letters, digits, hyphens (-), and periods (.).
 	//
-	//     	- The domain name contains at least one period (.) but does not start or end with a period (.).
+	//   - It must contain at least one period (.), and the period (.) cannot be at the beginning or end.
 	//
-	//     	- The rightmost domain label of the domain name contains only letters, and does not contain digits or hyphens (-).
+	//   - The rightmost domain label can contain only letters, and cannot contain digits or hyphens (-).
 	//
-	//     	- The domain name does not start or end with a hyphen (-).
+	//   - A hyphen (-) cannot be at the beginning or end.
 	//
-	// >  This parameter takes effect only if HealthCheckProtocol is set to HTTP, HTTPS, or gRPC.
+	// >
+	//
+	// > This parameter takes effect only when **HealthCheckProtocol*	- is set to **HTTP**, **HTTPS**, or **gRPC**.
 	//
 	// example:
 	//
 	// www.example.com
 	HealthCheckHost *string `json:"HealthCheckHost,omitempty" xml:"HealthCheckHost,omitempty"`
-	// The HTTP version that is used for health checks.
+	// The HTTP version for health checks. Valid values: **HTTP1.0*	- and **HTTP1.1**.
 	//
-	// Valid values: **HTTP1.0*	- and **HTTP1.1**.
-	//
-	// >  This parameter takes effect only if **HealthCheckProtocol*	- is set to **HTTP*	- or **HTTPS**.
+	// > This parameter takes effect only when **HealthCheckProtocol*	- is set to **HTTP*	- or **HTTPS**.
 	//
 	// example:
 	//
 	// HTTP1.1
 	HealthCheckHttpVersion *string `json:"HealthCheckHttpVersion,omitempty" xml:"HealthCheckHttpVersion,omitempty"`
-	// The interval at which health checks are performed. Unit: seconds. Valid values: **1*	- to **50**.
+	// The interval between two consecutive health checks. Unit: seconds. Valid values: **1*	- to **50**.
 	//
 	// example:
 	//
 	// 5
 	HealthCheckInterval *int32 `json:"HealthCheckInterval,omitempty" xml:"HealthCheckInterval,omitempty"`
-	// The HTTP method that is used for health checks. Valid values:
+	// The HTTP method used for health checks. Valid values:
 	//
-	// 	- **GET**: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+	// - **GET**: If the response message exceeds 8 KB, it is truncated. However, this does not affect the health check result.
 	//
-	// 	- **POST**: gRPC health checks use the POST method by default.
+	// - **POST**: The POST method is used by default for gRPC listener health checks.
 	//
-	// 	- **HEAD**: HTTP and HTTPS health checks use the HEAD method by default.
+	// - **HEAD**: The HEAD method is used by default for HTTP and HTTPS listener health checks.
 	//
-	// >  This parameter takes effect only if **HealthCheckProtocol*	- is set to **HTTP**, **HTTPS**, or **gRPC**.
+	//
+	// > This parameter takes effect only when **HealthCheckProtocol*	- is set to **HTTP**, **HTTPS**, or **gRPC**.
 	//
 	// example:
 	//
 	// HEAD
 	HealthCheckMethod *string `json:"HealthCheckMethod,omitempty" xml:"HealthCheckMethod,omitempty"`
-	// The URL that is used for health checks.
+	// The path used for health checks.
 	//
-	// >  This parameter takes effect only if **HealthCheckProtocol*	- is set to **HTTP*	- or **HTTPS**.
+	// > This parameter takes effect only when **HealthCheckProtocol*	- is set to **HTTP*	- or **HTTPS**.
 	//
 	// example:
 	//
 	// /test/index.html
 	HealthCheckPath *string `json:"HealthCheckPath,omitempty" xml:"HealthCheckPath,omitempty"`
-	// The protocol that is used for health checks. Valid values:
+	// The protocol used for health checks. Valid values:
 	//
-	// 	- **HTTP**: HTTP health checks simulate browser behaviors by sending HEAD or GET requests to probe the availability of backend servers.
+	// - **HTTP**: Sends HEAD or GET requests for browser impersonation to check whether the server application is healthy.
 	//
-	// 	- **HTTPS**: HTTPS health checks simulate browser behaviors by sending HEAD or GET requests to probe the availability of backend servers. HTTPS supports encryption and provides higher security than HTTP.
+	// - **HTTPS**: Sends HEAD or GET requests for browser impersonation to check whether the server application is healthy. (Data encryption, more secure than HTTP.)
 	//
-	// 	- **TCP**: TCP health checks send TCP SYN packets to a backend server to check whether the port of the backend server is reachable.
+	// - **TCP**: Sends SYN handshake messages to check whether the server port is alive.
 	//
-	// 	- **gRPC**: gRPC health checks send POST or GET requests to a backend server to check whether the backend server is healthy.
+	// - **gRPC**: Sends POST or GET requests to check whether the server application is healthy.
 	//
 	// example:
 	//
 	// HTTP
 	HealthCheckProtocol *string `json:"HealthCheckProtocol,omitempty" xml:"HealthCheckProtocol,omitempty"`
-	// The timeout period of a health check response. If a backend server does not respond within the specified timeout period, the backend server is declared unhealthy. Unit: seconds.
+	// The timeout period for a health check response. If the backend server does not respond within the specified timeout period, the health check fails. Unit: seconds.
 	//
 	// example:
 	//
 	// 3
 	HealthCheckTimeout *int32 `json:"HealthCheckTimeout,omitempty" xml:"HealthCheckTimeout,omitempty"`
-	// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. In this case, the health status is changed from **fail*	- to **success**.
+	// The number of consecutive successful health checks required to change the health check status of a backend server from **Failed*	- to **Successful**.
 	//
 	// example:
 	//
 	// 4
 	HealthyThreshold *int32 `json:"HealthyThreshold,omitempty" xml:"HealthyThreshold,omitempty"`
-	// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. In this case, the health status is changed from **success*	- to **fail**.
+	// The number of consecutive failed health checks required to change the health check status of a backend server from **Successful*	- to **Failed**.
 	//
 	// example:
 	//
@@ -827,17 +834,17 @@ func (s *ListServerGroupsResponseBodyServerGroupsHealthCheckConfig) Validate() e
 }
 
 type ListServerGroupsResponseBodyServerGroupsSlowStartConfig struct {
-	// The duration of a slow start.
+	// The duration of slow start.
 	//
 	// example:
 	//
 	// 30
 	SlowStartDuration *int32 `json:"SlowStartDuration,omitempty" xml:"SlowStartDuration,omitempty"`
-	// Indicates whether slow starts are enabled. Valid values:
+	// Specifies whether to enable slow start.
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
@@ -876,7 +883,7 @@ func (s *ListServerGroupsResponseBodyServerGroupsSlowStartConfig) Validate() err
 }
 
 type ListServerGroupsResponseBodyServerGroupsStickySessionConfig struct {
-	// The cookie configured for the server.
+	// The cookie configured on the server.
 	//
 	// example:
 	//
@@ -884,7 +891,7 @@ type ListServerGroupsResponseBodyServerGroupsStickySessionConfig struct {
 	Cookie *string `json:"Cookie,omitempty" xml:"Cookie,omitempty"`
 	// The timeout period of the cookie. Unit: seconds. Valid values: **1*	- to **86400**.
 	//
-	// >  This parameter takes effect only when **StickySessionEnabled*	- is set to **true*	- and **StickySessionType*	- is set to **Insert**.
+	// > This parameter takes effect only when **StickySessionEnabled*	- is set to **true*	- and **StickySessionType*	- is set to **Insert**.
 	//
 	// example:
 	//
@@ -892,19 +899,19 @@ type ListServerGroupsResponseBodyServerGroupsStickySessionConfig struct {
 	CookieTimeout *int32 `json:"CookieTimeout,omitempty" xml:"CookieTimeout,omitempty"`
 	// Indicates whether session persistence is enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Enabled.
 	//
-	// 	- **false**
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// false
 	StickySessionEnabled *bool `json:"StickySessionEnabled,omitempty" xml:"StickySessionEnabled,omitempty"`
-	// The method that is used to handle the cookie. Valid values:
+	// The method used to handle cookies. Valid values:
 	//
-	// 	- **insert**: inserts the cookie. The first time a client accesses ALB, ALB inserts the SERVERID cookie into the HTTP or HTTPS response packet. Subsequent requests from the client that carry this cookie are forwarded to the same backend server as the first request.
+	// - **Insert**: Insert a cookie. When a client accesses the service for the first time, the load balancing inserts a cookie (that is, inserts SERVERID into the HTTP or HTTPS response message). The next time the client accesses the service with this cookie, the load balancing service forwards the request to the previously recorded backend server.
 	//
-	// 	- **Server**: rewrites the cookie. ALB rewrites the custom cookies in requests from a client. Subsequent requests from the client that carry the new cookie are forwarded to the same backend server as the first request.
+	// - **Server**: Rewrite a cookie. When the load balancing detects a user-defined cookie, it rewrites the original cookie. The next time the client accesses the service with the new cookie, the load balancing service forwards the request to the previously recorded backend server.
 	//
 	// example:
 	//
@@ -1006,13 +1013,13 @@ func (s *ListServerGroupsResponseBodyServerGroupsTags) Validate() error {
 }
 
 type ListServerGroupsResponseBodyServerGroupsUchConfig struct {
-	// The parameter type. Valid value: QueryString.
+	// The parameter type. Only QueryString is supported.
 	//
 	// example:
 	//
 	// QueryString
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The hash value.
+	// The consistent hash parameter value.
 	//
 	// example:
 	//

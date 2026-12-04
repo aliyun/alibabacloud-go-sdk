@@ -14,6 +14,8 @@ type iDescribeCapacityReservationRequest interface {
 }
 
 type DescribeCapacityReservationRequest struct {
+	// The ID of the Application Load Balancer (ALB) instance.
+	//
 	// This parameter is required.
 	//
 	// example:

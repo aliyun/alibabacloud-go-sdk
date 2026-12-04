@@ -20,13 +20,13 @@ type iMoveResourceGroupRequest interface {
 type MoveResourceGroupRequest struct {
 	// The ID of the resource group to which you want to transfer the cloud resource.
 	//
-	// >  You can use resource groups to manage resources within your Alibaba Cloud account by group. This helps you resolve issues such as resource grouping and permission management for your Alibaba Cloud account. For more information, see [What is resource management?](https://help.aliyun.com/document_detail/94475.html)
+	// > You can use resource groups to manage resources within your Alibaba Cloud account by group. This helps you resolve issues such as resource grouping and permission management for your Alibaba Cloud account. For more information, see [What is resource management?](https://help.aliyun.com/document_detail/94475.html)
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// rg-9gLOoK****
+	// rg-aekzbi7******
 	NewResourceGroupId *string `json:"NewResourceGroupId,omitempty" xml:"NewResourceGroupId,omitempty"`
 	// The resource ID.
 	//
@@ -38,19 +38,19 @@ type MoveResourceGroupRequest struct {
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	// The type of the resource. Valid values:
 	//
-	// 	- **loadbalancer**: Application Load Balancer (ALB) instance
+	// - **loadbalancer**: Application Load Balancer (ALB) instance
 	//
-	// 	- **acl**: access control list (ACL)
+	// - **acl**: access control list (ACL)
 	//
-	// 	- **securitypolicy**: security policy
+	// - **securitypolicy**: security policy
 	//
-	// 	- **servergroup**: server group
+	// - **servergroup**: server group
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ACL
+	// acl
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 }
 

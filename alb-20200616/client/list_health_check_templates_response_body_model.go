@@ -22,19 +22,19 @@ type iListHealthCheckTemplatesResponseBody interface {
 }
 
 type ListHealthCheckTemplatesResponseBody struct {
-	// The health check templates.
+	// The list of health check templates.
 	HealthCheckTemplates []*ListHealthCheckTemplatesResponseBodyHealthCheckTemplates `json:"HealthCheckTemplates,omitempty" xml:"HealthCheckTemplates,omitempty" type:"Repeated"`
-	// The number of entries returned per page. Valid values: **1*	- to **100**. Default value: **20**.
+	// The number of entries to return per page. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
+	// The pagination token. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// 	- If a value of **NextToken*	- was returned in the previous query, specify the value to obtain the next set of results.
+	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type ListHealthCheckTemplatesResponseBody struct {
 	//
 	// example:
 	//
-	// 365F4154-92F6-4AE4-92F8-7FF34B540710
+	// 365F4154-92F6-4AE4-92F8-7FF3******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records returned for the current request.
 	//
 	// example:
 	//
@@ -121,101 +121,101 @@ func (s *ListHealthCheckTemplatesResponseBody) Validate() error {
 }
 
 type ListHealthCheckTemplatesResponseBodyHealthCheckTemplates struct {
-	// The HTTP status codes that indicate healthy backend servers.
+	// The list of status codes that indicate a successful health check.
 	HealthCheckCodes []*string `json:"HealthCheckCodes,omitempty" xml:"HealthCheckCodes,omitempty" type:"Repeated"`
-	// The port that is used for health checks.
+	// The port used for health checks.
 	//
-	// Valid values: \\*\\	- 0 to 65535\\*\\*.
+	// Valid values: **0*	- to **65535**.
 	//
-	// The default value is **0**, which specifies that the port of a backend server is used for health checks.
+	// Default value: **0**, which indicates that the port of the backend server is used for health checks.
 	//
 	// example:
 	//
 	// 80
 	HealthCheckConnectPort *int32 `json:"HealthCheckConnectPort,omitempty" xml:"HealthCheckConnectPort,omitempty"`
-	// The domain name that is used for health checks. Valid values:
+	// The domain name used for health checks. Valid values:
 	//
-	// 	- **$SERVER_IP*	- (default): the private IP address of a backend server. If an IP address is specified, or this parameter is not specified, the ALB instance uses the private IP address of each backend server as the domain name for health checks.
+	// - **$SERVER_IP*	- (default): the private IP of the backend server. If you specify an IP address or leave this parameter empty, load balancing uses the private IP of each backend server as the domain name for health checks.
 	//
-	// 	- **domain**: The domain name must be 1 to 80 characters in length, and can contain letters, digits, periods (.), and hyphens (-).
+	// - **domain**: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.), and hyphens (-).
 	//
-	// >  This parameter takes effect only if you set `HealthCheckProtocol` to **HTTP*	- or **HTTPS**.
+	// > This parameter takes effect only when `HealthCheckProtocol` is set to **HTTP*	- or **HTTPS**.
 	//
 	// example:
 	//
-	// $_ip
+	// $SERVER_IP
 	HealthCheckHost *string `json:"HealthCheckHost,omitempty" xml:"HealthCheckHost,omitempty"`
-	// The HTTP version for health checks.
+	// The HTTP version used for health checks.
 	//
 	// Valid values: **HTTP 1.0*	- and **HTTP 1.1**.
 	//
 	// Default value: **HTTP 1.1**.
 	//
-	// >  This parameter takes effect only if you set `HealthCheckProtocol` to **HTTP*	- or **HTTPS**.
+	// > This parameter takes effect only when `HealthCheckProtocol` is set to **HTTP*	- or **HTTPS**.
 	//
 	// example:
 	//
 	// HTTP 1.0
 	HealthCheckHttpVersion *string `json:"HealthCheckHttpVersion,omitempty" xml:"HealthCheckHttpVersion,omitempty"`
-	// The interval at which health checks are performed. Unit: seconds. Valid values: **1 to 50**. Default value: **2**.
+	// The interval between two consecutive health checks. Unit: seconds. Valid values: **1*	- to **50**. Default value: **2**.
 	//
 	// example:
 	//
 	// 5
 	HealthCheckInterval *int32 `json:"HealthCheckInterval,omitempty" xml:"HealthCheckInterval,omitempty"`
-	// The HTTP method that is used for health checks. Valid values:
+	// The health check method. Valid values:
 	//
-	// 	- **HEAD*	- (default): By default, HTTP and HTTPS health checks use the HEAD method.
+	// - **HEAD*	- (default): The default method for HTTP and HTTPS health checks.
 	//
-	// 	- **GET**: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+	// - **GET**: If the length of the response message exceeds 8 KB, the message is truncated. However, the truncation does not affect the health check result.
 	//
-	// 	- **POST**: gRPC health checks use the POST method by default.
+	// - **POST**: The default method for gRPC health checks.
 	//
-	// >  This parameter takes effect only if you set **HealthCheckProtocol*	- to **HTTP**, **HTTPS**, or **gRPC**.
+	// > This parameter takes effect only when **HealthCheckProtocol*	- is set to **HTTP**, **HTTPS**, or **gRPC**.
 	//
 	// example:
 	//
 	// HEAD
 	HealthCheckMethod *string `json:"HealthCheckMethod,omitempty" xml:"HealthCheckMethod,omitempty"`
-	// The URL path that you want to use for health checks.
+	// The URL used for health checks.
 	//
-	// The URL must be 1 to 80 characters in length, and can contain letters, digits, the following special characters: - / . % ? # &, and the following extended characters: `_ ; ~ ! ( ) 	- [ ] @ $ ^ : \\" , +`. The URL must start with a forward slash (/).
+	// The URL must be 1 to 80 characters in length and can contain only letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&), and the following extended characters: `_;~!()*[]@$^:\",+`. The URL must start with a forward slash (/).
 	//
 	// example:
 	//
 	// /test/index.html
 	HealthCheckPath *string `json:"HealthCheckPath,omitempty" xml:"HealthCheckPath,omitempty"`
-	// The protocol that is used for health checks. Valid values:
+	// The protocol used for health checks. Valid values:
 	//
-	// 	- **HTTP*	- (default): The ALB instance sends HEAD or GET requests, which simulate browser requests, to check whether the backend server is healthy.
+	// - **HTTP*	- (default): sends HEAD or GET requests to perform browser access impersonation and check whether the server application is healthy.
 	//
-	// 	- **HTTPS**: HTTPS health checks simulate browser behaviors by sending HEAD or GET requests to probe the availability of backend servers. HTTPS provides higher security because HTTPS supports data encryption.
+	// - **HTTPS**: sends HEAD or GET requests to perform browser access impersonation and check whether the server application is healthy. (With data encryption, it is more secure than HTTP.)
 	//
-	// 	- **TCP**: TCP health checks send TCP SYN packets to a backend server to check whether the port of the backend server is reachable.
+	// - **TCP**: sends SYN handshake messages to check whether the server port is alive.
 	//
-	// 	- **gRPC**: gRPC health checks send POST or GET requests to a backend server to check whether the backend server is healthy.
+	// - **gRPC**: sends POST or GET requests to check whether the server application is healthy.
 	//
 	// example:
 	//
 	// HTTP
 	HealthCheckProtocol *string `json:"HealthCheckProtocol,omitempty" xml:"HealthCheckProtocol,omitempty"`
-	// The ID of the health check template.
+	// The health check template ID.
 	//
 	// example:
 	//
 	// hct-bp1qjwo61pqz3ahltv****
 	HealthCheckTemplateId *string `json:"HealthCheckTemplateId,omitempty" xml:"HealthCheckTemplateId,omitempty"`
-	// The name of the health check template.
+	// The health check template name.
 	//
-	// The name must be 2 to 128 character characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
+	// The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
 	// HealthCheckTemplate1
 	HealthCheckTemplateName *string `json:"HealthCheckTemplateName,omitempty" xml:"HealthCheckTemplateName,omitempty"`
-	// The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not respond within the specified timeout period, the ECS instance fails to pass the health check.
+	// The timeout period for receiving a response from a health check. If the backend ECS instance does not return a correct response within the specified timeout period, the health check is considered failed.
 	//
-	// Valid values: **1 to 300**. Unit: seconds.
+	// Valid values: **1*	- to **300**. Unit: seconds.
 	//
 	// Default value: **5**.
 	//
@@ -223,9 +223,9 @@ type ListHealthCheckTemplatesResponseBodyHealthCheckTemplates struct {
 	//
 	// 3
 	HealthCheckTimeout *int32 `json:"HealthCheckTimeout,omitempty" xml:"HealthCheckTimeout,omitempty"`
-	// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. In this case, the health status changes from **fail*	- to **success**.
+	// The number of consecutive successful health checks required to change the health check status of a backend server from **Failed*	- to **Successful**.
 	//
-	// Valid values: **2 to 10**.
+	// Valid values: **2*	- to **10**.
 	//
 	// Default value: **3**.
 	//
@@ -241,9 +241,9 @@ type ListHealthCheckTemplatesResponseBodyHealthCheckTemplates struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The tags.
 	Tags []*ListHealthCheckTemplatesResponseBodyHealthCheckTemplatesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. In this case, the health status changes from **success*	- to **fail**.
+	// The number of consecutive failed health checks required to change the health check status of a backend server from **Successful*	- to **Failed**.
 	//
-	// Valid values: **2 to 10**.
+	// Valid values: **2*	- to **10**.
 	//
 	// Default value: **3**.
 	//
@@ -410,13 +410,13 @@ func (s *ListHealthCheckTemplatesResponseBodyHealthCheckTemplates) Validate() er
 }
 
 type ListHealthCheckTemplatesResponseBodyHealthCheckTemplatesTags struct {
-	// The tag key. The tag key can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+	// The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag value cannot start with `acs:` or `aliyun`.
+	// The tag value. The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

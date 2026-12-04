@@ -24,17 +24,17 @@ type UpdateServerGroupServersAttributeRequest struct {
 	//
 	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
 	//
-	// >  If you do not specify this parameter, the system automatically uses the **request ID*	- as the **client token**. The **request ID*	- may be different for each request.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- may be different for each API request.
 	//
 	// example:
 	//
-	// 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+	// 593B0448-D13E-4C56-AC0D-FDF0******
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+	// Specifies whether to perform a dry run. Valid values:
 	//
-	// 	- **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request format, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// 	- **false*	- (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+	// - **false*	- (default): sends a Normal request, passes the dry run, and returns an HTTP 2xx status code. The operation to update the weight and description of the backend server in the server group is directly performed.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type UpdateServerGroupServersAttributeRequest struct {
 	//
 	// sgp-atstuj3rtop****
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
-	// The server groups. You can specify at most 40 server groups in each call.
+	// The backend server group list. You can specify up to 40 servers in a single invoke.
 	//
 	// This parameter is required.
 	Servers []*UpdateServerGroupServersAttributeRequestServers `json:"Servers,omitempty" xml:"Servers,omitempty" type:"Repeated"`
@@ -112,59 +112,59 @@ func (s *UpdateServerGroupServersAttributeRequest) Validate() error {
 }
 
 type UpdateServerGroupServersAttributeRequestServers struct {
-	// The description of the backend server. The description must be 2 to 256 characters in length, and cannot start with http:// or https://.
+	// The description of the backend server. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The port that is used by the backend server. Valid values: **1*	- to **65535**.
+	// The port used by the backend server. Valid values: **1*	- to **65535**.
 	//
-	// > You do not need to set this parameter if **ServerType*	- is set to **Fc**.
+	// > This parameter does not take effect when **ServerType*	- is set to **Fc**.
 	//
 	// example:
 	//
 	// 80
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The ID of the backend server.
+	// The backend server ID.
 	//
-	// 	- Specify the ID of an Elastic Compute Service (ECS) instance, an elastic network interface (ENI), or an elastic container instance if you set **ServerType*	- to **Ecs**, **Eni**, or **Eci**.
+	// - If **ServerType*	- is set to **Ecs**, **Eni**, or **Eci**, this parameter specifies the resource ID of the ECS instance, ENI, or ECI.
 	//
-	// 	- Specify an IP address if you set **ServerType*	- to **Ip**.
+	// - If **ServerType*	- is set to **Ip**, this parameter specifies the IP address.
 	//
-	// 	- Specify the Alibaba Cloud Resource Name (ARN) of a Function Compute function if you set **ServerType*	- to **Fc**.
+	// - If **ServerType*	- is set to **Fc**, this parameter specifies the ARN of the function.
 	//
 	// example:
 	//
-	// i-bp1f9kdprbgy9uiu****
+	// ecs-123
 	ServerId *string `json:"ServerId,omitempty" xml:"ServerId,omitempty"`
-	// The IP address of the backend server.
+	// The IP address.
 	//
 	// example:
 	//
 	// 192.168.1.1
 	ServerIp *string `json:"ServerIp,omitempty" xml:"ServerIp,omitempty"`
-	// The type of the backend server. Valid values:
+	// The server type of the backend server. Valid values:
 	//
-	// 	- **Ecs**: ECS instance
+	// - **Ecs**: ECS instance.
 	//
-	// 	- **Eni**: ENI
+	// - **Eni**: network interface controller (NIC).
 	//
-	// 	- **Eci**: elastic container instance
+	// - **Eci**: elastic container instance.
 	//
-	// 	- **Ip**: IP address
+	// - **Ip**: IP address.
 	//
-	// 	- **Fc**: Function Compute
+	// - **Fc**: Function Compute.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Ecs
+	// ecs
 	ServerType *string `json:"ServerType,omitempty" xml:"ServerType,omitempty"`
-	// The weight of the backend server. Valid values: **0*	- to **100**. Default value: **100**. If the value is set to **0**, no requests are forwarded to the server. You can specify up to 40 servers in each call.
+	// The weight of the backend server. Valid values: **0*	- to **100**. Default value: **100**. If the weight is set to **0**, no requests are forwarded to the backend server. You can specify up to 40 servers in a single request.
 	//
-	// > You do not need to set this parameter if **ServerType*	- is set to **Fc**.
+	// > This parameter does not take effect when **ServerType*	- is set to **Fc**.
 	//
 	// example:
 	//

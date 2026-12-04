@@ -16,17 +16,17 @@ type iDeleteAclResponseBody interface {
 }
 
 type DeleteAclResponseBody struct {
-	// The asynchronous task ID.
+	// The ID of the asynchronous task.
 	//
 	// example:
 	//
 	// 72dcd26b-f12d-4c27-b3af-18f6aed5****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// CEF72CEB-54B6-4AE8-B225-F876FF7BA984
+	// CEF72CEB-54B6-4AE8-B225-F876******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

@@ -20,13 +20,13 @@ type EnableLoadBalancerAccessLogResponseBody struct {
   // 
   // example:
   // 
-  // ff7713ca-5818-4120-85e3-0bf9fr******
+  // ff7713ca-5818-4120-85e3-0bf9******
   JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
   // The request ID.
   // 
   // example:
   // 
-  // 593B0448-D13E-4C56-AC0D-FDF0FD******
+  // 593B0448-D13E-4C56-AC0D-FDF0******
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

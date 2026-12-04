@@ -18,11 +18,11 @@ type iCreateAclResponseBody interface {
 }
 
 type CreateAclResponseBody struct {
-	// The ID of the ACL.
+	// The ACL instance ID.
 	//
 	// example:
 	//
-	// nacl-hp34s2h0xx1ht4nwo****
+	// acl-hp34s2h0xx1ht4nwo****
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
 	// The ID of the asynchronous task.
 	//
@@ -34,7 +34,7 @@ type CreateAclResponseBody struct {
 	//
 	// example:
 	//
-	// CEF72CEB-54B6-4AE8-B225-F876FF7BA984
+	// CEF72CEB-54B6-4AE8-B225-F876******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

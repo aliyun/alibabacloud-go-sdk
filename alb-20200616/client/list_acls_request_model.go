@@ -36,9 +36,9 @@ type ListAclsRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token that is used for the next query. Valid values:
 	//
-	// 	- If this is your first query or no next query is to be sent, ignore this parameter.
+	// - If this is your first query or no next query is to be sent, ignore this parameter.
 	//
-	// 	- If a next query is to be sent, set the value to the value of NextToken that is returned from the last call.
+	// - If a next query is to be sent, set the value to the value of NextToken that is returned from the last call.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type GetListenerAttributeRequest struct {
 	//
 	// example:
 	//
-	// lsr-bp1bpn0kn908w4nbw****
+	// lsn-o4u54y73wq7b******
 	ListenerId *string `json:"ListenerId,omitempty" xml:"ListenerId,omitempty"`
 }
 

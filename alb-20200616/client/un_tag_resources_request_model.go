@@ -22,33 +22,33 @@ type iUnTagResourcesRequest interface {
 }
 
 type UnTagResourcesRequest struct {
-	// Specifies whether to remove all tags from the specified resource. Valid values:
+	// Specifies whether to unbind all tags from the resource. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Unbinds all tags from the resource.
 	//
-	// 	- **false**
+	// - **false*	- (default): Does not unbind all tags from the resource.
 	//
 	// example:
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The IDs of the resources from which you want to remove tags.
+	// The IDs of the resources from which to delete tags.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// acl-123
+	// ["acl-eo60p****7qf4a79nn"]
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// 	- **acl**: an access control list (ACL)
+	// - **acl**: access control
 	//
-	// 	- **loadbalancer**: an Application Load Balancer (ALB) instance
+	// - **loadbalancer**: application load balancing instance
 	//
-	// 	- **securitypolicy**: a security policy
+	// - **securitypolicy**: security policy
 	//
-	// 	- **servergroup**: a server group
+	// - **servergroup**: server group
 	//
 	// This parameter is required.
 	//
@@ -56,13 +56,13 @@ type UnTagResourcesRequest struct {
 	//
 	// loadbalancer
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags that you want to remove.
+	// The list of tags to delete.
 	//
 	// example:
 	//
-	// test
+	// [{"Key":"purpose","Value":"codexcheck"}]
 	Tag []*UnTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The keys of the tags that you want to remove.
+	// The list of tag keys to delete.
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 
@@ -133,13 +133,13 @@ func (s *UnTagResourcesRequest) Validate() error {
 }
 
 type UnTagResourcesRequestTag struct {
-	// The key of the tag that you want to remove. The tag key can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+	// The key of the tag to delete. The key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag that you want to remove. The tag value can be up to 128 characters in length, and cannot contain `http://` or `https://`. The tag value cannot start with `acs:` or `aliyun`.
+	// The value of the tag to delete. The value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

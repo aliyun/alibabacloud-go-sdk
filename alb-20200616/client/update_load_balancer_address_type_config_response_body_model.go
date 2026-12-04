@@ -16,7 +16,7 @@ type iUpdateLoadBalancerAddressTypeConfigResponseBody interface {
 }
 
 type UpdateLoadBalancerAddressTypeConfigResponseBody struct {
-	// The ID of the asynchronous job.
+	// The ID of the asynchronous task.
 	//
 	// example:
 	//

@@ -22,17 +22,17 @@ type iListServerGroupServersResponseBody interface {
 }
 
 type ListServerGroupServersResponseBody struct {
-	// The maximum number of entries returned.
+	// The maximum number of records returned in this request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
+	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query exists.
 	//
-	// 	- If **NextToken*	- is not empty, the value of NextToken can be used in the next request to retrieve a new page of results.
+	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type ListServerGroupServersResponseBody struct {
 	//
 	// example:
 	//
-	// CEF72CEB-54B6-4AE8-B225-F876FF7BA984
+	// CEF72CEB-54B6-4AE8-B225-F876FF*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// A list of backend servers.
+	// The list of servers.
 	Servers []*ListServerGroupServersResponseBodyServers `json:"Servers,omitempty" xml:"Servers,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of records that match the specified filter conditions.
 	//
 	// example:
 	//
@@ -133,37 +133,39 @@ type ListServerGroupServersResponseBodyServers struct {
 	//
 	// 80
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// Indicates whether the remote IP address feature is enabled. Valid values:
+	// Indicates whether remote IP is enabled. Valid values:
 	//
-	// 	- **true**
 	//
-	// 	- **false**
+	//
+	// - **true**: enabled.
+	//
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// true
 	RemoteIpEnabled *bool `json:"RemoteIpEnabled,omitempty" xml:"RemoteIpEnabled,omitempty"`
-	// The ID of the server group.
+	// The server group ID.
 	//
 	// example:
 	//
 	// sgp-qy042e1jabmprh****
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
-	// The ID of the backend server.
+	// The backend server ID.
 	//
-	// > If **ServerType*	- is set to **Fc**, **ServerId*	- is the ARN of a function.
+	// >If **ServerType*	- is set to **Fc**, **ServerId*	- specifies the ARN of the Function Compute function.
 	//
 	// example:
 	//
 	// i-bp1f9kdprbgy9uiu****
 	ServerId *string `json:"ServerId,omitempty" xml:"ServerId,omitempty"`
-	// The IP address in inclusive ENI mode.
+	// The specified IP address.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	ServerIp *string `json:"ServerIp,omitempty" xml:"ServerIp,omitempty"`
-	// The type of the backend server.
+	// The server type of the backend server.
 	//
 	// example:
 	//
@@ -171,19 +173,19 @@ type ListServerGroupServersResponseBodyServers struct {
 	ServerType *string `json:"ServerType,omitempty" xml:"ServerType,omitempty"`
 	// The status of the backend server. Valid values:
 	//
-	// 	- **Adding**
+	// - **Adding**: being added.
 	//
-	// 	- **Available**
+	// - **Available**: available.
 	//
-	// 	- **Configuring**
+	// - **Configuring**: being configured.
 	//
-	// 	- **Removing**
+	// - **Removing**: being removed.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The weight of the backend server. An ECS instance with a higher weight receives more requests.
+	// The weight of the backend server. A server with a higher weight receives more requests.
 	//
 	// example:
 	//

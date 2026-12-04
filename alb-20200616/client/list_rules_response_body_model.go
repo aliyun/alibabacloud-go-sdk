@@ -22,17 +22,17 @@ type iListRulesResponseBody interface {
 }
 
 type ListRulesResponseBody struct {
-	// The maximum number of entries returned.
+	// The maximum number of records returned for this request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:
+	// Indicates whether a next query exists. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, no next page exists.
+	// - If **NextToken*	- is empty, no next query exists.
 	//
-	// 	- If a value is returned for **NextToken**, the value is the token that determines the start point of the next query.
+	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type ListRulesResponseBody struct {
 	//
 	// example:
 	//
-	// CEF72CEB-54B6-4AE8-B225-F876FF7BA984
+	// CEF72CEB-54B6-4AE8-B225-F876F******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details about the forwarding rule.
+	// The list of forwarding rules.
 	Rules []*ListRulesResponseBodyRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of data records returned for the current request.
 	//
 	// example:
 	//
@@ -121,49 +121,49 @@ func (s *ListRulesResponseBody) Validate() error {
 }
 
 type ListRulesResponseBodyRules struct {
-	// The direction to which the forwarding rule is applied. Valid values:
+	// The direction of the forwarding rule. Valid values:
 	//
-	// 	- Request (default): The forwarding rule is applied to requests. The forwarding action is performed on packets that are forwarded from clients to ALB.
+	// 	- Request (default): request-based. Condition matching and corresponding processing are performed on requests sent from clients to ALB.
 	//
-	// 	- Responses: The forwarding rule is applied to responses. The forwarding action is performed on packets that are returned from backend servers to ALB.
+	// 	- Response: response-based. Condition matching and corresponding processing are performed on responses returned from backend server groups to ALB.
 	//
-	// >  Basic ALB instances support only the Response direction.
+	// > ALB Basic Edition instances do not support the Response type.
 	//
 	// example:
 	//
 	// Request
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The ID of the listener that is associated with the forwarding rule.
+	// The ID of the listener to which the forwarding rule belongs.
 	//
 	// example:
 	//
 	// lsn-i35udpz3pxsmnf****
 	ListenerId *string `json:"ListenerId,omitempty" xml:"ListenerId,omitempty"`
-	// The ID of the Application Load Balancer (ALB) instance that is associated with the forwarding rule.
+	// The instance ID of the load balancing instance to which the forwarding rule belongs.
 	//
 	// example:
 	//
 	// alb-x30o38azsuj0sx****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The priority of the forwarding rule. Valid values: **1 to 10000**. A smaller value indicates a higher priority.
+	// The rule priority. Valid values: **1*	- to **10000**. A smaller value indicates a higher priority.
 	//
-	// >  The priority of each forwarding rule added to a listener must be unique.
+	// > Rule priorities must be unique within the same listener.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The action of the forwarding rule.
+	// The list of forwarding rule actions.
 	RuleActions []*ListRulesResponseBodyRulesRuleActions `json:"RuleActions,omitempty" xml:"RuleActions,omitempty" type:"Repeated"`
-	// The conditions of the forwarding rule.
+	// The list of forwarding rule conditions.
 	RuleConditions []*ListRulesResponseBodyRulesRuleConditions `json:"RuleConditions,omitempty" xml:"RuleConditions,omitempty" type:"Repeated"`
-	// The ID of the forwarding rule.
+	// The forwarding rule ID.
 	//
 	// example:
 	//
 	// rule-bpn0kn908w4nbw****
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The name of the forwarding rule. The name must be 2 to 128 letters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
+	// The name of the forwarding rule. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-). The name must start with a letter.
 	//
 	// example:
 	//
@@ -171,11 +171,11 @@ type ListRulesResponseBodyRules struct {
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The status of the forwarding rule. Valid values:
 	//
-	// 	- **Provisioning**: The forwarding rule is being created.
+	// - **Provisioning**: being created.
 	//
-	// 	- **Configuring**: The forwarding rule is being modified.
+	// - **Configuring**: being modified.
 	//
-	// 	- **Available**: The forwarding rule is available.
+	// - **Available**: running.
 	//
 	// example:
 	//
@@ -317,53 +317,47 @@ func (s *ListRulesResponseBodyRules) Validate() error {
 type ListRulesResponseBodyRulesRuleActions struct {
 	// The CORS configuration.
 	CorsConfig *ListRulesResponseBodyRulesRuleActionsCorsConfig `json:"CorsConfig,omitempty" xml:"CorsConfig,omitempty" type:"Struct"`
-	// The configuration of the custom response.
+	// The fixed response configuration.
 	FixedResponseConfig *ListRulesResponseBodyRulesRuleActionsFixedResponseConfig `json:"FixedResponseConfig,omitempty" xml:"FixedResponseConfig,omitempty" type:"Struct"`
-	// The configurations of the server groups.
+	// The forward group configuration.
 	ForwardGroupConfig *ListRulesResponseBodyRulesRuleActionsForwardGroupConfig `json:"ForwardGroupConfig,omitempty" xml:"ForwardGroupConfig,omitempty" type:"Struct"`
-	// The key of the header to be inserted.
+	// The insert header field configuration.
 	InsertHeaderConfig *ListRulesResponseBodyRulesRuleActionsInsertHeaderConfig `json:"InsertHeaderConfig,omitempty" xml:"InsertHeaderConfig,omitempty" type:"Struct"`
-	// The priority of the action. Valid values: **1 to 50000**. A smaller value indicates a higher priority. The actions of a forwarding rule are applied in descending order of priority. This parameter cannot empty. The priority of each action within a forwarding rule must be unique.
+	// The order in which the forwarding rule action is executed. Valid values: **1*	- to **50000**. Actions are executed in ascending order of value. The value cannot be empty or duplicated.
 	//
 	// example:
 	//
 	// 1
 	Order *int32 `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The configuration of the redirect action.
+	// The redirect configuration.
 	RedirectConfig *ListRulesResponseBodyRulesRuleActionsRedirectConfig `json:"RedirectConfig,omitempty" xml:"RedirectConfig,omitempty" type:"Struct"`
-	// The HTTP header to be removed.
+	// The remove HTTP header configuration.
 	RemoveHeaderConfig *ListRulesResponseBodyRulesRuleActionsRemoveHeaderConfig `json:"RemoveHeaderConfig,omitempty" xml:"RemoveHeaderConfig,omitempty" type:"Struct"`
-	// The configuration of the rewrite action.
+	// The rewrite configuration.
 	RewriteConfig *ListRulesResponseBodyRulesRuleActionsRewriteConfig `json:"RewriteConfig,omitempty" xml:"RewriteConfig,omitempty" type:"Struct"`
-	// The configuration of traffic throttling.
+	// The traffic throttling configuration.
 	TrafficLimitConfig *ListRulesResponseBodyRulesRuleActionsTrafficLimitConfig `json:"TrafficLimitConfig,omitempty" xml:"TrafficLimitConfig,omitempty" type:"Struct"`
-	// The configuration of traffic mirroring.
+	// The traffic mirror configuration.
 	TrafficMirrorConfig *ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfig `json:"TrafficMirrorConfig,omitempty" xml:"TrafficMirrorConfig,omitempty" type:"Struct"`
-	// The action. Valid values:
+	// The action type. Valid values:
 	//
-	// 	- **ForwardGroup**: distributes requests to multiple vServer groups.
+	// - **ForwardGroup**: forwards requests to multiple virtual server groups.
 	//
-	// 	- **Redirect**: redirects requests.
+	// - **Redirect**: redirects requests.
 	//
-	// 	- **FixedResponse**: returns a custom response.
+	// - **FixedResponse**: returns a fixed response.
 	//
-	// 	- **Rewrite**: rewrites requests.
+	// - **Rewrite**: rewrites requests.
 	//
-	// 	- **InsertHeader**: inserts headers.
+	// - **InsertHeader**: inserts a header field.
 	//
-	// 	- **RemoveHeaderConfig**: removes headers.
+	// - **RemoveHeaderConfig**: deletes a header field.
 	//
-	// 	- **TrafficLimitConfig**: throttles network traffic.
+	// - **TrafficLimitConfig**: throttles traffic.
 	//
-	// 	- **TrafficMirrorConfig**: mirrors network traffic.
+	// - **TrafficMirrorConfig**: mirrors traffic.
 	//
-	// 	- **CorsConfig**: forwards requests based on CORS.
-	//
-	// The preceding actions can be classified into two broad types:
-	//
-	// 	- **FinalType**: Each forwarding rule can contain only one FinalType action, which is performed at the end. You can specify only one of **ForwardGroup**, **Redirect**, and **FixedResponse**.
-	//
-	// 	- **ExtType**: Each forwarding rule can contain one or more **ExtType*	- actions, which are performed before the **FinalType*	- action. If you want to specify an ExtType action, you must also specify a **FinalType*	- action. You can specify multiple **InsertHeader*	- actions or one **Rewrite*	- action.
+	// - **CorsConfig**: enables cross-origin resource sharing (CORS).
 	//
 	// example:
 	//
@@ -528,25 +522,25 @@ func (s *ListRulesResponseBodyRulesRuleActions) Validate() error {
 }
 
 type ListRulesResponseBodyRulesRuleActionsCorsConfig struct {
-	// Indicates whether credentials can be carried in CORS requests. Valid values:
+	// Specifies whether credentials are allowed. Valid values:
 	//
-	// 	- **on**
+	// - **on**: Credentials are allowed.
 	//
-	// 	- **off**
+	// - **off**: Credentials are not allowed.
 	//
 	// example:
 	//
 	// on
 	AllowCredentials *string `json:"AllowCredentials,omitempty" xml:"AllowCredentials,omitempty"`
-	// The allowed headers of CORS requests.
+	// The allowed cross-origin headers.
 	AllowHeaders []*string `json:"AllowHeaders,omitempty" xml:"AllowHeaders,omitempty" type:"Repeated"`
-	// The allowed HTTP methods of CORS requests.
+	// The HTTP methods allowed for cross-origin access.
 	AllowMethods []*string `json:"AllowMethods,omitempty" xml:"AllowMethods,omitempty" type:"Repeated"`
-	// The allowed origins of CORS requests.
+	// The allowed origins.
 	AllowOrigin []*string `json:"AllowOrigin,omitempty" xml:"AllowOrigin,omitempty" type:"Repeated"`
 	// The headers that can be exposed.
 	ExposeHeaders []*string `json:"ExposeHeaders,omitempty" xml:"ExposeHeaders,omitempty" type:"Repeated"`
-	// The maximum cache time of dry runs in the browser. Unit: seconds.
+	// The maximum cache time for preflight requests in the browser. Unit: seconds.
 	//
 	// Valid values: **-1*	- to **172800**.
 	//
@@ -623,13 +617,13 @@ func (s *ListRulesResponseBodyRulesRuleActionsCorsConfig) Validate() error {
 }
 
 type ListRulesResponseBodyRulesRuleActionsFixedResponseConfig struct {
-	// The content of the custom response. The content can be up to 1 KB in size, and can contain only ASCII characters.
+	// The fixed content to return. The content can be up to 1 KB in size and can contain only ASCII characters.
 	//
 	// example:
 	//
 	// dssacav
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The format of the response.
+	// The format of the fixed content to return.
 	//
 	// Valid values: **text/plain**, **text/css**, **text/html**, **application/javascript**, and **application/json**.
 	//
@@ -637,7 +631,7 @@ type ListRulesResponseBodyRulesRuleActionsFixedResponseConfig struct {
 	//
 	// text/plain
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The HTTP status code in responses. Valid values: **HTTP_2xx**, **HTTP_4xx**, and **HTTP_5xx**. **x*	- is a digit.
+	// The HTTP response code to return. Only numeric strings in the format of **HTTP_2xx**, **HTTP_4xx**, and **HTTP_5xx*	- are supported, where **x*	- is any digit.
 	//
 	// example:
 	//
@@ -685,9 +679,9 @@ func (s *ListRulesResponseBodyRulesRuleActionsFixedResponseConfig) Validate() er
 }
 
 type ListRulesResponseBodyRulesRuleActionsForwardGroupConfig struct {
-	// The session persistence configurations of the server group.
+	// The session persistence configuration across server groups.
 	ServerGroupStickySession *ListRulesResponseBodyRulesRuleActionsForwardGroupConfigServerGroupStickySession `json:"ServerGroupStickySession,omitempty" xml:"ServerGroupStickySession,omitempty" type:"Struct"`
-	// The server groups to which requests are forwarded.
+	// The list of destination server groups to which requests are forwarded.
 	ServerGroupTuples []*ListRulesResponseBodyRulesRuleActionsForwardGroupConfigServerGroupTuples `json:"ServerGroupTuples,omitempty" xml:"ServerGroupTuples,omitempty" type:"Repeated"`
 }
 
@@ -736,13 +730,13 @@ func (s *ListRulesResponseBodyRulesRuleActionsForwardGroupConfig) Validate() err
 }
 
 type ListRulesResponseBodyRulesRuleActionsForwardGroupConfigServerGroupStickySession struct {
-	// If the value of N in ServerGroupTuple.N is larger than 1, you can enable or disable session persistence for server groups.
+	// Specifies whether to enable session persistence across server groups when multiple server groups are specified.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// If Enabled is set to True, you can specify a session persistence timeout period.
+	// The timeout period for session persistence when Enabled is set to true. Unit: seconds. Valid values: 1 to 86400.
 	//
 	// example:
 	//
@@ -781,13 +775,13 @@ func (s *ListRulesResponseBodyRulesRuleActionsForwardGroupConfigServerGroupStick
 }
 
 type ListRulesResponseBodyRulesRuleActionsForwardGroupConfigServerGroupTuples struct {
-	// The server group to which requests are forwarded.
+	// The ID of the destination server group to which requests are forwarded.
 	//
 	// example:
 	//
-	// sg-atstuj3rtoptyui****
+	// sgp-atstuj3rtoptyui****
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
-	// The weight of the server group. Valid values: **0*	- to **100**.
+	// The weight. Valid values: **0*	- to **100**.
 	//
 	// example:
 	//
@@ -826,43 +820,43 @@ func (s *ListRulesResponseBodyRulesRuleActionsForwardGroupConfigServerGroupTuple
 }
 
 type ListRulesResponseBodyRulesRuleActionsInsertHeaderConfig struct {
-	// The key of the header. The header key must be 1 to 40 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The header key specified in `InsertHeader` must be unique.
+	// The name of the header field to insert. The name must be 1 to 40 characters in length and can contain lowercase and uppercase letters a to z, digits, underscores (_), and hyphens (-). The header field name cannot be used more than once in `InsertHeader`.
 	//
-	// >  **Cookie*	- and **Host*	- are not supported.
+	// > You cannot use **Cookie*	- or **Host*	- as the header field name.
 	//
 	// example:
 	//
 	// key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the header to be inserted.
+	// The content of the header field to insert.
 	//
-	// 	- If **ValueType*	- is set to **SystemDefined**, you can set the Value parameter to one of the following values:
+	// - If **ValueType*	- is set to **SystemDefined**, the following values are supported:
 	//
-	//     	- **ClientSrcPort**: the client port.
+	//     - **ClientSrcPort**: the client port.
 	//
-	//     	- **ClientSrcIp**: the IP address of the client.
+	//     - **ClientSrcIp**: the client IP address.
 	//
-	//     	- **Protocol**: the request protocol (HTTP or HTTPS).
+	//     - **Protocol**: the protocol used by the client request (HTTP or HTTPS).
 	//
-	//     	- **SLBId**: the ID of the ALB instance.
+	//     - **SLBId**: the load balancing instance ID.
 	//
-	//     	- **SLBPort**: the listener port.
+	//     - **SLBPort**: the load balancing instance listener port.
 	//
-	// 	- If **ValueType*	- is set to **UserDefined**, you can specify a custom header value. The header value must be 1 to 128 characters in length, and can contain wildcard characters, such as asterisks (\\*) and question marks (?), and printable characters whose ASCII values are `larger than or equal to 32 and smaller than 127`. The header value cannot start or end with a space character.
+	// - If **ValueType*	- is set to **UserDefined**: you can specify a custom header field content. The content must be 1 to 128 characters in length and can contain wildcards such as asterisks (\*) and question marks (?), as well as printable characters with ASCII values in the range of `ch >= 32 && ch < 127`. The content cannot start or end with a space.
 	//
-	// 	- If **ValueType*	- is set to **ReferenceHeader**, you can reference a value from a request header. The header value must be 1 to 128 characters in length, and can contain lowercase letters, digits, hyphens (-), and underscores (_).
+	// - If **ValueType*	- is set to **ReferenceHeader**: you can reference a field from the request header. The value must be 1 to 128 characters in length and can contain lowercase letters a to z, digits, hyphens (-), and underscores (_).
 	//
 	// example:
 	//
 	// ClientSrcPort
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
-	// The type of the header value. Valid values:
+	// The content type of the header field. Valid values:
 	//
-	// 	- **UserDefined**: a user-defined header value.
+	// - **UserDefined**: user-defined.
 	//
-	// 	- **ReferenceHeader**: a header value that is referenced from a request header.
+	// - **ReferenceHeader**: references a field from the client request header.
 	//
-	// 	- **SystemDefined:*	- a system-defined header value.
+	// - **SystemDefined**: system-defined.
 	//
 	// example:
 	//
@@ -910,69 +904,71 @@ func (s *ListRulesResponseBodyRulesRuleActionsInsertHeaderConfig) Validate() err
 }
 
 type ListRulesResponseBodyRulesRuleActionsRedirectConfig struct {
-	// The hostname to which requests are redirected. Valid values:
+	// The host address to redirect to. Valid values:
 	//
-	// 	- **${host}*	- (default): If ${host} is returned, no other characters are appended.
+	// - **${host}*	- (default): this value cannot be concatenated with other characters.
 	//
-	// 	- A custom value. Make sure that the custom value meets the following requirements:
+	// - Other values. The character set and format restrictions are as follows:
 	//
-	//     	- The hostname must be 3 to 128 characters in length, and can contain lowercase letters, digits, hyphens (-), periods (.), asterisks (\\*), and question marks (?).
+	//     - The hostname must be 3 to 128 characters in length and can contain lowercase letters a to z, digits, hyphens (-), periods (.), asterisks (\*), and question marks (?).
 	//
-	//     	- The hostname must contain at least one period (.) but cannot start or end with a period (.).
+	//     - The hostname must contain at least one period (.) and cannot start or end with a period (.).
 	//
-	//     	- The rightmost domain label can contain only letters and wildcard characters. It cannot contain digits or hyphens (-).
+	//     - The rightmost domain label can contain only letters and wildcards, and cannot contain digits or hyphens (-).
 	//
-	//     	- The domain labels cannot start or end with a hyphen (-).
+	//     - Hyphens (-) cannot appear at the beginning or end of other domain labels.
 	//
-	//     	- You can use asterisks (\\*) and question marks (?) anywhere in a domain label as wildcard characters.
+	//     - Asterisks (\*) and question marks (?) can appear at any position within a domain label.
 	//
 	// example:
 	//
 	// www.example.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The forwarding method. Valid values: **301**, **302**, **303**, **307**, and **308**.
+	// The redirect type. Valid values: **301**, **302**, **303**, **307**, and **308**.
 	//
 	// example:
 	//
 	// 301
 	HttpCode *string `json:"HttpCode,omitempty" xml:"HttpCode,omitempty"`
-	// The URL to which requests are redirected. Valid values:
+	// The path to redirect to. Valid values:
 	//
-	// 	- **${path}*	- (default): You can reference \\*\\*${host}**, **${protocol}**, and**${port}**. The URL can consist of **${host}**,**${protocol}**, and **${port}\\*\\*. Each variable can be used only once. The preceding variables can be used at the same time or combined with a custom value.
+	// - **${path}*	- (default): you can reference **${host}**, **${protocol}**, and **${port}**, which consist of **${host}**, **${protocol}**, and **${port}**. Each variable can appear at most once. These variables can be used together or concatenated with strings from the following valid character set.
 	//
-	// 	- A custom value. Make sure that the custom value meets the following requirements:
+	// - Other values. The character set and format restrictions are as follows:
 	//
-	//     	- The URL must be 1 to 128 characters in length.
+	//     - The path must be 1 to 128 characters in length.
 	//
-	//     	- It must start with a forward slash (/) and can contain letters, digits, and the following special characters: `$ - _ .+ / & ~ @ :`. It cannot contain the following special characters: `" % # ; ! ( ) [ ] ^ , "`. You can use asterisks (\\*) and question marks (?) as wildcard characters.
+	//     - The path must start with a forward slash (/) and can contain letters, digits, and the special characters `$-_.+/&~@:`. The characters `"%#;!()[]^," ` are not supported. Asterisks (\*) and question marks (?) are supported as wildcards.
 	//
 	// example:
 	//
 	// /test
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The port to which requests are redirected. Valid values:
+	// The port to redirect to. Valid values:
 	//
-	// 	- **${port}*	- (default): If ${port} is returned, no other characters are appended.
+	// - **${port}*	- (default): this value cannot be used with other characters.
 	//
-	// 	- Other valid values: **1 to 63335**.
+	// - Other values: **1*	- to **63335**.
 	//
 	// example:
 	//
 	// 10
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The redirect protocol. Valid values:
+	// The protocol to redirect to. Valid values:
 	//
-	// 	- **${protocol}*	- (default): If ${protocol} is returned, no other characters are appended.
+	// - **${protocol}*	- (default): this value cannot be concatenated with other characters.
 	//
-	// 	- **HTTP*	- or **HTTPS**
+	// - **HTTP*	- or **HTTPS**.
 	//
-	// >  HTTPS listeners supports only HTTPS redirects.
+	//
+	//
+	// > HTTPS listeners support only redirects to HTTPS.
 	//
 	// example:
 	//
 	// HTTP
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The query string of the URL to which requests are redirected. The query string must be 1 to 128 characters in length, and can contain printable characters, excluding uppercase letters and the following special characters: `# [ ] { } \\ | < > &`.
+	// The query string to redirect to. The query string must be 1 to 128 characters in length and can contain lowercase letters and visible characters. The characters `#[]{}\|<>&` are not supported.
 	//
 	// example:
 	//
@@ -1047,11 +1043,11 @@ func (s *ListRulesResponseBodyRulesRuleActionsRedirectConfig) Validate() error {
 }
 
 type ListRulesResponseBodyRulesRuleActionsRemoveHeaderConfig struct {
-	// The key of the header to be removed. The header key must be 1 to 40 characters in length, and can contain letters, digits, underscores (_), and hyphens (-). The header keys specified in RemoveHeader must be unique.
+	// The name of the header field to remove. The name must be 1 to 40 characters in length and can contain lowercase and uppercase letters a to z, digits, underscores (_), and hyphens (-). The header field name cannot be used more than once in RemoveHeader.
 	//
-	// 	- If Direction is set to Request, the specified headers are removed from requests. The following header keys are not supported (not case-sensitive): `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, and `authority`.
+	// 	- Request direction (Direction is set to Request): the header name cannot be set to the following fields (case-insensitive): `slb-id`, `slb-ip`, `x-forwarded-for`, `x-forwarded-proto`, `x-forwarded-eip`, `x-forwarded-port`, `x-forwarded-client-srcport`, `connection`, `upgrade`, `content-length`, `transfer-encoding`, `keep-alive`, `te`, `host`, `cookie`, `remoteip`, `authority`.
 	//
-	// 	- If Direction is set to Response, the specified headers are removed from responses. The following header keys are not supported (not case-sensitive): `connection`, `upgrade`, `content-length`, and `transfer-encoding`.
+	// 	- Response direction (Direction is set to Response): the header name cannot be set to the following fields (case-insensitive): `connection`, `upgrade`, `content-length`, `transfer-encoding`.
 	//
 	// example:
 	//
@@ -1081,33 +1077,33 @@ func (s *ListRulesResponseBodyRulesRuleActionsRemoveHeaderConfig) Validate() err
 }
 
 type ListRulesResponseBodyRulesRuleActionsRewriteConfig struct {
-	// The hostname to which requests are redirected. Valid values:
+	// The host address to redirect to. Valid values:
 	//
-	// 	- **${host}*	- (default): If ${host} is returned, no other characters are appended.
+	// - **${host}*	- (default): this value cannot be concatenated with other characters.
 	//
-	// 	- A custom value. Make sure that the custom value meets the following requirements:
+	// - Other values. The character set and format restrictions are as follows:
 	//
-	//     	- The hostname must be 3 to 128 characters in length, and can contain lowercase letters, digits, hyphens (-), periods (.), asterisks (\\*), and question marks (?).
+	//     - The hostname must be 3 to 128 characters in length and can contain lowercase letters a to z, digits, hyphens (-), periods (.), asterisks (\*), and question marks (?).
 	//
-	//     	- The hostname must contain at least one period (.) but cannot start or end with a period (.).
+	//     - The hostname must contain at least one period (.) and cannot start or end with a period (.).
 	//
-	//     	- The rightmost domain label can contain only letters and wildcard characters. It cannot contain digits or hyphens (-).
+	//     - The rightmost domain label can contain only letters and wildcards, and cannot contain digits or hyphens (-).
 	//
-	//     	- The domain labels cannot start or end with a hyphen (-).
+	//     - Hyphens (-) cannot appear at the beginning or end of other domain labels.
 	//
-	//     	- You can use asterisks (\\*) and question marks (?) anywhere in a domain label as wildcard characters.
+	//     - Asterisks (\*) and question marks (?) can appear at any position within a domain label.
 	//
 	// example:
 	//
 	// www.example.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The URL to which requests are redirected. The URL must be 1 to 128 characters in length, and can contain letters, digits, asterisks (\\*), question marks (?), and the following special characters: `$ - _ . + / & ~ @ :`. It must start with a forward slash (/) and does not contain the following special characters: `" % # ; ! ( ) [ ] ^ , "`.
+	// The destination path for the internal redirect. The path must be 1 to 128 characters in length, start with a forward slash (/), and can contain letters, digits, asterisks (\*), question marks (?), and `$-_.+/&~@:`. The characters `"%#;!()[]^," ` are not supported.
 	//
 	// example:
 	//
 	// /tsdf
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The query string of the URL to which requests are redirected. The query string must be 1 to 128 characters in length, and can contain printable characters, excluding uppercase letters and the following special characters: `# [ ] { } \\ | < > &`.
+	// The query string for the internal redirect. The query string must be 1 to 128 characters in length and can contain lowercase letters and visible characters. The characters `#[]{}\|<>&` are not supported.
 	//
 	// example:
 	//
@@ -1155,15 +1151,15 @@ func (s *ListRulesResponseBodyRulesRuleActionsRewriteConfig) Validate() error {
 }
 
 type ListRulesResponseBodyRulesRuleActionsTrafficLimitConfig struct {
-	// The number of requests per IP address. Valid values: **1 to 100000**.
+	// The QPS for each IP address. Valid values: **1*	- to **100000**.
 	//
-	// >  If both the **QPS*	- and **PerIpQps*	- parameters are specified, the value of the **QPS*	- parameter is smaller than the value of the PerIpQps parameter.
+	// > If you configure both the **QPS*	- and **PerIpQps*	- parameters, the value of **PerIpQps*	- must be smaller than the value of **QPS**.
 	//
 	// example:
 	//
 	// 80
 	PerIpQps *int32 `json:"PerIpQps,omitempty" xml:"PerIpQps,omitempty"`
-	// The number of queries per second (QPS). Valid values: **1*	- to **100000**.
+	// The queries per second (QPS). Valid values: **1*	- to **100000**.
 	//
 	// example:
 	//
@@ -1202,9 +1198,9 @@ func (s *ListRulesResponseBodyRulesRuleActionsTrafficLimitConfig) Validate() err
 }
 
 type ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfig struct {
-	// The configuration of the server group to which traffic is mirrored.
+	// The configuration for mirroring traffic to a server group.
 	MirrorGroupConfig *ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfigMirrorGroupConfig `json:"MirrorGroupConfig,omitempty" xml:"MirrorGroupConfig,omitempty" type:"Struct"`
-	// The destination to which traffic is mirrored. The destination can be a server group.
+	// The destination of traffic mirroring, which can be a server group.
 	//
 	// example:
 	//
@@ -1248,7 +1244,7 @@ func (s *ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfig) Validate() er
 }
 
 type ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfigMirrorGroupConfig struct {
-	// The server group to which traffic is mirrored.
+	// The configuration for mirroring traffic to a server group.
 	ServerGroupTuples []*ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfigMirrorGroupConfigServerGroupTuples `json:"ServerGroupTuples,omitempty" xml:"ServerGroupTuples,omitempty" type:"Repeated"`
 }
 
@@ -1283,13 +1279,13 @@ func (s *ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfigMirrorGroupConf
 }
 
 type ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfigMirrorGroupConfigServerGroupTuples struct {
-	// The ID of the server group.
+	// The server group ID.
 	//
 	// example:
 	//
-	// srg-00mkgijak0w4qgz9****
+	// sgp-00mkgijak0w4qgz9****
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
-	// The weight of the server group. Valid values: **0*	- to **100**.
+	// The weight. Valid values: **0*	- to **100**.
 	//
 	// example:
 	//
@@ -1328,39 +1324,39 @@ func (s *ListRulesResponseBodyRulesRuleActionsTrafficMirrorConfigMirrorGroupConf
 }
 
 type ListRulesResponseBodyRulesRuleConditions struct {
-	// The key-value pairs of the cookie.
+	// The cookie configuration.
 	CookieConfig *ListRulesResponseBodyRulesRuleConditionsCookieConfig `json:"CookieConfig,omitempty" xml:"CookieConfig,omitempty" type:"Struct"`
-	// The configuration of the header.
+	// The header field configuration.
 	HeaderConfig *ListRulesResponseBodyRulesRuleConditionsHeaderConfig `json:"HeaderConfig,omitempty" xml:"HeaderConfig,omitempty" type:"Struct"`
-	// The configuration of the hosts.
+	// The hostname configuration.
 	HostConfig *ListRulesResponseBodyRulesRuleConditionsHostConfig `json:"HostConfig,omitempty" xml:"HostConfig,omitempty" type:"Struct"`
-	// The configurations of the request methods.
+	// The request method configuration.
 	MethodConfig *ListRulesResponseBodyRulesRuleConditionsMethodConfig `json:"MethodConfig,omitempty" xml:"MethodConfig,omitempty" type:"Struct"`
-	// The configurations of the forwarding URLs.
+	// The forwarding path configuration.
 	PathConfig *ListRulesResponseBodyRulesRuleConditionsPathConfig `json:"PathConfig,omitempty" xml:"PathConfig,omitempty" type:"Struct"`
-	// The configurations of the query strings.
+	// The query string configuration.
 	QueryStringConfig *ListRulesResponseBodyRulesRuleConditionsQueryStringConfig `json:"QueryStringConfig,omitempty" xml:"QueryStringConfig,omitempty" type:"Struct"`
-	// The HTTP header in responses.
+	// The response HTTP header configuration.
 	ResponseHeaderConfig *ListRulesResponseBodyRulesRuleConditionsResponseHeaderConfig `json:"ResponseHeaderConfig,omitempty" xml:"ResponseHeaderConfig,omitempty" type:"Struct"`
-	// The configurations of the response status codes.
+	// The response status code configuration.
 	ResponseStatusCodeConfig *ListRulesResponseBodyRulesRuleConditionsResponseStatusCodeConfig `json:"ResponseStatusCodeConfig,omitempty" xml:"ResponseStatusCodeConfig,omitempty" type:"Struct"`
-	// Traffic matching based on source IP addresses.
+	// The source IP-based service traffic matching configuration.
 	SourceIpConfig *ListRulesResponseBodyRulesRuleConditionsSourceIpConfig `json:"SourceIpConfig,omitempty" xml:"SourceIpConfig,omitempty" type:"Struct"`
-	// The type of forwarding rule. Valid values:
+	// The type of the forwarding rule. Valid values:
 	//
-	// 	- **Host**: Responses are forwarded based on hosts.
+	// - **Host**: host.
 	//
-	// 	- **Path**: Responses are forwarded based on URLs.
+	// - **Path**: path.
 	//
-	// 	- **Header**: Responses are forwarded based on HTTP headers.
+	// - **Header**: HTTP header field.
 	//
-	// 	- **QueryString**: Responses are forwarded based on query strings.
+	// - **QueryString**: query character string.
 	//
-	// 	- **Method**: Responses are forwarded based on request methods.
+	// - **Method**: request method.
 	//
-	// 	- **Cookie**: Responses are forwarded based on cookies.
+	// - **Cookie**: cookie.
 	//
-	// 	- **SourceIp**: Responses are forwarded based on source IP addresses.
+	// - **SourceIp**: source IP address.
 	//
 	// example:
 	//
@@ -1516,7 +1512,7 @@ func (s *ListRulesResponseBodyRulesRuleConditions) Validate() error {
 }
 
 type ListRulesResponseBodyRulesRuleConditionsCookieConfig struct {
-	// The cookie value.
+	// The cookie values.
 	Values []*ListRulesResponseBodyRulesRuleConditionsCookieConfigValues `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1551,13 +1547,13 @@ func (s *ListRulesResponseBodyRulesRuleConditionsCookieConfig) Validate() error 
 }
 
 type ListRulesResponseBodyRulesRuleConditionsCookieConfigValues struct {
-	// The cookie key. The cookie key must be 1 to 100 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+	// The cookie key. The key must be 1 to 100 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The key cannot contain spaces or `#[]{}\|<>&`.
 	//
 	// example:
 	//
 	// test
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The cookie value. The cookie value must be 1 to 128 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+	// The cookie value. The value must be 1 to 128 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The value cannot contain spaces or `#[]{}\|<>&`.
 	//
 	// example:
 	//
@@ -1596,13 +1592,13 @@ func (s *ListRulesResponseBodyRulesRuleConditionsCookieConfigValues) Validate() 
 }
 
 type ListRulesResponseBodyRulesRuleConditionsHeaderConfig struct {
-	// The key of the header. The header key must be 1 to 40 characters in length. It can contain letters, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
+	// The header field key. The key must be 1 to 40 characters in length and can contain letters a to z, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
 	//
 	// example:
 	//
 	// Port
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the header.
+	// The header field values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1689,7 +1685,7 @@ func (s *ListRulesResponseBodyRulesRuleConditionsMethodConfig) Validate() error 
 }
 
 type ListRulesResponseBodyRulesRuleConditionsPathConfig struct {
-	// The URLs to which requests are forwarded.
+	// The forwarding paths.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1715,7 +1711,7 @@ func (s *ListRulesResponseBodyRulesRuleConditionsPathConfig) Validate() error {
 }
 
 type ListRulesResponseBodyRulesRuleConditionsQueryStringConfig struct {
-	// The query string.
+	// The query strings.
 	Values []*ListRulesResponseBodyRulesRuleConditionsQueryStringConfigValues `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1750,13 +1746,13 @@ func (s *ListRulesResponseBodyRulesRuleConditionsQueryStringConfig) Validate() e
 }
 
 type ListRulesResponseBodyRulesRuleConditionsQueryStringConfigValues struct {
-	// They key of the query string. The key must be 1 to 100 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+	// The query string key. The key must be 1 to 100 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The key cannot contain spaces or `#[]{}\|<>&`.
 	//
 	// example:
 	//
 	// test
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the query string. The value must be 1 to 128 characters in length, and can contain lowercase letters, printable ASCII characters, asterisks (\\*), and question marks (?). It cannot contain space characters or the following special characters: `# [ ] { } \\ | < > &`.
+	// The query string value. The value must be 1 to 128 characters in length and can contain lowercase letters, printable characters, asterisks (*), and question marks (?). The value cannot contain spaces or `#[]{}\|<>&`.
 	//
 	// example:
 	//
@@ -1795,13 +1791,13 @@ func (s *ListRulesResponseBodyRulesRuleConditionsQueryStringConfigValues) Valida
 }
 
 type ListRulesResponseBodyRulesRuleConditionsResponseHeaderConfig struct {
-	// The key of the HTTP header. The header key must be 1 to 40 characters in length, It can contain letters, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
+	// The key of the response HTTP header. The key must be 1 to 40 characters in length. It can contain lowercase letters, digits, hyphens (-), and underscores (_). Cookie and Host are not supported.
 	//
 	// example:
 	//
 	// key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The values of the HTTP header.
+	// The list of response HTTP header values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1836,7 +1832,7 @@ func (s *ListRulesResponseBodyRulesRuleConditionsResponseHeaderConfig) Validate(
 }
 
 type ListRulesResponseBodyRulesRuleConditionsResponseStatusCodeConfig struct {
-	// The response status codes.
+	// The list of response status codes.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1862,7 +1858,7 @@ func (s *ListRulesResponseBodyRulesRuleConditionsResponseStatusCodeConfig) Valid
 }
 
 type ListRulesResponseBodyRulesRuleConditionsSourceIpConfig struct {
-	// The source IP addresses.
+	// The source IP addresses to match.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1888,13 +1884,13 @@ func (s *ListRulesResponseBodyRulesRuleConditionsSourceIpConfig) Validate() erro
 }
 
 type ListRulesResponseBodyRulesTags struct {
-	// The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+	// The tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+	// The tag value. The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//

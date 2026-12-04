@@ -26,7 +26,7 @@ type DetachCommonBandwidthPackageFromLoadBalancerResponseBody struct {
 	//
 	// example:
 	//
-	// 2EF39708-974B-5E74-AFF5-3445263035A8
+	// 2EF39708-974B-5E74-AFF5-344******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

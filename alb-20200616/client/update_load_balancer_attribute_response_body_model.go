@@ -16,13 +16,13 @@ type iUpdateLoadBalancerAttributeResponseBody interface {
 }
 
 type UpdateLoadBalancerAttributeResponseBody struct {
-	// The ID of the synchronous task.
+	// The ID of the asynchronous task.
 	//
 	// example:
 	//
 	// 72dcd26b-f12d-4c27-b3af-18f6aed5****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

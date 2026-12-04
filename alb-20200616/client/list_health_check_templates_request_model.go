@@ -24,27 +24,27 @@ type iListHealthCheckTemplatesRequest interface {
 }
 
 type ListHealthCheckTemplatesRequest struct {
-	// The IDs of health check templates.
+	// The list of health check template IDs.
 	HealthCheckTemplateIds []*string `json:"HealthCheckTemplateIds,omitempty" xml:"HealthCheckTemplateIds,omitempty" type:"Repeated"`
-	// The health check templates.
+	// The list of health check template names.
 	HealthCheckTemplateNames []*string `json:"HealthCheckTemplateNames,omitempty" xml:"HealthCheckTemplateNames,omitempty" type:"Repeated"`
-	// The number of entries to return in each call. Valid values: **1*	- to **100**. Default value: **20**
+	// The number of entries to return per page. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The pagination token. Valid values:
 	//
-	// 	- You do not need to specify this parameter for the first request.
+	// - If this is the first query or no next query is required, leave this parameter empty.
 	//
-	// 	- You must specify the token that is obtained from the previous query as the value of **NextToken**.
+	// - If a next query is required, set the value to the **NextToken*	- value returned from the previous API call.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The resource group ID. You can filter the query results based on the specified ID.
+	// The resource group ID. The results are filtered based on the specified resource group ID.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ func (s *ListHealthCheckTemplatesRequest) Validate() error {
 }
 
 type ListHealthCheckTemplatesRequestTag struct {
-	// The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag value. The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

@@ -16,11 +16,11 @@ type iDescribeZonesRequest interface {
 type DescribeZonesRequest struct {
 	// The supported language. Valid values:
 	//
-	// 	- **zh-CN*	- (default): Chinese
+	// - **zh-CN*	- (default): Chinese
 	//
-	// 	- **en-US**: English
+	// - **en-US**: English
 	//
-	// 	- **ja**: Japanese
+	// - **ja**: Japanese
 	//
 	// example:
 	//

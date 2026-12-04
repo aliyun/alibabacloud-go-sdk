@@ -18,23 +18,23 @@ type iUpdateAScriptsRequest interface {
 }
 
 type UpdateAScriptsRequest struct {
-	// The information about the AScript rule.
+	// The list of programmable scripts.
 	AScripts []*UpdateAScriptsRequestAScripts `json:"AScripts,omitempty" xml:"AScripts,omitempty" type:"Repeated"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
 	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
 	//
-	// >  If you do not specify this parameter, the system automatically uses the **request ID*	- as the **client token**. The **request ID*	- may be different for each request.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- value as the **ClientToken*	- value. The **RequestId*	- value of each API request is different.
 	//
 	// example:
 	//
-	// b1f642ac-5558-4a36-b7d9-cf53f40ea5c8
+	// b1f642ac-5558-4a36-b7d9-cf53******
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+	// Specifies whether to perform a dry run. Valid values:
 	//
-	// 	- **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// 	- **false**(default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+	// - **false*	- (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ func (s *UpdateAScriptsRequest) Validate() error {
 }
 
 type UpdateAScriptsRequestAScripts struct {
-	// The rule ID.
+	// The ID of the programmable script.
 	//
 	// This parameter is required.
 	//
@@ -99,41 +99,41 @@ type UpdateAScriptsRequestAScripts struct {
 	//
 	// as-mhqxcanmivn4g5****
 	AScriptId *string `json:"AScriptId,omitempty" xml:"AScriptId,omitempty"`
-	// The name of the AScript rule.
+	// The name of the programmable script.
 	//
-	// The name must be 2 to 128 character in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter.
+	// The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. The name must start with a letter, a Chinese character, or a digit.
 	//
 	// example:
 	//
 	// Group1
 	AScriptName *string `json:"AScriptName,omitempty" xml:"AScriptName,omitempty"`
-	// Specifies whether to enable the AScript rule. Valid values:
+	// Specifies whether to enable the programmable script. Valid values:
 	//
-	// 	- **true**
+	// - **true**: enables the programmable script.
 	//
-	// 	- **false*	- (default)
+	// - **false*	- (default): does not enable the programmable script.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// Specifies whether to enable the extended attributes of the Ascript rule. Valid values:
+	// Specifies whether to enable extended attributes for the programmable script. Valid values:
 	//
-	// 	- true
+	// - true: enables extended attributes.
 	//
-	// 	- false (false)
+	// - false (default): does not enable extended attributes.
 	//
 	// example:
 	//
 	// true
 	ExtAttributeEnabled *bool `json:"ExtAttributeEnabled,omitempty" xml:"ExtAttributeEnabled,omitempty"`
-	// The extended attribute.
+	// The extended attributes.
 	ExtAttributes []*UpdateAScriptsRequestAScriptsExtAttributes `json:"ExtAttributes,omitempty" xml:"ExtAttributes,omitempty" type:"Repeated"`
-	// The content of the AScript rule.
+	// The content of the programmable script.
 	//
 	// example:
 	//
-	// if and(match_re($uri, \\"^/1.txt$\\"), $arg_type) { rewrite(concat(\\"/1.\\", $arg_type), \\"break\\") }
+	// if and(match_re($uri, \"^/1.txt$\"), $arg_type) { rewrite(concat(\"/1.\", $arg_type), \"break\") }
 	ScriptContent *string `json:"ScriptContent,omitempty" xml:"ScriptContent,omitempty"`
 }
 
@@ -213,9 +213,9 @@ func (s *UpdateAScriptsRequestAScripts) Validate() error {
 }
 
 type UpdateAScriptsRequestAScriptsExtAttributes struct {
-	// The attribute name.
+	// The attribute name of the AScript script.
 	//
-	// Set the value to **EsDebug**, which specifies that when requests carry the _es_dbg parameter whose value is the specified key, the debugging header is enabled to output the execution result.
+	// The only valid value is **EsDebug**: when a request carries the _es_dbg parameter and the value matches the key configured here, the corresponding debug response headers are enabled to output rule execution records.
 	//
 	// This parameter is required.
 	//
@@ -223,7 +223,7 @@ type UpdateAScriptsRequestAScriptsExtAttributes struct {
 	//
 	// EsDebug
 	AttributeKey *string `json:"AttributeKey,omitempty" xml:"AttributeKey,omitempty"`
-	// The attribute value, which must be 1 to 128 characters in length, and can contain letters and digits.
+	// The attribute value. The value can contain uppercase and lowercase letters or digits and must be 1 to 128 characters in length.
 	//
 	// This parameter is required.
 	//

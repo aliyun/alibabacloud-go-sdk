@@ -22,7 +22,7 @@ type ListAclRelationsResponseBody struct {
 	//
 	// example:
 	//
-	// 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+	// 593B0448-D13E-4C56-AC0D-FDF0******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -70,7 +70,7 @@ type ListAclRelationsResponseBodyAclRelations struct {
 	//
 	// example:
 	//
-	// nacl-hp34s2h0xx1ht4nwo****
+	// acl-hp34s2h0xx1ht4nwo****
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
 	// The listeners that are associated with the ACL.
 	RelatedListeners []*ListAclRelationsResponseBodyAclRelationsRelatedListeners `json:"RelatedListeners,omitempty" xml:"RelatedListeners,omitempty" type:"Repeated"`
@@ -120,7 +120,7 @@ type ListAclRelationsResponseBodyAclRelationsRelatedListeners struct {
 	//
 	// example:
 	//
-	// lsr-bp1bpn0kn908w4nbw****
+	// lsn-bpn0kn908w4nbw****
 	ListenerId *string `json:"ListenerId,omitempty" xml:"ListenerId,omitempty"`
 	// The listener port.
 	//
@@ -138,15 +138,15 @@ type ListAclRelationsResponseBodyAclRelationsRelatedListeners struct {
 	//
 	// example:
 	//
-	// lb-bp1b6c719dfa08ex****
+	// alb-bp1b6c719dfa08ex****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
 	// The association status between the ACL and the listener.
 	//
-	// 	- **Associating**
+	// - **Associating**
 	//
-	// 	- **Associated**
+	// - **Associated**
 	//
-	// 	- **Dissociating**
+	// - **Dissociating**
 	//
 	// example:
 	//

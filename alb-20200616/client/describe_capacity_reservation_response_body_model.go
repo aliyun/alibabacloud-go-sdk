@@ -22,16 +22,24 @@ type iDescribeCapacityReservationResponseBody interface {
 }
 
 type DescribeCapacityReservationResponseBody struct {
+	// The LCU reservation state.
 	CapacityReservationState []*DescribeCapacityReservationResponseBodyCapacityReservationState `json:"CapacityReservationState,omitempty" xml:"CapacityReservationState,omitempty" type:"Repeated"`
+	// The number of remaining attempts to decrease or cancel the LCU reservation.
+	//
 	// example:
 	//
 	// 2
 	DecreaseRequestsRemaining *int32 `json:"DecreaseRequestsRemaining,omitempty" xml:"DecreaseRequestsRemaining,omitempty"`
+	// The time when the LCU reservation was last modified. The time is in the yyyy-MM-dd HH:mm:ss format.
+	//
 	// example:
 	//
 	// 2025-08-22 05:06:58
-	LastModifiedTime            *string                                                             `json:"LastModifiedTime,omitempty" xml:"LastModifiedTime,omitempty"`
+	LastModifiedTime *string `json:"LastModifiedTime,omitempty" xml:"LastModifiedTime,omitempty"`
+	// The minimum LCUs to reserve for an ALB instance.
 	MinimumLoadBalancerCapacity *DescribeCapacityReservationResponseBodyMinimumLoadBalancerCapacity `json:"MinimumLoadBalancerCapacity,omitempty" xml:"MinimumLoadBalancerCapacity,omitempty" type:"Struct"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 365F4154-92F6-4AE4-92F8-7FF3******
@@ -110,18 +118,26 @@ func (s *DescribeCapacityReservationResponseBody) Validate() error {
 }
 
 type DescribeCapacityReservationResponseBodyCapacityReservationState struct {
+	// The zone.
+	//
 	// example:
 	//
 	// cn-hangzhou-k
 	AvailabilityZone *string `json:"AvailabilityZone,omitempty" xml:"AvailabilityZone,omitempty"`
+	// The number of effective reserved LCUs per hour.
+	//
 	// example:
 	//
 	// 50.0
 	EffectiveCapacityUnits *float64 `json:"EffectiveCapacityUnits,omitempty" xml:"EffectiveCapacityUnits,omitempty"`
+	// The cause for the failure. This parameter is returned when the reservation status is Failed.
+	//
 	// example:
 	//
 	// INSUFFICIENT_CAPACITY
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The status of the LCU reservation.
+	//
 	// example:
 	//
 	// Provisioned
@@ -177,6 +193,8 @@ func (s *DescribeCapacityReservationResponseBodyCapacityReservationState) Valida
 }
 
 type DescribeCapacityReservationResponseBodyMinimumLoadBalancerCapacity struct {
+	// The number of LCUs.
+	//
 	// example:
 	//
 	// 100

@@ -54,67 +54,67 @@ type iGetListenerAttributeResponseBody interface {
 }
 
 type GetListenerAttributeResponseBody struct {
-	// The configurations of the access control lists (ACLs).
+	// The ACL configuration structure.
 	AclConfig *GetListenerAttributeResponseBodyAclConfig `json:"AclConfig,omitempty" xml:"AclConfig,omitempty" type:"Struct"`
-	// A list of default CA certificates.
+	// The list of CA certificates.
 	CaCertificates []*GetListenerAttributeResponseBodyCaCertificates `json:"CaCertificates,omitempty" xml:"CaCertificates,omitempty" type:"Repeated"`
-	// Indicates whether mutual authentication is enabled. Valid values:
+	// Specifies whether mutual authentication is enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	CaEnabled *bool `json:"CaEnabled,omitempty" xml:"CaEnabled,omitempty"`
-	// A list of certificates.
+	// The list of certificates.
 	Certificates []*GetListenerAttributeResponseBodyCertificates `json:"Certificates,omitempty" xml:"Certificates,omitempty" type:"Repeated"`
-	// The actions of the default forwarding rule.
+	// The list of default rule actions.
 	DefaultActions []*GetListenerAttributeResponseBodyDefaultActions `json:"DefaultActions,omitempty" xml:"DefaultActions,omitempty" type:"Repeated"`
-	// Indicates whether GZIP compression is enabled to compress specific types of files. Valid values:
+	// Specifies whether Gzip compression is enabled to compress specific file types. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	GzipEnabled *bool `json:"GzipEnabled,omitempty" xml:"GzipEnabled,omitempty"`
-	// Indicates whether HTTP/2 is enabled. Valid values:
+	// Specifies whether HTTP/2 is enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// true
 	Http2Enabled *bool `json:"Http2Enabled,omitempty" xml:"Http2Enabled,omitempty"`
-	// The timeout period of an idle connection. Unit: seconds.
+	// Specifies the idle connection timeout period. Unit: seconds.
 	//
-	// If no requests are received within the specified timeout period, Application Load Balancer (ALB) closes the current connection. When a request is received, ALB establishes a new connection.
+	// If no request is received within the timeout period, the load balancer temporarily closes the current connection and establishes a new connection when the next request arrives.
 	//
 	// example:
 	//
 	// 2
 	IdleTimeout *int32 `json:"IdleTimeout,omitempty" xml:"IdleTimeout,omitempty"`
-	// The name of the listener.
+	// The custom name of the listener.
 	//
 	// example:
 	//
-	// test
+	// HTTP_80
 	ListenerDescription *string `json:"ListenerDescription,omitempty" xml:"ListenerDescription,omitempty"`
-	// The ID of the listener.
+	// The listener ID.
 	//
 	// example:
 	//
-	// lsr-bp1bpn0kn908w4nbw****
+	// lsn-o4u54y73wq7b******
 	ListenerId *string `json:"ListenerId,omitempty" xml:"ListenerId,omitempty"`
-	// The frontend port that is used by the ALB instance.
+	// The frontend port used by the load balancer.
 	//
 	// example:
 	//
@@ -126,39 +126,39 @@ type GetListenerAttributeResponseBody struct {
 	//
 	// HTTP
 	ListenerProtocol *string `json:"ListenerProtocol,omitempty" xml:"ListenerProtocol,omitempty"`
-	// The status of the listener. Valid values:
+	// The current status of the listener. Valid values:
 	//
-	// 	- **Provisioning**
+	// - **Provisioning**: The listener is being created.
 	//
-	// 	- **Running**
+	// - **Running**: The listener is running.
 	//
-	// 	- **Configuring**
+	// - **Configuring**: The listener is being configured.
 	//
-	// 	- **Stopped**
+	// - **Stopped**: The listener is stopped.
 	//
 	// example:
 	//
 	// Running
 	ListenerStatus *string `json:"ListenerStatus,omitempty" xml:"ListenerStatus,omitempty"`
-	// The ALB instance ID.
+	// The ID of the ALB instance.
 	//
 	// example:
 	//
-	// lb-bp1o94dp5i6ea****
+	// alb-bd6oylbckp6k9x****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The logging configuration.
+	// The log configuration information.
 	LogConfig *GetListenerAttributeResponseBodyLogConfig `json:"LogConfig,omitempty" xml:"LogConfig,omitempty" type:"Struct"`
-	// The configuration information when the listener is associated with a QUIC listener.
+	// The configuration information for associating a QUIC listener.
 	QuicConfig *GetListenerAttributeResponseBodyQuicConfig `json:"QuicConfig,omitempty" xml:"QuicConfig,omitempty" type:"Struct"`
 	// The request ID.
 	//
 	// example:
 	//
-	// 365F4154-92F6-4AE4-92F8-7FF34B540710
+	// 365F4154-92F6-4AE4-92F8-7FF******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The timeout period of a request. Unit: seconds.
+	// Specifies the request timeout period. Unit: seconds.
 	//
-	// If no responses are received from the backend server within the specified timeout period, ALB returns an `HTTP 504` error code to the client.
+	// If a backend server does not send a response within the timeout period, the load balancer stops waiting and returns an `HTTP 504` error code to the client.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type GetListenerAttributeResponseBody struct {
 	RequestTimeout *int32 `json:"RequestTimeout,omitempty" xml:"RequestTimeout,omitempty"`
 	// The security policy.
 	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type GetListenerAttributeResponseBody struct {
 	SecurityPolicyId *string `json:"SecurityPolicyId,omitempty" xml:"SecurityPolicyId,omitempty"`
 	// The tags.
 	Tags []*GetListenerAttributeResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The configuration of the XForward headers.
+	// The X-Forwarded-For field configuration.
 	XForwardedForConfig *GetListenerAttributeResponseBodyXForwardedForConfig `json:"XForwardedForConfig,omitempty" xml:"XForwardedForConfig,omitempty" type:"Struct"`
 }
 
@@ -436,17 +436,13 @@ func (s *GetListenerAttributeResponseBody) Validate() error {
 }
 
 type GetListenerAttributeResponseBodyAclConfig struct {
-	// The IDs of the ACLs that are associated with the listener.
+	// The IDs of the access control policies associated with the listener.
 	AclRelations []*GetListenerAttributeResponseBodyAclConfigAclRelations `json:"AclRelations,omitempty" xml:"AclRelations,omitempty" type:"Repeated"`
-	// The type of the ACL. Valid values:
+	// The access control type. Valid values:
 	//
-	// 	- **White**: a whitelist. Only requests from the IP addresses or CIDR blocks in the network ACL are forwarded. Whitelists are applicable to scenarios in which you want to allow only specific IP addresses to access an application. Your service may be adversely affected if the whitelist is not properly configured. If a whitelist is configured for a listener, only requests from IP addresses that are on the whitelist are forwarded by the listener.
+	// - **White**: Only requests from the IP addresses or CIDR blocks configured in the selected ACL are forwarded. A whitelist is applicable to scenarios where an application allows access only from specific IP addresses. Configuring a whitelist poses business risks. After a whitelist is configured, only requests from the IP addresses in the whitelist can access the load balancing listener. If you enable whitelist access but do not add any IP addresses to the ACL, the load balancing listener forwards all requests.
 	//
-	//     If you enable a whitelist but do not add an IP address to the whitelist, the listener forwards all requests.
-	//
-	// 	- **Black**: a blacklist. Requests from the IP addresses or CIDR blocks in the network ACL are denied. Blacklists are suitable for scenarios in which you want to deny access from specific IP addresses or CIDR blocks to an application.
-	//
-	//     If a blacklist is configured for a listener but no IP addresses are added to the blacklist, the listener forwards all requests.
+	// - **Black**: No requests from the IP addresses or CIDR blocks configured in the selected ACL are forwarded. A blacklist is applicable to scenarios where an application blocks access from specific IP addresses. If you enable blacklist access but do not add any IP addresses to the ACL, the load balancing listener forwards all requests.
 	//
 	// example:
 	//
@@ -494,19 +490,19 @@ func (s *GetListenerAttributeResponseBodyAclConfig) Validate() error {
 }
 
 type GetListenerAttributeResponseBodyAclConfigAclRelations struct {
-	// The ID of the ACL that is associated with the listener.
+	// The ID of the access control policy associated with the listener.
 	//
 	// example:
 	//
 	// acl-doc****
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
-	// Indicates whether the ACL is associated with the listener. Valid values:
+	// The association status between the ACL and the listener. Valid values:
 	//
-	// 	- **Associating**
+	// - **Associating**: The ACL is being associated.
 	//
-	// 	- **Associated**
+	// - **Associated**: The ACL is associated.
 	//
-	// 	- **Dissociating**
+	// - **Dissociating**: The ACL is being dissociated.
 	//
 	// example:
 	//
@@ -545,17 +541,17 @@ func (s *GetListenerAttributeResponseBodyAclConfigAclRelations) Validate() error
 }
 
 type GetListenerAttributeResponseBodyCaCertificates struct {
-	// The ID of the default CA certificate.
+	// The ID of the CA certificate.
 	//
 	// example:
 	//
-	// 139a00604bd-cn-east-hangzho****
+	// 139a00*****
 	CertificateId *string `json:"CertificateId,omitempty" xml:"CertificateId,omitempty"`
-	// Indicates whether the certificate is a default certificate: Valid values:
+	// Specifies whether the certificate is the default certificate. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -613,7 +609,7 @@ type GetListenerAttributeResponseBodyCertificates struct {
 	//
 	// example:
 	//
-	// 12315790212_166f8204689_1714763408_70998****
+	// 123157*******
 	CertificateId *string `json:"CertificateId,omitempty" xml:"CertificateId,omitempty"`
 }
 
@@ -639,11 +635,9 @@ func (s *GetListenerAttributeResponseBodyCertificates) Validate() error {
 }
 
 type GetListenerAttributeResponseBodyDefaultActions struct {
-	// The configuration of the ForwardGroup action. This parameter is returned and takes effect when Type is set to **ForwardGroup**.
+	// The configuration of the forwarding action. This parameter takes effect only when the action type is **ForwardGroup**.
 	ForwardGroupConfig *GetListenerAttributeResponseBodyDefaultActionsForwardGroupConfig `json:"ForwardGroupConfig,omitempty" xml:"ForwardGroupConfig,omitempty" type:"Struct"`
-	// The type of the action.
-	//
-	// If **ForwardGroup*	- is returned, requests are forwarded to multiple vServer groups.
+	// The action type. Valid value: **ForwardGroup**, which indicates that requests are forwarded to multiple server groups.
 	//
 	// example:
 	//
@@ -687,7 +681,7 @@ func (s *GetListenerAttributeResponseBodyDefaultActions) Validate() error {
 }
 
 type GetListenerAttributeResponseBodyDefaultActionsForwardGroupConfig struct {
-	// The server group to which requests are forwarded.
+	// The destination server groups for forwarding.
 	ServerGroupTuples []*GetListenerAttributeResponseBodyDefaultActionsForwardGroupConfigServerGroupTuples `json:"ServerGroupTuples,omitempty" xml:"ServerGroupTuples,omitempty" type:"Repeated"`
 }
 
@@ -722,11 +716,11 @@ func (s *GetListenerAttributeResponseBodyDefaultActionsForwardGroupConfig) Valid
 }
 
 type GetListenerAttributeResponseBodyDefaultActionsForwardGroupConfigServerGroupTuples struct {
-	// The ID of the server group to which requests are forwarded.
+	// The ID of the destination server group.
 	//
 	// example:
 	//
-	// rsp-cige6j****
+	// sgp-i5qt20******
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
 }
 
@@ -752,17 +746,17 @@ func (s *GetListenerAttributeResponseBodyDefaultActionsForwardGroupConfigServerG
 }
 
 type GetListenerAttributeResponseBodyLogConfig struct {
-	// Indicates whether custom headers are recorded in the access log. Valid values:
+	// Specifies whether custom header fields are included in access logs. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	AccessLogRecordCustomizedHeadersEnabled *bool `json:"AccessLogRecordCustomizedHeadersEnabled,omitempty" xml:"AccessLogRecordCustomizedHeadersEnabled,omitempty"`
-	// The configuration of Xtrace. Xtrace is used to record requests sent to ALB.
+	// The Xtrace configuration information for access logs.
 	AccessLogTracingConfig *GetListenerAttributeResponseBodyLogConfigAccessLogTracingConfig `json:"AccessLogTracingConfig,omitempty" xml:"AccessLogTracingConfig,omitempty" type:"Struct"`
 }
 
@@ -802,29 +796,29 @@ func (s *GetListenerAttributeResponseBodyLogConfig) Validate() error {
 }
 
 type GetListenerAttributeResponseBodyLogConfigAccessLogTracingConfig struct {
-	// Indicates whether Xtrace is enabled. Valid values:
+	// The status of the Xtrace feature. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > You can set this parameter to **true*	- only if the AccessLogEnabled parameter is set to true.
+	// > You can set this parameter to **true*	- only when the access log feature (AccessLogEnabled) is enabled for the instance.
 	//
 	// example:
 	//
 	// true
 	TracingEnabled *bool `json:"TracingEnabled,omitempty" xml:"TracingEnabled,omitempty"`
-	// The sampling rate of Xtrace. Valid values: 1 to 10000.
+	// The sampling rate for Xtrace. Valid values: 1 to 10000.
 	//
-	// > If **TracingEnabled*	- is set to **true**, this parameter is valid.
+	// > This parameter takes effect only when **TracingEnabled*	- is set to **true**.
 	//
 	// example:
 	//
 	// 100
 	TracingSample *int32 `json:"TracingSample,omitempty" xml:"TracingSample,omitempty"`
-	// The Xtrace type. Supported Xtrace type: **Zipkin**.
+	// The Xtrace type. Valid value: **Zipkin**.
 	//
-	// > If **TracingEnabled*	- is set to **true**, this parameter is valid.
+	// > This parameter takes effect only when **TracingEnabled*	- is set to **true**.
 	//
 	// example:
 	//
@@ -872,21 +866,21 @@ func (s *GetListenerAttributeResponseBodyLogConfigAccessLogTracingConfig) Valida
 }
 
 type GetListenerAttributeResponseBodyQuicConfig struct {
-	// The ID of the QUIC listener. This parameter is returned when **QuicUpgradeEnabled*	- is set to **true**. Only HTTPS listeners support this parameter.
+	// The ID of the QUIC listener to be associated. This parameter is required when **QuicUpgradeEnabled*	- is set to **true**. This parameter takes effect only for HTTPS listeners.
 	//
-	// > You must associate the HTTPS listener and the QUIC listener with the same ALB instance. In addition, make sure that the QUIC listener has never been associated with another listener.
+	// > The original listener and the associated QUIC listener must belong to the same ALB instance, and the QUIC listener must not have been associated before.
 	//
 	// example:
 	//
-	// lsn-333
+	// lsn-ek6ad66t****
 	QuicListenerId *string `json:"QuicListenerId,omitempty" xml:"QuicListenerId,omitempty"`
-	// Indicates whether QUIC upgrade is enabled. Valid values:
+	// Specifies whether QUIC upgrade is enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > Only HTTPS listeners support this parameter.
+	// > This parameter takes effect only for HTTPS listeners.
 	//
 	// example:
 	//
@@ -925,13 +919,13 @@ func (s *GetListenerAttributeResponseBodyQuicConfig) Validate() error {
 }
 
 type GetListenerAttributeResponseBodyTags struct {
-	// The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag key. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag value. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -970,201 +964,193 @@ func (s *GetListenerAttributeResponseBodyTags) Validate() error {
 }
 
 type GetListenerAttributeResponseBodyXForwardedForConfig struct {
-	// The name of the custom header. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled*	- is set to **true**.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled*	- is set to **true**. The name must be 1 to 40 characters in length and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
-	// The name is 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
-	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// test_client-verify-alias_123456
 	XForwardedForClientCertClientVerifyAlias *string `json:"XForwardedForClientCertClientVerifyAlias,omitempty" xml:"XForwardedForClientCertClientVerifyAlias,omitempty"`
-	// Indicates whether the `X-Forwarded-Clientcert-clientverify` header is used to retrieve the verification result of the client certificate. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header field to retrieve the verification result of the client certificate that accesses the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForClientCertClientVerifyEnabled *bool `json:"XForwardedForClientCertClientVerifyEnabled,omitempty" xml:"XForwardedForClientCertClientVerifyEnabled,omitempty"`
-	// The name of the custom header. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled*	- is set to **true**.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled*	- is set to **true**. The name must be 1 to 40 characters in length and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
-	// The name is 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
-	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// test_finger-print-alias_123456
 	XForwardedForClientCertFingerprintAlias *string `json:"XForwardedForClientCertFingerprintAlias,omitempty" xml:"XForwardedForClientCertFingerprintAlias,omitempty"`
-	// Indicates whether the `X-Forwarded-Clientcert-fingerprint` header is used to retrieve the fingerprint of the client certificate. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header field to retrieve the fingerprint of the client certificate that accesses the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForClientCertFingerprintEnabled *bool `json:"XForwardedForClientCertFingerprintEnabled,omitempty" xml:"XForwardedForClientCertFingerprintEnabled,omitempty"`
-	// The name of the custom header. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled*	- is set to **true**.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled*	- is set to **true**. The name must be 1 to 40 characters in length and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
-	// The name is 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
-	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// test_issue-dn-alias_123456
 	XForwardedForClientCertIssuerDNAlias *string `json:"XForwardedForClientCertIssuerDNAlias,omitempty" xml:"XForwardedForClientCertIssuerDNAlias,omitempty"`
-	// Indicates whether the `X-Forwarded-Clientcert-issuerdn` header is used to retrieve information about the authority that issues the client certificate. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header field to retrieve the issuer information of the client certificate that accesses the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForClientCertIssuerDNEnabled *bool `json:"XForwardedForClientCertIssuerDNEnabled,omitempty" xml:"XForwardedForClientCertIssuerDNEnabled,omitempty"`
-	// The name of the custom header. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled*	- is set to **true**.
+	// The custom header name. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled*	- is set to **true**. The name must be 1 to 40 characters in length and can contain lowercase letters, hyphens (-), underscores (_), and digits.
 	//
-	// The name is 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
-	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// test_subject-dn-alias_123456
 	XForwardedForClientCertSubjectDNAlias *string `json:"XForwardedForClientCertSubjectDNAlias,omitempty" xml:"XForwardedForClientCertSubjectDNAlias,omitempty"`
-	// Indicates whether the `X-Forwarded-Clientcert-subjectdn` header is used to retrieve information about the owner of the client certificate. Valid values:
+	// Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to retrieve the subject information of the client certificate that accesses the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTPS listener.
+	// > This parameter is supported only by HTTPS listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForClientCertSubjectDNEnabled *bool `json:"XForwardedForClientCertSubjectDNEnabled,omitempty" xml:"XForwardedForClientCertSubjectDNEnabled,omitempty"`
-	// Indicates whether the `X-Forwarded-Client-Ip` header is used to retrieve the source port of the ALB instance. Valid values:
+	// Specifies whether to allow Application Load Balancer (ALB) to retrieve the actual client IP address from the `X-Forwarded-For` header field. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTP, HTTPS, or QUIC listener.
+	// > This parameter is supported by HTTP and HTTPS listeners.
 	//
 	// example:
 	//
 	// false
 	XForwardedForClientSourceIpsEnabled *bool `json:"XForwardedForClientSourceIpsEnabled,omitempty" xml:"XForwardedForClientSourceIpsEnabled,omitempty"`
-	// The trusted proxy IP address.
+	// The trusted proxy IP addresses.
 	//
-	// ALB traverses `X-Forwarded-For` backward and selects the first IP address that is not on the trusted IP address list as the real IP address of the client. The IP address is used in source IP address throttling.
+	// Application Load Balancing (ALB) traverses the `X-Forwarded-For` header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.
 	//
 	// example:
 	//
 	// 10.1.1.0/24
 	XForwardedForClientSourceIpsTrusted *string `json:"XForwardedForClientSourceIpsTrusted,omitempty" xml:"XForwardedForClientSourceIpsTrusted,omitempty"`
-	// Indicates whether the `X-Forwarded-Client-Port` header is used to retrieve the client port. Valid values:
+	// Specifies whether to use the `X-Forwarded-Client-Port` header field to retrieve the port of the client that accesses the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTP or HTTPS listener.
+	// > This parameter is supported by HTTP and HTTPS listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForClientSrcPortEnabled *bool `json:"XForwardedForClientSrcPortEnabled,omitempty" xml:"XForwardedForClientSrcPortEnabled,omitempty"`
-	// Indicates whether the `X-Forwarded-For` header is used to retrieve the client IP address. Valid values:
+	// Specifies whether to use the `X-Forwarded-For` header field to retrieve the actual IP address of the client. Valid values:
 	//
-	// 	- **true*	- (default)
+	// - **true*	- (default): Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > 	- If this parameter is set to **true**, the default value of the **XForwardedForProcessingMode*	- parameter is **append**. You can change it to **remove**.
+	// > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode*	- is **append**, and you can change it to **remove**.
 	//
-	// > 	- If this parameter is set to **false**, the `X-Forwarded-For` header in the request is not modified in any way before the request is sent to backend servers.
+	// > 2. If you set this parameter to **false**, the `X-Forwarded-For` header field is retained without additional processing before the request is forwarded to the backend server.
 	//
-	// > 	- This parameter is only available for HTTP and HTTPS listeners.
+	// > 3. This parameter is supported by HTTP and HTTPS listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForEnabled *bool `json:"XForwardedForEnabled,omitempty" xml:"XForwardedForEnabled,omitempty"`
-	// Specifies whether to use the `X-Forwarded-Host` header to retrieve the client domain name. Valid values:
+	// Specifies whether to use the `X-Forwarded-Host` header field to retrieve the domain name of the client that accesses the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false*	- (default)
+	// - **false*	- (default): No.
 	//
-	// >  This parameter is available for HTTP, HTTPS, and QUIC listeners.
+	// > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
 	//
 	// example:
 	//
 	// false
 	XForwardedForHostEnabled *bool `json:"XForwardedForHostEnabled,omitempty" xml:"XForwardedForHostEnabled,omitempty"`
-	// Specifies how the `X-Forwarded-For` header is processed. This parameter takes effect only when **XForwardedForEnabled*	- is set to **true**. Valid values:
+	// The processing mode for the `X-Forwarded-For` header field. This parameter takes effect only when **XForwardedForEnabled*	- is set to **true**. Valid values:
 	//
-	// 	- **append*	- (default)
+	// - **append*	- (default): Appends the IP address of the last hop to the `X-Forwarded-For` header field before the request is forwarded to the backend server.
 	//
-	// 	- **remove**
+	// - **remove**: Deletes the `X-Forwarded-For` header field before the request is forwarded to the backend server, regardless of whether the request contains the `X-Forwarded-For` header field.
 	//
-	// > 	- If this parameter is set to **append**, ALB appends the IP address of the last hop to the existing `X-Forwarded-For` header in the request before the request is sent to backend servers.
+	// > 1. If you set this parameter to **append**, the IP address of the last hop is added to the `X-Forwarded-For` header field before the request is forwarded to the backend server.
 	//
-	// > 	- If this parameter is set to **remove**, ALB removes the `X-Forwarded-For` header in the request before the request is sent to backend servers, no matter whether the request carries the `X-Forwarded-For` header.
+	// > 2. If you set this parameter to **remove**, the `X-Forwarded-For` header field is deleted before the request is forwarded to the backend server, regardless of whether the request contains the `X-Forwarded-For` header field.
 	//
-	// > 	- This parameter is only available for HTTP and HTTPS listeners.
+	// > 3. This parameter is supported by HTTP and HTTPS listeners.
 	//
 	// example:
 	//
 	// append
 	XForwardedForProcessingMode *string `json:"XForwardedForProcessingMode,omitempty" xml:"XForwardedForProcessingMode,omitempty"`
-	// Indicates whether the `X-Forwarded-Proto` header is used to retrieve the listening protocol. Valid values:
+	// Specifies whether to use the `X-Forwarded-Proto` header field to retrieve the listener protocol of the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTP, HTTPS, or QUIC listener.
+	// > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForProtoEnabled *bool `json:"XForwardedForProtoEnabled,omitempty" xml:"XForwardedForProtoEnabled,omitempty"`
-	// Indicates whether the `SLB-ID` header is used to retrieve the ID of the CLB instance. Valid values:
+	// Specifies whether to use the `SLB-ID` header field to retrieve the load balancing instance ID. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTP, HTTPS, or QUIC listener.
+	// > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
 	//
 	// example:
 	//
 	// true
 	XForwardedForSLBIdEnabled *bool `json:"XForwardedForSLBIdEnabled,omitempty" xml:"XForwardedForSLBIdEnabled,omitempty"`
-	// Indicates whether the `X-Forwarded-Port` header is used to retrieve the listening port of the ALB instance. Valid values:
+	// Specifies whether to use the `X-Forwarded-Port` header field to retrieve the listener port of the load balancing instance. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// > This parameter is available only when you create an HTTP, HTTPS, or QUIC listener.
+	// > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
 	//
 	// example:
 	//

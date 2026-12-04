@@ -685,7 +685,7 @@ type GetLoadBalancerAttributeResponseBodyModificationProtectionConfig struct {
 	//
 	// example:
 	//
-	// test
+	// Managed instance
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// Specifies whether the configuration read-only mode is enabled. Valid values:
 	//

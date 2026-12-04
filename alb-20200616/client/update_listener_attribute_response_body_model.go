@@ -16,7 +16,7 @@ type iUpdateListenerAttributeResponseBody interface {
 }
 
 type UpdateListenerAttributeResponseBody struct {
-	// The asynchronous task ID.
+	// The ID of the asynchronous task.
 	//
 	// example:
 	//
@@ -26,7 +26,7 @@ type UpdateListenerAttributeResponseBody struct {
 	//
 	// example:
 	//
-	// 365F4154-92F6-4AE4-92F8-7FF34B540710
+	// 365F4154-92F6-4AE4-92F8-7FF******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

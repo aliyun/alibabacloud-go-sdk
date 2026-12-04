@@ -20,25 +20,25 @@ type iUpdateRulesAttributeRequest interface {
 type UpdateRulesAttributeRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **request ID*	- as the **client token**. The **request ID*	- may be different for each request.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
 	// example:
 	//
-	// 123e4567-e89b-12d3-a456-426655440000
+	// 123e4567-e89b-12d3-a456-42665544***
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
+	// Specifies whether to perform a dry run only. Valid values:
 	//
-	// 	- **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run only and does not batch update the forwarding rule attributes. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the check, an error is returned. If the request passes the check, the `DryRunOperation` error code is returned.
 	//
-	// 	- **false*	- (default): performs a dry run and performs the actual request. If the request passes the dry run, a `2xx HTTP` status code is returned and the operation is performed.
+	// - **false*	- (default): sends a normal request. If the request passes the check, an `HTTP 2xx` status code is returned and the operation is performed.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The forwarding rules.
+	// The list of forwarding rules.
 	//
 	// This parameter is required.
 	Rules []*UpdateRulesAttributeRequestRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
@@ -97,11 +97,11 @@ type UpdateRulesAttributeRequestRules struct {
 	//
 	// example:
 	//
-	// 10
+	// 80
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The forwarding rules.
+	// The list of actions for the forwarding rule.
 	RuleActions []*UpdateRulesAttributeRequestRulesRuleActions `json:"RuleActions,omitempty" xml:"RuleActions,omitempty" type:"Repeated"`
-	// The match conditions of the forwarding rule.
+	// The list of forwarding rule conditions.
 	RuleConditions []*UpdateRulesAttributeRequestRulesRuleConditions `json:"RuleConditions,omitempty" xml:"RuleConditions,omitempty" type:"Repeated"`
 	// The ID of the forwarding rule.
 	//
@@ -109,13 +109,13 @@ type UpdateRulesAttributeRequestRules struct {
 	//
 	// example:
 	//
-	// rule-cxjh7vazn2jpnl****
+	// rule-n4hfecmmtmfl******
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
 	// The name of the forwarding rule.
 	//
 	// example:
 	//
-	// rule-instance-test
+	// rule_111
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 }
 
@@ -195,15 +195,15 @@ func (s *UpdateRulesAttributeRequestRules) Validate() error {
 }
 
 type UpdateRulesAttributeRequestRulesRuleActions struct {
-	// The cross-origin resource sharing (CORS) configuration.
+	// The CORS configuration.
 	CorsConfig *UpdateRulesAttributeRequestRulesRuleActionsCorsConfig `json:"CorsConfig,omitempty" xml:"CorsConfig,omitempty" type:"Struct"`
-	// The configuration of the action to return a custom response.
+	// The configuration of the fixed response action.
 	FixedResponseConfig *UpdateRulesAttributeRequestRulesRuleActionsFixedResponseConfig `json:"FixedResponseConfig,omitempty" xml:"FixedResponseConfig,omitempty" type:"Struct"`
-	// The configuration of the action to forward requests to server groups.
+	// The configuration of the forward group action.
 	ForwardGroupConfig *UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfig `json:"ForwardGroupConfig,omitempty" xml:"ForwardGroupConfig,omitempty" type:"Struct"`
-	// The configuration of the action to insert a header.
+	// The configuration of the insert header action.
 	InsertHeaderConfig *UpdateRulesAttributeRequestRulesRuleActionsInsertHeaderConfig `json:"InsertHeaderConfig,omitempty" xml:"InsertHeaderConfig,omitempty" type:"Struct"`
-	// The priority of the action.
+	// The priority.
 	//
 	// This parameter is required.
 	//
@@ -213,21 +213,21 @@ type UpdateRulesAttributeRequestRulesRuleActions struct {
 	Order *int32 `json:"Order,omitempty" xml:"Order,omitempty"`
 	// The configuration of the redirect action.
 	RedirectConfig *UpdateRulesAttributeRequestRulesRuleActionsRedirectConfig `json:"RedirectConfig,omitempty" xml:"RedirectConfig,omitempty" type:"Struct"`
-	// The configuration of the HTTP header to be removed.
+	// Removes HTTP headers.
 	RemoveHeaderConfig *UpdateRulesAttributeRequestRulesRuleActionsRemoveHeaderConfig `json:"RemoveHeaderConfig,omitempty" xml:"RemoveHeaderConfig,omitempty" type:"Struct"`
 	// The configuration of the rewrite action.
 	RewriteConfig *UpdateRulesAttributeRequestRulesRuleActionsRewriteConfig `json:"RewriteConfig,omitempty" xml:"RewriteConfig,omitempty" type:"Struct"`
-	// The configuration of traffic throttling.
+	// The traffic throttling configuration.
 	TrafficLimitConfig *UpdateRulesAttributeRequestRulesRuleActionsTrafficLimitConfig `json:"TrafficLimitConfig,omitempty" xml:"TrafficLimitConfig,omitempty" type:"Struct"`
-	// The configuration of traffic mirroring.
+	// The traffic mirroring configuration.
 	TrafficMirrorConfig *UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfig `json:"TrafficMirrorConfig,omitempty" xml:"TrafficMirrorConfig,omitempty" type:"Struct"`
-	// The type of action.
+	// The type of the forwarding rule action.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Host
+	// ForwardGroup
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
@@ -388,25 +388,25 @@ func (s *UpdateRulesAttributeRequestRulesRuleActions) Validate() error {
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsCorsConfig struct {
-	// Specifies whether to allow credentials to be carried in CORS requests.
+	// Specifies whether to allow credentials in cross-origin requests.
 	//
 	// example:
 	//
-	// on
+	// off
 	AllowCredentials *string `json:"AllowCredentials,omitempty" xml:"AllowCredentials,omitempty"`
-	// The trusted headers of CORS requests.
+	// The list of allowed headers for cross-origin requests.
 	AllowHeaders []*string `json:"AllowHeaders,omitempty" xml:"AllowHeaders,omitempty" type:"Repeated"`
-	// The trusted HTTP methods of CORS requests.
+	// The allowed HTTP methods for cross-origin requests.
 	AllowMethods []*string `json:"AllowMethods,omitempty" xml:"AllowMethods,omitempty" type:"Repeated"`
-	// The trusted origins.
+	// The allowed origins.
 	AllowOrigin []*string `json:"AllowOrigin,omitempty" xml:"AllowOrigin,omitempty" type:"Repeated"`
-	// The headers that can be exposed.
+	// The list of exposed headers.
 	ExposeHeaders []*string `json:"ExposeHeaders,omitempty" xml:"ExposeHeaders,omitempty" type:"Repeated"`
-	// The maximum cache time for dry runs in the browser.
+	// The maximum cache time for preflight requests in the browser.
 	//
 	// example:
 	//
-	// 1000
+	// 60
 	MaxAge *int64 `json:"MaxAge,omitempty" xml:"MaxAge,omitempty"`
 }
 
@@ -477,19 +477,19 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsCorsConfig) Validate() error
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsFixedResponseConfig struct {
-	// The content of the response.
+	// The content.
 	//
 	// example:
 	//
 	// dssacav
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The content type of the response.
+	// The content type.
 	//
 	// example:
 	//
 	// text/plain
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The HTTP status code in the response.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -537,9 +537,9 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsFixedResponseConfig) Validat
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfig struct {
-	// The configuration of session persistence for server groups.
+	// The session persistence across server groups.
 	ServerGroupStickySession *UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupStickySession `json:"ServerGroupStickySession,omitempty" xml:"ServerGroupStickySession,omitempty" type:"Struct"`
-	// The server groups to which requests are forwarded.
+	// The list of destination server groups to which requests are forwarded.
 	ServerGroupTuples []*UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupTuples `json:"ServerGroupTuples,omitempty" xml:"ServerGroupTuples,omitempty" type:"Repeated"`
 }
 
@@ -588,17 +588,17 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfig) Validate
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupStickySession struct {
-	// Specifies whether to enable session persistence.
+	// Specifies whether session persistence is enabled.
 	//
 	// example:
 	//
-	// false
+	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The timeout period for sessions.
+	// The timeout period for session persistence across server groups. Unit: seconds. Valid values: 1 to 86400.
 	//
 	// example:
 	//
-	// 2
+	// 100
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
 }
 
@@ -637,13 +637,13 @@ type UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGroupTup
 	//
 	// example:
 	//
-	// sg-atstuj3rtoptyui****
+	// sgp-3kbj35ay7cvi******
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
-	// The weight of the server group.
+	// The weight.
 	//
 	// example:
 	//
-	// 30
+	// 100
 	Weight *int32 `json:"Weight,omitempty" xml:"Weight,omitempty"`
 }
 
@@ -678,29 +678,29 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsForwardGroupConfigServerGrou
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsInsertHeaderConfig struct {
-	// Specifies whether to overwrite the header in the request.
+	// Specifies whether to overwrite the existing value in the request.
 	//
 	// example:
 	//
-	// false
+	// False
 	CoverEnabled *bool `json:"CoverEnabled,omitempty" xml:"CoverEnabled,omitempty"`
-	// The key of the HTTP header.
+	// The HTTP header.
 	//
 	// example:
 	//
-	// test
+	// key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The value of the HTTP header.
 	//
 	// example:
 	//
-	// UserDefined
+	// value
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
-	// The type of the header value.
+	// The type of the value.
 	//
 	// example:
 	//
-	// UserDefined
+	// SystemDefined
 	ValueType *string `json:"ValueType,omitempty" xml:"ValueType,omitempty"`
 }
 
@@ -753,41 +753,41 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsInsertHeaderConfig) Validate
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsRedirectConfig struct {
-	// The hostname to which requests are redirected.
+	// The host to which requests are redirected.
 	//
 	// example:
 	//
-	// www.example.com
+	// test.alb.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The HTTP status code that indicates the redirect type.
+	// The redirect method.
 	//
 	// example:
 	//
 	// 301
 	HttpCode *string `json:"HttpCode,omitempty" xml:"HttpCode,omitempty"`
-	// The path of the destination to which requests are forwarded.
+	// The path to which requests are redirected.
 	//
 	// example:
 	//
-	// /test
+	// /
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The port to which requests are forwarded.
+	// The port to which requests are redirected.
 	//
 	// example:
 	//
-	// 10
+	// 443
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The protocol of the destination to which requests are forwarded.
+	// The protocol to which requests are redirected.
 	//
 	// example:
 	//
-	// HTTP
+	// HTTPS
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 	// The query string to which requests are redirected.
 	//
 	// example:
 	//
-	// quert
+	// ${query}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 }
 
@@ -858,11 +858,11 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsRedirectConfig) Validate() e
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsRemoveHeaderConfig struct {
-	// The key of the header.
+	// The HTTP header key.
 	//
 	// example:
 	//
-	// Port
+	// key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 }
 
@@ -888,23 +888,23 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsRemoveHeaderConfig) Validate
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsRewriteConfig struct {
-	// The hostname of the destination to which requests are forwarded.
+	// The hostname.
 	//
 	// example:
 	//
-	// www.example.com
+	// ${host}
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The path to which requests are forwarded.
+	// The path.
 	//
 	// example:
 	//
-	// /tsdf
+	// /
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The query string of the URL to which requests are forwarded.
+	// The query string.
 	//
 	// example:
 	//
-	// quedsa
+	// ${query}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 }
 
@@ -948,17 +948,17 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsRewriteConfig) Validate() er
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsTrafficLimitConfig struct {
-	// The number of requests per IP address.
+	// The number of requests per second per IP address.
 	//
 	// example:
 	//
-	// 80
+	// 100
 	PerIpQps *int32 `json:"PerIpQps,omitempty" xml:"PerIpQps,omitempty"`
-	// The number of queries per second (QPS).
+	// The number of requests per second.
 	//
 	// example:
 	//
-	// 2
+	// 1000
 	QPS *int32 `json:"QPS,omitempty" xml:"QPS,omitempty"`
 }
 
@@ -993,9 +993,9 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsTrafficLimitConfig) Validate
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfig struct {
-	// The configuration of the server group to which traffic is mirrored.
+	// The configuration for mirroring traffic to a server group.
 	MirrorGroupConfig *UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupConfig `json:"MirrorGroupConfig,omitempty" xml:"MirrorGroupConfig,omitempty" type:"Struct"`
-	// The type of the target to which network traffic is mirrored.
+	// The type of the mirror target.
 	//
 	// example:
 	//
@@ -1039,7 +1039,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfig) Validat
 }
 
 type UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupConfig struct {
-	// The server group to which traffic is mirrored.
+	// The server groups to which traffic is mirrored.
 	ServerGroupTuples []*UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupConfigServerGroupTuples `json:"ServerGroupTuples,omitempty" xml:"ServerGroupTuples,omitempty" type:"Repeated"`
 }
 
@@ -1078,7 +1078,7 @@ type UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGroupCo
 	//
 	// example:
 	//
-	// srg-00mkgijak0w4qgz9****
+	// sgp-vlnjo1rhw0vc******
 	ServerGroupId *string `json:"ServerGroupId,omitempty" xml:"ServerGroupId,omitempty"`
 }
 
@@ -1104,29 +1104,29 @@ func (s *UpdateRulesAttributeRequestRulesRuleActionsTrafficMirrorConfigMirrorGro
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditions struct {
-	// The configuration of the cookie.
+	// The cookie condition configuration.
 	CookieConfig *UpdateRulesAttributeRequestRulesRuleConditionsCookieConfig `json:"CookieConfig,omitempty" xml:"CookieConfig,omitempty" type:"Struct"`
-	// The configuration of the HTTP header.
+	// The HTTP header condition configuration.
 	HeaderConfig *UpdateRulesAttributeRequestRulesRuleConditionsHeaderConfig `json:"HeaderConfig,omitempty" xml:"HeaderConfig,omitempty" type:"Struct"`
-	// The match conditions for hostnames.
+	// The hostname condition configuration.
 	HostConfig *UpdateRulesAttributeRequestRulesRuleConditionsHostConfig `json:"HostConfig,omitempty" xml:"HostConfig,omitempty" type:"Struct"`
-	// The configuration of the HTTP request method.
+	// The HTTP request method condition configuration.
 	MethodConfig *UpdateRulesAttributeRequestRulesRuleConditionsMethodConfig `json:"MethodConfig,omitempty" xml:"MethodConfig,omitempty" type:"Struct"`
-	// The match conditions for query strings.
+	// The query character string condition configuration.
 	PathConfig *UpdateRulesAttributeRequestRulesRuleConditionsPathConfig `json:"PathConfig,omitempty" xml:"PathConfig,omitempty" type:"Struct"`
-	// The match conditions for query strings.
+	// The query character string condition configuration.
 	QueryStringConfig *UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfig `json:"QueryStringConfig,omitempty" xml:"QueryStringConfig,omitempty" type:"Struct"`
-	// The HTTP response headers.
+	// The response HTTP header.
 	ResponseHeaderConfig *UpdateRulesAttributeRequestRulesRuleConditionsResponseHeaderConfig `json:"ResponseHeaderConfig,omitempty" xml:"ResponseHeaderConfig,omitempty" type:"Struct"`
-	// The match conditions for response status codes.
+	// The response status code condition.
 	ResponseStatusCodeConfig *UpdateRulesAttributeRequestRulesRuleConditionsResponseStatusCodeConfig `json:"ResponseStatusCodeConfig,omitempty" xml:"ResponseStatusCodeConfig,omitempty" type:"Struct"`
-	// Traffic matching based on source IP addresses.
+	// The configuration for matching service traffic based on source IP addresses.
 	SourceIpConfig *UpdateRulesAttributeRequestRulesRuleConditionsSourceIpConfig `json:"SourceIpConfig,omitempty" xml:"SourceIpConfig,omitempty" type:"Struct"`
-	// The condition type of the forwarding rule.
+	// The condition type.
 	//
 	// example:
 	//
-	// ForwardGroup
+	// Header
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
@@ -1278,7 +1278,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditions) Validate() error {
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsCookieConfig struct {
-	// The key-value pairs of cookies.
+	// The list of cookie key-value pairs.
 	Values []*UpdateRulesAttributeRequestRulesRuleConditionsCookieConfigValues `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1313,17 +1313,17 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsCookieConfig) Validate() 
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsCookieConfigValues struct {
-	// The cookie key.
+	// The cookie condition key.
 	//
 	// example:
 	//
-	// test
+	// key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The cookie value.
+	// The cookie condition value.
 	//
 	// example:
 	//
-	// test
+	// value
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -1358,13 +1358,13 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsCookieConfigValues) Valid
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsHeaderConfig struct {
-	// The key of the header.
+	// The HTTP header key.
 	//
 	// example:
 	//
-	// Port
+	// key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The values of the HTTP header.
+	// The list of HTTP header values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1399,7 +1399,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsHeaderConfig) Validate() 
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsHostConfig struct {
-	// The hostnames.
+	// The list of hostnames.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1425,7 +1425,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsHostConfig) Validate() er
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsMethodConfig struct {
-	// The HTTP request methods.
+	// The list of HTTP request methods.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1451,7 +1451,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsMethodConfig) Validate() 
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsPathConfig struct {
-	// The paths to which requests are forwarded.
+	// The list of path conditions.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1477,7 +1477,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsPathConfig) Validate() er
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfig struct {
-	// The key-value pairs of query strings.
+	// The list of query string condition key-value pairs.
 	Values []*UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfigValues `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1512,17 +1512,17 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfig) Valida
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfigValues struct {
-	// The key of the query string.
+	// The query string condition key.
 	//
 	// example:
 	//
-	// test
+	// account
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the query string.
+	// The query string condition value.
 	//
 	// example:
 	//
-	// test
+	// on
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -1557,13 +1557,13 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsQueryStringConfigValues) 
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsResponseHeaderConfig struct {
-	// The key of the response header.
+	// The response HTTP header key.
 	//
 	// example:
 	//
 	// test
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The values of the response header.
+	// The response HTTP header values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1598,7 +1598,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsResponseHeaderConfig) Val
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsResponseStatusCodeConfig struct {
-	// The match conditions.
+	// The response status code condition.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -1624,7 +1624,7 @@ func (s *UpdateRulesAttributeRequestRulesRuleConditionsResponseStatusCodeConfig)
 }
 
 type UpdateRulesAttributeRequestRulesRuleConditionsSourceIpConfig struct {
-	// You can add one or more IP addresses, including CIDR blocks.
+	// Adds one or more IP addresses or CIDR blocks.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

@@ -16,17 +16,17 @@ type iCreateSecurityPolicyResponseBody interface {
 }
 
 type CreateSecurityPolicyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+	// 593B0448-D13E-4C56-AC0D-FDF0******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The security policy ID.
+	// The ID of the security policy.
 	//
 	// example:
 	//
-	// scp-bp1bpn0kn9****
+	// sp-9cdjz6o8ha70******
 	SecurityPolicyId *string `json:"SecurityPolicyId,omitempty" xml:"SecurityPolicyId,omitempty"`
 }
 

@@ -26,7 +26,7 @@ type UpdateAScriptsResponseBody struct {
 	//
 	// example:
 	//
-	// ACA19FE1-C09E-53C7-8FDA-560F49D71891
+	// ACA19FE1-C09E-53C7-8FDA-560******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

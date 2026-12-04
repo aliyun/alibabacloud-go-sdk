@@ -9,21 +9,21 @@ import (
 
 // Summary:
 //
-// Adds IP entries to an access control list (ACL).
+// Adds IP entries to an access control policy group.
 //
 // Description:
 //
-//	  Each ACL can contain IP addresses or CIDR blocks. Take note of the following limits on ACLs:
+// - Each policy group can contain multiple IP address entries or CIDR block entries. The entry limits for an access control policy group are as follows:
 //
-//	    	- The maximum number of IP entries that can be added to an ACL with each Alibaba Cloud account at a time: 20
+//   - Maximum number of IP address entries that can be added per account per call: 20.
 //
-//	    	- The maximum number of IP entries that each ACL can contain: 1,000
+//   - Maximum number of entries that each access control policy group can contain: 500.
 //
-//		- **AddEntriesToAcl*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAclEntries](https://help.aliyun.com/document_detail/213616.html) operation to query the status of the task.
+// - The **AddEntriesToAcl*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the IP entries are not immediately added to the access control policy group. The addition task is still running in the background. You can call [ListAclEntries](https://help.aliyun.com/document_detail/213616.html) to query the addition status of the IP entries:
 //
-//	    	- If the ACL is in the **Adding*	- state, the IP entries are being added.
+//   - If the access control policy group is in the **Adding*	- state, the IP entries are being added.
 //
-//	    	- If the ACL is in the **Available*	- state, the IP entries are added.
+//   - If the access control policy group is in the **Available*	- state, the IP entries are added.
 //
 // @param request - AddEntriesToAclRequest
 //
@@ -83,19 +83,19 @@ func (client *Client) AddEntriesToAclWithContext(ctx context.Context, request *A
 //
 // Description:
 //
-// *AddServersToServerGroup*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
+// The **AddServersToServerGroup*	- operation is asynchronous. After you send the request, the system returns a request ID, but the backend servers are not immediately added. The addition task is still running in the background.
 //
-// 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
+// 1. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of the server group:
 //
-//   - If a server group is in the **Configuring*	- state, it indicates that the server group is being modified.
+// - If the server group is in the **Configuring*	- state, the server group is being reconfigured.
 //
-//   - If a server group is in the **Available*	- state, it indicates that the server group is running.
+// - If the server group is in the **Available*	- state, the server group is running.
 //
-// 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
+// 2. You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of the backend servers:
 //
-//   - If a backend server is in the **Adding*	- state, it indicates that the backend server is being added to a server group.
+// - If a backend server is in the **Adding*	- state, the backend server is being added to the server group.
 //
-//   - If a backend server is in the **Available*	- state, it indicates that the server is running.
+// - If a backend server is in the **Available*	- state, the backend server is running.
 //
 // @param request - AddServersToServerGroupRequest
 //
@@ -156,7 +156,7 @@ func (client *Client) AddServersToServerGroupWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Applies a health check template to a server group.
+// Applies a health check configuration template to a backend server group to update the health check configuration of the backend server group to the template values.
 //
 // @param request - ApplyHealthCheckTemplateToServerGroupRequest
 //
@@ -212,15 +212,15 @@ func (client *Client) ApplyHealthCheckTemplateToServerGroupWithContext(ctx conte
 
 // Summary:
 //
-// Associates access control lists (ACLs) with a listener.
+// Associates access control lists with a listener.
 //
 // Description:
 //
-// *DeleteDhcpOptionsSet*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAclRelations](https://help.aliyun.com/document_detail/213618.html) operation to query the status of the task.
+// The **AssociateAclsWithListener*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the ACLs are not yet associated with the listener. The association task is still running in the background. You can call [ListAclRelations](https://help.aliyun.com/document_detail/213618.html) to query the association status of the ACLs:
 //
-//   - If an ACL is in the **Associating*	- state, the ACL is being associated with a listener.
+// - If the ACL is in the **Associating*	- state, the ACL is being associated with the listener.
 //
-//   - If an ACL is in the **Associated*	- state, the ACL is associated with a listener.
+// - If the ACL is in the **Associated*	- state, the ACL is associated with the listener.
 //
 // @param request - AssociateAclsWithListenerRequest
 //
@@ -284,7 +284,7 @@ func (client *Client) AssociateAclsWithListenerWithContext(ctx context.Context, 
 //
 // Description:
 //
-// *AssociateAdditionalCertificatesWithListener*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task:
+// The **AssociateAdditionalCertificatesWithListener*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the additional certificates are not immediately associated. The association task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the association status of the additional certificates:
 //
 //   - If the HTTPS or QUIC listener is in the **Associating*	- state, the additional certificates are being associated.
 //
@@ -344,15 +344,15 @@ func (client *Client) AssociateAdditionalCertificatesWithListenerWithContext(ctx
 
 // Summary:
 //
-// Associates an Internet Shared Bandwidth instance with an Application Load Balancer (ALB) instance.
+// Attaches an Internet Shared Bandwidth instance to an Application Load Balancer instance.
 //
 // Description:
 //
-// *AttachCommonBandwidthPackageToLoadBalancer*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
+// The **AttachCommonBandwidthPackageToLoadBalancer*	- operation is asynchronous. After you send the request, the system returns a request ID, but the Internet Shared Bandwidth instance is not yet associated with the load balancing instance. The association task is still running in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/2254835.html) operation to query the association status of the Internet Shared Bandwidth instance:
 //
-//   - If the ALB instance is in the **Configuring*	- state, the EIP bandwidth plan is being associated with the ALB instance.
+// - When the load balancing instance is in the **Configuring*	- state, the Internet Shared Bandwidth instance is being associated.
 //
-//   - If the ALB instance is in the **Active*	- state, the EIP bandwidth plan is associated with the ALB instance.
+// - When the load balancing instance is in the **Active*	- state, the Internet Shared Bandwidth instance is associated.
 //
 // @param request - AttachCommonBandwidthPackageToLoadBalancerRequest
 //
@@ -412,11 +412,11 @@ func (client *Client) AttachCommonBandwidthPackageToLoadBalancerWithContext(ctx 
 
 // Summary:
 //
-// Adds the elastic IP address (EIP) and virtual IP address (VIP) of a zone to a DNS record.
+// Adds the elastic IP address (EIP) or virtual IP address (VIP) of a zone back to Domain Name System (DNS) resolution.
 //
 // Description:
 //
-// This operation is supported only by Application Load Balancer (ALB) instances that use static IP addresses. Before you call this operation, you must call the StartShiftLoadBalancerZones operation to remove the zone from the ALB instance.
+// This operation is supported only for Application Load Balancer (ALB) instances in static IP mode. Before you call this operation, you must have removed a zone from the ALB instance by calling the StartShiftLoadBalancerZones operation or by using the console.
 //
 // @param request - CancelShiftLoadBalancerZonesRequest
 //
@@ -472,21 +472,21 @@ func (client *Client) CancelShiftLoadBalancerZonesWithContext(ctx context.Contex
 
 // Summary:
 //
-// Creates AScript rules.
+// Creates a programmable script.
 //
 // Description:
 //
-// ### [](#)Prerequisites
+// ### Before you begin
 //
-//   - A standard or WAF-enabled Application Load Balancer (ALB) instance is created. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
+// - Create a Standard Edition or WAF-enhanced ALB instance. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
 //
-// ### [](#)Usage notes
+// ### Usage notes
 //
-// **CreateAScripts*	- an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of a script.
+// **CreateAScripts*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the programmable script is not yet created. The creation task continues in the background. Call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the creation status of the programmable script:
 //
-//   - If the script is in the **Creating*	- state, the script is being created.
+//   - If the programmable script is in the **Creating*	- state, the script is being created.
 //
-//   - If the script is in the **Available**, the script is created.
+//   - If the programmable script is in the **Available*	- state, the script is created successfully.
 //
 // @param request - CreateAScriptsRequest
 //
@@ -542,17 +542,15 @@ func (client *Client) CreateAScriptsWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Creates an access control list (ACL) in a region.
+// Creates an access control list (ACL) in a specified region.
 //
 // Description:
 //
-// ## Usage notes
+// The **CreateAcl*	- operation is asynchronous. After you invoke this operation, the system returns an instance ID, but the access control policy group is not immediately created because the creation node is still running in the background. You can invoke [ListAcls](https://help.aliyun.com/document_detail/213617.html) to query the creation status of the access control policy group:
 //
-// The **CreateAcl*	- operation is asynchronous. After you send a request, the system returns a request ID. However, the operation is still being performed in the system background. You can call the [ListAcls](https://help.aliyun.com/document_detail/213617.html) operation to query the status of an ACL:
+// - If the access control policy group is in the **Creating*	- state, the access control policy group is being created.
 //
-//   - If an ACL is in the **Creating*	- state, the ACL is being created.
-//
-//   - If an ACL is in the **Available*	- state, the ACL is created.
+// - If the access control policy group is in the **Available*	- state, the access control policy group is created.
 //
 // @param request - CreateAclRequest
 //
@@ -612,7 +610,7 @@ func (client *Client) CreateAclWithContext(ctx context.Context, request *CreateA
 
 // Summary:
 //
-// Creates a health check template in a region.
+// Creates a health check template in a specified region.
 //
 // @param request - CreateHealthCheckTemplateRequest
 //
@@ -720,13 +718,11 @@ func (client *Client) CreateHealthCheckTemplateWithContext(ctx context.Context, 
 //
 // Description:
 //
-// ## Usage notes
+// The **CreateListener*	- operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the creation status of the HTTP, HTTPS, or QUIC listener:
 //
-// **CreateListener*	- is an asynchronous operation. After you call this operation, the system returns a request ID. However, the operation is still being performed in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/214353.html) operation to query the status of the HTTP, HTTPS, or QUIC listener.
+// - If the HTTP, HTTPS, or QUIC listener is in the **Provisioning*	- state, the listener is being created.
 //
-//   - If the HTTP, HTTPS, or QUIC listener is in the **Provisioning*	- state, it indicates that the listener is being created.
-//
-//   - If the HTTP, HTTPS, or QUIC listener is in the **Running*	- state, it indicates that the listener has been created successfully.
+// - If the HTTP, HTTPS, or QUIC listener is in the **Running*	- state, the listener is created.
 //
 // @param request - CreateListenerRequest
 //
@@ -838,15 +834,15 @@ func (client *Client) CreateListenerWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Creates an Application Load Balancer (ALB) instance in a region.
+// Creates an Application Load Balancing (ALB) instance in a specified region.
 //
 // Description:
 //
-// *CreateLoadBalancer*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of an ALB instance.
+// The **CreateLoadBalancer*	- operation is asynchronous. The system returns an instance ID, but the Application Load Balancing (ALB) instance is not yet created and the creation task is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the creation status of the Application Load Balancing (ALB) instance:
 //
-//   - If an ALB instance is in the **Provisioning*	- state, it indicates that the ALB instance is being created.
+// - When the Application Load Balancing (ALB) instance is in the **Provisioning*	- state, the instance is being created.
 //
-//   - If an ALB instance is in the **Active*	- state, it indicates that the ALB instance is created.
+// - When the Application Load Balancing (ALB) instance is in the **Active*	- state, the instance is created.
 //
 // @param request - CreateLoadBalancerRequest
 //
@@ -946,27 +942,27 @@ func (client *Client) CreateLoadBalancerWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Creates a forwarding rule for a listener.
+// Creates a forwarding rule under a specified listener.
 //
 // Description:
 //
-// Take note of the following limits:
+// When you call this operation to create a forwarding rule, note the following items:
 //
-//   - When you configure the **Redirect*	- action, you can use the default value only for the **HttpCode*	- parameter. Do not use the default values for the other parameters.
+// - When you configure the **Redirect*	- action, you cannot set all parameters except the **HttpCode*	- parameter to their default values.
 //
-//   - If you specify the **Rewrite*	- action together with other actions in a forwarding rule, make sure that the **ForwardGroup*	- action is specified.
+// - When you configure multiple actions for the same forwarding rule, you must set the action type of the **Rewrite*	- action to **ForwardGroup**.
 //
-//   - **CreateRule*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of a forwarding rule.
+// - The **CreateRule*	- operation is asynchronous. After you send the request, the system returns an instance ID, but the forwarding rule is not yet created and the creation node in the background is still in progress. You can invoke the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the creation status of the forwarding rule:
 //
-//   - If a forwarding rule is in the **Provisioning*	- state, the forwarding rule is being created.
+//   - If the forwarding rule is in the **Provisioning*	- state, the forwarding rule is being created.
 //
-//   - If a forwarding rule is in the **Available*	- state, the forwarding rule is created.
+//   - If the forwarding rule is in the **Available*	- state, the forwarding rule is created.
 //
-//   - You can set **RuleConditions*	- and **RuleActions*	- to add conditions and actions to a forwarding rule. The limits on conditions and actions are:
+// - The maximum number of conditions (**RuleConditions**) and actions (**RuleActions**) that you can add to a forwarding rule varies based on the edition:
 //
-//   - Limits on conditions: 5 for a basic Application Load Balancer (ALB) instance, 10 for a standard ALB instance, and 10 for a WAF-enabled ALB instance.
+//   - Number of conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
 //
-//   - Limits on actions: 3 for a basic ALB instance, 5 for a standard ALB instance, and 5 for a WAF-enabled ALB instance.
+//   - Number of actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
 //
 // @param request - CreateRuleRequest
 //
@@ -1042,27 +1038,27 @@ func (client *Client) CreateRuleWithContext(ctx context.Context, request *Create
 
 // Summary:
 //
-// Creates multiple forwarding rules at a time.
+// Creates multiple forwarding rules.
 //
 // Description:
 //
-// When you call this operation, take note of the following limits:
+// When you invoke this operation to create forwarding rules, take note of the following items:
 //
-//   - When you configure the **Redirect*	- action, do not use the default values for parameters other than **HttpCode**.
+// - When you configure the **Redirect*	- action, you cannot set all parameters except **HttpCode*	- to their default values.
 //
-//   - If you specify multiple actions in a forward rule, you must specify the **ForwardGroup*	- parameter along with the **Rewrite*	- parameter.
+// - If you configure multiple actions for the same forwarding rule, the action type of the **Rewrite*	- action must be set to **ForwardGroup**.
 //
-//   - **CreateRules*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of the forwarding rules.
+// - The **CreateRules*	- operation is asynchronous. After you send the request, the system returns an instance ID, but the forwarding rules are not yet created. The creation node is still running in the background. You can invoke the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the creation status of the forwarding rules:
 //
 //   - If the forwarding rules are in the **Provisioning*	- state, the forwarding rules are being created.
 //
 //   - If the forwarding rules are in the **Available*	- state, the forwarding rules are created.
 //
-//   - You can set **RuleConditions*	- and **RuleActions*	- to add conditions and actions to a forwarding rule. Take note of the following limits on the number of conditions and the number of actions in each forwarding rule:
+// - A forwarding rule supports the following maximum numbers of conditions (**RuleConditions**) and actions (**RuleActions**):
 //
-//   - Conditions: 5 for each basic ALB instance, 10 for each standard ALB instance, and 10 for each WAF-enabled ALB instance.
+//   - Number of conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
 //
-//   - Actions: 3 for each basic ALB instance, 5 for each standard ALB instance, and 5 for each WAF-enabled ALB instance.
+//   - Number of actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
 //
 // @param request - CreateRulesRequest
 //
@@ -1123,7 +1119,7 @@ func (client *Client) CreateRulesWithContext(ctx context.Context, request *Creat
 
 // Summary:
 //
-// Creates a custom security policy in a region.
+// Creates a custom security policy in a specified region.
 //
 // @param request - CreateSecurityPolicyRequest
 //
@@ -1191,15 +1187,15 @@ func (client *Client) CreateSecurityPolicyWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Creates a server group in a region.
+// Creates a server group in a specified region.
 //
 // Description:
 //
-// *CreateServerGroup*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group.
+// The **CreateServerGroup*	- API operation is asynchronous. After you call this operation, the system returns a request ID, but the server group is not yet created and the creation task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the creation status of the server group:
 //
-//   - If a server group is in the **Creating*	- state, it indicates that the server group is being created.
+// - If the server group is in the **Creating*	- state, the server group is being created.
 //
-//   - If a server group is in the **Available*	- state, it indicates that the server group is created.
+// - If the server group is in the **Available*	- state, the server group is created.
 //
 // @param request - CreateServerGroupRequest
 //
@@ -1315,15 +1311,15 @@ func (client *Client) CreateServerGroupWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Deletes AScript rules.
+// Deletes programmable scripts.
 //
 // Description:
 //
-// *DeleteAScripts*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of the task:
+// *DeleteAScripts*	- is an asynchronous operation. After you call this operation, the system returns a request ID, but the programmable scripts are not immediately deleted. The deletion task continues to run in the background. You can call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the deletion status of the programmable scripts:
 //
-//   - If an AScript rule is in the **Deleting*	- state, the AScript rule is being deleted.
+// - If a programmable script is in the **Deleting*	- state, the script is being deleted.
 //
-//   - If an AScript rule cannot be found, the AScript rule is deleted.
+// - If the programmable script cannot be queried, the script is deleted.
 //
 // @param request - DeleteAScriptsRequest
 //
@@ -1375,15 +1371,15 @@ func (client *Client) DeleteAScriptsWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes an access control list (ACL).
+// Deletes a specified access control list.
 //
 // Description:
 //
-// *DeleteAcl*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAcls](https://help.aliyun.com/document_detail/213617.html) operation to query the status of the task.
+// The **DeleteAcl*	- API operation is asynchronous. The system returns a request ID, but the access control list (ACL) is not yet deleted and the deletion task is still running in the background. You can call [ListAcls](https://help.aliyun.com/document_detail/213617.html) to query the deletion status of the ACL:
 //
-//   - If the ACL is in the **Deleting*	- state, the ACL is being deleted.
+// - If the ACL is in the **Deleting*	- state, it indicates that the ACL is being deleted.
 //
-//   - If the ACL cannot be found, the ACL is deleted.
+// - If the status of the ACL cannot be queried, it indicates that the ACL is deleted.
 //
 // @param request - DeleteAclRequest
 //
@@ -1435,7 +1431,7 @@ func (client *Client) DeleteAclWithContext(ctx context.Context, request *DeleteA
 
 // Summary:
 //
-// Deletes health check templates.
+// Deletes the specified health check templates in batches.
 //
 // @param request - DeleteHealthCheckTemplatesRequest
 //
@@ -1487,15 +1483,15 @@ func (client *Client) DeleteHealthCheckTemplatesWithContext(ctx context.Context,
 
 // Summary:
 //
-// Deletes a listener.
+// Deletes a specified listener.
 //
 // Description:
 //
-// *DeleteListener*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task.
+// The **DeleteListener*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the listener is not immediately deleted. The deletion task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the deletion status of the listener:
 //
-//   - If the listener is in the **Deleting*	- state, the listener is being deleted.
+// - If the listener is in the **Deleting*	- state, the listener is being deleted.
 //
-//   - If the listener cannot be found, the listener is deleted.
+// - If the listener cannot be queried, the listener is deleted.
 //
 // @param request - DeleteListenerRequest
 //
@@ -1547,15 +1543,15 @@ func (client *Client) DeleteListenerWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes an Application Load Balancer (ALB) instance.
+// Deletes a specified load balancing instance.
 //
 // Description:
 //
-// *DeleteLoadBalancer*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
+// The **DeleteLoadBalancer*	- API operation is asynchronous. After you invoke this operation, the system returns a request ID, but the application load balancing instance is not immediately deleted. The deletion node is still running in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the deletion status of the application load balancing instance:
 //
-//   - If an ALB instance is in the **Deleting*	- state, the ALB instance is being deleted.
+// - When the application load balancing instance is in the **Deleting*	- state, the instance is being deleted.
 //
-//   - If an ALB instance cannot be found, the ALB instance is deleted.
+// - When the specified application load balancing instance cannot be queried, the instance is deleted.
 //
 // @param request - DeleteLoadBalancerRequest
 //
@@ -1671,15 +1667,15 @@ func (client *Client) DeleteRuleWithContext(ctx context.Context, request *Delete
 
 // Summary:
 //
-// Deletes one or more forwarding rules from a listener at a time.
+// Deletes multiple forwarding rules under the same listener.
 //
 // Description:
 //
-// *DeleteRules*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of forwarding rules.
+// The **DeleteRules*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the forwarding rules are not immediately deleted. The deletion task is still running in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the deletion status of the forwarding rules:
 //
-//   - If the forwarding rules are in the **Deleting*	- state, the forwarding rules are being deleted.
+// - If the forwarding rules are in the **Deleting*	- state, the forwarding rules are being deleted.
 //
-//   - If the forwarding rules cannot be found, the forwarding rules are deleted.
+// - If the status of the forwarding rules cannot be queried, the forwarding rules are deleted.
 //
 // @param request - DeleteRulesRequest
 //
@@ -1843,7 +1839,7 @@ func (client *Client) DeleteServerGroupWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 查询资源预留
+// Queries the details of a Load Balancer Capacity Unit (LCU) reservation.
 //
 // @param request - DescribeCapacityReservationRequest
 //
@@ -1981,9 +1977,9 @@ func (client *Client) DescribeZonesWithContext(ctx context.Context, request *Des
 //
 // *DetachCommonBandwidthPackageFromLoadBalancer*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214359.html) operation to query the status of the task.
 //
-//   - If an ALB instance is in the **Configuring*	- state, the EIP bandwidth plan is being disassociated from the ALB instance.
+// - If an ALB instance is in the **Configuring*	- state, the EIP bandwidth plan is being disassociated from the ALB instance.
 //
-//   - If an ALB instance is in the **Active*	- state, the EIP bandwidth plan is disassociated from the ALB instance.
+// - If an ALB instance is in the **Active*	- state, the EIP bandwidth plan is disassociated from the ALB instance.
 //
 // @param request - DetachCommonBandwidthPackageFromLoadBalancerRequest
 //
@@ -2043,7 +2039,7 @@ func (client *Client) DetachCommonBandwidthPackageFromLoadBalancerWithContext(ct
 
 // Summary:
 //
-// Disables deletion protection for an Application Load Balancer (ALB) instance.
+// Shuts down deletion protection for a specified load balancing instance.
 //
 // @param request - DisableDeletionProtectionRequest
 //
@@ -2095,7 +2091,7 @@ func (client *Client) DisableDeletionProtectionWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Disables the access log feature for a Application Load Balancer (ALB) instance.
+// Performs a shutdown of access logging for a specified load balancing instance.
 //
 // @param request - DisableLoadBalancerAccessLogRequest
 //
@@ -2157,15 +2153,15 @@ func (client *Client) DisableLoadBalancerAccessLogWithContext(ctx context.Contex
 //
 // > If you set **AddressIpVersion*	- to **DualStack**:
 //
-//   - If you set **AddressType*	- to **Internet**, the ALB instance uses a public IPv4 IP address and a private IPv6 address.
+// - If you set **AddressType*	- to **Internet**, the ALB instance uses a public IPv4 IP address and a private IPv6 address.
 //
-//   - If you set **AddressType*	- to **Intranet**, the ALB instance uses a private IPv4 IP address and a private IPv6 address.
+// - If you set **AddressType*	- to **Intranet**, the ALB instance uses a private IPv4 IP address and a private IPv6 address.
 //
 // ### Description
 //
-//   - After the DisableLoadBalancerIpv6Internet operation is called, the value of **Ipv6AddressType*	- is changed to **Intranet*	- and the type of the IPv6 address of the ALB instance is changed from public to private. If you upgrade the instance or the instance scales elastic network interfaces (ENIs) along with workloads, private IPv6 addresses are automatically enabled for the instance and the new ENIs. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the value of **Ipv6AddressType**.
+// - After the DisableLoadBalancerIpv6Internet operation is called, the value of **Ipv6AddressType*	- is changed to **Intranet*	- and the type of the IPv6 address of the ALB instance is changed from public to private. If you upgrade the instance or the instance scales elastic network interfaces (ENIs) along with workloads, private IPv6 addresses are automatically enabled for the instance and the new ENIs. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the value of **Ipv6AddressType**.
 //
-//   - **DisableLoadBalancerIpv6Internet*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
+// - **DisableLoadBalancerIpv6Internet*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
 //
 //   - If the ALB instance is in the **Configuring*	- state, the network type of the IPv6 address that is used by the ALB instance is being changed.
 //
@@ -2285,11 +2281,15 @@ func (client *Client) DissociateAclsFromListenerWithContext(ctx context.Context,
 
 // Summary:
 //
-// Disassociates additional certificates from a listener.
+// Dissociates one or more additional certificates from a listener.
 //
 // Description:
 //
-// *DissociateAdditionalCertificatesFromListener*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListListenerCertificates](https://help.aliyun.com/document_detail/214354.html) operation to query the status of the task. - If an additional certificate is in the **Dissociating*	- state, the additional certificate is being disassociated. - If an additional certificate is in the **Dissociated*	- state, the additional certificate is disassociated.
+// *DissociateAdditionalCertificatesFromListener*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [](t2324486.xdita#)to query the status of the dissociation task:
+//
+// - If an additional certificate is in the **Dissociating*	- state, the dissociation is in progress.
+//
+// - If an additional certificate is in the **Dissociated*	- state, the dissociation is complete.
 //
 // @param request - DissociateAdditionalCertificatesFromListenerRequest
 //
@@ -2345,7 +2345,7 @@ func (client *Client) DissociateAdditionalCertificatesFromListenerWithContext(ct
 
 // Summary:
 //
-// Enables deletion protection for a resource.
+// Enables deletion protection for a specified resource.
 //
 // @param request - EnableDeletionProtectionRequest
 //
@@ -2575,7 +2575,7 @@ func (client *Client) GetHealthCheckTemplateAttributeWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries the details about a listener.
+// Queries the details of a listener.
 //
 // @param request - GetListenerAttributeRequest
 //
@@ -3011,7 +3011,7 @@ func (client *Client) ListAsynJobsWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries health check templates in a region.
+// Queries the health check templates in a specified region.
 //
 // @param request - ListHealthCheckTemplatesRequest
 //
@@ -3135,7 +3135,7 @@ func (client *Client) ListListenerCertificatesWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the listeners in a region.
+// Queries the listeners in a specified region.
 //
 // @param request - ListListenersRequest
 //
@@ -3199,7 +3199,7 @@ func (client *Client) ListListenersWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries the configurations of instances.
+// Queries instance configurations.
 //
 // @param request - ListLoadBalancersRequest
 //
@@ -3299,7 +3299,7 @@ func (client *Client) ListLoadBalancersWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the forwarding rules in a region.
+// Queries forwarding rules in a specified region.
 //
 // @param request - ListRulesRequest
 //
@@ -3475,7 +3475,7 @@ func (client *Client) ListSecurityPolicyRelationsWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries servers in a server group.
+// Queries the servers in a server group.
 //
 // @param request - ListServerGroupServersRequest
 //
@@ -3667,7 +3667,7 @@ func (client *Client) ListTagKeysWithContext(ctx context.Context, request *ListT
 
 // Summary:
 //
-// Queries the tags of resources.
+// Queries the tags of specified resources.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -3863,11 +3863,11 @@ func (client *Client) LoadBalancerJoinSecurityGroupWithContext(ctx context.Conte
 //
 // Description:
 //
-//	LoadBalancerLeaveSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAsynJobs](https://help.aliyun.com/document_detail/2254893.html) operation to query the status of the task.
+// - LoadBalancerLeaveSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAsynJobs](https://help.aliyun.com/document_detail/2254893.html) operation to query the status of the task.
 //
-//	  	- If the task is in the Succeeded state, the ALB instance is removed from the security group.
+//   - If the task is in the Succeeded state, the ALB instance is removed from the security group.
 //
-//	  	- If the task is in the Processing state, the ALB instance is being removed from the security group. In this case, you can query the task but cannot perform other operations.
+//   - If the task is in the Processing state, the ALB instance is being removed from the security group. In this case, you can query the task but cannot perform other operations.
 //
 // @param request - LoadBalancerLeaveSecurityGroupRequest
 //
@@ -3923,7 +3923,17 @@ func (client *Client) LoadBalancerLeaveSecurityGroupWithContext(ctx context.Cont
 
 // Summary:
 //
-// 修改资源预留
+// Creates or modifies a capacity reservation.
+//
+// Description:
+//
+// *ModifyCapacityReservation*	- is an asynchronous operation. The system returns a request ID, but the capacity reservation is not yet complete and the reservation task continues to run in the background. You can call DescribeCapacityReservation to query the status of the capacity reservation:
+//
+//   - **Pending**: The capacity reservation is in progress.
+//
+//   - **Provisioned**: The capacity reservation is complete.
+//
+//   - **Rebalancing**: The capacity reservation is being redistributed across zones.
 //
 // @param request - ModifyCapacityReservationRequest
 //
@@ -4105,13 +4115,13 @@ func (client *Client) RemoveEntriesFromAclWithContext(ctx context.Context, reque
 //
 // *RemoveServersFromServerGroup*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
 //
-// 1.  You can call [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) to query the status of a server group.
+// 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/2254862.html) to query the status of a server group.
 //
 //   - If the server group is in the **Configuring*	- state, the server group is being modified.
 //
 //   - If the server group is in the **Available*	- state, the server group is running.
 //
-// 2.  You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/2254863.html) to query the status of a backend server.
+// 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/2254863.html) to query the status of a backend server.
 //
 //   - If the backend server is in the **Removing*	- state, the backend server is being removed from the server group.
 //
@@ -4171,23 +4181,23 @@ func (client *Client) RemoveServersFromServerGroupWithContext(ctx context.Contex
 
 // Summary:
 //
-// Replaces backend servers in a server group.
+// Replaces backend servers in a backend server group.
 //
 // Description:
 //
-// *ReplaceServersInServerGroup*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
+// The **ReplaceServersInServerGroup*	- operation is asynchronous. After a request ID is returned, the backend server replacement task is still being processed in the background.
 //
-// 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
+// 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group:
 //
-//   - If a server group is in the **Configuring*	- state, it indicates that the server group is being modified.
+//   - If the server group is in the **Configuring*	- state, the server group is being modified.
 //
-//   - If a server group is in the **Available*	- state, it indicates that the server group is running.
+//   - If the server group is in the **Available*	- state, the server group is running.
 //
-// 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
+// 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) to query the status of a backend server:
 //
-//   - If a backend server is in the **Replacing*	- state, it indicates that the server is being removed from the server group and a new server is added to the server group.
+//   - If the backend server is in the **Replacing*	- state, the server group is removing the server and adding a new server.
 //
-//   - If a backend server is in the \\*\\*Available\\*\\	- state, it indicates that the server is running.
+//   - If the backend server is in the **Available*	- state, the backend server is running.
 //
 // @param request - ReplaceServersInServerGroupRequest
 //
@@ -4252,15 +4262,15 @@ func (client *Client) ReplaceServersInServerGroupWithContext(ctx context.Context
 
 // Summary:
 //
-// Enables a listener.
+// Starts the specified listener.
 //
 // Description:
 //
-// *StartListener*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task.
+// The **StartListener*	- API operation is asynchronous. The system returns a request ID, but the listener has not been started and the start task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the start status of the listener:
 //
-//   - If a listener is in the **Configuring*	- state, the listener is being enabled.
+// - If the listener is in the **Configuring*	- state, the listener is being started.
 //
-//   - If a listener is in the **Running*	- state, the listener is enabled.
+// - If the listener is in the **Running*	- state, the listener is started.
 //
 // @param request - StartListenerRequest
 //
@@ -4312,11 +4322,13 @@ func (client *Client) StartListenerWithContext(ctx context.Context, request *Sta
 
 // Summary:
 //
-// Removes an elastic IP address (EIP) or a virtual IP address (VIP) of a zone from a DNS record.
+// Removes the EIP or VIP of a zone from DNS resolution.
 //
 // Description:
 //
-// This operation is supported by Application Load Balancer (ALB) instances that use static IP addresses. The zone cannot be removed if the ALB instance has only one available zone.
+// Only ALB instances in fixed IP mode are supported.
+//
+// You cannot remove a zone from an ALB instance if the instance has only one zone in the Active state.
 //
 // @param request - StartShiftLoadBalancerZonesRequest
 //
@@ -4372,15 +4384,15 @@ func (client *Client) StartShiftLoadBalancerZonesWithContext(ctx context.Context
 
 // Summary:
 //
-// Disables a listener.
+// Stops a specified listener.
 //
 // Description:
 //
-// *StopListener*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task:
+// The **StopListener*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the listener is not immediately stopped. The stop task is still running in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the stop status of the listener:
 //
-//   - If a listener is in the **Configuring*	- state, the listener is being disabled.
+// - If the listener is in the **Configuring*	- state, the listener is being stopped.
 //
-//   - If a listener is in the **Stopped*	- state, the listener is disabled.
+// - If the listener is in the **Stopped*	- state, the listener is stopped.
 //
 // @param request - StopListenerRequest
 //
@@ -4432,7 +4444,7 @@ func (client *Client) StopListenerWithContext(ctx context.Context, request *Stop
 
 // Summary:
 //
-// Adds tags to resources.
+// Adds tags to a specified resource.
 //
 // @param request - TagResourcesRequest
 //
@@ -4484,7 +4496,7 @@ func (client *Client) TagResourcesWithContext(ctx context.Context, request *TagR
 
 // Summary:
 //
-// Removes tags from resources.
+// Deletes the tags configured on a resource.
 //
 // @param request - UnTagResourcesRequest
 //
@@ -4544,15 +4556,15 @@ func (client *Client) UnTagResourcesWithContext(ctx context.Context, request *Un
 
 // Summary:
 //
-// Updates AScript rules.
+// Updates programmable scripts.
 //
 // Description:
 //
-// *UpdateAScripts*	- is an an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListAScripts](https://help.aliyun.com/document_detail/472574.html) operation to query the status of an AScript rule.
+// *UpdateAScripts*	- is an asynchronous operation. After a request is sent, the system returns a request ID. However, the programmable script is not yet updated, and the update task is still running in the background. You can call [ListAScripts](https://help.aliyun.com/document_detail/472574.html) to query the update status of the programmable script:
 //
-//   - If the rule is in the **Configuring*	- state, the rule is being updated.
+//   - If the programmable script is in the **Configuring*	- state, the programmable script is being updated.
 //
-//   - If the rule is in the **Available*	- state, the rule is updated.
+//   - If the programmable script is in the **Available*	- state, the programmable script is updated.
 //
 // @param request - UpdateAScriptsRequest
 //
@@ -4604,7 +4616,7 @@ func (client *Client) UpdateAScriptsWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Updates the attributes of an access control list (ACL), such as the name.
+// Updates the attributes of an ACL, such as its name.
 //
 // @param request - UpdateAclAttributeRequest
 //
@@ -4660,7 +4672,73 @@ func (client *Client) UpdateAclAttributeWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Modifies the attributes, such as the name and protocol, of a health check template.
+// Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.
+//
+// Description:
+//
+// - Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the `Active` state and have a normal business status (`Normal`).
+//
+// - When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.
+//
+// - When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.
+//
+// - When the IP address version is actually changed, the system executes the change asynchronously and returns a `JobId`. Call the [ListAsynJobs](https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs) operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.
+//
+// @param request - UpdateAddressIpVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAddressIpVersionResponse
+func (client *Client) UpdateAddressIpVersionWithContext(ctx context.Context, request *UpdateAddressIpVersionRequest, runtime *dara.RuntimeOptions) (_result *UpdateAddressIpVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AddressIpVersion) {
+		query["AddressIpVersion"] = request.AddressIpVersion
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.LoadBalancerId) {
+		query["LoadBalancerId"] = request.LoadBalancerId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAddressIpVersion"),
+		Version:     dara.String("2020-06-16"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAddressIpVersionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// This operation updates the attributes of a health check template, such as its name and health check protocol.
 //
 // @param request - UpdateHealthCheckTemplateAttributeRequest
 //
@@ -4760,15 +4838,15 @@ func (client *Client) UpdateHealthCheckTemplateAttributeWithContext(ctx context.
 
 // Summary:
 //
-// Updates the attributes of a listener, such as the name and the default action.
+// Updates the configurations of a listener, such as the name and default actions.
 //
 // Description:
 //
-// *UpdateListenerAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the status of the task.
+// The **UpdateListenerAttribute*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the listener configurations are not immediately updated. The update task continues to run in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the update status of the listener configurations:
 //
-//   - If a listener is in the **Configuring*	- state, the configuration of the listener is being modified.
+// - If the listener is in the **Configuring*	- state, the listener configurations are being updated.
 //
-//   - If a listener is in the **Running*	- state, the configuration of the listener is modified.
+// - If the listener is in the **Running*	- state, the listener configurations are updated.
 //
 // @param request - UpdateListenerAttributeRequest
 //
@@ -4868,17 +4946,17 @@ func (client *Client) UpdateListenerAttributeWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Updates the log configuration of a listener, such as the access log configuration.
+// Updates the log-related attributes of a listener, such as access logs.
 //
 // Description:
 //
-// *UpdateListenerLogConfig*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) to query the status of the task:
+// The **UpdateListenerLogConfig*	- operation is asynchronous. The system returns a request ID, but the log configuration of the listener is not immediately updated. The update task is still running in the background. You can call the [GetListenerAttribute](https://help.aliyun.com/document_detail/2254865.html) operation to query the update status of the log configuration:
 //
-//   - If a listener is in the **Configuring*	- state, the log configuration of the listener is being modified.
+// - If the listener is in the **Configuring*	- state, the log configuration is being updated.
 //
-//   - If a listener is in the **Running*	- state, the log configuration of the listener is modified.
+// - If the listener is in the **Running*	- state, the log configuration is updated.
 //
-// > You can update the log configuration of a listener only after you enable the access log feature.
+// > You can update the log configuration of a listener only after you enable the access log feature for the instance.
 //
 // @param request - UpdateListenerLogConfigRequest
 //
@@ -4938,23 +5016,23 @@ func (client *Client) UpdateListenerLogConfigWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Modifies the network type of an Application Load Balancer (ALB) instance.
+// Changes the network type of an Application Load Balancer (ALB) instance.
 //
 // Description:
 //
-// ## Prerequisites
+// Before you begin:
 //
-//   - An ALB instance is created. For more information about how to create an ALB instance, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
+// - You have created an ALB instance. For more information, see [CreateLoadBalancer](https://help.aliyun.com/document_detail/214358.html).
 //
-//   - If you want to change the network type from internal-facing to Internet-facing, you must first create an elastic IP address (EIP). For more information, see [AllocateEipAddress](https://help.aliyun.com/document_detail/120192.html).
+// - To change the network type of an ALB instance from private network to public network using this operation, you must first create an elastic IP address (EIP). For more information, see [AllocateEipAddress](https://help.aliyun.com/document_detail/120192.html).
 //
-// ## Usage notes
+// Usage notes:
 //
-// **UpdateLoadBalancerAddressTypeConfig*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of the task.
+// **UpdateLoadBalancerAddressTypeConfig*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the network type of the ALB instance is not yet changed. The change node continues in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the network type change status of the ALB instance:
 //
-//   - If an ALB instance is in the **Configuring*	- state, the network type is being changed.
+// - If the ALB instance is in the **Configuring*	- state, the load balancing instance network type is being changed.
 //
-//   - If an ALB instance is in the **Active*	- state, the network type has been changed.
+// - If the ALB instance is in the **Active*	- state, the load balancing instance network type has been changed successfully.
 //
 // @param request - UpdateLoadBalancerAddressTypeConfigRequest
 //
@@ -5018,15 +5096,15 @@ func (client *Client) UpdateLoadBalancerAddressTypeConfigWithContext(ctx context
 
 // Summary:
 //
-// Modifies the attributes of an Application Load Balancer (ALB) instance, such as the name and the configuration read-only mode.
+// Updates the property of a load balancing instance, such as the name and modification protection settings.
 //
 // Description:
 //
-// *UpdateLoadBalancerAttribute*	- is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
+// The **UpdateLoadBalancerAttribute*	- operation is asynchronous. After you invoke this operation, the system returns a request ID, but the property of the application load balancing instance is not immediately updated. The update task is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the update status of the application load balancing instance property:
 //
-//   - If the ALB instance is in the **Configuring*	- state, the ALB instance is being modified.
+// - When the property of the application load balancing instance is in the **Configuring*	- state, it indicates that the property is being updated.
 //
-//   - If the ALB instance is in the **Active*	- state, the ALB instance is modified.
+// - When the property of the application load balancing instance is in the **Active*	- state, it indicates that the property is updated.
 //
 // @param request - UpdateLoadBalancerAttributeRequest
 //
@@ -5086,17 +5164,17 @@ func (client *Client) UpdateLoadBalancerAttributeWithContext(ctx context.Context
 
 // Summary:
 //
-// Changes the edition of an Application Load Balancer (ALB) instance.
+// Changes the current load balancing edition.
 //
 // Description:
 //
-//	  You can only upgrade a basic ALB instance to a standard ALB instance or a WAF-enabled ALB instance. You cannot downgrade a standard ALB instance or a WAF-enabled ALB instance to a basic ALB instance. For more information, see [Upgrade an ALB instance](https://help.aliyun.com/document_detail/214654.html).
+// - ALB instances can only be upgraded from Basic Edition to Standard Edition or WAF-enhanced Edition, or downgraded from WAF-enhanced Edition to Standard Edition. Downgrading from Standard Edition or WAF-enhanced Edition to Basic Edition is not supported. For more information, see [Upgrade the feature edition of an instance](https://help.aliyun.com/document_detail/214654.html).
 //
-//		- **UpdateLoadBalancerEdition*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the status of an ALB instance.
+// - The **UpdateLoadBalancerEdition*	- operation is asynchronous. After you invoke the operation, the system returns a request ID, but the application load balancing edition has not been modified. The modification node is still running in the background. You can invoke [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the modification status of the application load balancing edition:
 //
-//	    	- If the ALB instance is in the **Configuring*	- state, the edition of the ALB instance is being modified.
+//   - If the application load balancing edition is in the **Configuring*	- state, the edition is being modified.
 //
-//	    	- If the ALB instance is in the **Active*	- state, the edition of the ALB instance is modified.
+//   - If the application load balancing edition is in the **Active*	- state, the edition is successfully modified.
 //
 // @param request - UpdateLoadBalancerEditionRequest
 //
@@ -5152,17 +5230,17 @@ func (client *Client) UpdateLoadBalancerEditionWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Modifies the zones of an Application Load Balancer (ALB) instance.
+// Modifies the active zone property of an application load balancing instance.
 //
 // Description:
 //
-// *UpdateLoadBalancerZones*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) to query the status of the task.
+// The **UpdateLoadBalancerZones*	- API operation is asynchronous. After you invoke this operation, the system returns a request ID, but the active zone property of the application load balancing instance is not immediately modified. The modification node is still running in the background. You can invoke the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the modification status of the active zone property:
 //
-//   - If an ALB instance is in the **Configuring*	- state, the zones are being modified.
+// - If the application load balancing instance is in the **Configuring*	- state, the active zone property is being modified.
 //
-//   - If an ALB instance is in the **Active*	- state, the zones are modified.
+// - If the application load balancing instance is in the **Active*	- state, the active zone property is modified.
 //
-// > You may be charged after you call UpdateLoadBalancerZones.
+// > Invoking the UpdateLoadBalancerZones operation may incur fees.
 //
 // @param request - UpdateLoadBalancerZonesRequest
 //
@@ -5222,21 +5300,21 @@ func (client *Client) UpdateLoadBalancerZonesWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Updates a forwarding rule, such as the match condition, action, and name.
+// Updates the attributes of a forwarding rule, such as conditions, actions, and name.
 //
 // Description:
 //
-//	  **UpdateRuleAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of a forwarding rule:
+// - **UpdateRuleAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID. However, the forwarding rule attributes are not yet updated. The update task continues to run in the background. You can call [ListRules](https://help.aliyun.com/document_detail/214379.html) to query the update status of the forwarding rule attributes:
 //
-//	    	- If a forwarding rule is in the **Configuring*	- state, the forwarding rule is being updated.
+//   - If the forwarding rule attributes are in the **Configuring*	- state, the attributes are being updated.
 //
-//	    	- If a forwarding rule is in the **Available*	- state, the forwarding rule is updated.
+//   - If the forwarding rule attributes are in the **Available*	- state, the attributes are updated.
 //
-//		- You can set **RuleConditions*	- and **RuleActions*	- to add conditions and actions to a forwarding rule. Take note of the following limits on the number of conditions and the number of actions in each forwarding rule:
+// - The maximum number of conditions (**RuleConditions**) and actions (**RuleActions**) that can be added to a forwarding rule is as follows:
 //
-//	    	- Number of conditions: You can specify at most 5 for a basic Application Load Balancer (ALB) instance, at most 10 for a standard ALB instance, and at most 10 for a WAF-enabled ALB instance.
+//   - Conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enabled Edition.
 //
-//	    	- Number of actions: You can specify at most 3 for a basic ALB instance, at most 5 for a standard ALB instance, and at most 5 for a WAF-enabled ALB instance.
+//   - Actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enabled Edition.
 //
 // @param request - UpdateRuleAttributeRequest
 //
@@ -5304,21 +5382,21 @@ func (client *Client) UpdateRuleAttributeWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Modifies the attributes of forwarding rules.
+// Updates the attributes of forwarding rules in batches.
 //
 // Description:
 //
-// *UpdateRulesAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListRules](https://help.aliyun.com/document_detail/214379.html) operation to query the status of the task.
+// *UpdateRulesAttribute*	- is an asynchronous operation. The system returns a request ID, but the forwarding rule attributes are not immediately updated. The update task continues to run in the background. You can call [ListRules](https://help.aliyun.com/document_detail/214379.html) to query the update status of the forwarding rule attributes:
 //
-//   - If a forwarding rule is in the **Configuring*	- state, the forwarding rule is being updated.
+// - If the attributes of multiple forwarding rules are in the **Configuring*	- state, the forwarding rule attributes are being updated in batches.
 //
-//   - If a forwarding rule is in the **Available*	- state, the forwarding rule is updated.
+// - If the attributes of multiple forwarding rules are in the **Available*	- state, the forwarding rule attributes are successfully updated in batches.
 //
-//   - You can set **RuleConditions*	- and **RuleActions*	- to add conditions and actions to a forwarding rule. Take note of the following limits on the maximum number of conditions and the maximum number of actions in each forwarding rule:
+// - The maximum numbers of conditions (**RuleConditions**) and actions (**RuleActions**) that can be added to a single forwarding rule are as follows:
 //
-//   - Limits on conditions: 5 for a basic Application Load Balancer (ALB) instance, 10 for a standard ALB instance, and 10 for a WAF-enabled ALB instance.
+//   - Conditions: 5 for Basic Edition, 10 for Standard Edition, and 10 for WAF-enhanced Edition.
 //
-//   - Limits on actions: 3 for a basic ALB instance, 5 for a standard ALB instance, and 5 for a WAF-enabled ALB instance.
+//   - Actions: 3 for Basic Edition, 5 for Standard Edition, and 5 for WAF-enhanced Edition.
 //
 // @param request - UpdateRulesAttributeRequest
 //
@@ -5375,17 +5453,17 @@ func (client *Client) UpdateRulesAttributeWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Updates the attributes of a security policy, such as the TLS protocol version and the supported cipher suites.
+// Updates the attributes of a security policy, such as the security protocol version and cipher suite.
 //
 // Description:
 //
-// ##
+// ## Usage notes
 //
-// **UpdateSecurityPolicyAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [ListSecurityPolicies](https://help.aliyun.com/document_detail/213609.html) to query the status of the task.
+// The **UpdateSecurityPolicyAttribute*	- operation is asynchronous. After you call this operation, the system returns a request ID, but the security policy attributes are not immediately updated. The update task is still running in the background. You can call [ListSecurityPolicies](https://help.aliyun.com/document_detail/213609.html) to query the update status of the security policy attributes:
 //
-//   - If a security policy is in the **Configuring*	- state, the security policy is being updated.
+// - If the security policy is in the **Configuring*	- state, the attributes are being updated.
 //
-//   - If a security policy is in the **Available*	- state, the security policy is updated.
+// - If the security policy is in the **Available*	- state, the attributes are updated.
 //
 // @param request - UpdateSecurityPolicyAttributeRequest
 //
@@ -5449,17 +5527,15 @@ func (client *Client) UpdateSecurityPolicyAttributeWithContext(ctx context.Conte
 
 // Summary:
 //
-// Modifies the configurations of a server group, such as health checks, session persistence, the server group name, the routing algorithm, and the protocol.
+// Updates the configurations of a server group, such as health checks, session persistence, name, scheduling algorithm, and health check protocol.
 //
 // Description:
 //
-// ## Description
+// The **UpdateServerGroupAttribute*	- operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the update status of the server group configurations:
 //
-// **UpdateServerGroupAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group:
+// - If the server group configurations are in the **Configuring*	- state, the configurations are being updated.
 //
-//   - If a server group is in the **Configuring*	- state, the configuration of the server group is being modified.
-//
-//   - If a server group is in the **Available*	- state, the configuration of the server group is modified.
+// - If the server group configurations are in the **Available*	- state, the configurations are updated.
 //
 // @param request - UpdateServerGroupAttributeRequest
 //
@@ -5496,6 +5572,10 @@ func (client *Client) UpdateServerGroupAttributeWithContext(ctx context.Context,
 
 	if !dara.IsNil(request.IpVersionAffinityMode) {
 		query["IpVersionAffinityMode"] = request.IpVersionAffinityMode
+	}
+
+	if !dara.IsNil(request.Ipv6Enabled) {
+		query["Ipv6Enabled"] = request.Ipv6Enabled
 	}
 
 	if !dara.IsNil(request.Scheduler) {
@@ -5555,23 +5635,23 @@ func (client *Client) UpdateServerGroupAttributeWithContext(ctx context.Context,
 
 // Summary:
 //
-// Modifies the configurations, such as the backend server weight and description, of a server group.
+// Updates the configurations of backend servers in a server group, such as weights and descriptions.
 //
 // Description:
 //
-// *UpdateServerGroupServersAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background.
+// *UpdateServerGroupServersAttribute*	- is an asynchronous operation. After a request is sent, the system returns a request ID. However, the backend server configurations are not yet updated, and the update task is still running in the background.
 //
-// 1.  You can call the [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) operation to query the status of a server group.
+// 1. You can call [ListServerGroups](https://help.aliyun.com/document_detail/213627.html) to query the status of a server group:
 //
-//   - If a server group is in the **Configuring*	- state, it indicates that the server group is being modified.
+//   - If the server group is in the **Configuring*	- state, the server group is being modified.
 //
-//   - If a server group is in the **Available*	- state, it indicates that the server group is running.
+//   - If the server group is in the **Available*	- state, the server group is running.
 //
-// 2.  You can call the [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) operation to query the status of a backend server.
+// 2. You can call [ListServerGroupServers](https://help.aliyun.com/document_detail/213628.html) to query the status of a backend server:
 //
-//   - If a backend server is in the **Configuring*	- state, it indicates that the backend server is being modified.
+//   - If the backend server is in the **Configuring*	- state, the backend server is being modified.
 //
-//   - If a backend server is in the **Available*	- state, it indicates that the backend server is running.
+//   - If the backend server is in the **Available*	- state, the backend server is running.
 //
 // @param request - UpdateServerGroupServersAttributeRequest
 //

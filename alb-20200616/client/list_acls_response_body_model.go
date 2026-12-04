@@ -32,9 +32,9 @@ type ListAclsResponseBody struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token that is used for the next query. Valid values:
 	//
-	// 	- If **NextToken*	- is empty, it indicates that no next query is to be sent.
+	// - If **NextToken*	- is empty, it indicates that no next query is to be sent.
 	//
-	// 	- If **NextToken*	- is returned, the value indicates the token that is used for the next query.
+	// - If **NextToken*	- is returned, the value indicates the token that is used for the next query.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListAclsResponseBody struct {
 	//
 	// example:
 	//
-	// 593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3
+	// 593B0448-D13E-4C56-AC0D-FDF******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The total number of entries returned.
 	//
@@ -125,7 +125,7 @@ type ListAclsResponseBodyAcls struct {
 	//
 	// example:
 	//
-	// nacl-hp34s2h0xx1ht4nwo****
+	// acl-hp34s2h0xx1ht4nwo****
 	AclId *string `json:"AclId,omitempty" xml:"AclId,omitempty"`
 	// The name of the ACL.
 	//
@@ -135,11 +135,11 @@ type ListAclsResponseBodyAcls struct {
 	AclName *string `json:"AclName,omitempty" xml:"AclName,omitempty"`
 	// The status of the ACL. Valid values:
 	//
-	// 	- **Creating**: The network ACL is being created.
+	// - **Creating**: The network ACL is being created.
 	//
-	// 	- **Available**: The network ACL is available.
+	// - **Available**: The network ACL is available.
 	//
-	// 	- **Configuring**
+	// - **Configuring**
 	//
 	// example:
 	//
@@ -153,9 +153,9 @@ type ListAclsResponseBodyAcls struct {
 	AddressIPVersion *string `json:"AddressIPVersion,omitempty" xml:"AddressIPVersion,omitempty"`
 	// Indicates whether configuration management is enabled. Valid values:
 	//
-	// 	- **true**
+	// - **true**
 	//
-	// 	- **false**
+	// - **false**
 	//
 	// example:
 	//
@@ -271,13 +271,13 @@ func (s *ListAclsResponseBodyAcls) Validate() error {
 }
 
 type ListAclsResponseBodyAclsTags struct {
-	// The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+	// The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+	// The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.
 	//
 	// example:
 	//

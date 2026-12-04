@@ -22,37 +22,37 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The number of entries per page. Valid values: **1*	- to **100**. Default value: **20**.
+	// The number of entries to return per page in a paginated query. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// 	- You do not need to specify this parameter for the first request.
+	// - Leave this parameter empty for the first query or when no subsequent query is available.
 	//
-	// 	- You must specify the token that is obtained from the previous query as the value of **NextToken**.
+	// - If a subsequent query is available, set this parameter to the **NextToken*	- value returned by the previous API call.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The resource IDs.
+	// The ID of the resource.
 	//
 	// example:
 	//
 	// acl-123
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// 	- **acl**: an access control list (ACL)
+	// - **acl**: Access control.
 	//
-	// 	- **loadbalancer**: an Application Load Balancer (ALB) instance
+	// - **loadbalancer**: Application load balancing instance.
 	//
-	// 	- **securitypolicy**: a security policy
+	// - **securitypolicy**: Security policy.
 	//
-	// 	- **servergroup**: a server group
+	// - **servergroup**: Server group.
 	//
 	// This parameter is required.
 	//
@@ -61,6 +61,8 @@ type ListTagResourcesRequest struct {
 	// loadbalancer
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The tags.
+	//
+	// > You must specify at least one of the **ResourceId*	- and **Tag*	- parameters.
 	//
 	// example:
 	//
@@ -135,13 +137,13 @@ func (s *ListTagResourcesRequest) Validate() error {
 }
 
 type ListTagResourcesRequestTag struct {
-	// The tag key. The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// The tag value. The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
