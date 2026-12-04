@@ -1,3 +1,6 @@
+2026-12-04 Version: v1.0.2
+- Generated golang 2026-12-01 for QwenB2BMed.
+
 2026-12-04 Version: v1.0.1
 - Update API MedicalAgentChat: add request parameters body.
 - Update API MedicalModelInference: add request parameters body.
