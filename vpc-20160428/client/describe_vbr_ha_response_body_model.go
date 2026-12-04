@@ -30,7 +30,7 @@ type iDescribeVbrHaResponseBody interface {
 }
 
 type DescribeVbrHaResponseBody struct {
-	// The time when the VBR was created. The time is displayed in the ISO 8601 standard in UTC. The format is YYYY-MM-DDThh:mm:ss.
+	// The creation time of the VBR. The time is displayed in ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDThh:mm:ss.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DescribeVbrHaResponseBody struct {
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	// The description of the VBR failover group.
 	//
-	// The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
+	// The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type DescribeVbrHaResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status of the VBR failover group. Valid values:
 	//
-	// - **Creating**: being created.
+	// - **Creating**: The failover group is being created.
 	//
 	// - **Active**: Normal.
 	//

@@ -24,11 +24,11 @@ type iRevokeInstanceFromVbrShrinkRequest interface {
 }
 
 type RevokeInstanceFromVbrShrinkRequest struct {
-	// The scope of VBR instances from which the authorization of the VPC-connected instance is revoked. Valid values:
+	// The scope of VBR instances that received the authorization from the VPC-connected instance. Valid values:
 	//
-	// - **ALL**: revokes the authorization between the VPC-connected instance and all VBR instances in the specified region. In this case, the **VbrInstanceIds*	- parameter can be left empty.
+	// - **ALL**: revokes the authorization relationships between the VPC-connected instance and all VBR instances in the specified region. In this case, the **VbrInstanceIds*	- parameter can be left empty.
 	//
-	// - **Specify**: revokes the authorization between the VPC-connected instance and the specified VBR instances. In this case, the **VbrInstanceIds*	- parameter is required.
+	// - **Specify**: revokes the authorization relationships between the VPC-connected instance and the specified VBR instances. In this case, the **VbrInstanceIds*	- parameter is required.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type RevokeInstanceFromVbrShrinkRequest struct {
 	//
 	// vpc-bp1brjuegjc88v3u9****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region ID of the VPC-connected instance for which you want to revoke the authorization. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// The region ID of the VPC-connected instance for which you want to revoke the authorization. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -52,9 +52,9 @@ type RevokeInstanceFromVbrShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of VBR instance IDs from which the authorization of the VPC-connected instance is revoked.
+	// The list of VBR instance IDs that received authorization from the VPC-connected instance.
 	VbrInstanceIdsShrink *string `json:"VbrInstanceIds,omitempty" xml:"VbrInstanceIds,omitempty"`
-	// The ID of the Alibaba Cloud account that owns the VBR instance from which the authorization is revoked.
+	// The ID of the Alibaba Cloud account to which the VBR instance that received the authorization belongs. This account ID must be different from the Alibaba Cloud account ID of the caller because this operation is used to revoke cross-account authorization. Otherwise, the Parameter.Illegal error is returned.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type RevokeInstanceFromVbrShrinkRequest struct {
 	//
 	// 1210123456123456
 	VbrOwnerUid *string `json:"VbrOwnerUid,omitempty" xml:"VbrOwnerUid,omitempty"`
-	// The region ID of the VBR instance from which the authorization of the VPC-connected instance is revoked.
+	// The region ID of the VBR instance that received the authorization from the VPC-connected instance.
 	//
 	// This parameter is required.
 	//

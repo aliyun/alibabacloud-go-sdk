@@ -20,19 +20,21 @@ type iRecoverPhysicalConnectionRequest interface {
 }
 
 type RecoverPhysicalConnectionRequest struct {
-	// Specifies whether to perform only a dry run on the request. Valid values:
+	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: performs only a dry run and does not restore the connection of the Express Connect circuit. The system checks whether the required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, an error message is returned. If the request passes the dry run, the request ID is returned.
+	// - **true**: performs a dry run and does not restore the connection of the Express Connect circuit. The system checks whether the required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, an error message is returned. If the request passes the dry run, the request ID is returned.
 	//
-	// - **false*	- (default): performs a dry run and restores the connection of the Express Connect circuit if the request passes the dry run.
+	// - **false*	- (default): sends a normal request and restores the connection of the Express Connect circuit after the request passes the check.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The instance ID of the Express Connect circuit to recover.
+	// The instance ID of the Express Connect circuit.
 	//
 	// > Currently, only the connection of shared Express Connect circuits can be recovered.
+	//
+	// > The shared Express Connect circuit instance must be in the Terminated (stopped) state to recover the connection. Otherwise, the IncorrectStatus.PhysicalConnection error is returned. You can call the DescribePhysicalConnections operation to query the current status.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +44,7 @@ type RecoverPhysicalConnectionRequest struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The region ID of the Express Connect circuit.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//

@@ -46,41 +46,41 @@ type iModifyForwardEntryRequest interface {
 type ModifyForwardEntryRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- may be different for each API request.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform a dry run. Valid values:
+	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: performs a dry run without modifying the DNAT entry. The system checks the required parameters, request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+	// - **true**: prechecks the request without modifying the DNAT entry. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
 	//
-	// - **false*	- (default): performs a dry run and sends the request. After the check succeeds, an HTTP 2xx status code is returned and the DNAT entry is modified.
+	// - **false*	- (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the DNAT entry is modified.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// - If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the public IP address used to provide public network access.
+	// - When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the public IP address that provides public network access.
 	//
-	// - If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the NAT IP address accessed by external networks.
+	// - When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the NAT IP address that is accessed from external networks.
 	//
 	// example:
 	//
 	// 116.85.XX.XX
 	ExternalIp *string `json:"ExternalIp,omitempty" xml:"ExternalIp,omitempty"`
-	// - If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the external port or port range used for port forwarding in the DNAT entry.
+	// - When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the external port or port range used for port forwarding in the DNAT entry.
 	//
-	//     - The port range must be within **1*	- to **65535**.
+	//     - The port range must be from **1*	- to **65535**.
 	//
-	//     - To specify a port range, separate the start and end ports with a forward slash (/), such as `10/20`.
+	//     - To specify a port range, separate the start port and the end port with a forward slash (/). Example: `10/20`.
 	//
-	//     - If you modify both **ExternalPort*	- and **InternalPort**, and **ExternalPort*	- is set to a port range, **InternalPort*	- must also be set to a port range with the same number of ports. For example, if **ExternalPort*	- is set to `10/20`, **InternalPort*	- must be set to `80/90`.
+	//     - If you want to modify both **ExternalPort*	- and **InternalPort**, and **ExternalPort*	- is a port range, **InternalPort*	- must also be a port range with the same number of ports. For example, if **ExternalPort*	- is set to `10/20`, **InternalPort*	- must be set to `80/90`.
 	//
-	// - If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port accessed by external networks. Valid values: **1*	- to **65535**.
+	// - When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port that is accessed from external networks. Valid values: **1*	- to **65535**.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type ModifyForwardEntryRequest struct {
 	ForwardEntryId *string `json:"ForwardEntryId,omitempty" xml:"ForwardEntryId,omitempty"`
 	// The new name of the DNAT entry.
 	//
-	// The name must be 2 to 128 characters in length and must start with a letter or Chinese character. It cannot start with `http://` or `https://`.
+	// The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -110,17 +110,17 @@ type ModifyForwardEntryRequest struct {
 	//
 	// ftb-8vbx8xu2lqj9qb334****
 	ForwardTableId *string `json:"ForwardTableId,omitempty" xml:"ForwardTableId,omitempty"`
-	// - If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the private IP address of the ECS instance that communicates with the Internet through the DNAT entry.
+	// - When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the private IP address of the ECS instance that communicates with the public network through the DNAT entry.
 	//
-	// - If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the private IP address that needs to communicate through the DNAT rule.
+	// - When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the private IP address in the private network that needs to communicate through the DNAT rule.
 	//
 	// example:
 	//
 	// 10.0.0.78
 	InternalIp *string `json:"InternalIp,omitempty" xml:"InternalIp,omitempty"`
-	// - If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the internal port or port range used for port forwarding in the DNAT entry. Valid values: **1*	- to **65535**.
+	// - When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the internal port or port range used for port forwarding in the DNAT entry. Valid values: **1*	- to **65535**.
 	//
-	// - If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port of the destination ECS instance to be mapped. Valid values: **1*	- to **65535**.
+	// - When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the destination port of the ECS instance to be mapped. Valid values: **1*	- to **65535**.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ModifyForwardEntryRequest struct {
 	//
 	// - **true**: enables port breaking.
 	//
-	// - **false**: does not enable port breaking. If a DNAT entry and an SNAT entry use the same public IP address and you want to configure a port number greater than `1024`, set `PortBreak` to `true`.
+	// - **false**: disables port breaking. If a DNAT entry and an SNAT entry use the same public IP address and you want to configure a port number greater than `1024`, you must set PortBreak to **true**.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type ModifyForwardEntryRequest struct {
 	PortBreak *bool `json:"PortBreak,omitempty" xml:"PortBreak,omitempty"`
 	// The region ID of the NAT gateway.
 	//
-	// You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//

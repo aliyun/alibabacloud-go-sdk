@@ -14,7 +14,7 @@ type iModifyRouterInterfaceAttributeResponseBody interface {
 }
 
 type ModifyRouterInterfaceAttributeResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

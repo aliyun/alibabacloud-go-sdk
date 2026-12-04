@@ -20,9 +20,9 @@ type iDescribeTagKeysForExpressConnectResponseBody interface {
 type DescribeTagKeysForExpressConnectResponseBody struct {
 	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no next query is required.
 	//
-	// - If **NextToken*	- has a return value, the value indicates the token for the next query.
+	// - If **NextToken*	- returns a value, the value is the token for the next query.
 	//
 	// example:
 	//

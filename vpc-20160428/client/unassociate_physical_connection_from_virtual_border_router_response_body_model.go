@@ -14,7 +14,7 @@ type iUnassociatePhysicalConnectionFromVirtualBorderRouterResponseBody interface
 }
 
 type UnassociatePhysicalConnectionFromVirtualBorderRouterResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

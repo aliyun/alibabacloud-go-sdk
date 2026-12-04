@@ -32,13 +32,15 @@ type iDescribeTagKeysForExpressConnectRequest interface {
 }
 
 type DescribeTagKeysForExpressConnectRequest struct {
-	// The keyword of the tag name. Fuzzy match is supported. You can enter a keyword to query all tags that contain the keyword.
+	// The keyword of the tag key. Fuzzy match is supported. You can enter a keyword to query all tag keys that contain the keyword.
 	//
 	// example:
 	//
 	// keyword
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The number of entries per page for a paged query. Valid values: **1*	- to **100**. Default value: **20**.
+	// The number of entries to return per page. Valid values: **1*	- to **50**. Default value: **10**.
+	//
+	// > If the specified value is greater than 50, the server processes it as 50. If no value is specified or the specified value is less than or equal to 0, the server uses the default value 10.
 	//
 	// example:
 	//
@@ -46,9 +48,9 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	MaxResult *int32 `json:"MaxResult,omitempty" xml:"MaxResult,omitempty"`
 	// The token for the next query. Valid values:
 	//
-	// - If this is the first query or there is no next query, leave this parameter empty.
+	// - If this is the first query or no next query is required, you do not need to specify this parameter.
 	//
-	// - If there is a next query, set this parameter to the NextToken value returned by the previous API call.
+	// - If a next query is required, set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -56,9 +58,7 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the resource.
-	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+	// The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -72,15 +72,15 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - **PHYSICALCONNECTION**: Express Connect circuit instance.
+	// - **PHYSICALCONNECTION**: Express Connect circuit.
 	//
 	// - **VIRTUALBORDERROUTER**: Virtual Border Router.
 	//
-	// - **ROUTERINTERFACE**: VBR uplink.
+	// - **ROUTERINTERFACE**: VBR connection.
 	//
 	// - **TRAFFICQOS**: QoS policy.
 	//
-	// > This parameter is essentially required. If it is not specified, the service returns MissingParameter (400).
+	// > This parameter is conditionally required. If you specify **ResourceId**, you must also specify this parameter. Otherwise, the service returns a MissingParameter (400) error. If you do not specify ResourceId, you can omit this parameter to query the tag keys of all resource types.
 	//
 	// example:
 	//
