@@ -24,9 +24,13 @@ type iGetRunningJobsResponseBody interface {
 type GetRunningJobsResponseBody struct {
 	// The returned data.
 	Data *GetRunningJobsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// - If the value of success was false, an error code was returned.
+	// The business error code or a null value.
 	//
-	// - If the value of success was true, a null value was returned.
+	// - If success is false, a business error code is returned.
+	//
+	//
+	//
+	// - If success is true, a null value is returned.
 	//
 	// example:
 	//
@@ -38,13 +42,13 @@ type GetRunningJobsResponseBody struct {
 	//
 	// 0A3B1FD2006A24C8D8BE65CDAC028298
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// Indicates whether the request was successful. If this parameter was not empty and the value of this parameter was not 200, the request failed.
+	// The HTTP status code. If the value is not empty and is not 200, the request failed.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -115,7 +119,7 @@ func (s *GetRunningJobsResponseBody) Validate() error {
 }
 
 type GetRunningJobsResponseBodyData struct {
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -127,7 +131,7 @@ type GetRunningJobsResponseBodyData struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The list of jobs in the running state.
+	// The list of running jobs.
 	RunningJobInfoList []*GetRunningJobsResponseBodyDataRunningJobInfoList `json:"runningJobInfoList,omitempty" xml:"runningJobInfoList,omitempty" type:"Repeated"`
 	// The total number of returned entries.
 	//
@@ -195,7 +199,7 @@ func (s *GetRunningJobsResponseBodyData) Validate() error {
 }
 
 type GetRunningJobsResponseBodyDataRunningJobInfoList struct {
-	// The compute unit (CU) snapshot proportion of the job.
+	// The CU snapshot ratio of the job.
 	//
 	// example:
 	//
@@ -207,43 +211,47 @@ type GetRunningJobsResponseBodyDataRunningJobInfoList struct {
 	//
 	// 2023050206371544gomgtp3ljcr4
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The account that submits the job.
+	// The account that submitted the job.
 	//
 	// example:
 	//
 	// ALIYUN$xxx@test.aliyunid.com
 	JobOwner *string `json:"jobOwner,omitempty" xml:"jobOwner,omitempty"`
-	// The memory snapshot proportion of the job.
+	// The memory snapshot ratio of the job.
 	//
 	// example:
 	//
 	// 0.45
 	MemorySnapshot *float64 `json:"memorySnapshot,omitempty" xml:"memorySnapshot,omitempty"`
-	// The progress of the job.
+	// The job progress.
 	//
 	// example:
 	//
 	// 0
 	Progress *float64 `json:"progress,omitempty" xml:"progress,omitempty"`
-	// The name of the MaxCompute project.
+	// The MaxCompute project name.
 	//
 	// example:
 	//
 	// project_20221021123044_981b
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The nickname of the quota that is used by the job.
+	// The quota nickname used by the job.
 	//
 	// example:
 	//
 	// my_quota
 	QuotaNickname *string `json:"quotaNickname,omitempty" xml:"quotaNickname,omitempty"`
-	// The time when the job starts to run.
+	// The start time of the job.
+	//
+	// The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1689746864
 	RunningAtTime *int64 `json:"runningAtTime,omitempty" xml:"runningAtTime,omitempty"`
-	// The time when the job is submitted.
+	// The submission time of the job.
+	//
+	// The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

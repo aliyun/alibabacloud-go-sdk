@@ -122,6 +122,288 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// Adds a custom image from Container Registry. You can call GetImage to query the initialization status.
+//
+// @param request - AddImageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddImageResponse
+func (client *Client) AddImageWithOptions(request *AddImageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AddImageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Name) {
+		query["name"] = request.Name
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddImage"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/images"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddImageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds a custom image from Container Registry. You can call GetImage to query the initialization status.
+//
+// @param request - AddImageRequest
+//
+// @return AddImageResponse
+func (client *Client) AddImage(request *AddImageRequest) (_result *AddImageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AddImageResponse{}
+	_body, _err := client.AddImageWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds a specified MaxCompute project or quota to the focus list of the current caller. The server retrieves the caller identity and the associated tenant from the call context. Call ListMyFocusResource to view the focused resources and RemoveMyFocusResource to remove resources from the focus list.
+//
+// @param request - AddMyFocusResourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddMyFocusResourceResponse
+func (client *Client) AddMyFocusResourceWithOptions(request *AddMyFocusResourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AddMyFocusResourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ResExt) {
+		body["resExt"] = request.ResExt
+	}
+
+	if !dara.IsNil(request.ResName) {
+		body["resName"] = request.ResName
+	}
+
+	if !dara.IsNil(request.ResType) {
+		body["resType"] = request.ResType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddMyFocusResource"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/myFocusResource"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddMyFocusResourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds a specified MaxCompute project or quota to the focus list of the current caller. The server retrieves the caller identity and the associated tenant from the call context. Call ListMyFocusResource to view the focused resources and RemoveMyFocusResource to remove resources from the focus list.
+//
+// @param request - AddMyFocusResourceRequest
+//
+// @return AddMyFocusResourceResponse
+func (client *Client) AddMyFocusResource(request *AddMyFocusResourceRequest) (_result *AddMyFocusResourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AddMyFocusResourceResponse{}
+	_body, _err := client.AddMyFocusResourceWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds multiple users to a specified MaxCompute tenant and optionally grants existing tenant roles to the added users.
+//
+// @param request - AddTenantUsersRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddTenantUsersResponse
+func (client *Client) AddTenantUsersWithOptions(request *AddTenantUsersRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AddTenantUsersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddTenantUsers"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/users"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddTenantUsersResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds multiple users to a specified MaxCompute tenant and optionally grants existing tenant roles to the added users.
+//
+// @param request - AddTenantUsersRequest
+//
+// @return AddTenantUsersResponse
+func (client *Client) AddTenantUsers(request *AddTenantUsersRequest) (_result *AddTenantUsersResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AddTenantUsersResponse{}
+	_body, _err := client.AddTenantUsersWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Applies the clustering suggestions for a specified analysis batch. Only partitioned tables are supported. You can call GetAutoClusterSuggestion to view the recommended configurations and table modification SQL statements before calling this operation. This operation returns a response after the table modification is successfully executed.
+//
+// @param request - ApplyAutoClusterRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ApplyAutoClusterResponse
+func (client *Client) ApplyAutoClusterWithOptions(project *string, table *string, request *ApplyAutoClusterRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ApplyAutoClusterResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Date) {
+		query["date"] = request.Date
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ApplyAutoCluster"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/tables/" + dara.PercentEncode(dara.StringValue(table)) + "/autoCluster"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ApplyAutoClusterResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Applies the clustering suggestions for a specified analysis batch. Only partitioned tables are supported. You can call GetAutoClusterSuggestion to view the recommended configurations and table modification SQL statements before calling this operation. This operation returns a response after the table modification is successfully executed.
+//
+// @param request - ApplyAutoClusterRequest
+//
+// @return ApplyAutoClusterResponse
+func (client *Client) ApplyAutoCluster(project *string, table *string, request *ApplyAutoClusterRequest) (_result *ApplyAutoClusterResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ApplyAutoClusterResponse{}
+	_body, _err := client.ApplyAutoClusterWithOptions(project, table, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Immediately activates a quota plan.
 //
 // Description:
@@ -352,6 +634,10 @@ func (client *Client) ChatSseWithOptions(request *ChatSseRequest, headers *ChatS
 		query["source"] = request.Source
 	}
 
+	if !dara.IsNil(request.WorkflowRequest) {
+		query["workflowRequest"] = request.WorkflowRequest
+	}
+
 	realHeaders := make(map[string]*string)
 	if !dara.IsNil(headers.CommonHeaders) {
 		realHeaders = headers.CommonHeaders
@@ -405,6 +691,132 @@ func (client *Client) ChatSse(request *ChatSseRequest) (_result *ChatSseResponse
 	headers := &ChatSseHeaders{}
 	_result = &ChatSseResponse{}
 	_body, _err := client.ChatSseWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether a specified Resource Access Management (RAM) role under the current account can be assumed by MaxCompute.
+//
+// @param request - CheckRamRoleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CheckRamRoleResponse
+func (client *Client) CheckRamRoleWithOptions(roleName *string, request *CheckRamRoleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CheckRamRoleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Check) {
+		query["check"] = request.Check
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CheckRamRole"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/ramRole/" + dara.PercentEncode(dara.StringValue(roleName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CheckRamRoleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether a specified Resource Access Management (RAM) role under the current account can be assumed by MaxCompute.
+//
+// @param request - CheckRamRoleRequest
+//
+// @return CheckRamRoleResponse
+func (client *Client) CheckRamRole(roleName *string, request *CheckRamRoleRequest) (_result *CheckRamRoleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CheckRamRoleResponse{}
+	_body, _err := client.CheckRamRoleWithOptions(roleName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries whether Tunnel overlay quota is enabled for the current tenant.
+//
+// @param request - CheckTunnelAdditionalRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CheckTunnelAdditionalResponse
+func (client *Client) CheckTunnelAdditionalWithOptions(request *CheckTunnelAdditionalRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CheckTunnelAdditionalResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CheckTunnelAdditional"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tunnel/additional/check"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CheckTunnelAdditionalResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries whether Tunnel overlay quota is enabled for the current tenant.
+//
+// @param request - CheckTunnelAdditionalRequest
+//
+// @return CheckTunnelAdditionalResponse
+func (client *Client) CheckTunnelAdditional(request *CheckTunnelAdditionalRequest) (_result *CheckTunnelAdditionalResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CheckTunnelAdditionalResponse{}
+	_body, _err := client.CheckTunnelAdditionalWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -515,6 +927,315 @@ func (client *Client) CreateComputeQuotaPlan(nickname *string, request *CreateCo
 	headers := make(map[string]*string)
 	_result = &CreateComputeQuotaPlanResponse{}
 	_body, _err := client.CreateComputeQuotaPlanWithOptions(nickname, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a cross-region replication task for a specified MaxCompute project and returns the task ID upon success. Each project can have at most one cross-region replication task. The backup region must be different from the source region, and the current tenant must have an available secondary quota in the backup region. Before creating the task, call ListAvailableReplicationRegions to query the available destination regions for the project.
+//
+// @param request - CreateCrossRegionReplicationRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateCrossRegionReplicationResponse
+func (client *Client) CreateCrossRegionReplicationWithOptions(request *CreateCrossRegionReplicationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateCrossRegionReplicationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BackupRegion) {
+		body["backupRegion"] = request.BackupRegion
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		body["projectName"] = request.ProjectName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateCrossRegionReplication"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/crossRegionReplications"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateCrossRegionReplicationResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a cross-region replication task for a specified MaxCompute project and returns the task ID upon success. Each project can have at most one cross-region replication task. The backup region must be different from the source region, and the current tenant must have an available secondary quota in the backup region. Before creating the task, call ListAvailableReplicationRegions to query the available destination regions for the project.
+//
+// @param request - CreateCrossRegionReplicationRequest
+//
+// @return CreateCrossRegionReplicationResponse
+func (client *Client) CreateCrossRegionReplication(request *CreateCrossRegionReplicationRequest) (_result *CreateCrossRegionReplicationResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateCrossRegionReplicationResponse{}
+	_body, _err := client.CreateCrossRegionReplicationWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+//
+// @param request - CreateDisasterRecoveryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDisasterRecoveryResponse
+func (client *Client) CreateDisasterRecoveryWithOptions(request *CreateDisasterRecoveryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateDisasterRecoveryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ProjectName) {
+		body["projectName"] = request.ProjectName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDisasterRecovery"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveries"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDisasterRecoveryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+//
+// @param request - CreateDisasterRecoveryRequest
+//
+// @return CreateDisasterRecoveryResponse
+func (client *Client) CreateDisasterRecovery(request *CreateDisasterRecoveryRequest) (_result *CreateDisasterRecoveryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateDisasterRecoveryResponse{}
+	_body, _err := client.CreateDisasterRecoveryWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Livy server asynchronously in a specified MaxCompute project. After the creation request is returned, call GetLivyServer to query the status and wait for the server to enter the Running state.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+//
+// @param request - CreateLivyServerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateLivyServerResponse
+func (client *Client) CreateLivyServerWithOptions(request *CreateLivyServerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateLivyServerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		body["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.QuotaNickName) {
+		body["quotaNickName"] = request.QuotaNickName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateLivyServer"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateLivyServerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Livy server asynchronously in a specified MaxCompute project. After the creation request is returned, call GetLivyServer to query the status and wait for the server to enter the Running state.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.
+//
+// @param request - CreateLivyServerRequest
+//
+// @return CreateLivyServerResponse
+func (client *Client) CreateLivyServer(request *CreateLivyServerRequest) (_result *CreateLivyServerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateLivyServerResponse{}
+	_body, _err := client.CreateLivyServerWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a materialized view based on recommendations in a specified project and returns the instance ID of the creation job. You can call GetMaterializedViewStatus to query the creation progress.
+//
+// @param request - CreateMaterializedViewRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateMaterializedViewResponse
+func (client *Client) CreateMaterializedViewWithOptions(projectName *string, request *CreateMaterializedViewRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateMaterializedViewResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateMaterializedView"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/materializedViews"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateMaterializedViewResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a materialized view based on recommendations in a specified project and returns the instance ID of the creation job. You can call GetMaterializedViewStatus to query the creation progress.
+//
+// @param request - CreateMaterializedViewRequest
+//
+// @return CreateMaterializedViewResponse
+func (client *Client) CreateMaterializedView(projectName *string, request *CreateMaterializedViewRequest) (_result *CreateMaterializedViewResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateMaterializedViewResponse{}
+	_body, _err := client.CreateMaterializedViewWithOptions(projectName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1024,6 +1745,67 @@ func (client *Client) CreateMmsTimer(sourceId *string, request *CreateMmsTimerRe
 
 // Summary:
 //
+// Creates network connectivity of a specified type for the current MaxCompute tenant. You can invoke GetNetworkLink to query the connectivity status.
+//
+// @param request - CreateNetworkLinkRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateNetworkLinkResponse
+func (client *Client) CreateNetworkLinkWithOptions(request *CreateNetworkLinkRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateNetworkLinkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateNetworkLink"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/networklinks"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateNetworkLinkResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates network connectivity of a specified type for the current MaxCompute tenant. You can invoke GetNetworkLink to query the connectivity status.
+//
+// @param request - CreateNetworkLinkRequest
+//
+// @return CreateNetworkLinkResponse
+func (client *Client) CreateNetworkLink(request *CreateNetworkLinkRequest) (_result *CreateNetworkLinkResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateNetworkLinkResponse{}
+	_body, _err := client.CreateNetworkLinkWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a package.
 //
 // @param request - CreatePackageRequest
@@ -1309,6 +2091,77 @@ func (client *Client) CreateQuotaPlan(nickname *string, request *CreateQuotaPlan
 
 // Summary:
 //
+// Creates a routing rule under a specified sub-quota. The rule name must be unique within the sub-quota.
+//
+// @param request - CreateQuotaRoutingRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateQuotaRoutingRuleResponse
+func (client *Client) CreateQuotaRoutingRuleWithOptions(request *CreateQuotaRoutingRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateQuotaRoutingRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PathType) {
+		query["pathType"] = request.PathType
+	}
+
+	if !dara.IsNil(request.QuotaPath) {
+		query["quotaPath"] = request.QuotaPath
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateQuotaRoutingRule"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotaRoutingRules"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateQuotaRoutingRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a routing rule under a specified sub-quota. The rule name must be unique within the sub-quota.
+//
+// @param request - CreateQuotaRoutingRuleRequest
+//
+// @return CreateQuotaRoutingRuleResponse
+func (client *Client) CreateQuotaRoutingRule(request *CreateQuotaRoutingRuleRequest) (_result *CreateQuotaRoutingRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateQuotaRoutingRuleResponse{}
+	_body, _err := client.CreateQuotaRoutingRuleWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a project-level role in MaxCompute.
 //
 // @param request - CreateRoleRequest
@@ -1370,6 +2223,233 @@ func (client *Client) CreateRole(projectName *string, request *CreateRoleRequest
 
 // Summary:
 //
+// Creates a schema in a specified MaxCompute project. You can add a comment to the schema.
+//
+// @param request - CreateSchemaRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSchemaResponse
+func (client *Client) CreateSchemaWithOptions(projectName *string, schemaName *string, request *CreateSchemaRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSchemaResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Comment) {
+		query["comment"] = request.Comment
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSchema"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/schemas/" + dara.PercentEncode(dara.StringValue(schemaName))),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSchemaResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a schema in a specified MaxCompute project. You can add a comment to the schema.
+//
+// @param request - CreateSchemaRequest
+//
+// @return CreateSchemaResponse
+func (client *Client) CreateSchema(projectName *string, schemaName *string, request *CreateSchemaRequest) (_result *CreateSchemaResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSchemaResponse{}
+	_body, _err := client.CreateSchemaWithOptions(projectName, schemaName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Spark session asynchronously in a specified MaxCompute project. The service binds a specified Livy server based on the request or matches an available server from the pool. Call GetSparkSession with the returned ticketId to query the result.
+//
+// Description:
+//
+// *Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute before you use this operation.**
+//
+// @param request - CreateSparkSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSparkSessionResponse
+func (client *Client) CreateSparkSessionWithOptions(request *CreateSparkSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSparkSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.LivyConfig) {
+		body["livyConfig"] = request.LivyConfig
+	}
+
+	if !dara.IsNil(request.LivyName) {
+		body["livyName"] = request.LivyName
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		body["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.QuotaNickName) {
+		body["quotaNickName"] = request.QuotaNickName
+	}
+
+	if !dara.IsNil(request.SparkConfig) {
+		body["sparkConfig"] = request.SparkConfig
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSparkSession"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver/sparksessions"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSparkSessionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Spark session asynchronously in a specified MaxCompute project. The service binds a specified Livy server based on the request or matches an available server from the pool. Call GetSparkSession with the returned ticketId to query the result.
+//
+// Description:
+//
+// *Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0) of MaxCompute before you use this operation.**
+//
+// @param request - CreateSparkSessionRequest
+//
+// @return CreateSparkSessionResponse
+func (client *Client) CreateSparkSession(request *CreateSparkSessionRequest) (_result *CreateSparkSessionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSparkSessionResponse{}
+	_body, _err := client.CreateSparkSessionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a role in a specified MaxCompute tenant and optionally attaches a policy to the role.
+//
+// @param request - CreateTenantRoleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateTenantRoleResponse
+func (client *Client) CreateTenantRoleWithOptions(request *CreateTenantRoleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateTenantRoleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateTenantRole"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/roles/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateTenantRoleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a role in a specified MaxCompute tenant and optionally attaches a policy to the role.
+//
+// @param request - CreateTenantRoleRequest
+//
+// @return CreateTenantRoleResponse
+func (client *Client) CreateTenantRole(request *CreateTenantRoleRequest) (_result *CreateTenantRoleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateTenantRoleResponse{}
+	_body, _err := client.CreateTenantRoleWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a MaxCompute compute quota plan.
 //
 // @param headers - map
@@ -1411,6 +2491,272 @@ func (client *Client) DeleteComputeQuotaPlan(nickname *string, planName *string)
 	headers := make(map[string]*string)
 	_result = &DeleteComputeQuotaPlanResponse{}
 	_body, _err := client.DeleteComputeQuotaPlanWithOptions(nickname, planName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+//
+// @param request - DeleteCrossRegionReplicationRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteCrossRegionReplicationResponse
+func (client *Client) DeleteCrossRegionReplicationWithOptions(projectName *string, request *DeleteCrossRegionReplicationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteCrossRegionReplicationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteCrossRegionReplication"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/crossRegionReplications/" + dara.PercentEncode(dara.StringValue(projectName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteCrossRegionReplicationResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+//
+// @param request - DeleteCrossRegionReplicationRequest
+//
+// @return DeleteCrossRegionReplicationResponse
+func (client *Client) DeleteCrossRegionReplication(projectName *string, request *DeleteCrossRegionReplicationRequest) (_result *DeleteCrossRegionReplicationResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteCrossRegionReplicationResponse{}
+	_body, _err := client.DeleteCrossRegionReplicationWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+//
+// @param request - DeleteDisasterRecoveryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDisasterRecoveryResponse
+func (client *Client) DeleteDisasterRecoveryWithOptions(projectName *string, request *DeleteDisasterRecoveryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteDisasterRecoveryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteDisasterRecovery"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveries/" + dara.PercentEncode(dara.StringValue(projectName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteDisasterRecoveryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+//
+// @param request - DeleteDisasterRecoveryRequest
+//
+// @return DeleteDisasterRecoveryResponse
+func (client *Client) DeleteDisasterRecovery(projectName *string, request *DeleteDisasterRecoveryRequest) (_result *DeleteDisasterRecoveryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteDisasterRecoveryResponse{}
+	_body, _err := client.DeleteDisasterRecoveryWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes Livy server records that are in the Terminated or Failed state. For a running server, call UpdateLivyServer to stop the server first, and then delete the record after you confirm that the state is Terminated.
+//
+// Description:
+//
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for Data Transmission Service and elastic reserved compute resources.
+//
+// @param request - DeleteLivyServerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteLivyServerResponse
+func (client *Client) DeleteLivyServerWithOptions(livyServerName *string, request *DeleteLivyServerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteLivyServerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteLivyServer"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver/" + dara.PercentEncode(dara.StringValue(livyServerName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteLivyServerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes Livy server records that are in the Terminated or Failed state. For a running server, call UpdateLivyServer to stop the server first, and then delete the record after you confirm that the state is Terminated.
+//
+// Description:
+//
+// Before calling this operation, ensure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)<props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups for Data Transmission Service and elastic reserved compute resources.
+//
+// @param request - DeleteLivyServerRequest
+//
+// @return DeleteLivyServerResponse
+func (client *Client) DeleteLivyServer(livyServerName *string, request *DeleteLivyServerRequest) (_result *DeleteLivyServerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteLivyServerResponse{}
+	_body, _err := client.DeleteLivyServerWithOptions(livyServerName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a materialized view from a specified project and schema, and removes the corresponding creation record.
+//
+// @param request - DeleteMaterializedViewRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteMaterializedViewResponse
+func (client *Client) DeleteMaterializedViewWithOptions(projectName *string, name *string, request *DeleteMaterializedViewRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteMaterializedViewResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteMaterializedView"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/materializedViews/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteMaterializedViewResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a materialized view from a specified project and schema, and removes the corresponding creation record.
+//
+// @param request - DeleteMaterializedViewRequest
+//
+// @return DeleteMaterializedViewResponse
+func (client *Client) DeleteMaterializedView(projectName *string, name *string, request *DeleteMaterializedViewRequest) (_result *DeleteMaterializedViewResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteMaterializedViewResponse{}
+	_body, _err := client.DeleteMaterializedViewWithOptions(projectName, name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1774,6 +3120,1043 @@ func (client *Client) DeleteRole(projectName *string, roleName *string, request 
 
 // Summary:
 //
+// Deletes a schema in a specified MaxCompute project. The project name and schema name are used to locate the resource.
+//
+// @param request - DeleteSchemaRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSchemaResponse
+func (client *Client) DeleteSchemaWithOptions(projectName *string, schemaName *string, request *DeleteSchemaRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteSchemaResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteSchema"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/schemas/" + dara.PercentEncode(dara.StringValue(schemaName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteSchemaResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a schema in a specified MaxCompute project. The project name and schema name are used to locate the resource.
+//
+// @param request - DeleteSchemaRequest
+//
+// @return DeleteSchemaResponse
+func (client *Client) DeleteSchema(projectName *string, schemaName *string, request *DeleteSchemaRequest) (_result *DeleteSchemaResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteSchemaResponse{}
+	_body, _err := client.DeleteSchemaWithOptions(projectName, schemaName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of MaxCompute regions to retrieve region IDs, display names, and endpoints. The response varies based on the account used to invoke the API and the requested language.
+//
+// @param request - DescribeRegionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeRegionsResponse
+func (client *Client) DescribeRegionsWithOptions(request *DescribeRegionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DescribeRegionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeRegions"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/spi/regions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeRegionsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of MaxCompute regions to retrieve region IDs, display names, and endpoints. The response varies based on the account used to invoke the API and the requested language.
+//
+// @param request - DescribeRegionsRequest
+//
+// @return DescribeRegionsResponse
+func (client *Client) DescribeRegions(request *DescribeRegionsRequest) (_result *DescribeRegionsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DescribeRegionsResponse{}
+	_body, _err := client.DescribeRegionsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether the account that initiates the current call already has an instance of the specified commodity in the current region based on the commodity code.
+//
+// @param request - ExistLxResourcesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExistLxResourcesResponse
+func (client *Client) ExistLxResourcesWithOptions(commodityCode *string, request *ExistLxResourcesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ExistLxResourcesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExistLxResources"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/lxResources/" + dara.PercentEncode(dara.StringValue(commodityCode)) + "/exist"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExistLxResourcesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether the account that initiates the current call already has an instance of the specified commodity in the current region based on the commodity code.
+//
+// @param request - ExistLxResourcesRequest
+//
+// @return ExistLxResourcesResponse
+func (client *Client) ExistLxResources(commodityCode *string, request *ExistLxResourcesRequest) (_result *ExistLxResourcesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ExistLxResourcesResponse{}
+	_body, _err := client.ExistLxResourcesWithOptions(commodityCode, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether the current caller identity has the ACL permissions for a specified operation on a group of objects of the same type in a specified project. Returns the check result for each object.
+//
+// @param request - GetAclAuthInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAclAuthInfoResponse
+func (client *Client) GetAclAuthInfoWithOptions(projectName *string, request *GetAclAuthInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAclAuthInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ActionType) {
+		query["actionType"] = request.ActionType
+	}
+
+	if !dara.IsNil(request.ObjectType) {
+		query["objectType"] = request.ObjectType
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAclAuthInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/auth"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAclAuthInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks whether the current caller identity has the ACL permissions for a specified operation on a group of objects of the same type in a specified project. Returns the check result for each object.
+//
+// @param request - GetAclAuthInfoRequest
+//
+// @return GetAclAuthInfoResponse
+func (client *Client) GetAclAuthInfo(projectName *string, request *GetAclAuthInfoRequest) (_result *GetAclAuthInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAclAuthInfoResponse{}
+	_body, _err := client.GetAclAuthInfoWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+//
+// @param request - GetAutoClusterEstimatedUtilityRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoClusterEstimatedUtilityResponse
+func (client *Client) GetAutoClusterEstimatedUtilityWithOptions(request *GetAutoClusterEstimatedUtilityRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoClusterEstimatedUtilityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Date) {
+		query["date"] = request.Date
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoClusterEstimatedUtility"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/autoCluster/estimatedUtility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoClusterEstimatedUtilityResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+//
+// @param request - GetAutoClusterEstimatedUtilityRequest
+//
+// @return GetAutoClusterEstimatedUtilityResponse
+func (client *Client) GetAutoClusterEstimatedUtility(request *GetAutoClusterEstimatedUtilityRequest) (_result *GetAutoClusterEstimatedUtilityResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoClusterEstimatedUtilityResponse{}
+	_body, _err := client.GetAutoClusterEstimatedUtilityWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the number of optimizable jobs and the estimated volume of saved shuffle data for a project in a specified analysis batch. You can filter the results by schema and table.
+//
+// @param request - GetAutoClusterEstimatedUtilityByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoClusterEstimatedUtilityByProjectResponse
+func (client *Client) GetAutoClusterEstimatedUtilityByProjectWithOptions(project *string, request *GetAutoClusterEstimatedUtilityByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoClusterEstimatedUtilityByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Date) {
+		query["date"] = request.Date
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoClusterEstimatedUtilityByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoCluster/estimatedUtility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoClusterEstimatedUtilityByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the number of optimizable jobs and the estimated volume of saved shuffle data for a project in a specified analysis batch. You can filter the results by schema and table.
+//
+// @param request - GetAutoClusterEstimatedUtilityByProjectRequest
+//
+// @return GetAutoClusterEstimatedUtilityByProjectResponse
+func (client *Client) GetAutoClusterEstimatedUtilityByProject(project *string, request *GetAutoClusterEstimatedUtilityByProjectRequest) (_result *GetAutoClusterEstimatedUtilityByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoClusterEstimatedUtilityByProjectResponse{}
+	_body, _err := client.GetAutoClusterEstimatedUtilityByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the current clustering configuration and actual benefits of a table, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Returns the current configuration of the table even if no benefit records exist.
+//
+// @param request - GetAutoClusterInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoClusterInfoResponse
+func (client *Client) GetAutoClusterInfoWithOptions(project *string, table *string, request *GetAutoClusterInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoClusterInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoClusterInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/tables/" + dara.PercentEncode(dara.StringValue(table)) + "/autoCluster/info"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoClusterInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the current clustering configuration and actual benefits of a table, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Returns the current configuration of the table even if no benefit records exist.
+//
+// @param request - GetAutoClusterInfoRequest
+//
+// @return GetAutoClusterInfoResponse
+func (client *Client) GetAutoClusterInfo(project *string, table *string, request *GetAutoClusterInfoRequest) (_result *GetAutoClusterInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoClusterInfoResponse{}
+	_body, _err := client.GetAutoClusterInfoWithOptions(project, table, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the current clustering configuration, recommended configuration, and estimated shuffle benefits of a specified table. You can view the corresponding table modification SQL statement when a recommendation is available.
+//
+// @param request - GetAutoClusterSuggestionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoClusterSuggestionResponse
+func (client *Client) GetAutoClusterSuggestionWithOptions(project *string, table *string, request *GetAutoClusterSuggestionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoClusterSuggestionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Date) {
+		query["date"] = request.Date
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoClusterSuggestion"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/tables/" + dara.PercentEncode(dara.StringValue(table)) + "/autoCluster/suggestion"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoClusterSuggestionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the current clustering configuration, recommended configuration, and estimated shuffle benefits of a specified table. You can view the corresponding table modification SQL statement when a recommendation is available.
+//
+// @param request - GetAutoClusterSuggestionRequest
+//
+// @return GetAutoClusterSuggestionResponse
+func (client *Client) GetAutoClusterSuggestion(project *string, table *string, request *GetAutoClusterSuggestionRequest) (_result *GetAutoClusterSuggestionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoClusterSuggestionResponse{}
+	_body, _err := client.GetAutoClusterSuggestionWithOptions(project, table, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+//
+// @param request - GetAutoClusterUtilityRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoClusterUtilityResponse
+func (client *Client) GetAutoClusterUtilityWithOptions(request *GetAutoClusterUtilityRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoClusterUtilityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoClusterUtility"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/autoCluster/utility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoClusterUtilityResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+//
+// @param request - GetAutoClusterUtilityRequest
+//
+// @return GetAutoClusterUtilityResponse
+func (client *Client) GetAutoClusterUtility(request *GetAutoClusterUtilityRequest) (_result *GetAutoClusterUtilityResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoClusterUtilityResponse{}
+	_body, _err := client.GetAutoClusterUtilityWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the actual benefits of auto-clustering for a project, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can filter the results by schema and table.
+//
+// @param request - GetAutoClusterUtilityByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoClusterUtilityByProjectResponse
+func (client *Client) GetAutoClusterUtilityByProjectWithOptions(project *string, request *GetAutoClusterUtilityByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoClusterUtilityByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoClusterUtilityByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoCluster/utility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoClusterUtilityByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the actual benefits of auto-clustering for a project, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can filter the results by schema and table.
+//
+// @param request - GetAutoClusterUtilityByProjectRequest
+//
+// @return GetAutoClusterUtilityByProjectResponse
+func (client *Client) GetAutoClusterUtilityByProject(project *string, request *GetAutoClusterUtilityByProjectRequest) (_result *GetAutoClusterUtilityByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoClusterUtilityByProjectResponse{}
+	_body, _err := client.GetAutoClusterUtilityByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the latest statistics information of an automatic materialized view in a specified project, including the definition, storage size, and row count.
+//
+// @param request - GetAutoMvDetailRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoMvDetailResponse
+func (client *Client) GetAutoMvDetailWithOptions(project *string, name *string, request *GetAutoMvDetailRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoMvDetailResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoMvDetail"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoMv/" + dara.PercentEncode(dara.StringValue(name)) + "/detail"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoMvDetailResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the latest statistics information of an automatic materialized view in a specified project, including the definition, storage size, and row count.
+//
+// @param request - GetAutoMvDetailRequest
+//
+// @return GetAutoMvDetailResponse
+func (client *Client) GetAutoMvDetail(project *string, name *string, request *GetAutoMvDetailRequest) (_result *GetAutoMvDetailResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoMvDetailResponse{}
+	_body, _err := client.GetAutoMvDetailWithOptions(project, name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the benefits and average storage usage of automatic materialized views for the current tenant within a specified date range.
+//
+// @param request - GetAutoMvUtilityRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoMvUtilityResponse
+func (client *Client) GetAutoMvUtilityWithOptions(request *GetAutoMvUtilityRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoMvUtilityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoMvUtility"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/autoMv/utility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoMvUtilityResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the benefits and average storage usage of automatic materialized views for the current tenant within a specified date range.
+//
+// @param request - GetAutoMvUtilityRequest
+//
+// @return GetAutoMvUtilityResponse
+func (client *Client) GetAutoMvUtility(request *GetAutoMvUtilityRequest) (_result *GetAutoMvUtilityResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoMvUtilityResponse{}
+	_body, _err := client.GetAutoMvUtilityWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the benefits and average storage usage of automatic materialized views for a specified project within a specified date range.
+//
+// @param request - GetAutoMvUtilityByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoMvUtilityByProjectResponse
+func (client *Client) GetAutoMvUtilityByProjectWithOptions(project *string, request *GetAutoMvUtilityByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoMvUtilityByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoMvUtilityByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoMv/utility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoMvUtilityByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the benefits and average storage usage of automatic materialized views for a specified project within a specified date range.
+//
+// @param request - GetAutoMvUtilityByProjectRequest
+//
+// @return GetAutoMvUtilityByProjectResponse
+func (client *Client) GetAutoMvUtilityByProject(project *string, request *GetAutoMvUtilityByProjectRequest) (_result *GetAutoMvUtilityByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoMvUtilityByProjectResponse{}
+	_body, _err := client.GetAutoMvUtilityByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the daily statistics of automatic materialized view metrics for the current tenant within a specified date range. You can view daily or cumulative values.
+//
+// @param request - GetAutoMvUtilityTrendRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoMvUtilityTrendResponse
+func (client *Client) GetAutoMvUtilityTrendWithOptions(request *GetAutoMvUtilityTrendRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoMvUtilityTrendResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.IsAccumulate) {
+		query["isAccumulate"] = request.IsAccumulate
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoMvUtilityTrend"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/autoMv/trend"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoMvUtilityTrendResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the daily statistics of automatic materialized view metrics for the current tenant within a specified date range. You can view daily or cumulative values.
+//
+// @param request - GetAutoMvUtilityTrendRequest
+//
+// @return GetAutoMvUtilityTrendResponse
+func (client *Client) GetAutoMvUtilityTrend(request *GetAutoMvUtilityTrendRequest) (_result *GetAutoMvUtilityTrendResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoMvUtilityTrendResponse{}
+	_body, _err := client.GetAutoMvUtilityTrendWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the daily automatic materialized view metrics for a specified project within a specified date range, supporting both daily and cumulative values.
+//
+// @param request - GetAutoMvUtilityTrendByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAutoMvUtilityTrendByProjectResponse
+func (client *Client) GetAutoMvUtilityTrendByProjectWithOptions(project *string, request *GetAutoMvUtilityTrendByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAutoMvUtilityTrendByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.IsAccumulate) {
+		query["isAccumulate"] = request.IsAccumulate
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAutoMvUtilityTrendByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoMv/trend"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAutoMvUtilityTrendByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the daily automatic materialized view metrics for a specified project within a specified date range, supporting both daily and cumulative values.
+//
+// @param request - GetAutoMvUtilityTrendByProjectRequest
+//
+// @return GetAutoMvUtilityTrendByProjectResponse
+func (client *Client) GetAutoMvUtilityTrendByProject(project *string, request *GetAutoMvUtilityTrendByProjectRequest) (_result *GetAutoMvUtilityTrendByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAutoMvUtilityTrendByProjectResponse{}
+	_body, _err := client.GetAutoMvUtilityTrendByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the active compute quota plan.
 //
 // @param headers - map
@@ -2014,6 +4397,716 @@ func (client *Client) GetConversationMessages(conversationId *string, request *G
 
 // Summary:
 //
+// Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+//
+// @param request - GetCrossRegionReplicationTrendsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCrossRegionReplicationTrendsResponse
+func (client *Client) GetCrossRegionReplicationTrendsWithOptions(projectName *string, request *GetCrossRegionReplicationTrendsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetCrossRegionReplicationTrendsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BackupRegion) {
+		query["backupRegion"] = request.BackupRegion
+	}
+
+	if !dara.IsNil(request.EndDate) {
+		query["endDate"] = request.EndDate
+	}
+
+	if !dara.IsNil(request.StartDate) {
+		query["startDate"] = request.StartDate
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCrossRegionReplicationTrends"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/crossRegionReplications/" + dara.PercentEncode(dara.StringValue(projectName)) + "/repTrends"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCrossRegionReplicationTrendsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+//
+// @param request - GetCrossRegionReplicationTrendsRequest
+//
+// @return GetCrossRegionReplicationTrendsResponse
+func (client *Client) GetCrossRegionReplicationTrends(projectName *string, request *GetCrossRegionReplicationTrendsRequest) (_result *GetCrossRegionReplicationTrendsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetCrossRegionReplicationTrendsResponse{}
+	_body, _err := client.GetCrossRegionReplicationTrendsWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the planned and actual resource usage of Elastic Compute Service (ECS) quotas for the tenant and region of the current call. You can aggregate CPU and memory metrics by average or maximum value. The maximum query time range is 7 days.
+//
+// @param request - GetEcsQuotaUsageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetEcsQuotaUsageResponse
+func (client *Client) GetEcsQuotaUsageWithOptions(nickname *string, request *GetEcsQuotaUsageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetEcsQuotaUsageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AggMethod) {
+		query["aggMethod"] = request.AggMethod
+	}
+
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.SubQuotaNickname) {
+		query["subQuotaNickname"] = request.SubQuotaNickname
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetEcsQuotaUsage"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotas/ecs/" + dara.PercentEncode(dara.StringValue(nickname)) + "/usage"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetEcsQuotaUsageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the planned and actual resource usage of Elastic Compute Service (ECS) quotas for the tenant and region of the current call. You can aggregate CPU and memory metrics by average or maximum value. The maximum query time range is 7 days.
+//
+// @param request - GetEcsQuotaUsageRequest
+//
+// @return GetEcsQuotaUsageResponse
+func (client *Client) GetEcsQuotaUsage(nickname *string, request *GetEcsQuotaUsageRequest) (_result *GetEcsQuotaUsageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetEcsQuotaUsageResponse{}
+	_body, _err := client.GetEcsQuotaUsageWithOptions(nickname, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the active plan for a specified MaxCompute quota and returns the plan name and quota group configurations. The result includes sub-quota configurations if sub-quotas exist.
+//
+// @param request - GetEffectivePlanRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetEffectivePlanResponse
+func (client *Client) GetEffectivePlanWithOptions(nickname *string, request *GetEffectivePlanRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetEffectivePlanResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetEffectivePlan"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotas/" + dara.PercentEncode(dara.StringValue(nickname)) + "/effectivePlan/"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetEffectivePlanResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the active plan for a specified MaxCompute quota and returns the plan name and quota group configurations. The result includes sub-quota configurations if sub-quotas exist.
+//
+// @param request - GetEffectivePlanRequest
+//
+// @return GetEffectivePlanResponse
+func (client *Client) GetEffectivePlan(nickname *string, request *GetEffectivePlanRequest) (_result *GetEffectivePlanResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetEffectivePlanResponse{}
+	_body, _err := client.GetEffectivePlanWithOptions(nickname, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
+//
+// @param request - GetExistUserResourceRegionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetExistUserResourceRegionResponse
+func (client *Client) GetExistUserResourceRegionWithOptions(request *GetExistUserResourceRegionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetExistUserResourceRegionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BillingMethod) {
+		query["billingMethod"] = request.BillingMethod
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["regionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetExistUserResourceRegion"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/userResources/regions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetExistUserResourceRegionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
+//
+// @param request - GetExistUserResourceRegionRequest
+//
+// @return GetExistUserResourceRegionResponse
+func (client *Client) GetExistUserResourceRegion(request *GetExistUserResourceRegionRequest) (_result *GetExistUserResourceRegionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetExistUserResourceRegionResponse{}
+	_body, _err := client.GetExistUserResourceRegionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the metadata of a function based on the project, schema, and function name, including the implementation class, referenced resources, owner, and creation time.
+//
+// @param request - GetFunctionInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetFunctionInfoResponse
+func (client *Client) GetFunctionInfoWithOptions(projectName *string, functionName *string, request *GetFunctionInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetFunctionInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetFunctionInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/functions/" + dara.PercentEncode(dara.StringValue(functionName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetFunctionInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the metadata of a function based on the project, schema, and function name, including the implementation class, referenced resources, owner, and creation time.
+//
+// @param request - GetFunctionInfoRequest
+//
+// @return GetFunctionInfoResponse
+func (client *Client) GetFunctionInfo(projectName *string, functionName *string, request *GetFunctionInfoRequest) (_result *GetFunctionInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetFunctionInfoResponse{}
+	_body, _err := client.GetFunctionInfoWithOptions(projectName, functionName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries whether the current tenant supports creating multi-zone MaxCompute projects in the requested region.
+//
+// @param request - GetIfSupportMultiAzRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetIfSupportMultiAzResponse
+func (client *Client) GetIfSupportMultiAzWithOptions(request *GetIfSupportMultiAzRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetIfSupportMultiAzResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetIfSupportMultiAz"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/multiAz/support"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetIfSupportMultiAzResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries whether the current tenant supports creating multi-zone MaxCompute projects in the requested region.
+//
+// @param request - GetIfSupportMultiAzRequest
+//
+// @return GetIfSupportMultiAzResponse
+func (client *Client) GetIfSupportMultiAz(request *GetIfSupportMultiAzRequest) (_result *GetIfSupportMultiAzResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetIfSupportMultiAzResponse{}
+	_body, _err := client.GetIfSupportMultiAzWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of an image by name and type. You can view the status and source for custom images, and the version and labels for built-in images.
+//
+// @param request - GetImageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetImageResponse
+func (client *Client) GetImageWithOptions(name *string, request *GetImageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetImageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetImage"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/images/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetImageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of an image by name and type. You can view the status and source for custom images, and the version and labels for built-in images.
+//
+// @param request - GetImageRequest
+//
+// @return GetImageResponse
+func (client *Client) GetImage(name *string, request *GetImageRequest) (_result *GetImageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetImageResponse{}
+	_body, _err := client.GetImageWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// @param request - GetJobAnalyzeQuotaDistributionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetJobAnalyzeQuotaDistributionResponse
+func (client *Client) GetJobAnalyzeQuotaDistributionWithOptions(request *GetJobAnalyzeQuotaDistributionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetJobAnalyzeQuotaDistributionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.Project) {
+		query["project"] = request.Project
+	}
+
+	if !dara.IsNil(request.QuotaNickname) {
+		query["quotaNickname"] = request.QuotaNickname
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	if !dara.IsNil(request.Timestamp) {
+		query["timestamp"] = request.Timestamp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetJobAnalyzeQuotaDistribution"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/analyze/quota/distribution"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetJobAnalyzeQuotaDistributionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// @param request - GetJobAnalyzeQuotaDistributionRequest
+//
+// @return GetJobAnalyzeQuotaDistributionResponse
+func (client *Client) GetJobAnalyzeQuotaDistribution(request *GetJobAnalyzeQuotaDistributionRequest) (_result *GetJobAnalyzeQuotaDistributionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetJobAnalyzeQuotaDistributionResponse{}
+	_body, _err := client.GetJobAnalyzeQuotaDistributionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// @param request - GetJobAnalyzeQuotaUsageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetJobAnalyzeQuotaUsageResponse
+func (client *Client) GetJobAnalyzeQuotaUsageWithOptions(request *GetJobAnalyzeQuotaUsageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetJobAnalyzeQuotaUsageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.Project) {
+		query["project"] = request.Project
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetJobAnalyzeQuotaUsage"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/analyze/quota/usage"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetJobAnalyzeQuotaUsageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// @param request - GetJobAnalyzeQuotaUsageRequest
+//
+// @return GetJobAnalyzeQuotaUsageResponse
+func (client *Client) GetJobAnalyzeQuotaUsage(request *GetJobAnalyzeQuotaUsageRequest) (_result *GetJobAnalyzeQuotaUsageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetJobAnalyzeQuotaUsageResponse{}
+	_body, _err := client.GetJobAnalyzeQuotaUsageWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// @param request - GetJobCountRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetJobCountResponse
+func (client *Client) GetJobCountWithOptions(request *GetJobCountRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetJobCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetJobCount"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/count"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetJobCountResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// @param request - GetJobCountRequest
+//
+// @return GetJobCountResponse
+func (client *Client) GetJobCount(request *GetJobCountRequest) (_result *GetJobCountResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetJobCountResponse{}
+	_body, _err := client.GetJobCountWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the basic information of a single job.
 //
 // @param headers - map
@@ -2055,6 +5148,72 @@ func (client *Client) GetJobInfo(instanceId *string) (_result *GetJobInfoRespons
 	headers := make(map[string]*string)
 	_result = &GetJobInfoResponse{}
 	_body, _err := client.GetJobInfoWithOptions(instanceId, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// @param request - GetJobLogViewRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetJobLogViewResponse
+func (client *Client) GetJobLogViewWithOptions(instanceId *string, request *GetJobLogViewRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetJobLogViewResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetJobLogView"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(instanceId)) + "/logView"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetJobLogViewResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// @param request - GetJobLogViewRequest
+//
+// @return GetJobLogViewResponse
+func (client *Client) GetJobLogView(instanceId *string, request *GetJobLogViewRequest) (_result *GetJobLogViewResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetJobLogViewResponse{}
+	_body, _err := client.GetJobLogViewWithOptions(instanceId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2147,6 +5306,147 @@ func (client *Client) GetJobResourceUsage(request *GetJobResourceUsageRequest) (
 	headers := make(map[string]*string)
 	_result = &GetJobResourceUsageResponse{}
 	_body, _err := client.GetJobResourceUsageWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// @param request - GetJobSummaryByPreComputeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetJobSummaryByPreComputeResponse
+func (client *Client) GetJobSummaryByPreComputeWithOptions(request *GetJobSummaryByPreComputeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetJobSummaryByPreComputeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetJobSummaryByPreCompute"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/summarizeByPreCompute"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetJobSummaryByPreComputeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// @param request - GetJobSummaryByPreComputeRequest
+//
+// @return GetJobSummaryByPreComputeResponse
+func (client *Client) GetJobSummaryByPreCompute(request *GetJobSummaryByPreComputeRequest) (_result *GetJobSummaryByPreComputeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetJobSummaryByPreComputeResponse{}
+	_body, _err := client.GetJobSummaryByPreComputeWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the running status and configuration of a Livy server by name, or refreshes the access token.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the billing methods and pricing of exclusive resource groups and elastic reserved compute resources for data transfer <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing).
+//
+// @param request - GetLivyServerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetLivyServerResponse
+func (client *Client) GetLivyServerWithOptions(livyServerName *string, request *GetLivyServerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetLivyServerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RefreshToken) {
+		query["refresh_token"] = request.RefreshToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetLivyServer"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver/" + dara.PercentEncode(dara.StringValue(livyServerName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetLivyServerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the running status and configuration of a Livy server by name, or refreshes the access token.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the billing methods and pricing of exclusive resource groups and elastic reserved compute resources for data transfer <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing).
+//
+// @param request - GetLivyServerRequest
+//
+// @return GetLivyServerResponse
+func (client *Client) GetLivyServer(livyServerName *string, request *GetLivyServerRequest) (_result *GetLivyServerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetLivyServerResponse{}
+	_body, _err := client.GetLivyServerWithOptions(livyServerName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2261,6 +5561,282 @@ func (client *Client) GetLogviewDownloadUrl(project *string, instance *string, r
 	headers := make(map[string]*string)
 	_result = &GetLogviewDownloadUrlResponse{}
 	_body, _err := client.GetLogviewDownloadUrlWithOptions(project, instance, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
+//
+// @param request - GetMaterializedViewRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMaterializedViewResponse
+func (client *Client) GetMaterializedViewWithOptions(projectName *string, name *string, request *GetMaterializedViewRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMaterializedViewResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMaterializedView"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/materializedViews/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMaterializedViewResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
+//
+// @param request - GetMaterializedViewRequest
+//
+// @return GetMaterializedViewResponse
+func (client *Client) GetMaterializedView(projectName *string, name *string, request *GetMaterializedViewRequest) (_result *GetMaterializedViewResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMaterializedViewResponse{}
+	_body, _err := client.GetMaterializedViewWithOptions(projectName, name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+//
+// @param request - GetMaterializedViewsUtilityRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMaterializedViewsUtilityResponse
+func (client *Client) GetMaterializedViewsUtilityWithOptions(request *GetMaterializedViewsUtilityRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMaterializedViewsUtilityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMaterializedViewsUtility"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/materializedViewsUtility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMaterializedViewsUtilityResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+//
+// @param request - GetMaterializedViewsUtilityRequest
+//
+// @return GetMaterializedViewsUtilityResponse
+func (client *Client) GetMaterializedViewsUtility(request *GetMaterializedViewsUtilityRequest) (_result *GetMaterializedViewsUtilityResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMaterializedViewsUtilityResponse{}
+	_body, _err := client.GetMaterializedViewsUtilityWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the usage count, saved compute resource usage, saved duration, and estimated computing costs of materialized views in a specified project.
+//
+// @param request - GetMaterializedViewsUtilityByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMaterializedViewsUtilityByProjectResponse
+func (client *Client) GetMaterializedViewsUtilityByProjectWithOptions(projectName *string, request *GetMaterializedViewsUtilityByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMaterializedViewsUtilityByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMaterializedViewsUtilityByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/materializedViewsUtility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMaterializedViewsUtilityByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Summarizes the usage count, saved compute resource usage, saved duration, and estimated computing costs of materialized views in a specified project.
+//
+// @param request - GetMaterializedViewsUtilityByProjectRequest
+//
+// @return GetMaterializedViewsUtilityByProjectResponse
+func (client *Client) GetMaterializedViewsUtilityByProject(projectName *string, request *GetMaterializedViewsUtilityByProjectRequest) (_result *GetMaterializedViewsUtilityByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMaterializedViewsUtilityByProjectResponse{}
+	_body, _err := client.GetMaterializedViewsUtilityByProjectWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// @param request - GetMetricRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMetricResponse
+func (client *Client) GetMetricWithOptions(category *string, metric *string, request *GetMetricRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMetricResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.Period) {
+		query["period"] = request.Period
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.SelectInfo) {
+		query["selectInfo"] = request.SelectInfo
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMetric"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/metric/" + dara.PercentEncode(dara.StringValue(category)) + "/" + dara.PercentEncode(dara.StringValue(metric))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMetricResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// @param request - GetMetricRequest
+//
+// @return GetMetricResponse
+func (client *Client) GetMetric(category *string, metric *string, request *GetMetricRequest) (_result *GetMetricResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMetricResponse{}
+	_body, _err := client.GetMetricWithOptions(category, metric, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2882,6 +6458,256 @@ func (client *Client) GetMmsTimer(sourceId *string, timerId *string) (_result *G
 
 // Summary:
 //
+// Performs a paging query on the materialized view recommendation records associated with the current tenant based on the recommendation ID.
+//
+// @param request - GetMvRecommendationRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMvRecommendationResponse
+func (client *Client) GetMvRecommendationWithOptions(id *string, request *GetMvRecommendationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMvRecommendationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMvRecommendation"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/mvRecommendations/" + dara.PercentEncode(dara.StringValue(id)) + "/projects"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMvRecommendationResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on the materialized view recommendation records associated with the current tenant based on the recommendation ID.
+//
+// @param request - GetMvRecommendationRequest
+//
+// @return GetMvRecommendationResponse
+func (client *Client) GetMvRecommendation(id *string, request *GetMvRecommendationRequest) (_result *GetMvRecommendationResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMvRecommendationResponse{}
+	_body, _err := client.GetMvRecommendationWithOptions(id, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+//
+// @param request - GetMvRecommendationsUtilityRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMvRecommendationsUtilityResponse
+func (client *Client) GetMvRecommendationsUtilityWithOptions(request *GetMvRecommendationsUtilityRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMvRecommendationsUtilityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMvRecommendationsUtility"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/mvRecommendationsUtility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMvRecommendationsUtilityResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+//
+// @param request - GetMvRecommendationsUtilityRequest
+//
+// @return GetMvRecommendationsUtilityResponse
+func (client *Client) GetMvRecommendationsUtility(request *GetMvRecommendationsUtilityRequest) (_result *GetMvRecommendationsUtilityResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMvRecommendationsUtilityResponse{}
+	_body, _err := client.GetMvRecommendationsUtilityWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the recommendation statistics for the latest day of a specified project, including the proportion of jobs that may benefit and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
+//
+// @param request - GetMvRecommendationsUtilityByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMvRecommendationsUtilityByProjectResponse
+func (client *Client) GetMvRecommendationsUtilityByProjectWithOptions(projectName *string, request *GetMvRecommendationsUtilityByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMvRecommendationsUtilityByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMvRecommendationsUtilityByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/mvRecommendationsUtility"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMvRecommendationsUtilityByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the recommendation statistics for the latest day of a specified project, including the proportion of jobs that may benefit and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
+//
+// @param request - GetMvRecommendationsUtilityByProjectRequest
+//
+// @return GetMvRecommendationsUtilityByProjectResponse
+func (client *Client) GetMvRecommendationsUtilityByProject(projectName *string, request *GetMvRecommendationsUtilityByProjectRequest) (_result *GetMvRecommendationsUtilityByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetMvRecommendationsUtilityByProjectResponse{}
+	_body, _err := client.GetMvRecommendationsUtilityByProjectWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the network connectivity in the current tenant by name and returns the connection status, associated VPC, and network configurations of the corresponding type.
+//
+// @param request - GetNetworkLinkRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetNetworkLinkResponse
+func (client *Client) GetNetworkLinkWithOptions(networkLinkName *string, request *GetNetworkLinkRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetNetworkLinkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetNetworkLink"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/networklinks/" + dara.PercentEncode(dara.StringValue(networkLinkName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetNetworkLinkResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the network connectivity in the current tenant by name and returns the connection status, associated VPC, and network configurations of the corresponding type.
+//
+// @param request - GetNetworkLinkRequest
+//
+// @return GetNetworkLinkResponse
+func (client *Client) GetNetworkLink(networkLinkName *string, request *GetNetworkLinkRequest) (_result *GetNetworkLinkResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetNetworkLinkResponse{}
+	_body, _err := client.GetNetworkLinkWithOptions(networkLinkName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Obtains the information about a package.
 //
 // @param request - GetPackageRequest
@@ -2939,6 +6765,72 @@ func (client *Client) GetPackage(projectName *string, packageName *string, reque
 	headers := make(map[string]*string)
 	_result = &GetPackageResponse{}
 	_body, _err := client.GetPackageWithOptions(projectName, packageName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看周期性任务详情
+//
+// @param request - GetPeriodicTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPeriodicTaskResponse
+func (client *Client) GetPeriodicTaskWithOptions(project *string, name *string, request *GetPeriodicTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetPeriodicTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPeriodicTask"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/periodicTasks/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPeriodicTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看周期性任务详情
+//
+// @param request - GetPeriodicTaskRequest
+//
+// @return GetPeriodicTaskResponse
+func (client *Client) GetPeriodicTask(project *string, name *string, request *GetPeriodicTaskRequest) (_result *GetPeriodicTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetPeriodicTaskResponse{}
+	_body, _err := client.GetPeriodicTaskWithOptions(project, name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3240,6 +7132,76 @@ func (client *Client) GetQuotaPlan(nickname *string, planName *string, request *
 
 // Summary:
 //
+// Queries the routing rule configurations under a specified sub-quota, including matching conditions, routing modes, and additional settings.
+//
+// @param request - GetQuotaRoutingRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetQuotaRoutingRuleResponse
+func (client *Client) GetQuotaRoutingRuleWithOptions(ruleName *string, request *GetQuotaRoutingRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetQuotaRoutingRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PathType) {
+		query["pathType"] = request.PathType
+	}
+
+	if !dara.IsNil(request.QuotaPath) {
+		query["quotaPath"] = request.QuotaPath
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetQuotaRoutingRule"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotaRoutingRules/" + dara.PercentEncode(dara.StringValue(ruleName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetQuotaRoutingRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the routing rule configurations under a specified sub-quota, including matching conditions, routing modes, and additional settings.
+//
+// @param request - GetQuotaRoutingRuleRequest
+//
+// @return GetQuotaRoutingRuleResponse
+func (client *Client) GetQuotaRoutingRule(ruleName *string, request *GetQuotaRoutingRuleRequest) (_result *GetQuotaRoutingRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetQuotaRoutingRuleResponse{}
+	_body, _err := client.GetQuotaRoutingRuleWithOptions(ruleName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Obtains the scheduling plan for a quota plan.
 //
 // @param request - GetQuotaScheduleRequest
@@ -3422,6 +7384,72 @@ func (client *Client) GetQuotaUsage(nickname *string, request *GetQuotaUsageRequ
 
 // Summary:
 //
+// Queries the metadata of a MaxCompute resource based on the project, schema, and resource name, including the resource type, size, and owner.
+//
+// @param request - GetResourceInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetResourceInfoResponse
+func (client *Client) GetResourceInfoWithOptions(projectName *string, resourceName *string, request *GetResourceInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetResourceInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetResourceInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/resources/" + dara.PercentEncode(dara.StringValue(resourceName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetResourceInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the metadata of a MaxCompute resource based on the project, schema, and resource name, including the resource type, size, and owner.
+//
+// @param request - GetResourceInfoRequest
+//
+// @return GetResourceInfoResponse
+func (client *Client) GetResourceInfo(projectName *string, resourceName *string, request *GetResourceInfoRequest) (_result *GetResourceInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetResourceInfoResponse{}
+	_body, _err := client.GetResourceInfoWithOptions(projectName, resourceName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Obtains the ACL-based permissions that is granted to a project-level role.
 //
 // @param headers - map
@@ -3592,7 +7620,7 @@ func (client *Client) GetRolePolicy(projectName *string, roleName *string) (_res
 
 // Summary:
 //
-// Obtains the running state data of jobs that are in the running state in a specified period of time.
+// Queries the runtime data of all running jobs within a specified time range.
 //
 // @param tmpReq - GetRunningJobsRequest
 //
@@ -3669,7 +7697,7 @@ func (client *Client) GetRunningJobsWithOptions(tmpReq *GetRunningJobsRequest, h
 
 // Summary:
 //
-// Obtains the running state data of jobs that are in the running state in a specified period of time.
+// Queries the runtime data of all running jobs within a specified time range.
 //
 // @param request - GetRunningJobsRequest
 //
@@ -3679,6 +7707,78 @@ func (client *Client) GetRunningJobs(request *GetRunningJobsRequest) (_result *G
 	headers := make(map[string]*string)
 	_result = &GetRunningJobsResponse{}
 	_body, _err := client.GetRunningJobsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the creation status by using the ticket ID returned by CreateSparkSession. After the creation is complete, the response includes the Spark session ID and returns the associated Livy server and Spark session information.
+//
+// Description:
+//
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this API operation.
+//
+// @param request - GetSparkSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSparkSessionResponse
+func (client *Client) GetSparkSessionWithOptions(ticketId *string, request *GetSparkSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSparkSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSparkSession"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver/sparksessions/" + dara.PercentEncode(dara.StringValue(ticketId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSparkSessionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the creation status by using the ticket ID returned by CreateSparkSession. After the creation is complete, the response includes the Spark session ID and returns the associated Livy server and Spark session information.
+//
+// Description:
+//
+// Make sure that you fully understand the <props="china">[billing methods and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing)
+//
+// <props="intl">[billing methods and pricing](https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing) of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this API operation.
+//
+// @param request - GetSparkSessionRequest
+//
+// @return GetSparkSessionResponse
+func (client *Client) GetSparkSession(ticketId *string, request *GetSparkSessionRequest) (_result *GetSparkSessionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetSparkSessionResponse{}
+	_body, _err := client.GetSparkSessionWithOptions(ticketId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3910,6 +8010,636 @@ func (client *Client) GetStorageSizeSummary(request *GetStorageSizeSummaryReques
 
 // Summary:
 //
+// Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+//
+// @param request - GetStorageSuggestionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStorageSuggestionResponse
+func (client *Client) GetStorageSuggestionWithOptions(request *GetStorageSuggestionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStorageSuggestionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AscOrder) {
+		query["ascOrder"] = request.AscOrder
+	}
+
+	if !dara.IsNil(request.OrderColumn) {
+		query["orderColumn"] = request.OrderColumn
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectPrefix) {
+		query["projectPrefix"] = request.ProjectPrefix
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStorageSuggestion"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/storage/cost/info"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStorageSuggestionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+//
+// @param request - GetStorageSuggestionRequest
+//
+// @return GetStorageSuggestionResponse
+func (client *Client) GetStorageSuggestion(request *GetStorageSuggestionRequest) (_result *GetStorageSuggestionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStorageSuggestionResponse{}
+	_body, _err := client.GetStorageSuggestionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries storage optimization suggestions for tables or partitions in a specified project. You can filter the results by storage type and paginate the response.
+//
+// @param request - GetStorageSuggestionByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStorageSuggestionByProjectResponse
+func (client *Client) GetStorageSuggestionByProjectWithOptions(project *string, request *GetStorageSuggestionByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStorageSuggestionByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AscOrder) {
+		query["ascOrder"] = request.AscOrder
+	}
+
+	if !dara.IsNil(request.OrderColumn) {
+		query["orderColumn"] = request.OrderColumn
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Partition) {
+		query["partition"] = request.Partition
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SuggestType) {
+		query["suggestType"] = request.SuggestType
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["table"] = request.Table
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStorageSuggestionByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/storage/cost/" + dara.PercentEncode(dara.StringValue(project)) + "/info"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStorageSuggestionByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries storage optimization suggestions for tables or partitions in a specified project. You can filter the results by storage type and paginate the response.
+//
+// @param request - GetStorageSuggestionByProjectRequest
+//
+// @return GetStorageSuggestionByProjectResponse
+func (client *Client) GetStorageSuggestionByProject(project *string, request *GetStorageSuggestionByProjectRequest) (_result *GetStorageSuggestionByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStorageSuggestionByProjectResponse{}
+	_body, _err := client.GetStorageSuggestionByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Exports tiered storage suggestions that meet the specified conditions within a project. If both thresholds are set to -1, platform suggestions are exported. Otherwise, the estimated results of the custom plan are exported. The file is generated asynchronously.
+//
+// @param request - GetStorageSuggestionDownloadUrlRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStorageSuggestionDownloadUrlResponse
+func (client *Client) GetStorageSuggestionDownloadUrlWithOptions(project *string, request *GetStorageSuggestionDownloadUrlRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStorageSuggestionDownloadUrlResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AscOrder) {
+		query["ascOrder"] = request.AscOrder
+	}
+
+	if !dara.IsNil(request.DayToLongTerm) {
+		query["dayToLongTerm"] = request.DayToLongTerm
+	}
+
+	if !dara.IsNil(request.DayToLowFrequency) {
+		query["dayToLowFrequency"] = request.DayToLowFrequency
+	}
+
+	if !dara.IsNil(request.OrderColumn) {
+		query["orderColumn"] = request.OrderColumn
+	}
+
+	if !dara.IsNil(request.Partition) {
+		query["partition"] = request.Partition
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SuggestType) {
+		query["suggestType"] = request.SuggestType
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["table"] = request.Table
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	if !dara.IsNil(request.UseVpcEndpoint) {
+		query["useVpcEndpoint"] = request.UseVpcEndpoint
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStorageSuggestionDownloadUrl"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/storage/cost/" + dara.PercentEncode(dara.StringValue(project)) + "/downloadUrl"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStorageSuggestionDownloadUrlResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Exports tiered storage suggestions that meet the specified conditions within a project. If both thresholds are set to -1, platform suggestions are exported. Otherwise, the estimated results of the custom plan are exported. The file is generated asynchronously.
+//
+// @param request - GetStorageSuggestionDownloadUrlRequest
+//
+// @return GetStorageSuggestionDownloadUrlResponse
+func (client *Client) GetStorageSuggestionDownloadUrl(project *string, request *GetStorageSuggestionDownloadUrlRequest) (_result *GetStorageSuggestionDownloadUrlResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStorageSuggestionDownloadUrlResponse{}
+	_body, _err := client.GetStorageSuggestionDownloadUrlWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Estimates the cost changes of tables and partitions in a project based on custom infrequent access and long-term storage thresholds. The first query may trigger a calculation.
+//
+// @param request - GetStorageSuggestionEstimateInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStorageSuggestionEstimateInfoResponse
+func (client *Client) GetStorageSuggestionEstimateInfoWithOptions(project *string, request *GetStorageSuggestionEstimateInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStorageSuggestionEstimateInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AscOrder) {
+		query["ascOrder"] = request.AscOrder
+	}
+
+	if !dara.IsNil(request.DayToLongTerm) {
+		query["dayToLongTerm"] = request.DayToLongTerm
+	}
+
+	if !dara.IsNil(request.DayToLowFrequency) {
+		query["dayToLowFrequency"] = request.DayToLowFrequency
+	}
+
+	if !dara.IsNil(request.OrderColumn) {
+		query["orderColumn"] = request.OrderColumn
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Partition) {
+		query["partition"] = request.Partition
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SuggestType) {
+		query["suggestType"] = request.SuggestType
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["table"] = request.Table
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStorageSuggestionEstimateInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/storage/cost/" + dara.PercentEncode(dara.StringValue(project)) + "/estimateInfo"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStorageSuggestionEstimateInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Estimates the cost changes of tables and partitions in a project based on custom infrequent access and long-term storage thresholds. The first query may trigger a calculation.
+//
+// @param request - GetStorageSuggestionEstimateInfoRequest
+//
+// @return GetStorageSuggestionEstimateInfoResponse
+func (client *Client) GetStorageSuggestionEstimateInfo(project *string, request *GetStorageSuggestionEstimateInfoRequest) (_result *GetStorageSuggestionEstimateInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStorageSuggestionEstimateInfoResponse{}
+	_body, _err := client.GetStorageSuggestionEstimateInfoWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Estimates the storage and access costs of a project based on custom thresholds for infrequent access and long-term storage. The first query may trigger computation.
+//
+// @param request - GetStorageSuggestionEstimateSummaryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStorageSuggestionEstimateSummaryResponse
+func (client *Client) GetStorageSuggestionEstimateSummaryWithOptions(project *string, request *GetStorageSuggestionEstimateSummaryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStorageSuggestionEstimateSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DayToLongTerm) {
+		query["dayToLongTerm"] = request.DayToLongTerm
+	}
+
+	if !dara.IsNil(request.DayToLowFrequency) {
+		query["dayToLowFrequency"] = request.DayToLowFrequency
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStorageSuggestionEstimateSummary"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/storage/cost/" + dara.PercentEncode(dara.StringValue(project)) + "/estimateSummary"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStorageSuggestionEstimateSummaryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Estimates the storage and access costs of a project based on custom thresholds for infrequent access and long-term storage. The first query may trigger computation.
+//
+// @param request - GetStorageSuggestionEstimateSummaryRequest
+//
+// @return GetStorageSuggestionEstimateSummaryResponse
+func (client *Client) GetStorageSuggestionEstimateSummary(project *string, request *GetStorageSuggestionEstimateSummaryRequest) (_result *GetStorageSuggestionEstimateSummaryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStorageSuggestionEstimateSummaryResponse{}
+	_body, _err := client.GetStorageSuggestionEstimateSummaryWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the tiered storage recommendation summary for the current tenant in a specified region, including the storage volume and costs for each storage type and the overall total.
+//
+// @param request - GetStorageSuggestionSummaryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStorageSuggestionSummaryResponse
+func (client *Client) GetStorageSuggestionSummaryWithOptions(request *GetStorageSuggestionSummaryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStorageSuggestionSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStorageSuggestionSummary"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/storage/cost/summary"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStorageSuggestionSummaryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the tiered storage recommendation summary for the current tenant in a specified region, including the storage volume and costs for each storage type and the overall total.
+//
+// @param request - GetStorageSuggestionSummaryRequest
+//
+// @return GetStorageSuggestionSummaryResponse
+func (client *Client) GetStorageSuggestionSummary(request *GetStorageSuggestionSummaryRequest) (_result *GetStorageSuggestionSummaryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStorageSuggestionSummaryResponse{}
+	_body, _err := client.GetStorageSuggestionSummaryWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the tiered storage suggestion summary for a specified project and compares the current storage volume and costs with the estimated results of the suggested plan.
+//
+// @param request - GetStorageSuggestionSummaryByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStorageSuggestionSummaryByProjectResponse
+func (client *Client) GetStorageSuggestionSummaryByProjectWithOptions(project *string, request *GetStorageSuggestionSummaryByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStorageSuggestionSummaryByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStorageSuggestionSummaryByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/storage/cost/" + dara.PercentEncode(dara.StringValue(project)) + "/summary"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStorageSuggestionSummaryByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the tiered storage suggestion summary for a specified project and compares the current storage volume and costs with the estimated results of the suggested plan.
+//
+// @param request - GetStorageSuggestionSummaryByProjectRequest
+//
+// @return GetStorageSuggestionSummaryByProjectResponse
+func (client *Client) GetStorageSuggestionSummaryByProject(project *string, request *GetStorageSuggestionSummaryByProjectRequest) (_result *GetStorageSuggestionSummaryByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStorageSuggestionSummaryByProjectResponse{}
+	_body, _err := client.GetStorageSuggestionSummaryByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the year-over-year changes in storage trends.
 //
 // @param tmpReq - GetStorageSummaryComparedRequest
@@ -4068,6 +8798,282 @@ func (client *Client) GetTableInfo(projectName *string, tableName *string, reque
 
 // Summary:
 //
+// Queries the MaxCompute tenant ID and the settings for a specified region.
+//
+// @param request - GetTenantRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTenantResponse
+func (client *Client) GetTenantWithOptions(request *GetTenantRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetTenantResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTenant"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTenantResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the MaxCompute tenant ID and the settings for a specified region.
+//
+// @param request - GetTenantRequest
+//
+// @return GetTenantResponse
+func (client *Client) GetTenant(request *GetTenantRequest) (_result *GetTenantResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetTenantResponse{}
+	_body, _err := client.GetTenantWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the policy of a specified tenant role. Returns an empty policy document if no policy is set.
+//
+// @param request - GetTenantRolePolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTenantRolePolicyResponse
+func (client *Client) GetTenantRolePolicyWithOptions(roleName *string, request *GetTenantRolePolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetTenantRolePolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTenantRolePolicy"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/roles/" + dara.PercentEncode(dara.StringValue(roleName)) + "/policy"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTenantRolePolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the policy of a specified tenant role. Returns an empty policy document if no policy is set.
+//
+// @param request - GetTenantRolePolicyRequest
+//
+// @return GetTenantRolePolicyResponse
+func (client *Client) GetTenantRolePolicy(roleName *string, request *GetTenantRolePolicyRequest) (_result *GetTenantRolePolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetTenantRolePolicyResponse{}
+	_body, _err := client.GetTenantRolePolicyWithOptions(roleName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the setting switches for a specified MaxCompute tenant and region.
+//
+// @param request - GetTenantSettingRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTenantSettingResponse
+func (client *Client) GetTenantSettingWithOptions(request *GetTenantSettingRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetTenantSettingResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTenantSetting"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/settings"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTenantSettingResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the setting switches for a specified MaxCompute tenant and region.
+//
+// @param request - GetTenantSettingRequest
+//
+// @return GetTenantSettingResponse
+func (client *Client) GetTenantSetting(request *GetTenantSettingRequest) (_result *GetTenantSettingResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetTenantSettingResponse{}
+	_body, _err := client.GetTenantSettingWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a user in the current tenant by account ID and returns the account information and associated tenant roles.
+//
+// @param request - GetTenantUserRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTenantUserResponse
+func (client *Client) GetTenantUserWithOptions(request *GetTenantUserRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetTenantUserResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccountId) {
+		query["accountId"] = request.AccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTenantUser"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/user"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTenantUserResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a user in the current tenant by account ID and returns the account information and associated tenant roles.
+//
+// @param request - GetTenantUserRequest
+//
+// @return GetTenantUserResponse
+func (client *Client) GetTenantUser(request *GetTenantUserRequest) (_result *GetTenantUserResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetTenantUserResponse{}
+	_body, _err := client.GetTenantUserWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Obtains the trusted projects of the current project.
 //
 // @param headers - map
@@ -4109,6 +9115,66 @@ func (client *Client) GetTrustedProjects(projectName *string) (_result *GetTrust
 	headers := make(map[string]*string)
 	_result = &GetTrustedProjectsResponse{}
 	_body, _err := client.GetTrustedProjectsWithOptions(projectName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the name and security level of a single project member based on the project name and user ID.
+//
+// @param request - GetUserInfoByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetUserInfoByProjectResponse
+func (client *Client) GetUserInfoByProjectWithOptions(projectName *string, userId *string, request *GetUserInfoByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetUserInfoByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetUserInfoByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/usersInfo/" + dara.PercentEncode(dara.StringValue(userId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetUserInfoByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the name and security level of a single project member based on the project name and user ID.
+//
+// @param request - GetUserInfoByProjectRequest
+//
+// @return GetUserInfoByProjectResponse
+func (client *Client) GetUserInfoByProject(projectName *string, userId *string, request *GetUserInfoByProjectRequest) (_result *GetUserInfoByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetUserInfoByProjectResponse{}
+	_body, _err := client.GetUserInfoByProjectWithOptions(projectName, userId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4209,6 +9275,76 @@ func (client *Client) KillJobs(request *KillJobsRequest) (_result *KillJobsRespo
 
 // Summary:
 //
+// Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+//
+// @param request - ListAllTenantRolesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAllTenantRolesResponse
+func (client *Client) ListAllTenantRolesWithOptions(request *ListAllTenantRolesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAllTenantRolesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAllTenantRoles"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/roles"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAllTenantRolesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+//
+// @param request - ListAllTenantRolesRequest
+//
+// @return ListAllTenantRolesResponse
+func (client *Client) ListAllTenantRoles(request *ListAllTenantRolesRequest) (_result *ListAllTenantRolesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAllTenantRolesResponse{}
+	_body, _err := client.ListAllTenantRolesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
 //
 // @param request - ListArtifactsRequest
@@ -4290,6 +9426,820 @@ func (client *Client) ListArtifacts(request *ListArtifactsRequest) (_result *Lis
 	headers := make(map[string]*string)
 	_result = &ListArtifactsResponse{}
 	_body, _err := client.ListArtifactsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+//
+// @param request - ListAutoClusterInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoClusterInfoResponse
+func (client *Client) ListAutoClusterInfoWithOptions(request *ListAutoClusterInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoClusterInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoClusterInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/autoCluster/info"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoClusterInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+//
+// @param request - ListAutoClusterInfoRequest
+//
+// @return ListAutoClusterInfoResponse
+func (client *Client) ListAutoClusterInfo(request *ListAutoClusterInfoRequest) (_result *ListAutoClusterInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoClusterInfoResponse{}
+	_body, _err := client.ListAutoClusterInfoWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for tables that have actual benefit records of auto-clustering in a project, and returns the clustering application dates and actual benefits. You can filter the results by schema and table, or call GetAutoClusterInfo to view the current clustering configuration of a table.
+//
+// @param request - ListAutoClusterInfoByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoClusterInfoByProjectResponse
+func (client *Client) ListAutoClusterInfoByProjectWithOptions(project *string, request *ListAutoClusterInfoByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoClusterInfoByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoClusterInfoByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoCluster/info"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoClusterInfoByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for tables that have actual benefit records of auto-clustering in a project, and returns the clustering application dates and actual benefits. You can filter the results by schema and table, or call GetAutoClusterInfo to view the current clustering configuration of a table.
+//
+// @param request - ListAutoClusterInfoByProjectRequest
+//
+// @return ListAutoClusterInfoByProjectResponse
+func (client *Client) ListAutoClusterInfoByProject(project *string, request *ListAutoClusterInfoByProjectRequest) (_result *ListAutoClusterInfoByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoClusterInfoByProjectResponse{}
+	_body, _err := client.ListAutoClusterInfoByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on the actual benefits of auto-clustering for a specified table. The paging records are aggregated by job signature and include saved CU hours, shuffle data volume, and job duration.
+//
+// @param request - ListAutoClusterJobInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoClusterJobInfoResponse
+func (client *Client) ListAutoClusterJobInfoWithOptions(project *string, table *string, request *ListAutoClusterJobInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoClusterJobInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SinceCreated) {
+		query["sinceCreated"] = request.SinceCreated
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoClusterJobInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/tables/" + dara.PercentEncode(dara.StringValue(table)) + "/autoCluster/jobInfo"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoClusterJobInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on the actual benefits of auto-clustering for a specified table. The paging records are aggregated by job signature and include saved CU hours, shuffle data volume, and job duration.
+//
+// @param request - ListAutoClusterJobInfoRequest
+//
+// @return ListAutoClusterJobInfoResponse
+func (client *Client) ListAutoClusterJobInfo(project *string, table *string, request *ListAutoClusterJobInfoRequest) (_result *ListAutoClusterJobInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoClusterJobInfoResponse{}
+	_body, _err := client.ListAutoClusterJobInfoWithOptions(project, table, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+//
+// @param request - ListAutoClusterSuggestionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoClusterSuggestionResponse
+func (client *Client) ListAutoClusterSuggestionWithOptions(request *ListAutoClusterSuggestionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoClusterSuggestionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Date) {
+		query["date"] = request.Date
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoClusterSuggestion"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/autoCluster/suggestion"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoClusterSuggestionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+//
+// @param request - ListAutoClusterSuggestionRequest
+//
+// @return ListAutoClusterSuggestionResponse
+func (client *Client) ListAutoClusterSuggestion(request *ListAutoClusterSuggestionRequest) (_result *ListAutoClusterSuggestionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoClusterSuggestionResponse{}
+	_body, _err := client.ListAutoClusterSuggestionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for the auto-clustering recommendations for a project in a specified analysis batch, and returns the recommended configurations, recommendation scores, and estimated Shuffle data savings. The results can be filtered by schema and table.
+//
+// @param request - ListAutoClusterSuggestionByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoClusterSuggestionByProjectResponse
+func (client *Client) ListAutoClusterSuggestionByProjectWithOptions(project *string, request *ListAutoClusterSuggestionByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoClusterSuggestionByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Date) {
+		query["date"] = request.Date
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoClusterSuggestionByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoCluster/suggestion"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoClusterSuggestionByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for the auto-clustering recommendations for a project in a specified analysis batch, and returns the recommended configurations, recommendation scores, and estimated Shuffle data savings. The results can be filtered by schema and table.
+//
+// @param request - ListAutoClusterSuggestionByProjectRequest
+//
+// @return ListAutoClusterSuggestionByProjectResponse
+func (client *Client) ListAutoClusterSuggestionByProject(project *string, request *ListAutoClusterSuggestionByProjectRequest) (_result *ListAutoClusterSuggestionByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoClusterSuggestionByProjectResponse{}
+	_body, _err := client.ListAutoClusterSuggestionByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the job instances that can benefit from the specified table in a selected analysis batch and the estimated shuffle data volume that can be saved for each instance.
+//
+// @param request - ListAutoClusterSuggestionJobInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoClusterSuggestionJobInfoResponse
+func (client *Client) ListAutoClusterSuggestionJobInfoWithOptions(project *string, table *string, request *ListAutoClusterSuggestionJobInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoClusterSuggestionJobInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Date) {
+		query["date"] = request.Date
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoClusterSuggestionJobInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/tables/" + dara.PercentEncode(dara.StringValue(table)) + "/autoCluster/suggestion/jobInfo"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoClusterSuggestionJobInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the job instances that can benefit from the specified table in a selected analysis batch and the estimated shuffle data volume that can be saved for each instance.
+//
+// @param request - ListAutoClusterSuggestionJobInfoRequest
+//
+// @return ListAutoClusterSuggestionJobInfoResponse
+func (client *Client) ListAutoClusterSuggestionJobInfo(project *string, table *string, request *ListAutoClusterSuggestionJobInfoRequest) (_result *ListAutoClusterSuggestionJobInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoClusterSuggestionJobInfoResponse{}
+	_body, _err := client.ListAutoClusterSuggestionJobInfoWithOptions(project, table, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query to retrieve the automatic materialized view benefit records for the current tenant within a specified date range, and supports paging and sorting by metrics such as the hit count.
+//
+// @param request - ListAutoMvRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoMvResponse
+func (client *Client) ListAutoMvWithOptions(request *ListAutoMvRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoMvResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoMv"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/autoMv/info"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoMvResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query to retrieve the automatic materialized view benefit records for the current tenant within a specified date range, and supports paging and sorting by metrics such as the hit count.
+//
+// @param request - ListAutoMvRequest
+//
+// @return ListAutoMvResponse
+func (client *Client) ListAutoMv(request *ListAutoMvRequest) (_result *ListAutoMvResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoMvResponse{}
+	_body, _err := client.ListAutoMvWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the benefit records of automatic materialized views for a specified project within a specified date range by using paging. The records support sorting by metrics such as the hit count.
+//
+// @param request - ListAutoMvByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoMvByProjectResponse
+func (client *Client) ListAutoMvByProjectWithOptions(project *string, request *ListAutoMvByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoMvByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoMvByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoMv/info"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoMvByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the benefit records of automatic materialized views for a specified project within a specified date range by using paging. The records support sorting by metrics such as the hit count.
+//
+// @param request - ListAutoMvByProjectRequest
+//
+// @return ListAutoMvByProjectResponse
+func (client *Client) ListAutoMvByProject(project *string, request *ListAutoMvByProjectRequest) (_result *ListAutoMvByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoMvByProjectResponse{}
+	_body, _err := client.ListAutoMvByProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+//
+// @param request - ListAutoMvProjectsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAutoMvProjectsResponse
+func (client *Client) ListAutoMvProjectsWithOptions(request *ListAutoMvProjectsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAutoMvProjectsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.Prefix) {
+		query["prefix"] = request.Prefix
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAutoMvProjects"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/autoMv/properties"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAutoMvProjectsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+//
+// @param request - ListAutoMvProjectsRequest
+//
+// @return ListAutoMvProjectsResponse
+func (client *Client) ListAutoMvProjects(request *ListAutoMvProjectsRequest) (_result *ListAutoMvProjectsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAutoMvProjectsResponse{}
+	_body, _err := client.ListAutoMvProjectsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the destination regions available for cross-region replication for a specified MaxCompute project and returns a list of region IDs. You can call this operation before configuring cross-region replication for a project to confirm the available destination regions. This operation is free of charge.
+//
+// @param request - ListAvailableReplicationRegionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAvailableReplicationRegionsResponse
+func (client *Client) ListAvailableReplicationRegionsWithOptions(projectName *string, request *ListAvailableReplicationRegionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAvailableReplicationRegionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAvailableReplicationRegions"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/crossRegionReplications/" + dara.PercentEncode(dara.StringValue(projectName)) + "/availableReplicationRegions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAvailableReplicationRegionsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the destination regions available for cross-region replication for a specified MaxCompute project and returns a list of region IDs. You can call this operation before configuring cross-region replication for a project to confirm the available destination regions. This operation is free of charge.
+//
+// @param request - ListAvailableReplicationRegionsRequest
+//
+// @return ListAvailableReplicationRegionsResponse
+func (client *Client) ListAvailableReplicationRegions(projectName *string, request *ListAvailableReplicationRegionsRequest) (_result *ListAvailableReplicationRegionsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAvailableReplicationRegionsResponse{}
+	_body, _err := client.ListAvailableReplicationRegionsWithOptions(projectName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4643,6 +10593,162 @@ func (client *Client) ListConversations(request *ListConversationsRequest) (_res
 
 // Summary:
 //
+// Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+//
+// @param request - ListCrossRegionReplicationsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCrossRegionReplicationsResponse
+func (client *Client) ListCrossRegionReplicationsWithOptions(request *ListCrossRegionReplicationsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListCrossRegionReplicationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BackupRegion) {
+		query["backupRegion"] = request.BackupRegion
+	}
+
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCrossRegionReplications"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/crossRegionReplications"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCrossRegionReplicationsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+//
+// @param request - ListCrossRegionReplicationsRequest
+//
+// @return ListCrossRegionReplicationsResponse
+func (client *Client) ListCrossRegionReplications(request *ListCrossRegionReplicationsRequest) (_result *ListCrossRegionReplicationsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListCrossRegionReplicationsResponse{}
+	_body, _err := client.ListCrossRegionReplicationsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the supported MaxCompute service endpoints and Tunnel data transfer endpoints in a specified region. Results are grouped by Internet, VPC, and Alibaba Cloud product interconnect network. Only configured network types for the region are returned.
+//
+// @param request - ListEndpointByRegionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListEndpointByRegionResponse
+func (client *Client) ListEndpointByRegionWithOptions(request *ListEndpointByRegionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListEndpointByRegionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListEndpointByRegion"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/endpoints"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListEndpointByRegionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the supported MaxCompute service endpoints and Tunnel data transfer endpoints in a specified region. Results are grouped by Internet, VPC, and Alibaba Cloud product interconnect network. Only configured network types for the region are returned.
+//
+// @param request - ListEndpointByRegionRequest
+//
+// @return ListEndpointByRegionResponse
+func (client *Client) ListEndpointByRegion(request *ListEndpointByRegionRequest) (_result *ListEndpointByRegionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListEndpointByRegionResponse{}
+	_body, _err := client.ListEndpointByRegionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Obtains functions in a MaxCompute project.
 //
 // @param request - ListFunctionsRequest
@@ -4712,6 +10818,84 @@ func (client *Client) ListFunctions(projectName *string, request *ListFunctionsR
 	headers := make(map[string]*string)
 	_result = &ListFunctionsResponse{}
 	_body, _err := client.ListFunctionsWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for images by image type and name prefix.
+//
+// @param request - ListImagesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListImagesResponse
+func (client *Client) ListImagesWithOptions(request *ListImagesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListImagesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.Prefix) {
+		query["prefix"] = request.Prefix
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListImages"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/images"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListImagesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for images by image type and name prefix.
+//
+// @param request - ListImagesRequest
+//
+// @return ListImagesResponse
+func (client *Client) ListImages(request *ListImagesRequest) (_result *ListImagesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListImagesResponse{}
+	_body, _err := client.ListImagesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5178,6 +11362,264 @@ func (client *Client) ListJobSnapshotInfos(request *ListJobSnapshotInfosRequest)
 	headers := make(map[string]*string)
 	_result = &ListJobSnapshotInfosResponse{}
 	_body, _err := client.ListJobSnapshotInfosWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the Livy servers of the current caller. Supports filtering by status, project, compute quota, image type, and configuration.
+//
+// @param request - ListLivyServerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListLivyServerResponse
+func (client *Client) ListLivyServerWithOptions(request *ListLivyServerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListLivyServerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ImageType) {
+		query["imageType"] = request.ImageType
+	}
+
+	if !dara.IsNil(request.LivyConfig) {
+		query["livyConfig"] = request.LivyConfig
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.QuotaNickName) {
+		query["quotaNickName"] = request.QuotaNickName
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListLivyServer"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListLivyServerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the Livy servers of the current caller. Supports filtering by status, project, compute quota, image type, and configuration.
+//
+// @param request - ListLivyServerRequest
+//
+// @return ListLivyServerResponse
+func (client *Client) ListLivyServer(request *ListLivyServerRequest) (_result *ListLivyServerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListLivyServerResponse{}
+	_body, _err := client.ListLivyServerWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+//
+// @param request - ListMaterializedViewJobInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMaterializedViewJobInfoResponse
+func (client *Client) ListMaterializedViewJobInfoWithOptions(projectName *string, name *string, request *ListMaterializedViewJobInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMaterializedViewJobInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMaterializedViewJobInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/materializedViews/" + dara.PercentEncode(dara.StringValue(name)) + "/jobs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMaterializedViewJobInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+//
+// @param request - ListMaterializedViewJobInfoRequest
+//
+// @return ListMaterializedViewJobInfoResponse
+func (client *Client) ListMaterializedViewJobInfo(projectName *string, name *string, request *ListMaterializedViewJobInfoRequest) (_result *ListMaterializedViewJobInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListMaterializedViewJobInfoResponse{}
+	_body, _err := client.ListMaterializedViewJobInfoWithOptions(projectName, name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+//
+// @param request - ListMaterializedViewsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMaterializedViewsResponse
+func (client *Client) ListMaterializedViewsWithOptions(projectName *string, request *ListMaterializedViewsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMaterializedViewsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["id"] = request.Id
+	}
+
+	if !dara.IsNil(request.MvFilter) {
+		query["mvFilter"] = request.MvFilter
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.Owner) {
+		query["owner"] = request.Owner
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMaterializedViews"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/materializedViews"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMaterializedViewsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+//
+// @param request - ListMaterializedViewsRequest
+//
+// @return ListMaterializedViewsResponse
+func (client *Client) ListMaterializedViews(projectName *string, request *ListMaterializedViewsRequest) (_result *ListMaterializedViewsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListMaterializedViewsResponse{}
+	_body, _err := client.ListMaterializedViewsWithOptions(projectName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6113,6 +12555,452 @@ func (client *Client) ListMmsTimers(sourceId *string, request *ListMmsTimersRequ
 
 // Summary:
 //
+// Queries the job instances in a specified project that may benefit from the materialized view recommendation by using paging.
+//
+// @param request - ListMvRecommendationJobInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMvRecommendationJobInfoResponse
+func (client *Client) ListMvRecommendationJobInfoWithOptions(projectName *string, id *string, request *ListMvRecommendationJobInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMvRecommendationJobInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMvRecommendationJobInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/mvRecommendations/" + dara.PercentEncode(dara.StringValue(id)) + "/jobs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMvRecommendationJobInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the job instances in a specified project that may benefit from the materialized view recommendation by using paging.
+//
+// @param request - ListMvRecommendationJobInfoRequest
+//
+// @return ListMvRecommendationJobInfoResponse
+func (client *Client) ListMvRecommendationJobInfo(projectName *string, id *string, request *ListMvRecommendationJobInfoRequest) (_result *ListMvRecommendationJobInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListMvRecommendationJobInfoResponse{}
+	_body, _err := client.ListMvRecommendationJobInfoWithOptions(projectName, id, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the materialized view recommendations for the current tenant by using paging. You can filter the results by analysis date and query operation type.
+//
+// @param request - ListMvRecommendationsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMvRecommendationsResponse
+func (client *Client) ListMvRecommendationsWithOptions(request *ListMvRecommendationsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMvRecommendationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMvRecommendations"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/mvRecommendations/projects"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMvRecommendationsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the materialized view recommendations for the current tenant by using paging. You can filter the results by analysis date and query operation type.
+//
+// @param request - ListMvRecommendationsRequest
+//
+// @return ListMvRecommendationsResponse
+func (client *Client) ListMvRecommendations(request *ListMvRecommendationsRequest) (_result *ListMvRecommendationsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListMvRecommendationsResponse{}
+	_body, _err := client.ListMvRecommendationsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on the materialized view recommendations associated with a specified project. You can filter the paging results by analysis date and query operation type.
+//
+// @param request - ListMvRecommendationsByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMvRecommendationsByProjectResponse
+func (client *Client) ListMvRecommendationsByProjectWithOptions(projectName *string, request *ListMvRecommendationsByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMvRecommendationsByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMvRecommendationsByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/mvRecommendations/projects/" + dara.PercentEncode(dara.StringValue(projectName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMvRecommendationsByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on the materialized view recommendations associated with a specified project. You can filter the paging results by analysis date and query operation type.
+//
+// @param request - ListMvRecommendationsByProjectRequest
+//
+// @return ListMvRecommendationsByProjectResponse
+func (client *Client) ListMvRecommendationsByProject(projectName *string, request *ListMvRecommendationsByProjectRequest) (_result *ListMvRecommendationsByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListMvRecommendationsByProjectResponse{}
+	_body, _err := client.ListMvRecommendationsByProjectWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the watchlist of the current caller. You can filter the results by resource type. If no watched resources match the filter conditions, an empty list is returned.
+//
+// @param tmpReq - ListMyFocusResourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMyFocusResourceResponse
+func (client *Client) ListMyFocusResourceWithOptions(tmpReq *ListMyFocusResourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMyFocusResourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListMyFocusResourceShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ResTypes) {
+		request.ResTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ResTypes, dara.String("resTypes"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResTypesShrink) {
+		query["resTypes"] = request.ResTypesShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMyFocusResource"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/myFocusResource"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMyFocusResourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the watchlist of the current caller. You can filter the results by resource type. If no watched resources match the filter conditions, an empty list is returned.
+//
+// @param request - ListMyFocusResourceRequest
+//
+// @return ListMyFocusResourceResponse
+func (client *Client) ListMyFocusResource(request *ListMyFocusResourceRequest) (_result *ListMyFocusResourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListMyFocusResourceResponse{}
+	_body, _err := client.ListMyFocusResourceWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the network connectivity of the current tenant in a specified region and returns the connectivity name, type, status, and associated VPC. To retrieve the connectivity configuration, invoke GetNetworkLink.
+//
+// @param request - ListNetworkLinksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListNetworkLinksResponse
+func (client *Client) ListNetworkLinksWithOptions(request *ListNetworkLinksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListNetworkLinksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListNetworkLinks"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/networklinks"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListNetworkLinksResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the network connectivity of the current tenant in a specified region and returns the connectivity name, type, status, and associated VPC. To retrieve the connectivity configuration, invoke GetNetworkLink.
+//
+// @param request - ListNetworkLinksRequest
+//
+// @return ListNetworkLinksResponse
+func (client *Client) ListNetworkLinks(request *ListNetworkLinksRequest) (_result *ListNetworkLinksResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListNetworkLinksResponse{}
+	_body, _err := client.ListNetworkLinksWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the accessible internet addresses configured for a specified MaxCompute project.
+//
+// @param request - ListOutboundInternetAddressRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListOutboundInternetAddressResponse
+func (client *Client) ListOutboundInternetAddressWithOptions(projectName *string, request *ListOutboundInternetAddressRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListOutboundInternetAddressResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListOutboundInternetAddress"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/outboundInternetAddress"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListOutboundInternetAddressResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the accessible internet addresses configured for a specified MaxCompute project.
+//
+// @param request - ListOutboundInternetAddressRequest
+//
+// @return ListOutboundInternetAddressResponse
+func (client *Client) ListOutboundInternetAddress(projectName *string, request *ListOutboundInternetAddressRequest) (_result *ListOutboundInternetAddressResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListOutboundInternetAddressResponse{}
+	_body, _err := client.ListOutboundInternetAddressWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the list of packages in a MaxCompute project.
 //
 // @param headers - map
@@ -6154,6 +13042,284 @@ func (client *Client) ListPackages(projectName *string) (_result *ListPackagesRe
 	headers := make(map[string]*string)
 	_result = &ListPackagesResponse{}
 	_body, _err := client.ListPackagesWithOptions(projectName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看周期性任务作业列表
+//
+// @param request - ListPeriodicTaskJobsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListPeriodicTaskJobsResponse
+func (client *Client) ListPeriodicTaskJobsWithOptions(project *string, name *string, request *ListPeriodicTaskJobsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListPeriodicTaskJobsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListPeriodicTaskJobs"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/periodicTasks/" + dara.PercentEncode(dara.StringValue(name)) + "/jobs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListPeriodicTaskJobsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看周期性任务作业列表
+//
+// @param request - ListPeriodicTaskJobsRequest
+//
+// @return ListPeriodicTaskJobsResponse
+func (client *Client) ListPeriodicTaskJobs(project *string, name *string, request *ListPeriodicTaskJobsRequest) (_result *ListPeriodicTaskJobsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListPeriodicTaskJobsResponse{}
+	_body, _err := client.ListPeriodicTaskJobsWithOptions(project, name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看周期性任务列表
+//
+// @param request - ListPeriodicTasksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListPeriodicTasksResponse
+func (client *Client) ListPeriodicTasksWithOptions(project *string, request *ListPeriodicTasksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListPeriodicTasksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.Schema) {
+		query["schema"] = request.Schema
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.TaskNamePrefix) {
+		query["taskNamePrefix"] = request.TaskNamePrefix
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListPeriodicTasks"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/periodicTasks"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListPeriodicTasksResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看周期性任务列表
+//
+// @param request - ListPeriodicTasksRequest
+//
+// @return ListPeriodicTasksResponse
+func (client *Client) ListPeriodicTasks(project *string, request *ListPeriodicTasksRequest) (_result *ListPeriodicTasksResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListPeriodicTasksResponse{}
+	_body, _err := client.ListPeriodicTasksWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
+//
+// @param request - ListProjectMvRecommendationsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListProjectMvRecommendationsResponse
+func (client *Client) ListProjectMvRecommendationsWithOptions(projectName *string, request *ListProjectMvRecommendationsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListProjectMvRecommendationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["order"] = request.Order
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["sortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.TableName) {
+		query["tableName"] = request.TableName
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListProjectMvRecommendations"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/mvRecommendations"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListProjectMvRecommendationsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
+//
+// @param request - ListProjectMvRecommendationsRequest
+//
+// @return ListProjectMvRecommendationsResponse
+func (client *Client) ListProjectMvRecommendations(projectName *string, request *ListProjectMvRecommendationsRequest) (_result *ListProjectMvRecommendationsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListProjectMvRecommendationsResponse{}
+	_body, _err := client.ListProjectMvRecommendationsWithOptions(projectName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6323,6 +13489,76 @@ func (client *Client) ListProjects(request *ListProjectsRequest) (_result *ListP
 
 // Summary:
 //
+// Queries the names of the routing rules configured for a specified sub-quota of the current tenant in the requested region.
+//
+// @param request - ListQuotaRoutingRulesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListQuotaRoutingRulesResponse
+func (client *Client) ListQuotaRoutingRulesWithOptions(request *ListQuotaRoutingRulesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListQuotaRoutingRulesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PathType) {
+		query["pathType"] = request.PathType
+	}
+
+	if !dara.IsNil(request.QuotaPath) {
+		query["quotaPath"] = request.QuotaPath
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListQuotaRoutingRules"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotaRoutingRules"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListQuotaRoutingRulesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the names of the routing rules configured for a specified sub-quota of the current tenant in the requested region.
+//
+// @param request - ListQuotaRoutingRulesRequest
+//
+// @return ListQuotaRoutingRulesResponse
+func (client *Client) ListQuotaRoutingRules(request *ListQuotaRoutingRulesRequest) (_result *ListQuotaRoutingRulesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListQuotaRoutingRulesResponse{}
+	_body, _err := client.ListQuotaRoutingRulesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a list of quotas.
 //
 // @param request - ListQuotasRequest
@@ -6483,6 +13719,66 @@ func (client *Client) ListQuotasPlans(nickname *string, request *ListQuotasPlans
 
 // Summary:
 //
+// Queries the MaxCompute resource plans and the instance status of resource plan instances that belong to the current Alibaba Cloud account.
+//
+// @param request - ListResourcePackageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListResourcePackageResponse
+func (client *Client) ListResourcePackageWithOptions(request *ListResourcePackageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListResourcePackageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListResourcePackage"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/resourcePackages/"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListResourcePackageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the MaxCompute resource plans and the instance status of resource plan instances that belong to the current Alibaba Cloud account.
+//
+// @param request - ListResourcePackageRequest
+//
+// @return ListResourcePackageResponse
+func (client *Client) ListResourcePackage(request *ListResourcePackageRequest) (_result *ListResourcePackageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListResourcePackageResponse{}
+	_body, _err := client.ListResourcePackageWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a list of resources in a MaxCompute project.
 //
 // @param request - ListResourcesRequest
@@ -6602,6 +13898,178 @@ func (client *Client) ListRoles(projectName *string) (_result *ListRolesResponse
 	headers := make(map[string]*string)
 	_result = &ListRolesResponse{}
 	_body, _err := client.ListRolesWithOptions(projectName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of schemas in a project. You can filter the schemas by name prefix and use a pagination cursor to retrieve subsequent results.
+//
+// @param request - ListSchemasRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSchemasResponse
+func (client *Client) ListSchemasWithOptions(projectName *string, request *ListSchemasRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSchemasResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.Prefix) {
+		query["prefix"] = request.Prefix
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSchemas"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/schemas"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSchemasResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of schemas in a project. You can filter the schemas by name prefix and use a pagination cursor to retrieve subsequent results.
+//
+// @param request - ListSchemasRequest
+//
+// @return ListSchemasResponse
+func (client *Client) ListSchemas(projectName *string, request *ListSchemasRequest) (_result *ListSchemasResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListSchemasResponse{}
+	_body, _err := client.ListSchemasWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看相似性作业列表
+//
+// @param request - ListSimilarJobInfosRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSimilarJobInfosResponse
+func (client *Client) ListSimilarJobInfosWithOptions(request *ListSimilarJobInfosRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSimilarJobInfosResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AscOrder) {
+		query["ascOrder"] = request.AscOrder
+	}
+
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["id"] = request.Id
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.OrderColumn) {
+		query["orderColumn"] = request.OrderColumn
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSimilarJobInfos"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/similarJobs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSimilarJobInfosResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看相似性作业列表
+//
+// @param request - ListSimilarJobInfosRequest
+//
+// @return ListSimilarJobInfosResponse
+func (client *Client) ListSimilarJobInfos(request *ListSimilarJobInfosRequest) (_result *ListSimilarJobInfosResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListSimilarJobInfosResponse{}
+	_body, _err := client.ListSimilarJobInfosWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6929,6 +14397,84 @@ func (client *Client) ListStorageTablesInfo(project *string, request *ListStorag
 
 // Summary:
 //
+// Queries the partitions of a specified table. You can filter results by partition specification and use a pagination cursor to retrieve subsequent results.
+//
+// @param request - ListTablePartitionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTablePartitionsResponse
+func (client *Client) ListTablePartitionsWithOptions(projectName *string, tableName *string, request *ListTablePartitionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTablePartitionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.PartitionSpec) {
+		query["partitionSpec"] = request.PartitionSpec
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTablePartitions"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/tables/" + dara.PercentEncode(dara.StringValue(tableName)) + "/partitions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTablePartitionsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the partitions of a specified table. You can filter results by partition specification and use a pagination cursor to retrieve subsequent results.
+//
+// @param request - ListTablePartitionsRequest
+//
+// @return ListTablePartitionsResponse
+func (client *Client) ListTablePartitions(projectName *string, tableName *string, request *ListTablePartitionsRequest) (_result *ListTablePartitionsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListTablePartitionsResponse{}
+	_body, _err := client.ListTablePartitionsWithOptions(projectName, tableName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a list of tables in a MaxCompute project.
 //
 // @param request - ListTablesRequest
@@ -7002,6 +14548,424 @@ func (client *Client) ListTables(projectName *string, request *ListTablesRequest
 	headers := make(map[string]*string)
 	_result = &ListTablesResponse{}
 	_body, _err := client.ListTablesWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the tag bindings of MaxCompute resources by region and resource type. You can filter the results by resource ID or tag, and use NextToken to query the next page.
+//
+// @param tmpReq - ListTagResourcesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTagResourcesResponse
+func (client *Client) ListTagResourcesWithOptions(tmpReq *ListTagResourcesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTagResourcesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListTagResourcesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ResourceId) {
+		request.ResourceIdShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ResourceId, dara.String("ResourceId"), dara.String("simple"))
+	}
+
+	if !dara.IsNil(tmpReq.Tag) {
+		request.TagShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Tag, dara.String("Tag"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceIdShrink) {
+		query["ResourceId"] = request.ResourceIdShrink
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["ResourceType"] = request.ResourceType
+	}
+
+	if !dara.IsNil(request.TagShrink) {
+		query["Tag"] = request.TagShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTagResources"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/tags"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTagResourcesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the tag bindings of MaxCompute resources by region and resource type. You can filter the results by resource ID or tag, and use NextToken to query the next page.
+//
+// @param request - ListTagResourcesRequest
+//
+// @return ListTagResourcesResponse
+func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_result *ListTagResourcesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListTagResourcesResponse{}
+	_body, _err := client.ListTagResourcesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries resources bound to a project, or projects bound to a tenant resource. The server reads association details in parallel and returns the current page of results in a single call.
+//
+// @param request - ListTenantObjectBindingsByAsyncRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTenantObjectBindingsByAsyncResponse
+func (client *Client) ListTenantObjectBindingsByAsyncWithOptions(request *ListTenantObjectBindingsByAsyncRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTenantObjectBindingsByAsyncResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Key) {
+		query["key"] = request.Key
+	}
+
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["regionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTenantObjectBindingsByAsync"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/objectBindingsByAsync"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTenantObjectBindingsByAsyncResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries resources bound to a project, or projects bound to a tenant resource. The server reads association details in parallel and returns the current page of results in a single call.
+//
+// @param request - ListTenantObjectBindingsByAsyncRequest
+//
+// @return ListTenantObjectBindingsByAsyncResponse
+func (client *Client) ListTenantObjectBindingsByAsync(request *ListTenantObjectBindingsByAsyncRequest) (_result *ListTenantObjectBindingsByAsyncResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListTenantObjectBindingsByAsyncResponse{}
+	_body, _err := client.ListTenantObjectBindingsByAsyncWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the users and their granted tenant roles in a specified MaxCompute tenant.
+//
+// @param request - ListTenantUsersRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTenantUsersResponse
+func (client *Client) ListTenantUsersWithOptions(request *ListTenantUsersRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTenantUsersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTenantUsers"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/users"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTenantUsersResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the users and their granted tenant roles in a specified MaxCompute tenant.
+//
+// @param request - ListTenantUsersRequest
+//
+// @return ListTenantUsersResponse
+func (client *Client) ListTenantUsers(request *ListTenantUsersRequest) (_result *ListTenantUsersResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListTenantUsersResponse{}
+	_body, _err := client.ListTenantUsersWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// @param tmpReq - ListTopJobInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTopJobInfoResponse
+func (client *Client) ListTopJobInfoWithOptions(metric *string, tmpReq *ListTopJobInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTopJobInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListTopJobInfoShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ProjectList) {
+		request.ProjectListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ProjectList, dara.String("projectList"), dara.String("simple"))
+	}
+
+	if !dara.IsNil(tmpReq.QuotaNicknameList) {
+		request.QuotaNicknameListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.QuotaNicknameList, dara.String("quotaNicknameList"), dara.String("simple"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.JobInfoType) {
+		query["jobInfoType"] = request.JobInfoType
+	}
+
+	if !dara.IsNil(request.ProjectListShrink) {
+		query["projectList"] = request.ProjectListShrink
+	}
+
+	if !dara.IsNil(request.QuotaNicknameListShrink) {
+		query["quotaNicknameList"] = request.QuotaNicknameListShrink
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	if !dara.IsNil(request.TopN) {
+		query["topN"] = request.TopN
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTopJobInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/analysis/job/" + dara.PercentEncode(dara.StringValue(metric)) + "/topN"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTopJobInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// @param request - ListTopJobInfoRequest
+//
+// @return ListTopJobInfoResponse
+func (client *Client) ListTopJobInfo(metric *string, request *ListTopJobInfoRequest) (_result *ListTopJobInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListTopJobInfoResponse{}
+	_body, _err := client.ListTopJobInfoWithOptions(metric, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the MaxCompute user resources of the current account. You can filter the resources by billing method and region ID.
+//
+// @param request - ListUserResourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListUserResourceResponse
+func (client *Client) ListUserResourceWithOptions(request *ListUserResourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListUserResourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BillingMethod) {
+		query["billingMethod"] = request.BillingMethod
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["regionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListUserResource"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/userResources/"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListUserResourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the MaxCompute user resources of the current account. You can filter the resources by billing method and region ID.
+//
+// @param request - ListUserResourceRequest
+//
+// @return ListUserResourceResponse
+func (client *Client) ListUserResource(request *ListUserResourceRequest) (_result *ListUserResourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListUserResourceResponse{}
+	_body, _err := client.ListUserResourceWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7122,6 +15086,467 @@ func (client *Client) ListUsersByRole(projectName *string, roleName *string) (_r
 	headers := make(map[string]*string)
 	_result = &ListUsersByRoleResponse{}
 	_body, _err := client.ListUsersByRoleWithOptions(projectName, roleName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the members of a project along with their user IDs and names. To filter by user conditions and paginate the results, use PageQueryProjectUserInfo.
+//
+// @param request - ListUsersInfoByProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListUsersInfoByProjectResponse
+func (client *Client) ListUsersInfoByProjectWithOptions(projectName *string, request *ListUsersInfoByProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListUsersInfoByProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Marker) {
+		query["marker"] = request.Marker
+	}
+
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListUsersInfoByProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/usersInfo"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListUsersInfoByProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the members of a project along with their user IDs and names. To filter by user conditions and paginate the results, use PageQueryProjectUserInfo.
+//
+// @param request - ListUsersInfoByProjectRequest
+//
+// @return ListUsersInfoByProjectResponse
+func (client *Client) ListUsersInfoByProject(projectName *string, request *ListUsersInfoByProjectRequest) (_result *ListUsersInfoByProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListUsersInfoByProjectResponse{}
+	_body, _err := client.ListUsersInfoByProjectWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the vSwitch zones supported in a specified region for configuring external server networks. If the region is omitted, the region of the current request is used.
+//
+// @param request - ListVswZonesByRegionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListVswZonesByRegionResponse
+func (client *Client) ListVswZonesByRegionWithOptions(request *ListVswZonesByRegionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListVswZonesByRegionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		query["regionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListVswZonesByRegion"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/listVswZonesByRegion"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListVswZonesByRegionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the vSwitch zones supported in a specified region for configuring external server networks. If the region is omitted, the region of the current request is used.
+//
+// @param request - ListVswZonesByRegionRequest
+//
+// @return ListVswZonesByRegionResponse
+func (client *Client) ListVswZonesByRegion(request *ListVswZonesByRegionRequest) (_result *ListVswZonesByRegionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListVswZonesByRegionResponse{}
+	_body, _err := client.ListVswZonesByRegionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Forwards supported requests to a Livy server in the Running state for the current calling user. Determines the result of the Livy request based on the data.code field in the response.
+//
+// Description:
+//
+// Retrieves instances that require cost analysis.
+//
+// @param request - LivyProxyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return LivyProxyResponse
+func (client *Client) LivyProxyWithOptions(livyServerName *string, request *LivyProxyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *LivyProxyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Body) {
+		body["body"] = request.Body
+	}
+
+	if !dara.IsNil(request.Headers) {
+		body["headers"] = request.Headers
+	}
+
+	if !dara.IsNil(request.Method) {
+		body["method"] = request.Method
+	}
+
+	if !dara.IsNil(request.Uri) {
+		body["uri"] = request.Uri
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("LivyProxy"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver/" + dara.PercentEncode(dara.StringValue(livyServerName)) + "/livy-proxy"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &LivyProxyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Forwards supported requests to a Livy server in the Running state for the current calling user. Determines the result of the Livy request based on the data.code field in the response.
+//
+// Description:
+//
+// Retrieves instances that require cost analysis.
+//
+// @param request - LivyProxyRequest
+//
+// @return LivyProxyResponse
+func (client *Client) LivyProxy(livyServerName *string, request *LivyProxyRequest) (_result *LivyProxyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &LivyProxyResponse{}
+	_body, _err := client.LivyProxyWithOptions(livyServerName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
+//
+// @param request - OperateOdpsCatalogRequest
+//
+// @param headers - OperateOdpsCatalogHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return OperateOdpsCatalogResponse
+func (client *Client) OperateOdpsCatalogWithOptions(request *OperateOdpsCatalogRequest, headers *OperateOdpsCatalogHeaders, runtime *dara.RuntimeOptions) (_result *OperateOdpsCatalogResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Body) {
+		body["body"] = request.Body
+	}
+
+	if !dara.IsNil(request.Headers) {
+		body["headers"] = request.Headers
+	}
+
+	if !dara.IsNil(request.Method) {
+		body["method"] = request.Method
+	}
+
+	if !dara.IsNil(request.PathName) {
+		body["pathName"] = request.PathName
+	}
+
+	if !dara.IsNil(request.SearchParams) {
+		body["searchParams"] = request.SearchParams
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.AkProven) {
+		realHeaders["AkProven"] = dara.String(dara.ToString(dara.StringValue(headers.AkProven)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("OperateOdpsCatalog"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/odpsCatalogs"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &OperateOdpsCatalogResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
+//
+// @param request - OperateOdpsCatalogRequest
+//
+// @return OperateOdpsCatalogResponse
+func (client *Client) OperateOdpsCatalog(request *OperateOdpsCatalogRequest) (_result *OperateOdpsCatalogResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := &OperateOdpsCatalogHeaders{}
+	_result = &OperateOdpsCatalogResponse{}
+	_body, _err := client.OperateOdpsCatalogWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Filters project members by name or user ID, sorts them by username, and returns a specified page. If both filter conditions are specified, members matching either condition are returned.
+//
+// @param request - PageQueryProjectUserInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PageQueryProjectUserInfoResponse
+func (client *Client) PageQueryProjectUserInfoWithOptions(projectName *string, request *PageQueryProjectUserInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *PageQueryProjectUserInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.UserId) {
+		query["userId"] = request.UserId
+	}
+
+	if !dara.IsNil(request.UserName) {
+		query["userName"] = request.UserName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PageQueryProjectUserInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/userInfo/pageQuery"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PageQueryProjectUserInfoResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Filters project members by name or user ID, sorts them by username, and returns a specified page. If both filter conditions are specified, members matching either condition are returned.
+//
+// @param request - PageQueryProjectUserInfoRequest
+//
+// @return PageQueryProjectUserInfoResponse
+func (client *Client) PageQueryProjectUserInfo(projectName *string, request *PageQueryProjectUserInfoRequest) (_result *PageQueryProjectUserInfoResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &PageQueryProjectUserInfoResponse{}
+	_body, _err := client.PageQueryProjectUserInfoWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries partial data and column information of a specified table to view the table structure and sample results. You can specify the maximum number of rows to return.
+//
+// @param request - PreviewTableRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PreviewTableResponse
+func (client *Client) PreviewTableWithOptions(projectName *string, tableName *string, request *PreviewTableRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *PreviewTableResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxItem) {
+		query["maxItem"] = request.MaxItem
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PreviewTable"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/tables/" + dara.PercentEncode(dara.StringValue(tableName)) + "/rows"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PreviewTableResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries partial data and column information of a specified table to view the table structure and sample results. You can specify the maximum number of rows to return.
+//
+// @param request - PreviewTableRequest
+//
+// @return PreviewTableResponse
+func (client *Client) PreviewTable(projectName *string, tableName *string, request *PreviewTableRequest) (_result *PreviewTableResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &PreviewTableResponse{}
+	_body, _err := client.PreviewTableWithOptions(projectName, tableName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7296,6 +15721,94 @@ func (client *Client) QueryDataAnalysisGraph(request *QueryDataAnalysisGraphRequ
 	headers := make(map[string]*string)
 	_result = &QueryDataAnalysisGraphResponse{}
 	_body, _err := client.QueryDataAnalysisGraphWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+//
+// @param request - QueryParentTunnelMetricRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryParentTunnelMetricResponse
+func (client *Client) QueryParentTunnelMetricWithOptions(metric *string, request *QueryParentTunnelMetricRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *QueryParentTunnelMetricResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Strategy) {
+		query["strategy"] = request.Strategy
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.GroupList) {
+		body["groupList"] = request.GroupList
+	}
+
+	if !dara.IsNil(request.Interval) {
+		body["interval"] = request.Interval
+	}
+
+	if !dara.IsNil(request.ParentQuotaNickname) {
+		body["parentQuotaNickname"] = request.ParentQuotaNickname
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryParentTunnelMetric"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/observations/tunnel/" + dara.PercentEncode(dara.StringValue(metric)) + "/forParent"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryParentTunnelMetricResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+//
+// @param request - QueryParentTunnelMetricRequest
+//
+// @return QueryParentTunnelMetricResponse
+func (client *Client) QueryParentTunnelMetric(metric *string, request *QueryParentTunnelMetricRequest) (_result *QueryParentTunnelMetricResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryParentTunnelMetricResponse{}
+	_body, _err := client.QueryParentTunnelMetricWithOptions(metric, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7835,6 +16348,467 @@ func (client *Client) QueryTunnelMetricDetail(metric *string, request *QueryTunn
 
 // Summary:
 //
+// Synchronizes the RAM user information of the current Alibaba Cloud account to the MaxCompute tenant. You can call this operation after adding new RAM users to the tenant.
+//
+// @param request - RefreshSubUsersRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RefreshSubUsersResponse
+func (client *Client) RefreshSubUsersWithOptions(request *RefreshSubUsersRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RefreshSubUsersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RefreshSubUsers"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/user/refreshSubUsers"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RefreshSubUsersResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Synchronizes the RAM user information of the current Alibaba Cloud account to the MaxCompute tenant. You can call this operation after adding new RAM users to the tenant.
+//
+// @param request - RefreshSubUsersRequest
+//
+// @return RefreshSubUsersResponse
+func (client *Client) RefreshSubUsers(request *RefreshSubUsersRequest) (_result *RefreshSubUsersResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RefreshSubUsersResponse{}
+	_body, _err := client.RefreshSubUsersWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes a custom image registered by the current tenant in MaxCompute by name.
+//
+// @param request - RemoveImageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveImageResponse
+func (client *Client) RemoveImageWithOptions(name *string, request *RemoveImageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveImageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveImage"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/images/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveImageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes a custom image registered by the current tenant in MaxCompute by name.
+//
+// @param request - RemoveImageRequest
+//
+// @return RemoveImageResponse
+func (client *Client) RemoveImage(name *string, request *RemoveImageRequest) (_result *RemoveImageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveImageResponse{}
+	_body, _err := client.RemoveImageWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes a specified project or quota from the watchlist of the current caller. It locates the watchlist entry based on the resource type and resource name without deleting the actual resource.
+//
+// @param request - RemoveMyFocusResourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveMyFocusResourceResponse
+func (client *Client) RemoveMyFocusResourceWithOptions(request *RemoveMyFocusResourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveMyFocusResourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResName) {
+		query["resName"] = request.ResName
+	}
+
+	if !dara.IsNil(request.ResType) {
+		query["resType"] = request.ResType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveMyFocusResource"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/myFocusResource"),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveMyFocusResourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes a specified project or quota from the watchlist of the current caller. It locates the watchlist entry based on the resource type and resource name without deleting the actual resource.
+//
+// @param request - RemoveMyFocusResourceRequest
+//
+// @return RemoveMyFocusResourceResponse
+func (client *Client) RemoveMyFocusResource(request *RemoveMyFocusResourceRequest) (_result *RemoveMyFocusResourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveMyFocusResourceResponse{}
+	_body, _err := client.RemoveMyFocusResourceWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes the network connectivity of the current tenant by name. Before you delete the network connectivity, you can call GetNetworkLink to verify the target network connectivity.
+//
+// @param request - RemoveNetworkLinkRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveNetworkLinkResponse
+func (client *Client) RemoveNetworkLinkWithOptions(networkLinkName *string, request *RemoveNetworkLinkRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveNetworkLinkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveNetworkLink"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/networklinks/" + dara.PercentEncode(dara.StringValue(networkLinkName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveNetworkLinkResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes the network connectivity of the current tenant by name. Before you delete the network connectivity, you can call GetNetworkLink to verify the target network connectivity.
+//
+// @param request - RemoveNetworkLinkRequest
+//
+// @return RemoveNetworkLinkResponse
+func (client *Client) RemoveNetworkLink(networkLinkName *string, request *RemoveNetworkLinkRequest) (_result *RemoveNetworkLinkResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveNetworkLinkResponse{}
+	_body, _err := client.RemoveNetworkLinkWithOptions(networkLinkName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified routing rule based on the sub-quota path and rule name.
+//
+// @param request - RemoveQuotaRoutingRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveQuotaRoutingRuleResponse
+func (client *Client) RemoveQuotaRoutingRuleWithOptions(ruleName *string, request *RemoveQuotaRoutingRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveQuotaRoutingRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PathType) {
+		query["pathType"] = request.PathType
+	}
+
+	if !dara.IsNil(request.QuotaPath) {
+		query["quotaPath"] = request.QuotaPath
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveQuotaRoutingRule"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotaRoutingRules/" + dara.PercentEncode(dara.StringValue(ruleName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveQuotaRoutingRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified routing rule based on the sub-quota path and rule name.
+//
+// @param request - RemoveQuotaRoutingRuleRequest
+//
+// @return RemoveQuotaRoutingRuleResponse
+func (client *Client) RemoveQuotaRoutingRule(ruleName *string, request *RemoveQuotaRoutingRuleRequest) (_result *RemoveQuotaRoutingRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveQuotaRoutingRuleResponse{}
+	_body, _err := client.RemoveQuotaRoutingRuleWithOptions(ruleName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes a specified role from a specified MaxCompute tenant.
+//
+// @param request - RemoveTenantRoleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveTenantRoleResponse
+func (client *Client) RemoveTenantRoleWithOptions(roleName *string, request *RemoveTenantRoleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveTenantRoleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveTenantRole"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/roles/" + dara.PercentEncode(dara.StringValue(roleName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveTenantRoleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes a specified role from a specified MaxCompute tenant.
+//
+// @param request - RemoveTenantRoleRequest
+//
+// @return RemoveTenantRoleResponse
+func (client *Client) RemoveTenantRole(roleName *string, request *RemoveTenantRoleRequest) (_result *RemoveTenantRoleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveTenantRoleResponse{}
+	_body, _err := client.RemoveTenantRoleWithOptions(roleName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes users from a specified MaxCompute tenant in batches by account ID.
+//
+// @param request - RemoveTenantUsersRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveTenantUsersResponse
+func (client *Client) RemoveTenantUsersWithOptions(request *RemoveTenantUsersRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveTenantUsersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveTenantUsers"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/users"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveTenantUsersResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes users from a specified MaxCompute tenant in batches by account ID.
+//
+// @param request - RemoveTenantUsersRequest
+//
+// @return RemoveTenantUsersResponse
+func (client *Client) RemoveTenantUsers(request *RemoveTenantUsersRequest) (_result *RemoveTenantUsersResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveTenantUsersResponse{}
+	_body, _err := client.RemoveTenantUsersWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.
 //
 // @param request - RespondAgentActionRequest
@@ -8058,6 +17032,67 @@ func (client *Client) RetryMmsTask(sourceId *string, taskId *string, request *Re
 	headers := make(map[string]*string)
 	_result = &RetryMmsTaskResponse{}
 	_body, _err := client.RetryMmsTaskWithOptions(sourceId, taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
+//
+// @param request - SetTableStorageTierRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetTableStorageTierResponse
+func (client *Client) SetTableStorageTierWithOptions(projectName *string, request *SetTableStorageTierRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SetTableStorageTierResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ToArray(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetTableStorageTier"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/tables/storageTier"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetTableStorageTierResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
+//
+// @param request - SetTableStorageTierRequest
+//
+// @return SetTableStorageTierResponse
+func (client *Client) SetTableStorageTier(projectName *string, request *SetTableStorageTierRequest) (_result *SetTableStorageTierResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SetTableStorageTierResponse{}
+	_body, _err := client.SetTableStorageTierWithOptions(projectName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8797,6 +17832,150 @@ func (client *Client) SumStorageMetricsByType(request *SumStorageMetricsByTypeRe
 
 // Summary:
 //
+// Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+//
+// @param request - SwitchCrossRegionReplicationRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SwitchCrossRegionReplicationResponse
+func (client *Client) SwitchCrossRegionReplicationWithOptions(projectName *string, request *SwitchCrossRegionReplicationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SwitchCrossRegionReplicationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SwitchCrossRegionReplication"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/crossRegionReplications/" + dara.PercentEncode(dara.StringValue(projectName)) + "/switch"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SwitchCrossRegionReplicationResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+//
+// @param request - SwitchCrossRegionReplicationRequest
+//
+// @return SwitchCrossRegionReplicationResponse
+func (client *Client) SwitchCrossRegionReplication(projectName *string, request *SwitchCrossRegionReplicationRequest) (_result *SwitchCrossRegionReplicationResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SwitchCrossRegionReplicationResponse{}
+	_body, _err := client.SwitchCrossRegionReplicationWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Attaches tags to multiple MaxCompute resources in a specified region. The request includes the resource type, a list of resource IDs, and tag key-value pairs.
+//
+// @param request - TagResourcesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TagResourcesResponse
+func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TagResourcesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceId) {
+		body["ResourceId"] = request.ResourceId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		body["ResourceType"] = request.ResourceType
+	}
+
+	if !dara.IsNil(request.Tag) {
+		body["Tag"] = request.Tag
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("TagResources"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/tags"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TagResourcesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Attaches tags to multiple MaxCompute resources in a specified region. The request includes the resource type, a list of resource IDs, and tag key-value pairs.
+//
+// @param request - TagResourcesRequest
+//
+// @return TagResourcesResponse
+func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagResourcesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &TagResourcesResponse{}
+	_body, _err := client.TagResourcesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Triggers a scheduled data migration task immediately.
 //
 // Description:
@@ -8868,6 +18047,250 @@ func (client *Client) TriggerMmsTimer(sourceId *string, timerId *string, request
 	headers := make(map[string]*string)
 	_result = &TriggerMmsTimerResponse{}
 	_body, _err := client.TriggerMmsTimerWithOptions(sourceId, timerId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes tags from MaxCompute resources of a specified type in a specified region. You can specify tag keys or request to remove all tags from the resources.
+//
+// @param tmpReq - UntagResourcesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UntagResourcesResponse
+func (client *Client) UntagResourcesWithOptions(tmpReq *UntagResourcesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UntagResourcesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UntagResourcesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ResourceId) {
+		request.ResourceIdShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ResourceId, dara.String("ResourceId"), dara.String("simple"))
+	}
+
+	if !dara.IsNil(tmpReq.TagKey) {
+		request.TagKeyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TagKey, dara.String("TagKey"), dara.String("simple"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.All) {
+		query["All"] = request.All
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceIdShrink) {
+		query["ResourceId"] = request.ResourceIdShrink
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["ResourceType"] = request.ResourceType
+	}
+
+	if !dara.IsNil(request.TagKeyShrink) {
+		query["TagKey"] = request.TagKeyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UntagResources"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/tags"),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UntagResourcesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes tags from MaxCompute resources of a specified type in a specified region. You can specify tag keys or request to remove all tags from the resources.
+//
+// @param request - UntagResourcesRequest
+//
+// @return UntagResourcesResponse
+func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *UntagResourcesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UntagResourcesResponse{}
+	_body, _err := client.UntagResourcesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Configures the automatic materialized view switch for a specified project and updates the storage quota. You can call ListAutoMvProjects to query the configuration results.
+//
+// @param request - UpdateAutoMvProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAutoMvProjectResponse
+func (client *Client) UpdateAutoMvProjectWithOptions(project *string, request *UpdateAutoMvProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAutoMvProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Enable) {
+		query["enable"] = request.Enable
+	}
+
+	if !dara.IsNil(request.StorageSize) {
+		query["storageSize"] = request.StorageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAutoMvProject"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v2/projects/" + dara.PercentEncode(dara.StringValue(project)) + "/autoMv/properties"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAutoMvProjectResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Configures the automatic materialized view switch for a specified project and updates the storage quota. You can call ListAutoMvProjects to query the configuration results.
+//
+// @param request - UpdateAutoMvProjectRequest
+//
+// @return UpdateAutoMvProjectResponse
+func (client *Client) UpdateAutoMvProject(project *string, request *UpdateAutoMvProjectRequest) (_result *UpdateAutoMvProjectResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateAutoMvProjectResponse{}
+	_body, _err := client.UpdateAutoMvProjectWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the scheduling configuration of a sub-quota under a pay-as-you-go compute quota, including job priority and the maximum number of compute units (CUs) per job.
+//
+// @param request - UpdateComputePayAsYouGoQuotaRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateComputePayAsYouGoQuotaResponse
+func (client *Client) UpdateComputePayAsYouGoQuotaWithOptions(nickname *string, request *UpdateComputePayAsYouGoQuotaRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateComputePayAsYouGoQuotaResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.EnablePriority) {
+		body["enablePriority"] = request.EnablePriority
+	}
+
+	if !dara.IsNil(request.ForceReservedMin) {
+		body["forceReservedMin"] = request.ForceReservedMin
+	}
+
+	if !dara.IsNil(request.Nickname) {
+		body["nickname"] = request.Nickname
+	}
+
+	if !dara.IsNil(request.SchedulerType) {
+		body["schedulerType"] = request.SchedulerType
+	}
+
+	if !dara.IsNil(request.SingleJobCULimit) {
+		body["singleJobCULimit"] = request.SingleJobCULimit
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateComputePayAsYouGoQuota"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotas/PayAsYouGo/" + dara.PercentEncode(dara.StringValue(nickname))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateComputePayAsYouGoQuotaResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the scheduling configuration of a sub-quota under a pay-as-you-go compute quota, including job priority and the maximum number of compute units (CUs) per job.
+//
+// @param request - UpdateComputePayAsYouGoQuotaRequest
+//
+// @return UpdateComputePayAsYouGoQuotaResponse
+func (client *Client) UpdateComputePayAsYouGoQuota(nickname *string, request *UpdateComputePayAsYouGoQuotaRequest) (_result *UpdateComputePayAsYouGoQuotaResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateComputePayAsYouGoQuotaResponse{}
+	_body, _err := client.UpdateComputePayAsYouGoQuotaWithOptions(nickname, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9095,6 +18518,96 @@ func (client *Client) UpdateComputeSubQuota(nickname *string, request *UpdateCom
 	headers := make(map[string]*string)
 	_result = &UpdateComputeSubQuotaResponse{}
 	_body, _err := client.UpdateComputeSubQuotaWithOptions(nickname, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Stops or restarts a specified Livy server, or marks the server as failed. Call GetLivyServer to query the status after the operation.
+//
+// Description:
+//
+// *Before calling this operation, make sure that you fully understand the <props="china">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/billing-1)
+//
+// <props="intl">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/computing-pricing-pay-as-you-go) for Spark jobs.**
+//
+// If you set status to Terminated, this operation stops the Livy server. If you call this operation when the Livy server is in the Running state, the state is updated to Terminating and the system attempts to stop the Livy server asynchronously. If the Livy server is in the Failed, Terminating, or Terminated state, the stop request is ignored. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+//
+// If you set status to Restarting, this operation restarts the Livy server. If you call this operation when the Livy server is in the Failed or Terminated state, the Livy server is restarted. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+//
+// @param request - UpdateLivyServerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateLivyServerResponse
+func (client *Client) UpdateLivyServerWithOptions(livyServerName *string, request *UpdateLivyServerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateLivyServerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ErrMsg) {
+		body["errMsg"] = request.ErrMsg
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateLivyServer"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/livyserver/" + dara.PercentEncode(dara.StringValue(livyServerName))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateLivyServerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Stops or restarts a specified Livy server, or marks the server as failed. Call GetLivyServer to query the status after the operation.
+//
+// Description:
+//
+// *Before calling this operation, make sure that you fully understand the <props="china">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/en/maxcompute/product-overview/billing-1)
+//
+// <props="intl">[pay-as-you-go billing method and pricing](https://www.alibabacloud.com/help/zh/maxcompute/product-overview/computing-pricing-pay-as-you-go) for Spark jobs.**
+//
+// If you set status to Terminated, this operation stops the Livy server. If you call this operation when the Livy server is in the Running state, the state is updated to Terminating and the system attempts to stop the Livy server asynchronously. If the Livy server is in the Failed, Terminating, or Terminated state, the stop request is ignored. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+//
+// If you set status to Restarting, this operation restarts the Livy server. If you call this operation when the Livy server is in the Failed or Terminated state, the Livy server is restarted. If the Livy server is in any other state, a 400 Bad Request exception is thrown.
+//
+// @param request - UpdateLivyServerRequest
+//
+// @return UpdateLivyServerResponse
+func (client *Client) UpdateLivyServer(livyServerName *string, request *UpdateLivyServerRequest) (_result *UpdateLivyServerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateLivyServerResponse{}
+	_body, _err := client.UpdateLivyServerWithOptions(livyServerName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9614,6 +19127,67 @@ func (client *Client) UpdateMmsTimer(sourceId *string, timerId *string, request 
 
 // Summary:
 //
+// Updates the outbound internet addresses configured for a specified MaxCompute project. New entries must comply with the outbound internet access rules of the project.
+//
+// @param request - UpdateOutboundInternetAddressRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateOutboundInternetAddressResponse
+func (client *Client) UpdateOutboundInternetAddressWithOptions(projectName *string, request *UpdateOutboundInternetAddressRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateOutboundInternetAddressResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateOutboundInternetAddress"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/outboundInternetAddress"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateOutboundInternetAddressResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the outbound internet addresses configured for a specified MaxCompute project. New entries must comply with the outbound internet access rules of the project.
+//
+// @param request - UpdateOutboundInternetAddressRequest
+//
+// @return UpdateOutboundInternetAddressResponse
+func (client *Client) UpdateOutboundInternetAddress(projectName *string, request *UpdateOutboundInternetAddressRequest) (_result *UpdateOutboundInternetAddressResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateOutboundInternetAddressResponse{}
+	_body, _err := client.UpdateOutboundInternetAddressWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the objects in a package and projects in which the package can be installed.
 //
 // @param request - UpdatePackageRequest
@@ -9922,6 +19496,194 @@ func (client *Client) UpdateProjectModelTier(projectName *string) (_result *Upda
 
 // Summary:
 //
+// Updates the permission properties of MaxCompute.
+//
+// @param request - UpdateProjectSecurityRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateProjectSecurityResponse
+func (client *Client) UpdateProjectSecurityWithOptions(projectName *string, request *UpdateProjectSecurityRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateProjectSecurityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateProjectSecurity"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/security"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateProjectSecurityResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the permission properties of MaxCompute.
+//
+// @param request - UpdateProjectSecurityRequest
+//
+// @return UpdateProjectSecurityResponse
+func (client *Client) UpdateProjectSecurity(projectName *string, request *UpdateProjectSecurityRequest) (_result *UpdateProjectSecurityResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateProjectSecurityResponse{}
+	_body, _err := client.UpdateProjectSecurityWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the status of a MaxCompute project.
+//
+// @param request - UpdateProjectStatusRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateProjectStatusResponse
+func (client *Client) UpdateProjectStatusWithOptions(projectName *string, request *UpdateProjectStatusRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateProjectStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Status) {
+		body["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateProjectStatus"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/status"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateProjectStatusResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the status of a MaxCompute project.
+//
+// @param request - UpdateProjectStatusRequest
+//
+// @return UpdateProjectStatusResponse
+func (client *Client) UpdateProjectStatus(projectName *string, request *UpdateProjectStatusRequest) (_result *UpdateProjectStatusResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateProjectStatusResponse{}
+	_body, _err := client.UpdateProjectStatusWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the trust settings of a project, specifically the list of trusted projects for a specified project.
+//
+// @param request - UpdateProjectTrustedProjectsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateProjectTrustedProjectsResponse
+func (client *Client) UpdateProjectTrustedProjectsWithOptions(projectName *string, request *UpdateProjectTrustedProjectsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateProjectTrustedProjectsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateProjectTrustedProjects"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/projects/" + dara.PercentEncode(dara.StringValue(projectName)) + "/trustedProjects"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateProjectTrustedProjectsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the trust settings of a project, specifically the list of trusted projects for a specified project.
+//
+// @param request - UpdateProjectTrustedProjectsRequest
+//
+// @return UpdateProjectTrustedProjectsResponse
+func (client *Client) UpdateProjectTrustedProjects(projectName *string, request *UpdateProjectTrustedProjectsRequest) (_result *UpdateProjectTrustedProjectsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateProjectTrustedProjectsResponse{}
+	_body, _err := client.UpdateProjectTrustedProjectsWithOptions(projectName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.
 //
 // @param request - UpdateQuotaPlanRequest
@@ -9993,6 +19755,77 @@ func (client *Client) UpdateQuotaPlan(nickname *string, planName *string, reques
 
 // Summary:
 //
+// Updates the configuration of a routing rule based on the sub-quota path and the existing rule name. If a different rule name is specified in the request body, the rule is renamed.
+//
+// @param request - UpdateQuotaRoutingRuleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateQuotaRoutingRuleResponse
+func (client *Client) UpdateQuotaRoutingRuleWithOptions(ruleName *string, request *UpdateQuotaRoutingRuleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateQuotaRoutingRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PathType) {
+		query["pathType"] = request.PathType
+	}
+
+	if !dara.IsNil(request.QuotaPath) {
+		query["quotaPath"] = request.QuotaPath
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateQuotaRoutingRule"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotaRoutingRules/" + dara.PercentEncode(dara.StringValue(ruleName))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateQuotaRoutingRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the configuration of a routing rule based on the sub-quota path and the existing rule name. If a different rule name is specified in the request body, the rule is renamed.
+//
+// @param request - UpdateQuotaRoutingRuleRequest
+//
+// @return UpdateQuotaRoutingRuleResponse
+func (client *Client) UpdateQuotaRoutingRule(ruleName *string, request *UpdateQuotaRoutingRuleRequest) (_result *UpdateQuotaRoutingRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateQuotaRoutingRuleResponse{}
+	_body, _err := client.UpdateQuotaRoutingRuleWithOptions(ruleName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.
 //
 // @param request - UpdateQuotaScheduleRequest
@@ -10055,6 +19888,296 @@ func (client *Client) UpdateQuotaSchedule(nickname *string, request *UpdateQuota
 	headers := make(map[string]*string)
 	_result = &UpdateQuotaScheduleResponse{}
 	_body, _err := client.UpdateQuotaScheduleWithOptions(nickname, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Replaces the policy of a specified tenant role. Set the policy to an empty string or the string {} to clear the policy.
+//
+// @param request - UpdateTenantRolePolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTenantRolePolicyResponse
+func (client *Client) UpdateTenantRolePolicyWithOptions(roleName *string, request *UpdateTenantRolePolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateTenantRolePolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTenantRolePolicy"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/roles/" + dara.PercentEncode(dara.StringValue(roleName)) + "/policy"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTenantRolePolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Replaces the policy of a specified tenant role. Set the policy to an empty string or the string {} to clear the policy.
+//
+// @param request - UpdateTenantRolePolicyRequest
+//
+// @return UpdateTenantRolePolicyResponse
+func (client *Client) UpdateTenantRolePolicy(roleName *string, request *UpdateTenantRolePolicyRequest) (_result *UpdateTenantRolePolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateTenantRolePolicyResponse{}
+	_body, _err := client.UpdateTenantRolePolicyWithOptions(roleName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants or revokes tenant roles for a specified tenant user. You can specify the roles to grant and revoke in a single call.
+//
+// @param request - UpdateTenantRolesToUserRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTenantRolesToUserResponse
+func (client *Client) UpdateTenantRolesToUserWithOptions(request *UpdateTenantRolesToUserRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateTenantRolesToUserResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    request.Body,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTenantRolesToUser"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/user/roles"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTenantRolesToUserResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants or revokes tenant roles for a specified tenant user. You can specify the roles to grant and revoke in a single call.
+//
+// @param request - UpdateTenantRolesToUserRequest
+//
+// @return UpdateTenantRolesToUserResponse
+func (client *Client) UpdateTenantRolesToUser(request *UpdateTenantRolesToUserRequest) (_result *UpdateTenantRolesToUserResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateTenantRolesToUserResponse{}
+	_body, _err := client.UpdateTenantRolesToUserWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables or disables a setting for a specified tenant and region. You can call GetTenantSetting to query the result.
+//
+// @param request - UpdateTenantSettingRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTenantSettingResponse
+func (client *Client) UpdateTenantSettingWithOptions(key *string, request *UpdateTenantSettingRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateTenantSettingResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.IsOpen) {
+		query["isOpen"] = request.IsOpen
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTenantSetting"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/settings/" + dara.PercentEncode(dara.StringValue(key))),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTenantSettingResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables or disables a setting for a specified tenant and region. You can call GetTenantSetting to query the result.
+//
+// @param request - UpdateTenantSettingRequest
+//
+// @return UpdateTenantSettingResponse
+func (client *Client) UpdateTenantSetting(key *string, request *UpdateTenantSettingRequest) (_result *UpdateTenantSettingResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateTenantSettingResponse{}
+	_body, _err := client.UpdateTenantSettingWithOptions(key, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants or revokes specified tenant roles for a user in the current tenant by account ID. The request parameters list the roles to be granted and revoked separately. If an eligible account has not joined the tenant, the API adds the user first.
+//
+// @param request - UpdateTenantUserRolesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTenantUserRolesResponse
+func (client *Client) UpdateTenantUserRolesWithOptions(request *UpdateTenantUserRolesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateTenantUserRolesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AccountId) {
+		body["accountId"] = request.AccountId
+	}
+
+	if !dara.IsNil(request.Grant) {
+		body["grant"] = request.Grant
+	}
+
+	if !dara.IsNil(request.Revoke) {
+		body["revoke"] = request.Revoke
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTenantUserRoles"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/tenants/user/roles/new"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTenantUserRolesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants or revokes specified tenant roles for a user in the current tenant by account ID. The request parameters list the roles to be granted and revoked separately. If an eligible account has not joined the tenant, the API adds the user first.
+//
+// @param request - UpdateTenantUserRolesRequest
+//
+// @return UpdateTenantUserRolesResponse
+func (client *Client) UpdateTenantUserRoles(request *UpdateTenantUserRolesRequest) (_result *UpdateTenantUserRolesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateTenantUserRolesResponse{}
+	_body, _err := client.UpdateTenantUserRolesWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10191,6 +20314,10 @@ func (client *Client) chatSseWithSSE_opYieldFunc(_yield chan *ChatSseResponse, _
 
 	if !dara.IsNil(request.Source) {
 		query["source"] = request.Source
+	}
+
+	if !dara.IsNil(request.WorkflowRequest) {
+		query["workflowRequest"] = request.WorkflowRequest
 	}
 
 	realHeaders := make(map[string]*string)

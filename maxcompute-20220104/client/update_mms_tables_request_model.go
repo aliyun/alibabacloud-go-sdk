@@ -51,6 +51,8 @@ type UpdateMmsTablesRequest struct {
 	// The list of names of the tables to be modified.
 	TableNames []*string `json:"tableNames,omitempty" xml:"tableNames,omitempty" type:"Repeated"`
 	// Deprecated
+	//
+	// Deprecated
 	Tables []*int64 `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
 }
 

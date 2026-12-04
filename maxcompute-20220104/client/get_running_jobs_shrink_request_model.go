@@ -24,11 +24,11 @@ type iGetRunningJobsShrinkRequest interface {
 }
 
 type GetRunningJobsShrinkRequest struct {
-	// The time when the query starts. This parameter specifies the time when a job is submitted.
+	// The start time of the query. This time refers to the submission time of the job.
 	//
-	// - The time range that is specified by the **from*	- and **to*	- request parameters is a closed interval. The start time and end time are included in the range. If the value of **from*	- is the same as the value of **to**, the time range is invalid, and a null value is returned.
+	// - The time range defined by the **from*	- and **to*	- request parameters is a closed interval, which means it includes both the start time and the end time. If the values of **from*	- and **to*	- are the same, the interval is invalid and the function returns an empty result.
 	//
-	// - The value is a UNIX timestamp that represents the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// - The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// This parameter is required.
 	//
@@ -44,19 +44,19 @@ type GetRunningJobsShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 20.
+	// The number of entries to return on each page. Default value: 10. Maximum value: 20.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The list of nicknames of quotas that are used by jobs.
+	// The list of quota nicknames used by the jobs.
 	QuotaNicknameListShrink *string `json:"quotaNicknameList,omitempty" xml:"quotaNicknameList,omitempty"`
-	// The time when the query ends. This parameter specifies the time when a job is submitted.
+	// The end time of the query. This time refers to the submission time of the job.
 	//
-	// - The time interval that is specified by the **from*	- and **to*	- request parameters is a closed interval. The start time and end time are included in the interval. If the value of **from*	- is the same as the value of **to**, the interval is invalid, and a null value is returned.
+	// - The time range defined by the **from*	- and **to*	- request parameters is a closed interval, which means it includes both the start time and the end time. If the values of **from*	- and **to*	- are the same, the interval is invalid and the function returns an empty result.
 	//
-	// - The value is a UNIX timestamp that represents the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// - The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// This parameter is required.
 	//

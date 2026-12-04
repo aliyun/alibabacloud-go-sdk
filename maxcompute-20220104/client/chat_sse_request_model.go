@@ -35,6 +35,8 @@ type iChatSseRequest interface {
 	GetSemanticPackId() *string
 	SetSource(v string) *ChatSseRequest
 	GetSource() *string
+	SetWorkflowRequest(v string) *ChatSseRequest
+	GetWorkflowRequest() *string
 }
 
 type ChatSseRequest struct {
@@ -114,6 +116,12 @@ type ChatSseRequest struct {
 	//
 	// openapi
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
+	// The workflow operation request. The value is a JSON string. This parameter is used to submit structured confirmation information for trial runs or full executions. The gateway verifies the confirmation ID, plan version, and source run record. This parameter is not required for regular conversations.
+	//
+	// example:
+	//
+	// {"action":"sample","confirmation":{"id":"550e8400-e29b-41d4-a716-446655440000","planVersion":"<saved plan version>"}}
+	WorkflowRequest *string `json:"workflowRequest,omitempty" xml:"workflowRequest,omitempty"`
 }
 
 func (s ChatSseRequest) String() string {
@@ -174,6 +182,10 @@ func (s *ChatSseRequest) GetSemanticPackId() *string {
 
 func (s *ChatSseRequest) GetSource() *string {
 	return s.Source
+}
+
+func (s *ChatSseRequest) GetWorkflowRequest() *string {
+	return s.WorkflowRequest
 }
 
 func (s *ChatSseRequest) SetAgentType(v string) *ChatSseRequest {
@@ -238,6 +250,11 @@ func (s *ChatSseRequest) SetSemanticPackId(v string) *ChatSseRequest {
 
 func (s *ChatSseRequest) SetSource(v string) *ChatSseRequest {
 	s.Source = &v
+	return s
+}
+
+func (s *ChatSseRequest) SetWorkflowRequest(v string) *ChatSseRequest {
+	s.WorkflowRequest = &v
 	return s
 }
 

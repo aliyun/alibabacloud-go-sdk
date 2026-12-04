@@ -289,6 +289,18 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// 9f8e7d6c5b4a39281706f5e4d3c2b1a0
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
+	// The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+	//
+	// example:
+	//
+	// {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"]}
+	WorkflowResult map[string]interface{} `json:"workflowResult,omitempty" xml:"workflowResult,omitempty"`
+	// The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.
+	//
+	// example:
+	//
+	// 1
+	WorkflowResultVersion *int32 `json:"workflowResultVersion,omitempty" xml:"workflowResultVersion,omitempty"`
 }
 
 func (s GetConversationMessagesResponseBodyDataMessages) String() string {
@@ -343,6 +355,14 @@ func (s *GetConversationMessagesResponseBodyDataMessages) GetTurnId() *string {
 	return s.TurnId
 }
 
+func (s *GetConversationMessagesResponseBodyDataMessages) GetWorkflowResult() map[string]interface{} {
+	return s.WorkflowResult
+}
+
+func (s *GetConversationMessagesResponseBodyDataMessages) GetWorkflowResultVersion() *int32 {
+	return s.WorkflowResultVersion
+}
+
 func (s *GetConversationMessagesResponseBodyDataMessages) SetAnswerPresentation(v map[string]interface{}) *GetConversationMessagesResponseBodyDataMessages {
 	s.AnswerPresentation = v
 	return s
@@ -395,6 +415,16 @@ func (s *GetConversationMessagesResponseBodyDataMessages) SetTimeline(v []map[st
 
 func (s *GetConversationMessagesResponseBodyDataMessages) SetTurnId(v string) *GetConversationMessagesResponseBodyDataMessages {
 	s.TurnId = &v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataMessages) SetWorkflowResult(v map[string]interface{}) *GetConversationMessagesResponseBodyDataMessages {
+	s.WorkflowResult = v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataMessages) SetWorkflowResultVersion(v int32) *GetConversationMessagesResponseBodyDataMessages {
+	s.WorkflowResultVersion = &v
 	return s
 }
 
@@ -644,6 +674,18 @@ type GetConversationMessagesResponseBodyDataMessagesCommandSelection struct {
 	//
 	// 9f8e7d6c5b4a39281706f5e4d3c2b1a0
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
+	// The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.
+	//
+	// example:
+	//
+	// {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"],"planVersion":"pv-example"}
+	WorkflowDraft map[string]interface{} `json:"workflowDraft,omitempty" xml:"workflowDraft,omitempty"`
+	// The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+	//
+	// example:
+	//
+	// {"executionId":"run-0123456789abcdef0123456789abcdef","planVersion":"pv-example","action":"sample","status":"started"}
+	WorkflowExecution map[string]interface{} `json:"workflowExecution,omitempty" xml:"workflowExecution,omitempty"`
 	// The ID of the Solutions workflow associated with the command.
 	//
 	// example:
@@ -684,6 +726,14 @@ func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) GetTur
 	return s.TurnId
 }
 
+func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) GetWorkflowDraft() map[string]interface{} {
+	return s.WorkflowDraft
+}
+
+func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) GetWorkflowExecution() map[string]interface{} {
+	return s.WorkflowExecution
+}
+
 func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) GetWorkflowId() *string {
 	return s.WorkflowId
 }
@@ -715,6 +765,16 @@ func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) SetSta
 
 func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) SetTurnId(v string) *GetConversationMessagesResponseBodyDataMessagesCommandSelection {
 	s.TurnId = &v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) SetWorkflowDraft(v map[string]interface{}) *GetConversationMessagesResponseBodyDataMessagesCommandSelection {
+	s.WorkflowDraft = v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) SetWorkflowExecution(v map[string]interface{}) *GetConversationMessagesResponseBodyDataMessagesCommandSelection {
+	s.WorkflowExecution = v
 	return s
 }
 

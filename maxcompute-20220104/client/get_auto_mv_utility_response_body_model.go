@@ -1,0 +1,278 @@
+// This file is auto-generated, don't edit it. Thanks.
+package client
+
+import (
+	"github.com/alibabacloud-go/tea/dara"
+)
+
+type iGetAutoMvUtilityResponseBody interface {
+	dara.Model
+	String() string
+	GoString() string
+	SetData(v *GetAutoMvUtilityResponseBodyData) *GetAutoMvUtilityResponseBody
+	GetData() *GetAutoMvUtilityResponseBodyData
+	SetErrorCode(v string) *GetAutoMvUtilityResponseBody
+	GetErrorCode() *string
+	SetErrorMsg(v string) *GetAutoMvUtilityResponseBody
+	GetErrorMsg() *string
+	SetHttpCode(v int32) *GetAutoMvUtilityResponseBody
+	GetHttpCode() *int32
+	SetRequestId(v string) *GetAutoMvUtilityResponseBody
+	GetRequestId() *string
+}
+
+type GetAutoMvUtilityResponseBody struct {
+	// The summary of benefits for automatic materialized views within the specified range.
+	Data *GetAutoMvUtilityResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// The error code returned when the request fails.
+	//
+	// example:
+	//
+	// InvalidArgument
+	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
+	// The error message returned when the request fails.
+	//
+	// example:
+	//
+	// The specified parameter is invalid.
+	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
+	// The HTTP status code of the request.
+	//
+	// example:
+	//
+	// 200
+	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
+	// The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+	//
+	// example:
+	//
+	// 0be3e0aa16667684362147582e038f
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+}
+
+func (s GetAutoMvUtilityResponseBody) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetAutoMvUtilityResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetAutoMvUtilityResponseBody) GetData() *GetAutoMvUtilityResponseBodyData {
+	return s.Data
+}
+
+func (s *GetAutoMvUtilityResponseBody) GetErrorCode() *string {
+	return s.ErrorCode
+}
+
+func (s *GetAutoMvUtilityResponseBody) GetErrorMsg() *string {
+	return s.ErrorMsg
+}
+
+func (s *GetAutoMvUtilityResponseBody) GetHttpCode() *int32 {
+	return s.HttpCode
+}
+
+func (s *GetAutoMvUtilityResponseBody) GetRequestId() *string {
+	return s.RequestId
+}
+
+func (s *GetAutoMvUtilityResponseBody) SetData(v *GetAutoMvUtilityResponseBodyData) *GetAutoMvUtilityResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBody) SetErrorCode(v string) *GetAutoMvUtilityResponseBody {
+	s.ErrorCode = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBody) SetErrorMsg(v string) *GetAutoMvUtilityResponseBody {
+	s.ErrorMsg = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBody) SetHttpCode(v int32) *GetAutoMvUtilityResponseBody {
+	s.HttpCode = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBody) SetRequestId(v string) *GetAutoMvUtilityResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBody) Validate() error {
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetAutoMvUtilityResponseBodyData struct {
+	// The number of times automatic materialized views are used to accelerate jobs.
+	//
+	// example:
+	//
+	// 12
+	Count *int64 `json:"count,omitempty" xml:"count,omitempty"`
+	// **[Deprecated]*	- Do not rely on this field. This field is not populated for range summaries.
+	//
+	// example:
+	//
+	// null
+	Date *string `json:"date,omitempty" xml:"date,omitempty"`
+	// The amount of compute data saved. For the unit, see savedCalculationUnit.
+	//
+	// example:
+	//
+	// 180
+	SavedCalculation *float64 `json:"savedCalculation,omitempty" xml:"savedCalculation,omitempty"`
+	// The compute costs saved. For the currency, see savedCalculationPriceUnit.
+	//
+	// example:
+	//
+	// 120
+	SavedCalculationPrice *float64 `json:"savedCalculationPrice,omitempty" xml:"savedCalculationPrice,omitempty"`
+	// The currency of the saved compute costs.
+	//
+	// example:
+	//
+	// RMB
+	SavedCalculationPriceUnit *string `json:"savedCalculationPriceUnit,omitempty" xml:"savedCalculationPriceUnit,omitempty"`
+	// The unit of the saved compute data.
+	//
+	// example:
+	//
+	// GB
+	SavedCalculationUnit *string `json:"savedCalculationUnit,omitempty" xml:"savedCalculationUnit,omitempty"`
+	// The amount of compute resources saved by automatic materialized views, in CU hours.
+	//
+	// example:
+	//
+	// 23.5
+	SavedCu *float64 `json:"savedCu,omitempty" xml:"savedCu,omitempty"`
+	// The job compute time saved, in seconds.
+	//
+	// example:
+	//
+	// 4800
+	SavedTime *float64 `json:"savedTime,omitempty" xml:"savedTime,omitempty"`
+	// The average storage usage during the statistical period. For the unit, see usedStorageUnit.
+	//
+	// example:
+	//
+	// 50
+	UsedStorage *float64 `json:"usedStorage,omitempty" xml:"usedStorage,omitempty"`
+	// The unit of the average storage usage.
+	//
+	// example:
+	//
+	// GB
+	UsedStorageUnit *string `json:"usedStorageUnit,omitempty" xml:"usedStorageUnit,omitempty"`
+}
+
+func (s GetAutoMvUtilityResponseBodyData) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetAutoMvUtilityResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetCount() *int64 {
+	return s.Count
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetDate() *string {
+	return s.Date
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetSavedCalculation() *float64 {
+	return s.SavedCalculation
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetSavedCalculationPrice() *float64 {
+	return s.SavedCalculationPrice
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetSavedCalculationPriceUnit() *string {
+	return s.SavedCalculationPriceUnit
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetSavedCalculationUnit() *string {
+	return s.SavedCalculationUnit
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetSavedCu() *float64 {
+	return s.SavedCu
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetSavedTime() *float64 {
+	return s.SavedTime
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetUsedStorage() *float64 {
+	return s.UsedStorage
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) GetUsedStorageUnit() *string {
+	return s.UsedStorageUnit
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetCount(v int64) *GetAutoMvUtilityResponseBodyData {
+	s.Count = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetDate(v string) *GetAutoMvUtilityResponseBodyData {
+	s.Date = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetSavedCalculation(v float64) *GetAutoMvUtilityResponseBodyData {
+	s.SavedCalculation = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetSavedCalculationPrice(v float64) *GetAutoMvUtilityResponseBodyData {
+	s.SavedCalculationPrice = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetSavedCalculationPriceUnit(v string) *GetAutoMvUtilityResponseBodyData {
+	s.SavedCalculationPriceUnit = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetSavedCalculationUnit(v string) *GetAutoMvUtilityResponseBodyData {
+	s.SavedCalculationUnit = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetSavedCu(v float64) *GetAutoMvUtilityResponseBodyData {
+	s.SavedCu = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetSavedTime(v float64) *GetAutoMvUtilityResponseBodyData {
+	s.SavedTime = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetUsedStorage(v float64) *GetAutoMvUtilityResponseBodyData {
+	s.UsedStorage = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) SetUsedStorageUnit(v string) *GetAutoMvUtilityResponseBodyData {
+	s.UsedStorageUnit = &v
+	return s
+}
+
+func (s *GetAutoMvUtilityResponseBodyData) Validate() error {
+	return dara.Validate(s)
+}
