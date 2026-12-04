@@ -78,7 +78,7 @@ type GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfiguration struc
 	//
 	// idp_my664lwkhpicbyzirog3xxxxx
 	IdentityProviderId *string `json:"IdentityProviderId,omitempty" xml:"IdentityProviderId,omitempty"`
-	// The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:
+	// The incremental callback status, which indicates whether to process incremental callback data from the IdP. Valid values:
 	//
 	// - disabled: Disabled.
 	//
@@ -98,7 +98,7 @@ type GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfiguration struc
 	LdapUdPullConfig *GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationLdapUdPullConfig `json:"LdapUdPullConfig,omitempty" xml:"LdapUdPullConfig,omitempty" type:"Struct"`
 	// The periodic synchronization configuration.
 	PeriodicSyncConfig *GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationPeriodicSyncConfig `json:"PeriodicSyncConfig,omitempty" xml:"PeriodicSyncConfig,omitempty" type:"Struct"`
-	// The periodic verification status, which specifies whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
+	// The periodic verification status, which indicates whether to periodically verify data differences between IDaaS and the identity provider. Valid values:
 	//
 	// - disabled: Disabled.
 	//
@@ -228,37 +228,37 @@ func (s *GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfiguration) 
 }
 
 type GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationLdapUdPullConfig struct {
-	// The group member attribute name.
+	// The group member identifier.
 	//
 	// example:
 	//
 	// group
 	GroupMemberAttributeName *string `json:"GroupMemberAttributeName,omitempty" xml:"GroupMemberAttributeName,omitempty"`
-	// The group ObjectClass.
+	// The group object class.
 	//
 	// example:
 	//
 	// member
 	GroupObjectClass *string `json:"GroupObjectClass,omitempty" xml:"GroupObjectClass,omitempty"`
-	// The custom filter for groups.
+	// The custom group filter.
 	//
 	// example:
 	//
 	// (|(cn=test)(group=test@test.com))
 	GroupObjectClassCustomFilter *string `json:"GroupObjectClassCustomFilter,omitempty" xml:"GroupObjectClassCustomFilter,omitempty"`
-	// The organization ObjectClass.
+	// The organization object class.
 	//
 	// example:
 	//
 	// ou,top
 	OrganizationUnitObjectClass *string `json:"OrganizationUnitObjectClass,omitempty" xml:"OrganizationUnitObjectClass,omitempty"`
-	// The user ObjectClass.
+	// The user object class.
 	//
 	// example:
 	//
 	// ou,top
 	UserObjectClass *string `json:"UserObjectClass,omitempty" xml:"UserObjectClass,omitempty"`
-	// The custom filter for users.
+	// The custom user filter.
 	//
 	// example:
 	//
@@ -339,13 +339,13 @@ type GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationPeriod
 	//
 	// 0 45 1 	- 	- ?
 	PeriodicSyncCron *string `json:"PeriodicSyncCron,omitempty" xml:"PeriodicSyncCron,omitempty"`
-	// The execution time points. For example, [3, 5] indicates that the task runs once between 3:00 and 4:00 and once between 5:00 and 6:00.
+	// The execution time points. For example, [3, 5] indicates that the task is executed once from 03:00 to 04:00 and once from 05:00 to 06:00.
 	//
 	// example:
 	//
-	// [3,5]
+	// 3
 	PeriodicSyncTimes *int32 `json:"PeriodicSyncTimes,omitempty" xml:"PeriodicSyncTimes,omitempty"`
-	// The periodic synchronization type.
+	// The type.
 	//
 	// example:
 	//
@@ -399,7 +399,7 @@ type GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationPullPr
 	//
 	// 10
 	GroupDeletedThreshold *int32 `json:"GroupDeletedThreshold,omitempty" xml:"GroupDeletedThreshold,omitempty"`
-	// The threshold for the number of deleted organizational units. If the number of deleted organizational units exceeds this value, the synchronization task is terminated.
+	// The threshold for the number of deleted organizations. If the number of deleted organizations exceeds this value, the synchronization task is terminated.
 	//
 	// example:
 	//
@@ -453,9 +453,9 @@ func (s *GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationPu
 }
 
 type GetIdentityProviderUdPullConfigurationResponseBodyUdPullConfigurationUdSyncScopeConfig struct {
-	// The list of source scope nodes.
+	// The list of source synchronization nodes.
 	SourceScopes []*string `json:"SourceScopes,omitempty" xml:"SourceScopes,omitempty" type:"Repeated"`
-	// The target scope node.
+	// The target synchronization node.
 	//
 	// example:
 	//

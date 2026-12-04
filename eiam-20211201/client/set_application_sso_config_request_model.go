@@ -469,7 +469,7 @@ type SetApplicationSsoConfigRequestSamlSsoConfig struct {
 	AssertionSigned *bool `json:"AssertionSigned,omitempty" xml:"AssertionSigned,omitempty"`
 	// The configuration of additional user attributes included in the SAML assertion.
 	AttributeStatements []*SetApplicationSsoConfigRequestSamlSsoConfigAttributeStatements `json:"AttributeStatements,omitempty" xml:"AttributeStatements,omitempty" type:"Repeated"`
-	// The default RelayState value. When a user\\"s single sign-on (SSO) logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.
+	// The default RelayState value. When a user\"s single sign-on (SSO) logon request is initiated by EIAM, the SAML response provided by EIAM specifies the RelayState as this value.
 	//
 	// example:
 	//

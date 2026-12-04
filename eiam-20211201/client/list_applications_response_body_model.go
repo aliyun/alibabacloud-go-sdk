@@ -26,7 +26,7 @@ type ListApplicationsResponseBody struct {
 	//
 	// 0441BD79-92F3-53AA-8657-F8CE4A2B912A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of items in the list.
+	// The total number of entries in the list.
 	//
 	// example:
 	//
@@ -107,11 +107,17 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// SAML Application
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
+	// The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+	//
+	// example:
+	//
+	// standard
+	ApplicationSceneType *string `json:"ApplicationSceneType,omitempty" xml:"ApplicationSceneType,omitempty"`
 	// The source from which the application is created. Valid values:
 	//
-	// - urn:alibaba:idaas:app:source:template: application template
+	// - urn:alibaba:idaas:app:source:template: application template.
 	//
-	// - urn:alibaba:idaas:app:source:standard: standard protocol
+	// - urn:alibaba:idaas:app:source:standard: standard protocol.
 	//
 	// example:
 	//
@@ -141,21 +147,21 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// A test application
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The features supported by the application, returned as a JSON array string. Valid values:
+	// The features supported by the application. The value is returned as a JSON array string. Valid values:
 	//
-	// - sso: single sign-on
+	// - sso: single sign-on.
 	//
-	// - slo: single logout
+	// - slo: single logout.
 	//
-	// - provision: account synchronization
+	// - provision: account synchronization.
 	//
-	// - api_invoke: API publication
+	// - api_invoke: API publication.
 	//
-	// - m2m_client: M2M client
+	// - m2m_client: M2M client capability.
 	//
-	// - resource_server: resource server
+	// - resource_server: API service capability.
 	//
-	// - other: other
+	// - other: fallback.
 	//
 	// example:
 	//
@@ -173,7 +179,7 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// https://img.alicdn.com/imgextra/i4/O1CN01lvYwpv1aGowQXDML9_!!6000000003303-0-tps-580-580.jpg
 	LogoUrl *string `json:"LogoUrl,omitempty" xml:"LogoUrl,omitempty"`
-	// The service code of the cloud service that manages the application template.
+	// The ServiceCode of the cloud service that manages the application template.
 	//
 	// example:
 	//
@@ -205,13 +211,13 @@ type ListApplicationsResponseBodyApplications struct {
 	ServiceManaged *bool `json:"ServiceManaged,omitempty" xml:"ServiceManaged,omitempty"`
 	// The single sign-on (SSO) protocol. Valid values:
 	//
-	// - saml2: SAML 2.0 protocol
+	// - saml2: SAML 2.0 protocol.
 	//
-	// - oidc: OpenID Connect protocol
+	// - oidc: OpenID Connect protocol.
 	//
-	// - oauth2/m2m: OAuth 2.0 protocol
+	// - oauth2/m2m: OAuth 2.0 protocol.
 	//
-	// - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols
+	// - oidc+oauth2/m2m: OpenID Connect and OAuth 2.0 protocols.
 	//
 	// example:
 	//
@@ -219,11 +225,11 @@ type ListApplicationsResponseBodyApplications struct {
 	SsoType *string `json:"SsoType,omitempty" xml:"SsoType,omitempty"`
 	// The status of the application. Valid values:
 	//
-	// - enabled: enabled
+	// - enabled: enabled.
 	//
-	// - disabled: disabled
+	// - disabled: disabled.
 	//
-	// - deleted: soft deleted
+	// - deleted: soft deleted.
 	//
 	// example:
 	//
@@ -259,6 +265,10 @@ func (s *ListApplicationsResponseBodyApplications) GetApplicationIdentityType() 
 
 func (s *ListApplicationsResponseBodyApplications) GetApplicationName() *string {
 	return s.ApplicationName
+}
+
+func (s *ListApplicationsResponseBodyApplications) GetApplicationSceneType() *string {
+	return s.ApplicationSceneType
 }
 
 func (s *ListApplicationsResponseBodyApplications) GetApplicationSourceType() *string {
@@ -342,6 +352,11 @@ func (s *ListApplicationsResponseBodyApplications) SetApplicationIdentityType(v 
 
 func (s *ListApplicationsResponseBodyApplications) SetApplicationName(v string) *ListApplicationsResponseBodyApplications {
 	s.ApplicationName = &v
+	return s
+}
+
+func (s *ListApplicationsResponseBodyApplications) SetApplicationSceneType(v string) *ListApplicationsResponseBodyApplications {
+	s.ApplicationSceneType = &v
 	return s
 }
 

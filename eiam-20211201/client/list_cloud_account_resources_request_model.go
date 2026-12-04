@@ -40,7 +40,7 @@ type ListCloudAccountResourcesRequest struct {
 	//
 	// ram_policy
 	CloudAccountResourceEntityType *string `json:"CloudAccountResourceEntityType,omitempty" xml:"CloudAccountResourceEntityType,omitempty"`
-	// Fuzzy matches the resource name. This is equivalent to LIKE \\"%value%\\".
+	// Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
 	//
 	// example:
 	//

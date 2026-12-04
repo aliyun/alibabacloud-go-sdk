@@ -15,6 +15,8 @@ type iCreateApplicationRequest interface {
 	GetApplicationName() *string
 	SetApplicationOwner(v *CreateApplicationRequestApplicationOwner) *CreateApplicationRequest
 	GetApplicationOwner() *CreateApplicationRequestApplicationOwner
+	SetApplicationSceneType(v string) *CreateApplicationRequest
+	GetApplicationSceneType() *string
 	SetApplicationSourceType(v string) *CreateApplicationRequest
 	GetApplicationSourceType() *string
 	SetApplicationTemplateId(v string) *CreateApplicationRequest
@@ -34,9 +36,9 @@ type iCreateApplicationRequest interface {
 type CreateApplicationRequest struct {
 	// The application identity type. Default value: application. Valid values:
 	//
-	// - application: application.
+	// - application: application
 	//
-	// - agent: agent.
+	// - agent: agent
 	//
 	// example:
 	//
@@ -50,13 +52,19 @@ type CreateApplicationRequest struct {
 	//
 	// Ram Account SSO
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// The application owner.
+	// The owner of the application.
 	ApplicationOwner *CreateApplicationRequestApplicationOwner `json:"ApplicationOwner,omitempty" xml:"ApplicationOwner,omitempty" type:"Struct"`
+	// Common scenarios. Valid values: standard and model_service. Default value: standard. Unknown values are processed as standard. The model_service value requires the application identity to be application, the protocol to be oauth2 or m2m, and M2M to be enabled.
+	//
+	// example:
+	//
+	// standard
+	ApplicationSceneType *string `json:"ApplicationSceneType,omitempty" xml:"ApplicationSceneType,omitempty"`
 	// The source from which the application is created. Valid values:
 	//
-	// - urn:alibaba:idaas:app:source:template: application template.
+	// - urn:alibaba:idaas:app:source:template: application template
 	//
-	// - urn:alibaba:idaas:app:source:standard: standard protocol.
+	// - urn:alibaba:idaas:app:source:standard: standard protocol
 	//
 	// This parameter is required.
 	//
@@ -64,13 +72,13 @@ type CreateApplicationRequest struct {
 	//
 	// urn:alibaba:idaas:app:source:standard
 	ApplicationSourceType *string `json:"ApplicationSourceType,omitempty" xml:"ApplicationSourceType,omitempty"`
-	// The application template ID. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
+	// The ID of the application template. This parameter is required when the ApplicationSourceType parameter is set to urn:alibaba:idaas:app:source:template.
 	//
 	// example:
 	//
 	// apt_ramuser_mjqrsi
 	ApplicationTemplateId *string `json:"ApplicationTemplateId,omitempty" xml:"ApplicationTemplateId,omitempty"`
-	// The list of application extension fields.
+	// The list of extended fields for the application.
 	CustomFields []*CreateApplicationRequestCustomFields `json:"CustomFields,omitempty" xml:"CustomFields,omitempty" type:"Repeated"`
 	// The application description.
 	//
@@ -92,11 +100,11 @@ type CreateApplicationRequest struct {
 	//
 	// https://oss.cn-hangzhou.aliyuncs.com/logo.png
 	LogoUrl *string `json:"LogoUrl,omitempty" xml:"LogoUrl,omitempty"`
-	// The single sign-on (SSO) protocol. Valid values:
+	// The single sign-on protocol. Valid values:
 	//
-	// - saml2: SAML 2.0 protocol.
+	// - saml2: SAML 2.0 protocol
 	//
-	// - oidc: OpenID Connect protocol.
+	// - oidc: OpenID Connect protocol
 	//
 	// This parameter is required.
 	//
@@ -124,6 +132,10 @@ func (s *CreateApplicationRequest) GetApplicationName() *string {
 
 func (s *CreateApplicationRequest) GetApplicationOwner() *CreateApplicationRequestApplicationOwner {
 	return s.ApplicationOwner
+}
+
+func (s *CreateApplicationRequest) GetApplicationSceneType() *string {
+	return s.ApplicationSceneType
 }
 
 func (s *CreateApplicationRequest) GetApplicationSourceType() *string {
@@ -166,6 +178,11 @@ func (s *CreateApplicationRequest) SetApplicationName(v string) *CreateApplicati
 
 func (s *CreateApplicationRequest) SetApplicationOwner(v *CreateApplicationRequestApplicationOwner) *CreateApplicationRequest {
 	s.ApplicationOwner = v
+	return s
+}
+
+func (s *CreateApplicationRequest) SetApplicationSceneType(v string) *CreateApplicationRequest {
+	s.ApplicationSceneType = &v
 	return s
 }
 
@@ -223,7 +240,7 @@ func (s *CreateApplicationRequest) Validate() error {
 }
 
 type CreateApplicationRequestApplicationOwner struct {
-	// The list of group IDs.
+	// The list of user group IDs.
 	GroupIds []*string `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
 	// The list of user IDs.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
@@ -260,13 +277,13 @@ func (s *CreateApplicationRequestApplicationOwner) Validate() error {
 }
 
 type CreateApplicationRequestCustomFields struct {
-	// The identifier of the application extension field.
+	// The identifier of the extended field.
 	//
 	// example:
 	//
 	// agent_type
 	FieldName *string `json:"FieldName,omitempty" xml:"FieldName,omitempty"`
-	// The value of the application extension field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the relevant value.
+	// The value of the application extension field. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the corresponding value.
 	//
 	// example:
 	//

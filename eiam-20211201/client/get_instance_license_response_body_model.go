@@ -16,7 +16,7 @@ type iGetInstanceLicenseResponseBody interface {
 }
 
 type GetInstanceLicenseResponseBody struct {
-	// The returned result.
+	// The license information.
 	License *GetInstanceLicenseResponseBodyLicense `json:"License,omitempty" xml:"License,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -100,7 +100,7 @@ type GetInstanceLicenseResponseBodyLicense struct {
 	//
 	// license_1234xxxx
 	LicenseId *string `json:"LicenseId,omitempty" xml:"LicenseId,omitempty"`
-	// The license status.
+	// The status of the license.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type GetInstanceLicenseResponseBodyLicense struct {
 	//
 	// alibaba_cloud
 	PurchaseChannel *string `json:"PurchaseChannel,omitempty" xml:"PurchaseChannel,omitempty"`
-	// The unique identifier of the external product corresponding to the license.
+	// The unique identifier of the external commodity corresponding to the license.
 	//
 	// example:
 	//
@@ -264,6 +264,12 @@ type GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail struct {
 	//
 	// enabled
 	ConditionalAccessPolicyLicenseStatus *string `json:"ConditionalAccessPolicyLicenseStatus,omitempty" xml:"ConditionalAccessPolicyLicenseStatus,omitempty"`
+	// 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+	//
+	// example:
+	//
+	// enabled
+	IdentityGatewayLicenseStatus *string `json:"IdentityGatewayLicenseStatus,omitempty" xml:"IdentityGatewayLicenseStatus,omitempty"`
 	// The M2M license status.
 	//
 	// example:
@@ -288,19 +294,19 @@ type GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail struct {
 	//
 	// 1
 	NetworkAccessEndpointQuota *int64 `json:"NetworkAccessEndpointQuota,omitempty" xml:"NetworkAccessEndpointQuota,omitempty"`
-	// The base quota of monthly active PAM users included in the plan, excluding additional purchases. The value is 0 if PAM is not activated.
+	// The base quota of monthly active users for PAM.
 	//
 	// example:
 	//
 	// 50
 	PamActiveUserBaseQuota *int64 `json:"PamActiveUserBaseQuota,omitempty" xml:"PamActiveUserBaseQuota,omitempty"`
-	// The number of additionally purchased monthly active PAM users. The value is 0 if no additional users are purchased or PAM is not activated.
+	// The additional quota of monthly active users purchased for PAM.
 	//
 	// example:
 	//
 	// 10
 	PamActiveUserPurchasedQuota *int64 `json:"PamActiveUserPurchasedQuota,omitempty" xml:"PamActiveUserPurchasedQuota,omitempty"`
-	// Specifies whether pay-as-you-go billing for monthly PAM overages is enabled. Returns false if PAM is not activated or elastic billing is disabled.
+	// Specifies whether elastic billing for PAM is enabled.
 	//
 	// example:
 	//
@@ -312,7 +318,7 @@ type GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail struct {
 	//
 	// enabled
 	PamLicenseStatus *string `json:"PamLicenseStatus,omitempty" xml:"PamLicenseStatus,omitempty"`
-	// The number of active subscription users.
+	// The number of active users in the subscription plan.
 	//
 	// example:
 	//
@@ -336,6 +342,10 @@ func (s GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail) GoString() s
 
 func (s *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail) GetConditionalAccessPolicyLicenseStatus() *string {
 	return s.ConditionalAccessPolicyLicenseStatus
+}
+
+func (s *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail) GetIdentityGatewayLicenseStatus() *string {
+	return s.IdentityGatewayLicenseStatus
 }
 
 func (s *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail) GetM2mApplicationLicenseStatus() *string {
@@ -380,6 +390,11 @@ func (s *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail) GetUserQuot
 
 func (s *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail) SetConditionalAccessPolicyLicenseStatus(v string) *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail {
 	s.ConditionalAccessPolicyLicenseStatus = &v
+	return s
+}
+
+func (s *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail) SetIdentityGatewayLicenseStatus(v string) *GetInstanceLicenseResponseBodyLicenseInstanceLicenseDetail {
+	s.IdentityGatewayLicenseStatus = &v
 	return s
 }
 

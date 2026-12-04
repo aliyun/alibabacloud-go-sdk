@@ -16,7 +16,7 @@ type iGetApplicationResponseBody interface {
 }
 
 type GetApplicationResponseBody struct {
-	// The returned application information.
+	// The application information.
 	Application *GetApplicationResponseBodyApplication `json:"Application,omitempty" xml:"Application,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *GetApplicationResponseBody) Validate() error {
 }
 
 type GetApplicationResponseBodyApplication struct {
-	// The Developer API feature status of the application. Valid values:
+	// The status of the Developer API feature for the application. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -72,7 +72,7 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// disabled
 	ApiInvokeStatus *string `json:"ApiInvokeStatus,omitempty" xml:"ApiInvokeStatus,omitempty"`
-	// The application creation type.
+	// The creation type of the application.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// app_mkv7rgt4d7i4u7zqtzev2mxxxx
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
-	// The application identity type. Valid values:
+	// The identity type of the application. Valid values:
 	//
 	// - application: Application.
 	//
@@ -94,15 +94,21 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// application
 	ApplicationIdentityType *string `json:"ApplicationIdentityType,omitempty" xml:"ApplicationIdentityType,omitempty"`
-	// The application name.
+	// The name of the application.
 	//
 	// example:
 	//
-	// SAML Application
+	// SAML application
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// The application owner.
+	// The owner of the application.
 	ApplicationOwner *GetApplicationResponseBodyApplicationApplicationOwner `json:"ApplicationOwner,omitempty" xml:"ApplicationOwner,omitempty" type:"Struct"`
-	// The source from which the application was created. Valid values:
+	// The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+	//
+	// example:
+	//
+	// standard
+	ApplicationSceneType *string `json:"ApplicationSceneType,omitempty" xml:"ApplicationSceneType,omitempty"`
+	// The source from which the application is created. Valid values:
 	//
 	// - urn:alibaba:idaas:app:source:template: Application template.
 	//
@@ -112,13 +118,13 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// urn:alibaba:idaas:app:source:template
 	ApplicationSourceType *string `json:"ApplicationSourceType,omitempty" xml:"ApplicationSourceType,omitempty"`
-	// The application template ID associated during creation. This value is returned only when the application was created from an application template.
+	// The ID of the application template associated during creation. This value is returned only when the application is created from an application template.
 	//
 	// example:
 	//
 	// apt_rpa_tdsxxx
 	ApplicationTemplateId *string `json:"ApplicationTemplateId,omitempty" xml:"ApplicationTemplateId,omitempty"`
-	// The application visibility.
+	// The visibility of the application.
 	ApplicationVisibility []*string `json:"ApplicationVisibility,omitempty" xml:"ApplicationVisibility,omitempty" type:"Repeated"`
 	// The access authorization type of the application. Valid values:
 	//
@@ -136,33 +142,33 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// app_mkv7rgt4d7i4u7zqtzev2mxxxx
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The time when the application was created, in UNIX timestamp format. Unit: milliseconds.
+	// The time when the application was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1649830226000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The list of application custom fields.
+	// The list of extended fields for the application.
 	CustomFields []*GetApplicationResponseBodyApplicationCustomFields `json:"CustomFields,omitempty" xml:"CustomFields,omitempty" type:"Repeated"`
-	// Indicates whether the custom Subject field in the token is enabled. After this feature is enabled, the issued Access Token changes from <clientId> to <clientId>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated identity credential of the application.
+	// Indicates whether the Subject field in the custom token is enabled. After this feature is enabled, the issued access token changes from <clientld> to <clientld>:<client.activeSubjectUrn>, where client.activeSubjectUrn is configured in the attribute mapping of the federated credential for the application.
 	//
 	// example:
 	//
 	// enabled
 	CustomSubjectStatus *string `json:"CustomSubjectStatus,omitempty" xml:"CustomSubjectStatus,omitempty"`
-	// The application description.
+	// The description of the application.
 	//
 	// example:
 	//
 	// An application for the test environment
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The features supported by the application, returned as a JSON array string. Valid values:
+	// The features supported by the application. The value is returned as a JSON array string. Valid values:
 	//
 	// - sso: Single sign-on.
 	//
 	// - provision: Account synchronization.
 	//
-	// - api_invoke: API access.
+	// - api_invoke: API publication.
 	//
 	// example:
 	//
@@ -180,31 +186,31 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// https://img.alicdn.com/imgextra/i4/O1CN01lvYwpv1aGowQXDML9_!!6000000003303-0-tps-580-580.jpg
 	LogoUrl *string `json:"LogoUrl,omitempty" xml:"LogoUrl,omitempty"`
-	// The M2MClient status.
+	// The status of the M2M client.
 	//
 	// example:
 	//
 	// enabled
 	M2MClientStatus *string `json:"M2MClientStatus,omitempty" xml:"M2MClientStatus,omitempty"`
-	// The ServiceCode of the cloud service that manages the application template.
+	// The service code of the cloud service that manages the application template.
 	//
 	// example:
 	//
 	// rpa
 	ManagedServiceCode *string `json:"ManagedServiceCode,omitempty" xml:"ManagedServiceCode,omitempty"`
-	// The unique identifier of the ResourceServer, corresponding to the ResourceServer audience.
+	// The unique identifier of the resource server, which corresponds to the audience of the resource server.
 	//
 	// example:
 	//
 	// https://www.example.com
 	ResourceServerIdentifier *string `json:"ResourceServerIdentifier,omitempty" xml:"ResourceServerIdentifier,omitempty"`
-	// The resource server source type.
+	// The source type of the resource server.
 	//
 	// example:
 	//
 	// urn:cloud:idaas:resourceserver:source:custom
 	ResourceServerSourceType *string `json:"ResourceServerSourceType,omitempty" xml:"ResourceServerSourceType,omitempty"`
-	// The ResourceServer status.
+	// The status of the resource server.
 	//
 	// example:
 	//
@@ -216,7 +222,7 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// true
 	ServiceManaged *bool `json:"ServiceManaged,omitempty" xml:"ServiceManaged,omitempty"`
-	// The list of capabilities configured through smart configuration.
+	// The list of smart configuration capabilities.
 	SmartConfigCapabilities []*string `json:"SmartConfigCapabilities,omitempty" xml:"SmartConfigCapabilities,omitempty" type:"Repeated"`
 	// The single sign-on protocol. Valid values:
 	//
@@ -232,7 +238,7 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// saml2
 	SsoType *string `json:"SsoType,omitempty" xml:"SsoType,omitempty"`
-	// The application status. Valid values:
+	// The status of the application. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -242,7 +248,7 @@ type GetApplicationResponseBodyApplication struct {
 	//
 	// enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the application was last updated, in UNIX timestamp format. Unit: milliseconds.
+	// The time when the application was last updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -280,6 +286,10 @@ func (s *GetApplicationResponseBodyApplication) GetApplicationName() *string {
 
 func (s *GetApplicationResponseBodyApplication) GetApplicationOwner() *GetApplicationResponseBodyApplicationApplicationOwner {
 	return s.ApplicationOwner
+}
+
+func (s *GetApplicationResponseBodyApplication) GetApplicationSceneType() *string {
+	return s.ApplicationSceneType
 }
 
 func (s *GetApplicationResponseBodyApplication) GetApplicationSourceType() *string {
@@ -397,6 +407,11 @@ func (s *GetApplicationResponseBodyApplication) SetApplicationName(v string) *Ge
 
 func (s *GetApplicationResponseBodyApplication) SetApplicationOwner(v *GetApplicationResponseBodyApplicationApplicationOwner) *GetApplicationResponseBodyApplication {
 	s.ApplicationOwner = v
+	return s
+}
+
+func (s *GetApplicationResponseBodyApplication) SetApplicationSceneType(v string) *GetApplicationResponseBodyApplication {
+	s.ApplicationSceneType = &v
 	return s
 }
 
@@ -566,13 +581,13 @@ func (s *GetApplicationResponseBodyApplicationApplicationOwner) Validate() error
 }
 
 type GetApplicationResponseBodyApplicationCustomFields struct {
-	// The identifier of the application custom field.
+	// The identifier of the extended field for the application.
 	//
 	// example:
 	//
 	// agent_source_id
 	FieldName *string `json:"FieldName,omitempty" xml:"FieldName,omitempty"`
-	// The value of the application custom field. When FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. When FieldName is set to agentExternalId, enter the corresponding value.
+	// The value of the extended field for the application. If FieldName is set to agentType, valid values are bailian, pai, dify, and volcano. If FieldName is set to agentExternalId, enter the relevant value.
 	//
 	// example:
 	//

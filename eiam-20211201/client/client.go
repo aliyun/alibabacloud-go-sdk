@@ -1560,11 +1560,11 @@ func (client *Client) CheckInstanceModuleStatus(request *CheckInstanceModuleStat
 
 // Summary:
 //
-// Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+// Creates an application resource in a specified EIAM instance.
 //
 // Description:
 //
-// EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+// EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
 //
 // @param request - CreateApplicationRequest
 //
@@ -1589,6 +1589,10 @@ func (client *Client) CreateApplicationWithOptions(request *CreateApplicationReq
 
 	if !dara.IsNil(request.ApplicationOwner) {
 		query["ApplicationOwner"] = request.ApplicationOwner
+	}
+
+	if !dara.IsNil(request.ApplicationSceneType) {
+		query["ApplicationSceneType"] = request.ApplicationSceneType
 	}
 
 	if !dara.IsNil(request.ApplicationSourceType) {
@@ -1644,11 +1648,11 @@ func (client *Client) CreateApplicationWithOptions(request *CreateApplicationReq
 
 // Summary:
 //
-// Creates an application resource in a specified Employee Identity and Access Management (EIAM) instance.
+// Creates an application resource in a specified EIAM instance.
 //
 // Description:
 //
-// EIAM supports two standard SSO protocols for application access: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create the application based on the SSO protocol type used in your actual business scenario.
+// EIAM currently supports two standard application single sign-on (SSO) protocols: SAML 2.0 and OIDC. This parameter cannot be changed after it is specified. Create an application based on the SSO Protocol Type used in your actual business scenario.
 //
 // @param request - CreateApplicationRequest
 //
@@ -11158,7 +11162,7 @@ func (client *Client) GenerateWebAuthnAuthenticatorRegistrationUrl(request *Gene
 //
 // Description:
 //
-// Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+// Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
 //
 // @param request - GetApplicationRequest
 //
@@ -11210,7 +11214,7 @@ func (client *Client) GetApplicationWithOptions(request *GetApplicationRequest, 
 //
 // Description:
 //
-// Before you delete a specified EIAM application, make sure that the application is no longer in use. After the application is deleted, all configuration data is permanently removed and cannot be recovered.
+// Before deleting a specified EIAM application, ensure that the application is no longer in use. After the application is deleted, all configuration data is deleted and cannot be recovered.
 //
 // @param request - GetApplicationRequest
 //
@@ -13361,7 +13365,7 @@ func (client *Client) GetIdentityProviderStatusCheckJob(request *GetIdentityProv
 
 // Summary:
 //
-// Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+// Retrieves the IdP inbound synchronization configuration.
 //
 // @param request - GetIdentityProviderUdPullConfigurationRequest
 //
@@ -13409,7 +13413,7 @@ func (client *Client) GetIdentityProviderUdPullConfigurationWithOptions(request 
 
 // Summary:
 //
-// Retrieves the inbound synchronization configuration of an Identity Provider (IdP).
+// Retrieves the IdP inbound synchronization configuration.
 //
 // @param request - GetIdentityProviderUdPullConfigurationRequest
 //
@@ -13683,11 +13687,11 @@ func (client *Client) GetInstanceGlobalizationConfig(request *GetInstanceGlobali
 
 // Summary:
 //
-// Queries the active license information of an instance.
+// Queries the active license information for an instance.
 //
 // Description:
 //
-// Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+// Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
 //
 // @param request - GetInstanceLicenseRequest
 //
@@ -13731,11 +13735,11 @@ func (client *Client) GetInstanceLicenseWithOptions(request *GetInstanceLicenseR
 
 // Summary:
 //
-// Queries the active license information of an instance.
+// Queries the active license information for an instance.
 //
 // Description:
 //
-// Ensure that your current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+// Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
 //
 // @param request - GetInstanceLicenseRequest
 //
@@ -15591,7 +15595,7 @@ func (client *Client) ListApplicationTokens(request *ListApplicationTokensReques
 
 // Summary:
 //
-// Queries the information of one or more EIAM applications by using paging.
+// Queries the details of one or more EIAM applications by using paging.
 //
 // @param request - ListApplicationsRequest
 //
@@ -15695,7 +15699,7 @@ func (client *Client) ListApplicationsWithOptions(request *ListApplicationsReque
 
 // Summary:
 //
-// Queries the information of one or more EIAM applications by using paging.
+// Queries the details of one or more EIAM applications by using paging.
 //
 // @param request - ListApplicationsRequest
 //

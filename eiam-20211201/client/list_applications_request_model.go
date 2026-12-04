@@ -62,7 +62,7 @@ type ListApplicationsRequest struct {
 	//
 	// ["Ram Account SSO"]
 	ApplicationIds []*string `json:"ApplicationIds,omitempty" xml:"ApplicationIds,omitempty" type:"Repeated"`
-	// The application name. Only left-fuzzy matching is supported.
+	// The application name. Only left-side fuzzy matching is supported.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ListApplicationsRequest struct {
 	//
 	// apt_ramuser_xxxx
 	ApplicationTemplateId *string `json:"ApplicationTemplateId,omitempty" xml:"ApplicationTemplateId,omitempty"`
-	// The access authorization type of the application. Valid values:
+	// The application access authorization type. Valid values:
 	//
 	// - authorize_required: Explicit authorization is required for access.
 	//
@@ -100,7 +100,7 @@ type ListApplicationsRequest struct {
 	//
 	// enabled
 	M2MClientStatus *string `json:"M2MClientStatus,omitempty" xml:"M2MClientStatus,omitempty"`
-	// The service code of the cloud service that manages the application template.
+	// The ServiceCode of the cloud service that manages the application template.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type ListApplicationsRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type ListApplicationsRequest struct {
 	//
 	// true
 	ServiceManaged *bool `json:"ServiceManaged,omitempty" xml:"ServiceManaged,omitempty"`
-	// The SSO type search condition. You can specify multiple types separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.
+	// The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).
 	//
 	// example:
 	//
@@ -316,7 +316,7 @@ func (s *ListApplicationsRequest) Validate() error {
 type ListApplicationsRequestCustomFields struct {
 	// The extended field identifier. Valid values:
 	//
-	// - agent_type: The agent type.
+	// - agent_type: Agent type.
 	//
 	// example:
 	//

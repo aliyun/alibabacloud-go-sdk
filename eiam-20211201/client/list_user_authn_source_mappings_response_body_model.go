@@ -150,7 +150,7 @@ type ListUserAuthnSourceMappingsResponseBodyUserAuthnSourceMappings struct {
 	//
 	// example:
 	//
-	// {\\"userId\\":\\"xxxx\\",\\"name\\":\\"xxx\\",\\"bindTime\\":\\"1766050298872\\",\\"description\\":\\"bind request id: reqpre_xxx\\"}
+	// {\"userId\":\"xxxx\",\"name\":\"xxx\",\"bindTime\":\"1766050298872\",\"description\":\"bind request id: reqpre_xxx\"}
 	ExternalData *string `json:"ExternalData,omitempty" xml:"ExternalData,omitempty"`
 	// The source IdP ID.
 	//
