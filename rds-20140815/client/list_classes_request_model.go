@@ -40,24 +40,24 @@ type ListClassesRequest struct {
 	//
 	// <props="china">
 	//
-	// 	- **bards**: Pay-as-you-go primary instance.
+	// 	- **bards**: pay-as-you-go primary instance
 	//
-	// 	- **rds**: Subscription primary instance.
+	// 	- **rds**: subscription primary instance
 	//
-	// 	- **rords**: Pay-as-you-go read-only instance.
+	// 	- **rords**: pay-as-you-go read-only instance
 	//
-	// 	- **rds_rordspre_public_cn**: Subscription read-only instance.
+	// 	- **rds_rordspre_public_cn**: subscription read-only instance
 	//
 	//
 	// <props="intl">
 	//
-	// 	- **bards_intl**: Pay-as-you-go primary instance.
+	// 	- **bards_intl**: pay-as-you-go primary instance
 	//
-	// 	- **rds_intl**: Subscription primary instance.
+	// 	- **rds_intl**: subscription primary instance
 	//
-	// 	- **rords_intl**: Pay-as-you-go read-only instance.
+	// 	- **rords_intl**: pay-as-you-go read-only instance
 	//
-	// 	- **rds_rordspre_public_intl**: Subscription read-only instance.
+	// 	- **rds_rordspre_public_intl**: subscription read-only instance
 	//
 	// This parameter is required.
 	//
@@ -65,9 +65,9 @@ type ListClassesRequest struct {
 	//
 	// bards
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
 	//
-	// > When you query the list of instance types for read-only instances, which means you specify the commodity code of a read-only instance for the **CommodityCode*	- parameter, this parameter is required.
+	// > When you query the instance types of read-only instances, which means you specify the commodity code of a read-only instance for the **CommodityCode*	- parameter, this parameter is required.
 	//
 	// example:
 	//
@@ -89,13 +89,13 @@ type ListClassesRequest struct {
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
 	// The order type to query. Valid values:
 	//
-	// 	- **BUY**: Purchase.
+	// 	- **BUY**: purchase
 	//
-	// 	- **UPGRADE**: Upgrade.
+	// 	- **UPGRADE**: upgrade
 	//
-	// 	- **RENEW**: Renewal.
+	// 	- **RENEW**: renewal
 	//
-	// 	- **CONVERT**: Billing method conversion.
+	// 	- **CONVERT**: billing method conversion
 	//
 	// This parameter is required.
 	//
@@ -106,7 +106,7 @@ type ListClassesRequest struct {
 	OwnerId   *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID. You can call the DescribeRegions operation to obtain the region ID.
 	//
-	// > If you use an Alibaba Cloud international site account, this parameter is required.
+	// > If you use an Alibaba Cloud International site account, this parameter is required.
 	//
 	// example:
 	//

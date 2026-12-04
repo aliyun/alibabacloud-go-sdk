@@ -22,7 +22,7 @@ type iRevokeOperatorPermissionRequest interface {
 }
 
 type RevokeOperatorPermissionRequest struct {
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//

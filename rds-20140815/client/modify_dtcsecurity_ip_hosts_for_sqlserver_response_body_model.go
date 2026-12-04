@@ -20,17 +20,17 @@ type iModifyDTCSecurityIpHostsForSQLServerResponseBody interface {
 }
 
 type ModifyDTCSecurityIpHostsForSQLServerResponseBody struct {
-	// The ApsaraDB RDS instance ID.
+	// The instance ID of the ApsaraDB RDS instance.
 	//
 	// example:
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The result of configuring the whitelist. Valid values:
+	// The result of setting the whitelist. Valid values:
 	//
-	// 	- **Success**: The configuration is successful.
+	// 	- **Success**: The whitelist is set.
 	//
-	// 	- **Fail**: The configuration failed.
+	// 	- **Fail**: The whitelist fails to be set.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ModifyDTCSecurityIpHostsForSQLServerResponseBody struct {
 	//
 	// 671B6D32-B907-4EFF-A3B7-94D2EAD5E3A3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task ID of the configuration task.
+	// The ID of the task.
 	//
 	// example:
 	//

@@ -44,11 +44,11 @@ type CreateReplicationLinkRequest struct {
 	//
 	// rm-2zeytekus0r******
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Specifies whether to perform a dry run for creating the synchronization link of the disaster recovery instance. Valid values:
+	// Specifies whether to perform a dry run before creating the data synchronization link for the disaster recovery instance. Valid values:
 	//
-	// - **true**: Executes a dry run without creating the instance. The system checks items such as request parameters, request format, business limits, and inventory.
+	// - **true**: performs a dry run without creating the instance. The system checks items such as request parameters, request format, service limits, and inventory.
 	//
-	// - **false*	- (default): Sends a normal request and creates the instance after the check is passed.
+	// - **false*	- (default): sends a regular request and creates the instance directly if the request passes the check.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +68,7 @@ type CreateReplicationLinkRequest struct {
 	//
 	// testpassword
 	ReplicatorPassword *string `json:"ReplicatorPassword,omitempty" xml:"ReplicatorPassword,omitempty"`
-	// The endpoint of the PostgreSQL source instance or the IP address of the SQL Server source instance.
+	// The connection endpoint of the source PostgreSQL instance or the IP address of the source SQL Server instance.
 	//
 	// example:
 	//
@@ -78,9 +78,9 @@ type CreateReplicationLinkRequest struct {
 	SourceAddress *string `json:"SourceAddress,omitempty" xml:"SourceAddress,omitempty"`
 	// The category of the source instance. Valid values:
 	//
-	// - **other**: Other. (**Not supported for SQL Server.**)
+	// - **other**: other instances. (**Not supported by SQL Server**)
 	//
-	// - **aliyunRDS**: ApsaraDB RDS instance.
+	// - **aliyunRDS**: ApsaraDB RDS instances.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type CreateReplicationLinkRequest struct {
 	//
 	// 192.XXX.XX.XXX
 	TargetAddress *string `json:"TargetAddress,omitempty" xml:"TargetAddress,omitempty"`
-	// The ID of a successful dry run task.
+	// The ID of the successful dry run task.
 	//
 	// example:
 	//

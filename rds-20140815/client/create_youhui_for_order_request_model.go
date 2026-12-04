@@ -33,7 +33,7 @@ type CreateYouhuiForOrderRequest struct {
 	// 171151088708****
 	ActivityId *int64  `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
 	OwnerId    *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The promotion ID. You can call the GetResourcePrice operation to obtain the promotion ID.
+	// The promotion ID. You can obtain this ID by calling the GetResourcePrice operation.
 	//
 	// This parameter is required.
 	//
@@ -41,7 +41,7 @@ type CreateYouhuiForOrderRequest struct {
 	//
 	// 200000199****
 	PromotionId *int64 `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query region IDs.
+	// The region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// This parameter is required.
 	//

@@ -26,13 +26,13 @@ type iDescribeSlotsRequest interface {
 }
 
 type DescribeSlotsRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can generate the token on your client. Make sure that the token is unique among different requests. The ClientToken parameter supports only ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can generate the token on your client and ensure that it is unique across different requests. The client token supports only ASCII characters.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOC****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeSlotsRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The resource group ID. This parameter can be left empty.
+	// The ID of the resource group. This parameter can be left empty.
 	//
 	// example:
 	//

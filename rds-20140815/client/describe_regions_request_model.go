@@ -18,9 +18,9 @@ type iDescribeRegionsRequest interface {
 type DescribeRegionsRequest struct {
 	// Specifies the language of the **LocalName*	- parameter in the response. Valid values:
 	//
-	// 	- **zh-CN**: Chinese
+	// 	- **zh-CN**: Chinese.
 	//
-	// 	- **en-US**: English
+	// 	- **en-US**: English.
 	//
 	// Default value: **en-US**.
 	//

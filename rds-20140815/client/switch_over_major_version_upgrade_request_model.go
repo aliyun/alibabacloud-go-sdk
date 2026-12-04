@@ -32,7 +32,7 @@ type iSwitchOverMajorVersionUpgradeRequest interface {
 }
 
 type SwitchOverMajorVersionUpgradeRequest struct {
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// Specifies the client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type SwitchOverMajorVersionUpgradeRequest struct {
 	SwitchoverTimeout *int32 `json:"SwitchoverTimeout,omitempty" xml:"SwitchoverTimeout,omitempty"`
 	// Specifies the operation type for the switchover. Valid values:
 	//
-	// 	- switch: Switchover.
+	// 	- switch: switches the traffic.
 	//
-	// 	- cancel: Cancel.
+	// 	- cancel: cancels the switchover.
 	//
-	// 	- interrupt: Interrupt.
+	// 	- interrupt: interrupts the switchover.
 	//
 	// example:
 	//

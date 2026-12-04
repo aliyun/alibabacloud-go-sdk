@@ -46,13 +46,13 @@ type ModifyRCInstanceChargeTypeRequest struct {
 	//
 	// example:
 	//
-	// None
+	// true
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// Specifies whether to enable auto-renewal. Valid values:
 	//
-	// 	- **true**: enables auto-renewal (default)
+	// 	- **true**: enabled (default)
 	//
-	// 	- **false**: disables auto-renewal
+	// 	- **false**: disabled
 	//
 	// > 	- This parameter takes effect only when you change the billing method from pay-as-you-go to subscription.
 	//
@@ -102,7 +102,7 @@ type ModifyRCInstanceChargeTypeRequest struct {
 	//
 	// example:
 	//
-	// None
+	// PrePaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
 	// The instance ID or cloud disk ID.
 	//
@@ -128,11 +128,11 @@ type ModifyRCInstanceChargeTypeRequest struct {
 	//
 	// Postpaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// Specifies the subscription period unit. Valid values:
+	// The subscription period of the subscription instance. Valid values:
 	//
-	// 	- **Year**: year
+	// 	- **Year**: yearly subscription
 	//
-	// 	- **Month**: month
+	// 	- **Month**: monthly subscription
 	//
 	// > This parameter is required if **PayType*	- is set to **Prepaid**.
 	//
@@ -157,7 +157,7 @@ type ModifyRCInstanceChargeTypeRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Specifies the subscription duration. Valid values:
+	// The subscription duration. Valid values:
 	//
 	// 	- If the **Period*	- parameter is set to **Year**, the value of UsedTime ranges from **1*	- to **5**.
 	//

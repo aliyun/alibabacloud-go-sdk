@@ -84,7 +84,7 @@ type DescribeCurrentModifyOrderResponseBodyModifyOrder struct {
 	//
 	// rm-cn-nwy39qeys0003r
 	DbInstanceId *string `json:"DbInstanceId,omitempty" xml:"DbInstanceId,omitempty"`
-	// The effective time. Valid values:
+	// The effective period. Valid values:
 	//
 	// 	- **Immediate*	- (default): takes effect immediately.
 	//

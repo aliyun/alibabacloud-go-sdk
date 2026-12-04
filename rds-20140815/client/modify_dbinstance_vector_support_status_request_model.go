@@ -16,7 +16,7 @@ type iModifyDBInstanceVectorSupportStatusRequest interface {
 }
 
 type ModifyDBInstanceVectorSupportStatusRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ModifyDBInstanceVectorSupportStatusRequest struct {
 	//
 	// example:
 	//
-	// Scheduled
+	// ON
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 

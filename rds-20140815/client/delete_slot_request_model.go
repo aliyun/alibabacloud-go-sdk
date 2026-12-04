@@ -30,15 +30,13 @@ type iDeleteSlotRequest interface {
 }
 
 type DeleteSlotRequest struct {
-	// The client token that is used to ensure the idempotence of the request.
-	//
-	// You can generate the value from your client and make sure that the value is unique across different requests. The client token supports only ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can generate the parameter value on your client and ensure that it is unique across different requests. The ClientToken parameter supports only ASCII characters.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOC****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Instance ID of the target instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +64,9 @@ type DeleteSlotRequest struct {
 	SlotName *string `json:"SlotName,omitempty" xml:"SlotName,omitempty"`
 	// The status of the replication slot. You can call the DescribeSlots operation to query the status. Valid values:
 	//
-	// - **ACTIVE**: The replication slot is active.
+	// - **ACTIVE**: Active.
 	//
-	// - **INACTIVE**: The replication slot is inactive.
+	// - **INACTIVE**: Inactive.
 	//
 	// This parameter is required.
 	//

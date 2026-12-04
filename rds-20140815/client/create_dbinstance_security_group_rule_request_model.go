@@ -56,7 +56,7 @@ type CreateDBInstanceSecurityGroupRuleRequest struct {
 	IpProtocol   *string `json:"IpProtocol,omitempty" xml:"IpProtocol,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The range of destination ports for the transport layer protocol (TCP or UDP) specified in the security group rule. Valid values: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
+	// The range of destination ports that are open for the transport layer protocol (TCP or UDP) in the security group. Valid values: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type CreateDBInstanceSecurityGroupRuleRequest struct {
 	PortRange            *string `json:"PortRange,omitempty" xml:"PortRange,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source IP address range. IP address ranges in CIDR format and IPv4 format are supported.
+	// The source IP address range. CIDR blocks and IPv4 addresses are supported.
 	//
 	// example:
 	//

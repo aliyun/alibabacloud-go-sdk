@@ -20,7 +20,7 @@ type iListImportTasksResponseBody interface {
 }
 
 type ListImportTasksResponseBody struct {
-	// None.
+	// The list of import tasks.
 	Items []*ListImportTasksResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The number of entries per page. Valid values: **1 to 100**.
 	//

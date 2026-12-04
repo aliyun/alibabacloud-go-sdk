@@ -32,7 +32,7 @@ type iDescribeDBInstanceSwitchLogRequest interface {
 }
 
 type DescribeDBInstanceSwitchLogRequest struct {
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type DescribeDBInstanceSwitchLogRequest struct {
 	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: values greater than 0 and not exceeding the maximum value of Integer.
+	// The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type.
 	//
 	// Default value: 1.
 	//
@@ -56,13 +56,13 @@ type DescribeDBInstanceSwitchLogRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: 100. Default value: 30.
+	// The number of entries per page. Valid values: integers less than or equal to 100. Default value: 30.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID. You can call DescribeRegions to obtain the region ID.
+	// The region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// if can be null:
 	// true

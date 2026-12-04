@@ -37,7 +37,7 @@ type DescribeParametersResponseBody struct {
 	//
 	// 8.0
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The information about the parameter template.
+	// The parameter template information.
 	ParamGroupInfo *DescribeParametersResponseBodyParamGroupInfo `json:"ParamGroupInfo,omitempty" xml:"ParamGroupInfo,omitempty" type:"Struct"`
 	// The ID of the request.
 	//

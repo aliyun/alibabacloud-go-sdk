@@ -14,7 +14,7 @@ type iModifyDBInstancePayTypeResponseBody interface {
 }
 
 type ModifyDBInstancePayTypeResponseBody struct {
-	// The ID of the order.
+	// The ID of the generated order.
 	//
 	// example:
 	//

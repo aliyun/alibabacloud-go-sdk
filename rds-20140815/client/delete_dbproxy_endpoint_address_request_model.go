@@ -32,7 +32,7 @@ type DeleteDBProxyEndpointAddressRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The network type of the database proxy endpoint that you want to delete. Valid values:
 	//
-	// 	- **Public**: public network
+	// 	- **Public**: Internet
 	//
 	// 	- **VPC**: internal network (VPC)
 	//
@@ -50,7 +50,7 @@ type DeleteDBProxyEndpointAddressRequest struct {
 	//
 	// Public
 	DBProxyConnectStringNetType *string `json:"DBProxyConnectStringNetType,omitempty" xml:"DBProxyConnectStringNetType,omitempty"`
-	// The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the ID.
+	// The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the endpoint ID.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type DeleteDBProxyEndpointAddressRequest struct {
 	//
 	// ta9um4****
 	DBProxyEndpointId *string `json:"DBProxyEndpointId,omitempty" xml:"DBProxyEndpointId,omitempty"`
-	// **[Deprecated]*	- This parameter is deprecated. You do not need to configure it.
+	// **[Deprecated]*	- This parameter is deprecated and does not need to be configured.
 	//
 	// example:
 	//

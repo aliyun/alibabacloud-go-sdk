@@ -28,7 +28,7 @@ type iUpgradeDBProxyInstanceKernelVersionRequest interface {
 }
 
 type UpgradeDBProxyInstanceKernelVersionRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -47,7 +47,7 @@ type UpgradeDBProxyInstanceKernelVersionRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The specified time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
-	// >If you set **UpgradeTime*	- to **SpecifyTime**, you must specify this parameter.
+	// >This parameter is required when **UpgradeTime*	- is set to **SpecifyTime**.
 	//
 	// example:
 	//
@@ -59,7 +59,7 @@ type UpgradeDBProxyInstanceKernelVersionRequest struct {
 	//
 	// 2.25.9_20251028
 	TargetMinorVersion *string `json:"TargetMinorVersion,omitempty" xml:"TargetMinorVersion,omitempty"`
-	// The time when you want to perform the upgrade. Valid values:
+	// The time when the upgrade is performed. Valid values:
 	//
 	// 	- **MaintainTime*	- (default): The upgrade is performed within the [maintenance window](https://help.aliyun.com/document_detail/610402.html).
 	//

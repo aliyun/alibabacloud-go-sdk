@@ -34,7 +34,7 @@ type ReleaseInstanceConnectionRequest struct {
 	//
 	// rm-uf6wjk5****.mysql.rds.aliyuncs.com
 	CurrentConnectionString *string `json:"CurrentConnectionString,omitempty" xml:"CurrentConnectionString,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -44,9 +44,9 @@ type ReleaseInstanceConnectionRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The network type of the instance. Valid values:
 	//
-	// - **0**: VPC
+	// - **0**: VPC.
 	//
-	// - **1**: classic network
+	// - **1**: Classic network.
 	//
 	// This parameter is required.
 	//

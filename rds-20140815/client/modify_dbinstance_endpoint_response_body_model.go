@@ -16,7 +16,7 @@ type iModifyDBInstanceEndpointResponseBody interface {
 }
 
 type ModifyDBInstanceEndpointResponseBody struct {
-	// The list of returned fields.
+	// The response data.
 	Data *ModifyDBInstanceEndpointResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -62,7 +62,7 @@ func (s *ModifyDBInstanceEndpointResponseBody) Validate() error {
 }
 
 type ModifyDBInstanceEndpointResponseBodyData struct {
-	// The ID of the endpoint.
+	// The endpoint ID of the instance.
 	//
 	// example:
 	//

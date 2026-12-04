@@ -30,7 +30,7 @@ type iUpdatePostgresExtensionsRequest interface {
 }
 
 type UpdatePostgresExtensionsRequest struct {
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate requests. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate requests. You can generate the value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type UpdatePostgresExtensionsRequest struct {
 	//
 	// pgm-gc7f1****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database in the instance. You can call the DescribeDatabases operation to query the name.
+	// The names of the databases in the instance. You can call the DescribeDatabases operation to query the names.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type UpdatePostgresExtensionsRequest struct {
 	//
 	// test_db
 	DBNames *string `json:"DBNames,omitempty" xml:"DBNames,omitempty"`
-	// The names of the plug-ins. Separate multiple plug-in names with commas (,).
+	// The names of the extensions. Separate multiple extension names with commas (,).
 	//
 	// This parameter is required.
 	//

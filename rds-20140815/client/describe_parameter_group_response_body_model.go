@@ -20,7 +20,7 @@ type iDescribeParameterGroupResponseBody interface {
 type DescribeParameterGroupResponseBody struct {
 	ParamGroup         *DescribeParameterGroupResponseBodyParamGroup         `json:"ParamGroup,omitempty" xml:"ParamGroup,omitempty" type:"Struct"`
 	RelatedCustinsInfo *DescribeParameterGroupResponseBodyRelatedCustinsInfo `json:"RelatedCustinsInfo,omitempty" xml:"RelatedCustinsInfo,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

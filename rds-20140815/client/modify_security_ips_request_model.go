@@ -36,9 +36,9 @@ type iModifySecurityIpsRequest interface {
 type ModifySecurityIpsRequest struct {
 	// Specifies whether to enable the batch modification mode. Valid values:
 	//
-	// true: batch mode. Modifies multiple whitelist groups at a time based on the GroupItems parameter. In this case, the single-group parameters such as SecurityIps, DBInstanceIPArrayName, and DBInstanceIPArrayAttribute do not take effect.
+	// true: enables the batch modification mode. You can modify multiple IP whitelist groups at a time based on the GroupItems parameter. In this case, the SecurityIps, DBInstanceIPArrayName, and DBInstanceIPArrayAttribute parameters for a single group do not take effect.
 	//
-	// false: single-group mode. Modifies a single whitelist group based on parameters such as SecurityIps. This is the default value.
+	// false: disables the batch modification mode. You can modify a single IP whitelist group based on parameters such as SecurityIps. This is the default value.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ModifySecurityIpsRequest struct {
 	//
 	// - If you do not specify this parameter, the group is a regular group. This is the default value.
 	//
-	// - If you set this parameter to `hidden`, the group is a system-generated group used by services such as DMS, DTS, and DAS. These groups are not displayed in the console. Deleting or modifying these groups causes services such as DMS, DTS, and DAS to fail to access the ApsaraDB RDS instance. Proceed with caution.
+	// - If you set this parameter to `hidden`, the group is a system-generated group that is used by services such as Data Management (DMS), Data Transmission Service (DTS), and Database Autonomy Service (DAS). These groups are not displayed in the console. If you delete or modify these groups, services such as DMS, DTS, and DAS cannot access the ApsaraDB RDS instance. Proceed with caution.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ModifySecurityIpsRequest struct {
 	DBInstanceIPArrayAttribute *string `json:"DBInstanceIPArrayAttribute,omitempty" xml:"DBInstanceIPArrayAttribute,omitempty"`
 	// The name of the IP whitelist group to be modified. Default value: Default. If the specified group does not exist, the system automatically creates the group.
 	//
-	// > A single instance supports up to 200 IP whitelist groups.
+	// >A single instance supports up to 200 IP whitelist groups.
 	//
 	// example:
 	//
@@ -70,9 +70,9 @@ type ModifySecurityIpsRequest struct {
 	//
 	// pgm-bp18n0c8zt45****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The list of read-only instances to which the whitelist is synchronized.
+	// The list of read-only instances to which the IP whitelist is synchronized.
 	//
-	// - This parameter applies only to ApsaraDB RDS for PostgreSQL instances for which read-only instances are created.
+	// - This parameter applies only to ApsaraDB RDS for PostgreSQL instances that have read-only instances.
 	//
 	// - If multiple read-only instances exist, separate their IDs with commas (,).
 	//
@@ -80,7 +80,7 @@ type ModifySecurityIpsRequest struct {
 	//
 	// pgr-bp17yuz4dn3d****,pgr-bp1vn2ph54u1****
 	FreshWhiteListReadins *string `json:"FreshWhiteListReadins,omitempty" xml:"FreshWhiteListReadins,omitempty"`
-	// The details of the whitelist groups. This parameter is required when BatchMode is set to true. In each group, GroupName is required and must be unique. You must specify at least one of SecurityIPList and GroupTag.
+	// The details of the IP whitelist groups. This parameter is required when BatchMode is set to true. The GroupName parameter is required and must be unique for each group. You must specify at least one of the SecurityIPList and GroupTag parameters.
 	//
 	// example:
 	//
@@ -88,11 +88,11 @@ type ModifySecurityIpsRequest struct {
 	GroupItems []*ModifySecurityIpsRequestGroupItems `json:"GroupItems,omitempty" xml:"GroupItems,omitempty" type:"Repeated"`
 	// The modification mode. Valid values:
 	//
-	// 	- **Cover**: overwrites the original IP whitelist with the value of the **SecurityIps*	- parameter. This is the default value.
+	// 	- **Cover**: overwrites the existing IP whitelist with the IP addresses specified by the **SecurityIps*	- parameter. This is the default value.
 	//
-	// 	- **Append**: appends the IP addresses specified in the **SecurityIps*	- parameter to the original IP whitelist.
+	// 	- **Append**: appends the IP addresses specified by the **SecurityIps*	- parameter to the existing IP whitelist.
 	//
-	// 	- **Delete**: deletes the IP addresses specified in the **SecurityIps*	- parameter from the original IP whitelist. You must retain at least one IP address.
+	// 	- **Delete**: deletes the IP addresses specified by the **SecurityIps*	- parameter from the existing IP whitelist. You must retain at least one IP address in the whitelist.
 	//
 	// example:
 	//
@@ -111,11 +111,11 @@ type ModifySecurityIpsRequest struct {
 	//
 	// <summary>Configuration rules</summary>
 	//
-	// - IP addresses (such as 10.23.XX.XX) and CIDR blocks (such as 10.23.XX.XX/24) are supported.
+	// - You can enter IP addresses such as 10.23.XX.XX or CIDR blocks such as 10.23.XX.XX/24.
 	//
 	// - Separate multiple IP addresses or CIDR blocks with commas (,). Do not add spaces before or after the commas.
 	//
-	// - You can add up to 1,000 IP addresses or CIDR blocks to a single instance. If you have a large number of IP addresses, we recommend that you merge scattered IP addresses into CIDR blocks, such as 10.23.XX.XX/24.
+	// - You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of a single instance. If you have a large number of IP addresses, we recommend that you merge them into CIDR blocks, such as 10.23.XX.XX/24.
 	//
 	// </details>
 	//
@@ -123,17 +123,17 @@ type ModifySecurityIpsRequest struct {
 	//
 	// 10.23.XX.XX
 	SecurityIps *string `json:"SecurityIps,omitempty" xml:"SecurityIps,omitempty"`
-	// The network type of the whitelist. Valid values:
+	// The network type of the IP whitelist. Valid values:
 	//
-	// 	- **MIX**: general mode. This is the default value.
+	// 	- **MIX**: the standard whitelist mode. This is the default value.
 	//
-	// 	- **Classic**: classic network in enhanced whitelist mode.
+	// 	- **Classic**: the classic network in the enhanced whitelist mode.
 	//
-	// 	- **VPC**: VPC in enhanced whitelist mode.
+	// 	- **VPC**: the VPC in the enhanced whitelist mode.
 	//
-	// > 	- For ApsaraDB RDS for PostgreSQL instances with cloud disks, the network type is fixed to MIX. If you configure another mode, the system automatically converts it to MIX.
+	// > 	- For ApsaraDB RDS for PostgreSQL instances with cloud disks, the network type is fixed to MIX. If you configure another mode, the system automatically changes it to MIX.
 	//
-	// > 	- The enhanced whitelist mode is supported only by ApsaraDB RDS for MySQL 5.1, 5.5, 5.6, and 5.7 instances with premium local SSDs, and ApsaraDB RDS for PostgreSQL 9.4 and 10 instances with premium local SSDs.
+	// > 	- The enhanced whitelist mode is supported only by ApsaraDB RDS for MySQL 5.1, 5.5, 5.6, and 5.7 instances with Premium Local SSDs, and ApsaraDB RDS for PostgreSQL 9.4 and 10 instances with Premium Local SSDs.
 	//
 	// example:
 	//
@@ -262,13 +262,13 @@ func (s *ModifySecurityIpsRequest) Validate() error {
 }
 
 type ModifySecurityIpsRequestGroupItems struct {
-	// The name of the whitelist group. This parameter is required in batch mode and must be unique within the same GroupItems list.
+	// The name of the IP whitelist group. This parameter is required in batch mode and must be unique within the same GroupItems list.
 	//
 	// example:
 	//
 	// default
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The attribute of the whitelist group. If you set this parameter to hidden, the group is a system-generated group used by services such as DMS, DTS, and DAS. These groups are not displayed in the console. Proceed with caution. Generally, you do not need to specify this parameter. You must specify at least one of this parameter and SecurityIPList.
+	// The attribute of the IP whitelist group. If you set this parameter to hidden, the group is a system-generated group that is used by services such as DMS, DTS, and DAS. These groups are not displayed in the console. Proceed with caution. Generally, you do not need to specify this parameter. You must specify at least one of this parameter and SecurityIPList.
 	//
 	// example:
 	//

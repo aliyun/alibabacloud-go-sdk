@@ -22,7 +22,7 @@ type iGrantAccountPrivilegeRequest interface {
 }
 
 type GrantAccountPrivilegeRequest struct {
-	// The account name. You can call [DescribeAccounts](https://help.aliyun.com/document_detail/610454.html) to query the account name.
+	// The name of the account. You can call the [DescribeAccounts](https://help.aliyun.com/document_detail/610454.html) operation to query the account name.
 	//
 	// This parameter is required.
 	//
@@ -30,19 +30,19 @@ type GrantAccountPrivilegeRequest struct {
 	//
 	// test1
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The type of account permission. If you specify multiple values for DBName, you must specify the same number of permission types in the same order, separated by commas (,).
+	// The permission type of the account. If you specify multiple values for DBName, you must specify the same number of permission types in the same order and separate them with commas (,).
 	//
-	// The supported permission types vary by database engine. Valid values:
+	// The supported permission types vary based on the database engine. Valid values:
 	//
-	// > For more information about account permissions, see [MySQL/MariaDB permission list](https://help.aliyun.com/document_detail/146395.html), [SQL Server permission list](https://help.aliyun.com/document_detail/95692.html), and [PostgreSQL permission list](https://help.aliyun.com/document_detail/257684.html).
+	// > For more information about account permissions, see [MySQL and MariaDB permissions](https://help.aliyun.com/document_detail/146395.html), [SQL Server permissions](https://help.aliyun.com/document_detail/95692.html), and [PostgreSQL permissions](https://help.aliyun.com/document_detail/257684.html).
 	//
 	// <details>
 	//
-	// <summary>ApsaraDB RDS for MySQL/ApsaraDB RDS for MariaDB</summary>
+	// <summary>RDS MySQL and RDS MariaDB</summary>
 	//
-	// - **ReadWrite**: read and write.
+	// - **ReadWrite**: Read and write.
 	//
-	// - **ReadOnly**: read-only.
+	// - **ReadOnly**: Read-only.
 	//
 	// - **DDLOnly**: DDL only.
 	//
@@ -52,25 +52,25 @@ type GrantAccountPrivilegeRequest struct {
 	//
 	// <details>
 	//
-	// <summary>ApsaraDB RDS for SQL Server</summary>
+	// <summary>RDS SQL Server</summary>
 	//
-	// - **ReadWrite**: read and write. This permission corresponds to the `db_datawriter` and `db_datareader` database roles in SQL Server.
+	// - **ReadWrite**: Read and write. This permission corresponds to the `db_datawriter` and `db_datareader` database roles in SQL Server.
 	//
-	// - **ReadOnly**: read-only. This permission corresponds to the `db_datareader` database role in SQL Server.
+	// - **ReadOnly**: Read-only. This permission corresponds to the `db_datareader` database role in SQL Server.
 	//
-	// - **DBOwner**: database owner. This permission corresponds to the `db_owner` database role in SQL Server.
+	// - **DBOwner**: Database owner. This permission corresponds to the `db_owner` database role in SQL Server.
 	//
-	// > For more information about database-level roles, see [Microsoft official documentation](https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles?view=sql-server-ver16).
+	// > For more information about database-level roles, see [Microsoft documentation](https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles?view=sql-server-ver16).
 	//
 	// </details>
 	//
 	// <details>
 	//
-	// <summary>ApsaraDB RDS for PostgreSQL</summary>
+	// <summary>RDS PostgreSQL</summary>
 	//
-	// **DBOwner**: database owner.
+	// **DBOwner**: Database owner.
 	//
-	// > For fine-grained permission management, see [Best practices for PostgreSQL permission management](https://help.aliyun.com/document_detail/352149.html).
+	// > For more information about fine-grained management of account permissions, see [Best practices for PostgreSQL permission management](https://help.aliyun.com/document_detail/352149.html).
 	//
 	// </details>
 	//
@@ -80,7 +80,7 @@ type GrantAccountPrivilegeRequest struct {
 	//
 	// ReadWrite
 	AccountPrivilege *string `json:"AccountPrivilege,omitempty" xml:"AccountPrivilege,omitempty"`
-	// The instance ID. You can call [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) to query the instance ID.
+	// Instance ID of the instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type GrantAccountPrivilegeRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database to which you want to grant access permissions. To grant permissions on multiple databases at a time, separate the database names with commas (,), such as `db1,db2,db3`.
+	// The name of the database to which you want to grant access. To grant access to multiple databases at a time, separate multiple database names with commas (,), such as `db1,db2,db3`.
 	//
 	// This parameter is required.
 	//

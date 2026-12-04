@@ -38,7 +38,7 @@ type DescribeDBInstanceEncryptionKeyResponseBody struct {
 	//
 	// 1443****9604
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+	// The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type DescribeDBInstanceEncryptionKeyResponseBodyEncryptionKeyList struct {
 	//
 	// 1443****9604
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The estimated time when the key is deleted. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+	// The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
 	//
 	// example:
 	//
@@ -274,11 +274,11 @@ type DescribeDBInstanceEncryptionKeyResponseBodyEncryptionKeyList struct {
 	//
 	// Aliyun_KMS
 	Origin *string `json:"Origin,omitempty" xml:"Origin,omitempty"`
-	// The usage of the key:
+	// The usage scenario of the key. Valid values:
 	//
-	// - **TDE**: transparent data encryption.
+	// - **TDE**: transparent data encryption
 	//
-	// - **DiskEncryption**: cloud disk encryption.
+	// - **DiskEncryption**: cloud disk encryption
 	//
 	// example:
 	//

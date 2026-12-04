@@ -36,7 +36,7 @@ type iCreatePostgresExtensionsRequest interface {
 }
 
 type CreatePostgresExtensionsRequest struct {
-	// The user to which the plug-in belongs. Only privileged accounts are supported.
+	// The user to which the extensions belong. Only privileged accounts are supported.
 	//
 	// This parameter is required.
 	//
@@ -44,13 +44,13 @@ type CreatePostgresExtensionsRequest struct {
 	//
 	// test_user
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate requests. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type CreatePostgresExtensionsRequest struct {
 	//
 	// pgm-gc7f1****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database on the instance. You can call the DescribeDatabases operation to obtain the name.
+	// The name of the database in the instance. You can call the DescribeDatabases operation to obtain the database name.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type CreatePostgresExtensionsRequest struct {
 	//
 	// test_db
 	DBNames *string `json:"DBNames,omitempty" xml:"DBNames,omitempty"`
-	// The plug-ins to be installed. Separate multiple plug-ins with commas (,).
+	// The extensions to be installed. Separate multiple extensions with commas (,).
 	//
 	// If you do not specify the **SourceDatabase*	- request parameter, you must specify this parameter.
 	//
@@ -84,7 +84,7 @@ type CreatePostgresExtensionsRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Specifies whether security risk of installing specific plug-ins on instances with outdated minor engine versions is confirmed. You can install the plug-ins only after you confirm security risk.
+	// Specifies whether security risk of installing specific extensions on instances with outdated minor engine versions is confirmed. You can install the extensions only after you confirm security risk.
 	//
 	// Valid values:
 	//
@@ -92,13 +92,13 @@ type CreatePostgresExtensionsRequest struct {
 	//
 	// - false
 	//
-	// > For information about the related risks, see [Limits on creating plug-ins in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2587815.html).
+	// > For more information about security risk description, see [Restrictions on creating extensions in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2587815.html).
 	//
 	// example:
 	//
 	// true
 	RiskConfirmed *bool `json:"RiskConfirmed,omitempty" xml:"RiskConfirmed,omitempty"`
-	// The source database from which plug-ins are synchronized to the destination database. If you do not specify the **Extensions*	- request parameter, you must specify this parameter.
+	// The source database from which extensions are synchronized to the destination database. If you do not specify the **Extensions*	- request parameter, you must specify this parameter.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iDescribeAvailableClassesResponseBody interface {
 }
 
 type DescribeAvailableClassesResponseBody struct {
-	// The list of available instance specifications.
+	// The available instance types for the instance.
 	DBInstanceClasses []*DescribeAvailableClassesResponseBodyDBInstanceClasses `json:"DBInstanceClasses,omitempty" xml:"DBInstanceClasses,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,13 +66,13 @@ func (s *DescribeAvailableClassesResponseBody) Validate() error {
 }
 
 type DescribeAvailableClassesResponseBodyDBInstanceClasses struct {
-	// The instance specification.
+	// The instance type.
 	//
 	// example:
 	//
 	// rds.mysql.c1.large
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// The instance storage range.
+	// The instance storage space range.
 	DBInstanceStorageRange *DescribeAvailableClassesResponseBodyDBInstanceClassesDBInstanceStorageRange `json:"DBInstanceStorageRange,omitempty" xml:"DBInstanceStorageRange,omitempty" type:"Struct"`
 }
 
@@ -124,7 +124,7 @@ type DescribeAvailableClassesResponseBodyDBInstanceClassesDBInstanceStorageRange
 	//
 	// 5
 	MinValue *int32 `json:"MinValue,omitempty" xml:"MinValue,omitempty"`
-	// The minimum step size for adjusting the storage space. The storage space increases in fixed increments of 5 GB.
+	// The minimum step size for adjusting the storage space. The storage space increases in increments of 5 GB.
 	//
 	// example:
 	//

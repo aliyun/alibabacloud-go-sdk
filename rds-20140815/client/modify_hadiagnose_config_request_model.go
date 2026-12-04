@@ -43,11 +43,11 @@ type ModifyHADiagnoseConfigRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The availability check method of the instance. Valid values:
+	// The availability detection method of the instance. Valid values:
 	//
-	// - **SHORT**: Short connection.
+	// - **SHORT**: short connection
 	//
-	// - **LONG**: Long connection.
+	// - **LONG**: long connection
 	//
 	// example:
 	//

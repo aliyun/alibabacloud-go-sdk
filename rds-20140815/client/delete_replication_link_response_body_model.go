@@ -20,7 +20,7 @@ type iDeleteReplicationLinkResponseBody interface {
 }
 
 type DeleteReplicationLinkResponseBody struct {
-	// The instance ID of the disaster recovery instance.
+	// The ID of the disaster recovery instance.
 	//
 	// example:
 	//
@@ -28,19 +28,19 @@ type DeleteReplicationLinkResponseBody struct {
 	//
 	// SQL Server：135****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 1EFCFB59-7152-19C4-8C53-F887D107AFD3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//
 	// 159****
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The name of the task.
+	// The task name.
 	//
 	// example:
 	//

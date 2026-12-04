@@ -34,7 +34,7 @@ type DescribeModifyParameterLogResponseBody struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The database engine type.
+	// The database engine.
 	//
 	// example:
 	//
@@ -59,7 +59,7 @@ type DescribeModifyParameterLogResponseBody struct {
 	//
 	// 1
 	PageRecordCount *int32 `json:"PageRecordCount,omitempty" xml:"PageRecordCount,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

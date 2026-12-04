@@ -32,7 +32,7 @@ type iModifyReadWriteSplittingConnectionRequest interface {
 }
 
 type ModifyReadWriteSplittingConnectionRequest struct {
-	// The prefix of the read/write splitting endpoint. The prefix must be unique and can contain only lowercase letters and hyphens. It must start with a letter and be up to 30 characters in length.
+	// The prefix of the read/write splitting endpoint. The prefix must be unique and can contain only lowercase letters and hyphens. It must start with a letter and cannot exceed 30 characters in length.
 	//
 	// > By default, the prefix consists of the instance name and the "rw" string.
 	//
@@ -50,9 +50,9 @@ type ModifyReadWriteSplittingConnectionRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The read weight distribution mode. Valid values:
 	//
-	// 	- **Standard**: automatically distributes weights based on instance specifications.
+	// 	- **Standard**: The system automatically assigns weights based on instance specifications.
 	//
-	// 	- **Custom**: uses custom weights.
+	// 	- **Custom**: You manually assign weights.
 	//
 	// > You must specify at least one of the **MaxDelayTime*	- and **DistributionType*	- parameters.
 	//
@@ -62,7 +62,7 @@ type ModifyReadWriteSplittingConnectionRequest struct {
 	DistributionType *string `json:"DistributionType,omitempty" xml:"DistributionType,omitempty"`
 	// The latency threshold, in seconds. If the latency of a read-only instance exceeds this threshold, read traffic is not routed to the instance. If you do not specify this parameter, the original value is retained.
 	//
-	// > 	- The **MaxDelayTime*	- parameter does not apply to SQL Server 2017 Cluster Edition instances.
+	// > 	- The **MaxDelayTime*	- parameter does not apply to ApsaraDB RDS for SQL Server 2017 Cluster Edition instances.
 	//
 	// > 	- You must specify at least one of the **MaxDelayTime*	- and **DistributionType*	- parameters.
 	//

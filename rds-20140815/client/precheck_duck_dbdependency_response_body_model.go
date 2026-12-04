@@ -16,13 +16,13 @@ type iPrecheckDuckDBDependencyResponseBody interface {
 }
 
 type PrecheckDuckDBDependencyResponseBody struct {
-	// The check items that do not meet the prerequisites for creating a DuckDB-based analytical instance.
+	// The items that do not meet the prerequisites for creating a DuckDB-based analytical instance.
 	FailedCheckItems []*PrecheckDuckDBDependencyResponseBodyFailedCheckItems `json:"FailedCheckItems,omitempty" xml:"FailedCheckItems,omitempty" type:"Repeated"`
-	// Indicates whether the precheck for creating a DuckDB-based analytical instance is passed. Valid values:
+	// Specifies whether the primary instance passes the precheck for creating a DuckDB-based analytical instance. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
-	// - **false**: No.
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -70,14 +70,14 @@ func (s *PrecheckDuckDBDependencyResponseBody) Validate() error {
 }
 
 type PrecheckDuckDBDependencyResponseBodyFailedCheckItems struct {
-	// Indicates whether the issue can be fixed with one click.
+	// Specifies whether the item can be fixed with one click.
 	//
-	// - **true**: Yes. You can call the [ModifyDBInstanceConfig](https://help.aliyun.com/document_detail/2623684.html) operation to fix the issue with one click.
+	// - **true**: Yes. You can call the [ModifyDBInstanceConfig](https://help.aliyun.com/document_detail/2623684.html) operation to fix the item with one click.
 	//
 	// - **false**: No.
 	//
 	//
-	// 	Notice: If the major version of the database instance does not meet the requirements, you must [manually upgrade](https://help.aliyun.com/document_detail/2623684.html) the major version.
+	// 	Notice: If the major engine version of the database instance does not meet the requirements, you must [manually upgrade](https://help.aliyun.com/document_detail/2623684.html) the instance.
 	//
 	// example:
 	//
@@ -107,7 +107,7 @@ type PrecheckDuckDBDependencyResponseBodyFailedCheckItems struct {
 	//
 	// - **MinorVersion**: minor engine version.
 	//
-	// - **MajorVersion**: major database version.
+	// - **MajorVersion**: major engine version.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type RemoveRCInstancesFromDeploymentSetRequest struct {
 	//
 	// rc-sff,rc-err
 	RCInstanceIds *string `json:"RCInstanceIds,omitempty" xml:"RCInstanceIds,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//

@@ -42,9 +42,7 @@ type CreateDBInstanceEndpointRequest struct {
 	//
 	// 6000170000591aed949d0f****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The prefix of the internal endpoint.
-	//
-	// When you create an endpoint, an internal endpoint is automatically created. This parameter specifies the prefix of the internal endpoint.
+	// The prefix of the internal endpoint. Creating an endpoint automatically creates an internal endpoint. This parameter specifies the prefix of the internal endpoint.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +56,7 @@ type CreateDBInstanceEndpointRequest struct {
 	//
 	// for readonly business
 	DBInstanceEndpointDescription *string `json:"DBInstanceEndpointDescription,omitempty" xml:"DBInstanceEndpointDescription,omitempty"`
-	// The endpoint type. Valid values:
+	// The type of the endpoint. Valid values:
 	//
 	// - Primary: the read/write endpoint of the instance.
 	//
@@ -70,7 +68,7 @@ type CreateDBInstanceEndpointRequest struct {
 	//
 	// Readonly
 	DBInstanceEndpointType *string `json:"DBInstanceEndpointType,omitempty" xml:"DBInstanceEndpointType,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -78,13 +76,11 @@ type CreateDBInstanceEndpointRequest struct {
 	//
 	// rm-****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The list of nodes associated with the endpoint.
+	// The list of node information for the endpoint.
 	//
 	// This parameter is required.
 	NodeItems []*CreateDBInstanceEndpointRequestNodeItems `json:"NodeItems,omitempty" xml:"NodeItems,omitempty" type:"Repeated"`
-	// The port number for the internal network connection. You can specify a custom port number when you create an internal network connection.
-	//
-	// Valid values: 3000 to 5999.
+	// The port number for the internal connection. You can specify a custom port number when you create an internal connection. Valid values: 3000 to 5999.
 	//
 	// This parameter is required.
 	//
@@ -92,20 +88,20 @@ type CreateDBInstanceEndpointRequest struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The IP address for the internal network connection.
+	// The IP address for the internal connection.
 	//
 	// example:
 	//
 	// 172.16.XX.XX
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
-	// The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
 	//
 	// example:
 	//
 	// rg-acfmy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the vSwitch for the internal network connection.
+	// The vSwitch ID for the internal connection.
 	//
 	// This parameter is required.
 	//
@@ -113,7 +109,7 @@ type CreateDBInstanceEndpointRequest struct {
 	//
 	// vsw-bp1kqp****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of the VPC for the internal network connection.
+	// The VPC ID for the internal connection.
 	//
 	// This parameter is required.
 	//
@@ -253,7 +249,7 @@ func (s *CreateDBInstanceEndpointRequest) Validate() error {
 }
 
 type CreateDBInstanceEndpointRequestNodeItems struct {
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -261,7 +257,7 @@ type CreateDBInstanceEndpointRequestNodeItems struct {
 	//
 	// rm-****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The node ID.
+	// The ID of the node.
 	//
 	// This parameter is required.
 	//
@@ -269,9 +265,7 @@ type CreateDBInstanceEndpointRequestNodeItems struct {
 	//
 	// rn-xxxx-****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The current weight of the node. Read traffic is distributed based on this value.
-	//
-	// Valid values: 0 to 100.
+	// The current weight of the node. Read traffic is distributed based on this value. Valid values: 0 to 100.
 	//
 	// example:
 	//

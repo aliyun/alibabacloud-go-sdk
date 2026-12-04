@@ -77,9 +77,9 @@ type ModifyDasInstanceConfigRequest struct {
 	StorageThreshold *int32 `json:"StorageThreshold,omitempty" xml:"StorageThreshold,omitempty"`
 	// The upper limit for automatic storage expansion. The value must be greater than or equal to the current total storage capacity of the instance.
 	//
-	// - Upper limit for ESSDs: 32,000 GB
+	// - Upper limit for ESSDs: 32,000 GB.
 	//
-	// - Upper limit for standard SSDs: 6,000 GB
+	// - Upper limit for standard SSDs: 6,000 GB.
 	//
 	// >This parameter is required when **StorageAutoScale*	- is set to **Enable**.
 	//

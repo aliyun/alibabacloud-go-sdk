@@ -109,7 +109,7 @@ type DescribeKmsAssociateResourcesResponseBodyAssociateDBInstances struct {
 	//
 	// - **DiskEncryption**: cloud disk encryption.
 	//
-	// - **TDE**: transparent data encryption.
+	// - **TDE**: Transparent Data Encryption (TDE).
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type DescribeKmsAssociateResourcesResponseBodyAssociateDBInstances struct {
 	//
 	// - **CLASS_CHANGING**: The instance is undergoing a specification change.
 	//
-	// - **INS_MAINTAINING**: The instance is undergoing maintenance.
+	// - **INS_MAINTAINING**: The instance is under maintenance.
 	//
 	// - **BACKUP_RECOVERING**: The instance is being restored from a backup.
 	//

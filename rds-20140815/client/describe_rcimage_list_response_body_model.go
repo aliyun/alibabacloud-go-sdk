@@ -156,7 +156,7 @@ type DescribeRCImageListResponseBodyImages struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The mapping between cloud disks and snapshots included in the image.
+	// The mappings between cloud disks and snapshots in the image.
 	DiskDeviceMappings []*DescribeRCImageListResponseBodyImagesDiskDeviceMappings `json:"DiskDeviceMappings,omitempty" xml:"DiskDeviceMappings,omitempty" type:"Repeated"`
 	// The image ID.
 	//
@@ -422,7 +422,7 @@ func (s *DescribeRCImageListResponseBodyImages) Validate() error {
 }
 
 type DescribeRCImageListResponseBodyImagesDiskDeviceMappings struct {
-	// The device information of the cloud disk, such as `/dev/xvdb`.
+	// The device name of the cloud disk, such as `/dev/xvdb`.
 	//
 	// example:
 	//
@@ -434,11 +434,11 @@ type DescribeRCImageListResponseBodyImagesDiskDeviceMappings struct {
 	//
 	// 40
 	Size *string `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The property of the cloud disk. Valid values:
+	// The type of the cloud disk. Valid values:
 	//
-	// - **system**: System cloud disk.
+	// - **system**: system cloud disk
 	//
-	// - **data**: Data cloud disk.
+	// - **data**: data cloud disk
 	//
 	// example:
 	//

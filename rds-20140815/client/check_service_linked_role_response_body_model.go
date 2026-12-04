@@ -18,7 +18,7 @@ type iCheckServiceLinkedRoleResponseBody interface {
 }
 
 type CheckServiceLinkedRoleResponseBody struct {
-	// Indicates whether the service-linked role (SLR) has been created.
+	// Indicates whether a service-linked role (SLR) has been created.
 	//
 	// example:
 	//

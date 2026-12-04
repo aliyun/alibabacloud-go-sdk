@@ -44,13 +44,13 @@ type iDescribeResourceUsageResponseBody interface {
 }
 
 type DescribeResourceUsageResponseBody struct {
-	// The storage space occupied by archive backups. Unit: bytes.
+	// The storage space occupied by archived backups. Unit: bytes.
 	//
 	// example:
 	//
 	// 0
 	ArchiveBackupSize *int64 `json:"ArchiveBackupSize,omitempty" xml:"ArchiveBackupSize,omitempty"`
-	// The total storage space occupied by data backups, excluding archive backups. Unit: bytes.
+	// The total storage space occupied by data backups, excluding archived backups. Unit: bytes.
 	//
 	// > For **SQL Server*	- instances, this parameter indicates the total size of physical backups and snapshot backups.
 	//
@@ -58,13 +58,13 @@ type DescribeResourceUsageResponseBody struct {
 	//
 	// 94324736
 	BackupDataSize *int64 `json:"BackupDataSize,omitempty" xml:"BackupDataSize,omitempty"`
-	// The storage space occupied by snapshot backups of **SQL Server*	- instances. Unit: bytes. A value of 0 indicates that no data is available.
+	// The storage space occupied by snapshot backups for **SQL Server*	- instances. Unit: bytes. A value of 0 indicates that no data is available.
 	//
 	// example:
 	//
 	// 0
 	BackupEcsSnapshotSize *string `json:"BackupEcsSnapshotSize,omitempty" xml:"BackupEcsSnapshotSize,omitempty"`
-	// The total storage space occupied by log backups, excluding archive backups. Unit: bytes.
+	// The total storage space occupied by log backups, excluding archived backups. Unit: bytes.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type DescribeResourceUsageResponseBody struct {
 	//
 	// 2337275904
 	DiskUsed *int64 `json:"DiskUsed,omitempty" xml:"DiskUsed,omitempty"`
-	// The database engine.
+	// The database engine type.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type DescribeResourceUsageResponseBody struct {
 	//
 	// 1045181163
 	LogSize *int64 `json:"LogSize,omitempty" xml:"LogSize,omitempty"`
-	// The storage space occupied by backups that you are billed for after the free quota is deducted. Unit: bytes.
+	// The storage space occupied by backups that are billed after the free quota is deducted. Unit: bytes.
 	//
 	// example:
 	//

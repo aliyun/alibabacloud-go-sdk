@@ -28,13 +28,13 @@ type DescribeSQLCollectorRetentionResponseBody struct {
 	//
 	// 	- **1825**: 5 years.
 	//
-	// > Log retention period of SQL Explorer logs for ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for SQL Server is fixed at 30 days.
+	// > Log retention period of SQL Explorer logs for ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for SQL Server instances is fixed at 30 days.
 	//
 	// example:
 	//
 	// 365
 	ConfigValue *string `json:"ConfigValue,omitempty" xml:"ConfigValue,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

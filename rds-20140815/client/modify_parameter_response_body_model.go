@@ -14,7 +14,7 @@ type iModifyParameterResponseBody interface {
 }
 
 type ModifyParameterResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type AssociateEipAddressWithRCInstanceRequest struct {
 	//
 	// rc-i322y2t562oh7o******
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query available regions.
+	// The region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// example:
 	//

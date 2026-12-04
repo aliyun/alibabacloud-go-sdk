@@ -179,17 +179,17 @@ func (client *Client) AcceptRCInquiredSystemEvent(request *AcceptRCInquiredSyste
 
 // Summary:
 //
-// Performs a cloud migration switchover for an ApsaraDB RDS for PostgreSQL instance and promotes it to the primary database to provide services.
+// Promotes an ApsaraDB RDS for PostgreSQL instance to the primary instance during cloud migration to provide services.
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
 //
@@ -251,17 +251,17 @@ func (client *Client) ActivateMigrationTargetInstanceWithOptions(request *Activa
 
 // Summary:
 //
-// Performs a cloud migration switchover for an ApsaraDB RDS for PostgreSQL instance and promotes it to the primary database to provide services.
+// Promotes an ApsaraDB RDS for PostgreSQL instance to the primary instance during cloud migration to provide services.
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
 //
@@ -285,7 +285,7 @@ func (client *Client) ActivateMigrationTargetInstance(request *ActivateMigration
 //
 // Description:
 //
-// By default, instances with local disks cannot be added to a deployment set, and the UNSUPPORTED_DBINSTANCE_OPERATEION error is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
+// By default, instances with local disks are not allowed to join a deployment set, and the error UNSUPPORTED_DBINSTANCE_OPERATEION is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
 //
 // @param request - AddRCInstancesToDeploymentSetRequest
 //
@@ -349,7 +349,7 @@ func (client *Client) AddRCInstancesToDeploymentSetWithOptions(request *AddRCIns
 //
 // Description:
 //
-// By default, instances with local disks cannot be added to a deployment set, and the UNSUPPORTED_DBINSTANCE_OPERATEION error is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
+// By default, instances with local disks are not allowed to join a deployment set, and the error UNSUPPORTED_DBINSTANCE_OPERATEION is returned. To add such an instance, contact the development team and ask the administrator to add the UID to the whitelist. This restriction does not apply to cloud disk instances. Forcibly adding an instance to a deployment set may cause the instance to restart. Proceed with caution.
 //
 // @param request - AddRCInstancesToDeploymentSetRequest
 //
@@ -367,11 +367,11 @@ func (client *Client) AddRCInstancesToDeploymentSet(request *AddRCInstancesToDep
 
 // Summary:
 //
-// Binds tags to one or more instances.
+// Binds tags to an instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -381,7 +381,7 @@ func (client *Client) AddRCInstancesToDeploymentSet(request *AddRCInstancesToDep
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Usage notes
+// ### Precautions
 //
 //   - Each tag consists of a tag key (TagKey) and a tag value (TagValue). TagKey cannot be empty, but TagValue can be empty.
 //
@@ -475,11 +475,11 @@ func (client *Client) AddTagsToResourceWithOptions(request *AddTagsToResourceReq
 
 // Summary:
 //
-// Binds tags to one or more instances.
+// Binds tags to an instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -489,7 +489,7 @@ func (client *Client) AddTagsToResourceWithOptions(request *AddTagsToResourceReq
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Usage notes
+// ### Precautions
 //
 //   - Each tag consists of a tag key (TagKey) and a tag value (TagValue). TagKey cannot be empty, but TagValue can be empty.
 //
@@ -517,7 +517,7 @@ func (client *Client) AddTagsToResource(request *AddTagsToResourceRequest) (_res
 
 // Summary:
 //
-// Applies for a public endpoint for an ApsaraDB RDS instance.
+// Allocates a public endpoint for an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -533,15 +533,15 @@ func (client *Client) AddTagsToResource(request *AddTagsToResourceRequest) (_res
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
 //
 // @param request - AllocateInstancePublicConnectionRequest
 //
@@ -621,7 +621,7 @@ func (client *Client) AllocateInstancePublicConnectionWithOptions(request *Alloc
 
 // Summary:
 //
-// Applies for a public endpoint for an ApsaraDB RDS instance.
+// Allocates a public endpoint for an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -637,15 +637,15 @@ func (client *Client) AllocateInstancePublicConnectionWithOptions(request *Alloc
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/97738.html)
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/97736.html)
 //
-// - [Apply for a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
+// - [Allocate a public endpoint for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97740.html)
 //
 // @param request - AllocateInstancePublicConnectionRequest
 //
@@ -667,7 +667,7 @@ func (client *Client) AllocateInstancePublicConnection(request *AllocateInstance
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -675,29 +675,27 @@ func (client *Client) AllocateInstancePublicConnection(request *AllocateInstance
 //
 // ### Feature description
 //
-// For an ApsaraDB RDS for SQL Server primary instance that has read-only instances, you can create a unified read-only endpoint. After the endpoint is created, the existing endpoints of the primary instance and read-only instances are not affected, and you can still apply for public and internal endpoints as expected.
+// You can create a unified read-only endpoint for a primary ApsaraDB RDS for SQL Server instance that has read-only instances. Creating this endpoint does not affect the existing access endpoints of the primary and read-only instances, or normal requests for internal and public endpoints.
 //
-// ### Before you begin
+// ### Prerequisites
 //
-// When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
+// When you call this operation, the instance must meet the following conditions. Otherwise, the operation will fail:
 //
 // - The ApsaraDB RDS for MySQL instance uses a shared database proxy.
 //
-// - The instance status is Normal.
+// - The instance is in the Running state.
 //
 // - The instance has read-only instances.
 //
-// - The instance does not have an ongoing Data Transmission Service (DTS) migration node that is being executed.
+// - The instance does not have any ongoing DTS migration tasks.
 //
 // - The instance runs one of the following editions:
 //
-//   - ApsaraDB RDS for SQL Server Cluster Edition.
+//   - ApsaraDB RDS for SQL Server Cluster Edition
 //
 //   - ApsaraDB RDS for MySQL 5.7 High-availability Edition (local SSDs)
 //
 //   - ApsaraDB RDS for MySQL 5.6
-//
-// > To access this feature, the instance must be active and in high availability mode.
 //
 // @param request - AllocateReadWriteSplittingConnectionRequest
 //
@@ -785,7 +783,7 @@ func (client *Client) AllocateReadWriteSplittingConnectionWithOptions(request *A
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -793,29 +791,27 @@ func (client *Client) AllocateReadWriteSplittingConnectionWithOptions(request *A
 //
 // ### Feature description
 //
-// For an ApsaraDB RDS for SQL Server primary instance that has read-only instances, you can create a unified read-only endpoint. After the endpoint is created, the existing endpoints of the primary instance and read-only instances are not affected, and you can still apply for public and internal endpoints as expected.
+// You can create a unified read-only endpoint for a primary ApsaraDB RDS for SQL Server instance that has read-only instances. Creating this endpoint does not affect the existing access endpoints of the primary and read-only instances, or normal requests for internal and public endpoints.
 //
-// ### Before you begin
+// ### Prerequisites
 //
-// When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
+// When you call this operation, the instance must meet the following conditions. Otherwise, the operation will fail:
 //
 // - The ApsaraDB RDS for MySQL instance uses a shared database proxy.
 //
-// - The instance status is Normal.
+// - The instance is in the Running state.
 //
 // - The instance has read-only instances.
 //
-// - The instance does not have an ongoing Data Transmission Service (DTS) migration node that is being executed.
+// - The instance does not have any ongoing DTS migration tasks.
 //
 // - The instance runs one of the following editions:
 //
-//   - ApsaraDB RDS for SQL Server Cluster Edition.
+//   - ApsaraDB RDS for SQL Server Cluster Edition
 //
 //   - ApsaraDB RDS for MySQL 5.7 High-availability Edition (local SSDs)
 //
 //   - ApsaraDB RDS for MySQL 5.6
-//
-// > To access this feature, the instance must be active and in high availability mode.
 //
 // @param request - AllocateReadWriteSplittingConnectionRequest
 //
@@ -833,11 +829,11 @@ func (client *Client) AllocateReadWriteSplittingConnection(request *AllocateRead
 
 // Summary:
 //
-// Attaches an EIP to an RDS Custom instance.
+// Attaches an EIP to a Custom instance to associate with an EIP.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported DPI engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -851,7 +847,7 @@ func (client *Client) AllocateReadWriteSplittingConnection(request *AllocateRead
 //
 // ### Precautions
 //
-// If an RDS Custom instance has a public IP address enabled, the public IP address is automatically released after you attach an EIP.
+// If public IP addresses are enabled for the RDS Custom instance, automatic release of the enabled public IP addresses occurs after you attach an EIP to the instance.
 //
 // @param request - AssociateEipAddressWithRCInstanceRequest
 //
@@ -903,11 +899,11 @@ func (client *Client) AssociateEipAddressWithRCInstanceWithOptions(request *Asso
 
 // Summary:
 //
-// Attaches an EIP to an RDS Custom instance.
+// Attaches an EIP to a Custom instance to associate with an EIP.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported DPI engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -921,7 +917,7 @@ func (client *Client) AssociateEipAddressWithRCInstanceWithOptions(request *Asso
 //
 // ### Precautions
 //
-// If an RDS Custom instance has a public IP address enabled, the public IP address is automatically released after you attach an EIP.
+// If public IP addresses are enabled for the RDS Custom instance, automatic release of the enabled public IP addresses occurs after you attach an EIP to the instance.
 //
 // @param request - AssociateEipAddressWithRCInstanceRequest
 //
@@ -953,7 +949,7 @@ func (client *Client) AssociateEipAddressWithRCInstance(request *AssociateEipAdd
 //
 //   - If the cloud disk was purchased separately, its billing method must be pay-as-you-go.
 //
-//   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not limited.
+//   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not restricted.
 //
 //   - Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.
 //
@@ -963,7 +959,7 @@ func (client *Client) AssociateEipAddressWithRCInstance(request *AssociateEipAdd
 //
 //   - The destination RDS Custom instance must be in the Stopped state.
 //
-//   - You must configure the instance logon credentials.
+//   - You must specify the logon credentials for the instance.
 //
 //   - Elastic ephemeral disks cannot be attached as system cloud disks.
 //
@@ -1035,7 +1031,7 @@ func (client *Client) AttachRCDiskWithOptions(request *AttachRCDiskRequest, runt
 //
 //   - If the cloud disk was purchased separately, its billing method must be pay-as-you-go.
 //
-//   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not limited.
+//   - If a system cloud disk detached from an RDS Custom instance is attached as a data cloud disk, its billing method is not restricted.
 //
 //   - Once an elastic ephemeral disk is detached, it can only be reattached to its original instance.
 //
@@ -1045,7 +1041,7 @@ func (client *Client) AttachRCDiskWithOptions(request *AttachRCDiskRequest, runt
 //
 //   - The destination RDS Custom instance must be in the Stopped state.
 //
-//   - You must configure the instance logon credentials.
+//   - You must specify the logon credentials for the instance.
 //
 //   - Elastic ephemeral disks cannot be attached as system cloud disks.
 //
@@ -1153,7 +1149,7 @@ func (client *Client) AttachRCInstances(request *AttachRCInstancesRequest) (_res
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -1227,7 +1223,7 @@ func (client *Client) AttachWhitelistTemplateToInstanceWithOptions(request *Atta
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -1317,7 +1313,7 @@ func (client *Client) AuthorizeBackupEncryption(request *AuthorizeBackupEncrypti
 
 // Summary:
 //
-// Adds rules to a specified security group.
+// Adds one or more rules to a specified security group.
 //
 // @param tmpReq - AuthorizeRCSecurityGroupPermissionRequest
 //
@@ -1379,7 +1375,7 @@ func (client *Client) AuthorizeRCSecurityGroupPermissionWithOptions(tmpReq *Auth
 
 // Summary:
 //
-// Adds rules to a specified security group.
+// Adds one or more rules to a specified security group.
 //
 // @param request - AuthorizeRCSecurityGroupPermissionRequest
 //
@@ -1397,7 +1393,7 @@ func (client *Client) AuthorizeRCSecurityGroupPermission(request *AuthorizeRCSec
 
 // Summary:
 //
-// Queries the system weight allocation values.
+// Queries the system-assigned weights.
 //
 // Description:
 //
@@ -1417,9 +1413,9 @@ func (client *Client) AuthorizeRCSecurityGroupPermission(request *AuthorizeRCSec
 //
 //   - The MySQL instance uses the shared database proxy.
 //
-//   - The instance runs one of the following engine versions:
+//   - The instance runs one of the following editions:
 //
-//   - MySQL 5.7 High-availability Edition (local SSDs)
+//   - MySQL 5.7 High-availability Edition (with local SSDs)
 //
 //   - MySQL 5.6
 //
@@ -1471,7 +1467,7 @@ func (client *Client) CalculateDBInstanceWeightWithOptions(request *CalculateDBI
 
 // Summary:
 //
-// Queries the system weight allocation values.
+// Queries the system-assigned weights.
 //
 // Description:
 //
@@ -1491,9 +1487,9 @@ func (client *Client) CalculateDBInstanceWeightWithOptions(request *CalculateDBI
 //
 //   - The MySQL instance uses the shared database proxy.
 //
-//   - The instance runs one of the following engine versions:
+//   - The instance runs one of the following editions:
 //
-//   - MySQL 5.7 High-availability Edition (local SSDs)
+//   - MySQL 5.7 High-availability Edition (with local SSDs)
 //
 //   - MySQL 5.6
 //
@@ -1515,11 +1511,11 @@ func (client *Client) CalculateDBInstanceWeight(request *CalculateDBInstanceWeig
 
 // Summary:
 //
-// Cancels proactive O&M tasks that have not yet started.
+// Cancels O&M tasks that have not yet started.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -1531,7 +1527,7 @@ func (client *Client) CalculateDBInstanceWeight(request *CalculateDBInstanceWeig
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
 //
@@ -1543,13 +1539,13 @@ func (client *Client) CalculateDBInstanceWeight(request *CalculateDBInstanceWeig
 //
 // ### Limits
 //
-// You cannot cancel a task in the following scenarios:
+// A task cannot be canceled in the following scenarios:
 //
 // - The allowCancel parameter is set to 0.
 //
 // - The current time is later than the task start time.
 //
-// - The task status is not 3 (Pending Execution).
+// - The task status is not 3 (Pending).
 //
 // @param request - CancelActiveOperationTasksRequest
 //
@@ -1613,11 +1609,11 @@ func (client *Client) CancelActiveOperationTasksWithOptions(request *CancelActiv
 
 // Summary:
 //
-// Cancels proactive O&M tasks that have not yet started.
+// Cancels O&M tasks that have not yet started.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -1629,7 +1625,7 @@ func (client *Client) CancelActiveOperationTasksWithOptions(request *CancelActiv
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
 //
@@ -1641,13 +1637,13 @@ func (client *Client) CancelActiveOperationTasksWithOptions(request *CancelActiv
 //
 // ### Limits
 //
-// You cannot cancel a task in the following scenarios:
+// A task cannot be canceled in the following scenarios:
 //
 // - The allowCancel parameter is set to 0.
 //
 // - The current time is later than the task start time.
 //
-// - The task status is not 3 (Pending Execution).
+// - The task status is not 3 (Pending).
 //
 // @param request - CancelActiveOperationTasksRequest
 //
@@ -1665,19 +1661,19 @@ func (client *Client) CancelActiveOperationTasks(request *CancelActiveOperationT
 
 // Summary:
 //
-// Checks whether a database account name is available for an ApsaraDB RDS instance.
+// Checks whether the specified account name is available for creation.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - CheckAccountNameAvailableRequest
 //
@@ -1741,19 +1737,19 @@ func (client *Client) CheckAccountNameAvailableWithOptions(request *CheckAccount
 
 // Summary:
 //
-// Checks whether a database account name is available for an ApsaraDB RDS instance.
+// Checks whether the specified account name is available for creation.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - CheckAccountNameAvailableRequest
 //
@@ -1771,7 +1767,7 @@ func (client *Client) CheckAccountNameAvailable(request *CheckAccountNameAvailab
 
 // Summary:
 //
-// Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created for the user account.
+// Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created under the user account.
 //
 // @param request - CheckBackupEncryptionAuthorizedRequest
 //
@@ -1819,7 +1815,7 @@ func (client *Client) CheckBackupEncryptionAuthorizedWithOptions(request *CheckB
 
 // Summary:
 //
-// Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created for the user account.
+// Checks whether the backup encryption service-linked role AliyunServiceRoleForRdsBackupEncryption is created under the user account.
 //
 // @param request - CheckBackupEncryptionAuthorizedRequest
 //
@@ -1955,7 +1951,7 @@ func (client *Client) CheckCloudResourceAuthorized(request *CheckCloudResourceAu
 
 // Summary:
 //
-// Checks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
+// Prechecks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
 //
 // Description:
 //
@@ -1969,7 +1965,7 @@ func (client *Client) CheckCloudResourceAuthorized(request *CheckCloudResourceAu
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html), [Cross-region restoration for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120875.html)
 //
@@ -2071,7 +2067,7 @@ func (client *Client) CheckCreateDdrDBInstanceWithOptions(request *CheckCreateDd
 
 // Summary:
 //
-// Checks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
+// Prechecks whether an ApsaraDB RDS instance can be restored across regions by using a cross-region backup set.
 //
 // Description:
 //
@@ -2085,7 +2081,7 @@ func (client *Client) CheckCreateDdrDBInstanceWithOptions(request *CheckCreateDd
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html), [Cross-region restoration for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120875.html)
 //
@@ -2109,19 +2105,19 @@ func (client *Client) CheckCreateDdrDBInstance(request *CheckCreateDdrDBInstance
 
 // Summary:
 //
-// Checks whether a database name is duplicate or does not comply with naming conventions.
+// Checks whether a database name is duplicated or does not comply with naming conventions.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - CheckDBNameAvailableRequest
 //
@@ -2189,19 +2185,19 @@ func (client *Client) CheckDBNameAvailableWithOptions(request *CheckDBNameAvaila
 
 // Summary:
 //
-// Checks whether a database name is duplicate or does not comply with naming conventions.
+// Checks whether a database name is duplicated or does not comply with naming conventions.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - CheckDBNameAvailableRequest
 //
@@ -2219,7 +2215,7 @@ func (client *Client) CheckDBNameAvailable(request *CheckDBNameAvailableRequest)
 
 // Summary:
 //
-// Queries whether a specified ApsaraDB RDS instance exists.
+// Queries whether the target ApsaraDB RDS instance exists.
 //
 // Description:
 //
@@ -2287,7 +2283,7 @@ func (client *Client) CheckInstanceExistWithOptions(request *CheckInstanceExistR
 
 // Summary:
 //
-// Queries whether a specified ApsaraDB RDS instance exists.
+// Queries whether the target ApsaraDB RDS instance exists.
 //
 // Description:
 //
@@ -2457,11 +2453,11 @@ func (client *Client) CheckRegionSupportBackupEncryption(request *CheckRegionSup
 
 // Summary:
 //
-// Queries whether a service-linked role (SLR) has been created.
+// Checks whether a service-linked role (SLR) has been created.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Applicable engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
@@ -2527,11 +2523,11 @@ func (client *Client) CheckServiceLinkedRoleWithOptions(request *CheckServiceLin
 
 // Summary:
 //
-// Queries whether a service-linked role (SLR) has been created.
+// Checks whether a service-linked role (SLR) has been created.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Applicable engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
@@ -2565,9 +2561,9 @@ func (client *Client) CheckServiceLinkedRole(request *CheckServiceLinkedRoleRequ
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // - [Restore data for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96147.html)
 //
@@ -2771,9 +2767,9 @@ func (client *Client) CloneDBInstanceWithOptions(tmpReq *CloneDBInstanceRequest,
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // - [Restore data for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96147.html)
 //
@@ -2803,7 +2799,7 @@ func (client *Client) CloneDBInstance(request *CloneDBInstanceRequest) (_result 
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -2811,11 +2807,11 @@ func (client *Client) CloneDBInstance(request *CloneDBInstanceRequest) (_result 
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
 //
-// - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - CloneParameterGroupRequest
 //
@@ -2895,7 +2891,7 @@ func (client *Client) CloneParameterGroupWithOptions(request *CloneParameterGrou
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -2903,11 +2899,11 @@ func (client *Client) CloneParameterGroupWithOptions(request *CloneParameterGrou
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
 //
-// - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - CloneParameterGroupRequest
 //
@@ -2925,11 +2921,11 @@ func (client *Client) CloneParameterGroup(request *CloneParameterGroupRequest) (
 
 // Summary:
 //
-// Confirms the carousel messages in the ApsaraDB RDS console for the Alibaba Cloud account.
+// Confirms the carousel notifications in the ApsaraDB RDS console for the primary account.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -2939,9 +2935,9 @@ func (client *Client) CloneParameterGroup(request *CloneParameterGroupRequest) (
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Description
+// ### Feature description
 //
-// You can call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, which indicates that you have acknowledged the content of the notification.
+// You can first call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, indicating that you have acknowledged the content of the notification.
 //
 // @param tmpReq - ConfirmNotifyRequest
 //
@@ -2995,11 +2991,11 @@ func (client *Client) ConfirmNotifyWithOptions(tmpReq *ConfirmNotifyRequest, run
 
 // Summary:
 //
-// Confirms the carousel messages in the ApsaraDB RDS console for the Alibaba Cloud account.
+// Confirms the carousel notifications in the ApsaraDB RDS console for the primary account.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -3009,9 +3005,9 @@ func (client *Client) ConfirmNotifyWithOptions(tmpReq *ConfirmNotifyRequest, run
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Description
+// ### Feature description
 //
-// You can call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, which indicates that you have acknowledged the content of the notification.
+// You can first call [QueryNotify](https://help.aliyun.com/document_detail/610443.html) to query notifications, and then call this operation to mark a notification as confirmed, indicating that you have acknowledged the content of the notification.
 //
 // @param request - ConfirmNotifyRequest
 //
@@ -3029,7 +3025,7 @@ func (client *Client) ConfirmNotify(request *ConfirmNotifyRequest) (_result *Con
 
 // Summary:
 //
-// Copies a database for an ApsaraDB RDS for SQL Server 2008 R2 instance.
+// Copies a database in ApsaraDB RDS for SQL Server 2008 R2.
 //
 // @param request - CopyDatabaseRequest
 //
@@ -3101,7 +3097,7 @@ func (client *Client) CopyDatabaseWithOptions(request *CopyDatabaseRequest, runt
 
 // Summary:
 //
-// Copies a database for an ApsaraDB RDS for SQL Server 2008 R2 instance.
+// Copies a database in ApsaraDB RDS for SQL Server 2008 R2.
 //
 // @param request - CopyDatabaseRequest
 //
@@ -3129,7 +3125,7 @@ func (client *Client) CopyDatabase(request *CopyDatabaseRequest) (_result *CopyD
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
 // [Copy databases between ApsaraDB RDS for SQL Server instances](https://help.aliyun.com/document_detail/95702.html)
 //
@@ -3137,9 +3133,9 @@ func (client *Client) CopyDatabase(request *CopyDatabaseRequest) (_result *CopyD
 //
 // - The source and target instances must belong to the same Alibaba Cloud account.
 //
-// - The target instance **must not contain*	- a database that has the same name as the source database to be copied.
+// - The target instance **must not contain*	- a database that has the same name as the database to be copied from the source instance.
 //
-// - The available storage space of the target instance **must be greater than*	- the space occupied by the source database to be copied. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html).
+// - The available storage space of the target instance **must be greater than*	- the space occupied by the database to be copied in the source instance. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html) promptly.
 //
 // - The source and target instances must be deployed in the same region. They can be deployed in different zones but must have the same network type.
 //
@@ -3223,7 +3219,7 @@ func (client *Client) CopyDatabaseBetweenInstancesWithOptions(request *CopyDatab
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
 // [Copy databases between ApsaraDB RDS for SQL Server instances](https://help.aliyun.com/document_detail/95702.html)
 //
@@ -3231,9 +3227,9 @@ func (client *Client) CopyDatabaseBetweenInstancesWithOptions(request *CopyDatab
 //
 // - The source and target instances must belong to the same Alibaba Cloud account.
 //
-// - The target instance **must not contain*	- a database that has the same name as the source database to be copied.
+// - The target instance **must not contain*	- a database that has the same name as the database to be copied from the source instance.
 //
-// - The available storage space of the target instance **must be greater than*	- the space occupied by the source database to be copied. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html).
+// - The available storage space of the target instance **must be greater than*	- the space occupied by the database to be copied in the source instance. If the storage space is insufficient, [scale up the storage capacity](https://help.aliyun.com/document_detail/95665.html) promptly.
 //
 // - The source and target instances must be deployed in the same region. They can be deployed in different zones but must have the same network type.
 //
@@ -3273,15 +3269,15 @@ func (client *Client) CopyDatabaseBetweenInstances(request *CopyDatabaseBetweenI
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
 //
-// - [Create an account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96089.html)
+// - [Create an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96089.html)
 //
-// - [Create an account for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96753.html)
+// - [Create an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96753.html)
 //
-// - [Create an account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95810.html)
+// - [Create an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95810.html)
 //
-// - [Create an account for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97132.html)
+// - [Create an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97132.html)
 //
 // @param request - CreateAccountRequest
 //
@@ -3377,15 +3373,15 @@ func (client *Client) CreateAccountWithOptions(request *CreateAccountRequest, ru
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
 //
-// - [Create an account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96089.html)
+// - [Create an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96089.html)
 //
-// - [Create an account for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96753.html)
+// - [Create an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96753.html)
 //
-// - [Create an account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95810.html)
+// - [Create an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95810.html)
 //
-// - [Create an account for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97132.html)
+// - [Create an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97132.html)
 //
 // @param request - CreateAccountRequest
 //
@@ -3407,7 +3403,7 @@ func (client *Client) CreateAccount(request *CreateAccountRequest) (_result *Cre
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -3429,17 +3425,17 @@ func (client *Client) CreateAccount(request *CreateAccountRequest) (_result *Cre
 //
 // - No backup nodes are being executed.
 //
-// - The number of backup sets that can be created for a single instance within a day does not exceed 20. For MySQL DPI engine instances, there is no limit on the number of backup sets that can be created within a day.
+// - You can create up to 20 backup sets for a single instance per day. There is no limit on the number of backup sets that can be created per day for MySQL DPI engine instances.
 //
 // ### Related documentation
 //
-// - [Back up data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/378074.html)
+// - [Back up an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/378074.html)
 //
-// - [Back up data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
+// - [Back up an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
 //
-// - [Back up data for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
+// - [Back up an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
 //
-// - [Back up data for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
+// - [Back up an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
 //
 // @param request - CreateBackupRequest
 //
@@ -3511,7 +3507,7 @@ func (client *Client) CreateBackupWithOptions(request *CreateBackupRequest, runt
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -3533,17 +3529,17 @@ func (client *Client) CreateBackupWithOptions(request *CreateBackupRequest, runt
 //
 // - No backup nodes are being executed.
 //
-// - The number of backup sets that can be created for a single instance within a day does not exceed 20. For MySQL DPI engine instances, there is no limit on the number of backup sets that can be created within a day.
+// - You can create up to 20 backup sets for a single instance per day. There is no limit on the number of backup sets that can be created per day for MySQL DPI engine instances.
 //
 // ### Related documentation
 //
-// - [Back up data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/378074.html)
+// - [Back up an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/378074.html)
 //
-// - [Back up data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
+// - [Back up an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
 //
-// - [Back up data for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
+// - [Back up an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
 //
-// - [Back up data for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
+// - [Back up an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
 //
 // @param request - CreateBackupRequest
 //
@@ -3685,7 +3681,7 @@ func (client *Client) CreateCloudMigrationPrecheckTask(request *CreateCloudMigra
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
 // [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
 //
@@ -3769,7 +3765,7 @@ func (client *Client) CreateCloudMigrationTaskWithOptions(request *CreateCloudMi
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
 // [One-click cloud migration](https://help.aliyun.com/document_detail/365562.html)
 //
@@ -3793,7 +3789,7 @@ func (client *Client) CreateCloudMigrationTask(request *CreateCloudMigrationTask
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -3805,9 +3801,9 @@ func (client *Client) CreateCloudMigrationTask(request *CreateCloudMigrationTask
 //
 // ### Related documentation
 //
-//	Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
+//	Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
 //
-// If an error occurs when you call the API operation, you can search for the error message to view the cause.
+// If an error occurs when you call the API, you can search for the error message to find the cause.
 //
 // - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
 //
@@ -3954,6 +3950,10 @@ func (client *Client) CreateDBInstanceWithOptions(tmpReq *CreateDBInstanceReques
 
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.EnableLakehouse) {
+		query["EnableLakehouse"] = request.EnableLakehouse
 	}
 
 	if !dara.IsNil(request.EncryptionKey) {
@@ -4125,7 +4125,7 @@ func (client *Client) CreateDBInstanceWithOptions(tmpReq *CreateDBInstanceReques
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -4137,9 +4137,9 @@ func (client *Client) CreateDBInstanceWithOptions(tmpReq *CreateDBInstanceReques
 //
 // ### Related documentation
 //
-//	Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
+//	Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.
 //
-// If an error occurs when you call the API operation, you can search for the error message to view the cause.
+// If an error occurs when you call the API, you can search for the error message to find the cause.
 //
 // - [Create an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/148036.html)
 //
@@ -4345,17 +4345,17 @@ func (client *Client) CreateDBInstanceEndpoint(request *CreateDBInstanceEndpoint
 //
 // <props="china">
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// <props="intl">RDS MySQL
+// <props="intl">ApsaraDB RDS for MySQL
 //
 // ### Precautions
 //
-// - You can create a public endpoint for an endpoint only if the endpoint does not already have a public endpoint.
+// - You can create a public endpoint for an endpoint only when the endpoint does not have a public endpoint.
 //
-// - Configurations such as the traffic distribution weight are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
+// - Configurations such as traffic distribution weights are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
 //
 // @param request - CreateDBInstanceEndpointAddressRequest
 //
@@ -4435,17 +4435,17 @@ func (client *Client) CreateDBInstanceEndpointAddressWithOptions(request *Create
 //
 // <props="china">
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// <props="intl">RDS MySQL
+// <props="intl">ApsaraDB RDS for MySQL
 //
 // ### Precautions
 //
-// - You can create a public endpoint for an endpoint only if the endpoint does not already have a public endpoint.
+// - You can create a public endpoint for an endpoint only when the endpoint does not have a public endpoint.
 //
-// - Configurations such as the traffic distribution weight are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
+// - Configurations such as traffic distribution weights are the same as those of the internal endpoint. Each endpoint can have only one public endpoint and one internal endpoint.
 //
 // @param request - CreateDBInstanceEndpointAddressRequest
 //
@@ -4467,7 +4467,7 @@ func (client *Client) CreateDBInstanceEndpointAddress(request *CreateDBInstanceE
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -4479,15 +4479,15 @@ func (client *Client) CreateDBInstanceEndpointAddress(request *CreateDBInstanceE
 //
 // ### Related feature documentation
 //
-//	Warning: This API operation incurs fees. Read the related feature documentation carefully before you call this operation.
+//	Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
 //
-// - [Rebuild an ApsaraDB RDS for MySQL instance from the recycle bin](https://help.aliyun.com/document_detail/96065.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96065.html)
 //
-// - [Rebuild an ApsaraDB RDS for PostgreSQL instance from the recycle bin](https://help.aliyun.com/document_detail/96752.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96752.html)
 //
-// - [Rebuild an ApsaraDB RDS for SQL Server instance from the recycle bin](https://help.aliyun.com/document_detail/95669.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95669.html)
 //
-// - [Rebuild an ApsaraDB RDS for MariaDB instance from the recycle bin](https://help.aliyun.com/document_detail/97131.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97131.html)
 //
 // @param request - CreateDBInstanceForRebuildRequest
 //
@@ -4615,7 +4615,7 @@ func (client *Client) CreateDBInstanceForRebuildWithOptions(request *CreateDBIns
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -4627,15 +4627,15 @@ func (client *Client) CreateDBInstanceForRebuildWithOptions(request *CreateDBIns
 //
 // ### Related feature documentation
 //
-//	Warning: This API operation incurs fees. Read the related feature documentation carefully before you call this operation.
+//	Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
 //
-// - [Rebuild an ApsaraDB RDS for MySQL instance from the recycle bin](https://help.aliyun.com/document_detail/96065.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96065.html)
 //
-// - [Rebuild an ApsaraDB RDS for PostgreSQL instance from the recycle bin](https://help.aliyun.com/document_detail/96752.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96752.html)
 //
-// - [Rebuild an ApsaraDB RDS for SQL Server instance from the recycle bin](https://help.aliyun.com/document_detail/95669.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95669.html)
 //
-// - [Rebuild an ApsaraDB RDS for MariaDB instance from the recycle bin](https://help.aliyun.com/document_detail/97131.html)
+// - [Rebuild an instance from the recycle bin for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97131.html)
 //
 // @param request - CreateDBInstanceForRebuildRequest
 //
@@ -4873,7 +4873,7 @@ func (client *Client) CreateDBInstanceSecurityGroupRule(request *CreateDBInstanc
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
 //
 // <props="china">
 //
@@ -4977,7 +4977,7 @@ func (client *Client) CreateDBNodesWithOptions(tmpReq *CreateDBNodesRequest, run
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
 //
 // <props="china">
 //
@@ -5009,7 +5009,7 @@ func (client *Client) CreateDBNodes(request *CreateDBNodesRequest) (_result *Cre
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -5017,7 +5017,7 @@ func (client *Client) CreateDBNodes(request *CreateDBNodesRequest) (_result *Cre
 //
 // ### Related feature documentation
 //
-//	Notice: Before you invoke this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
 //
 // - [Create internal and public database proxy endpoints for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
 //
@@ -5109,7 +5109,7 @@ func (client *Client) CreateDBProxyEndpointAddressWithOptions(request *CreateDBP
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -5117,7 +5117,7 @@ func (client *Client) CreateDBProxyEndpointAddressWithOptions(request *CreateDBP
 //
 // ### Related feature documentation
 //
-//	Notice: Before you invoke this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.</notice>
 //
 // - [Create internal and public database proxy endpoints for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
 //
@@ -5143,7 +5143,7 @@ func (client *Client) CreateDBProxyEndpointAddress(request *CreateDBProxyEndpoin
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -5155,7 +5155,7 @@ func (client *Client) CreateDBProxyEndpointAddress(request *CreateDBProxyEndpoin
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</notice>
 //
 // - [Create a database on an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96105.html)
 //
@@ -5251,7 +5251,7 @@ func (client *Client) CreateDatabaseWithOptions(request *CreateDatabaseRequest, 
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -5263,7 +5263,7 @@ func (client *Client) CreateDatabaseWithOptions(request *CreateDatabaseRequest, 
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.</notice>
 //
 // - [Create a database on an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96105.html)
 //
@@ -5289,7 +5289,7 @@ func (client *Client) CreateDatabase(request *CreateDatabaseRequest) (_result *C
 
 // Summary:
 //
-// Restores data across regions to a new instance.
+// Restores data to a new instance across regions.
 //
 // Description:
 //
@@ -5307,7 +5307,7 @@ func (client *Client) CreateDatabase(request *CreateDatabaseRequest) (_result *C
 //
 // ### Related documentation
 //
-//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -5485,7 +5485,7 @@ func (client *Client) CreateDdrInstanceWithOptions(request *CreateDdrInstanceReq
 
 // Summary:
 //
-// Restores data across regions to a new instance.
+// Restores data to a new instance across regions.
 //
 // Description:
 //
@@ -5503,7 +5503,7 @@ func (client *Client) CreateDdrInstanceWithOptions(request *CreateDdrInstanceReq
 //
 // ### Related documentation
 //
-//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -5527,7 +5527,7 @@ func (client *Client) CreateDdrInstance(request *CreateDdrInstanceRequest) (_res
 
 // Summary:
 //
-// Creates an ApsaraDB RDS global active database cluster.
+// Creates an ApsaraDB RDS global active database (GAD) cluster.
 //
 // Description:
 //
@@ -5539,7 +5539,7 @@ func (client *Client) CreateDdrInstance(request *CreateDdrInstanceRequest) (_res
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // [Create and release a global active database cluster](https://help.aliyun.com/document_detail/328592.html)
 //
@@ -5617,7 +5617,7 @@ func (client *Client) CreateGADInstanceWithOptions(request *CreateGADInstanceReq
 
 // Summary:
 //
-// Creates an ApsaraDB RDS global active database cluster.
+// Creates an ApsaraDB RDS global active database (GAD) cluster.
 //
 // Description:
 //
@@ -5629,7 +5629,7 @@ func (client *Client) CreateGADInstanceWithOptions(request *CreateGADInstanceReq
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // [Create and release a global active database cluster](https://help.aliyun.com/document_detail/328592.html)
 //
@@ -5659,7 +5659,7 @@ func (client *Client) CreateGADInstance(request *CreateGADInstanceRequest) (_res
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // <props="china">[Add or remove unit nodes](https://help.aliyun.com/document_detail/331851.html)
 //
@@ -5739,7 +5739,7 @@ func (client *Client) CreateGadInstanceMemberWithOptions(request *CreateGadInsta
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // <props="china">[Add or remove unit nodes](https://help.aliyun.com/document_detail/331851.html)
 //
@@ -5993,29 +5993,29 @@ func (client *Client) CreateMaskingRules(request *CreateMaskingRulesRequest) (_r
 
 // Summary:
 //
-// Restores self-managed SQL Server backup files from Object Storage Service (OSS) to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
+// Restores self-managed SQL Server backup files from OSS to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Applicable DPI engine
 //
 // # ApsaraDB RDS for SQL Server
 //
 // ### Before you begin
 //
-// [Upload self-managed SQL Server backup data to OSS](https://help.aliyun.com/document_detail/100019.html).
+// [Self-managed SQL Server backup data is uploaded to OSS](https://help.aliyun.com/document_detail/100019.html).
 //
 // ### Limits
 //
 // - Cross-account data migration is not supported. For example, you cannot migrate backup files from OSS under Alibaba Cloud Account A to an ApsaraDB RDS for SQL Server instance under Alibaba Cloud Account B.
 //
-// - To migrate data across accounts, first [perform data replication to transfer the OSS data from source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Make sure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the API operation in this topic to create a migration task.
+// - To migrate data across accounts, first [perform data replication from the OSS of source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Ensure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the operation described in this topic to create a migration node.
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the **prerequisites**, **preparations**, and impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the **prerequisites**, **preparations**, and impacts of this operation.
 //
-// [Migrate data at the instance level to the cloud](https://help.aliyun.com/document_detail/100019.html)
+// [Migrate a SQL Server instance to the cloud](https://help.aliyun.com/document_detail/100019.html)
 //
 // @param request - CreateMigrateTaskRequest
 //
@@ -6103,29 +6103,29 @@ func (client *Client) CreateMigrateTaskWithOptions(request *CreateMigrateTaskReq
 
 // Summary:
 //
-// Restores self-managed SQL Server backup files from Object Storage Service (OSS) to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
+// Restores self-managed SQL Server backup files from OSS to an ApsaraDB RDS for SQL Server instance to migrate data to the cloud.
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Applicable DPI engine
 //
 // # ApsaraDB RDS for SQL Server
 //
 // ### Before you begin
 //
-// [Upload self-managed SQL Server backup data to OSS](https://help.aliyun.com/document_detail/100019.html).
+// [Self-managed SQL Server backup data is uploaded to OSS](https://help.aliyun.com/document_detail/100019.html).
 //
 // ### Limits
 //
 // - Cross-account data migration is not supported. For example, you cannot migrate backup files from OSS under Alibaba Cloud Account A to an ApsaraDB RDS for SQL Server instance under Alibaba Cloud Account B.
 //
-// - To migrate data across accounts, first [perform data replication to transfer the OSS data from source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Make sure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the API operation in this topic to create a migration task.
+// - To migrate data across accounts, first [perform data replication from the OSS of source Account A to the OSS bucket of destination Account B](https://help.aliyun.com/document_detail/2401486.html). Ensure that the OSS data and the ApsaraDB RDS for SQL Server instance belong to the same Alibaba Cloud account before you use the operation described in this topic to create a migration node.
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the **prerequisites**, **preparations**, and impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the **prerequisites**, **preparations**, and impacts of this operation.
 //
-// [Migrate data at the instance level to the cloud](https://help.aliyun.com/document_detail/100019.html)
+// [Migrate a SQL Server instance to the cloud](https://help.aliyun.com/document_detail/100019.html)
 //
 // @param request - CreateMigrateTaskRequest
 //
@@ -6153,7 +6153,7 @@ func (client *Client) CreateMigrateTask(request *CreateMigrateTaskRequest) (_res
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // This operation migrates backup data to the cloud. Read the following documents before you call this operation:
 //
@@ -6251,7 +6251,7 @@ func (client *Client) CreateOnlineDatabaseTaskWithOptions(request *CreateOnlineD
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // This operation migrates backup data to the cloud. Read the following documents before you call this operation:
 //
@@ -6287,7 +6287,7 @@ func (client *Client) CreateOnlineDatabaseTask(request *CreateOnlineDatabaseTask
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
 //
@@ -6409,7 +6409,7 @@ func (client *Client) CreateOrderForDeleteDBNodesWithOptions(tmpReq *CreateOrder
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
 //
@@ -6429,11 +6429,11 @@ func (client *Client) CreateOrderForDeleteDBNodes(request *CreateOrderForDeleteD
 
 // Summary:
 //
-// Creates a parameter template for ApsaraDB RDS.
+// Creates an ApsaraDB RDS parameter template.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -6441,11 +6441,11 @@ func (client *Client) CreateOrderForDeleteDBNodes(request *CreateOrderForDeleteD
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
-// - [Use a parameter template for ApsaraDB RDS for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for ApsaraDB RDS for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - CreateParameterGroupRequest
 //
@@ -6525,11 +6525,11 @@ func (client *Client) CreateParameterGroupWithOptions(request *CreateParameterGr
 
 // Summary:
 //
-// Creates a parameter template for ApsaraDB RDS.
+// Creates an ApsaraDB RDS parameter template.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -6537,11 +6537,11 @@ func (client *Client) CreateParameterGroupWithOptions(request *CreateParameterGr
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
-// - [Use a parameter template for ApsaraDB RDS for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for ApsaraDB RDS for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - CreateParameterGroupRequest
 //
@@ -6559,27 +6559,27 @@ func (client *Client) CreateParameterGroup(request *CreateParameterGroupRequest)
 
 // Summary:
 //
-// Installs a specified plug-in in a destination database.
+// Installs the specified extensions in a destination database.
 //
 // Description:
 //
-// <props="china">You can join the RDS PostgreSQL plug-in communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about plug-ins.
+// <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
+//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of using this operation.
 //
-// [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+// [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
 // ### Precautions
 //
-// You can only install plug-ins that are supported by the major engine version of the instance. Otherwise, the installation fails.
+// You can only install extensions that are supported by the major engine version of the instance. Otherwise, the installation fails.
 //
-// - For information about supported plug-ins, see [Supported plug-ins](https://help.aliyun.com/document_detail/142340.html).
+// - For the supported extensions, see [Supported extensions](https://help.aliyun.com/document_detail/142340.html).
 //
 // - You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to query the major engine version of the instance.
 //
@@ -6669,27 +6669,27 @@ func (client *Client) CreatePostgresExtensionsWithOptions(request *CreatePostgre
 
 // Summary:
 //
-// Installs a specified plug-in in a destination database.
+// Installs the specified extensions in a destination database.
 //
 // Description:
 //
-// <props="china">You can join the RDS PostgreSQL plug-in communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about plug-ins.
+// <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
+//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of using this operation.
 //
-// [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+// [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
 // ### Precautions
 //
-// You can only install plug-ins that are supported by the major engine version of the instance. Otherwise, the installation fails.
+// You can only install extensions that are supported by the major engine version of the instance. Otherwise, the installation fails.
 //
-// - For information about supported plug-ins, see [Supported plug-ins](https://help.aliyun.com/document_detail/142340.html).
+// - For the supported extensions, see [Supported extensions](https://help.aliyun.com/document_detail/142340.html).
 //
 // - You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to query the major engine version of the instance.
 //
@@ -6805,11 +6805,11 @@ func (client *Client) CreateRCDeploymentSet(request *CreateRCDeploymentSetReques
 //
 // - Supported cloud disk types: ultra disk, standard SSD, ESSD, and premium performance disk (default).
 //
-// - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID (**InstanceId**) of a subscription instance to which this cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
+// - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID of a subscription instance (**InstanceId**) to which the cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
 //
 // - You can create a pay-as-you-go (**Postpaid**) cloud disk separately without mounting it to an instance. You can also mount it to an instance of any billing method during creation as needed.
 //
-// - The supported cloud disk types and the maximum number of cloud disks that can be mounted vary based on the instance type.
+// - The types and quantities of cloud disks that can be mounted vary based on instance specifications.
 //
 // @param request - CreateRCDiskRequest
 //
@@ -6919,11 +6919,11 @@ func (client *Client) CreateRCDiskWithOptions(request *CreateRCDiskRequest, runt
 //
 // - Supported cloud disk types: ultra disk, standard SSD, ESSD, and premium performance disk (default).
 //
-// - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID (**InstanceId**) of a subscription instance to which this cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
+// - When the billing method of the cloud disk is subscription (**Prepaid**), you must specify the instance ID of a subscription instance (**InstanceId**) to which the cloud disk is mounted. The expiration time of the cloud disk is the same as that of the mounted instance.
 //
 // - You can create a pay-as-you-go (**Postpaid**) cloud disk separately without mounting it to an instance. You can also mount it to an instance of any billing method during creation as needed.
 //
-// - The supported cloud disk types and the maximum number of cloud disks that can be mounted vary based on the instance type.
+// - The types and quantities of cloud disks that can be mounted vary based on instance specifications.
 //
 // @param request - CreateRCDiskRequest
 //
@@ -6941,15 +6941,15 @@ func (client *Client) CreateRCDisk(request *CreateRCDiskRequest) (_result *Creat
 
 // Summary:
 //
-// Creates a custom image for an RDS Custom instance.
+// Creates a custom image for an ApsaraDB RDS Custom instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
@@ -6957,11 +6957,11 @@ func (client *Client) CreateRCDisk(request *CreateRCDiskRequest) (_result *Creat
 //
 // - [Introduction to RDS Custom for SQL Server](https://help.aliyun.com/document_detail/2864363.html)
 //
-// ### Usage
+// ### Usage methods
 //
-// - Method 1: Create a custom image from a snapshot generated from a **system cloud disk**. When passing values, use SnapshotId and ImageName together.
+// - Method 1: Create a custom image from a snapshot of the **system cloud disk**. Specify both SnapshotId and ImageName.
 //
-// - Method 2: Create a custom image from an RDS Custom instance. When passing values, use InstanceId and ImageName together.
+// - Method 2: Create a custom image from an RDS Custom instance. Specify both InstanceId and ImageName.
 //
 // @param request - CreateRCImageRequest
 //
@@ -7017,15 +7017,15 @@ func (client *Client) CreateRCImageWithOptions(request *CreateRCImageRequest, ru
 
 // Summary:
 //
-// Creates a custom image for an RDS Custom instance.
+// Creates a custom image for an ApsaraDB RDS Custom instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
@@ -7033,11 +7033,11 @@ func (client *Client) CreateRCImageWithOptions(request *CreateRCImageRequest, ru
 //
 // - [Introduction to RDS Custom for SQL Server](https://help.aliyun.com/document_detail/2864363.html)
 //
-// ### Usage
+// ### Usage methods
 //
-// - Method 1: Create a custom image from a snapshot generated from a **system cloud disk**. When passing values, use SnapshotId and ImageName together.
+// - Method 1: Create a custom image from a snapshot of the **system cloud disk**. Specify both SnapshotId and ImageName.
 //
-// - Method 2: Create a custom image from an RDS Custom instance. When passing values, use InstanceId and ImageName together.
+// - Method 2: Create a custom image from an RDS Custom instance. Specify both InstanceId and ImageName.
 //
 // @param request - CreateRCImageRequest
 //
@@ -7407,17 +7407,17 @@ func (client *Client) CreateRCSnapshot(request *CreateRCSnapshotRequest) (_resul
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
-// - [Create a read-only ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/56991.html)
+// - [Create a read-only instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/56991.html)
 //
 // - [Create a DuckDB-based analytical instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2950002.html)
 //
-// - [Create a read-only ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/108959.html)
+// - [Create a read-only instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/108959.html)
 //
 // - [Create a DuckDB-based analytical instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2977241.html)
 //
-// - [Create a read-only ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/99005.html)
+// - [Create a read-only instance for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/99005.html)
 //
 // @param request - CreateReadOnlyDBInstanceRequest
 //
@@ -7631,17 +7631,17 @@ func (client *Client) CreateReadOnlyDBInstanceWithOptions(request *CreateReadOnl
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
-// - [Create a read-only ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/56991.html)
+// - [Create a read-only instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/56991.html)
 //
 // - [Create a DuckDB-based analytical instance for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2950002.html)
 //
-// - [Create a read-only ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/108959.html)
+// - [Create a read-only instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/108959.html)
 //
 // - [Create a DuckDB-based analytical instance for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2977241.html)
 //
-// - [Create a read-only ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/99005.html)
+// - [Create a read-only instance for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/99005.html)
 //
 // @param request - CreateReadOnlyDBInstanceRequest
 //
@@ -7659,17 +7659,17 @@ func (client *Client) CreateReadOnlyDBInstance(request *CreateReadOnlyDBInstance
 
 // Summary:
 //
-// Creates a data synchronization link for an RDS disaster recovery instance.
+// Creates a data synchronization link for a disaster recovery instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// > The parameter requirements vary by engine. Specify parameters based on the engine type.
+// > Parameter requirements vary by engine. Specify parameters as required.
 //
 // @param request - CreateReplicationLinkRequest
 //
@@ -7757,17 +7757,17 @@ func (client *Client) CreateReplicationLinkWithOptions(request *CreateReplicatio
 
 // Summary:
 //
-// Creates a data synchronization link for an RDS disaster recovery instance.
+// Creates a data synchronization link for a disaster recovery instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// > The parameter requirements vary by engine. Specify parameters based on the engine type.
+// > Parameter requirements vary by engine. Specify parameters as required.
 //
 // @param request - CreateReplicationLinkRequest
 //
@@ -7911,7 +7911,7 @@ func (client *Client) CreateSecret(request *CreateSecretRequest) (_result *Creat
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -7919,9 +7919,9 @@ func (client *Client) CreateSecret(request *CreateSecretRequest) (_result *Creat
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
-// [Service-linked role](https://help.aliyun.com/document_detail/342840.html)
+// [Service-linked roles](https://help.aliyun.com/document_detail/342840.html)
 //
 // @param request - CreateServiceLinkedRoleRequest
 //
@@ -7985,7 +7985,7 @@ func (client *Client) CreateServiceLinkedRoleWithOptions(request *CreateServiceL
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -7993,9 +7993,9 @@ func (client *Client) CreateServiceLinkedRoleWithOptions(request *CreateServiceL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
-// [Service-linked role](https://help.aliyun.com/document_detail/342840.html)
+// [Service-linked roles](https://help.aliyun.com/document_detail/342840.html)
 //
 // @param request - CreateServiceLinkedRoleRequest
 //
@@ -8019,11 +8019,11 @@ func (client *Client) CreateServiceLinkedRole(request *CreateServiceLinkedRoleRe
 //
 // ### Applicable engine
 //
-// ApsaraDB RDS for SQL Server 2008 R2 (with Premium Local SSDs)
+// ApsaraDB RDS for SQL Server 2008 R2 (Premium Local SSDs)
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts.
 //
 // [Restore SQL Server data by using a temporary instance](https://help.aliyun.com/document_detail/95724.html)
 //
@@ -8103,11 +8103,11 @@ func (client *Client) CreateTempDBInstanceWithOptions(request *CreateTempDBInsta
 //
 // ### Applicable engine
 //
-// ApsaraDB RDS for SQL Server 2008 R2 (with Premium Local SSDs)
+// ApsaraDB RDS for SQL Server 2008 R2 (Premium Local SSDs)
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts.
 //
 // [Restore SQL Server data by using a temporary instance](https://help.aliyun.com/document_detail/95724.html)
 //
@@ -8127,7 +8127,7 @@ func (client *Client) CreateTempDBInstance(request *CreateTempDBInstanceRequest)
 
 // Summary:
 //
-// Redeems a coupon.
+// Claims a coupon.
 //
 // @param request - CreateYouhuiForOrderRequest
 //
@@ -8191,7 +8191,7 @@ func (client *Client) CreateYouhuiForOrderWithOptions(request *CreateYouhuiForOr
 
 // Summary:
 //
-// Redeems a coupon.
+// Claims a coupon.
 //
 // @param request - CreateYouhuiForOrderRequest
 //
@@ -8309,25 +8309,25 @@ func (client *Client) DeleteADSetting(request *DeleteADSettingRequest) (_result 
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+// <notice>Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</notice>
 //
-// - [Delete a database account from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96104.html)
+// - [Delete a database account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96104.html)
 //
-// - [Delete a database account from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
+// - [Delete a database account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/147649.html)
 //
-// - [Delete a database account from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95694.html)
+// - [Delete a database account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95694.html)
 //
-// - [Delete a database account from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97135.html)
+// - [Delete a database account for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97135.html)
 //
 // @param request - DeleteAccountRequest
 //
@@ -8397,25 +8397,25 @@ func (client *Client) DeleteAccountWithOptions(request *DeleteAccountRequest, ru
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+// <notice>Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.</notice>
 //
-// - [Delete a database account from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96104.html)
+// - [Delete a database account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96104.html)
 //
-// - [Delete a database account from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
+// - [Delete a database account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/147649.html)
 //
-// - [Delete a database account from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95694.html)
+// - [Delete a database account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95694.html)
 //
-// - [Delete a database account from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97135.html)
+// - [Delete a database account for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97135.html)
 //
 // @param request - DeleteAccountRequest
 //
@@ -8433,7 +8433,7 @@ func (client *Client) DeleteAccount(request *DeleteAccountRequest) (_result *Del
 
 // Summary:
 //
-// Deletes data backup files of an ApsaraDB RDS instance.
+// Deletes the data backup files of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -8445,19 +8445,19 @@ func (client *Client) DeleteAccount(request *DeleteAccountRequest) (_result *Del
 //
 // > Only High-availability Edition instances are supported.
 //
-// ### Description
+// ### Feature description
 //
-// When you invoke this operation to delete data backup files, only the backup sets of the instance itself are deleted. The backup sets of associated instances, such as read-only instances, disaster recovery instances, and clone instances, are not deleted.
+// Invoking this operation to delete data backup files only deletes the backup sets of the instance itself. It does not delete the backup sets of associated instances, such as read-only, disaster recovery, or clone instances.
 //
 // ### Precautions
 //
-// When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
+// When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation fails:
 //
-// - The instance status is active (Running).
+// - The instance is in the Running state.
 //
-// - If log backup is shutdown, the ApsaraDB RDS instance does not support the point-in-time restoration feature. In this case, you can delete any data backup files that were generated more than seven days ago.
+// - If log backup is disabled, the ApsaraDB RDS instance does not support point-in-time recovery. In this case, you can delete any data backup file that was generated more than 7 days ago.
 //
-// - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, data backup files that have exceeded the log backup retention period can be deleted.
+// - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, you can delete data backup files that exceed the log backup retention period.
 //
 // @param request - DeleteBackupRequest
 //
@@ -8521,7 +8521,7 @@ func (client *Client) DeleteBackupWithOptions(request *DeleteBackupRequest, runt
 
 // Summary:
 //
-// Deletes data backup files of an ApsaraDB RDS instance.
+// Deletes the data backup files of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -8533,19 +8533,19 @@ func (client *Client) DeleteBackupWithOptions(request *DeleteBackupRequest, runt
 //
 // > Only High-availability Edition instances are supported.
 //
-// ### Description
+// ### Feature description
 //
-// When you invoke this operation to delete data backup files, only the backup sets of the instance itself are deleted. The backup sets of associated instances, such as read-only instances, disaster recovery instances, and clone instances, are not deleted.
+// Invoking this operation to delete data backup files only deletes the backup sets of the instance itself. It does not delete the backup sets of associated instances, such as read-only, disaster recovery, or clone instances.
 //
 // ### Precautions
 //
-// When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation is failed:
+// When you invoke this operation, the instance must meet the following conditions. Otherwise, the operation fails:
 //
-// - The instance status is active (Running).
+// - The instance is in the Running state.
 //
-// - If log backup is shutdown, the ApsaraDB RDS instance does not support the point-in-time restoration feature. In this case, you can delete any data backup files that were generated more than seven days ago.
+// - If log backup is disabled, the ApsaraDB RDS instance does not support point-in-time recovery. In this case, you can delete any data backup file that was generated more than 7 days ago.
 //
-// - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, data backup files that have exceeded the log backup retention period can be deleted.
+// - If log backup is enabled and the log backup retention period is shorter than the data backup retention period, you can delete data backup files that exceed the log backup retention period.
 //
 // @param request - DeleteBackupRequest
 //
@@ -8563,15 +8563,15 @@ func (client *Client) DeleteBackup(request *DeleteBackupRequest) (_result *Delet
 
 // Summary:
 //
-// Deletes backup files of an ApsaraDB RDS for SQL Server instance. This operation is not available to new users. Users who were previously added to the whitelist can still use this operation.
+// Deletes the backup files of an ApsaraDB RDS for SQL Server instance. This operation is not supported for new users, but users who were previously added to the whitelist can still use it.
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
-// > **This operation is not available to new users.*	- You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation normally. Before you delete backup sets, confirm the availability of the backup sets. Deleted backup sets cannot be recovered.
+// > **This operation is not supported for new users**. You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation. Before you delete backup files, make sure that the backup sets are available. Deleted backup files cannot be recovered.
 //
 // @param request - DeleteBackupFileRequest
 //
@@ -8643,15 +8643,15 @@ func (client *Client) DeleteBackupFileWithOptions(request *DeleteBackupFileReque
 
 // Summary:
 //
-// Deletes backup files of an ApsaraDB RDS for SQL Server instance. This operation is not available to new users. Users who were previously added to the whitelist can still use this operation.
+// Deletes the backup files of an ApsaraDB RDS for SQL Server instance. This operation is not supported for new users, but users who were previously added to the whitelist can still use it.
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
-// > **This operation is not available to new users.*	- You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation normally. Before you delete backup sets, confirm the availability of the backup sets. Deleted backup sets cannot be recovered.
+// > **This operation is not supported for new users**. You can use other methods to [reduce or save backup storage costs](https://help.aliyun.com/document_detail/95718.html). Users who were previously added to the whitelist can still use this operation. Before you delete backup files, make sure that the backup sets are available. Deleted backup files cannot be recovered.
 //
 // @param request - DeleteBackupFileRequest
 //
@@ -8685,7 +8685,7 @@ func (client *Client) DeleteBackupFile(request *DeleteBackupFileRequest) (_resul
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
 //
@@ -8773,7 +8773,7 @@ func (client *Client) DeleteDBInstanceWithOptions(request *DeleteDBInstanceReque
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
 //
@@ -8815,17 +8815,17 @@ func (client *Client) DeleteDBInstance(request *DeleteDBInstanceRequest) (_resul
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
 //
 // <props="china">
 //
-// - ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
+// - ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
 //
-// - ApsaraDB RDS for PostgreSQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/96788.html)
+// - ApsaraDB RDS for PostgreSQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/96788.html)
 //
 // <props="intl">
 //
-// ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
+// ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
 //
 // @param request - DeleteDBInstanceEndpointRequest
 //
@@ -8897,17 +8897,17 @@ func (client *Client) DeleteDBInstanceEndpointWithOptions(request *DeleteDBInsta
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
 //
 // <props="china">
 //
-// - ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
+// - ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
 //
-// - ApsaraDB RDS for PostgreSQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/96788.html)
+// - ApsaraDB RDS for PostgreSQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/96788.html)
 //
 // <props="intl">
 //
-// ApsaraDB RDS for MySQL: [Delete the read-only routing endpoint of a cluster](https://help.aliyun.com/document_detail/464133.html)
+// ApsaraDB RDS for MySQL: [Delete the cluster read-only endpoint](https://help.aliyun.com/document_detail/464133.html)
 //
 // @param request - DeleteDBInstanceEndpointRequest
 //
@@ -8929,7 +8929,7 @@ func (client *Client) DeleteDBInstanceEndpoint(request *DeleteDBInstanceEndpoint
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // <props="china">
 //
@@ -8941,7 +8941,7 @@ func (client *Client) DeleteDBInstanceEndpoint(request *DeleteDBInstanceEndpoint
 //
 // ### Precautions
 //
-// Currently, you can only release the public address of an endpoint. To release the internal address, delete the endpoint directly.
+// Currently, you can only delete the public endpoint of an endpoint. To delete the internal endpoint, delete the endpoint directly.
 //
 // @param request - DeleteDBInstanceEndpointAddressRequest
 //
@@ -9007,7 +9007,7 @@ func (client *Client) DeleteDBInstanceEndpointAddressWithOptions(request *Delete
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // <props="china">
 //
@@ -9019,7 +9019,7 @@ func (client *Client) DeleteDBInstanceEndpointAddressWithOptions(request *Delete
 //
 // ### Precautions
 //
-// Currently, you can only release the public address of an endpoint. To release the internal address, delete the endpoint directly.
+// Currently, you can only delete the public endpoint of an endpoint. To delete the internal endpoint, delete the endpoint directly.
 //
 // @param request - DeleteDBInstanceEndpointAddressRequest
 //
@@ -9111,17 +9111,17 @@ func (client *Client) DeleteDBInstanceReplication(request *DeleteDBInstanceRepli
 
 // Summary:
 //
-// Deletes security group rules that are configured for an ApsaraDB RDS for SQL Server instance.
+// Deletes the security group rules configured for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-// [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - DeleteDBInstanceSecurityGroupRuleRequest
 //
@@ -9193,17 +9193,17 @@ func (client *Client) DeleteDBInstanceSecurityGroupRuleWithOptions(request *Dele
 
 // Summary:
 //
-// Deletes security group rules that are configured for an ApsaraDB RDS for SQL Server instance.
+// Deletes the security group rules configured for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-// [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - DeleteDBInstanceSecurityGroupRuleRequest
 //
@@ -9221,7 +9221,7 @@ func (client *Client) DeleteDBInstanceSecurityGroupRule(request *DeleteDBInstanc
 
 // Summary:
 //
-// Deletes nodes from an ApsaraDB RDS Cluster Edition instance.
+// Deletes a node from an ApsaraDB RDS Cluster Edition instance.
 //
 // Description:
 //
@@ -9237,17 +9237,17 @@ func (client *Client) DeleteDBInstanceSecurityGroupRule(request *DeleteDBInstanc
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts of this operation.
 //
 // <props="china">
 //
-// - ApsaraDB RDS for MySQL: [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+// - ApsaraDB RDS for MySQL: [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
 //
-// - ApsaraDB RDS for PostgreSQL: [Delete nodes from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
+// - ApsaraDB RDS for PostgreSQL: [Delete a node from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
 //
 // <props="intl">
 //
-// [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+// [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
 //
 // @param tmpReq - DeleteDBNodesRequest
 //
@@ -9325,7 +9325,7 @@ func (client *Client) DeleteDBNodesWithOptions(tmpReq *DeleteDBNodesRequest, run
 
 // Summary:
 //
-// Deletes nodes from an ApsaraDB RDS Cluster Edition instance.
+// Deletes a node from an ApsaraDB RDS Cluster Edition instance.
 //
 // Description:
 //
@@ -9341,17 +9341,17 @@ func (client *Client) DeleteDBNodesWithOptions(tmpReq *DeleteDBNodesRequest, run
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts of this operation.
 //
 // <props="china">
 //
-// - ApsaraDB RDS for MySQL: [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+// - ApsaraDB RDS for MySQL: [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
 //
-// - ApsaraDB RDS for PostgreSQL: [Delete nodes from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
+// - ApsaraDB RDS for PostgreSQL: [Delete a node from an ApsaraDB RDS for PostgreSQL Cluster Edition instance](https://help.aliyun.com/document_detail/2778876.html)
 //
 // <props="intl">
 //
-// [Delete nodes from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
+// [Delete a node from an ApsaraDB RDS for MySQL Cluster Edition instance](https://help.aliyun.com/document_detail/464130.html)
 //
 // @param request - DeleteDBNodesRequest
 //
@@ -9369,23 +9369,23 @@ func (client *Client) DeleteDBNodes(request *DeleteDBNodesRequest) (_result *Del
 
 // Summary:
 //
-// Deletes the database proxy endpoint of an ApsaraDB RDS instance.
+// Deletes a database proxy endpoint of an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
 //
-// - [Configure the database proxy endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
+// - [Configure a database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
 //
-// - [Configure the database proxy endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418274.html)
+// - [Configure a database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
 //
 // @param request - DeleteDBProxyEndpointAddressRequest
 //
@@ -9449,23 +9449,23 @@ func (client *Client) DeleteDBProxyEndpointAddressWithOptions(request *DeleteDBP
 
 // Summary:
 //
-// Deletes the database proxy endpoint of an ApsaraDB RDS instance.
+// Deletes a database proxy endpoint of an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
 //
-// - [Configure the database proxy endpoint for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/184921.html)
+// - [Configure a database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
 //
-// - [Configure the database proxy endpoint for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418274.html)
+// - [Configure a database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
 //
 // @param request - DeleteDBProxyEndpointAddressRequest
 //
@@ -9483,31 +9483,31 @@ func (client *Client) DeleteDBProxyEndpointAddress(request *DeleteDBProxyEndpoin
 
 // Summary:
 //
-// Deletes a specified database from an ApsaraDB RDS instance.
+// Deletes a specified database in an ApsaraDB RDS instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
 //
-// - [Delete a database from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96106.html)
+// - [Delete a database for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96106.html)
 //
-// - [Delete a database from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96759.html)
+// - [Delete a database for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96759.html)
 //
-// - [Delete a database from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95699.html)
+// - [Delete a database for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95699.html)
 //
-// - [Delete a database from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97137.html)
+// - [Delete a database for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97137.html)
 //
 // @param request - DeleteDatabaseRequest
 //
@@ -9559,31 +9559,31 @@ func (client *Client) DeleteDatabaseWithOptions(request *DeleteDatabaseRequest, 
 
 // Summary:
 //
-// Deletes a specified database from an ApsaraDB RDS instance.
+// Deletes a specified database in an ApsaraDB RDS instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
 //
-// - [Delete a database from an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96106.html)
+// - [Delete a database for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96106.html)
 //
-// - [Delete a database from an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96759.html)
+// - [Delete a database for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96759.html)
 //
-// - [Delete a database from an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95699.html)
+// - [Delete a database for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95699.html)
 //
-// - [Delete a database from an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97137.html)
+// - [Delete a database for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97137.html)
 //
 // @param request - DeleteDatabaseRequest
 //
@@ -9605,15 +9605,15 @@ func (client *Client) DeleteDatabase(request *DeleteDatabaseRequest) (_result *D
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
 // ### Precautions
 //
-//   - A deleted ApsaraDB RDS global active database cluster cannot be recovered. Proceed with caution.
+//   - After an ApsaraDB RDS global active database cluster is released, it cannot be recovered. Proceed with caution.
 //
-//   - Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks in the cluster but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, invoke [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) to manually release them.
+//   - Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks under the cluster, but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, you can call the [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) operation to manually release the instances.
 //
 // @param request - DeleteGadInstanceRequest
 //
@@ -9669,15 +9669,15 @@ func (client *Client) DeleteGadInstanceWithOptions(request *DeleteGadInstanceReq
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
 // ### Precautions
 //
-//   - A deleted ApsaraDB RDS global active database cluster cannot be recovered. Proceed with caution.
+//   - After an ApsaraDB RDS global active database cluster is released, it cannot be recovered. Proceed with caution.
 //
-//   - Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks in the cluster but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, invoke [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) to manually release them.
+//   - Deleting an ApsaraDB RDS global active database cluster removes all nodes and DTS synchronization tasks under the cluster, but does not release the corresponding ApsaraDB RDS for MySQL instances. If you no longer need these instances, you can call the [DeleteDBInstance](https://help.aliyun.com/document_detail/26229.html) operation to manually release the instances.
 //
 // @param request - DeleteGadInstanceRequest
 //
@@ -9809,11 +9809,11 @@ func (client *Client) DeleteMaskingRules(request *DeleteMaskingRulesRequest) (_r
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - DeleteParameterGroupRequest
 //
@@ -9889,11 +9889,11 @@ func (client *Client) DeleteParameterGroupWithOptions(request *DeleteParameterGr
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - DeleteParameterGroupRequest
 //
@@ -9911,23 +9911,23 @@ func (client *Client) DeleteParameterGroup(request *DeleteParameterGroupRequest)
 
 // Summary:
 //
-// Deletes the scheduled task for modifying instance parameters.
+// Deletes a scheduled task for modifying instance parameters.
 //
 // Description:
 //
 // ### Applicable engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-// <notice>Before you use this operation, read the feature documentation to fully understand the prerequisites and the impacts of using this operation.</notice>
+//	Notice: Before you call this API operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+// - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
 //
-// - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+// - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
 //
 // @param request - DeleteParameterTimedScheduleTaskRequest
 //
@@ -9975,23 +9975,23 @@ func (client *Client) DeleteParameterTimedScheduleTaskWithOptions(request *Delet
 
 // Summary:
 //
-// Deletes the scheduled task for modifying instance parameters.
+// Deletes a scheduled task for modifying instance parameters.
 //
 // Description:
 //
 // ### Applicable engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-// <notice>Before you use this operation, read the feature documentation to fully understand the prerequisites and the impacts of using this operation.</notice>
+//	Notice: Before you call this API operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+// - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
 //
-// - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+// - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
 //
 // @param request - DeleteParameterTimedScheduleTaskRequest
 //
@@ -10009,19 +10009,19 @@ func (client *Client) DeleteParameterTimedScheduleTask(request *DeleteParameterT
 
 // Summary:
 //
-// Deletes a specified extension from the target database of an instance.
+// Deletes the specified extensions from the target database of an instance.
 //
 // Description:
 //
 // <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
 //
 // [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
@@ -10099,19 +10099,19 @@ func (client *Client) DeletePostgresExtensionsWithOptions(request *DeletePostgre
 
 // Summary:
 //
-// Deletes a specified extension from the target database of an instance.
+// Deletes the specified extensions from the target database of an instance.
 //
 // Description:
 //
 // <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of this operation.
 //
 // [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
@@ -10281,17 +10281,17 @@ func (client *Client) DeleteRCDeploymentSet(request *DeleteRCDeploymentSetReques
 
 // Summary:
 //
-// Releases a pay-as-you-go data cloud disk. Supported disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
+// Releases a pay-as-you-go data cloud disk. Supported cloud disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
 //
 // Description:
 //
 // When you call this operation, note the following items:
 //
-// - Manual snapshots of the disk are retained.
+// - Manual snapshots of the cloud disk are retained.
 //
-// - The disk must be in the Available state when it is released.
+// - The cloud disk must be in the Available state when it is released.
 //
-// - If the disk with the specified ID does not exist, the request is ignored.
+// - If the cloud disk with the specified ID does not exist, the request is ignored.
 //
 // @param request - DeleteRCDiskRequest
 //
@@ -10339,17 +10339,17 @@ func (client *Client) DeleteRCDiskWithOptions(request *DeleteRCDiskRequest, runt
 
 // Summary:
 //
-// Releases a pay-as-you-go data cloud disk. Supported disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
+// Releases a pay-as-you-go data cloud disk. Supported cloud disk types include basic cloud disks, ultra cloud disks, standard SSDs, and ESSDs.
 //
 // Description:
 //
 // When you call this operation, note the following items:
 //
-// - Manual snapshots of the disk are retained.
+// - Manual snapshots of the cloud disk are retained.
 //
-// - The disk must be in the Available state when it is released.
+// - The cloud disk must be in the Available state when it is released.
 //
-// - If the disk with the specified ID does not exist, the request is ignored.
+// - If the cloud disk with the specified ID does not exist, the request is ignored.
 //
 // @param request - DeleteRCDiskRequest
 //
@@ -10603,13 +10603,13 @@ func (client *Client) DeleteRCNodePool(request *DeleteRCNodePoolRequest) (_resul
 //
 // Description:
 //
-// When you invoke this operation, take note of the following items:
+// When you invoke this operation, note the following items:
 //
 // - If the specified snapshot ID does not exist, the request is ignored.
 //
-// - If the snapshot has been used to create a custom image, the snapshot cannot be deleted. You must delete the custom image before you can delete the snapshot.
+// - If the snapshot has been used to create a custom image, the delete operation cannot be executed. You must delete the created custom image before you can continue to delete the snapshot.
 //
-// - If the snapshot has been used to create a cloud disk and the Force parameter is not specified or is set to false, the snapshot cannot be directly deleted. If you want to delete the snapshot, set Force to true to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot perform initialization again.
+// - If the snapshot has been used to create a cloud disk and the `Force` parameter is not specified or `Force=false`, the snapshot cannot be directly deleted. If you are sure you want to delete the snapshot, set `Force=true` to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot undergo initialization again.
 //
 // @param request - DeleteRCSnapshotRequest
 //
@@ -10665,13 +10665,13 @@ func (client *Client) DeleteRCSnapshotWithOptions(request *DeleteRCSnapshotReque
 //
 // Description:
 //
-// When you invoke this operation, take note of the following items:
+// When you invoke this operation, note the following items:
 //
 // - If the specified snapshot ID does not exist, the request is ignored.
 //
-// - If the snapshot has been used to create a custom image, the snapshot cannot be deleted. You must delete the custom image before you can delete the snapshot.
+// - If the snapshot has been used to create a custom image, the delete operation cannot be executed. You must delete the created custom image before you can continue to delete the snapshot.
 //
-// - If the snapshot has been used to create a cloud disk and the Force parameter is not specified or is set to false, the snapshot cannot be directly deleted. If you want to delete the snapshot, set Force to true to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot perform initialization again.
+// - If the snapshot has been used to create a cloud disk and the `Force` parameter is not specified or `Force=false`, the snapshot cannot be directly deleted. If you are sure you want to delete the snapshot, set `Force=true` to force delete it. After the snapshot is force deleted, the corresponding cloud disk cannot undergo initialization again.
 //
 // @param request - DeleteRCSnapshotRequest
 //
@@ -10841,7 +10841,7 @@ func (client *Client) DeleteReplicationLink(request *DeleteReplicationLinkReques
 
 // Summary:
 //
-// Deletes a Data API user credential by calling the DeleteSecret operation.
+// Deletes a Data API user credential.
 //
 // @param request - DeleteSecretRequest
 //
@@ -10921,7 +10921,7 @@ func (client *Client) DeleteSecretWithOptions(request *DeleteSecretRequest, runt
 
 // Summary:
 //
-// Deletes a Data API user credential by calling the DeleteSecret operation.
+// Deletes a Data API user credential.
 //
 // @param request - DeleteSecretRequest
 //
@@ -10943,13 +10943,13 @@ func (client *Client) DeleteSecret(request *DeleteSecretRequest) (_result *Delet
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Precautions
 //
-// A replication slot can be deleted only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
+// You can delete a replication slot only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
 //
 // @param request - DeleteSlotRequest
 //
@@ -11029,13 +11029,13 @@ func (client *Client) DeleteSlotWithOptions(request *DeleteSlotRequest, runtime 
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Precautions
 //
-// A replication slot can be deleted only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
+// You can delete a replication slot only when its status (SlotStatus) is **INACTIVE**. You can call the DescribeSlots operation to query the status of the replication slot.
 //
 // @param request - DeleteSlotRequest
 //
@@ -11057,11 +11057,11 @@ func (client *Client) DeleteSlot(request *DeleteSlotRequest) (_result *DeleteSlo
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
-// ### Features
+// ### Description
 //
 //   - A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
@@ -11133,11 +11133,11 @@ func (client *Client) DeleteUserBackupFileWithOptions(request *DeleteUserBackupF
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
-// ### Features
+// ### Description
 //
 //   - A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
@@ -11163,9 +11163,9 @@ func (client *Client) DeleteUserBackupFile(request *DeleteUserBackupFileRequest)
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
 // @param request - DescibeImportsFromDatabaseRequest
 //
@@ -11261,9 +11261,9 @@ func (client *Client) DescibeImportsFromDatabaseWithOptions(request *DescibeImpo
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
 // @param request - DescibeImportsFromDatabaseRequest
 //
@@ -11375,15 +11375,15 @@ func (client *Client) DescribeADInfo(request *DescribeADInfoRequest) (_result *D
 
 // Summary:
 //
-// Queries the encryption or masking permission configurations for accounts in a specified instance.
+// Queries the encryption or data masking permission configurations for accounts in a specified instance.
 //
 // Description:
 //
 // ## Request description
 //
-// - Before you call this operation, make sure that you have activated the column encryption service in the DAS Security Center.
+// - Before you invoke this operation, make sure that you have activated the column encryption service in the DAS Security Center.
 //
-// - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when calling this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before you proceed.
+// - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when invoking the operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before use.
 //
 // @param request - DescribeAccountMaskingPrivilegeRequest
 //
@@ -11451,15 +11451,15 @@ func (client *Client) DescribeAccountMaskingPrivilegeWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the encryption or masking permission configurations for accounts in a specified instance.
+// Queries the encryption or data masking permission configurations for accounts in a specified instance.
 //
 // Description:
 //
 // ## Request description
 //
-// - Before you call this operation, make sure that you have activated the column encryption service in the DAS Security Center.
+// - Before you invoke this operation, make sure that you have activated the column encryption service in the DAS Security Center.
 //
-// - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when calling this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before you proceed.
+// - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when invoking the operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service before use.
 //
 // @param request - DescribeAccountMaskingPrivilegeRequest
 //
@@ -11583,7 +11583,7 @@ func (client *Client) DescribeAccounts(request *DescribeAccountsRequest) (_resul
 
 // Summary:
 //
-// Queries whether the historical events feature is enabled for ApsaraDB RDS.
+// Queries whether the event history feature is enabled for ApsaraDB RDS.
 //
 // Description:
 //
@@ -11655,7 +11655,7 @@ func (client *Client) DescribeActionEventPolicyWithOptions(request *DescribeActi
 
 // Summary:
 //
-// Queries whether the historical events feature is enabled for ApsaraDB RDS.
+// Queries whether the event history feature is enabled for ApsaraDB RDS.
 //
 // Description:
 //
@@ -11685,7 +11685,7 @@ func (client *Client) DescribeActionEventPolicy(request *DescribeActionEventPoli
 
 // Summary:
 //
-// Retrieves the O&M configuration information of a user, which currently includes the cycle window information for scheduled events.
+// Retrieves the O&M configuration information of the user, including the periodic window information for planned events.
 //
 // @param request - DescribeActiveOperationMaintainConfRequest
 //
@@ -11745,7 +11745,7 @@ func (client *Client) DescribeActiveOperationMaintainConfWithOptions(request *De
 
 // Summary:
 //
-// Retrieves the O&M configuration information of a user, which currently includes the cycle window information for scheduled events.
+// Retrieves the O&M configuration information of the user, including the periodic window information for planned events.
 //
 // @param request - DescribeActiveOperationMaintainConfRequest
 //
@@ -11777,9 +11777,9 @@ func (client *Client) DescribeActiveOperationMaintainConf(request *DescribeActiv
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
 //
@@ -11905,9 +11905,9 @@ func (client *Client) DescribeActiveOperationTasksWithOptions(request *DescribeA
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
 //
@@ -11933,17 +11933,17 @@ func (client *Client) DescribeActiveOperationTasks(request *DescribeActiveOperat
 
 // Summary:
 //
-// Queries whitelist templates in batches and supports fuzzy match.
+// Queries whitelist templates in batches and supports fuzzy search.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // @param request - DescribeAllWhitelistTemplateRequest
 //
@@ -12015,17 +12015,17 @@ func (client *Client) DescribeAllWhitelistTemplateWithOptions(request *DescribeA
 
 // Summary:
 //
-// Queries whitelist templates in batches and supports fuzzy match.
+// Queries whitelist templates in batches and supports fuzzy search.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // @param request - DescribeAllWhitelistTemplateRequest
 //
@@ -12047,9 +12047,9 @@ func (client *Client) DescribeAllWhitelistTemplate(request *DescribeAllWhitelist
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
-// # RDS MySQL
+// # ApsaraDB RDS for MySQL
 //
 // ### Related documentation
 //
@@ -12117,9 +12117,9 @@ func (client *Client) DescribeAnalyticdbByPrimaryDBInstanceWithOptions(request *
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
-// # RDS MySQL
+// # ApsaraDB RDS for MySQL
 //
 // ### Related documentation
 //
@@ -12145,7 +12145,7 @@ func (client *Client) DescribeAnalyticdbByPrimaryDBInstance(request *DescribeAna
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -12241,7 +12241,7 @@ func (client *Client) DescribeAvailableClassesWithOptions(request *DescribeAvail
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -12267,27 +12267,27 @@ func (client *Client) DescribeAvailableClasses(request *DescribeAvailableClasses
 
 // Summary:
 //
-// Queries the destination regions to which cross-region backups can be performed for a specified region.
+// Queries the destination regions that support cross-region backup for the specified region.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
 //
-// - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
+// - [Cross-region backup for RDS MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
-// - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
+// - [Cross-region backup for RDS PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
 //
-// - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
+// - [Cross-region backup for RDS SQL Server](https://help.aliyun.com/document_detail/187923.html)
 //
 // @param request - DescribeAvailableCrossRegionRequest
 //
@@ -12343,27 +12343,27 @@ func (client *Client) DescribeAvailableCrossRegionWithOptions(request *DescribeA
 
 // Summary:
 //
-// Queries the destination regions to which cross-region backups can be performed for a specified region.
+// Queries the destination regions that support cross-region backup for the specified region.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
 //
-// - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
+// - [Cross-region backup for RDS MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
-// - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
+// - [Cross-region backup for RDS PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
 //
-// - [Cross-region backup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/187923.html)
+// - [Cross-region backup for RDS SQL Server](https://help.aliyun.com/document_detail/187923.html)
 //
 // @param request - DescribeAvailableCrossRegionRequest
 //
@@ -12385,13 +12385,13 @@ func (client *Client) DescribeAvailableCrossRegion(request *DescribeAvailableCro
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of the operation.</notice>
 //
 // [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
 //
@@ -12449,13 +12449,13 @@ func (client *Client) DescribeAvailableMetricsWithOptions(request *DescribeAvail
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impact of the operation.</notice>
 //
 // [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
 //
@@ -12475,19 +12475,19 @@ func (client *Client) DescribeAvailableMetrics(request *DescribeAvailableMetrics
 
 // Summary:
 //
-// Queries the time range to which data can be restored from a specified cross-region backup file.
+// Queries the restorable time range for a cross-region backup file.
 //
 // Description:
 //
-// > To view the time range to which data can be restored from a regular backup file, see DescribeBackups.
+// > To view the restorable time range of a regular backup file, see DescribeBackups.
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // ApsaraDB RDS for MySQL (instances with Premium Local SSDs)
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
 // [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -12557,19 +12557,19 @@ func (client *Client) DescribeAvailableRecoveryTimeWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the time range to which data can be restored from a specified cross-region backup file.
+// Queries the restorable time range for a cross-region backup file.
 //
 // Description:
 //
-// > To view the time range to which data can be restored from a regular backup file, see DescribeBackups.
+// > To view the restorable time range of a regular backup file, see DescribeBackups.
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // ApsaraDB RDS for MySQL (instances with Premium Local SSDs)
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
 // [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -12599,7 +12599,7 @@ func (client *Client) DescribeAvailableRecoveryTime(request *DescribeAvailableRe
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-//	> This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When you make a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
+//	> This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When making a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
 //
 // - ApsaraDB RDS for SQL Server
 //
@@ -12689,7 +12689,7 @@ func (client *Client) DescribeAvailableZonesWithOptions(request *DescribeAvailab
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-//	> This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When you make a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
+//	> This operation is only used to query available zone resources and is not used for the sales of ApsaraDB RDS for PostgreSQL in the console. The purchase page may have slightly different parameter values based on actual sales strategies. When making a purchase, refer to the [purchase page](https://rdsbuy.console.aliyun.com/create/rds/PostgreSQL).
 //
 // - ApsaraDB RDS for SQL Server
 //
@@ -12907,15 +12907,15 @@ func (client *Client) DescribeBackupPolicy(request *DescribeBackupPolicyRequest)
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - DescribeBackupTasksRequest
 //
@@ -12999,15 +12999,15 @@ func (client *Client) DescribeBackupTasksWithOptions(request *DescribeBackupTask
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - DescribeBackupTasksRequest
 //
@@ -13029,7 +13029,7 @@ func (client *Client) DescribeBackupTasks(request *DescribeBackupTasksRequest) (
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -13121,7 +13121,7 @@ func (client *Client) DescribeBackupsWithOptions(request *DescribeBackupsRequest
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -13151,23 +13151,23 @@ func (client *Client) DescribeBackups(request *DescribeBackupsRequest) (_result 
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported DPI engine
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // ### Precautions
 //
 // - If **DownloadLink*	- is NULL, ApsaraDB RDS does not provide a download URL.
 //
-// - If **DownloadLink*	- is not NULL, you can use this URL to download the backup file. The URL has an expiration time specified by **LinkExpiredTime**. Download the file before the expiration time.
+// - If **DownloadLink*	- is not NULL, you can download the backup file by using the URL. The URL has expiration time Settings of **LinkExpiredTime**. Download the file before it expires.
 //
-// - To download backup files by using Resource Access Management (RAM) users, grant authorization to the RAM users. For details, see [Grant a read-only RAM user the permissions to download backup files](https://help.aliyun.com/document_detail/100043.html).
+// - When downloading backup files through Resource Access Management (RAM) users, authorization is required for the Resource Access Management (RAM) users. For details, see [Grant the permissions to download backup files to a read-only RAM user](https://help.aliyun.com/document_detail/100043.html).
 //
-// - The returned log list contains all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.
+// - The returned log list includes any log record whose end time is later than the query start time and whose start time is earlier than the query end time.
 //
 // @param request - DescribeBinlogFilesRequest
 //
@@ -13247,23 +13247,23 @@ func (client *Client) DescribeBinlogFilesWithOptions(request *DescribeBinlogFile
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported DPI engine
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // ### Precautions
 //
 // - If **DownloadLink*	- is NULL, ApsaraDB RDS does not provide a download URL.
 //
-// - If **DownloadLink*	- is not NULL, you can use this URL to download the backup file. The URL has an expiration time specified by **LinkExpiredTime**. Download the file before the expiration time.
+// - If **DownloadLink*	- is not NULL, you can download the backup file by using the URL. The URL has expiration time Settings of **LinkExpiredTime**. Download the file before it expires.
 //
-// - To download backup files by using Resource Access Management (RAM) users, grant authorization to the RAM users. For details, see [Grant a read-only RAM user the permissions to download backup files](https://help.aliyun.com/document_detail/100043.html).
+// - When downloading backup files through Resource Access Management (RAM) users, authorization is required for the Resource Access Management (RAM) users. For details, see [Grant the permissions to download backup files to a read-only RAM user](https://help.aliyun.com/document_detail/100043.html).
 //
-// - The returned log list contains all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.
+// - The returned log list includes any log record whose end time is later than the query start time and whose start time is earlier than the query end time.
 //
 // @param request - DescribeBinlogFilesRequest
 //
@@ -13285,7 +13285,7 @@ func (client *Client) DescribeBinlogFiles(request *DescribeBinlogFilesRequest) (
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -13365,7 +13365,7 @@ func (client *Client) DescribeCharacterSetNameWithOptions(request *DescribeChara
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -13395,15 +13395,15 @@ func (client *Client) DescribeCharacterSetName(request *DescribeCharacterSetName
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - DescribeClassDetailsRequest
 //
@@ -13487,15 +13487,15 @@ func (client *Client) DescribeClassDetailsWithOptions(request *DescribeClassDeta
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - DescribeClassDetailsRequest
 //
@@ -13513,13 +13513,13 @@ func (client *Client) DescribeClassDetails(request *DescribeClassDetailsRequest)
 
 // Summary:
 //
-// Queries the details of the pre-check report for one-click cloud migration.
+// Queries the details of a cloud migration precheck report.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
 // @param request - DescribeCloudMigrationPrecheckResultRequest
 //
@@ -13591,13 +13591,13 @@ func (client *Client) DescribeCloudMigrationPrecheckResultWithOptions(request *D
 
 // Summary:
 //
-// Queries the details of the pre-check report for one-click cloud migration.
+// Queries the details of a cloud migration precheck report.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
 // @param request - DescribeCloudMigrationPrecheckResultRequest
 //
@@ -13721,7 +13721,7 @@ func (client *Client) DescribeCloudMigrationResult(request *DescribeCloudMigrati
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -13779,7 +13779,7 @@ func (client *Client) DescribeCollationTimeZonesWithOptions(request *DescribeCol
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -13919,7 +13919,7 @@ func (client *Client) DescribeComputeBurstConfig(request *DescribeComputeBurstCo
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
 //
 // - [Cross-region backups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14019,7 +14019,7 @@ func (client *Client) DescribeCrossBackupMetaListWithOptions(request *DescribeCr
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.
 //
 // - [Cross-region backups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14057,7 +14057,7 @@ func (client *Client) DescribeCrossBackupMetaList(request *DescribeCrossBackupMe
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14145,7 +14145,7 @@ func (client *Client) DescribeCrossRegionBackupDBInstanceWithOptions(request *De
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14175,7 +14175,7 @@ func (client *Client) DescribeCrossRegionBackupDBInstance(request *DescribeCross
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
+// - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **premium local SSDs**. Cloud disks are not supported.)
 //
 // - ApsaraDB RDS for PostgreSQL
 //
@@ -14183,7 +14183,7 @@ func (client *Client) DescribeCrossRegionBackupDBInstance(request *DescribeCross
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14289,7 +14289,7 @@ func (client *Client) DescribeCrossRegionBackupsWithOptions(request *DescribeCro
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
+// - ApsaraDB RDS for MySQL (The [storage type](https://help.aliyun.com/document_detail/69795.html) must be **premium local SSDs**. Cloud disks are not supported.)
 //
 // - ApsaraDB RDS for PostgreSQL
 //
@@ -14297,7 +14297,7 @@ func (client *Client) DescribeCrossRegionBackupsWithOptions(request *DescribeCro
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14327,7 +14327,7 @@ func (client *Client) DescribeCrossRegionBackups(request *DescribeCrossRegionBac
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL (the [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
 //
@@ -14337,7 +14337,7 @@ func (client *Client) DescribeCrossRegionBackups(request *DescribeCrossRegionBac
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14345,7 +14345,7 @@ func (client *Client) DescribeCrossRegionBackups(request *DescribeCrossRegionBac
 //
 // - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
 //
-// > To query cross-region data backup files, refer to DescribeCrossRegionBackups.
+// > To query cross-region data backup files, see DescribeCrossRegionBackups.
 //
 // @param request - DescribeCrossRegionLogBackupFilesRequest
 //
@@ -14429,7 +14429,7 @@ func (client *Client) DescribeCrossRegionLogBackupFilesWithOptions(request *Desc
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL (the [storage type](https://help.aliyun.com/document_detail/69795.html) must be **Premium Local SSDs**. Cloud disks are not supported.)
 //
@@ -14439,7 +14439,7 @@ func (client *Client) DescribeCrossRegionLogBackupFilesWithOptions(request *Desc
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -14447,7 +14447,7 @@ func (client *Client) DescribeCrossRegionLogBackupFilesWithOptions(request *Desc
 //
 // - [Cross-region backup for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206671.html)
 //
-// > To query cross-region data backup files, refer to DescribeCrossRegionBackups.
+// > To query cross-region data backup files, see DescribeCrossRegionBackups.
 //
 // @param request - DescribeCrossRegionLogBackupFilesRequest
 //
@@ -14633,15 +14633,15 @@ func (client *Client) DescribeCustinsResourceInfo(request *DescribeCustinsResour
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - DescribeDBInstanceAttributeRequest
 //
@@ -14697,15 +14697,15 @@ func (client *Client) DescribeDBInstanceAttributeWithOptions(request *DescribeDB
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - DescribeDBInstanceAttributeRequest
 //
@@ -14851,9 +14851,9 @@ func (client *Client) DescribeDBInstanceByTags(request *DescribeDBInstanceByTags
 //
 // ## Request description
 //
-// - Before you use this operation, make sure that the column encryption service is enabled in the DAS Security Center.
+// - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
 //
-// - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when you call this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service.
+// - If you receive the `ColumnEncryptionErrorCode.NOT_PURCHASED` error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
 //
 // @param request - DescribeDBInstanceCLSRequest
 //
@@ -14919,9 +14919,9 @@ func (client *Client) DescribeDBInstanceCLSWithOptions(request *DescribeDBInstan
 //
 // ## Request description
 //
-// - Before you use this operation, make sure that the column encryption service is enabled in the DAS Security Center.
+// - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
 //
-// - If you receive the error message ColumnEncryptionErrorCode.NOT_PURCHASED when you call this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service.
+// - If you receive the `ColumnEncryptionErrorCode.NOT_PURCHASED` error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
 //
 // @param request - DescribeDBInstanceCLSRequest
 //
@@ -14939,7 +14939,7 @@ func (client *Client) DescribeDBInstanceCLS(request *DescribeDBInstanceCLSReques
 
 // Summary:
 //
-// Retrieves the connectivity diagnostics information for an instance.
+// Retrieves the link diagnostic information for an instance.
 //
 // @param request - DescribeDBInstanceConnectivityRequest
 //
@@ -14979,7 +14979,7 @@ func (client *Client) DescribeDBInstanceConnectivityWithOptions(request *Describ
 
 // Summary:
 //
-// Retrieves the connectivity diagnostics information for an instance.
+// Retrieves the link diagnostic information for an instance.
 //
 // @param request - DescribeDBInstanceConnectivityRequest
 //
@@ -15001,7 +15001,7 @@ func (client *Client) DescribeDBInstanceConnectivity(request *DescribeDBInstance
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -15075,7 +15075,7 @@ func (client *Client) DescribeDBInstanceDetailWithOptions(request *DescribeDBIns
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -15209,19 +15209,19 @@ func (client *Client) DescribeDBInstanceEncryptionKey(request *DescribeDBInstanc
 
 // Summary:
 //
-// Queries the endpoint information of an ApsaraDB RDS instance in the Cluster Edition.
+// Queries the endpoint information of an ApsaraDB RDS Cluster Edition instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // <props="china">
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// <props="intl">RDS MySQL
+// <props="intl">ApsaraDB RDS for MySQL
 //
 // @param request - DescribeDBInstanceEndpointsRequest
 //
@@ -15277,19 +15277,19 @@ func (client *Client) DescribeDBInstanceEndpointsWithOptions(request *DescribeDB
 
 // Summary:
 //
-// Queries the endpoint information of an ApsaraDB RDS instance in the Cluster Edition.
+// Queries the endpoint information of an ApsaraDB RDS Cluster Edition instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // <props="china">
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// <props="intl">RDS MySQL
+// <props="intl">ApsaraDB RDS for MySQL
 //
 // @param request - DescribeDBInstanceEndpointsRequest
 //
@@ -15313,15 +15313,15 @@ func (client *Client) DescribeDBInstanceEndpoints(request *DescribeDBInstanceEnd
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // - [Query the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
 //
@@ -15393,15 +15393,15 @@ func (client *Client) DescribeDBInstanceHAConfigWithOptions(request *DescribeDBI
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // - [Query the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
 //
@@ -15523,29 +15523,29 @@ func (client *Client) DescribeDBInstanceIPArrayList(request *DescribeDBInstanceI
 
 // Summary:
 //
-// Queries the internal IP addresses and hostnames of the underlying ECS instances for an ApsaraDB RDS for SQL Server instance.
+// Queries the internal IP addresses and ECS hostnames of the underlying ECS instances where an ApsaraDB RDS for SQL Server instance is deployed.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Before you begin
 //
-// - Instance edition: Basic Edition, High-availability Edition (SQL Server 2012 or later), or Cluster Edition
+// - Instance edition: Basic Edition, High-availability Edition (2012 and later), or Cluster Edition.
 //
-// - Instance type: general-purpose or dedicated (shared instance types are not supported)
+// - Instance type: General-purpose or dedicated (shared instances are not supported).
 //
-// - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section on the Basic Information page.
+// - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section of the Basic Information page.
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
 //
 // - [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
 //
-// - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and RDS SQL Server](https://help.aliyun.com/document_detail/124188.html)
+// - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/124188.html)
 //
 // @param request - DescribeDBInstanceIpHostnameRequest
 //
@@ -15613,29 +15613,29 @@ func (client *Client) DescribeDBInstanceIpHostnameWithOptions(request *DescribeD
 
 // Summary:
 //
-// Queries the internal IP addresses and hostnames of the underlying ECS instances for an ApsaraDB RDS for SQL Server instance.
+// Queries the internal IP addresses and ECS hostnames of the underlying ECS instances where an ApsaraDB RDS for SQL Server instance is deployed.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Before you begin
 //
-// - Instance edition: Basic Edition, High-availability Edition (SQL Server 2012 or later), or Cluster Edition
+// - Instance edition: Basic Edition, High-availability Edition (2012 and later), or Cluster Edition.
 //
-// - Instance type: general-purpose or dedicated (shared instance types are not supported)
+// - Instance type: General-purpose or dedicated (shared instances are not supported).
 //
-// - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section on the Basic Information page.
+// - Instance creation time: Basic Edition instances must be created on or after September 2, 2022. You can view the instance creation time in the Running Status section of the Basic Information page.
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
 //
 // - [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
 //
-// - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and RDS SQL Server](https://help.aliyun.com/document_detail/124188.html)
+// - [Migrate Kingdee K/3 WISE to Alibaba Cloud: Best practices for distributed transactions between ECS and ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/124188.html)
 //
 // @param request - DescribeDBInstanceIpHostnameRequest
 //
@@ -15663,9 +15663,9 @@ func (client *Client) DescribeDBInstanceIpHostname(request *DescribeDBInstanceIp
 //
 // ### Related documentation
 //
-//	Notice: Before you use this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
+// [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
 //
 // @param request - DescribeDBInstanceMetricsRequest
 //
@@ -15727,9 +15727,9 @@ func (client *Client) DescribeDBInstanceMetricsWithOptions(request *DescribeDBIn
 //
 // ### Related documentation
 //
-//	Notice: Before you use this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of using this operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// [View enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
+// [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
 //
 // @param request - DescribeDBInstanceMetricsRequest
 //
@@ -15747,17 +15747,17 @@ func (client *Client) DescribeDBInstanceMetrics(request *DescribeDBInstanceMetri
 
 // Summary:
 //
-// Queries the monitoring frequency of an instance.
+// Queries the monitoring frequency.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeDBInstanceMonitorRequest
 //
@@ -15821,17 +15821,17 @@ func (client *Client) DescribeDBInstanceMonitorWithOptions(request *DescribeDBIn
 
 // Summary:
 //
-// Queries the monitoring frequency of an instance.
+// Queries the monitoring frequency.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeDBInstanceMonitorRequest
 //
@@ -15971,7 +15971,7 @@ func (client *Client) DescribeDBInstanceNetInfo(request *DescribeDBInstanceNetIn
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -16055,7 +16055,7 @@ func (client *Client) DescribeDBInstanceNetInfoForChannelWithOptions(request *De
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -16193,7 +16193,7 @@ func (client *Client) DescribeDBInstancePerformance(request *DescribeDBInstanceP
 //
 // Description:
 //
-// This operation is deprecated: **you can still call this operation, but Alibaba Cloud no longer maintains it**.
+// This operation is deprecated: **the operation can still be called normally, but Alibaba Cloud no longer maintains it**.
 //
 // @param request - DescribeDBInstancePromoteActivityRequest
 //
@@ -16263,7 +16263,7 @@ func (client *Client) DescribeDBInstancePromoteActivityWithOptions(request *Desc
 //
 // Description:
 //
-// This operation is deprecated: **you can still call this operation, but Alibaba Cloud no longer maintains it**.
+// This operation is deprecated: **the operation can still be called normally, but Alibaba Cloud no longer maintains it**.
 //
 // @param request - DescribeDBInstancePromoteActivityRequest
 //
@@ -16384,19 +16384,19 @@ func (client *Client) DescribeDBInstanceProxyConfiguration(request *DescribeDBIn
 
 // Summary:
 //
-// Queries the status and configuration of a native replication instance.
+// Queries the instance status and configuration of a native replication instance.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engine
 //
 // # ApsaraDB RDS for MySQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
 //
-// [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
+// [Native replication instances in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
 //
 // @param request - DescribeDBInstanceReplicationRequest
 //
@@ -16448,19 +16448,19 @@ func (client *Client) DescribeDBInstanceReplicationWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the status and configuration of a native replication instance.
+// Queries the instance status and configuration of a native replication instance.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engine
 //
 // # ApsaraDB RDS for MySQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
 //
-// [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
+// [Native replication instances in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
 //
 // @param request - DescribeDBInstanceReplicationRequest
 //
@@ -16482,7 +16482,7 @@ func (client *Client) DescribeDBInstanceReplication(request *DescribeDBInstanceR
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -16492,11 +16492,11 @@ func (client *Client) DescribeDBInstanceReplication(request *DescribeDBInstanceR
 //
 // ### Related feature documentation
 //
-// - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
+// - [Configure SSL encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
 //
-// - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
+// - [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
 //
-// - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
+// - [Configure SSL encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
 //
 // @param request - DescribeDBInstanceSSLRequest
 //
@@ -16560,7 +16560,7 @@ func (client *Client) DescribeDBInstanceSSLWithOptions(request *DescribeDBInstan
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -16570,11 +16570,11 @@ func (client *Client) DescribeDBInstanceSSLWithOptions(request *DescribeDBInstan
 //
 // ### Related feature documentation
 //
-// - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
+// - [Configure SSL encryption for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96120.html)
 //
-// - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
+// - [Configure SSL encryption for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/229518.html)
 //
-// - [Settings for Secure Sockets Layer (SSL) encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
+// - [Configure SSL encryption for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95715.html)
 //
 // @param request - DescribeDBInstanceSSLRequest
 //
@@ -16596,7 +16596,7 @@ func (client *Client) DescribeDBInstanceSSL(request *DescribeDBInstanceSSLReques
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
@@ -16666,7 +16666,7 @@ func (client *Client) DescribeDBInstanceSecurityGroupRuleWithOptions(request *De
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
@@ -16694,7 +16694,7 @@ func (client *Client) DescribeDBInstanceSecurityGroupRule(request *DescribeDBIns
 //
 // Description:
 //
-// This operation is used to query the primary/secondary switchover logs of an instance. This operation is applicable to ApsaraDB RDS for MySQL High-availability Edition instances, ApsaraDB RDS for MySQL RDS Enterprise Edition Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and PPAS instances.
+// This operation queries the primary/secondary switchover logs of an instance. It applies to ApsaraDB RDS for MySQL high availability instances, three-node MySQL Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for PPAS instances.
 //
 // @param request - DescribeDBInstanceSwitchLogRequest
 //
@@ -16778,7 +16778,7 @@ func (client *Client) DescribeDBInstanceSwitchLogWithOptions(request *DescribeDB
 //
 // Description:
 //
-// This operation is used to query the primary/secondary switchover logs of an instance. This operation is applicable to ApsaraDB RDS for MySQL High-availability Edition instances, ApsaraDB RDS for MySQL RDS Enterprise Edition Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and PPAS instances.
+// This operation queries the primary/secondary switchover logs of an instance. It applies to ApsaraDB RDS for MySQL high availability instances, three-node MySQL Enterprise instances, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for PPAS instances.
 //
 // @param request - DescribeDBInstanceSwitchLogRequest
 //
@@ -16900,13 +16900,13 @@ func (client *Client) DescribeDBInstanceTDE(request *DescribeDBInstanceTDEReques
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeDBInstancesRequest
 //
@@ -17088,13 +17088,13 @@ func (client *Client) DescribeDBInstancesWithOptions(request *DescribeDBInstance
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeDBInstancesRequest
 //
@@ -17465,11 +17465,11 @@ func (client *Client) DescribeDBInstancesByPerformance(request *DescribeDBInstan
 //
 // Summary:
 //
-// Queries cloned database instances. **[Deprecated]*	- This operation can still be called, but it is no longer maintained.
+// Queries cloned database instances. **[Deprecated]*	- This operation is no longer maintained. It remains callable but will not receive further updates.
 //
 // Description:
 //
-// This operation is no longer maintained: **the operation can still be called, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query the details of new instances.
+// This operation is deprecated: **the operation remains callable, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance details.
 //
 // @param request - DescribeDBInstancesForCloneRequest
 //
@@ -17615,11 +17615,11 @@ func (client *Client) DescribeDBInstancesForCloneWithOptions(request *DescribeDB
 //
 // Summary:
 //
-// Queries cloned database instances. **[Deprecated]*	- This operation can still be called, but it is no longer maintained.
+// Queries cloned database instances. **[Deprecated]*	- This operation is no longer maintained. It remains callable but will not receive further updates.
 //
 // Description:
 //
-// This operation is no longer maintained: **the operation can still be called, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query the details of new instances.
+// This operation is deprecated: **the operation remains callable, but Alibaba Cloud no longer maintains it**. Use the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance details.
 //
 // @param request - DescribeDBInstancesForCloneRequest
 //
@@ -17638,7 +17638,7 @@ func (client *Client) DescribeDBInstancesForClone(request *DescribeDBInstancesFo
 
 // Summary:
 //
-// Queries the list of available minor engine versions for MySQL or PostgreSQL.
+// Queries the list of available minor versions for MySQL or PostgreSQL.
 //
 // Description:
 //
@@ -17726,7 +17726,7 @@ func (client *Client) DescribeDBMiniEngineVersionsWithOptions(request *DescribeD
 
 // Summary:
 //
-// Queries the list of available minor engine versions for MySQL or PostgreSQL.
+// Queries the list of available minor versions for MySQL or PostgreSQL.
 //
 // Description:
 //
@@ -17762,9 +17762,9 @@ func (client *Client) DescribeDBMiniEngineVersions(request *DescribeDBMiniEngine
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
 // @param request - DescribeDBProxyRequest
 //
@@ -17842,9 +17842,9 @@ func (client *Client) DescribeDBProxyWithOptions(request *DescribeDBProxyRequest
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
 // @param request - DescribeDBProxyRequest
 //
@@ -17982,15 +17982,15 @@ func (client *Client) DescribeDBProxyEndpoint(request *DescribeDBProxyEndpointRe
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy node in each unit. For more information, see [Free dedicated dedicated proxy with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see [Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node](https://help.aliyun.com/document_detail/2555466.html).
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [View monitoring data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/194241.html)
+// - [View monitoring data of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/194241.html)
 //
-// - [View monitoring data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418275.html)
+// - [View monitoring data of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418275.html)
 //
 // @param request - DescribeDBProxyPerformanceRequest
 //
@@ -18088,15 +18088,15 @@ func (client *Client) DescribeDBProxyPerformanceWithOptions(request *DescribeDBP
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy node in each unit. For more information, see [Free dedicated dedicated proxy with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy with one proxy node in each unit. For more information, see [Promotion: ApsaraDB RDS for MySQL Cluster Edition provides a free dedicated proxy with one proxy node](https://help.aliyun.com/document_detail/2555466.html).
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [View monitoring data for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/194241.html)
+// - [View monitoring data of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/194241.html)
 //
-// - [View monitoring data for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418275.html)
+// - [View monitoring data of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418275.html)
 //
 // @param request - DescribeDBProxyPerformanceRequest
 //
@@ -18118,13 +18118,13 @@ func (client *Client) DescribeDBProxyPerformance(request *DescribeDBProxyPerform
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
 // [Configure a distributed transaction whitelist for SQL Server](https://help.aliyun.com/document_detail/124321.html)
 //
@@ -18202,13 +18202,13 @@ func (client *Client) DescribeDTCSecurityIpHostsForSQLServerWithOptions(request 
 //
 // Description:
 //
-// ### Supported engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
 // [Configure a distributed transaction whitelist for SQL Server](https://help.aliyun.com/document_detail/124321.html)
 //
@@ -18232,7 +18232,7 @@ func (client *Client) DescribeDTCSecurityIpHostsForSQLServer(request *DescribeDT
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -18320,7 +18320,7 @@ func (client *Client) DescribeDatabasesWithOptions(request *DescribeDatabasesReq
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -18346,11 +18346,11 @@ func (client *Client) DescribeDatabases(request *DescribeDatabasesRequest) (_res
 
 // Summary:
 //
-// Queries the details of ApsaraDB RDS dedicated clusters.
+// Queries the information about ApsaraDB dedicated clusters.
 //
 // Description:
 //
-// The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Introduction to dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - DescribeDedicatedHostGroupsRequest
 //
@@ -18414,11 +18414,11 @@ func (client *Client) DescribeDedicatedHostGroupsWithOptions(request *DescribeDe
 
 // Summary:
 //
-// Queries the details of ApsaraDB RDS dedicated clusters.
+// Queries the information about ApsaraDB dedicated clusters.
 //
 // Description:
 //
-// The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Introduction to dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - DescribeDedicatedHostGroupsRequest
 //
@@ -18436,11 +18436,11 @@ func (client *Client) DescribeDedicatedHostGroups(request *DescribeDedicatedHost
 
 // Summary:
 //
-// Queries the host information in a dedicated cluster.
+// Queries the information about hosts in a dedicated cluster.
 //
 // Description:
 //
-// The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - DescribeDedicatedHostsRequest
 //
@@ -18524,11 +18524,11 @@ func (client *Client) DescribeDedicatedHostsWithOptions(request *DescribeDedicat
 
 // Summary:
 //
-// Queries the host information in a dedicated cluster.
+// Queries the information about hosts in a dedicated cluster.
 //
 // Description:
 //
-// The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - DescribeDedicatedHostsRequest
 //
@@ -18546,19 +18546,19 @@ func (client *Client) DescribeDedicatedHosts(request *DescribeDedicatedHostsRequ
 
 // Summary:
 //
-// Queries the backup sets of a released ApsaraDB RDS for MySQL instance.
+// Queries the backup sets of released ApsaraDB RDS for MySQL instances.
 //
 // Description:
 //
-// ### Supported database engine
+// ### Supported DPI engines
 //
 // # ApsaraDB RDS for MySQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related feature documentation to understand the prerequisites and impacts.
 //
-// [Configure the backup retention policy for a released instance](https://help.aliyun.com/document_detail/2836955.html)
+// [Settings for the backup data retention policy for released instances](https://help.aliyun.com/document_detail/2836955.html)
 //
 // @param request - DescribeDetachedBackupsRequest
 //
@@ -18642,19 +18642,19 @@ func (client *Client) DescribeDetachedBackupsWithOptions(request *DescribeDetach
 
 // Summary:
 //
-// Queries the backup sets of a released ApsaraDB RDS for MySQL instance.
+// Queries the backup sets of released ApsaraDB RDS for MySQL instances.
 //
 // Description:
 //
-// ### Supported database engine
+// ### Supported DPI engines
 //
 // # ApsaraDB RDS for MySQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related feature documentation to understand the prerequisites and impacts.
 //
-// [Configure the backup retention policy for a released instance](https://help.aliyun.com/document_detail/2836955.html)
+// [Settings for the backup data retention policy for released instances](https://help.aliyun.com/document_detail/2836955.html)
 //
 // @param request - DescribeDetachedBackupsRequest
 //
@@ -18790,7 +18790,7 @@ func (client *Client) DescribeErrorLogs(request *DescribeErrorLogsRequest) (_res
 
 // Summary:
 //
-// Queries a list of historical event records for ApsaraDB RDS.
+// Queries the list of historical event records for ApsaraDB RDS.
 //
 // Description:
 //
@@ -18806,7 +18806,7 @@ func (client *Client) DescribeErrorLogs(request *DescribeErrorLogsRequest) (_res
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.
 //
 // - [Historical events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/468953.html)
 //
@@ -18886,7 +18886,7 @@ func (client *Client) DescribeEventsWithOptions(request *DescribeEventsRequest, 
 
 // Summary:
 //
-// Queries a list of historical event records for ApsaraDB RDS.
+// Queries the list of historical event records for ApsaraDB RDS.
 //
 // Description:
 //
@@ -18902,7 +18902,7 @@ func (client *Client) DescribeEventsWithOptions(request *DescribeEventsRequest, 
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of the operation.
 //
 // - [Historical events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/468953.html)
 //
@@ -18928,11 +18928,11 @@ func (client *Client) DescribeEvents(request *DescribeEventsRequest) (_result *D
 
 // Summary:
 //
-// Queries a list of ApsaraDB RDS for MySQL global active database (GAD) clusters or the details of a specified cluster.
+// Queries the list of ApsaraDB RDS for MySQL global active database clusters or the details of a specified cluster.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -18986,11 +18986,11 @@ func (client *Client) DescribeGadInstancesWithOptions(request *DescribeGadInstan
 
 // Summary:
 //
-// Queries a list of ApsaraDB RDS for MySQL global active database (GAD) clusters or the details of a specified cluster.
+// Queries the list of ApsaraDB RDS for MySQL global active database clusters or the details of a specified cluster.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -19026,7 +19026,7 @@ func (client *Client) DescribeGadInstances(request *DescribeGadInstancesRequest)
 //
 // ### Related documentation
 //
-// [What is the availability detection method?](https://help.aliyun.com/document_detail/207467.html)
+// [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html)
 //
 // @param request - DescribeHADiagnoseConfigRequest
 //
@@ -19102,7 +19102,7 @@ func (client *Client) DescribeHADiagnoseConfigWithOptions(request *DescribeHADia
 //
 // ### Related documentation
 //
-// [What is the availability detection method?](https://help.aliyun.com/document_detail/207467.html)
+// [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html)
 //
 // @param request - DescribeHADiagnoseConfigRequest
 //
@@ -19222,7 +19222,7 @@ func (client *Client) DescribeHASwitchConfig(request *DescribeHASwitchConfigRequ
 
 // Summary:
 //
-// Queries the events in the Event Center.
+// Queries the list of events in the Event Center.
 //
 // @param request - DescribeHistoryEventsRequest
 //
@@ -19326,7 +19326,7 @@ func (client *Client) DescribeHistoryEventsWithOptions(request *DescribeHistoryE
 
 // Summary:
 //
-// Queries the events in the Event Center.
+// Queries the list of events in the Event Center.
 //
 // @param request - DescribeHistoryEventsRequest
 //
@@ -19344,7 +19344,7 @@ func (client *Client) DescribeHistoryEvents(request *DescribeHistoryEventsReques
 
 // Summary:
 //
-// Counts historical events in the event center.
+// Aggregates historical events in the Event Center.
 //
 // @param request - DescribeHistoryEventsStatRequest
 //
@@ -19404,7 +19404,7 @@ func (client *Client) DescribeHistoryEventsStatWithOptions(request *DescribeHist
 
 // Summary:
 //
-// Counts historical events in the event center.
+// Aggregates historical events in the Event Center.
 //
 // @param request - DescribeHistoryEventsStatRequest
 //
@@ -19422,7 +19422,7 @@ func (client *Client) DescribeHistoryEventsStat(request *DescribeHistoryEventsSt
 
 // Summary:
 //
-// Queries historical task records created within the last 30 days.
+// Retrieves historical task records created within the last 30 days.
 //
 // Description:
 //
@@ -19436,7 +19436,7 @@ func (client *Client) DescribeHistoryEventsStat(request *DescribeHistoryEventsSt
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
 //
 // - [ApsaraDB RDS for MySQL task list](https://help.aliyun.com/document_detail/474275.html)
 //
@@ -19550,7 +19550,7 @@ func (client *Client) DescribeHistoryTasksWithOptions(request *DescribeHistoryTa
 
 // Summary:
 //
-// Queries historical task records created within the last 30 days.
+// Retrieves historical task records created within the last 30 days.
 //
 // Description:
 //
@@ -19564,7 +19564,7 @@ func (client *Client) DescribeHistoryTasksWithOptions(request *DescribeHistoryTa
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
 //
 // - [ApsaraDB RDS for MySQL task list](https://help.aliyun.com/document_detail/474275.html)
 //
@@ -19922,11 +19922,11 @@ func (client *Client) DescribeHostWebShell(request *DescribeHostWebShellRequest)
 
 // Summary:
 //
-// Queries the details of a data import task for an ApsaraDB RDS instance that uses native replication.
+// Queries the details of a data import task for an ApsaraDB RDS native replication instance.
 //
 // Description:
 //
-// Queries the details of an import task.
+// Queries the details of a data import task.
 //
 // @param request - DescribeImportTaskRequest
 //
@@ -19982,11 +19982,11 @@ func (client *Client) DescribeImportTaskWithOptions(request *DescribeImportTaskR
 
 // Summary:
 //
-// Queries the details of a data import task for an ApsaraDB RDS instance that uses native replication.
+// Queries the details of a data import task for an ApsaraDB RDS native replication instance.
 //
 // Description:
 //
-// Queries the details of an import task.
+// Queries the details of a data import task.
 //
 // @param request - DescribeImportTaskRequest
 //
@@ -20004,7 +20004,7 @@ func (client *Client) DescribeImportTask(request *DescribeImportTaskRequest) (_r
 
 // Summary:
 //
-// Queries the precheck details of an import task, including specific precheck items and check results.
+// Queries the precheck details of an import task and returns the specific precheck items and results.
 //
 // Description:
 //
@@ -20060,7 +20060,7 @@ func (client *Client) DescribeImportTaskValidationWithOptions(request *DescribeI
 
 // Summary:
 //
-// Queries the precheck details of an import task, including specific precheck items and check results.
+// Queries the precheck details of an import task and returns the specific precheck items and results.
 //
 // Description:
 //
@@ -20204,7 +20204,7 @@ func (client *Client) DescribeInstanceAutoRenewalAttribute(request *DescribeInst
 
 // Summary:
 //
-// Queries the cross-region backup settings of an instance.
+// Queries the cross-region backup settings.
 //
 // Description:
 //
@@ -20218,7 +20218,7 @@ func (client *Client) DescribeInstanceAutoRenewalAttribute(request *DescribeInst
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -20284,7 +20284,7 @@ func (client *Client) DescribeInstanceCrossBackupPolicyWithOptions(request *Desc
 
 // Summary:
 //
-// Queries the cross-region backup settings of an instance.
+// Queries the cross-region backup settings.
 //
 // Description:
 //
@@ -20298,7 +20298,7 @@ func (client *Client) DescribeInstanceCrossBackupPolicyWithOptions(request *Desc
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -20322,7 +20322,7 @@ func (client *Client) DescribeInstanceCrossBackupPolicy(request *DescribeInstanc
 
 // Summary:
 //
-// Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited from being used as database or account names.
+// Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited when you create databases or accounts.
 //
 // Description:
 //
@@ -20394,7 +20394,7 @@ func (client *Client) DescribeInstanceKeywordsWithOptions(request *DescribeInsta
 
 // Summary:
 //
-// Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited from being used as database or account names.
+// Queries the reserved keywords of an ApsaraDB RDS instance, which are prohibited when you create databases or accounts.
 //
 // Description:
 //
@@ -20428,7 +20428,7 @@ func (client *Client) DescribeInstanceKeywords(request *DescribeInstanceKeywords
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -20498,7 +20498,7 @@ func (client *Client) DescribeInstanceLinkedWhitelistTemplateWithOptions(request
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -20648,7 +20648,7 @@ func (client *Client) DescribeKmsAssociateResources(request *DescribeKmsAssociat
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -20722,7 +20722,7 @@ func (client *Client) DescribeLocalAvailableRecoveryTimeWithOptions(request *Des
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -20750,7 +20750,7 @@ func (client *Client) DescribeLocalAvailableRecoveryTime(request *DescribeLocalA
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
@@ -20834,7 +20834,7 @@ func (client *Client) DescribeLogBackupFilesWithOptions(request *DescribeLogBack
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
@@ -20954,11 +20954,11 @@ func (client *Client) DescribeMarketingActivity(request *DescribeMarketingActivi
 //
 // Description:
 //
-// ## Request notes
+// ## Request description
 //
-// - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
+// - Before you invoke this operation, ensure that the column encryption service is activated in the DAS Security Center.
 //
-// - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
+// - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service.
 //
 // @param request - DescribeMaskingRulesRequest
 //
@@ -21030,11 +21030,11 @@ func (client *Client) DescribeMaskingRulesWithOptions(request *DescribeMaskingRu
 //
 // Description:
 //
-// ## Request notes
+// ## Request description
 //
-// - Before you invoke this operation, make sure that column encryption is enabled in the DAS Security Center.
+// - Before you invoke this operation, ensure that the column encryption service is activated in the DAS Security Center.
 //
-// - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable column encryption.
+// - If you receive the ColumnEncryptionErrorCode.NOT_PURCHASED error message when you invoke this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and activate the column encryption service.
 //
 // @param request - DescribeMaskingRulesRequest
 //
@@ -21056,7 +21056,7 @@ func (client *Client) DescribeMaskingRules(request *DescribeMaskingRulesRequest)
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // # ApsaraDB RDS for MySQL
 //
@@ -21160,7 +21160,7 @@ func (client *Client) DescribeMetaListWithOptions(request *DescribeMetaListReque
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // # ApsaraDB RDS for MySQL
 //
@@ -21186,7 +21186,7 @@ func (client *Client) DescribeMetaList(request *DescribeMetaListRequest) (_resul
 
 // Summary:
 //
-// Queries the details of an OSS backup migration task for an ApsaraDB RDS for SQL Server instance.
+// Queries the details of an OSS backup-to-cloud task for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
@@ -21256,7 +21256,7 @@ func (client *Client) DescribeMigrateTaskByIdWithOptions(request *DescribeMigrat
 
 // Summary:
 //
-// Queries the details of an OSS backup migration task for an ApsaraDB RDS for SQL Server instance.
+// Queries the details of an OSS backup-to-cloud task for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
@@ -21284,7 +21284,7 @@ func (client *Client) DescribeMigrateTaskById(request *DescribeMigrateTaskByIdRe
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for SQL Server
 //
@@ -21294,7 +21294,7 @@ func (client *Client) DescribeMigrateTaskById(request *DescribeMigrateTaskByIdRe
 //
 // ### Precautions
 //
-//   - The source backup file for a backup data migration task must be a full backup file.
+//   - The source backup file for migrating backup data to the cloud must be a full backup file.
 //
 //   - ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.
 //
@@ -21376,7 +21376,7 @@ func (client *Client) DescribeMigrateTasksWithOptions(request *DescribeMigrateTa
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for SQL Server
 //
@@ -21386,7 +21386,7 @@ func (client *Client) DescribeMigrateTasksWithOptions(request *DescribeMigrateTa
 //
 // ### Precautions
 //
-//   - The source backup file for a backup data migration task must be a full backup file.
+//   - The source backup file for migrating backup data to the cloud must be a full backup file.
 //
 //   - ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.
 //
@@ -21406,7 +21406,13 @@ func (client *Client) DescribeMigrateTasks(request *DescribeMigrateTasksRequest)
 
 // Summary:
 //
-// 查询PostgreSQL实例Hba配置变更日志
+// Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+//
+// Description:
+//
+// ### Applicable engines
+//
+// RDS PostgreSQL.
 //
 // @param request - DescribeModifyPGHbaConfigLogRequest
 //
@@ -21482,7 +21488,13 @@ func (client *Client) DescribeModifyPGHbaConfigLogWithOptions(request *DescribeM
 
 // Summary:
 //
-// 查询PostgreSQL实例Hba配置变更日志
+// Queries the modification records of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+//
+// Description:
+//
+// ### Applicable engines
+//
+// RDS PostgreSQL.
 //
 // @param request - DescribeModifyPGHbaConfigLogRequest
 //
@@ -21630,15 +21642,15 @@ func (client *Client) DescribeModifyParameterLog(request *DescribeModifyParamete
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
-// - [Grant permissions to a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+// - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
 //
-// - [Grant permissions to a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
+// - [Authorize a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
 //
-// - [Grant permissions to a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
+// - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
 //
 // @param request - DescribeOperatorPermissionRequest
 //
@@ -21710,15 +21722,15 @@ func (client *Client) DescribeOperatorPermissionWithOptions(request *DescribeOpe
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
-// - [Grant permissions to a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
+// - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
 //
-// - [Grant permissions to a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
+// - [Authorize a service account for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
 //
-// - [Grant permissions to a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
+// - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
 //
 // @param request - DescribeOperatorPermissionRequest
 //
@@ -21740,13 +21752,13 @@ func (client *Client) DescribeOperatorPermission(request *DescribeOperatorPermis
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for SQL Server
 //
 // ### Precautions
 //
-// This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise Edition and 2019 Enterprise Edition instances.
+// This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise instances and 2019 Enterprise instances.
 //
 // @param request - DescribeOssDownloadsRequest
 //
@@ -21814,13 +21826,13 @@ func (client *Client) DescribeOssDownloadsWithOptions(request *DescribeOssDownlo
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for SQL Server
 //
 // ### Precautions
 //
-// This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise Edition and 2019 Enterprise Edition instances.
+// This operation does not support ApsaraDB RDS for SQL Server 2017 Enterprise instances and 2019 Enterprise instances.
 //
 // @param request - DescribeOssDownloadsRequest
 //
@@ -21838,7 +21850,13 @@ func (client *Client) DescribeOssDownloads(request *DescribeOssDownloadsRequest)
 
 // Summary:
 //
-// 查询PostgreSQL实例HBA配置
+// Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+//
+// Description:
+//
+// ### Applicable engines
+//
+// ApsaraDB RDS for PostgreSQL.
 //
 // @param request - DescribePGHbaConfigRequest
 //
@@ -21906,7 +21924,13 @@ func (client *Client) DescribePGHbaConfigWithOptions(request *DescribePGHbaConfi
 
 // Summary:
 //
-// 查询PostgreSQL实例HBA配置
+// Queries the configuration of the pg_hba.conf file for an ApsaraDB RDS for PostgreSQL instance.
+//
+// Description:
+//
+// ### Applicable engines
+//
+// ApsaraDB RDS for PostgreSQL.
 //
 // @param request - DescribePGHbaConfigRequest
 //
@@ -21924,11 +21948,11 @@ func (client *Client) DescribePGHbaConfig(request *DescribePGHbaConfigRequest) (
 
 // Summary:
 //
-// Queries the information about a specified ApsaraDB RDS parameter template.
+// Queries the details of a specified ApsaraDB RDS parameter template.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -21936,11 +21960,11 @@ func (client *Client) DescribePGHbaConfig(request *DescribePGHbaConfigRequest) (
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
-// - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - DescribeParameterGroupRequest
 //
@@ -22000,11 +22024,11 @@ func (client *Client) DescribeParameterGroupWithOptions(request *DescribeParamet
 
 // Summary:
 //
-// Queries the information about a specified ApsaraDB RDS parameter template.
+// Queries the details of a specified ApsaraDB RDS parameter template.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -22012,11 +22036,11 @@ func (client *Client) DescribeParameterGroupWithOptions(request *DescribeParamet
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
-// - [Use a parameter template for MySQL instances](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL instances](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - DescribeParameterGroupRequest
 //
@@ -22034,7 +22058,7 @@ func (client *Client) DescribeParameterGroup(request *DescribeParameterGroupRequ
 
 // Summary:
 //
-// Queries the list of parameter templates in a specified region.
+// Queries the parameter templates in a specified region.
 //
 // Description:
 //
@@ -22046,11 +22070,11 @@ func (client *Client) DescribeParameterGroup(request *DescribeParameterGroupRequ
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
 //
-// - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - DescribeParameterGroupsRequest
 //
@@ -22114,7 +22138,7 @@ func (client *Client) DescribeParameterGroupsWithOptions(request *DescribeParame
 
 // Summary:
 //
-// Queries the list of parameter templates in a specified region.
+// Queries the parameter templates in a specified region.
 //
 // Description:
 //
@@ -22126,11 +22150,11 @@ func (client *Client) DescribeParameterGroupsWithOptions(request *DescribeParame
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
 //
-// - [Use a parameter template for MySQL](https://help.aliyun.com/document_detail/130565.html)
+// - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
-// - [Use a parameter template for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
+// - [Use parameter templates in ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/457176.html)
 //
 // @param request - DescribeParameterGroupsRequest
 //
@@ -22152,15 +22176,15 @@ func (client *Client) DescribeParameterGroups(request *DescribeParameterGroupsRe
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeParameterTemplatesRequest
 //
@@ -22244,15 +22268,15 @@ func (client *Client) DescribeParameterTemplatesWithOptions(request *DescribePar
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeParameterTemplatesRequest
 //
@@ -22274,7 +22298,7 @@ func (client *Client) DescribeParameterTemplates(request *DescribeParameterTempl
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -22282,11 +22306,11 @@ func (client *Client) DescribeParameterTemplates(request *DescribeParameterTempl
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+// - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
 //
-// - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+// - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
 //
 // @param request - DescribeParameterTimedScheduleTaskRequest
 //
@@ -22330,7 +22354,7 @@ func (client *Client) DescribeParameterTimedScheduleTaskWithOptions(request *Des
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -22338,11 +22362,11 @@ func (client *Client) DescribeParameterTimedScheduleTaskWithOptions(request *Des
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+// - [Configure instance parameters for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96063.html)
 //
-// - [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+// - [Configure instance parameters for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96751.html)
 //
 // @param request - DescribeParameterTimedScheduleTaskRequest
 //
@@ -22364,7 +22388,7 @@ func (client *Client) DescribeParameterTimedScheduleTask(request *DescribeParame
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -22440,7 +22464,7 @@ func (client *Client) DescribeParametersWithOptions(request *DescribeParametersR
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -22466,11 +22490,11 @@ func (client *Client) DescribeParameters(request *DescribeParametersRequest) (_r
 
 // Summary:
 //
-// Retrieves information about all extensions in the specified database of an instance.
+// Queries the information about all extensions in the specified database of an instance.
 //
 // Description:
 //
-// <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+// <props="china">You can join the RDS PostgreSQL extension DingTalk group (103525002795) for consultation, discussion, and feedback to obtain more information about extensions.
 //
 // ### Supported engines
 //
@@ -22478,7 +22502,7 @@ func (client *Client) DescribeParameters(request *DescribeParametersRequest) (_r
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
 // [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
@@ -22552,11 +22576,11 @@ func (client *Client) DescribePostgresExtensionsWithOptions(request *DescribePos
 
 // Summary:
 //
-// Retrieves information about all extensions in the specified database of an instance.
+// Queries the information about all extensions in the specified database of an instance.
 //
 // Description:
 //
-// <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
+// <props="china">You can join the RDS PostgreSQL extension DingTalk group (103525002795) for consultation, discussion, and feedback to obtain more information about extensions.
 //
 // ### Supported engines
 //
@@ -22564,7 +22588,7 @@ func (client *Client) DescribePostgresExtensionsWithOptions(request *DescribePos
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
 // [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
@@ -23056,7 +23080,7 @@ func (client *Client) DescribeRCCloudAssistantStatus(request *DescribeRCCloudAss
 //
 // Description:
 //
-// KubeConfig is used to configure access credentials for an ACK cluster on the client side. It contains information such as the identity and authentication data for accessing the target cluster. When you use kubectl for cluster management, you must connect to the cluster by using KubeConfig. Properly manage the KubeConfig credentials of the cluster and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by KubeConfig leaks.
+// The KubeConfig file is used to configure access credentials for an ACK cluster on the client side, including the identity and authentication data required to access the target cluster. When you use kubectl for cluster management, you must use the KubeConfig file to establish a connection. Properly manage the KubeConfig credentials and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by 
 //
 // @param request - DescribeRCClusterConfigRequest
 //
@@ -23112,7 +23136,7 @@ func (client *Client) DescribeRCClusterConfigWithOptions(request *DescribeRCClus
 //
 // Description:
 //
-// KubeConfig is used to configure access credentials for an ACK cluster on the client side. It contains information such as the identity and authentication data for accessing the target cluster. When you use kubectl for cluster management, you must connect to the cluster by using KubeConfig. Properly manage the KubeConfig credentials of the cluster and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by KubeConfig leaks.
+// The KubeConfig file is used to configure access credentials for an ACK cluster on the client side, including the identity and authentication data required to access the target cluster. When you use kubectl for cluster management, you must use the KubeConfig file to establish a connection. Properly manage the KubeConfig credentials and revoke them promptly when they are no longer needed to prevent security risks such as data leaks caused by credential exposure.
 //
 // @param request - DescribeRCClusterConfigRequest
 //
@@ -23480,7 +23504,7 @@ func (client *Client) DescribeRCElasticScaling(request *DescribeRCElasticScaling
 
 // Summary:
 //
-// Queries a list of custom images available for creating RDS Custom instances.
+// Queries the custom images available for creating RDS Custom instances.
 //
 // @param request - DescribeRCImageListRequest
 //
@@ -23520,7 +23544,7 @@ func (client *Client) DescribeRCImageListWithOptions(request *DescribeRCImageLis
 
 // Summary:
 //
-// Queries a list of custom images available for creating RDS Custom instances.
+// Queries the custom images available for creating RDS Custom instances.
 //
 // @param request - DescribeRCImageListRequest
 //
@@ -23616,21 +23640,21 @@ func (client *Client) DescribeRCInstanceAttribute(request *DescribeRCInstanceAtt
 
 // Summary:
 //
-// Queries the number of DDoS attacks on RDS Custom for SQL Server instances and monitors the security status of database instances in real time to evaluate potential security risks.
+// Queries the number of DDoS attacks on RDS Custom for SQL Server instances to monitor the security status of database instances in real time and evaluate potential security risks.
 //
 // Description:
 //
-// ### Supported engine
+// ### Applicable engine
 //
-// # ApsaraDB RDS for SQL Server
+// # RDS SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-// [RDS Custom overview](https://help.aliyun.com/document_detail/2864363.html)
+// [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
 //
 // <props="china">
 //
-// > A distributed denial-of-service (DDoS) attack is a common network security attack method. This type of attack primarily consumes network or network device resources with malicious traffic, causing websites or online services to become unavailable. For more information about the causes, common DDoS attack types, and methods to identify and mitigate DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
+// > A DDoS attack, short for Distributed Denial of Service attack, is a common network security attack method. This form of attack primarily consumes the resources of a network or network device through malicious traffic, causing websites or online services to become unavailable. For the causes of DDoS attacks, common DDoS attack types, and methods to identify and defend against DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
 //
 // @param request - DescribeRCInstanceDdosCountRequest
 //
@@ -23682,21 +23706,21 @@ func (client *Client) DescribeRCInstanceDdosCountWithOptions(request *DescribeRC
 
 // Summary:
 //
-// Queries the number of DDoS attacks on RDS Custom for SQL Server instances and monitors the security status of database instances in real time to evaluate potential security risks.
+// Queries the number of DDoS attacks on RDS Custom for SQL Server instances to monitor the security status of database instances in real time and evaluate potential security risks.
 //
 // Description:
 //
-// ### Supported engine
+// ### Applicable engine
 //
-// # ApsaraDB RDS for SQL Server
+// # RDS SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-// [RDS Custom overview](https://help.aliyun.com/document_detail/2864363.html)
+// [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
 //
 // <props="china">
 //
-// > A distributed denial-of-service (DDoS) attack is a common network security attack method. This type of attack primarily consumes network or network device resources with malicious traffic, causing websites or online services to become unavailable. For more information about the causes, common DDoS attack types, and methods to identify and mitigate DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
+// > A DDoS attack, short for Distributed Denial of Service attack, is a common network security attack method. This form of attack primarily consumes the resources of a network or network device through malicious traffic, causing websites or online services to become unavailable. For the causes of DDoS attacks, common DDoS attack types, and methods to identify and defend against DDoS attacks, see [DDoS attacks](https://www.aliyun.com/getting-started/what-is/what-is-ddos).
 //
 // @param request - DescribeRCInstanceDdosCountRequest
 //
@@ -23836,19 +23860,19 @@ func (client *Client) DescribeRCInstanceHistoryEvents(request *DescribeRCInstanc
 
 // Summary:
 //
-// Queries the DDoS mitigation information of an ApsaraDB RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
+// Queries the DDoS mitigation information of an RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
 //
 // Description:
 //
-// ### Supported engine
+// ### Applicable engine
 //
-// # ApsaraDB RDS for SQL Server
+// # RDS SQL Server
 //
 // ### Related feature documentation
 //
 // [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
 //
-// > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can call this operation to query the DDoS mitigation information of ApsaraDB RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic Mitigation Threshold, traffic scrubbing threshold, DDoS mitigation status of the assets that are assigned public IP addresses, instance IDs, and instance mitigation status.
+// > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can invoke this operation to query the DDoS mitigation information of RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic DDoS mitigation thresholds, traffic scrubbing thresholds, DDoS mitigation status of the assets, instance IDs, and instance mitigation status.
 //
 // @param request - DescribeRCInstanceIpAddressRequest
 //
@@ -23928,19 +23952,19 @@ func (client *Client) DescribeRCInstanceIpAddressWithOptions(request *DescribeRC
 
 // Summary:
 //
-// Queries the DDoS mitigation information of an ApsaraDB RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
+// Queries the DDoS mitigation information of an RDS Custom for SQL Server instance and the details of the associated Anti-DDoS Origin instance.
 //
 // Description:
 //
-// ### Supported engine
+// ### Applicable engine
 //
-// # ApsaraDB RDS for SQL Server
+// # RDS SQL Server
 //
 // ### Related feature documentation
 //
 // [Introduction to RDS Custom](https://help.aliyun.com/document_detail/2864363.html)
 //
-// > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can call this operation to query the DDoS mitigation information of ApsaraDB RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic Mitigation Threshold, traffic scrubbing threshold, DDoS mitigation status of the assets that are assigned public IP addresses, instance IDs, and instance mitigation status.
+// > If an [Anti-DDoS Origin](https://help.aliyun.com/document_detail/63643.html) instance protects one or more assets that are assigned public IP addresses, you can invoke this operation to query the DDoS mitigation information of RDS Custom for SQL Server instances and the details of the associated Anti-DDoS Origin instances within the current Alibaba Cloud account. The information includes the basic DDoS mitigation thresholds, traffic scrubbing thresholds, DDoS mitigation status of the assets, instance IDs, and instance mitigation status.
 //
 // @param request - DescribeRCInstanceIpAddressRequest
 //
@@ -24178,7 +24202,7 @@ func (client *Client) DescribeRCInstanceVncUrl(request *DescribeRCInstanceVncUrl
 
 // Summary:
 //
-// Queries a list of RDS Custom instances. If no instance ID is specified, this operation returns a list of all RDS Custom instances in the specified region.
+// Queries a list of specified RDS Custom instances. If no instance ID (InstanceId) is specified, this operation returns a list of all RDS Custom instances in the specified region.
 //
 // @param request - DescribeRCInstancesRequest
 //
@@ -24278,7 +24302,7 @@ func (client *Client) DescribeRCInstancesWithOptions(request *DescribeRCInstance
 
 // Summary:
 //
-// Queries a list of RDS Custom instances. If no instance ID is specified, this operation returns a list of all RDS Custom instances in the specified region.
+// Queries a list of specified RDS Custom instances. If no instance ID (InstanceId) is specified, this operation returns a list of all RDS Custom instances in the specified region.
 //
 // @param request - DescribeRCInstancesRequest
 //
@@ -24980,11 +25004,11 @@ func (client *Client) DescribeRCVCluster(request *DescribeRCVClusterRequest) (_r
 //
 // Summary:
 //
-// Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called, but is no longer maintained.
+// Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called but is no longer maintained.
 //
 // Description:
 //
-// This API operation is deprecated: it can still be called normally, but Alibaba Cloud no longer maintains it.
+// This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.
 //
 // @param request - DescribeRdsResourceSettingsRequest
 //
@@ -25042,11 +25066,11 @@ func (client *Client) DescribeRdsResourceSettingsWithOptions(request *DescribeRd
 //
 // Summary:
 //
-// Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called, but is no longer maintained.
+// Retrieves the notification settings for instance resources. This API operation is deprecated: it can still be called but is no longer maintained.
 //
 // Description:
 //
-// This API operation is deprecated: it can still be called normally, but Alibaba Cloud no longer maintains it.
+// This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it.
 //
 // @param request - DescribeRdsResourceSettingsRequest
 //
@@ -25171,11 +25195,11 @@ func (client *Client) DescribeReadDBInstanceDelay(request *DescribeReadDBInstanc
 
 // Summary:
 //
-// Retrieves the list of available regions.
+// Queries the list of regions.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -25243,11 +25267,11 @@ func (client *Client) DescribeRegionInfosWithOptions(request *DescribeRegionInfo
 
 // Summary:
 //
-// Retrieves the list of available regions.
+// Queries the list of regions.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -25367,7 +25391,7 @@ func (client *Client) DescribeRegions(request *DescribeRegionsRequest) (_result 
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -25479,7 +25503,7 @@ func (client *Client) DescribeRenewalPriceWithOptions(request *DescribeRenewalPr
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -25505,13 +25529,13 @@ func (client *Client) DescribeRenewalPrice(request *DescribeRenewalPriceRequest)
 
 // Summary:
 //
-// Queries the operation logs of the data synchronization link for a specified ApsaraDB RDS instance.
+// Queries the operation logs of the replication link for a specified ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
 // @param request - DescribeReplicationLinkLogsRequest
 //
@@ -25575,13 +25599,13 @@ func (client *Client) DescribeReplicationLinkLogsWithOptions(request *DescribeRe
 
 // Summary:
 //
-// Queries the operation logs of the data synchronization link for a specified ApsaraDB RDS instance.
+// Queries the operation logs of the replication link for a specified ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
 // @param request - DescribeReplicationLinkLogsRequest
 //
@@ -25689,7 +25713,7 @@ func (client *Client) DescribeResourceDetails(request *DescribeResourceDetailsRe
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -25765,7 +25789,7 @@ func (client *Client) DescribeResourceUsageWithOptions(request *DescribeResource
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -25791,11 +25815,11 @@ func (client *Client) DescribeResourceUsage(request *DescribeResourceUsageReques
 
 // Summary:
 //
-// *[Deprecated]*	- This operation can still be called but is no longer maintained. Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance.
+// Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
 //
 // Description:
 //
-// This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+// This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
 //
 // @param request - DescribeSQLCollectorPolicyRequest
 //
@@ -25863,11 +25887,11 @@ func (client *Client) DescribeSQLCollectorPolicyWithOptions(request *DescribeSQL
 
 // Summary:
 //
-// *[Deprecated]*	- This operation can still be called but is no longer maintained. Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance.
+// Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
 //
 // Description:
 //
-// This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+// This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
 //
 // @param request - DescribeSQLCollectorPolicyRequest
 //
@@ -25885,11 +25909,11 @@ func (client *Client) DescribeSQLCollectorPolicy(request *DescribeSQLCollectorPo
 
 // Summary:
 //
-// Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be called.
+// *[Deprecated]*	- Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is no longer maintained, but you can still invoke it.
 //
 // Description:
 //
-// This operation is deprecated. It can still be called normally, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+// This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
 //
 // @param request - DescribeSQLCollectorRetentionRequest
 //
@@ -25957,11 +25981,11 @@ func (client *Client) DescribeSQLCollectorRetentionWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be called.
+// *[Deprecated]*	- Queries the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is no longer maintained, but you can still invoke it.
 //
 // Description:
 //
-// This operation is deprecated. It can still be called normally, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
+// This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation instead.
 //
 // @param request - DescribeSQLCollectorRetentionRequest
 //
@@ -25983,7 +26007,7 @@ func (client *Client) DescribeSQLCollectorRetention(request *DescribeSQLCollecto
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -25995,13 +26019,13 @@ func (client *Client) DescribeSQLCollectorRetention(request *DescribeSQLCollecto
 //
 // ### Precautions
 //
-// - This operation does not support querying the SQL Explorer list for the SQL Explorer Trial Edition of MySQL instances.
+// - This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.
 //
 // - This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the [DescribeSQLLogRecords](https://help.aliyun.com/document_detail/610533.html) operation with the **Form*	- request parameter set to **File**.
 //
 // - Files exported by using this operation are retained for only 2 days.
 //
-//	> If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and Audit feature is used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
+//	> If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
 //
 // @param request - DescribeSQLLogFilesRequest
 //
@@ -26077,7 +26101,7 @@ func (client *Client) DescribeSQLLogFilesWithOptions(request *DescribeSQLLogFile
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -26089,13 +26113,13 @@ func (client *Client) DescribeSQLLogFilesWithOptions(request *DescribeSQLLogFile
 //
 // ### Precautions
 //
-// - This operation does not support querying the SQL Explorer list for the SQL Explorer Trial Edition of MySQL instances.
+// - This operation does not support querying the SQL Explorer list for the SQL Explorer trial edition of MySQL instances.
 //
 // - This operation does not support querying SQL Explorer log files that are manually exported from the console. It only supports querying SQL Explorer files generated by calling the [DescribeSQLLogRecords](https://help.aliyun.com/document_detail/610533.html) operation with the **Form*	- request parameter set to **File**.
 //
 // - Files exported by using this operation are retained for only 2 days.
 //
-//	> If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and Audit feature is used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
+//	> If DAS Enterprise Edition V2 or V3 is activated and its SQL Explorer and audit features are used, the exported files are retained for 7 days. You can call the [DescribeSqlLogConfig](https://help.aliyun.com/document_detail/2778837.html) operation to query the activated Enterprise Edition information.
 //
 // @param request - DescribeSQLLogFilesRequest
 //
@@ -26113,17 +26137,17 @@ func (client *Client) DescribeSQLLogFiles(request *DescribeSQLLogFilesRequest) (
 
 // Summary:
 //
-// *[Deprecated]*	- Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is no longer maintained but remains callable.
+// Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.
 //
 // Description:
 //
-// This API operation is deprecated. It can still be invoked normally, but Alibaba Cloud no longer provides maintenance for it. Use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) operation instead.
+// Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) API operation.
 //
 // ### Precautions
 //
-// - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation succeeded or failed.
+// - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.
 //
-// - This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of ApsaraDB RDS for MySQL instances.
+// - This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
 //
 // - When this API operation generates an audit file (the **Form*	- request parameter is set to **File**), it records up to 1 million log entries and does not support filtering logs by keyword.
 //
@@ -26225,17 +26249,17 @@ func (client *Client) DescribeSQLLogRecordsWithOptions(request *DescribeSQLLogRe
 
 // Summary:
 //
-// *[Deprecated]*	- Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is no longer maintained but remains callable.
+// Queries the SQL Explorer (SQL Audit) logs of an ApsaraDB RDS instance. This API operation is deprecated and no longer maintained, but remains callable.
 //
 // Description:
 //
-// This API operation is deprecated. It can still be invoked normally, but Alibaba Cloud no longer provides maintenance for it. Use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) operation instead.
+// Maintenance for this API operation has stopped: Normal invocation is still supported, but Alibaba Cloud no longer provides maintenance for this API operation. We recommend that you use the [GetDasSQLLogHotData](https://help.aliyun.com/document_detail/2360999.html) API operation.
 //
 // ### Precautions
 //
-// - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation succeeded or failed.
+// - Each user (including the Alibaba Cloud account and Resource Access Management (RAM) users) can invoke this API operation up to 1,000 times per minute, regardless of whether the invocation is successful or failed.
 //
-// - This API operation does not support querying SQL Explorer logs for the SQL Explorer trial edition of ApsaraDB RDS for MySQL instances.
+// - This API operation does not support querying SQL Explorer logs for the trial edition of SQL Explorer on ApsaraDB RDS for MySQL instances.
 //
 // - When this API operation generates an audit file (the **Form*	- request parameter is set to **File**), it records up to 1 million log entries and does not support filtering logs by keyword.
 //
@@ -26255,19 +26279,19 @@ func (client *Client) DescribeSQLLogRecords(request *DescribeSQLLogRecordsReques
 
 // Summary:
 //
-// Queries the list of SQL log running reports.
+// Queries the list of SQL log operation reports.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeSQLLogReportListRequest
 //
@@ -26343,19 +26367,19 @@ func (client *Client) DescribeSQLLogReportListWithOptions(request *DescribeSQLLo
 
 // Summary:
 //
-// Queries the list of SQL log running reports.
+// Queries the list of SQL log operation reports.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // @param request - DescribeSQLLogReportListRequest
 //
@@ -26373,11 +26397,11 @@ func (client *Client) DescribeSQLLogReportList(request *DescribeSQLLogReportList
 
 // Summary:
 //
-// Queries the target versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
+// Queries the versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
 //
 // Description:
 //
-// Supported engine:
+// Applicable engines:
 //
 //   - SQL Server (only SQL Server 2016 and earlier versions are supported)
 //
@@ -26443,11 +26467,11 @@ func (client *Client) DescribeSQLServerUpgradeVersionsWithOptions(request *Descr
 
 // Summary:
 //
-// Queries the target versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
+// Queries the versions to which an ApsaraDB RDS for SQL Server instance or a specified SQL Server version can be upgraded.
 //
 // Description:
 //
-// Supported engine:
+// Applicable engines:
 //
 //   - SQL Server (only SQL Server 2016 and earlier versions are supported)
 //
@@ -26585,11 +26609,11 @@ func (client *Client) DescribeSecrets(request *DescribeSecretsRequest) (_result 
 
 // Summary:
 //
-// Queries the association between a specified ApsaraDB RDS instance and ECS security groups.
+// Queries the association information between a specified ApsaraDB RDS instance and ECS security groups.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -26599,13 +26623,13 @@ func (client *Client) DescribeSecrets(request *DescribeSecretsRequest) (_result 
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
-// - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
+// - [Configure security groups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/201042.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
+// - [Configure security groups for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206310.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// - [Configure security groups for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - DescribeSecurityGroupConfigurationRequest
 //
@@ -26661,11 +26685,11 @@ func (client *Client) DescribeSecurityGroupConfigurationWithOptions(request *Des
 
 // Summary:
 //
-// Queries the association between a specified ApsaraDB RDS instance and ECS security groups.
+// Queries the association information between a specified ApsaraDB RDS instance and ECS security groups.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -26675,13 +26699,13 @@ func (client *Client) DescribeSecurityGroupConfigurationWithOptions(request *Des
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
-// - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
+// - [Configure security groups for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/201042.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
+// - [Configure security groups for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/206310.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// - [Configure security groups for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - DescribeSecurityGroupConfigurationRequest
 //
@@ -27093,7 +27117,7 @@ func (client *Client) DescribeSlowLogs(request *DescribeSlowLogsRequest) (_resul
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported engine
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -27147,7 +27171,7 @@ func (client *Client) DescribeSupportOnlineResizeDiskWithOptions(request *Descri
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported engine
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -27183,9 +27207,9 @@ func (client *Client) DescribeSupportOnlineResizeDisk(request *DescribeSupportOn
 //
 // ### Precautions
 //
-//   - If a specific instance ID is specified, all tags of the instance are queried, and other filter conditions become invalid.
+//   - If you specify an instance ID, all tags of the instance are queried, and other filter conditions become invalid.
 //
-//   - If only a tag key (TagKey) is specified without a tag value (TagValue) when querying tags, all results that match the tag key are returned. If both a tag key and a tag value are specified, only results that match both conditions are returned.
+//   - If you specify only a tag key (TagKey) but not a tag value (TagValue) when querying tags, all results that match the tag key are returned. If you specify both a tag key and a tag value, only results that match both conditions are returned.
 //
 // @param request - DescribeTagsRequest
 //
@@ -27281,9 +27305,9 @@ func (client *Client) DescribeTagsWithOptions(request *DescribeTagsRequest, runt
 //
 // ### Precautions
 //
-//   - If a specific instance ID is specified, all tags of the instance are queried, and other filter conditions become invalid.
+//   - If you specify an instance ID, all tags of the instance are queried, and other filter conditions become invalid.
 //
-//   - If only a tag key (TagKey) is specified without a tag value (TagValue) when querying tags, all results that match the tag key are returned. If both a tag key and a tag value are specified, only results that match both conditions are returned.
+//   - If you specify only a tag key (TagKey) but not a tag value (TagValue) when querying tags, all results that match the tag key are returned. If you specify both a tag key and a tag value, only results that match both conditions are returned.
 //
 // @param request - DescribeTagsRequest
 //
@@ -27301,15 +27325,15 @@ func (client *Client) DescribeTags(request *DescribeTagsRequest) (_result *Descr
 
 // Summary:
 //
-// Queries the pending and running tasks of an ApsaraDB RDS for SQL Server instance.
+// Queries the pending and running tasks in an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
-// > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html).
+// > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html) to query tasks.
 //
 // @param request - DescribeTasksRequest
 //
@@ -27393,15 +27417,15 @@ func (client *Client) DescribeTasksWithOptions(request *DescribeTasksRequest, ru
 
 // Summary:
 //
-// Queries the pending and running tasks of an ApsaraDB RDS for SQL Server instance.
+// Queries the pending and running tasks in an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // # ApsaraDB RDS for SQL Server
 //
-// > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html).
+// > For ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances, use [DescribeHistoryTasks](https://help.aliyun.com/document_detail/2627863.html) to query tasks.
 //
 // @param request - DescribeTasksRequest
 //
@@ -27419,7 +27443,7 @@ func (client *Client) DescribeTasks(request *DescribeTasksRequest) (_result *Des
 
 // Summary:
 //
-// Queries the check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
+// Queries the pre-check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
 //
 // Description:
 //
@@ -27431,13 +27455,13 @@ func (client *Client) DescribeTasks(request *DescribeTasksRequest) (_result *Des
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Check reports major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
+// - [Pre-check reports for ApsaraDB RDS for MySQL major engine version upgrades](https://help.aliyun.com/document_detail/2794383.html)
 //
 // - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
 //
-// - [Interpret check reports major engine version upgrades of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/218391.html)
+// - [Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades](https://help.aliyun.com/document_detail/218391.html)
 //
 // @param request - DescribeUpgradeMajorVersionPrecheckTaskRequest
 //
@@ -27513,7 +27537,7 @@ func (client *Client) DescribeUpgradeMajorVersionPrecheckTaskWithOptions(request
 
 // Summary:
 //
-// Queries the check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
+// Queries the pre-check reports for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
 //
 // Description:
 //
@@ -27525,13 +27549,13 @@ func (client *Client) DescribeUpgradeMajorVersionPrecheckTaskWithOptions(request
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Check reports major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
+// - [Pre-check reports for ApsaraDB RDS for MySQL major engine version upgrades](https://help.aliyun.com/document_detail/2794383.html)
 //
 // - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
 //
-// - [Interpret check reports major engine version upgrades of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/218391.html)
+// - [Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades](https://help.aliyun.com/document_detail/218391.html)
 //
 // @param request - DescribeUpgradeMajorVersionPrecheckTaskRequest
 //
@@ -27733,11 +27757,11 @@ func (client *Client) DescribeVSwitchList(request *DescribeVSwitchListRequest) (
 
 // Summary:
 //
-// Queries the details of vSwitches in a virtual private cloud (VPC).
+// Queries the details of vSwitches in a VPC.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -27833,11 +27857,11 @@ func (client *Client) DescribeVSwitchesWithOptions(request *DescribeVSwitchesReq
 
 // Summary:
 //
-// Queries the details of vSwitches in a virtual private cloud (VPC).
+// Queries the details of vSwitches in a VPC.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -27863,7 +27887,7 @@ func (client *Client) DescribeVSwitches(request *DescribeVSwitchesRequest) (_res
 
 // Summary:
 //
-// Queries a list of virtual private clouds (VPCs) in an Alibaba Cloud account.
+// Queries the virtual private clouds (VPCs) within an Alibaba Cloud account.
 //
 // @param request - DescribeVpcsRequest
 //
@@ -27951,7 +27975,7 @@ func (client *Client) DescribeVpcsWithOptions(request *DescribeVpcsRequest, runt
 
 // Summary:
 //
-// Queries a list of virtual private clouds (VPCs) in an Alibaba Cloud account.
+// Queries the virtual private clouds (VPCs) within an Alibaba Cloud account.
 //
 // @param request - DescribeVpcsRequest
 //
@@ -27975,11 +27999,11 @@ func (client *Client) DescribeVpcs(request *DescribeVpcsRequest) (_result *Descr
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
 // @param request - DescribeWhitelistTemplateRequest
 //
@@ -28045,11 +28069,11 @@ func (client *Client) DescribeWhitelistTemplateWithOptions(request *DescribeWhit
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
 // @param request - DescribeWhitelistTemplateRequest
 //
@@ -28073,11 +28097,11 @@ func (client *Client) DescribeWhitelistTemplate(request *DescribeWhitelistTempla
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // @param request - DescribeWhitelistTemplateLinkedInstanceRequest
 //
@@ -28145,11 +28169,11 @@ func (client *Client) DescribeWhitelistTemplateLinkedInstanceWithOptions(request
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // @param request - DescribeWhitelistTemplateLinkedInstanceRequest
 //
@@ -28253,7 +28277,7 @@ func (client *Client) DestroyDBInstance(request *DestroyDBInstanceRequest) (_res
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -28319,7 +28343,7 @@ func (client *Client) DetachGadInstanceMemberWithOptions(request *DetachGadInsta
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -28589,7 +28613,7 @@ func (client *Client) EnableBackupEncryption(request *EnableBackupEncryptionRequ
 
 // Summary:
 //
-// Evaluates the available disk space that can be unlocked by emergency local disk scaling.
+// Evaluates the available disk space that can be unlocked through emergency local disk expansion.
 //
 // @param request - EvaluateLocalExtendDiskRequest
 //
@@ -28657,7 +28681,7 @@ func (client *Client) EvaluateLocalExtendDiskWithOptions(request *EvaluateLocalE
 
 // Summary:
 //
-// Evaluates the available disk space that can be unlocked by emergency local disk scaling.
+// Evaluates the available disk space that can be unlocked through emergency local disk expansion.
 //
 // @param request - EvaluateLocalExtendDiskRequest
 //
@@ -28679,7 +28703,7 @@ func (client *Client) EvaluateLocalExtendDisk(request *EvaluateLocalExtendDiskRe
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engine
 //
 // ApsaraDB RDS for MySQL.
 //
@@ -28737,7 +28761,7 @@ func (client *Client) GetDBInstanceTopologyWithOptions(request *GetDBInstanceTop
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engine
 //
 // ApsaraDB RDS for MySQL.
 //
@@ -28849,25 +28873,25 @@ func (client *Client) GetDbProxyInstanceSsl(request *GetDbProxyInstanceSslReques
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</notice>
 //
-// - [Modify account permissions for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96101.html)
+// - [Modify account permissions for RDS MySQL](https://help.aliyun.com/document_detail/96101.html)
 //
-// - [Modify account permissions for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95692.html)
+// - [Modify account permissions for RDS SQL Server](https://help.aliyun.com/document_detail/95692.html)
 //
-// - [Modify account permissions for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97134.html)
+// - [Modify account permissions for RDS MariaDB](https://help.aliyun.com/document_detail/97134.html)
 //
-// - [Permission details for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
+// - [Account permissions for RDS PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
 //
 // @param request - GrantAccountPrivilegeRequest
 //
@@ -28933,25 +28957,25 @@ func (client *Client) GrantAccountPrivilegeWithOptions(request *GrantAccountPriv
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.</notice>
 //
-// - [Modify account permissions for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96101.html)
+// - [Modify account permissions for RDS MySQL](https://help.aliyun.com/document_detail/96101.html)
 //
-// - [Modify account permissions for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95692.html)
+// - [Modify account permissions for RDS SQL Server](https://help.aliyun.com/document_detail/95692.html)
 //
-// - [Modify account permissions for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97134.html)
+// - [Modify account permissions for RDS MariaDB](https://help.aliyun.com/document_detail/97134.html)
 //
-// - [Permission details for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
+// - [Account permissions for RDS PostgreSQL](https://help.aliyun.com/document_detail/257684.html)
 //
 // @param request - GrantAccountPrivilegeRequest
 //
@@ -28969,23 +28993,23 @@ func (client *Client) GrantAccountPrivilege(request *GrantAccountPrivilegeReques
 
 // Summary:
 //
-// Grants permissions to a service account.
+// Authorizes a service account.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Grant permissions to a service account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
+// - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
 //
-// - [Grant permissions to a service account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+// - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
 //
 // @param request - GrantOperatorPermissionRequest
 //
@@ -29053,23 +29077,23 @@ func (client *Client) GrantOperatorPermissionWithOptions(request *GrantOperatorP
 
 // Summary:
 //
-// Grants permissions to a service account.
+// Authorizes a service account.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Grant permissions to a service account for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
+// - [Authorize a service account for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
 //
-// - [Grant permissions to a service account for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+// - [Authorize a service account for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
 //
 // @param request - GrantOperatorPermissionRequest
 //
@@ -29087,21 +29111,21 @@ func (client *Client) GrantOperatorPermission(request *GrantOperatorPermissionRe
 
 // Summary:
 //
-// Performs a data import of backup data from a self-managed MySQL 5.7 database to ApsaraDB RDS.
+// Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // ### Feature description
 //
-// A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
+// A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
 //
 // ### Precautions
 //
-// **Before you call this operation, make sure that the following conditions are met:**
+// **To call this operation, you must meet the following requirements:**
 //
 //   - You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
@@ -29213,21 +29237,21 @@ func (client *Client) ImportUserBackupFileWithOptions(request *ImportUserBackupF
 
 // Summary:
 //
-// Performs a data import of backup data from a self-managed MySQL 5.7 database to ApsaraDB RDS.
+// Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // ### Feature description
 //
-// A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
+// A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
 //
 // ### Precautions
 //
-// **Before you call this operation, make sure that the following conditions are met:**
+// **To call this operation, you must meet the following requirements:**
 //
 //   - You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
@@ -29321,7 +29345,7 @@ func (client *Client) InstallRCCloudAssistant(request *InstallRCCloudAssistantRe
 
 // Summary:
 //
-// Queries the details of all instance types for ApsaraDB RDS instances.
+// Queries the details of all instance types for ApsaraDB RDS.
 //
 // Description:
 //
@@ -29409,7 +29433,7 @@ func (client *Client) ListClassesWithOptions(request *ListClassesRequest, runtim
 
 // Summary:
 //
-// Queries the details of all instance types for ApsaraDB RDS instances.
+// Queries the details of all instance types for ApsaraDB RDS.
 //
 // Description:
 //
@@ -29587,11 +29611,11 @@ func (client *Client) ListRCVClusters(request *ListRCVClustersRequest) (_result 
 
 // Summary:
 //
-// Queries the tags that are bound to one or more ApsaraDB RDS instances.
+// Queries the tags bound to one or more ApsaraDB RDS instances.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -29671,11 +29695,11 @@ func (client *Client) ListTagResourcesWithOptions(request *ListTagResourcesReque
 
 // Summary:
 //
-// Queries the tags that are bound to one or more ApsaraDB RDS instances.
+// Queries the tags bound to one or more ApsaraDB RDS instances.
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -29709,7 +29733,7 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 //
 // - ApsaraDB RDS for MySQL
 //
-// ### Features
+// ### Description
 //
 //   - A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
@@ -29803,7 +29827,7 @@ func (client *Client) ListUserBackupFilesWithOptions(request *ListUserBackupFile
 //
 // - ApsaraDB RDS for MySQL
 //
-// ### Features
+// ### Description
 //
 //   - A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from a self-managed MySQL 5.7 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
@@ -29833,13 +29857,13 @@ func (client *Client) ListUserBackupFiles(request *ListUserBackupFilesRequest) (
 //
 // ### Applicable engine
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before calling this operation, carefully read the following documentation to fully understand the prerequisites and potential impacts. Proceed only after you understand the information.
+//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
 //
-// [Lock an RDS PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
+// [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
 //
 // @param request - LockAccountRequest
 //
@@ -29905,13 +29929,13 @@ func (client *Client) LockAccountWithOptions(request *LockAccountRequest, runtim
 //
 // ### Applicable engine
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before calling this operation, carefully read the following documentation to fully understand the prerequisites and potential impacts. Proceed only after you understand the information.
+//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
 //
-// [Lock an RDS PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
+// [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
 //
 // @param request - LockAccountRequest
 //
@@ -29941,9 +29965,9 @@ func (client *Client) LockAccount(request *LockAccountRequest) (_result *LockAcc
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
 //
 // - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
 //
@@ -30021,9 +30045,9 @@ func (client *Client) MigrateConnectionToOtherZoneWithOptions(request *MigrateCo
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
 //
 // - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96746.html)
 //
@@ -30051,7 +30075,7 @@ func (client *Client) MigrateConnectionToOtherZone(request *MigrateConnectionToO
 //
 // Description:
 //
-// The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Dedicated cluster overview](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - MigrateDBInstanceRequest
 //
@@ -30143,7 +30167,7 @@ func (client *Client) MigrateDBInstanceWithOptions(request *MigrateDBInstanceReq
 //
 // Description:
 //
-// The dedicated cluster feature allows you to manage instances in batches as clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature manages instances in batches in the form of clusters. You can create multiple dedicated clusters in a region. A dedicated cluster contains multiple hosts, and a host contains multiple instances. For more information, see [Dedicated cluster overview](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - MigrateDBInstanceRequest
 //
@@ -30161,7 +30185,7 @@ func (client *Client) MigrateDBInstance(request *MigrateDBInstanceRequest) (_res
 
 // Summary:
 //
-// Changes the zone of a node in an ApsaraDB RDS for MySQL Cluster Edition instance.
+// Migrates the nodes of an ApsaraDB RDS for MySQL Cluster Edition instance to a different zone.
 //
 // @param tmpReq - MigrateDBNodesRequest
 //
@@ -30247,7 +30271,7 @@ func (client *Client) MigrateDBNodesWithOptions(tmpReq *MigrateDBNodesRequest, r
 
 // Summary:
 //
-// Changes the zone of a node in an ApsaraDB RDS for MySQL Cluster Edition instance.
+// Migrates the nodes of an ApsaraDB RDS for MySQL Cluster Edition instance to a different zone.
 //
 // @param request - MigrateDBNodesRequest
 //
@@ -30265,23 +30289,23 @@ func (client *Client) MigrateDBNodes(request *MigrateDBNodesRequest) (_result *M
 
 // Summary:
 //
-// Switches the IP address whitelist of an ApsaraDB RDS instance from general pattern to enhanced whitelist safe mode.
+// Switches the whitelist of an ApsaraDB RDS instance from the general pattern to the enhanced safe mode.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
-// - [Switch to the enhanced whitelist mode for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96117.html)
+// - [Switch an ApsaraDB RDS for MySQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96117.html)
 //
-// - [Switch to the enhanced whitelist mode for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96767.html)
+// - [Switch an ApsaraDB RDS for PostgreSQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96767.html)
 //
 // @param request - MigrateSecurityIPModeRequest
 //
@@ -30337,23 +30361,23 @@ func (client *Client) MigrateSecurityIPModeWithOptions(request *MigrateSecurityI
 
 // Summary:
 //
-// Switches the IP address whitelist of an ApsaraDB RDS instance from general pattern to enhanced whitelist safe mode.
+// Switches the whitelist of an ApsaraDB RDS instance from the general pattern to the enhanced safe mode.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
-// - [Switch to the enhanced whitelist mode for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96117.html)
+// - [Switch an ApsaraDB RDS for MySQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96117.html)
 //
-// - [Switch to the enhanced whitelist mode for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96767.html)
+// - [Switch an ApsaraDB RDS for PostgreSQL instance to the enhanced whitelist mode](https://help.aliyun.com/document_detail/96767.html)
 //
 // @param request - MigrateSecurityIPModeRequest
 //
@@ -30371,11 +30395,11 @@ func (client *Client) MigrateSecurityIPMode(request *MigrateSecurityIPModeReques
 
 // Summary:
 //
-// Migrates an ApsaraDB RDS instance to a different zone.
+// Migrates an ApsaraDB RDS instance across zones.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -30385,7 +30409,7 @@ func (client *Client) MigrateSecurityIPMode(request *MigrateSecurityIPModeReques
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
 // - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96053.html)
 //
@@ -30507,11 +30531,11 @@ func (client *Client) MigrateToOtherZoneWithOptions(request *MigrateToOtherZoneR
 
 // Summary:
 //
-// Migrates an ApsaraDB RDS instance to a different zone.
+// Migrates an ApsaraDB RDS instance across zones.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -30521,7 +30545,7 @@ func (client *Client) MigrateToOtherZoneWithOptions(request *MigrateToOtherZoneR
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
 // - [Migrate an ApsaraDB RDS for MySQL instance across zones](https://help.aliyun.com/document_detail/96053.html)
 //
@@ -30553,11 +30577,11 @@ func (client *Client) MigrateToOtherZone(request *MigrateToOtherZoneRequest) (_r
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
-// - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed domain](https://help.aliyun.com/document_detail/170734.html)
+// - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed AD domain](https://help.aliyun.com/document_detail/170734.html)
 //
 // @param request - ModifyADInfoRequest
 //
@@ -30645,11 +30669,11 @@ func (client *Client) ModifyADInfoWithOptions(request *ModifyADInfoRequest, runt
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
-// - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed domain](https://help.aliyun.com/document_detail/170734.html)
+// - [Connect an ApsaraDB RDS for SQL Server instance to a self-managed AD domain](https://help.aliyun.com/document_detail/170734.html)
 //
 // @param request - ModifyADInfoRequest
 //
@@ -30667,19 +30691,19 @@ func (client *Client) ModifyADInfo(request *ModifyADInfoRequest) (_result *Modif
 
 // Summary:
 //
-// Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.
+// Modifies the account password policy for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// ApsaraDB RDS for SQL Server (Shared instances and instances running SQL Server 2008 R2 are not supported)
+// ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 instances are not supported)
 //
-// > Before calling this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
+// > Before you call this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
 //
 // ### Related documentation
 //
-// [Custom account password policies for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
+// [Customize the account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
 //
 // @param request - ModifyAccountCheckPolicyRequest
 //
@@ -30755,19 +30779,19 @@ func (client *Client) ModifyAccountCheckPolicyWithOptions(request *ModifyAccount
 
 // Summary:
 //
-// Modifies the account password policy of an ApsaraDB RDS for SQL Server instance.
+// Modifies the account password policy for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// ApsaraDB RDS for SQL Server (Shared instances and instances running SQL Server 2008 R2 are not supported)
+// ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 instances are not supported)
 //
-// > Before calling this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
+// > Before you call this operation, you must configure the account password policy for SQL Server. For more information, see [ModifyAccountSecurityPolicy](https://help.aliyun.com/document_detail/2848321.html).
 //
 // ### Related documentation
 //
-// [Custom account password policies for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
+// [Customize the account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2845728.html)
 //
 // @param request - ModifyAccountCheckPolicyRequest
 //
@@ -30789,7 +30813,7 @@ func (client *Client) ModifyAccountCheckPolicy(request *ModifyAccountCheckPolicy
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -30869,7 +30893,7 @@ func (client *Client) ModifyAccountDescriptionWithOptions(request *ModifyAccount
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -31009,15 +31033,15 @@ func (client *Client) ModifyAccountMaskingPrivilege(request *ModifyAccountMaskin
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported DPI engine
 //
-// ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 are not supported)
+// ApsaraDB RDS for SQL Server (shared instances and SQL Server 2008 R2 are not supported)
 //
 // ### Related feature documentation
 //
 //	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
 //
-// [Custom password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
+// [Custom account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
 //
 // @param request - ModifyAccountSecurityPolicyRequest
 //
@@ -31093,15 +31117,15 @@ func (client *Client) ModifyAccountSecurityPolicyWithOptions(request *ModifyAcco
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported DPI engine
 //
-// ApsaraDB RDS for SQL Server (Shared instances and SQL Server 2008 R2 are not supported)
+// ApsaraDB RDS for SQL Server (shared instances and SQL Server 2008 R2 are not supported)
 //
 // ### Related feature documentation
 //
 //	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
 //
-// [Custom password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
+// [Custom account password policy for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95640.html)
 //
 // @param request - ModifyAccountSecurityPolicyRequest
 //
@@ -31119,11 +31143,11 @@ func (client *Client) ModifyAccountSecurityPolicy(request *ModifyAccountSecurity
 
 // Summary:
 //
-// Enables or disables the historical events feature for an ApsaraDB RDS instance.
+// Enables or disables the event history feature for ApsaraDB RDS.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -31133,17 +31157,17 @@ func (client *Client) ModifyAccountSecurityPolicy(request *ModifyAccountSecurity
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
-// - [ApsaraDB RDS for MySQL historical events](https://help.aliyun.com/document_detail/129759.html)
+// - [Event history for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/129759.html)
 //
-// - [ApsaraDB RDS for PostgreSQL historical events](https://help.aliyun.com/document_detail/131008.html)
+// - [Event history for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/131008.html)
 //
-// - [ApsaraDB RDS for SQL Server historical events](https://help.aliyun.com/document_detail/131013.html)
+// - [Event history for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/131013.html)
 //
-// - [ApsaraDB RDS for MariaDB historical events](https://help.aliyun.com/document_detail/131010.html)
+// - [Event history for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/131010.html)
 //
 // @param request - ModifyActionEventPolicyRequest
 //
@@ -31203,11 +31227,11 @@ func (client *Client) ModifyActionEventPolicyWithOptions(request *ModifyActionEv
 
 // Summary:
 //
-// Enables or disables the historical events feature for an ApsaraDB RDS instance.
+// Enables or disables the event history feature for ApsaraDB RDS.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -31217,17 +31241,17 @@ func (client *Client) ModifyActionEventPolicyWithOptions(request *ModifyActionEv
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation. Make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
-// - [ApsaraDB RDS for MySQL historical events](https://help.aliyun.com/document_detail/129759.html)
+// - [Event history for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/129759.html)
 //
-// - [ApsaraDB RDS for PostgreSQL historical events](https://help.aliyun.com/document_detail/131008.html)
+// - [Event history for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/131008.html)
 //
-// - [ApsaraDB RDS for SQL Server historical events](https://help.aliyun.com/document_detail/131013.html)
+// - [Event history for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/131013.html)
 //
-// - [ApsaraDB RDS for MariaDB historical events](https://help.aliyun.com/document_detail/131010.html)
+// - [Event history for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/131010.html)
 //
 // @param request - ModifyActionEventPolicyRequest
 //
@@ -31249,7 +31273,7 @@ func (client *Client) ModifyActionEventPolicy(request *ModifyActionEventPolicyRe
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -31261,15 +31285,15 @@ func (client *Client) ModifyActionEventPolicy(request *ModifyActionEventPolicyRe
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Scheduled events of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
+// - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
 //
-// - [Scheduled events of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
+// - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
 //
-// - [Scheduled events of ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
+// - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
 //
-// - [Scheduled events of ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
+// - [Scheduled events for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
 //
 // @param request - ModifyActiveOperationTasksRequest
 //
@@ -31345,7 +31369,7 @@ func (client *Client) ModifyActiveOperationTasksWithOptions(request *ModifyActiv
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -31357,15 +31381,15 @@ func (client *Client) ModifyActiveOperationTasksWithOptions(request *ModifyActiv
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Scheduled events of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
+// - [Scheduled events for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/104183.html)
 //
-// - [Scheduled events of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
+// - [Scheduled events for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/104452.html)
 //
-// - [Scheduled events of ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
+// - [Scheduled events for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/104451.html)
 //
-// - [Scheduled events of ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
+// - [Scheduled events for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/104454.html)
 //
 // @param request - ModifyActiveOperationTasksRequest
 //
@@ -31401,13 +31425,13 @@ func (client *Client) ModifyActiveOperationTasks(request *ModifyActiveOperationT
 //
 //	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/98818.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
 //
 // @param request - ModifyBackupPolicyRequest
 //
@@ -31597,13 +31621,13 @@ func (client *Client) ModifyBackupPolicyWithOptions(request *ModifyBackupPolicyR
 //
 //	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/98818.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96772.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/96772.html)
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95717.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95717.html)
 //
-// - [Configure the automatic backup policy for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97147.html)
+// - [Automatic backup policy settings for ApsaraDB RDS for MariaDB](https://help.aliyun.com/document_detail/97147.html)
 //
 // @param request - ModifyBackupPolicyRequest
 //
@@ -31723,13 +31747,13 @@ func (client *Client) ModifyBackupSetExpireTime(request *ModifyBackupSetExpireTi
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
 //
 // [Modify the character set collation and time zone](https://help.aliyun.com/document_detail/95700.html)
 //
@@ -31799,13 +31823,13 @@ func (client *Client) ModifyCollationTimeZoneWithOptions(request *ModifyCollatio
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and impacts of this operation.
 //
 // [Modify the character set collation and time zone](https://help.aliyun.com/document_detail/95700.html)
 //
@@ -32071,13 +32095,13 @@ func (client *Client) ModifyCustinsResource(request *ModifyCustinsResourceReques
 //
 // ### Applicable engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - ModifyDBDescriptionRequest
 //
@@ -32151,13 +32175,13 @@ func (client *Client) ModifyDBDescriptionWithOptions(request *ModifyDBDescriptio
 //
 // ### Applicable engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - ModifyDBDescriptionRequest
 //
@@ -32343,9 +32367,9 @@ func (client *Client) ModifyDBInstance(request *ModifyDBInstanceRequest) (_resul
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+//	Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
 //
 // - [Modify the automatic upgrade settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96059.html)
 //
@@ -32427,9 +32451,9 @@ func (client *Client) ModifyDBInstanceAutoUpgradeMinorVersionWithOptions(request
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
+//	Notice: Before you call this operation, carefully read the documentation to fully understand the prerequisites and impacts.
 //
 // - [Modify the automatic upgrade settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96059.html)
 //
@@ -32459,9 +32483,9 @@ func (client *Client) ModifyDBInstanceAutoUpgradeMinorVersion(request *ModifyDBI
 //
 // ## Request description
 //
-// - Before you use this operation, make sure that you have activated the Cloud Hardware Security Module (CloudHSM) for column encryption in the DAS Security Center.
+// - Before you invoke this operation, make sure that the column encryption service is enabled in the DAS Security Center to encrypt columns.
 //
-// - If you receive an error message when you invoke this operation, go to the DAS (Database Autonomy Service) Security Center to purchase and activate the Cloud Hardware Security Module (CloudHSM) for column encryption before use.
+// - If you receive an error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service to encrypt columns.
 //
 // @param request - ModifyDBInstanceCLSRequest
 //
@@ -32555,9 +32579,9 @@ func (client *Client) ModifyDBInstanceCLSWithOptions(request *ModifyDBInstanceCL
 //
 // ## Request description
 //
-// - Before you use this operation, make sure that you have activated the Cloud Hardware Security Module (CloudHSM) for column encryption in the DAS Security Center.
+// - Before you invoke this operation, make sure that the column encryption service is enabled in the DAS Security Center to encrypt columns.
 //
-// - If you receive an error message when you invoke this operation, go to the DAS (Database Autonomy Service) Security Center to purchase and activate the Cloud Hardware Security Module (CloudHSM) for column encryption before use.
+// - If you receive an error message when invoking this operation, go to the Database Autonomy Service (DAS) Security Center to purchase and enable the column encryption service to encrypt columns.
 //
 // @param request - ModifyDBInstanceCLSRequest
 //
@@ -32585,7 +32609,7 @@ func (client *Client) ModifyDBInstanceCLS(request *ModifyDBInstanceCLSRequest) (
 //
 // - ApsaraDB RDS for SQL Server
 //
-// > Currently supported configuration items include [ApsaraDB RDS for PostgreSQL PgBouncer](https://help.aliyun.com/document_detail/2398301.html), [ApsaraDB RDS for PostgreSQL cloud disk encryption](https://help.aliyun.com/document_detail/124822.html), [ApsaraDB RDS for SQL Server cloud disk encryption](https://help.aliyun.com/document_detail/135391.html)<props="china">, [ApsaraDB RDS for SQL Server simple recovery](https://help.aliyun.com/document_detail/2618484.html), and [ApsaraDB RDS for SQL Server error log cleanup](https://help.aliyun.com/document_detail/95645.html).
+// > Supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery model for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
 //
 // @param request - ModifyDBInstanceConfigRequest
 //
@@ -32679,7 +32703,7 @@ func (client *Client) ModifyDBInstanceConfigWithOptions(request *ModifyDBInstanc
 //
 // - ApsaraDB RDS for SQL Server
 //
-// > Currently supported configuration items include [ApsaraDB RDS for PostgreSQL PgBouncer](https://help.aliyun.com/document_detail/2398301.html), [ApsaraDB RDS for PostgreSQL cloud disk encryption](https://help.aliyun.com/document_detail/124822.html), [ApsaraDB RDS for SQL Server cloud disk encryption](https://help.aliyun.com/document_detail/135391.html)<props="china">, [ApsaraDB RDS for SQL Server simple recovery](https://help.aliyun.com/document_detail/2618484.html), and [ApsaraDB RDS for SQL Server error log cleanup](https://help.aliyun.com/document_detail/95645.html).
+// > Supported configuration items include [PgBouncer for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/2398301.html), [cloud disk encryption for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/124822.html), and [cloud disk encryption for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/135391.html)<props="china">, [simple recovery model for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2618484.html), and [error log cleanup for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95645.html).
 //
 // @param request - ModifyDBInstanceConfigRequest
 //
@@ -32697,11 +32721,11 @@ func (client *Client) ModifyDBInstanceConfig(request *ModifyDBInstanceConfigRequ
 
 // Summary:
 //
-// Manages the endpoint and port of an instance.
+// Manages the endpoints and ports of an instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -32713,7 +32737,7 @@ func (client *Client) ModifyDBInstanceConfig(request *ModifyDBInstanceConfigRequ
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.
 //
 // - [Modify the endpoint and port of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96163.html)
 //
@@ -32813,11 +32837,11 @@ func (client *Client) ModifyDBInstanceConnectionStringWithOptions(request *Modif
 
 // Summary:
 //
-// Manages the endpoint and port of an instance.
+// Manages the endpoints and ports of an instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -32829,7 +32853,7 @@ func (client *Client) ModifyDBInstanceConnectionStringWithOptions(request *Modif
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and impacts.
 //
 // - [Modify the endpoint and port of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96163.html)
 //
@@ -32859,15 +32883,15 @@ func (client *Client) ModifyDBInstanceConnectionString(request *ModifyDBInstance
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Read-only instance delayed replication](https://help.aliyun.com/document_detail/96056.html)
+// - [Delayed replication for read-only instances](https://help.aliyun.com/document_detail/96056.html)
 //
 // @param request - ModifyDBInstanceDelayedReplicationTimeRequest
 //
@@ -32931,15 +32955,15 @@ func (client *Client) ModifyDBInstanceDelayedReplicationTimeWithOptions(request 
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// - [Read-only instance delayed replication](https://help.aliyun.com/document_detail/96056.html)
+// - [Delayed replication for read-only instances](https://help.aliyun.com/document_detail/96056.html)
 //
 // @param request - ModifyDBInstanceDelayedReplicationTimeRequest
 //
@@ -32961,7 +32985,7 @@ func (client *Client) ModifyDBInstanceDelayedReplicationTime(request *ModifyDBIn
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -32973,7 +32997,7 @@ func (client *Client) ModifyDBInstanceDelayedReplicationTime(request *ModifyDBIn
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
 // - [Enable and disable release protection for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/414512.html)
 //
@@ -33053,7 +33077,7 @@ func (client *Client) ModifyDBInstanceDeletionProtectionWithOptions(request *Mod
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -33065,7 +33089,7 @@ func (client *Client) ModifyDBInstanceDeletionProtectionWithOptions(request *Mod
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
 // - [Enable and disable release protection for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/414512.html)
 //
@@ -33313,7 +33337,7 @@ func (client *Client) ModifyDBInstanceEndpoint(request *ModifyDBInstanceEndpoint
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported database engines
 //
 // <props="china">
 //
@@ -33325,9 +33349,9 @@ func (client *Client) ModifyDBInstanceEndpoint(request *ModifyDBInstanceEndpoint
 //
 // ### Precautions
 //
-// - You can modify the endpoint connection address, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
+// - You can modify the endpoint, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
 //
-// - When you modify the endpoint, VpcId and VSwitchId are treated as a group. For an internal endpoint, you cannot specify VpcId, VSwitchId, or PrivateIpAddress together with ConnectionStringPrefix or Port. However, you must specify at least one of these parameters.
+// - When modifying the endpoint, VpcId and VSwitchId must be treated as a pair. For an internal endpoint, you cannot specify VpcId, VSwitchId, and PrivateIpAddress at the same time as ConnectionStringPrefix and Port. However, you must specify at least one of these parameters.
 //
 // @param request - ModifyDBInstanceEndpointAddressRequest
 //
@@ -33411,7 +33435,7 @@ func (client *Client) ModifyDBInstanceEndpointAddressWithOptions(request *Modify
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported database engines
 //
 // <props="china">
 //
@@ -33423,9 +33447,9 @@ func (client *Client) ModifyDBInstanceEndpointAddressWithOptions(request *Modify
 //
 // ### Precautions
 //
-// - You can modify the endpoint connection address, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
+// - You can modify the endpoint, including the connection strings and ports for both public and internal networks, as well as the VPC, vSwitch, and IP address for the internal network connection.
 //
-// - When you modify the endpoint, VpcId and VSwitchId are treated as a group. For an internal endpoint, you cannot specify VpcId, VSwitchId, or PrivateIpAddress together with ConnectionStringPrefix or Port. However, you must specify at least one of these parameters.
+// - When modifying the endpoint, VpcId and VSwitchId must be treated as a pair. For an internal endpoint, you cannot specify VpcId, VSwitchId, and PrivateIpAddress at the same time as ConnectionStringPrefix and Port. However, you must specify at least one of these parameters.
 //
 // @param request - ModifyDBInstanceEndpointAddressRequest
 //
@@ -33443,7 +33467,7 @@ func (client *Client) ModifyDBInstanceEndpointAddress(request *ModifyDBInstanceE
 
 // Summary:
 //
-// Modifies the high-availability mode and data replication method of an ApsaraDB RDS instance.
+// Modifies the high-availability mode and data replication mode of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -33455,11 +33479,11 @@ func (client *Client) ModifyDBInstanceEndpointAddress(request *ModifyDBInstanceE
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
-// - [Modify the data replication method of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
+// - [Modify the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
 //
-// - [Modify the data replication method of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
+// - [Modify the data replication mode of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
 //
 // @param request - ModifyDBInstanceHAConfigRequest
 //
@@ -33527,7 +33551,7 @@ func (client *Client) ModifyDBInstanceHAConfigWithOptions(request *ModifyDBInsta
 
 // Summary:
 //
-// Modifies the high-availability mode and data replication method of an ApsaraDB RDS instance.
+// Modifies the high-availability mode and data replication mode of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -33539,11 +33563,11 @@ func (client *Client) ModifyDBInstanceHAConfigWithOptions(request *ModifyDBInsta
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impact of this operation.
 //
-// - [Modify the data replication method of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
+// - [Modify the data replication mode of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96055.html)
 //
-// - [Modify the data replication method of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
+// - [Modify the data replication mode of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/151265.html)
 //
 // @param request - ModifyDBInstanceHAConfigRequest
 //
@@ -33567,25 +33591,25 @@ func (client *Client) ModifyDBInstanceHAConfig(request *ModifyDBInstanceHAConfig
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Set the maintenance window of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
+// - [Set the maintenance window for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
 //
-// - [Set the maintenance window of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
+// - [Set the maintenance window for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
 //
-// - [Set the maintenance window of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
+// - [Set the maintenance window for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
 //
-// - [Set the maintenance window of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
+// - [Set the maintenance window for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
 //
 // @param request - ModifyDBInstanceMaintainTimeRequest
 //
@@ -33659,25 +33683,25 @@ func (client *Client) ModifyDBInstanceMaintainTimeWithOptions(request *ModifyDBI
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Set the maintenance window of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
+// - [Set the maintenance window for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96052.html)
 //
-// - [Set the maintenance window of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
+// - [Set the maintenance window for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96799.html)
 //
-// - [Set the maintenance window of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
+// - [Set the maintenance window for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95657.html)
 //
-// - [Set the maintenance window of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
+// - [Set the maintenance window for an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97473.html)
 //
 // @param request - ModifyDBInstanceMaintainTimeRequest
 //
@@ -33699,13 +33723,13 @@ func (client *Client) ModifyDBInstanceMaintainTime(request *ModifyDBInstanceMain
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engine
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
 //
 // [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
 //
@@ -33767,13 +33791,13 @@ func (client *Client) ModifyDBInstanceMetricsWithOptions(request *ModifyDBInstan
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engine
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
 //
 // [Enhanced monitoring](https://help.aliyun.com/document_detail/299200.html).
 //
@@ -33807,13 +33831,13 @@ func (client *Client) ModifyDBInstanceMetrics(request *ModifyDBInstanceMetricsRe
 //
 // Second-level monitoring for ApsaraDB RDS for MySQL incurs additional fees. Make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/45020.html) of ApsaraDB RDS before you call this operation.
 //
-// ### Related documentation
+// ### Related feature documentation
 //
 //	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
-// - [Set the monitoring frequency for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96112.html)
+// - [Set the monitoring frequency for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96112.html)
 //
-// - [Set the monitoring frequency for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95710.html)
+// - [Set the monitoring frequency for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95710.html)
 //
 // @param request - ModifyDBInstanceMonitorRequest
 //
@@ -33895,13 +33919,13 @@ func (client *Client) ModifyDBInstanceMonitorWithOptions(request *ModifyDBInstan
 //
 // Second-level monitoring for ApsaraDB RDS for MySQL incurs additional fees. Make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/45020.html) of ApsaraDB RDS before you call this operation.
 //
-// ### Related documentation
+// ### Related feature documentation
 //
 //	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
-// - [Set the monitoring frequency for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96112.html)
+// - [Set the monitoring frequency for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96112.html)
 //
-// - [Set the monitoring frequency for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95710.html)
+// - [Set the monitoring frequency for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95710.html)
 //
 // @param request - ModifyDBInstanceMonitorRequest
 //
@@ -33919,21 +33943,21 @@ func (client *Client) ModifyDBInstanceMonitor(request *ModifyDBInstanceMonitorRe
 
 // Summary:
 //
-// Modifies the expiration time of a classic network endpoint in hybrid access mode.
+// Modifies the expiration time of the classic network endpoint in hybrid access mode.
 //
 // Description:
 //
 // ### Applicable engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
 // ### Related documentation
 //
-// - [Temporary hybrid access solution for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96110.html)
+// - [Temporary hybrid access solution for RDS MySQL](https://help.aliyun.com/document_detail/96110.html)
 //
-// - [Temporary hybrid access solution for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95708.html)
+// - [Temporary hybrid access solution for RDS SQL Server](https://help.aliyun.com/document_detail/95708.html)
 //
 // @param request - ModifyDBInstanceNetworkExpireTimeRequest
 //
@@ -34001,21 +34025,21 @@ func (client *Client) ModifyDBInstanceNetworkExpireTimeWithOptions(request *Modi
 
 // Summary:
 //
-// Modifies the expiration time of a classic network endpoint in hybrid access mode.
+// Modifies the expiration time of the classic network endpoint in hybrid access mode.
 //
 // Description:
 //
 // ### Applicable engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
 // ### Related documentation
 //
-// - [Temporary hybrid access solution for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96110.html)
+// - [Temporary hybrid access solution for RDS MySQL](https://help.aliyun.com/document_detail/96110.html)
 //
-// - [Temporary hybrid access solution for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95708.html)
+// - [Temporary hybrid access solution for RDS SQL Server](https://help.aliyun.com/document_detail/95708.html)
 //
 // @param request - ModifyDBInstanceNetworkExpireTimeRequest
 //
@@ -34033,7 +34057,7 @@ func (client *Client) ModifyDBInstanceNetworkExpireTime(request *ModifyDBInstanc
 
 // Summary:
 //
-// Switches the network type of an ApsaraDB RDS instance from the classic network to a VPC through an instance switchover.
+// Performs an instance switchover to change the network type of an ApsaraDB RDS instance from the classic network to a VPC.
 //
 // Description:
 //
@@ -34047,7 +34071,7 @@ func (client *Client) ModifyDBInstanceNetworkExpireTime(request *ModifyDBInstanc
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
 // - [Change the network type of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96109.html)
 //
@@ -34145,7 +34169,7 @@ func (client *Client) ModifyDBInstanceNetworkTypeWithOptions(request *ModifyDBIn
 
 // Summary:
 //
-// Switches the network type of an ApsaraDB RDS instance from the classic network to a VPC through an instance switchover.
+// Performs an instance switchover to change the network type of an ApsaraDB RDS instance from the classic network to a VPC.
 //
 // Description:
 //
@@ -34159,7 +34183,7 @@ func (client *Client) ModifyDBInstanceNetworkTypeWithOptions(request *ModifyDBIn
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
 // - [Change the network type of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96109.html)
 //
@@ -34183,31 +34207,31 @@ func (client *Client) ModifyDBInstanceNetworkType(request *ModifyDBInstanceNetwo
 
 // Summary:
 //
-// Changes the billing method of a pay-as-you-go instance to subscription.
+// Changes the billing method of a pay-as-you-go database instance to subscription.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Warning: This API operation involves billing changes. After the conversion, the instance is immediately billed on a subscription basis. Calculate the estimated costs in advance and read the related documentation before you call this operation.
+//	Warning: This API operation involves billing changes. After the conversion, the instance is billed on a subscription basis. Estimate the costs in advance and carefully read the related feature documentation before proceeding.
 //
-// - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
+// - [Change the billing method of an RDS MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
 //
-// - [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
+// - [Change the billing method of an RDS PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
 //
-// - [Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
+// - [Change the billing method of an RDS SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
 //
-// - [Change the billing method of an ApsaraDB RDS for MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
+// - [Change the billing method of an RDS MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
 //
 // @param request - ModifyDBInstancePayTypeRequest
 //
@@ -34267,31 +34291,31 @@ func (client *Client) ModifyDBInstancePayTypeWithOptions(request *ModifyDBInstan
 
 // Summary:
 //
-// Changes the billing method of a pay-as-you-go instance to subscription.
+// Changes the billing method of a pay-as-you-go database instance to subscription.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Warning: This API operation involves billing changes. After the conversion, the instance is immediately billed on a subscription basis. Calculate the estimated costs in advance and read the related documentation before you call this operation.
+//	Warning: This API operation involves billing changes. After the conversion, the instance is billed on a subscription basis. Estimate the costs in advance and carefully read the related feature documentation before proceeding.
 //
-// - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
+// - [Change the billing method of an RDS MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html)
 //
-// - [Change the billing method of an ApsaraDB RDS for PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
+// - [Change the billing method of an RDS PostgreSQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96743.html)
 //
-// - [Change the billing method of an ApsaraDB RDS for SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
+// - [Change the billing method of an RDS SQL Server instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/95631.html)
 //
-// - [Change the billing method of an ApsaraDB RDS for MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
+// - [Change the billing method of an RDS MariaDB instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/97120.html)
 //
 // @param request - ModifyDBInstancePayTypeRequest
 //
@@ -34313,7 +34337,7 @@ func (client *Client) ModifyDBInstancePayType(request *ModifyDBInstancePayTypeRe
 //
 // Description:
 //
-// To enable the native replication feature for an ApsaraDB RDS for MySQL instance, the following requirements must be met:
+// An ApsaraDB RDS for MySQL instance that has the native replication feature enabled must meet the following requirements:
 //
 // - DPI engine version: MySQL 5.7
 //
@@ -34387,7 +34411,7 @@ func (client *Client) ModifyDBInstanceReplicationSwitchWithOptions(request *Modi
 //
 // Description:
 //
-// To enable the native replication feature for an ApsaraDB RDS for MySQL instance, the following requirements must be met:
+// An ApsaraDB RDS for MySQL instance that has the native replication feature enabled must meet the following requirements:
 //
 // - DPI engine version: MySQL 5.7
 //
@@ -34419,7 +34443,7 @@ func (client *Client) ModifyDBInstanceReplicationSwitch(request *ModifyDBInstanc
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -34427,9 +34451,9 @@ func (client *Client) ModifyDBInstanceReplicationSwitch(request *ModifyDBInstanc
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+//	Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96120.html)
 //
@@ -34559,7 +34583,7 @@ func (client *Client) ModifyDBInstanceSSLWithOptions(request *ModifyDBInstanceSS
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -34567,9 +34591,9 @@ func (client *Client) ModifyDBInstanceSSLWithOptions(request *ModifyDBInstanceSS
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+//	Notice: Before calling this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Settings for Secure Sockets Layer (SSL) encryption in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96120.html)
 //
@@ -34603,7 +34627,7 @@ func (client *Client) ModifyDBInstanceSSL(request *ModifyDBInstanceSSLRequest) (
 //
 // ### Related documentation
 //
-// [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - ModifyDBInstanceSecurityGroupRuleRequest
 //
@@ -34693,7 +34717,7 @@ func (client *Client) ModifyDBInstanceSecurityGroupRuleWithOptions(request *Modi
 //
 // ### Related documentation
 //
-// [Configure security group rules for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// [Configure security group rules for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - ModifyDBInstanceSecurityGroupRuleRequest
 //
@@ -34715,7 +34739,7 @@ func (client *Client) ModifyDBInstanceSecurityGroupRule(request *ModifyDBInstanc
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -34727,9 +34751,9 @@ func (client *Client) ModifyDBInstanceSecurityGroupRule(request *ModifyDBInstanc
 //
 // ### Billing
 //
-// This API operation involves [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you proceed.
+// This API operation incurs [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you call this operation.
 //
-// ### Relevant feature documentation
+// ### Related documentation
 //
 // - [Change the specifications of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96061.html)
 //
@@ -34919,7 +34943,7 @@ func (client *Client) ModifyDBInstanceSpecWithOptions(tmpReq *ModifyDBInstanceSp
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -34931,9 +34955,9 @@ func (client *Client) ModifyDBInstanceSpecWithOptions(tmpReq *ModifyDBInstanceSp
 //
 // ### Billing
 //
-// This API operation involves [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you proceed.
+// This API operation incurs [specification change fees](https://help.aliyun.com/document_detail/57178.html). Read the relevant feature documentation before you call this operation.
 //
-// ### Relevant feature documentation
+// ### Related documentation
 //
 // - [Change the specifications of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96061.html)
 //
@@ -34959,11 +34983,11 @@ func (client *Client) ModifyDBInstanceSpec(request *ModifyDBInstanceSpecRequest)
 
 // Summary:
 //
-// Enables the transparent data encryption (TDE) feature for an ApsaraDB RDS instance and allows you to modify the encrypt status.
+// Enables Transparent Data Encryption (TDE) for an ApsaraDB RDS instance and modifies the encryption status.
 //
 // Description:
 //
-// ### Applicable DPI engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -34971,15 +34995,15 @@ func (client *Client) ModifyDBInstanceSpec(request *ModifyDBInstanceSpecRequest)
 //
 // - RDS SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts of the encrypt operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
 //
-// - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
+// - [Configure TDE for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
 //
-// - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
+// - [Configure TDE for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
 //
-// - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
+// - [Configure TDE for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
 //
 // @param request - ModifyDBInstanceTDERequest
 //
@@ -35071,11 +35095,11 @@ func (client *Client) ModifyDBInstanceTDEWithOptions(request *ModifyDBInstanceTD
 
 // Summary:
 //
-// Enables the transparent data encryption (TDE) feature for an ApsaraDB RDS instance and allows you to modify the encrypt status.
+// Enables Transparent Data Encryption (TDE) for an ApsaraDB RDS instance and modifies the encryption status.
 //
 // Description:
 //
-// ### Applicable DPI engines
+// ### Supported engines
 //
 // - RDS MySQL
 //
@@ -35083,15 +35107,15 @@ func (client *Client) ModifyDBInstanceTDEWithOptions(request *ModifyDBInstanceTD
 //
 // - RDS SQL Server
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts of the encrypt operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
 //
-// - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
+// - [Configure TDE for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96121.html)
 //
-// - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
+// - [Configure TDE for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/465652.html)
 //
-// - [Settings for transparent data encryption (TDE) for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
+// - [Configure TDE for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95716.html)
 //
 // @param request - ModifyDBInstanceTDERequest
 //
@@ -35119,7 +35143,7 @@ func (client *Client) ModifyDBInstanceTDE(request *ModifyDBInstanceTDERequest) (
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Vector storage for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2998661.html)
 //
@@ -35179,7 +35203,7 @@ func (client *Client) ModifyDBInstanceVectorSupportStatusWithOptions(request *Mo
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Vector storage for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2998661.html)
 //
@@ -35211,7 +35235,7 @@ func (client *Client) ModifyDBInstanceVectorSupportStatus(request *ModifyDBInsta
 //
 //	 [Modify node configurations](https://help.aliyun.com/document_detail/2627998.html)
 //
-//		Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.</warning>
+//		Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
 //
 // @param tmpReq - ModifyDBNodeRequest
 //
@@ -35321,7 +35345,7 @@ func (client *Client) ModifyDBNodeWithOptions(tmpReq *ModifyDBNodeRequest, runti
 //
 //	 [Modify node configurations](https://help.aliyun.com/document_detail/2627998.html)
 //
-//		Warning: This API operation incurs fees. Read the related documentation carefully before you call this operation.</warning>
+//		Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
 //
 // @param request - ModifyDBNodeRequest
 //
@@ -35343,21 +35367,21 @@ func (client *Client) ModifyDBNode(request *ModifyDBNodeRequest) (_result *Modif
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported DPI engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Promotion: Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you invoke this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
-// - [Enable the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
+// - [Enable database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
 //
-// - [Enable the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
+// - [Enable database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
 //
 // @param tmpReq - ModifyDBProxyRequest
 //
@@ -35471,21 +35495,21 @@ func (client *Client) ModifyDBProxyWithOptions(tmpReq *ModifyDBProxyRequest, run
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported DPI engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Promotion: Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated proxy service with one proxy node in each unit. For details, see [Free dedicated proxy service with one proxy node for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you invoke this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
-// - [Enable the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
+// - [Enable database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197456.html)
 //
-// - [Enable the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
+// - [Enable database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418272.html)
 //
 // @param request - ModifyDBProxyRequest
 //
@@ -35507,19 +35531,19 @@ func (client *Client) ModifyDBProxy(request *ModifyDBProxyRequest) (_result *Mod
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
 //
-// - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
+// - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
 //
-// - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
+// - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
 //
 // @param request - ModifyDBProxyEndpointRequest
 //
@@ -35655,19 +35679,19 @@ func (client *Client) ModifyDBProxyEndpointWithOptions(request *ModifyDBProxyEnd
 //
 // Description:
 //
-// ### Supported DPI engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
 //
-// - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
+// - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/2621331.html)
 //
-// - [Configure the access policy for a database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
+// - [Configure the access policy for the database proxy endpoint of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418273.html)
 //
 // @param request - ModifyDBProxyEndpointRequest
 //
@@ -35691,17 +35715,17 @@ func (client *Client) ModifyDBProxyEndpoint(request *ModifyDBProxyEndpointReques
 //
 // ### Supported database engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
 //
-// - [Configure the database proxy endpoint for RDS MySQL](https://help.aliyun.com/document_detail/184921.html)
+// - [Configure the database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
 //
-// - [Configure the database proxy endpoint for RDS PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
+// - [Configure the database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
 //
 // @param request - ModifyDBProxyEndpointAddressRequest
 //
@@ -35787,17 +35811,17 @@ func (client *Client) ModifyDBProxyEndpointAddressWithOptions(request *ModifyDBP
 //
 // ### Supported database engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.</notice>
 //
-// - [Configure the database proxy endpoint for RDS MySQL](https://help.aliyun.com/document_detail/184921.html)
+// - [Configure the database proxy endpoint for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/184921.html)
 //
-// - [Configure the database proxy endpoint for RDS PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
+// - [Configure the database proxy endpoint for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418274.html)
 //
 // @param request - ModifyDBProxyEndpointAddressRequest
 //
@@ -35821,11 +35845,11 @@ func (client *Client) ModifyDBProxyEndpointAddress(request *ModifyDBProxyEndpoin
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy instance across units. For more information, see [Promotion: Free dedicated dedicated proxy with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy instance across regions. For more information, see [Free dedicated dedicated proxy service with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
 //
 // @param tmpReq - ModifyDBProxyInstanceRequest
 //
@@ -35937,11 +35961,11 @@ func (client *Client) ModifyDBProxyInstanceWithOptions(tmpReq *ModifyDBProxyInst
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy with one proxy instance across units. For more information, see [Promotion: Free dedicated dedicated proxy with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
+// > Starting from October 17, 2023, ApsaraDB RDS for MySQL Cluster Edition gradually provides a free dedicated dedicated proxy service with one proxy instance across regions. For more information, see [Free dedicated dedicated proxy service with one proxy instance for ApsaraDB RDS for MySQL Cluster Edition](https://help.aliyun.com/document_detail/2555466.html).
 //
 // @param request - ModifyDBProxyInstanceRequest
 //
@@ -35959,19 +35983,19 @@ func (client *Client) ModifyDBProxyInstance(request *ModifyDBProxyInstanceReques
 
 // Summary:
 //
-// Configures the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
+// Sets the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of this operation.
 //
-// [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
+// [Set the distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
 //
 // @param request - ModifyDTCSecurityIpHostsForSQLServerRequest
 //
@@ -36047,19 +36071,19 @@ func (client *Client) ModifyDTCSecurityIpHostsForSQLServerWithOptions(request *M
 
 // Summary:
 //
-// Configures the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
+// Sets the distributed transaction whitelist for an ApsaraDB RDS for SQL Server instance.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
-// # RDS SQL Server
+// # ApsaraDB RDS for SQL Server
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of this operation.
 //
-// [Configure a distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
+// [Set the distributed transaction whitelist](https://help.aliyun.com/document_detail/124321.html)
 //
 // @param request - ModifyDTCSecurityIpHostsForSQLServerRequest
 //
@@ -36077,7 +36101,7 @@ func (client *Client) ModifyDTCSecurityIpHostsForSQLServer(request *ModifyDTCSec
 
 // Summary:
 //
-// Configures the automatic storage expansion feature for an ApsaraDB RDS instance.
+// Configures automatic storage expansion for an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -36099,7 +36123,7 @@ func (client *Client) ModifyDTCSecurityIpHostsForSQLServer(request *ModifyDTCSec
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // <props="china">
 //
@@ -36185,7 +36209,7 @@ func (client *Client) ModifyDasInstanceConfigWithOptions(request *ModifyDasInsta
 
 // Summary:
 //
-// Configures the automatic storage expansion feature for an ApsaraDB RDS instance.
+// Configures automatic storage expansion for an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -36207,7 +36231,7 @@ func (client *Client) ModifyDasInstanceConfigWithOptions(request *ModifyDasInsta
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // <props="china">
 //
@@ -36249,9 +36273,9 @@ func (client *Client) ModifyDasInstanceConfig(request *ModifyDasInstanceConfigRe
 //
 // ### Related feature documentation
 //
-// The features supported by this operation include [Modifying the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archiving cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this API operation, you must enable the data archiving feature in the console.
+// This operation supports the following features: [Modify the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archive cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this operation, you must enable the data archiving feature in the console.
 //
-//	Notice: Before you call this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of the operation.
 //
 // @param request - ModifyDatabaseConfigRequest
 //
@@ -36333,9 +36357,9 @@ func (client *Client) ModifyDatabaseConfigWithOptions(request *ModifyDatabaseCon
 //
 // ### Related feature documentation
 //
-// The features supported by this operation include [Modifying the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archiving cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this API operation, you must enable the data archiving feature in the console.
+// This operation supports the following features: [Modify the attributes of an SQL Server database](https://help.aliyun.com/document_detail/2401398.html) and [Archive cloud disk data to OSS](https://help.aliyun.com/document_detail/2767189.html). Before you use the data archiving to OSS feature by calling this operation, you must enable the data archiving feature in the console.
 //
-//	Notice: Before you call this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of the operation.
 //
 // @param request - ModifyDatabaseConfigRequest
 //
@@ -36357,15 +36381,15 @@ func (client *Client) ModifyDatabaseConfig(request *ModifyDatabaseConfigRequest)
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engine
 //
 // # ApsaraDB RDS for MySQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
 //
-// [Configure Secure Sockets Layer (SSL) encryption for the database proxy of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
+// [Configure database proxy SSL encryption for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
 //
 // @param request - ModifyDbProxyInstanceSslRequest
 //
@@ -36437,15 +36461,15 @@ func (client *Client) ModifyDbProxyInstanceSslWithOptions(request *ModifyDbProxy
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engine
 //
 // # ApsaraDB RDS for MySQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.</notice>
 //
-// [Configure Secure Sockets Layer (SSL) encryption for the database proxy of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
+// [Configure database proxy SSL encryption for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/188164.html)
 //
 // @param request - ModifyDbProxyInstanceSslRequest
 //
@@ -36541,7 +36565,7 @@ func (client *Client) ModifyEventInfo(request *ModifyEventInfoRequest) (_result 
 
 // Summary:
 //
-// Modifies the availability check method of an ApsaraDB RDS instance.
+// Modifies the availability detection method of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -36555,11 +36579,11 @@ func (client *Client) ModifyEventInfo(request *ModifyEventInfoRequest) (_result 
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
-// [What is the availability check method?](https://help.aliyun.com/document_detail/207467.html).
+// [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html).
 //
 // @param request - ModifyHADiagnoseConfigRequest
 //
@@ -36623,7 +36647,7 @@ func (client *Client) ModifyHADiagnoseConfigWithOptions(request *ModifyHADiagnos
 
 // Summary:
 //
-// Modifies the availability check method of an ApsaraDB RDS instance.
+// Modifies the availability detection method of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -36637,11 +36661,11 @@ func (client *Client) ModifyHADiagnoseConfigWithOptions(request *ModifyHADiagnos
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
-// [What is the availability check method?](https://help.aliyun.com/document_detail/207467.html).
+// [What is the availability detection method](https://help.aliyun.com/document_detail/207467.html).
 //
 // @param request - ModifyHADiagnoseConfigRequest
 //
@@ -36659,11 +36683,11 @@ func (client *Client) ModifyHADiagnoseConfig(request *ModifyHADiagnoseConfigRequ
 
 // Summary:
 //
-// Enables or shuts down the automatic switchover feature for the primary and secondary instances of an ApsaraDB RDS instance.
+// Enables or disables the automatic primary/secondary switchover feature for an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -36675,7 +36699,7 @@ func (client *Client) ModifyHADiagnoseConfig(request *ModifyHADiagnoseConfigRequ
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Automatic primary/secondary switchover for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96054.html)
 //
@@ -36751,11 +36775,11 @@ func (client *Client) ModifyHASwitchConfigWithOptions(request *ModifyHASwitchCon
 
 // Summary:
 //
-// Enables or shuts down the automatic switchover feature for the primary and secondary instances of an ApsaraDB RDS instance.
+// Enables or disables the automatic primary/secondary switchover feature for an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -36767,7 +36791,7 @@ func (client *Client) ModifyHASwitchConfigWithOptions(request *ModifyHASwitchCon
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the following documentation to fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Automatic primary/secondary switchover for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96054.html)
 //
@@ -36883,7 +36907,7 @@ func (client *Client) ModifyImportTask(request *ModifyImportTaskRequest) (_resul
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -36893,9 +36917,9 @@ func (client *Client) ModifyImportTask(request *ModifyImportTaskRequest) (_resul
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Warning: This API operation involves fees. Read the related feature documentation carefully before you perform this operation.
+//	Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
 //
 // - [Auto-renewal for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96049.html)
 //
@@ -36983,7 +37007,7 @@ func (client *Client) ModifyInstanceAutoRenewalAttributeWithOptions(request *Mod
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -36993,9 +37017,9 @@ func (client *Client) ModifyInstanceAutoRenewalAttributeWithOptions(request *Mod
 //
 // - ApsaraDB RDS for MariaDB
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Warning: This API operation involves fees. Read the related feature documentation carefully before you perform this operation.
+//	Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
 //
 // - [Auto-renewal for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96049.html)
 //
@@ -37035,7 +37059,7 @@ func (client *Client) ModifyInstanceAutoRenewalAttribute(request *ModifyInstance
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -37139,7 +37163,7 @@ func (client *Client) ModifyInstanceCrossBackupPolicyWithOptions(request *Modify
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -37287,7 +37311,21 @@ func (client *Client) ModifyMaskingRules(request *ModifyMaskingRulesRequest) (_r
 
 // Summary:
 //
-// 修改PostgreSQL数据库的HBA配置文件
+// Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
+//
+// Description:
+//
+// ### Applicable engines
+//
+// # ApsaraDB RDS for PostgreSQL
+//
+// ### Related feature documentation
+//
+//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
+//
+// - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
+//
+// - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
 //
 // @param request - ModifyPGHbaConfigRequest
 //
@@ -37359,7 +37397,21 @@ func (client *Client) ModifyPGHbaConfigWithOptions(request *ModifyPGHbaConfigReq
 
 // Summary:
 //
-// 修改PostgreSQL数据库的HBA配置文件
+// Modifies the pg_hba.conf file configuration of an ApsaraDB RDS for PostgreSQL instance.
+//
+// Description:
+//
+// ### Applicable engines
+//
+// # ApsaraDB RDS for PostgreSQL
+//
+// ### Related feature documentation
+//
+//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
+//
+// - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
+//
+// - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
 //
 // @param request - ModifyPGHbaConfigRequest
 //
@@ -37383,25 +37435,25 @@ func (client *Client) ModifyPGHbaConfig(request *ModifyPGHbaConfigRequest) (_res
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</notice>
 //
-// - [Configure the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+// - [Configure the parameters of an RDS MySQL instance](https://help.aliyun.com/document_detail/96063.html)
 //
-// - [Configure the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+// - [Configure the parameters of an RDS PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
 //
-// - [Configure the parameters of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
+// - [Configure the parameters of an RDS SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
 //
-// - [Configure the parameters of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
+// - [Configure the parameters of an RDS MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
 //
 // @param request - ModifyParameterRequest
 //
@@ -37491,25 +37543,25 @@ func (client *Client) ModifyParameterWithOptions(request *ModifyParameterRequest
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.</notice>
 //
-// - [Configure the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
+// - [Configure the parameters of an RDS MySQL instance](https://help.aliyun.com/document_detail/96063.html)
 //
-// - [Configure the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
+// - [Configure the parameters of an RDS PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html)
 //
-// - [Configure the parameters of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
+// - [Configure the parameters of an RDS SQL Server instance](https://help.aliyun.com/document_detail/95667.html)
 //
-// - [Configure the parameters of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
+// - [Configure the parameters of an RDS MariaDB instance](https://help.aliyun.com/document_detail/97130.html)
 //
 // @param request - ModifyParameterRequest
 //
@@ -37539,7 +37591,7 @@ func (client *Client) ModifyParameter(request *ModifyParameterRequest) (_result 
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
@@ -37635,7 +37687,7 @@ func (client *Client) ModifyParameterGroupWithOptions(request *ModifyParameterGr
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Use parameter templates in ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/130565.html)
 //
@@ -37657,7 +37709,7 @@ func (client *Client) ModifyParameterGroup(request *ModifyParameterGroupRequest)
 
 // Summary:
 //
-// Modifies the effective time of a scheduled parameter modification task.
+// Modifies the effective period of a scheduled parameter modification node.
 //
 // Description:
 //
@@ -37667,9 +37719,9 @@ func (client *Client) ModifyParameterGroup(request *ModifyParameterGroupRequest)
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
 //
@@ -37725,7 +37777,7 @@ func (client *Client) ModifyParameterTimedScheduleTaskWithOptions(request *Modif
 
 // Summary:
 //
-// Modifies the effective time of a scheduled parameter modification task.
+// Modifies the effective period of a scheduled parameter modification node.
 //
 // Description:
 //
@@ -37735,9 +37787,9 @@ func (client *Client) ModifyParameterTimedScheduleTaskWithOptions(request *Modif
 //
 // - ApsaraDB RDS for PostgreSQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html)
 //
@@ -37837,7 +37889,7 @@ func (client *Client) ModifyRCDeploymentSetAttribute(request *ModifyRCDeployment
 //
 // Description:
 //
-// You can specify the DiskId parameter to modify the attributes of a block storage device, such as the name, description, and release behavior with the instance.
+// You can modify the attributes of a block storage device, such as its name, description, and release behavior with the instance, by specifying the DiskId parameter.
 //
 // @param request - ModifyRCDiskAttributeRequest
 //
@@ -37905,7 +37957,7 @@ func (client *Client) ModifyRCDiskAttributeWithOptions(request *ModifyRCDiskAttr
 //
 // Description:
 //
-// You can specify the DiskId parameter to modify the attributes of a block storage device, such as the name, description, and release behavior with the instance.
+// You can modify the attributes of a block storage device, such as its name, description, and release behavior with the instance, by specifying the DiskId parameter.
 //
 // @param request - ModifyRCDiskAttributeRequest
 //
@@ -38025,7 +38077,7 @@ func (client *Client) ModifyRCDiskChargeType(request *ModifyRCDiskChargeTypeRequ
 
 // Summary:
 //
-// Modifies the cloud disk category or performance level (PL) of an ApsaraDB RDS Custom instance.
+// Modifies the cloud disk category or performance level (PL) of an RDS Custom instance.
 //
 // Description:
 //
@@ -38033,13 +38085,13 @@ func (client *Client) ModifyRCDiskChargeType(request *ModifyRCDiskChargeTypeRequ
 //
 // When you invoke this operation, take note of the following items:
 //
-// - ESSD cloud disks support upgrading and downgrading performance levels, but do not support downgrading to PL0.
+// - You can upgrade or downgrade the performance level (PL) of an ESSD, but you cannot downgrade it to PL0.
 //
-// - The ESSD cloud disk must be in the In_Use or Available state.
+// - The ESSD must be in the In_Use or Available state.
 //
-// - If the ESSD cloud disk is mounted to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have an overdue payment.
+// - If the ESSD is attached to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have overdue payments.
 //
-// - The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again.
+// - The performance level (PL) of an ESSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again.
 //
 // @param request - ModifyRCDiskSpecRequest
 //
@@ -38103,7 +38155,7 @@ func (client *Client) ModifyRCDiskSpecWithOptions(request *ModifyRCDiskSpecReque
 
 // Summary:
 //
-// Modifies the cloud disk category or performance level (PL) of an ApsaraDB RDS Custom instance.
+// Modifies the cloud disk category or performance level (PL) of an RDS Custom instance.
 //
 // Description:
 //
@@ -38111,13 +38163,13 @@ func (client *Client) ModifyRCDiskSpecWithOptions(request *ModifyRCDiskSpecReque
 //
 // When you invoke this operation, take note of the following items:
 //
-// - ESSD cloud disks support upgrading and downgrading performance levels, but do not support downgrading to PL0.
+// - You can upgrade or downgrade the performance level (PL) of an ESSD, but you cannot downgrade it to PL0.
 //
-// - The ESSD cloud disk must be in the In_Use or Available state.
+// - The ESSD must be in the In_Use or Available state.
 //
-// - If the ESSD cloud disk is mounted to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have an overdue payment.
+// - If the ESSD is attached to an instance, the instance must be in the Running or Stopped state. The instance cannot be expired or have overdue payments.
 //
-// - The performance level of an ESSD cloud disk is limited by its capacity. If you cannot upgrade the performance level, expand the capacity and try again.
+// - The performance level (PL) of an ESSD is limited by its capacity. If you cannot upgrade the performance level (PL), expand the capacity and try again.
 //
 // @param request - ModifyRCDiskSpecRequest
 //
@@ -38217,17 +38269,17 @@ func (client *Client) ModifyRCElasticScaling(request *ModifyRCElasticScalingRequ
 
 // Summary:
 //
-// Upgrades or downgrades the instance type of an RDS Custom instance.
+// Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+// Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
 //
 // When you call this operation, take note of the following items:
 //
-// - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
+// - You cannot change the instance type of an expired instance. You can try again after you renew the instance.
 //
-// - Only **standard cloud disk instances*	- support instance type changes.
+// - Only **Standard Edition cloud disk instances*	- support instance type changes.
 //
 // - When you upgrade or downgrade the instance type, take note of the following items:
 //
@@ -38319,17 +38371,17 @@ func (client *Client) ModifyRCInstanceWithOptions(request *ModifyRCInstanceReque
 
 // Summary:
 //
-// Upgrades or downgrades the instance type of an RDS Custom instance.
+// Upgrades or downgrades the instance type of an ApsaraDB RDS Custom instance.
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of RDS Custom instances.
+// Before you call this operation, make sure that you fully understand the billing methods, pricing, and refund rules for downgrades of ApsaraDB RDS Custom instances.
 //
 // When you call this operation, take note of the following items:
 //
-// - You cannot modify the instance type of an expired instance. You can try again after you renew the instance.
+// - You cannot change the instance type of an expired instance. You can try again after you renew the instance.
 //
-// - Only **standard cloud disk instances*	- support instance type changes.
+// - Only **Standard Edition cloud disk instances*	- support instance type changes.
 //
 // - When you upgrade or downgrade the instance type, take note of the following items:
 //
@@ -38467,19 +38519,19 @@ func (client *Client) ModifyRCInstanceAttribute(request *ModifyRCInstanceAttribu
 
 // Summary:
 //
-// Modifies the billing method of an RDS Custom instance or a cloud disk. You can use this operation to convert a pay-as-you-go instance to a subscription instance and vice versa.
+// Modifies the billing method of an ApsaraDB RDS Custom instance or a cloud disk. You can use this operation to switch between pay-as-you-go instances and subscription instances.
 //
 // Description:
 //
 // ### Precautions
 //
-// - Before you call this operation, make sure that you fully understand the billing methods and pricing of RDS Custom, including subscription and pay-as-you-go.
+// - Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraDB RDS Custom, including subscription and pay-as-you-go.
 //
-// - Make sure that the target instance is in the **Running*	- or **Stopped*	- state and your account has no overdue payments.
+// - Make sure that the target instance is in the **Running*	- or **Stopped*	- state, and your account has no overdue payments.
 //
-// - Make sure that the cloud disk is in the **In_use*	- state and its billing method has not been modified in the last 15 minutes.
+// - Make sure that the cloud disk is in the **In_use*	- state, and its billing method has not been modified in the last 15 minutes.
 //
-// - After you change the billing method, fees are automatically deducted by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
+// - After you change the billing method, automatic deduction is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated, and you can only void the order.
 //
 // ### Before you begin
 //
@@ -38587,19 +38639,19 @@ func (client *Client) ModifyRCInstanceChargeTypeWithOptions(request *ModifyRCIns
 
 // Summary:
 //
-// Modifies the billing method of an RDS Custom instance or a cloud disk. You can use this operation to convert a pay-as-you-go instance to a subscription instance and vice versa.
+// Modifies the billing method of an ApsaraDB RDS Custom instance or a cloud disk. You can use this operation to switch between pay-as-you-go instances and subscription instances.
 //
 // Description:
 //
 // ### Precautions
 //
-// - Before you call this operation, make sure that you fully understand the billing methods and pricing of RDS Custom, including subscription and pay-as-you-go.
+// - Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraDB RDS Custom, including subscription and pay-as-you-go.
 //
-// - Make sure that the target instance is in the **Running*	- or **Stopped*	- state and your account has no overdue payments.
+// - Make sure that the target instance is in the **Running*	- or **Stopped*	- state, and your account has no overdue payments.
 //
-// - Make sure that the cloud disk is in the **In_use*	- state and its billing method has not been modified in the last 15 minutes.
+// - Make sure that the cloud disk is in the **In_use*	- state, and its billing method has not been modified in the last 15 minutes.
 //
-// - After you change the billing method, fees are automatically deducted by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
+// - After you change the billing method, automatic deduction is enabled by default. Make sure that your account balance is sufficient. Otherwise, an abnormal order is generated, and you can only void the order.
 //
 // ### Before you begin
 //
@@ -38625,7 +38677,7 @@ func (client *Client) ModifyRCInstanceChargeType(request *ModifyRCInstanceCharge
 
 // Summary:
 //
-// Modifies the name of an RDS Custom instance.
+// Modifies the name of an ApsaraDB RDS Custom instance.
 //
 // @param request - ModifyRCInstanceDescriptionRequest
 //
@@ -38677,7 +38729,7 @@ func (client *Client) ModifyRCInstanceDescriptionWithOptions(request *ModifyRCIn
 
 // Summary:
 //
-// Modifies the name of an RDS Custom instance.
+// Modifies the name of an ApsaraDB RDS Custom instance.
 //
 // @param request - ModifyRCInstanceDescriptionRequest
 //
@@ -39091,7 +39143,7 @@ func (client *Client) ModifyRCVCluster(request *ModifyRCVClusterRequest) (_resul
 
 // Summary:
 //
-// Modifies the latency threshold of a read/write splitting link and the read weights of instances.
+// Modifies the latency threshold and read weights for a read/write splitting link.
 //
 // Description:
 //
@@ -39103,9 +39155,9 @@ func (client *Client) ModifyRCVCluster(request *ModifyRCVClusterRequest) (_resul
 //
 // ### Before you begin
 //
-// When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
+// When you invoke this operation, the instance must be active and meet the following requirements. Otherwise, the operation will fail:
 //
-//   - The MySQL instance uses a shared database proxy.
+//   - The MySQL instance uses the shared database proxy.
 //
 //   - Read/write splitting is enabled for the MySQL instance.
 //
@@ -39195,7 +39247,7 @@ func (client *Client) ModifyReadWriteSplittingConnectionWithOptions(request *Mod
 
 // Summary:
 //
-// Modifies the latency threshold of a read/write splitting link and the read weights of instances.
+// Modifies the latency threshold and read weights for a read/write splitting link.
 //
 // Description:
 //
@@ -39207,9 +39259,9 @@ func (client *Client) ModifyReadWriteSplittingConnectionWithOptions(request *Mod
 //
 // ### Before you begin
 //
-// When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
+// When you invoke this operation, the instance must be active and meet the following requirements. Otherwise, the operation will fail:
 //
-//   - The MySQL instance uses a shared database proxy.
+//   - The MySQL instance uses the shared database proxy.
 //
 //   - Read/write splitting is enabled for the MySQL instance.
 //
@@ -39241,15 +39293,15 @@ func (client *Client) ModifyReadWriteSplittingConnection(request *ModifyReadWrit
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for MySQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// [Delayed replication of ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
+// [Delayed replication for ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
 //
 // @param request - ModifyReadonlyInstanceDelayReplicationTimeRequest
 //
@@ -39317,15 +39369,15 @@ func (client *Client) ModifyReadonlyInstanceDelayReplicationTimeWithOptions(requ
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for MySQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
 //
-// [Delayed replication of ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
+// [Delayed replication for ApsaraDB RDS for MySQL read-only instances](https://help.aliyun.com/document_detail/96056.html)
 //
 // @param request - ModifyReadonlyInstanceDelayReplicationTimeRequest
 //
@@ -39359,9 +39411,9 @@ func (client *Client) ModifyReadonlyInstanceDelayReplicationTime(request *Modify
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
-// [Move resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
+// [Transfer resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
 //
 // @param request - ModifyResourceGroupRequest
 //
@@ -39449,9 +39501,9 @@ func (client *Client) ModifyResourceGroupWithOptions(request *ModifyResourceGrou
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
-// [Move resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
+// [Transfer resources across resource groups](https://help.aliyun.com/document_detail/94487.html)
 //
 // @param request - ModifyResourceGroupRequest
 //
@@ -39469,7 +39521,7 @@ func (client *Client) ModifyResourceGroup(request *ModifyResourceGroupRequest) (
 
 // Summary:
 //
-// Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated. You can still call this operation, but it is no longer maintained.
+// Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
 //
 // Description:
 //
@@ -39541,7 +39593,7 @@ func (client *Client) ModifySQLCollectorPolicyWithOptions(request *ModifySQLColl
 
 // Summary:
 //
-// Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated. You can still call this operation, but it is no longer maintained.
+// Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
 //
 // Description:
 //
@@ -39563,11 +39615,11 @@ func (client *Client) ModifySQLCollectorPolicy(request *ModifySQLCollectorPolicy
 
 // Summary:
 //
-// Modifies the log retention period of SQL Explorer for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be invoked normally.
+// Modifies the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer under maintenance, but you can invoke it under normal conditions.
 //
 // Description:
 //
-// This operation is deprecated and no longer maintained by Alibaba Cloud, but remains available for use. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
+// This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
 //
 // @param request - ModifySQLCollectorRetentionRequest
 //
@@ -39639,11 +39691,11 @@ func (client *Client) ModifySQLCollectorRetentionWithOptions(request *ModifySQLC
 
 // Summary:
 //
-// Modifies the log retention period of SQL Explorer for an ApsaraDB RDS instance. This operation is deprecated and no longer maintained, but can still be invoked normally.
+// Modifies the SQL Explorer log retention period for an ApsaraDB RDS instance. This operation is deprecated and no longer under maintenance, but you can invoke it under normal conditions.
 //
 // Description:
 //
-// This operation is deprecated and no longer maintained by Alibaba Cloud, but remains available for use. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
+// This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the [ModifySqlLogConfig](https://help.aliyun.com/document_detail/2778835.html) operation instead.
 //
 // @param request - ModifySQLCollectorRetentionRequest
 //
@@ -39673,15 +39725,15 @@ func (client *Client) ModifySQLCollectorRetention(request *ModifySQLCollectorRet
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
 //
-// - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
+// - [Configure security groups for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
+// - [Configure security groups for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// - [Configure security groups for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - ModifySecurityGroupConfigurationRequest
 //
@@ -39753,15 +39805,15 @@ func (client *Client) ModifySecurityGroupConfigurationWithOptions(request *Modif
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you use this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of using this operation.
 //
-// - [Configure a security group for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
+// - [Configure security groups for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/201042.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
+// - [Configure security groups for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/206310.html)
 //
-// - [Configure a security group for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
+// - [Configure security groups for an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/2392322.html)
 //
 // @param request - ModifySecurityGroupConfigurationRequest
 //
@@ -39779,7 +39831,7 @@ func (client *Client) ModifySecurityGroupConfiguration(request *ModifySecurityGr
 
 // Summary:
 //
-// Modifies the IP whitelist configuration of a specified ApsaraDB RDS instance. This operation supports overwrite, append, and delete modes.
+// Modifies the IP whitelist configurations of a specified ApsaraDB RDS instance. This operation supports the overwrite, append, and delete modes.
 //
 // Description:
 //
@@ -39795,7 +39847,7 @@ func (client *Client) ModifySecurityGroupConfiguration(request *ModifySecurityGr
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Configure an IP whitelist for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96118.html)
 //
@@ -39887,7 +39939,7 @@ func (client *Client) ModifySecurityIpsWithOptions(request *ModifySecurityIpsReq
 
 // Summary:
 //
-// Modifies the IP whitelist configuration of a specified ApsaraDB RDS instance. This operation supports overwrite, append, and delete modes.
+// Modifies the IP whitelist configurations of a specified ApsaraDB RDS instance. This operation supports the overwrite, append, and delete modes.
 //
 // Description:
 //
@@ -39903,7 +39955,7 @@ func (client *Client) ModifySecurityIpsWithOptions(request *ModifySecurityIpsReq
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of this operation.
 //
 // - [Configure an IP whitelist for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96118.html)
 //
@@ -40019,7 +40071,7 @@ func (client *Client) ModifyTaskInfo(request *ModifyTaskInfoRequest) (_result *M
 
 // Summary:
 //
-// Edits a whitelist template, including creating, modifying, and deleting whitelist templates.
+// Edits a whitelist template, which includes creating, modifying, and deleting whitelist templates.
 //
 // Description:
 //
@@ -40097,7 +40149,7 @@ func (client *Client) ModifyWhitelistTemplateWithOptions(request *ModifyWhitelis
 
 // Summary:
 //
-// Edits a whitelist template, including creating, modifying, and deleting whitelist templates.
+// Edits a whitelist template, which includes creating, modifying, and deleting whitelist templates.
 //
 // Description:
 //
@@ -40125,7 +40177,7 @@ func (client *Client) ModifyWhitelistTemplate(request *ModifyWhitelistTemplateRe
 
 // Summary:
 //
-// Performs a pre-check for creating an order to delete a node.
+// Performs a pre-check before creating an order to delete a node.
 //
 // @param tmpReq - PreCheckCreateOrderForDeleteDBNodesRequest
 //
@@ -40231,7 +40283,7 @@ func (client *Client) PreCheckCreateOrderForDeleteDBNodesWithOptions(tmpReq *Pre
 
 // Summary:
 //
-// Performs a pre-check for creating an order to delete a node.
+// Performs a pre-check before creating an order to delete a node.
 //
 // @param request - PreCheckCreateOrderForDeleteDBNodesRequest
 //
@@ -40249,17 +40301,17 @@ func (client *Client) PreCheckCreateOrderForDeleteDBNodes(request *PreCheckCreat
 
 // Summary:
 //
-// Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance. For conditions that are not met, it returns the failure reasons and provides solutions or recommended target values.
+// Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance, and returns the causes of failure along with solutions or recommended target values for unmet conditions.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
 // ### Related feature documentation
 //
-// [DuckDB-based analytical instance](https://help.aliyun.com/document_detail/2977241.html)
+// [DuckDB-based analytical instances](https://help.aliyun.com/document_detail/2977241.html)
 //
 // @param request - PrecheckDuckDBDependencyRequest
 //
@@ -40319,17 +40371,17 @@ func (client *Client) PrecheckDuckDBDependencyWithOptions(request *PrecheckDuckD
 
 // Summary:
 //
-// Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance. For conditions that are not met, it returns the failure reasons and provides solutions or recommended target values.
+// Checks whether an ApsaraDB RDS for PostgreSQL primary instance meets the prerequisites for creating a DuckDB-based analytical instance, and returns the causes of failure along with solutions or recommended target values for unmet conditions.
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
 // ### Related feature documentation
 //
-// [DuckDB-based analytical instance](https://help.aliyun.com/document_detail/2977241.html)
+// [DuckDB-based analytical instances](https://help.aliyun.com/document_detail/2977241.html)
 //
 // @param request - PrecheckDuckDBDependencyRequest
 //
@@ -40347,11 +40399,11 @@ func (client *Client) PrecheckDuckDBDependency(request *PrecheckDuckDBDependency
 
 // Summary:
 //
-// Clears the binary logs of an ApsaraDB RDS instance.
+// Clears the local logs of an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -40359,17 +40411,17 @@ func (client *Client) PrecheckDuckDBDependency(request *PrecheckDuckDBDependency
 //
 // ### Description
 //
-// ApsaraDB RDS instances have an automatic log backup upload mechanism. However, when the instance storage is insufficient, you can use this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate binary log backups.
+// ApsaraDB RDS instances automatically upload log backups. However, if the instance runs low on storage space, you can call this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate local log backups.
 //
-// Calling this operation uploads binary log backups to OSS (for SQL Server, the transaction log is shrunk before the upload), and then clears the binary log backups to release storage space.
+// This operation uploads local log backups to OSS. For ApsaraDB RDS for SQL Server, the transaction log is shrunk before the upload. After the upload, local log backups are cleared to release storage space.
 //
 // ### Precautions
 //
-// - Uploading log backups does not affect data restoration.
+// - Uploading log backups does not affect the data restoration feature.
 //
-// - The released space is storage space, not backup storage space. Therefore, the backup storage usage is not reduced.
+// - This operation releases storage space, not backup space. Therefore, it does not reduce backup space usage.
 //
-// - The OSS to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase OSS, and you cannot access this OSS.
+// - The OSS bucket to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase it, and you cannot access this OSS bucket.
 //
 // @param request - PurgeDBInstanceLogRequest
 //
@@ -40433,11 +40485,11 @@ func (client *Client) PurgeDBInstanceLogWithOptions(request *PurgeDBInstanceLogR
 
 // Summary:
 //
-// Clears the binary logs of an ApsaraDB RDS instance.
+// Clears the local logs of an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -40445,17 +40497,17 @@ func (client *Client) PurgeDBInstanceLogWithOptions(request *PurgeDBInstanceLogR
 //
 // ### Description
 //
-// ApsaraDB RDS instances have an automatic log backup upload mechanism. However, when the instance storage is insufficient, you can use this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate binary log backups.
+// ApsaraDB RDS instances automatically upload log backups. However, if the instance runs low on storage space, you can call this operation to manually upload log backups and release storage space in advance. After the upload, the system automatically clears duplicate local log backups.
 //
-// Calling this operation uploads binary log backups to OSS (for SQL Server, the transaction log is shrunk before the upload), and then clears the binary log backups to release storage space.
+// This operation uploads local log backups to OSS. For ApsaraDB RDS for SQL Server, the transaction log is shrunk before the upload. After the upload, local log backups are cleared to release storage space.
 //
 // ### Precautions
 //
-// - Uploading log backups does not affect data restoration.
+// - Uploading log backups does not affect the data restoration feature.
 //
-// - The released space is storage space, not backup storage space. Therefore, the backup storage usage is not reduced.
+// - This operation releases storage space, not backup space. Therefore, it does not reduce backup space usage.
 //
-// - The OSS to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase OSS, and you cannot access this OSS.
+// - The OSS bucket to which log backups are uploaded is provided by ApsaraDB RDS. You do not need to purchase it, and you cannot access this OSS bucket.
 //
 // @param request - PurgeDBInstanceLogRequest
 //
@@ -40473,7 +40525,7 @@ func (client *Client) PurgeDBInstanceLog(request *PurgeDBInstanceLogRequest) (_r
 
 // Summary:
 //
-// Queries ApsaraDB RDS notifications.
+// Queries notifications for ApsaraDB RDS.
 //
 // Description:
 //
@@ -40551,7 +40603,7 @@ func (client *Client) QueryNotifyWithOptions(request *QueryNotifyRequest, runtim
 
 // Summary:
 //
-// Queries ApsaraDB RDS notifications.
+// Queries notifications for ApsaraDB RDS.
 //
 // Description:
 //
@@ -40893,11 +40945,11 @@ func (client *Client) RebootRCInstances(request *RebootRCInstancesRequest) (_res
 
 // Summary:
 //
-// Rebuilds a secondary instance in a dedicated cluster by calling the RebuildDBInstance operation.
+// Rebuilds a secondary ApsaraDB RDS instance in a dedicated cluster.
 //
 // Description:
 //
-// The dedicated cluster feature allows you to manage instances in batches by cluster. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - RebuildDBInstanceRequest
 //
@@ -40969,11 +41021,11 @@ func (client *Client) RebuildDBInstanceWithOptions(request *RebuildDBInstanceReq
 
 // Summary:
 //
-// Rebuilds a secondary instance in a dedicated cluster by calling the RebuildDBInstance operation.
+// Rebuilds a secondary ApsaraDB RDS instance in a dedicated cluster.
 //
 // Description:
 //
-// The dedicated cluster feature allows you to manage instances in batches by cluster. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
+// The dedicated cluster feature manages instances in batches as clusters. You can create multiple dedicated clusters in a region. Each dedicated cluster contains multiple hosts, and each host contains multiple instances. For more information, see [Overview of dedicated clusters](https://help.aliyun.com/document_detail/141455.html).
 //
 // @param request - RebuildDBInstanceRequest
 //
@@ -40995,7 +41047,7 @@ func (client *Client) RebuildDBInstance(request *RebuildDBInstanceRequest) (_res
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
@@ -41045,7 +41097,7 @@ func (client *Client) RebuildReplicationLinkWithOptions(request *RebuildReplicat
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for PostgreSQL
 //
@@ -41065,7 +41117,7 @@ func (client *Client) RebuildReplicationLink(request *RebuildReplicationLinkRequ
 
 // Summary:
 //
-// Performs an instance switchover between an ApsaraDB RDS for MySQL primary instance and a disaster recovery instance.
+// Switches an ApsaraDB RDS for MySQL primary instance to a disaster recovery instance, and performs an instance switchover to change the disaster recovery instance to a primary instance.
 //
 // Description:
 //
@@ -41135,7 +41187,7 @@ func (client *Client) ReceiveDBInstanceWithOptions(request *ReceiveDBInstanceReq
 
 // Summary:
 //
-// Performs an instance switchover between an ApsaraDB RDS for MySQL primary instance and a disaster recovery instance.
+// Switches an ApsaraDB RDS for MySQL primary instance to a disaster recovery instance, and performs an instance switchover to change the disaster recovery instance to a primary instance.
 //
 // Description:
 //
@@ -41165,11 +41217,11 @@ func (client *Client) ReceiveDBInstance(request *ReceiveDBInstanceRequest) (_res
 //
 // ### Supported engines
 //
-// ApsaraDB RDS for SQL Server (instances of SQL Server 2012 and later)
+// ApsaraDB RDS for SQL Server (instances of SQL Server 2012 or later)
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // [Restore SQL Server data](https://help.aliyun.com/document_detail/95722.html)
 //
@@ -41281,11 +41333,11 @@ func (client *Client) RecoveryDBInstanceWithOptions(request *RecoveryDBInstanceR
 //
 // ### Supported engines
 //
-// ApsaraDB RDS for SQL Server (instances of SQL Server 2012 and later)
+// ApsaraDB RDS for SQL Server (instances of SQL Server 2012 or later)
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // [Restore SQL Server data](https://help.aliyun.com/document_detail/95722.html)
 //
@@ -41507,17 +41559,17 @@ func (client *Client) ReleaseInstanceConnection(request *ReleaseInstanceConnecti
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
 //
 // - [Release the public endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
 //
@@ -41595,17 +41647,17 @@ func (client *Client) ReleaseInstancePublicConnectionWithOptions(request *Releas
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
 //
 // - [Release the public endpoint of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/26128.html)
 //
@@ -41631,7 +41683,7 @@ func (client *Client) ReleaseInstancePublicConnection(request *ReleaseInstancePu
 
 // Summary:
 //
-// Releases the read/write splitting endpoint.
+// Releases a read/write splitting endpoint.
 //
 // Description:
 //
@@ -41641,9 +41693,9 @@ func (client *Client) ReleaseInstancePublicConnection(request *ReleaseInstancePu
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Prerequisites
+// ### Before you begin
 //
-// When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:
+// When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
 //
 //   - The MySQL instance uses the shared database proxy.
 //
@@ -41719,7 +41771,7 @@ func (client *Client) ReleaseReadWriteSplittingConnectionWithOptions(request *Re
 
 // Summary:
 //
-// Releases the read/write splitting endpoint.
+// Releases a read/write splitting endpoint.
 //
 // Description:
 //
@@ -41729,9 +41781,9 @@ func (client *Client) ReleaseReadWriteSplittingConnectionWithOptions(request *Re
 //
 // - ApsaraDB RDS for SQL Server
 //
-// ### Prerequisites
+// ### Before you begin
 //
-// When you call this operation, the instance must meet the following requirements. Otherwise, the operation fails:
+// When you call this operation, the instance must meet the following conditions. Otherwise, the operation fails:
 //
 //   - The MySQL instance uses the shared database proxy.
 //
@@ -41761,7 +41813,7 @@ func (client *Client) ReleaseReadWriteSplittingConnection(request *ReleaseReadWr
 
 // Summary:
 //
-// Removes ApsaraDB RDS Custom instances from a deployment set.
+// Removes an ApsaraDB RDS Custom instance from a deployment set.
 //
 // Description:
 //
@@ -41817,7 +41869,7 @@ func (client *Client) RemoveRCInstancesFromDeploymentSetWithOptions(request *Rem
 
 // Summary:
 //
-// Removes ApsaraDB RDS Custom instances from a deployment set.
+// Removes an ApsaraDB RDS Custom instance from a deployment set.
 //
 // Description:
 //
@@ -41839,11 +41891,11 @@ func (client *Client) RemoveRCInstancesFromDeploymentSet(request *RemoveRCInstan
 
 // Summary:
 //
-// Unbinds tags from an ApsaraDB RDS instance.
+// Removes one or more tags from an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -41855,13 +41907,13 @@ func (client *Client) RemoveRCInstancesFromDeploymentSet(request *RemoveRCInstan
 //
 // ### Precautions
 //
-//   - You can unbind up to 10 tags at a time.
+//   - You can remove up to 10 tags at a time.
 //
-//   - If all instances bound to a tag are unbound, the tag is automatically deleted.
+//   - If a tag is removed from all instances to which it is attached, the tag is automatically deleted.
 //
-//   - If you specify only a tag key (TagKey) without a tag value (TagValue) when unbinding tags, all tags that match the tag key are unbound.
+//   - If you specify only a tag key (TagKey) without a tag value (TagValue) when removing tags, all tags that match the tag key are removed.
 //
-//   - You must specify at least one key-value pair or a single tag key.
+//   - You must specify at least one tag key-value pair or a single tag key.
 //
 // @param request - RemoveTagsFromResourceRequest
 //
@@ -41945,11 +41997,11 @@ func (client *Client) RemoveTagsFromResourceWithOptions(request *RemoveTagsFromR
 
 // Summary:
 //
-// Unbinds tags from an ApsaraDB RDS instance.
+// Removes one or more tags from an ApsaraDB RDS instance.
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -41961,13 +42013,13 @@ func (client *Client) RemoveTagsFromResourceWithOptions(request *RemoveTagsFromR
 //
 // ### Precautions
 //
-//   - You can unbind up to 10 tags at a time.
+//   - You can remove up to 10 tags at a time.
 //
-//   - If all instances bound to a tag are unbound, the tag is automatically deleted.
+//   - If a tag is removed from all instances to which it is attached, the tag is automatically deleted.
 //
-//   - If you specify only a tag key (TagKey) without a tag value (TagValue) when unbinding tags, all tags that match the tag key are unbound.
+//   - If you specify only a tag key (TagKey) without a tag value (TagValue) when removing tags, all tags that match the tag key are removed.
 //
-//   - You must specify at least one key-value pair or a single tag key.
+//   - You must specify at least one tag key-value pair or a single tag key.
 //
 // @param request - RemoveTagsFromResourceRequest
 //
@@ -41989,7 +42041,7 @@ func (client *Client) RemoveTagsFromResource(request *RemoveTagsFromResourceRequ
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -42001,7 +42053,7 @@ func (client *Client) RemoveTagsFromResource(request *RemoveTagsFromResourceRequ
 //
 // ### Related documentation
 //
-//	Warning: This API operation involves fees. Read the related documentation carefully before you perform this operation.
+//	Warning: This API operation incurs fees. Read the related documentation carefully before proceeding.
 //
 // - [Manually renew an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96050.html)
 //
@@ -42097,7 +42149,7 @@ func (client *Client) RenewInstanceWithOptions(request *RenewInstanceRequest, ru
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -42109,7 +42161,7 @@ func (client *Client) RenewInstanceWithOptions(request *RenewInstanceRequest, ru
 //
 // ### Related documentation
 //
-//	Warning: This API operation involves fees. Read the related documentation carefully before you perform this operation.
+//	Warning: This API operation incurs fees. Read the related documentation carefully before proceeding.
 //
 // - [Manually renew an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96050.html)
 //
@@ -42355,17 +42407,17 @@ func (client *Client) ReplaceRCInstanceSystemDisk(request *ReplaceRCInstanceSyst
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // [Reset the permissions of a privileged account](https://help.aliyun.com/document_detail/140724.html)
 //
@@ -42439,17 +42491,17 @@ func (client *Client) ResetAccountWithOptions(request *ResetAccountRequest, runt
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // [Reset the permissions of a privileged account](https://help.aliyun.com/document_detail/140724.html)
 //
@@ -42473,27 +42525,27 @@ func (client *Client) ResetAccount(request *ResetAccountRequest) (_result *Reset
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
-// - [Reset the password of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96100.html)
+// - [Reset the password of an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96100.html)
 //
-// - [Reset the password of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96814.html)
+// - [Reset the password of an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96814.html)
 //
-// - [Reset the password of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95691.html)
+// - [Reset the password of an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95691.html)
 //
-// - [Reset the password of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97133.html)
+// - [Reset the password of an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97133.html)
 //
 // @param request - ResetAccountPasswordRequest
 //
@@ -42565,27 +42617,27 @@ func (client *Client) ResetAccountPasswordWithOptions(request *ResetAccountPassw
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
-// - [Reset the password of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96100.html)
+// - [Reset the password of an ApsaraDB RDS for MySQL account](https://help.aliyun.com/document_detail/96100.html)
 //
-// - [Reset the password of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96814.html)
+// - [Reset the password of an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/96814.html)
 //
-// - [Reset the password of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95691.html)
+// - [Reset the password of an ApsaraDB RDS for SQL Server account](https://help.aliyun.com/document_detail/95691.html)
 //
-// - [Reset the password of an ApsaraDB RDS for MariaDB instance](https://help.aliyun.com/document_detail/97133.html)
+// - [Reset the password of an ApsaraDB RDS for MariaDB account](https://help.aliyun.com/document_detail/97133.html)
 //
 // @param request - ResetAccountPasswordRequest
 //
@@ -42607,7 +42659,7 @@ func (client *Client) ResetAccountPassword(request *ResetAccountPasswordRequest)
 //
 // Description:
 //
-// Storage space changes are not supported for instances with local disks.
+// Instances with local disks do not support storage space modifications.
 //
 // @param request - ResizeRCInstanceDiskRequest
 //
@@ -42679,7 +42731,7 @@ func (client *Client) ResizeRCInstanceDiskWithOptions(request *ResizeRCInstanceD
 //
 // Description:
 //
-// Storage space changes are not supported for instances with local disks.
+// Instances with local disks do not support storage space modifications.
 //
 // @param request - ResizeRCInstanceDiskRequest
 //
@@ -42697,23 +42749,23 @@ func (client *Client) ResizeRCInstanceDisk(request *ResizeRCInstanceDiskRequest)
 
 // Summary:
 //
-// Manually restarts an ApsaraDB RDS instance.
+// Restarts an ApsaraDB RDS instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, carefully read the related documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Restart an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96051.html)
 //
@@ -42789,23 +42841,23 @@ func (client *Client) RestartDBInstanceWithOptions(request *RestartDBInstanceReq
 
 // Summary:
 //
-// Manually restarts an ApsaraDB RDS instance.
+// Restarts an ApsaraDB RDS instance.
 //
 // Description:
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
-// - ApsaraDB RDS for SQL Server
+// - RDS SQL Server
 //
-// - ApsaraDB RDS for MariaDB
+// - RDS MariaDB
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before calling this operation, carefully read the related documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Restart an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96051.html)
 //
@@ -42843,7 +42895,7 @@ func (client *Client) RestartDBInstance(request *RestartDBInstanceRequest) (_res
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -42951,7 +43003,7 @@ func (client *Client) RestoreDdrTableWithOptions(request *RestoreDdrTableRequest
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.</notice>
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //
@@ -42985,9 +43037,9 @@ func (client *Client) RestoreDdrTable(request *RestoreDdrTableRequest) (_result 
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
 //
-// - [Restore individual databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
+// - [Restore databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
 //
 // - [Restore specific databases of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/613672.html)
 //
@@ -43081,9 +43133,9 @@ func (client *Client) RestoreTableWithOptions(request *RestoreTableRequest, runt
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
 //
-// - [Restore individual databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
+// - [Restore databases and tables of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/103175.html)
 //
 // - [Restore specific databases of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/613672.html)
 //
@@ -43103,7 +43155,7 @@ func (client *Client) RestoreTable(request *RestoreTableRequest) (_result *Resto
 
 // Summary:
 //
-// Revokes the access permissions of an account on a database.
+// Revokes the access permissions of an account to a database.
 //
 // Description:
 //
@@ -43125,7 +43177,7 @@ func (client *Client) RestoreTable(request *RestoreTableRequest) (_result *Resto
 //
 //   - The revoked permissions include SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EVENT, and TRIGGER.
 //
-//   - This operation does not support SQL Server 2017 Cluster Edition or PostgreSQL instances.
+//   - This operation does not support ApsaraDB RDS for SQL Server 2017 Cluster Edition instances or ApsaraDB RDS for PostgreSQL instances.
 //
 // @param request - RevokeAccountPrivilegeRequest
 //
@@ -43193,7 +43245,7 @@ func (client *Client) RevokeAccountPrivilegeWithOptions(request *RevokeAccountPr
 
 // Summary:
 //
-// Revokes the access permissions of an account on a database.
+// Revokes the access permissions of an account to a database.
 //
 // Description:
 //
@@ -43215,7 +43267,7 @@ func (client *Client) RevokeAccountPrivilegeWithOptions(request *RevokeAccountPr
 //
 //   - The revoked permissions include SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, REFERENCES, INDEX, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, EVENT, and TRIGGER.
 //
-//   - This operation does not support SQL Server 2017 Cluster Edition or PostgreSQL instances.
+//   - This operation does not support ApsaraDB RDS for SQL Server 2017 Cluster Edition instances or ApsaraDB RDS for PostgreSQL instances.
 //
 // @param request - RevokeAccountPrivilegeRequest
 //
@@ -43233,7 +43285,7 @@ func (client *Client) RevokeAccountPrivilege(request *RevokeAccountPrivilegeRequ
 
 // Summary:
 //
-// Revokes the access permissions of an Alibaba Cloud service account on an ApsaraDB RDS instance.
+// Revokes the access permissions of Alibaba Cloud service accounts to an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -43247,13 +43299,13 @@ func (client *Client) RevokeAccountPrivilege(request *RevokeAccountPrivilegeRequ
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
 //
-// - [Grant permissions to the service account of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
+// - [Grant permissions to service accounts for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
 //
-// - [Grant permissions to the service account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146887.html)
+// - [Grant permissions to service accounts for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
 //
-// - [Grant permissions to the service account of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+// - [Grant permissions to service accounts for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
 //
 // @param request - RevokeOperatorPermissionRequest
 //
@@ -43313,7 +43365,7 @@ func (client *Client) RevokeOperatorPermissionWithOptions(request *RevokeOperato
 
 // Summary:
 //
-// Revokes the access permissions of an Alibaba Cloud service account on an ApsaraDB RDS instance.
+// Revokes the access permissions of Alibaba Cloud service accounts to an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -43327,13 +43379,13 @@ func (client *Client) RevokeOperatorPermissionWithOptions(request *RevokeOperato
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation to fully understand the prerequisites and impacts.
 //
-// - [Grant permissions to the service account of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96102.html)
+// - [Grant permissions to service accounts for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96102.html)
 //
-// - [Grant permissions to the service account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146887.html)
+// - [Grant permissions to service accounts for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/146887.html)
 //
-// - [Grant permissions to the service account of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/95693.html)
+// - [Grant permissions to service accounts for ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/95693.html)
 //
 // @param request - RevokeOperatorPermissionRequest
 //
@@ -43959,7 +44011,7 @@ func (client *Client) ShareRCDeploymentSet(request *ShareRCDeploymentSetRequest)
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and the impacts of this operation.
 //
 // <props="china">
 //
@@ -44093,7 +44145,7 @@ func (client *Client) StartDBInstanceWithOptions(request *StartDBInstanceRequest
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to fully understand the prerequisites and the impacts of this operation.
 //
 // <props="china">
 //
@@ -44279,7 +44331,7 @@ func (client *Client) StartRCInstances(request *StartRCInstancesRequest) (_resul
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // <props="china">
 //
@@ -44365,7 +44417,7 @@ func (client *Client) StopDBInstanceWithOptions(request *StopDBInstanceRequest, 
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.
 //
 // <props="china">
 //
@@ -44395,7 +44447,7 @@ func (client *Client) StopDBInstance(request *StopDBInstanceRequest) (_result *S
 
 // Summary:
 //
-// Stops a running RDS Custom instance. After a successful call, the instance transitions from the Stopping state to the Stopped state.
+// Stops a running RDS Custom instance. After the operation succeeds, the instance transitions from the Stopping state to the Stopped state.
 //
 // @param request - StopRCInstanceRequest
 //
@@ -44451,7 +44503,7 @@ func (client *Client) StopRCInstanceWithOptions(request *StopRCInstanceRequest, 
 
 // Summary:
 //
-// Stops a running RDS Custom instance. After a successful call, the instance transitions from the Stopping state to the Stopped state.
+// Stops a running RDS Custom instance. After the operation succeeds, the instance transitions from the Stopping state to the Stopped state.
 //
 // @param request - StopRCInstanceRequest
 //
@@ -44695,7 +44747,7 @@ func (client *Client) SwitchDBInstanceHA(request *SwitchDBInstanceHARequest) (_r
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported DPI engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -44703,17 +44755,17 @@ func (client *Client) SwitchDBInstanceHA(request *SwitchDBInstanceHARequest) (_r
 //
 // ### Before you begin
 //
-// - The instance has only one of the following addresses: an internal endpoint or a public endpoint.
+// - The instance has only an internal network endpoint or a public endpoint.
 //
-// - The instance is in the Running state.
+// - The instance status is Running.
 //
-// - The number of switchovers within the last 24 hours is less than 20.
+// - The number of switches within the last 24 hours is less than 20.
 //
 // - The network type of the instance is classic network.
 //
 // ### Precautions
 //
-// After the switchover, the endpoint changes. You must update the endpoint in your code and restart the application.
+// After the switch, the endpoints change. You must update the endpoints in your code and restart your application.
 //
 // @param request - SwitchDBInstanceNetTypeRequest
 //
@@ -44793,7 +44845,7 @@ func (client *Client) SwitchDBInstanceNetTypeWithOptions(request *SwitchDBInstan
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported DPI engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -44801,17 +44853,17 @@ func (client *Client) SwitchDBInstanceNetTypeWithOptions(request *SwitchDBInstan
 //
 // ### Before you begin
 //
-// - The instance has only one of the following addresses: an internal endpoint or a public endpoint.
+// - The instance has only an internal network endpoint or a public endpoint.
 //
-// - The instance is in the Running state.
+// - The instance status is Running.
 //
-// - The number of switchovers within the last 24 hours is less than 20.
+// - The number of switches within the last 24 hours is less than 20.
 //
 // - The network type of the instance is classic network.
 //
 // ### Precautions
 //
-// After the switchover, the endpoint changes. You must update the endpoint in your code and restart the application.
+// After the switch, the endpoints change. You must update the endpoints in your code and restart your application.
 //
 // @param request - SwitchDBInstanceNetTypeRequest
 //
@@ -44833,7 +44885,7 @@ func (client *Client) SwitchDBInstanceNetType(request *SwitchDBInstanceNetTypeRe
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -44843,13 +44895,13 @@ func (client *Client) SwitchDBInstanceNetType(request *SwitchDBInstanceNetTypeRe
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
 //
-// - [Change the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
+// - [Switch the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
 //
-// - [Change the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
+// - [Switch the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
 //
-// - [Change the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
+// - [Switch the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
 //
 // @param request - SwitchDBInstanceVpcRequest
 //
@@ -44913,7 +44965,7 @@ func (client *Client) SwitchDBInstanceVpcWithOptions(request *SwitchDBInstanceVp
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported database engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -44923,13 +44975,13 @@ func (client *Client) SwitchDBInstanceVpcWithOptions(request *SwitchDBInstanceVp
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.</notice>
 //
-// - [Change the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
+// - [Switch the VPC and vSwitch of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/137567.html)
 //
-// - [Change the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
+// - [Switch the vSwitch of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/146885.html)
 //
-// - [Change the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
+// - [Switch the VPC and vSwitch of an ApsaraDB RDS for SQL Server instance](https://help.aliyun.com/document_detail/347675.html)
 //
 // @param request - SwitchDBInstanceVpcRequest
 //
@@ -44951,7 +45003,7 @@ func (client *Client) SwitchDBInstanceVpc(request *SwitchDBInstanceVpcRequest) (
 //
 // Description:
 //
-// Applicable engines:
+// Supported engines:
 //
 //   - ApsaraDB RDS for PostgreSQL
 //
@@ -45037,7 +45089,7 @@ func (client *Client) SwitchOverMajorVersionUpgradeWithOptions(request *SwitchOv
 //
 // Description:
 //
-// Applicable engines:
+// Supported engines:
 //
 //   - ApsaraDB RDS for PostgreSQL
 //
@@ -45061,7 +45113,7 @@ func (client *Client) SwitchOverMajorVersionUpgrade(request *SwitchOverMajorVers
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -45123,7 +45175,7 @@ func (client *Client) SwitchReplicationLinkWithOptions(request *SwitchReplicatio
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
 // ApsaraDB RDS for SQL Server.
 //
@@ -45134,6 +45186,76 @@ func (client *Client) SwitchReplicationLink(request *SwitchReplicationLinkReques
 	runtime := &dara.RuntimeOptions{}
 	_result = &SwitchReplicationLinkResponse{}
 	_body, _err := client.SwitchReplicationLinkWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs an instance switchover to switch a disaster recovery instance to a primary instance.
+//
+// @param request - SwitchToPrimaryInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SwitchToPrimaryInstanceResponse
+func (client *Client) SwitchToPrimaryInstanceWithOptions(request *SwitchToPrimaryInstanceRequest, runtime *dara.RuntimeOptions) (_result *SwitchToPrimaryInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.EffectiveTime) {
+		query["EffectiveTime"] = request.EffectiveTime
+	}
+
+	if !dara.IsNil(request.ForceSwitch) {
+		query["ForceSwitch"] = request.ForceSwitch
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SwitchToPrimaryInstance"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SwitchToPrimaryInstanceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs an instance switchover to switch a disaster recovery instance to a primary instance.
+//
+// @param request - SwitchToPrimaryInstanceRequest
+//
+// @return SwitchToPrimaryInstanceResponse
+func (client *Client) SwitchToPrimaryInstance(request *SwitchToPrimaryInstanceRequest) (_result *SwitchToPrimaryInstanceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &SwitchToPrimaryInstanceResponse{}
+	_body, _err := client.SwitchToPrimaryInstanceWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -45507,7 +45629,7 @@ func (client *Client) TerminateMigrateTask(request *TerminateMigrateTaskRequest)
 
 // Summary:
 //
-// Modifies the billing method of an ApsaraDB RDS instance.
+// Modifies the billable method of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -45523,7 +45645,7 @@ func (client *Client) TerminateMigrateTask(request *TerminateMigrateTaskRequest)
 //
 // ### Related documentation
 //
-//	Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
+//	Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
 //
 // - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html) and [Change the billing method of an ApsaraDB RDS for MySQL instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/161875.html)
 //
@@ -45623,7 +45745,7 @@ func (client *Client) TransformDBInstancePayTypeWithOptions(request *TransformDB
 
 // Summary:
 //
-// Modifies the billing method of an ApsaraDB RDS instance.
+// Modifies the billable method of an ApsaraDB RDS instance.
 //
 // Description:
 //
@@ -45639,7 +45761,7 @@ func (client *Client) TransformDBInstancePayTypeWithOptions(request *TransformDB
 //
 // ### Related documentation
 //
-//	Warning: This API operation involves fees. Read the related documentation carefully before you call this operation.</warning>
+//	Warning: This API operation incurs fees. Read the related documentation carefully before you proceed.
 //
 // - [Change the billing method of an ApsaraDB RDS for MySQL instance from pay-as-you-go to subscription](https://help.aliyun.com/document_detail/96048.html) and [Change the billing method of an ApsaraDB RDS for MySQL instance from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/161875.html)
 //
@@ -45739,15 +45861,15 @@ func (client *Client) UnassociateEipAddressWithRCInstance(request *UnassociateEi
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
 //
-// [Lock an account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
+// [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
 //
 // @param request - UnlockAccountRequest
 //
@@ -45811,15 +45933,15 @@ func (client *Client) UnlockAccountWithOptions(request *UnlockAccountRequest, ru
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engine
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and impacts.</notice>
 //
-// [Lock an account of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/147649.html)
+// [Lock an ApsaraDB RDS for PostgreSQL account](https://help.aliyun.com/document_detail/147649.html)
 //
 // @param request - UnlockAccountRequest
 //
@@ -45837,7 +45959,7 @@ func (client *Client) UnlockAccount(request *UnlockAccountRequest) (_result *Unl
 
 // Summary:
 //
-// Removes tags from a specified ApsaraDB RDS instance.
+// Removes tags from the specified ApsaraDB RDS instances.
 //
 // Description:
 //
@@ -45927,7 +46049,7 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Removes tags from a specified ApsaraDB RDS instance.
+// Removes tags from the specified ApsaraDB RDS instances.
 //
 // Description:
 //
@@ -45963,17 +46085,17 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 
 // Summary:
 //
-// Updates the replication channel of a native replication instance.
+// Updates the replication channel for a native replication instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// # RDS MySQL
+// # ApsaraDB RDS for MySQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
 // [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
 //
@@ -46051,17 +46173,17 @@ func (client *Client) UpdateDBInstanceReplicationWithOptions(request *UpdateDBIn
 
 // Summary:
 //
-// Updates the replication channel of a native replication instance.
+// Updates the replication channel for a native replication instance.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// # RDS MySQL
+// # ApsaraDB RDS for MySQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you use this API operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</notice>
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and impacts.
 //
 // [Native replication instances of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856487.html)
 //
@@ -46081,21 +46203,21 @@ func (client *Client) UpdateDBInstanceReplication(request *UpdateDBInstanceRepli
 
 // Summary:
 //
-// Upgrades specified plug-ins in a specified database.
+// Upgrades the specified extensions in the target database.
 //
 // Description:
 //
-// <props="china">You can join the RDS PostgreSQL plug-in DingTalk group (103525002795) for consultation, discussion, and feedback to get more information about plug-ins.
+// <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
 //
-// ### Supported engine
+// ### Supported engines
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of the operation.
 //
-// [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+// [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
 // @param request - UpdatePostgresExtensionsRequest
 //
@@ -46171,21 +46293,21 @@ func (client *Client) UpdatePostgresExtensionsWithOptions(request *UpdatePostgre
 
 // Summary:
 //
-// Upgrades specified plug-ins in a specified database.
+// Upgrades the specified extensions in the target database.
 //
 // Description:
 //
-// <props="china">You can join the RDS PostgreSQL plug-in DingTalk group (103525002795) for consultation, discussion, and feedback to get more information about plug-ins.
+// <props="china">You can join the RDS PostgreSQL extension communication DingTalk group (103525002795) for consultation, communication, and feedback to obtain more information about extensions.
 //
-// ### Supported engine
+// ### Supported engines
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
-// ### Related documentation
+// ### Related feature documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impact of the operation.
 //
-// [Manage plug-ins](https://help.aliyun.com/document_detail/2402409.html)
+// [Manage extensions](https://help.aliyun.com/document_detail/2402409.html)
 //
 // @param request - UpdatePostgresExtensionsRequest
 //
@@ -46213,9 +46335,9 @@ func (client *Client) UpdatePostgresExtensions(request *UpdatePostgresExtensions
 //
 // ### Related documentation
 //
-// A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to Alibaba Cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
+// A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
-//	Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+//	Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts.
 //
 // @param request - UpdateUserBackupFileRequest
 //
@@ -46297,9 +46419,9 @@ func (client *Client) UpdateUserBackupFileWithOptions(request *UpdateUserBackupF
 //
 // ### Related documentation
 //
-// A user backup is a full backup of a self-managed MySQL database. You can restore the user backup to Alibaba Cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
+// A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud. For more information, see [Migrate full data from self-managed MySQL 5.7 and 8.0 databases to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
-//	Notice: Before you call this operation, read the related documentation to ensure that you fully understand the prerequisites and impacts of this operation.</notice>
+//	Notice: Before you call this operation, read the related documentation carefully to fully understand the prerequisites and impacts.
 //
 // @param request - UpdateUserBackupFileRequest
 //
@@ -46327,9 +46449,9 @@ func (client *Client) UpdateUserBackupFile(request *UpdateUserBackupFileRequest)
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
 //
-// [Upgrade the database engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
+// [Upgrade the engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
 //
 // @param request - UpgradeDBInstanceEngineVersionRequest
 //
@@ -46411,9 +46533,9 @@ func (client *Client) UpgradeDBInstanceEngineVersionWithOptions(request *Upgrade
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the feature documentation to ensure that you fully understand the prerequisites and impacts of the operation.
 //
-// [Upgrade the database engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
+// [Upgrade the engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96058.html)
 //
 // @param request - UpgradeDBInstanceEngineVersionRequest
 //
@@ -46445,7 +46567,7 @@ func (client *Client) UpgradeDBInstanceEngineVersion(request *UpgradeDBInstanceE
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
 // - [Upgrade the minor engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96059.html)
 //
@@ -46533,7 +46655,7 @@ func (client *Client) UpgradeDBInstanceKernelVersionWithOptions(request *Upgrade
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the related documentation to understand the prerequisites and impacts.
 //
 // - [Upgrade the minor engine version of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96059.html)
 //
@@ -46567,9 +46689,9 @@ func (client *Client) UpgradeDBInstanceKernelVersion(request *UpgradeDBInstanceK
 //
 // ### Related documentation
 //
-// This API operation incurs fees. Carefully read the related documentation to fully understand the fees, prerequisites, and impacts before you proceed.
+// This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
 //
-// [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
+// [Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
 //
 // @param request - UpgradeDBInstanceMajorVersionRequest
 //
@@ -46711,9 +46833,9 @@ func (client *Client) UpgradeDBInstanceMajorVersionWithOptions(request *UpgradeD
 //
 // ### Related documentation
 //
-// This API operation incurs fees. Carefully read the related documentation to fully understand the fees, prerequisites, and impacts before you proceed.
+// This API operation incurs fees. Read the related documentation carefully to fully understand the fees, prerequisites, and impacts before you call this operation.
 //
-// [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
+// [Upgrade the major version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/203309.html)
 //
 // @param request - UpgradeDBInstanceMajorVersionRequest
 //
@@ -46731,21 +46853,21 @@ func (client *Client) UpgradeDBInstanceMajorVersion(request *UpgradeDBInstanceMa
 
 // Summary:
 //
-// Performs a pre-upgrade check before a major engine version upgrade for ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instances.
+// Performs pre-upgrade checks for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// # RDS MySQL
+// # ApsaraDB RDS for MySQL
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Major engine version upgrade check report for RDS MySQL](https://help.aliyun.com/document_detail/2794383.html)
+// - [Pre-upgrade check report for major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
 //
 // - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/2879540.html)
 //
@@ -46803,21 +46925,21 @@ func (client *Client) UpgradeDBInstanceMajorVersionPrecheckWithOptions(request *
 
 // Summary:
 //
-// Performs a pre-upgrade check before a major engine version upgrade for ApsaraDB RDS for MySQL or ApsaraDB RDS for PostgreSQL instances.
+// Performs pre-upgrade checks for major engine version upgrades of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL.
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
-// # RDS MySQL
+// # ApsaraDB RDS for MySQL
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
 // ### Related documentation
 //
-//	Notice: Before you call this operation, read the following documentation and make sure that you fully understand the prerequisites and impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to ensure that you fully understand the prerequisites and impacts.
 //
-// - [Major engine version upgrade check report for RDS MySQL](https://help.aliyun.com/document_detail/2794383.html)
+// - [Pre-upgrade check report for major engine version upgrades of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2794383.html)
 //
 // - [Upgrade the major engine version of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/2879540.html)
 //
@@ -46843,17 +46965,17 @@ func (client *Client) UpgradeDBInstanceMajorVersionPrecheck(request *UpgradeDBIn
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/197465.html)
+// - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197465.html)
 //
-// - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418469.html)
+// - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418469.html)
 //
 // @param request - UpgradeDBProxyInstanceKernelVersionRequest
 //
@@ -46931,17 +47053,17 @@ func (client *Client) UpgradeDBProxyInstanceKernelVersionWithOptions(request *Up
 //
 // ### Supported engines
 //
-// - ApsaraDB RDS for MySQL
+// - RDS MySQL
 //
-// - ApsaraDB RDS for PostgreSQL
+// - RDS PostgreSQL
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to understand the prerequisites and impacts.
+//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
 //
-// - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/197465.html)
+// - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/197465.html)
 //
-// - [Upgrade the minor engine version of the database proxy for an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/418469.html)
+// - [Upgrade the minor engine version of the database proxy for ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/418469.html)
 //
 // @param request - UpgradeDBProxyInstanceKernelVersionRequest
 //
@@ -46959,11 +47081,11 @@ func (client *Client) UpgradeDBProxyInstanceKernelVersion(request *UpgradeDBProx
 
 // Summary:
 //
-// Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+// Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
 //
 // Description:
 //
-// Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+// Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
 //
 // @param request - ValidateImportTaskRequest
 //
@@ -47051,11 +47173,11 @@ func (client *Client) ValidateImportTaskWithOptions(request *ValidateImportTaskR
 
 // Summary:
 //
-// Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+// Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
 //
 // Description:
 //
-// Pre-checks the data import task for an ApsaraDB RDS for MySQL native replication instance.
+// Prechecks a data import task for an ApsaraDB RDS for MySQL native replication instance.
 //
 // @param request - ValidateImportTaskRequest
 //

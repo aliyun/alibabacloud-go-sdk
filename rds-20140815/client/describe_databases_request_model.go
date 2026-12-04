@@ -48,7 +48,7 @@ type DescribeDatabasesRequest struct {
 	//
 	// 	- **Creating**: The database is being created.
 	//
-	// 	- **Running**: The database is in use.
+	// 	- **Running**: The database is running.
 	//
 	// 	- **Deleting**: The database is being deleted.
 	//
@@ -58,7 +58,7 @@ type DescribeDatabasesRequest struct {
 	DBStatus     *string `json:"DBStatus,omitempty" xml:"DBStatus,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.
+	// The page number. Valid values: a positive integer that does not exceed the maximum value of the Integer type.
 	//
 	// Default value: **1**.
 	//

@@ -26,15 +26,15 @@ type iAttachWhitelistTemplateToInstanceResponseBody interface {
 type AttachWhitelistTemplateToInstanceResponseBody struct {
 	// The response code. Valid values:
 	//
-	// - **200**: Normal.
+	// - **200**: Normal
 	//
-	// - **400**: Client error.
+	// - **400**: client error
 	//
-	// - **401**: Authentication failed.
+	// - **401**: authentication failed
 	//
-	// - **404**: Requested page not found.
+	// - **404**: requested page not found
 	//
-	// - **500**: Server error.
+	// - **500**: server error
 	//
 	// example:
 	//
@@ -44,11 +44,11 @@ type AttachWhitelistTemplateToInstanceResponseBody struct {
 	Data *AttachWhitelistTemplateToInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code. Valid values:
 	//
-	// - **200**: Normal.
+	// - **200**: normal
 	//
-	// - **400**: Client error.
+	// - **400**: client error
 	//
-	// - **500**: Server error.
+	// - **500**: server error
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type AttachWhitelistTemplateToInstanceResponseBody struct {
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -68,9 +68,9 @@ type AttachWhitelistTemplateToInstanceResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: successful
 	//
-	// - **false**: The request failed.
+	// - **false**: failed
 	//
 	// example:
 	//
@@ -150,11 +150,11 @@ func (s *AttachWhitelistTemplateToInstanceResponseBody) Validate() error {
 }
 
 type AttachWhitelistTemplateToInstanceResponseBodyData struct {
-	// The returned status. Valid values:
+	// The return status. Valid values:
 	//
-	// - **ok**: Normal.
+	// - **ok**: normal response
 	//
-	// - **error**: Error.
+	// - **error**: error response
 	//
 	// example:
 	//

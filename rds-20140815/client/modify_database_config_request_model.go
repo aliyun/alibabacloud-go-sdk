@@ -36,7 +36,7 @@ type ModifyDatabaseConfigRequest struct {
 	//
 	// rm-t4nnu1my39q******
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// > You cannot specify multiple database names.
 	//
@@ -46,11 +46,11 @@ type ModifyDatabaseConfigRequest struct {
 	//
 	// testDB
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The database attribute to be modified.
+	// The database attribute that you want to modify.
 	//
-	// - **Modify database attributes feature**: Specify the name of the attribute for the destination database.
+	// - **Modify database attributes**: Specify the name of the attribute for the target database.
 	//
-	// - **Data archiving to OSS feature**: Specify the status of the destination database. Set the value to `covert_online_db_to_cold_storage` to convert an online database to a cold storage database, or set the value to `convert_cold_storage_db_to_online` to convert a cold storage database to an online database.
+	// - **Archive data to OSS**: Specify the status of the target database. Set the value to `covert_online_db_to_cold_storage` to convert an online database to a cold storage database, or set the value to `convert_cold_storage_db_to_online` to convert a cold storage database to an online database.
 	//
 	// This parameter is required.
 	//
@@ -58,11 +58,11 @@ type ModifyDatabaseConfigRequest struct {
 	//
 	// compatibility_level
 	DatabasePropertyName *string `json:"DatabasePropertyName,omitempty" xml:"DatabasePropertyName,omitempty"`
-	// The expected value of the database attribute.
+	// The value of the database attribute that you want to modify.
 	//
-	// - **Modify database attributes feature**: Specify the value of the attribute for the destination database.
+	// - **Modify database attributes**: Specify the value of the attribute for the target database.
 	//
-	// - **Data archiving to OSS feature**: Set the value to **1*	- to convert the destination database to a cold storage or online state.
+	// - **Archive data to OSS**: Set the value to **1*	- to convert the target database to the cold storage or online state.
 	//
 	// This parameter is required.
 	//

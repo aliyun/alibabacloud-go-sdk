@@ -72,7 +72,7 @@ type DescribeAvailableZonesResponseBodyAvailableZones struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of available database engines.
+	// The list of supported database engine types.
 	SupportedEngines []*DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines `json:"SupportedEngines,omitempty" xml:"SupportedEngines,omitempty" type:"Repeated"`
 	// The zone ID.
 	//
@@ -131,13 +131,13 @@ func (s *DescribeAvailableZonesResponseBodyAvailableZones) Validate() error {
 }
 
 type DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines struct {
-	// The database engine.
+	// The database engine type.
 	//
 	// example:
 	//
 	// MySQL
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The list of available database engine versions.
+	// The list of supported database engine versions.
 	SupportedEngineVersions []*DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions `json:"SupportedEngineVersions,omitempty" xml:"SupportedEngineVersions,omitempty" type:"Repeated"`
 }
 
@@ -181,7 +181,7 @@ func (s *DescribeAvailableZonesResponseBodyAvailableZonesSupportedEngines) Valid
 }
 
 type DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersions struct {
-	// The list of available instance editions.
+	// The list of supported instance editions.
 	SupportedCategorys []*DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorys `json:"SupportedCategorys,omitempty" xml:"SupportedCategorys,omitempty" type:"Repeated"`
 	// The database engine version.
 	//
@@ -237,7 +237,7 @@ type DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEn
 	//
 	// HighAvailability
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The list of available storage types.
+	// The list of supported storage types.
 	SupportedStorageTypes []*DescribeAvailableZonesResponseBodyAvailableZonesSupportedEnginesSupportedEngineVersionsSupportedCategorysSupportedStorageTypes `json:"SupportedStorageTypes,omitempty" xml:"SupportedStorageTypes,omitempty" type:"Repeated"`
 }
 

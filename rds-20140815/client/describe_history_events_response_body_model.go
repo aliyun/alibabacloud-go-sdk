@@ -36,7 +36,7 @@ type DescribeHistoryEventsResponseBody struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -279,7 +279,7 @@ type DescribeHistoryEventsResponseBodyItemsData struct {
 	//
 	// example:
 	//
-	// xxxx
+	// Instance type adjustment
 	DetailReason *string `json:"DetailReason,omitempty" xml:"DetailReason,omitempty"`
 	// The end time of the alert.
 	//
@@ -287,15 +287,15 @@ type DescribeHistoryEventsResponseBodyItemsData struct {
 	//
 	// 2023-03-06T11:46:01Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The system event categorization. Valid values:
+	// The category of the system event. Valid values:
 	//
-	// - **Exception**: abnormal event
+	// - **Exception**: exception events
 	//
 	// - **Optimize**: optimization events
 	//
-	// - **Notification**: notification event
+	// - **Notification**: notification events
 	//
-	// - **Maintenance**: scheduled maintenance event
+	// - **Maintenance**: scheduled maintenance events
 	//
 	// example:
 	//
@@ -311,7 +311,7 @@ type DescribeHistoryEventsResponseBodyItemsData struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// The instance type adjustment task has started
 	EventDetail *string `json:"EventDetail,omitempty" xml:"EventDetail,omitempty"`
 	// The ID of the event.
 	//
@@ -323,7 +323,7 @@ type DescribeHistoryEventsResponseBodyItemsData struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// The event may cause a brief connection interruption
 	EventImpact *string `json:"EventImpact,omitempty" xml:"EventImpact,omitempty"`
 	// The event level. Valid values:
 	//
@@ -341,7 +341,7 @@ type DescribeHistoryEventsResponseBodyItemsData struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// Initiated by the user
 	EventReason *string `json:"EventReason,omitempty" xml:"EventReason,omitempty"`
 	// The status of the event. Valid values:
 	//
@@ -371,7 +371,7 @@ type DescribeHistoryEventsResponseBodyItemsData struct {
 	//
 	// - **SystemFailure.Redeploy**: The instance undergoes redeployment due to a system fault.
 	//
-	// - **SystemFailure.Delete**: The instance is released because instance creation failed.
+	// - **SystemFailure.Delete**: The instance is released due to a failed creation.
 	//
 	// - **InstanceFailure.Reboot**: The instance is restarted due to an instance fault.
 	//
@@ -423,11 +423,11 @@ type DescribeHistoryEventsResponseBodyItemsData struct {
 	//
 	// dhimgsearch
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// Indicates whether the event is successfully closed. Valid values:
+	// Indicates whether the event is closed. Valid values:
 	//
-	// - **0**: closed
+	// - **0**: no
 	//
-	// - **1**: open
+	// - **1**: yes
 	//
 	// example:
 	//

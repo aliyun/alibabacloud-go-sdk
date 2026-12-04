@@ -40,13 +40,13 @@ type CreateMigrateTaskResponseBody struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// test02
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The ID of the migration task.
+	// The migration task ID.
 	//
 	// example:
 	//

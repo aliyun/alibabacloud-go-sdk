@@ -20,9 +20,9 @@ type iCheckBackupEncryptionAuthorizedResponseBody interface {
 type CheckBackupEncryptionAuthorizedResponseBody struct {
 	// Indicates whether the account is authorized. Valid values:
 	//
-	// 	- 0: Not authorized.
+	// - 0: Not authorized.
 	//
-	// 	- 1: Authorized.
+	// - 1: Authorized.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CheckBackupEncryptionAuthorizedResponseBody struct {
 	//
 	// CB07C463-7428-50AA-9E39-********
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ARN of the backup encryption service-linked role.
+	// The ARN of the service-linked role for backup encryption.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iResetAccountResponseBody interface {
 }
 
 type ResetAccountResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

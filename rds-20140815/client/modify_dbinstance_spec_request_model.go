@@ -90,9 +90,9 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// - **false*	- (default): does not perform the upgrade.
 	//
-	// > - When you perform a major engine version upgrade, you must also pass the other required parameters, including DBInstanceId, EngineVersion, DBInstanceClass, Category, ZoneId, and VSwitchId.
+	// > - When you perform a major engine version upgrade, you must also specify other required parameters, including DBInstanceId, EngineVersion, DBInstanceClass, Category, ZoneId, and VSwitchId.
 	//
-	// > - If you want to upgrade the instance to the high availability series or Cluster Edition, you must also specify the ZoneIdSlave1 parameter.
+	// > - If you want to upgrade the instance to the high availability series or Cluster Edition, you must also pass the ZoneIdSlave1 parameter.
 	//
 	// example:
 	//
@@ -108,11 +108,11 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// true
 	AutoUseCoupon *bool `json:"AutoUseCoupon,omitempty" xml:"AutoUseCoupon,omitempty"`
-	// Specifies whether to enable the [I/O performance burst feature for premium performance disks](https://help.aliyun.com/document_detail/2340501.html). Valid values:
+	// Specifies whether to enable the [I/O performance burst feature for premium cloud disks](https://help.aliyun.com/document_detail/2340501.html). Valid values:
 	//
 	// - **true**: enables the feature.
 	//
-	// - **false**: disables the feature.
+	// - **false**: shutdown.
 	//
 	// example:
 	//
@@ -124,15 +124,15 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// <details>
 	//
-	// <summary>Regular ApsaraDB RDS instances</summary>
+	// <summary>Standard ApsaraDB RDS instances</summary>
 	//
 	// - **Basic**: Basic Edition
 	//
 	// - **HighAvailability**: high availability series
 	//
-	// - **AlwaysOn**: Cluster Edition (for SQL Server)
+	// - **AlwaysOn**: Cluster Edition for ApsaraDB RDS for SQL Server
 	//
-	// - **Cluster**: Cluster Edition (for MySQL)
+	// - **Cluster**: Cluster Edition for ApsaraDB RDS for MySQL.
 	//
 	// - <props="china">**Finance**: Finance Edition
 	//
@@ -140,7 +140,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// <details>
 	//
-	// <summary>Serverless ApsaraDB RDS instances (not supported for MariaDB)</summary>
+	// <summary>ApsaraDB RDS Serverless instances (MariaDB is not supported)</summary>
 	//
 	// - **serverless_basic**: Serverless Basic Edition (only for MySQL and PostgreSQL)
 	//
@@ -154,11 +154,11 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// HighAvailability
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// Specifies whether to enable the [data archiving feature](https://help.aliyun.com/document_detail/2701832.html) for premium performance disks. Valid values:
+	// Specifies whether to enable the [data archiving feature for premium cloud disks](https://help.aliyun.com/document_detail/2701832.html). Valid values:
 	//
 	// - **true**: enables the feature.
 	//
-	// - **false**: disables the feature.
+	// - **false**: shutdown.
 	//
 	// example:
 	//
@@ -174,9 +174,9 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// on
 	CompressionMode *string `json:"CompressionMode,omitempty" xml:"CompressionMode,omitempty"`
-	// The [target instance type](https://help.aliyun.com/document_detail/26312.html). You can call the [DescribeAvailableClasses](https://help.aliyun.com/document_detail/610393.html) operation to query the available instance types.
+	// The [target instance type](https://help.aliyun.com/document_detail/26312.html). You can call the [DescribeAvailableClasses](https://help.aliyun.com/document_detail/610393.html) operation to query the available instance types for specification changes.
 	//
-	// > 	- You must specify at least one of the **DBInstanceClass*	- and **DBInstanceStorage*	- parameters.
+	// > 	- You must specify at least one of this parameter and the **DBInstanceStorage*	- parameter.
 	//
 	// > 	- You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to view the current instance type.
 	//
@@ -184,7 +184,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// mysql.n8.large.2c
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// Instance ID of the instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance ID.
+	// The instance ID. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -194,7 +194,7 @@ type ModifyDBInstanceSpecRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The [target storage capacity](https://help.aliyun.com/document_detail/26312.html). Unit: GB. You can call the [DescribeAvailableClasses](https://help.aliyun.com/document_detail/610393.html) operation to query the available storage capacity range for the target instance type.
 	//
-	// > 	- You must specify at least one of the **DBInstanceStorage*	- and **DBInstanceClass*	- parameters.
+	// > 	- You must specify at least one of this parameter and the **DBInstanceClass*	- parameter.
 	//
 	// > 	- You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/610394.html) operation to view the current storage capacity of the instance.
 	//
@@ -202,65 +202,65 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// 100
 	DBInstanceStorage *int32 `json:"DBInstanceStorage,omitempty" xml:"DBInstanceStorage,omitempty"`
-	// The storage type of the instance. Valid values:
+	// Instance storage type of the instance. Valid values:
 	//
 	// 	- **local_ssd**: premium local SSD
 	//
-	// 	- **cloud_ssd**: standard SSD (not recommended; no longer available in some regions)
+	// 	- **cloud_ssd**: standard SSD cloud disk (not recommended, unavailable in specific regions)
 	//
-	// 	- **cloud_essd**: PL1 ESSD
+	// 	- **cloud_essd**: PL1 ESSD cloud disk
 	//
-	// 	- **cloud_essd2**: PL2 ESSD
+	// 	- **cloud_essd2**: PL2 ESSD cloud disk
 	//
-	// 	- **cloud_essd3**: PL3 ESSD
+	// 	- **cloud_essd3**: PL3 ESSD cloud disk
 	//
 	// 	- **general_essd**: premium performance disk
 	//
-	// When you change the storage type of the instance, note the following items:
+	// Take note of the following items when you change instance storage type:
 	//
-	// <props="china">	- If you change the storage type from ESSD to premium performance disk, other parameters such as the instance type and storage capacity must remain unchanged and cannot be modified.
+	// <props="china">	- If you change the instance storage type from ESSD to premium performance disk, other parameters such as the instance type and storage capacity must remain the same as the original values and cannot be modified.
 	//
-	// <props="china">	- For ApsaraDB RDS for MySQL or ApsaraDB RDS for MariaDB instances whose storage type is standard SSD, you can set this parameter to `cloud_essd` to [upgrade the storage type to ESSD](https://help.aliyun.com/document_detail/314678.html). To perform the upgrade, you must specify both **DBInstanceClass*	- and **DBInstanceStorage**, and their values must be the same as the current values of the instance.
+	// <props="china">	- For ApsaraDB RDS for MySQL or ApsaraDB RDS for MariaDB instances whose storage type is standard SSD cloud disk, you can set this parameter to `cloud_essd` to [upgrade the instance storage type to ESSD cloud disk](https://help.aliyun.com/document_detail/314678.html). To perform the upgrade, you must specify both **DBInstanceClass*	- and **DBInstanceStorage**, and their values must be the same as the current values of the instance.
 	//
-	// <props="china">	- For ApsaraDB RDS for PostgreSQL instances, you can upgrade standard SSDs to [ESSDs of any PL](https://help.aliyun.com/document_detail/96750.html), but **you cannot downgrade ESSDs to standard SSDs**.
+	// <props="china">	- For ApsaraDB RDS for PostgreSQL instances, you can upgrade standard SSD cloud disks to [ESSD cloud disks of any PL](https://help.aliyun.com/document_detail/96750.html). However, **you cannot downgrade ESSD cloud disks to standard SSD cloud disks**.
 	//
-	// <props="intl">For ApsaraDB RDS for PostgreSQL instances, you can upgrade standard SSDs to [ESSDs of any PL](https://help.aliyun.com/document_detail/96750.html), but **you cannot downgrade ESSDs to standard SSDs**.
+	// <props="intl">For ApsaraDB RDS for PostgreSQL instances, you can upgrade standard SSD cloud disks to [ESSD cloud disks of any PL](https://help.aliyun.com/document_detail/96750.html). However, **you cannot downgrade ESSD cloud disks to standard SSD cloud disks**.
 	//
 	// example:
 	//
 	// local_ssd
 	DBInstanceStorageType *string `json:"DBInstanceStorageType,omitempty" xml:"DBInstanceStorageType,omitempty"`
-	// The ID of the dedicated cluster.
+	// The dedicated cluster ID.
 	//
 	// example:
 	//
 	// dhg-7a9****
 	DedicatedHostGroupId *string `json:"DedicatedHostGroupId,omitempty" xml:"DedicatedHostGroupId,omitempty"`
-	// The type of specification change. Valid values:
+	// The specification change type. Valid values:
 	//
-	// - **Up*	- (default): upgrade for subscription instances, and upgrade or downgrade for pay-as-you-go instances.
+	// - **Up*	- (default): upgrades subscription instances, and upgrades or downgrades pay-as-you-go instances.
 	//
-	// - **Down**: downgrade for subscription instances.
+	// - **Down**: downgrades subscription instances.
 	//
-	// - **TempUpgrade**: elastic specification change for subscription ApsaraDB RDS for SQL Server instances. This value is required for elastic specification changes.
+	// - **TempUpgrade**: elastic specification changes for subscription ApsaraDB RDS for SQL Server instances. This value is required for elastic specification changes.
 	//
-	// - **Serverless**: elastic setting adjustment for Serverless instances.
+	// - **Serverless**: adjusts the elastic settings of Serverless instances.
 	//
-	// > If you only change the **DBInstanceStorageType*	- parameter, such as changing standard SSDs to ESSDs, leave this parameter empty.
+	// > If you only change the **DBInstanceStorageType*	- parameter, such as changing the storage type from standard SSD to ESSD, leave this parameter empty.
 	//
 	// example:
 	//
 	// Up
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The effective period of the new configurations. Valid values:
+	// The effective period. Valid values:
 	//
-	// > **Changing some configurations may affect the instance**. Read the [Impact section in the feature documentation](https://help.aliyun.com/document_detail/96061.html) before you configure this parameter. We recommend that you perform the operation during off-peak hours.
+	// > **Changing specific configurations may affect the instance**. Read the [Impact section in the feature documentation](https://help.aliyun.com/document_detail/96061.html) before you configure this parameter. Perform the operation during off-peak hours.
 	//
-	// 	- **Immediate*	- (default): The new configurations immediately take effect.
+	// 	- **Immediate*	- (default): The configurations take effect immediately.
 	//
-	// 	- **MaintainTime**: The new configurations take effect within the [maintenance window](https://help.aliyun.com/document_detail/610402.html).
+	// 	- **MaintainTime**: The configurations take effect within the [maintenance window](https://help.aliyun.com/document_detail/610402.html).
 	//
-	// 	- **ScheduleTime**: The new configurations take effect at a specified time. The specified time must be at least 12 hours later than the current time. The actual switchover time follows the formula: EffectiveTime = ScheduleTime + SwitchTime.
+	// 	- **ScheduleTime**: The configurations take effect at a specified time. The specified time must be at least 12 hours later than the current time. The actual switchover time follows the formula: EffectiveTime = ScheduleTime + SwitchTime.
 	//
 	// example:
 	//
@@ -270,7 +270,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// <details>
 	//
-	// <summary>Regular ApsaraDB RDS instances</summary>
+	// <summary>Standard ApsaraDB RDS instances</summary>
 	//
 	// - MySQL: 5.5, 5.6, 5.7, and 8.0
 	//
@@ -284,7 +284,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// <details>
 	//
-	// <summary>Serverless ApsaraDB RDS instances (not supported for MariaDB)</summary>
+	// <summary>ApsaraDB RDS Serverless instances (MariaDB is not supported)</summary>
 	//
 	// - MySQL: 5.7 and 8.0
 	//
@@ -298,7 +298,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// 8.0
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// Specifies whether to enable the [Buffer Pool Extension (BPE) feature](https://help.aliyun.com/document_detail/2527067.html) for premium performance disks. Valid values:
+	// Specifies whether to enable the [Buffer Pool Extension (BPE) feature for premium cloud disks](https://help.aliyun.com/document_detail/2527067.html). Valid values:
 	//
 	// -  **1**: enables the feature.
 	//
@@ -328,7 +328,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// - **Serverless*	- (not supported for ApsaraDB RDS for MariaDB instances): Serverless.
 	//
-	// > To change the billing method to Serverless, **you must configure*	- the auto-start and auto-stop (AutoPause), scaling range (MaxCapacity and MinCapacity), and elastic policy (SwitchForce) parameters. For more information, see [Overview of Serverless ApsaraDB RDS for MySQL instances](https://help.aliyun.com/document_detail/411291.html), [Overview of Serverless ApsaraDB RDS for SQL Server instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of Serverless ApsaraDB RDS for PostgreSQL instances](https://help.aliyun.com/document_detail/607742.html).
+	// > To change the billing method to Serverless, you **must configure*	- the auto-start and auto-stop feature (AutoPause), scaling range (MaxCapacity and MinCapacity), and elastic policy (SwitchForce) in the subsequent parameters. For more information, see [Overview of ApsaraDB RDS for MySQL Serverless instances](https://help.aliyun.com/document_detail/411291.html), [Overview of ApsaraDB RDS for SQL Server Serverless instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of ApsaraDB RDS for PostgreSQL Serverless instances](https://help.aliyun.com/document_detail/607742.html).
 	//
 	// example:
 	//
@@ -340,7 +340,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// 72329885****
 	PromotionCode *string `json:"PromotionCode,omitempty" xml:"PromotionCode,omitempty"`
-	// The [target instance type of the read-only instance](https://help.aliyun.com/document_detail/276980.html) when you change the specifications of an ApsaraDB RDS for MySQL High-availability Edition instance with Premium Local SSDs to a cloud disk instance.
+	// The [target instance type for read-only instances](https://help.aliyun.com/document_detail/276980.html) when you change an ApsaraDB RDS for MySQL High-availability Edition instance with premium local SSDs to a cloud disk instance.
 	//
 	// example:
 	//
@@ -354,7 +354,7 @@ type ModifyDBInstanceSpecRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The configurations for changing the Serverless instance.
+	// The configurations of the Serverless instance.
 	ServerlessConfiguration *ModifyDBInstanceSpecRequestServerlessConfiguration `json:"ServerlessConfiguration,omitempty" xml:"ServerlessConfiguration,omitempty" type:"Struct"`
 	// **[Deprecated]*	- This parameter is deprecated and does not need to be configured.
 	//
@@ -362,39 +362,39 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// test
 	SourceBiz *string `json:"SourceBiz,omitempty" xml:"SourceBiz,omitempty"`
-	// The time when the specification change is performed. **We recommend that you perform the specification change during off-peak hours**.
+	// The time when the specification change is performed. **Perform the specification change during off-peak hours**.
 	//
 	// Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
 	//
-	// > - The specified time **must be later than the current time*	- (the time when the API call is initiated). Otherwise, the specification change task fails. After the task fails, you must wait for the order to be automatically canceled before you can initiate the call again.
+	// > - The specified time **must be later than the current time*	- (the time when the API call is initiated). Otherwise, the specification change task fails. After the task fails, wait for the order to be automatically canceled before you initiate the call again.
 	//
-	// > - If you only increase the storage capacity or change the ESSD storage type, the specification change is performed immediately after submission because it does not affect your business. You do not need to configure this parameter.
+	// > - If you only increase the storage capacity or change the ESSD storage type, the operation is performed immediately after submission because it does not affect your business. You do not need to configure this parameter.
 	//
 	// example:
 	//
 	// 2019-07-10T13:15:12Z
 	SwitchTime *string `json:"SwitchTime,omitempty" xml:"SwitchTime,omitempty"`
-	// The [minor engine version](https://help.aliyun.com/document_detail/126002.html) of the ApsaraDB RDS for PostgreSQL instance. When you change the instance type and an error indicating that the minor engine version is not supported is returned, you must specify the minor engine version **to upgrade the minor engine version during the instance type change**.
+	// The [minor engine version](https://help.aliyun.com/document_detail/126002.html) of the ApsaraDB RDS for PostgreSQL instance. When you change the instance type and an error indicating that the minor engine version is not supported is returned, you must specify the minor engine version. **This parameter is used to upgrade the minor engine version during the instance type change**.
 	//
-	// Format: `rds_postgres_<Major version number>00_<Minor version number>`. Example for version 12 released on August 30, 2020: `rds_postgres_1200_20200830`.
+	// Format: `rds_postgres_<Major version number>00_<Minor version number>`. For example, the minor version 20200830 of PostgreSQL 12 is formatted as `rds_postgres_1200_20200830`.
 	//
 	// example:
 	//
 	// rds_postgres_1200_20200830
 	TargetMinorVersion *string `json:"TargetMinorVersion,omitempty" xml:"TargetMinorVersion,omitempty"`
-	// The duration of the [elastic upgrade](https://help.aliyun.com/document_detail/95665.html) for the ApsaraDB RDS for SQL Server instance. Unit: days.
+	// The [elastic upgrade](https://help.aliyun.com/document_detail/95665.html) duration for the ApsaraDB RDS for SQL Server instance. Unit: days.
 	//
 	// example:
 	//
 	// 3
 	UsedTime *int64 `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
-	// The vSwitch ID. The zone where the vSwitch resides must correspond to the zone ID specified in **ZoneId**.
+	// The vSwitch ID. Secondary zone where the vSwitch resides must correspond to secondary zone ID specified in **ZoneId**.
 	//
-	// - The network type **InstanceNetworkType*	- must be set to **VPC**.
+	// - The network type specified by **InstanceNetworkType*	- must be **VPC**.
 	//
-	// - If you specify ZoneSlaveId1 (the secondary zone ID), you must specify two vSwitch IDs and separate them with a comma (,).
+	// - If you specify ZoneSlaveId1 (secondary zone ID of the secondary node), you must specify two vSwitch IDs and separate them with commas (,).
 	//
-	// > You only need to specify the vSwitch when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade), or when you need to set this parameter to switch the vSwitch.
+	// > This parameter is required only when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade) or switch the vSwitch.
 	//
 	// example:
 	//
@@ -408,7 +408,7 @@ type ModifyDBInstanceSpecRequest struct {
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 	// The zone ID of the secondary node. If this value is the same as the value of **ZoneId**, it is a single-zone deployment. If this value is different from the value of **ZoneId**, it is a multi-zone deployment.
 	//
-	// > You only need to specify the secondary zone when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade), or when you need to set this parameter to switch the secondary zone.
+	// > This parameter is required only when you upgrade the major engine version of an ApsaraDB RDS for SQL Server instance (AllowMajorVersionUpgrade) or when settings for switching the secondary zone are required.
 	//
 	// example:
 	//
@@ -731,13 +731,13 @@ func (s *ModifyDBInstanceSpecRequest) Validate() error {
 }
 
 type ModifyDBInstanceSpecRequestServerlessConfiguration struct {
-	// Specifies whether to enable the [smart pause and start](https://help.aliyun.com/document_detail/2838448.html) feature for the Serverless ApsaraDB RDS for MySQL or PostgreSQL instance. Valid values:
+	// Specifies whether to enable the [auto-start and auto-stop](https://help.aliyun.com/document_detail/2838448.html) feature for the ApsaraDB RDS for MySQL Serverless or ApsaraDB RDS for PostgreSQL Serverless instance. Valid values:
 	//
 	// 	- **true**: enables the feature.
 	//
 	// 	- **false*	- (default): disables the feature.
 	//
-	// > If no connections are established within 10 minutes, the instance enters the paused state. When a connection is established, the instance automatically wakes up.
+	// > If no connections are established within 10 minutes, the instance enters the suspended state and automatically wakes up when a new connection is established.
 	//
 	// if can be null:
 	// false
@@ -774,13 +774,13 @@ type ModifyDBInstanceSpecRequestServerlessConfiguration struct {
 	//
 	// 0.5
 	MinCapacity *float64 `json:"MinCapacity,omitempty" xml:"MinCapacity,omitempty"`
-	// Specifies whether to enable forced elastic scaling for the Serverless ApsaraDB RDS for MySQL or PostgreSQL instance. Elastic scaling of RCUs usually takes effect immediately. However, in some special cases (such as during the execution of large transactions), the scaling cannot be completed immediately. In this case, you can enable this parameter to force the scaling. Valid values:
+	// Specifies whether to enable forced elastic scaling for the ApsaraDB RDS for MySQL Serverless or ApsaraDB RDS for PostgreSQL Serverless instance. Elastic scaling of RCUs usually takes effect immediately. However, in specific scenarios such as the execution of large transactions, the scaling cannot be completed immediately. In this case, you can enable this parameter to force the scaling. Valid values:
 	//
 	// - **true**: enables forced elastic scaling.
 	//
 	// - **false*	- (default): disables forced elastic scaling.
 	//
-	// > After this parameter is enabled, **the instance becomes unavailable for 30 to 120 seconds during forced scaling**. Use this feature with caution based on your actual business requirements.
+	// > After you enable this parameter, **the instance becomes unavailable for 30 to 120 seconds during forced scaling**. Use this parameter with caution based on your business requirements.
 	//
 	// example:
 	//

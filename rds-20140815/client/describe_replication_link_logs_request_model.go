@@ -44,13 +44,13 @@ type DescribeReplicationLinkLogsRequest struct {
 	//
 	// 30
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The task ID. This ID is returned when you call the **CreateReplicationLink*	- operation to create a disaster recovery instance.
+	// The task ID. This is the task ID returned when you call the **CreateReplicationLink*	- operation to create a disaster recovery instance.
 	//
 	// example:
 	//
 	// 8413252
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task name. This is the name of the task when you call the **CreateReplicationLink*	- operation to create a disaster recovery instance.
+	// The task name. This is the task name specified when you call the **CreateReplicationLink*	- operation to create a disaster recovery instance.
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type DescribeReplicationLinkLogsRequest struct {
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 	// The task type. Valid values:
 	//
-	// - **create**: Creates a synchronization link.
+	// - **create**: Creates a replication link.
 	//
-	// - **create-dryrun**: Performs a precheck for creating a synchronization link.
+	// - **create-dryrun**: Performs a precheck for creating a replication link.
 	//
 	// This parameter is required.
 	//

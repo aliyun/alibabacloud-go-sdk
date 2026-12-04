@@ -22,7 +22,7 @@ type iLockAccountRequest interface {
 }
 
 type LockAccountRequest struct {
-	// The name of the account to lock. You can lock only one account at a time.
+	// The name of the account to be locked. You can lock only one account at a time.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type LockAccountRequest struct {
 	//
 	// testaccount
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//

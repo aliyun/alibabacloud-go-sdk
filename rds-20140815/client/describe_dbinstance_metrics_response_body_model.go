@@ -28,7 +28,7 @@ type DescribeDBInstanceMetricsResponseBody struct {
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
 	// The list of enhanced metrics that are enabled for the instance.
 	Items []*DescribeDBInstanceMetricsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ type DescribeDBInstanceMetricsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// sys CPU usage, sys CPU usage / total CPU capacity
+	// sys CPU utilization, sys CPU used / total CPU
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The category of the enhanced metric. Valid values:
 	//
-	// - **os**: operating system metrics.
+	// - **os**: Operating system metrics.
 	//
-	// - **db**: database metrics.
+	// - **db**: Database metrics.
 	//
 	// example:
 	//
@@ -126,15 +126,15 @@ type DescribeDBInstanceMetricsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// CPU usage
+	// CPU utilization
 	GroupKeyType *string `json:"GroupKeyType,omitempty" xml:"GroupKeyType,omitempty"`
-	// The statistical method for the enhanced metric. Valid values:
+	// The statistical method of the enhanced metric. Valid values:
 	//
-	// - **avg**: average value.
+	// - **avg**: Average value.
 	//
-	// - **min**: minimum value.
+	// - **min**: Minimum value.
 	//
-	// - **max**: maximum value.
+	// - **max**: Maximum value.
 	//
 	// example:
 	//

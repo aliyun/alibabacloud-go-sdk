@@ -114,7 +114,7 @@ type iDescribeRCInstanceAttributeResponseBody interface {
 }
 
 type DescribeRCInstanceAttributeResponseBody struct {
-	// Indicates whether auto-renewal is enabled for the instance. Valid values:
+	// Specifies whether auto-renewal is enabled for the instance. Valid values:
 	//
 	// 	- **true**: Yes.
 	//
@@ -126,7 +126,7 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
 	// The ID of the cluster to which the instance belongs.
 	//
-	// > This parameter will be deprecated. To ensure compatibility, use other parameters instead.
+	// > This parameter will be deprecated soon. To improve compatibility, use other parameters instead.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	//
 	// 4
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// Indicates whether the instance is added to an ACK cluster. Valid values:
+	// Specifies whether the instance is added to an ACK cluster. Valid values:
 	//
 	// - **1**: Yes.
 	//
@@ -154,7 +154,7 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	//
 	// 2024-04-22T06:52:23Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The performance mode of the burstable instance.
+	// The running mode of the burstable instance.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	// if can be null:
 	// true
 	DedicatedHostAttribute *DescribeRCInstanceAttributeResponseBodyDedicatedHostAttribute `json:"DedicatedHostAttribute,omitempty" xml:"DedicatedHostAttribute,omitempty" type:"Struct"`
-	// Indicates whether release protection is enabled. Valid values:
+	// Specifies whether release protection is enabled. Valid values:
 	//
 	// 	- **true**: Enabled.
 	//
@@ -213,9 +213,9 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	//
 	// ecs.g6.2xlarge
 	EcsInstanceType *string `json:"EcsInstanceType,omitempty" xml:"EcsInstanceType,omitempty"`
-	// The information about the associated elastic IP address (EIP).
+	// The elastic IP address (EIP) association information.
 	EipAddress *DescribeRCInstanceAttributeResponseBodyEipAddress `json:"EipAddress,omitempty" xml:"EipAddress,omitempty" type:"Struct"`
-	// Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
+	// Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
 	//
 	// - **true**: Enabled.
 	//
@@ -240,7 +240,7 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	//
 	// 2
 	Gpu *int32 `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
-	// The GPU type.
+	// The GPU types.
 	//
 	// example:
 	//
@@ -254,9 +254,9 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
 	// The host storage type. Valid values:
 	//
-	// 	- **dhg_cloud_ssd**: standard SSD.
+	// 	- **dhg_cloud_ssd**: Standard SSD.
 	//
-	// 	- **dhg_local_ssd**: local SSD.
+	// 	- **dhg_local_ssd**: Local SSD.
 	//
 	// example:
 	//
@@ -269,11 +269,11 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	// m-2oqiu973jwcxe****
 	ImageId        *string                                                `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
 	InnerIpAddress *DescribeRCInstanceAttributeResponseBodyInnerIpAddress `json:"InnerIpAddress,omitempty" xml:"InnerIpAddress,omitempty" type:"Struct"`
-	// The billing method of the instance. Valid values:
+	// The billing method. Valid values:
 	//
-	// 	- **PrePaid**: subscription.
+	// 	- **PrePaid**: Subscription.
 	//
-	// 	- **PostPaid**: pay-as-you-go.
+	// 	- **PostPaid**: Pay-as-you-go.
 	//
 	// example:
 	//
@@ -295,9 +295,9 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	//
 	//
 	//
-	// - **classic**: classic network.
+	// - **classic**: Classic network.
 	//
-	// - **vpc**: virtual private cloud (VPC).
+	// - **vpc**: Virtual private cloud (VPC).
 	//
 	// example:
 	//
@@ -311,11 +311,11 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The billing method for Internet bandwidth. Valid values:
 	//
-	// - **PayByBandwidth**: pay-by-bandwidth.
+	// - **PayByBandwidth**: Pay-by-bandwidth.
 	//
-	// - **PayByTraffic**: pay-by-traffic.
+	// - **PayByTraffic**: Pay-by-traffic.
 	//
-	// > In the **pay-by-traffic*	- pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- pattern.
+	// > In **pay-by-traffic*	- mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed Internet bandwidth, use the **pay-by-bandwidth*	- mode.
 	//
 	// example:
 	//
@@ -333,11 +333,11 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	//
 	// 5
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	// Indicates whether the instance is an I/O optimized instance. Valid values:
+	// Specifies whether the instance is I/O optimized. Valid values:
 	//
-	// - **optimized**: I/O optimization.
+	// - **optimized**: I/O optimized.
 	//
-	// - **none**: No I/O optimization.
+	// - **none**: Not I/O optimized.
 	//
 	// example:
 	//
@@ -390,9 +390,9 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
 	// The bidding policy for the pay-as-you-go instance. Valid values:
 	//
-	// - **NoSpot**: The instance is a regular pay-as-you-go instance.
+	// - **NoSpot**: Regular pay-as-you-go instance.
 	//
-	// - **SpotAsPriceGo**: The system automatically bids based on the current market price.
+	// - **SpotAsPriceGo**: The system automatically places a bid based on the current market price.
 	//
 	// example:
 	//
@@ -400,33 +400,33 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	SpotStrategy *string `json:"SpotStrategy,omitempty" xml:"SpotStrategy,omitempty"`
 	// The instance status. Valid values:
 	//
-	// - **Pending**: The instance is being created.
+	// - **Pending**: Creating.
 	//
-	// - **Running**: The instance is running.
+	// - **Running**: Running.
 	//
-	// - **Starting**: The instance is starting.
+	// - **Starting**: Starting.
 	//
-	// - **Stopping**: The instance is pausing.
+	// - **Stopping**: Stopping.
 	//
-	// - **Stopped**: The instance is in a pause state.
+	// - **Stopped**: Stopped.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the instance continues to be billed after it is stopped. Valid values:
+	// Specifies whether the instance continues to be billed after it is stopped. Valid values:
 	//
 	// - **KeepCharging**: The instance continues to be billed after it is stopped, and resources are reserved.
 	//
-	// - **StopCharging**: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on resource availability in the current region.
+	// - **StopCharging**: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. A successful restart depends on resource availability in the current region.
 	//
-	// - **Not-applicable**: The instance does not support the no fees for stopped instances feature.
+	// - **Not-applicable**: The no fees for stopped instances feature is not supported for this instance.
 	//
 	// example:
 	//
 	// Not-applicable
 	StoppedMode *string `json:"StoppedMode,omitempty" xml:"StoppedMode,omitempty"`
-	// The specifications of the system cloud disk.
+	// The system cloud disk specifications.
 	SystemDisk *DescribeRCInstanceAttributeResponseBodySystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
 	Tags       *DescribeRCInstanceAttributeResponseBodyTags       `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
 	// The custom data of the instance, which is a Base64-encoded string.
@@ -439,7 +439,7 @@ type DescribeRCInstanceAttributeResponseBody struct {
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 	// The VLAN ID of the instance.
 	//
-	// > This parameter will be deprecated soon. To improve compatibility, use other parameters instead.
+	// > This parameter is being deprecated. To improve compatibility, use other parameters instead.
 	//
 	// example:
 	//
@@ -1162,11 +1162,11 @@ type DescribeRCInstanceAttributeResponseBodyEipAddress struct {
 	//
 	// 5
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The billing method for network usage of the instance. Valid values:
+	// The billing method for network usage of the Internet-facing instance. Valid values:
 	//
-	// - **paybytraffic**: pay-by-traffic.
+	// - **paybytraffic**: Pay-by-traffic.
 	//
-	// - **paybybandwidth**: pay-by-bandwidth.
+	// - **paybybandwidth**: Pay-by-bandwidth.
 	//
 	// > In **pay-by-traffic*	- mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- mode.
 	//
@@ -1174,7 +1174,7 @@ type DescribeRCInstanceAttributeResponseBodyEipAddress struct {
 	//
 	// paybytraffic
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
-	// The EIP address.
+	// The elastic IP address.
 	//
 	// example:
 	//
@@ -1371,7 +1371,7 @@ type DescribeRCInstanceAttributeResponseBodySystemDisk struct {
 	//
 	// None
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// Indicates whether the cloud disk is encrypted. Valid values:
+	// Specifies whether the cloud disk is encrypted. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -1381,21 +1381,21 @@ type DescribeRCInstanceAttributeResponseBodySystemDisk struct {
 	//
 	// false
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The category of the system cloud disk. Valid values:
+	// The system cloud disk type. Valid values:
 	//
-	// - **cloud_efficiency**: ultra disk.
+	// - **cloud_efficiency**: Ultra disk.
 	//
-	// - **cloud_ssd**: standard SSD.
+	// - **cloud_ssd**: Standard SSD.
 	//
 	// - **cloud_essd**: ESSD.
 	//
-	// - **cloud_auto**: premium performance disk.
+	// - **cloud_auto**: Premium performance disk.
 	//
 	// example:
 	//
 	// cloud_essd
 	SystemDiskCategory *string `json:"SystemDiskCategory,omitempty" xml:"SystemDiskCategory,omitempty"`
-	// The performance level of the system cloud disk when it is an ESSD. Valid values:
+	// The performance level of the ESSD. Valid values:
 	//
 	// - **PL0**
 	//

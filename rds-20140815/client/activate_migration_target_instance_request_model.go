@@ -22,7 +22,7 @@ type iActivateMigrationTargetInstanceRequest interface {
 }
 
 type ActivateMigrationTargetInstanceRequest struct {
-	// The ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.
+	// The instance ID of the target instance. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -30,22 +30,20 @@ type ActivateMigrationTargetInstanceRequest struct {
 	//
 	// pgm-bp102g323jd4****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// Set the value to 1, which specifies a forced switchover.
+	// Set the value to 1 to force the switchover.
 	//
 	// example:
 	//
 	// 1
 	ForceSwitch     *string `json:"ForceSwitch,omitempty" xml:"ForceSwitch,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The reserved parameter. This parameter does not take effect.
+	// Reserved parameter. This parameter does not take effect.
 	//
 	// example:
 	//
 	// 2022-02-25T06:57:41Z
 	SwitchTime *string `json:"SwitchTime,omitempty" xml:"SwitchTime,omitempty"`
-	// The switchover time mode for cloud migration.
-	//
-	// Set the value to 0, which specifies an immediate switchover.
+	// The switchover mode for cloud migration. Set the value to 0, which indicates an immediate switchover.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iDescribeBackupDatabaseRequest interface {
 }
 
 type DescribeBackupDatabaseRequest struct {
-	// The backup set ID.
+	// The ID of the backup set.
 	//
 	// example:
 	//

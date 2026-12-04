@@ -60,7 +60,7 @@ type ModifyWhitelistTemplateResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID. The ID is unique for each request and can be used for troubleshooting.
+	// The ID of the request. Each request has a unique ID to facilitate troubleshooting.
 	//
 	// example:
 	//
@@ -68,9 +68,9 @@ type ModifyWhitelistTemplateResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//
@@ -152,9 +152,9 @@ func (s *ModifyWhitelistTemplateResponseBody) Validate() error {
 type ModifyWhitelistTemplateResponseBodyData struct {
 	// The returned status. Valid values:
 	//
-	// - **ok**: Normal response.
+	// - **ok**: Normal.
 	//
-	// - **error**: Error response.
+	// - **error**: Error.
 	//
 	// example:
 	//

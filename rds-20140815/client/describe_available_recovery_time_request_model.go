@@ -34,7 +34,7 @@ type DescribeAvailableRecoveryTimeRequest struct {
 	//
 	// 12493****
 	CrossBackupId *int32 `json:"CrossBackupId,omitempty" xml:"CrossBackupId,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// example:
 	//
@@ -47,7 +47,7 @@ type DescribeAvailableRecoveryTimeRequest struct {
 	//
 	// cn-chengdu
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

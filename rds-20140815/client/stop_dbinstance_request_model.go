@@ -22,7 +22,7 @@ type iStopDBInstanceRequest interface {
 }
 
 type StopDBInstanceRequest struct {
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -31,7 +31,7 @@ type StopDBInstanceRequest struct {
 	// rm-bp1q915x50h****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call DescribeRegions to query the most recent region list.
+	// The region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// This parameter is required.
 	//

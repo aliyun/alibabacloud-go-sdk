@@ -21,6 +21,10 @@ type iModifyMaskingRulesResponseBody interface {
 
 type ModifyMaskingRulesResponseBody struct {
 	// The returned data.
+	//
+	// example:
+	//
+	// {"DBInstanceId":"rm-t4n8t18o*****6d5"}
 	Data map[string]*string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The returned message.
 	//

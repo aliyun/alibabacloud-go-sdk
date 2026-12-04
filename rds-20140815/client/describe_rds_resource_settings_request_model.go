@@ -21,11 +21,11 @@ type iDescribeRdsResourceSettingsRequest interface {
 
 type DescribeRdsResourceSettingsRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The resource position. Valid values:
+	// The resource slot.
 	//
-	// - noticeBar: The notification bar.
+	// - noticeBar: notification bar
 	//
-	// - popUp: The pop-up window.
+	// - popUp: pop-up window
 	//
 	// This parameter is required.
 	//

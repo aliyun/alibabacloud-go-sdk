@@ -22,7 +22,7 @@ type iModifyImportTaskRequest interface {
 }
 
 type ModifyImportTaskRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ModifyImportTaskRequest struct {
 	//
 	// rm-2ze63v2p3o3k****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The operation to perform. Valid values:
+	// Valid values:
 	//
 	// - RETRY_IMPORT: Retries the import.
 	//

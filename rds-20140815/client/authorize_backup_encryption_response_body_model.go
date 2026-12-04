@@ -30,7 +30,7 @@ type AuthorizeBackupEncryptionResponseBody struct {
 	//
 	// 1
 	AuthorizationState *int32 `json:"AuthorizationState,omitempty" xml:"AuthorizationState,omitempty"`
-	// The error message.
+	// The error message returned by the API.
 	//
 	// example:
 	//

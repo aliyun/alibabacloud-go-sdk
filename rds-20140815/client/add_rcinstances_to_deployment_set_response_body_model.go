@@ -84,9 +84,9 @@ type AddRCInstancesToDeploymentSetResponseBodyResults struct {
 	RCInstanceId *string `json:"RCInstanceId,omitempty" xml:"RCInstanceId,omitempty"`
 	// The node status. Valid values:
 	//
-	// 	- **Success**: Successful.
+	// 	- **Success**: The operation succeeded.
 	//
-	// 	- **Failed**: Failed.
+	// 	- **Failed**: The operation failed.
 	//
 	// example:
 	//

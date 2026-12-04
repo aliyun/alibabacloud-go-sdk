@@ -20,19 +20,19 @@ type iRenewRCInstanceResponseBody interface {
 }
 
 type RenewRCInstanceResponseBody struct {
-	// The instance ID of the RDS Custom instance.
+	// The RDS Custom instance ID.
 	//
 	// example:
 	//
 	// rc-dh2jf9n6j4s14926****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The order ID.
+	// The order IDs.
 	//
 	// example:
 	//
 	// 23202700556****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The order ID.
+	// The order IDs.
 	//
 	// example:
 	//

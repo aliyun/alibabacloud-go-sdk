@@ -22,7 +22,7 @@ type iListImportTasksRequest interface {
 }
 
 type ListImportTasksRequest struct {
-	// The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// This parameter is required.
 	//

@@ -30,7 +30,7 @@ type SwitchDBInstanceNetTypeResponseBody struct {
 	//
 	// rm-bp1****.mysql.rds.aliyuncs.com
 	OldConnectionString *string `json:"OldConnectionString,omitempty" xml:"OldConnectionString,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

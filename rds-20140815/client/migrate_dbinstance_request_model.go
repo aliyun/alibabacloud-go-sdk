@@ -44,7 +44,7 @@ type MigrateDBInstanceRequest struct {
 	//
 	// rm-uf6wjk5xxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The dedicated cluster ID. You can call the DescribeDedicatedHostGroups operation to query the dedicated cluster ID.
+	// The ID of the dedicated cluster. You can call the DescribeDedicatedHostGroups operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -52,13 +52,13 @@ type MigrateDBInstanceRequest struct {
 	//
 	// dhg-4nxxxxxxx
 	DedicatedHostGroupId *string `json:"DedicatedHostGroupId,omitempty" xml:"DedicatedHostGroupId,omitempty"`
-	// The time when the migration takes effect. Valid values:
+	// The time when the migration is performed. Valid values:
 	//
-	// 	- **Immediately**: The migration takes effect immediately. This is the default value.
+	// 	- **Immediately**: The migration is performed immediately. This is the default value.
 	//
-	// 	- **MaintainTime**: The migration takes effect within the maintenance window.
+	// 	- **MaintainTime**: The migration is performed during the maintenance window.
 	//
-	// 	- **Specified**: The migration takes effect at a specified time.
+	// 	- **Specified**: The migration is performed at a specified time.
 	//
 	// example:
 	//
@@ -73,7 +73,7 @@ type MigrateDBInstanceRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The specified time for the migration. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The specified time when the migration is performed. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
 	//
 	// > This parameter is required when **EffectiveTime*	- is set to **Specified**.
 	//
@@ -81,13 +81,13 @@ type MigrateDBInstanceRequest struct {
 	//
 	// 2019-10-21T10:00:00Z
 	SpecifiedTime *string `json:"SpecifiedTime,omitempty" xml:"SpecifiedTime,omitempty"`
-	// The ID of the destination host to which the primary instance is to be migrated. You can call the DescribeDedicatedHosts operation to query the host ID.
+	// The ID of the destination host to which the primary instance is migrated. You can call the DescribeDedicatedHosts operation to query the ID.
 	//
 	// example:
 	//
 	// i-bpxxxxxxx1
 	TargetDedicatedHostIdForMaster *string `json:"TargetDedicatedHostIdForMaster,omitempty" xml:"TargetDedicatedHostIdForMaster,omitempty"`
-	// The ID of the destination host to which the secondary instance is to be migrated. You can call the DescribeDedicatedHosts operation to query the host ID.
+	// The ID of the destination host to which the secondary instance is migrated. You can call the DescribeDedicatedHosts operation to query the ID.
 	//
 	// example:
 	//

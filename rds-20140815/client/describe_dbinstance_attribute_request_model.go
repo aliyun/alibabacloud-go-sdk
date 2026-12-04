@@ -18,9 +18,9 @@ type iDescribeDBInstanceAttributeRequest interface {
 }
 
 type DescribeDBInstanceAttributeRequest struct {
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
 	//
-	// 	Warning: Do not specify multiple instance IDs for batch queries. Otherwise, the query times out and fails.
+	// > <warning>Do not specify multiple instance IDs for batch queries. Otherwise, the query will time out and fail.</warning>
 	//
 	// This parameter is required.
 	//
@@ -30,9 +30,9 @@ type DescribeDBInstanceAttributeRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The expiration status of the instance. Valid values:
 	//
-	// 	- **True**: The instance has expired.
+	// 	- **True**: Expired.
 	//
-	// 	- **False**: The instance has not expired.
+	// 	- **False**: Not expired.
 	//
 	// example:
 	//

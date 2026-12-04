@@ -16,13 +16,13 @@ type iDescribeBackupDatabaseResponseBody interface {
 }
 
 type DescribeBackupDatabaseResponseBody struct {
-	// The database names, in the format of "db1,db2".
+	// The names of the databases, in the format of "db1,db2".
 	//
 	// example:
 	//
 	// db1,db2
 	DatabaseNames *string `json:"DatabaseNames,omitempty" xml:"DatabaseNames,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

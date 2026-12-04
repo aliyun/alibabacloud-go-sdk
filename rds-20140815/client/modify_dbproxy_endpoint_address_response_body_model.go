@@ -14,7 +14,7 @@ type iModifyDBProxyEndpointAddressResponseBody interface {
 }
 
 type ModifyDBProxyEndpointAddressResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

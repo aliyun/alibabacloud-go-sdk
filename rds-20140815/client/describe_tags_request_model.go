@@ -40,7 +40,7 @@ type DescribeTagsRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
-	// > If this parameter is specified, all tags of the instance are queried, and other filter conditions become invalid.
+	// > If you specify this parameter, all tags of the instance are queried, and other filter conditions become invalid.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeTagsRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The resource type. This parameter has a fixed value.
+	// The resource type. This is a fixed value.
 	//
 	// example:
 	//

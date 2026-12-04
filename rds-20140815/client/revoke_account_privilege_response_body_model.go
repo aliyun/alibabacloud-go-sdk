@@ -14,7 +14,7 @@ type iRevokeAccountPrivilegeResponseBody interface {
 }
 
 type RevokeAccountPrivilegeResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type ModifyTaskInfoResponseBody struct {
 	//
 	// mst.errorcode.success.errormessage
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The ID of the failed task. The ID is returned when a failure occurs.
+	// The ID of the failed task. This parameter is returned when a failure occurs.
 	//
 	// example:
 	//

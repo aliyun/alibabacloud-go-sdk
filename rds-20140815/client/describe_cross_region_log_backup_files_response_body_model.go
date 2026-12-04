@@ -36,14 +36,14 @@ type DescribeCrossRegionLogBackupFilesResponseBody struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The end time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2019-06-15T12:10:00Z
 	EndTime *string                                             `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	Items   *DescribeCrossRegionLogBackupFilesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
-	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+	// The page number. Valid values: integers greater than 0 and up to the maximum integer value.
 	//
 	// Default value: **1**.
 	//
@@ -51,7 +51,7 @@ type DescribeCrossRegionLogBackupFilesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of backup files on the current page.
+	// The number of backup files returned on the current page.
 	//
 	// example:
 	//
@@ -69,13 +69,13 @@ type DescribeCrossRegionLogBackupFilesResponseBody struct {
 	//
 	// DAC241E8-28E6-49DA-BFB0-B2DD090885C1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the query. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2019-05-30T12:10:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//

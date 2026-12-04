@@ -83,7 +83,7 @@ func (s *DescribeRCInstanceIpAddressResponseBody) Validate() error {
 }
 
 type DescribeRCInstanceIpAddressResponseBodyRCInstanceList struct {
-	// The instance ID of the RDS Custom instance.
+	// The instance ID of the Custom instance.
 	//
 	// example:
 	//
@@ -97,9 +97,9 @@ type DescribeRCInstanceIpAddressResponseBodyRCInstanceList struct {
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
 	// The DDoS mitigation status of the instance. Valid values:
 	//
-	// - **normal**: Normal.
+	// - **normal**: Normal
 	//
-	// - **abnormal**: Under attack.
+	// - **abnormal**: Under attack
 	//
 	// example:
 	//
@@ -182,25 +182,25 @@ func (s *DescribeRCInstanceIpAddressResponseBodyRCInstanceList) Validate() error
 }
 
 type DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfig struct {
-	// The basic protection Mitigation Threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.
+	// The basic DDoS mitigation threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 5200
 	BlackholeThreshold *int32 `json:"BlackholeThreshold,omitempty" xml:"BlackholeThreshold,omitempty"`
-	// The traffic scrubbing threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.
+	// The traffic scrubbing threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 300
 	DefenseBpsThreshold *int32 `json:"DefenseBpsThreshold,omitempty" xml:"DefenseBpsThreshold,omitempty"`
-	// The packet rate scrubbing threshold for the assets that are assigned public IP addresses. Unit: pps.
+	// The packet count scrubbing threshold of the assets that are assigned public IP addresses. Unit: pps.
 	//
 	// example:
 	//
 	// 70000
 	DefensePpsThreshold *int32 `json:"DefensePpsThreshold,omitempty" xml:"DefensePpsThreshold,omitempty"`
-	// The burstable Mitigation Threshold for the assets that are assigned public IP addresses. Unit: Mbit/s.
+	// The burstable DDoS mitigation threshold of the assets that are assigned public IP addresses. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -224,7 +224,7 @@ type DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfig struct
 	//
 	// normal
 	IpStatus *string `json:"IpStatus,omitempty" xml:"IpStatus,omitempty"`
-	// The IP version of the instance. Valid values:
+	// The IP protocol version of the instance. Valid values:
 	//
 	// - **v4**
 	//
@@ -234,7 +234,7 @@ type DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfig struct
 	//
 	// v4
 	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
-	// Indicates whether the public IP asset is attached to Anti-DDoS Origin. Valid values:
+	// Indicates whether the asset that is assigned a public IP address is bound to Anti-DDoS Origin. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -244,7 +244,7 @@ type DescribeRCInstanceIpAddressResponseBodyRCInstanceListIpAddressConfig struct
 	//
 	// true
 	IsBgppack *bool `json:"IsBgppack,omitempty" xml:"IsBgppack,omitempty"`
-	// Indicates whether best-effort protection is enabled for the assets that are assigned public IP addresses in Anti-DDoS Origin. Valid values:
+	// Indicates whether the asset that is assigned a public IP address is protected by the best-effort protection feature of Anti-DDoS Origin. Valid values:
 	//
 	// - **0**: Best-effort protection is disabled.
 	//

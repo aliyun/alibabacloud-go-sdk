@@ -24,7 +24,7 @@ type iDescribeOssDownloadsRequest interface {
 }
 
 type DescribeOssDownloadsRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -41,7 +41,7 @@ type DescribeOssDownloadsRequest struct {
 	// 5625458541
 	MigrateTaskId *string `json:"MigrateTaskId,omitempty" xml:"MigrateTaskId,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//

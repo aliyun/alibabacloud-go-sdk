@@ -32,7 +32,7 @@ type iDescribeRCMetricListRequest interface {
 }
 
 type DescribeRCMetricListRequest struct {
-	// The dimensions used to query the monitoring data of specified resources in batches for Custom for SQL Server. Format: a collection of `key:value` pairs.
+	// The dimensions used to batch query the monitoring data of specified resources for Custom for SQL Server. Format: a collection of `key:value` pairs.
 	//
 	// example:
 	//
@@ -56,13 +56,15 @@ type DescribeRCMetricListRequest struct {
 	//
 	// rc-dh2jf9n6j4s14926****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The number of records to return on each page for paging in a paged query. Default value: 1000.
+	// The number of records to return on each page for paging in a paged query.
+	//
+	// Default value: 1000.
 	//
 	// example:
 	//
 	// 1000
 	Length *string `json:"Length,omitempty" xml:"Length,omitempty"`
-	// The [monitored metric](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+	// The [metrics to monitor](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
 	//
 	// This parameter is required.
 	//

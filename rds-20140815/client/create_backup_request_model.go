@@ -28,25 +28,27 @@ type iCreateBackupRequest interface {
 type CreateBackupRequest struct {
 	// The backup method. Valid values:
 	//
-	// 	- **Logical**: logical backup (supported only for ApsaraDB RDS for MySQL instances with local SSDs)
+	// 	- **Logical**: logical backup. This value is supported only for ApsaraDB RDS for MySQL instances with local SSDs.
 	//
-	// 	- **Physical**: physical backup (supported for ApsaraDB RDS for MySQL instances with local SSDs, ApsaraDB RDS for SQL Server, and ApsaraDB RDS for PostgreSQL)
+	// 	- **Physical**: physical backup. This value is supported for ApsaraDB RDS for MySQL instances with local SSDs, ApsaraDB RDS for SQL Server instances, and ApsaraDB RDS for PostgreSQL instances.
 	//
-	// 	- **Snapshot**: snapshot backup (supported for ApsaraDB RDS for MySQL instances with cloud disks, ApsaraDB RDS for SQL Server, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for MariaDB)
+	// 	- **Snapshot**: snapshot backup. This value is supported for ApsaraDB RDS for MySQL instances with cloud disks, ApsaraDB RDS for SQL Server instances, ApsaraDB RDS for PostgreSQL instances, and ApsaraDB RDS for MariaDB instances.
 	//
 	// Default value: **Physical**.
 	//
-	// > 	- When you use logical backup, the database must contain data.
+	// > 	- When you use logical backup, the databases must contain data.
 	//
-	// > 	- ApsaraDB RDS for MariaDB instances support only snapshot backup, but you must set this parameter to **Physical**.
+	// > 	- ApsaraDB RDS for MariaDB instances support only snapshot backup. However, you must set this parameter to **Physical*	- for these instances.
 	//
 	// example:
 	//
 	// Physical
 	BackupMethod *string `json:"BackupMethod,omitempty" xml:"BackupMethod,omitempty"`
-	// - **SQL Server**: When the BackupStrategy parameter is set to db, the BackupMethod parameter is set to Physical, and the BackupType parameter is set to FullBackup, you can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).
+	// The retention period of the backup set.
 	//
-	// - **MySQL**: You can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).
+	// - **ApsaraDB RDS for SQL Server**: When the BackupStrategy parameter is set to db, the BackupMethod parameter is set to Physical, and the BackupType parameter is set to FullBackup, you can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).
+	//
+	// - **ApsaraDB RDS for MySQL**: You can specify the retention period of the backup set. Valid values: 7 to 730 days, and -1 (long-term retention (LTR)).
 	//
 	// example:
 	//
@@ -54,9 +56,9 @@ type CreateBackupRequest struct {
 	BackupRetentionPeriod *int64 `json:"BackupRetentionPeriod,omitempty" xml:"BackupRetentionPeriod,omitempty"`
 	// The backup strategy. Valid values:
 	//
-	// 	- **db**: database-level backup
+	// 	- **db**: database-level backup.
 	//
-	// 	- **instance**: instance-level backup
+	// 	- **instance**: instance-level backup.
 	//
 	// > This parameter takes effect only when the following conditions are met:
 	//
@@ -70,9 +72,9 @@ type CreateBackupRequest struct {
 	BackupStrategy *string `json:"BackupStrategy,omitempty" xml:"BackupStrategy,omitempty"`
 	// The backup type for ApsaraDB RDS for SQL Server instances. Valid values:
 	//
-	// 	- **Auto*	- (default): automatically selects full backup or incremental backup
+	// 	- **Auto**: The system automatically selects full backup or incremental backup. This is the default value.
 	//
-	// 	- **FullBackup**: full backup
+	// 	- **FullBackup**: full backup.
 	//
 	// > This parameter takes effect only when the **BackupMethod*	- parameter is set to **Physical**.
 	//
@@ -80,7 +82,7 @@ type CreateBackupRequest struct {
 	//
 	// Auto
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +90,7 @@ type CreateBackupRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The list of databases. Separate multiple databases with commas (,).
+	// The names of the databases. Separate multiple database names with commas (,).
 	//
 	// > This parameter takes effect only when the **BackupStrategy*	- parameter is set to **db**.
 	//

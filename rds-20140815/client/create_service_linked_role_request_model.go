@@ -23,7 +23,7 @@ type iCreateServiceLinkedRoleRequest interface {
 
 type CreateServiceLinkedRoleRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call DescribeRegions to query the available regions.
+	// The region ID. You can call the DescribeRegions operation to query available regions.
 	//
 	// This parameter is required.
 	//
@@ -35,11 +35,11 @@ type CreateServiceLinkedRoleRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The service-linked role. Valid values:
 	//
-	// - **AliyunServiceRoleForRds**: the service-linked role associate with ApsaraDB RDS for MySQL.
+	// - **AliyunServiceRoleForRds**: the service-linked role for ApsaraDB RDS for MySQL.
 	//
-	// - **AliyunServiceRoleForRdsPgsqlOnEcs**: the service-linked role associate with ApsaraDB RDS for PostgreSQL.
+	// - **AliyunServiceRoleForRdsPgsqlOnEcs**: the service-linked role for ApsaraDB RDS for PostgreSQL.
 	//
-	// - **AliyunServiceRoleForRDSProxyOnEcs**: the service-linked role associate with the database proxy of ApsaraDB RDS for PostgreSQL.
+	// - **AliyunServiceRoleForRDSProxyOnEcs**: the service-linked role for the ApsaraDB RDS for PostgreSQL database proxy.
 	//
 	// This parameter is required.
 	//

@@ -62,7 +62,7 @@ func (s *DescribeAccountMaskingPrivilegeResponseBody) Validate() error {
 }
 
 type DescribeAccountMaskingPrivilegeResponseBodyData struct {
-	// The list of user encryption or masking permissions.
+	// The list of encryption or data masking permissions for the user.
 	UserPrivilege []*DescribeAccountMaskingPrivilegeResponseBodyDataUserPrivilege `json:"UserPrivilege,omitempty" xml:"UserPrivilege,omitempty" type:"Repeated"`
 }
 
@@ -109,7 +109,7 @@ type DescribeAccountMaskingPrivilegeResponseBodyDataUserPrivilege struct {
 	//
 	// restrictedAccess
 	Privilege *string `json:"Privilege,omitempty" xml:"Privilege,omitempty"`
-	// The account name.
+	// The name of the account.
 	//
 	// example:
 	//

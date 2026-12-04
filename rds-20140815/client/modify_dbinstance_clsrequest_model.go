@@ -82,9 +82,9 @@ type ModifyDBInstanceCLSRequest struct {
 	EncryptionKey *string `json:"EncryptionKey,omitempty" xml:"EncryptionKey,omitempty"`
 	// The column encryption key mode. Valid values:
 	//
-	// - client_key: A user-generated random key configured on the client side.
+	// - client_key: Use a user-generated random key configured on the client side.
 	//
-	// - kms_key: A custom key configured by using Alibaba Cloud KMS.
+	// - kms_key: Use a custom key configured by using Alibaba Cloud KMS.
 	//
 	// Note
 	//
@@ -96,9 +96,9 @@ type ModifyDBInstanceCLSRequest struct {
 	EncryptionKeyMode *string `json:"EncryptionKeyMode,omitempty" xml:"EncryptionKeyMode,omitempty"`
 	// The column encryption status. Valid values:
 	//
-	// - 1: Encryption is enabled.
+	// - 1: Enable encryption.
 	//
-	// - 0: Encryption is disabled.
+	// - 0: Disable encryption.
 	//
 	// This parameter is required.
 	//
@@ -116,11 +116,11 @@ type ModifyDBInstanceCLSRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The global resource descriptor of the role, used to specify the specific role. For details, see RAM role overview.
+	// The global resource descriptor of the role, used to specify a specific role. For details, see RAM role overview.
 	//
 	// Note
 	//
-	// This parameter takes effect only when the column encryption key pattern is set to kms_key. If you do not specify this parameter, the internal default value is used.
+	// This parameter takes effect only when the column encryption key mode is kms_key. If this parameter is not specified, the internal default value is used.
 	//
 	// example:
 	//

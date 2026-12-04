@@ -54,7 +54,7 @@ type DescribeRCInstancesRequest struct {
 	//
 	// Instance_Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The keyword used to perform a fuzzy match on the instance description.
+	// The keyword used for fuzzy matching of the instance description.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DescribeRCInstancesRequest struct {
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
 	// The instance ID. This parameter is used to query a single instance.
 	//
-	// > If no instance ID is specified (neither **InstanceId*	- nor **InstanceIds*	- is specified), the details of all RDS Custom instances in the specified region are returned.
+	// > If no instance ID is specified (neither **InstanceId*	- nor **InstanceIds*	- is passed), the details of all RDS Custom instances in the specified region are returned.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type DescribeRCInstancesRequest struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The instance IDs.
 	//
-	// This parameter is used to query multiple instances at a time. Separate multiple instance IDs with commas (,). You can specify up to 100 instance IDs. Input format: `["InstanceId1","InstanceId2"]`.
+	// This parameter is used to query multiple instances at a time. Separate multiple instance IDs with commas (,). You can specify up to 100 instance IDs. Format: `["Instance ID 1","Instance ID 2"]`.
 	//
 	// > If both **InstanceIds*	- and **InstanceId*	- are specified, the value of **InstanceIds*	- prevails.
 	//
@@ -104,7 +104,7 @@ type DescribeRCInstancesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paging query.
+	// The number of entries per page set in the paging settings for a paged query.
 	//
 	// Maximum value: 100. Default value: 10.
 	//
@@ -140,13 +140,13 @@ type DescribeRCInstancesRequest struct {
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags used to filter instances. Input format: `{"TagKey":"TagValue"}`.
+	// The tags used to filter instances. Format: `{"TagKey":"TagValue"}`.
 	//
 	// example:
 	//
 	// {"testRC":"test01"}
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The ID of the VPC.
+	// The ID of the virtual private cloud (VPC).
 	//
 	// example:
 	//

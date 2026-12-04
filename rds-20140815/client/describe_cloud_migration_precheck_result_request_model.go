@@ -28,7 +28,7 @@ type iDescribeCloudMigrationPrecheckResultRequest interface {
 }
 
 type DescribeCloudMigrationPrecheckResultRequest struct {
-	// The instance ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.
+	// The ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type DescribeCloudMigrationPrecheckResultRequest struct {
 	//
 	// pgm-bp102g323jd4****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The page number. Valid values: any positive integer up to the maximum value of the Integer type. Default value: **1**.
+	// The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -55,11 +55,11 @@ type DescribeCloudMigrationPrecheckResultRequest struct {
 	// 30
 	PageSize        *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The internal IP address or public IP address of the self-managed PostgreSQL database.
+	// The internal or public IP address of the self-managed PostgreSQL database.
 	//
-	// - In the one-click cloud migration scenario for a self-managed PostgreSQL database on an ECS instance, set this parameter to the private IP address of the ECS instance. For more information about how to obtain the IP address, see [View IP addresses](https://help.aliyun.com/document_detail/273914.html).
+	// - For the cloud migration of a self-managed PostgreSQL database on an ECS instance, set this parameter to the private IP address of the ECS instance. For more information about how to obtain the IP address, see [View IP addresses](https://help.aliyun.com/document_detail/273914.html).
 	//
-	// - In the one-click cloud migration scenario for a self-managed PostgreSQL database in a data center, set this parameter to the internal IP address of the data center.
+	// - For the cloud migration of a self-managed PostgreSQL database in a data center, set this parameter to the internal IP address of the data center.
 	//
 	// example:
 	//
@@ -71,13 +71,13 @@ type DescribeCloudMigrationPrecheckResultRequest struct {
 	//
 	// 5432
 	SourcePort *int64 `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
-	// The ID of the task. You can obtain the task ID from the response message when you call the CreateCloudMigrationPrecheckTask operation to create a pre-check task for one-click cloud migration.
+	// The ID of the task. You can obtain the task ID from the response when you call the CreateCloudMigrationPrecheckTask operation to create a cloud migration precheck task.
 	//
 	// example:
 	//
 	// 439946016
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The name of the task. You can obtain the task name from the response message when you call the CreateCloudMigrationPrecheckTask operation to create a pre-check task for one-click cloud migration.
+	// The name of the task. You can obtain the task name from the response when you call the CreateCloudMigrationPrecheckTask operation to create a cloud migration precheck task.
 	//
 	// example:
 	//

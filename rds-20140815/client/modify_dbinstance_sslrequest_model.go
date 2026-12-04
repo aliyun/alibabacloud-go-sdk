@@ -52,7 +52,7 @@ type iModifyDBInstanceSSLRequest interface {
 }
 
 type ModifyDBInstanceSSLRequest struct {
-	// The authentication method for ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
+	// The authentication method for ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
 	//
 	// - **cert**
 	//
@@ -60,7 +60,7 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// - **verify-ca**
 	//
-	// - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later.
+	// - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later
 	//
 	// > This parameter can be configured only when ClientCAEnabled is set to **1**.
 	//
@@ -68,11 +68,11 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// cert
 	ACL *string `json:"ACL,omitempty" xml:"ACL,omitempty"`
-	// The certificate type for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
+	// The certificate type for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
 	//
-	// - **aliyun**: Alibaba Cloud certificate. This is the default value.
+	// - **aliyun*	- (default): uses the Alibaba Cloud certificate
 	//
-	// - **custom**: custom certificate.
+	// - **custom**: uses a custom certificate
 	//
 	// > This parameter is required when SSLEnabled is set to **1**.
 	//
@@ -80,7 +80,7 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// aliyun
 	CAType *string `json:"CAType,omitempty" xml:"CAType,omitempty"`
-	// The content of the custom certificate for ApsaraDB RDS for SQL Server instances. Only the `pfx` format is supported.
+	// The content of the custom certificate for ApsaraDB RDS for SQL Server instances. Only the `pfx` certificate format is supported.
 	//
 	// - Public endpoint: `oss-<region ID>.aliyuncs.com:<bucket name>:<certificate file name (with extension)>`
 	//
@@ -90,7 +90,7 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// oss-cn-beijing-internal.aliyuncs.com:zhttest:test.pfx
 	Certificate *string `json:"Certificate,omitempty" xml:"Certificate,omitempty"`
-	// The public key of the client certificate authorization authority for ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+	// The public key of the client certificate authorization authority for ApsaraDB RDS for PostgreSQL cloud disk instances.
 	//
 	// > This parameter is required when ClientCAEnabled is set to **1**.
 	//
@@ -98,17 +98,17 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// -----BEGIN CERTIFICATE-----MIID*****viXk=-----END CERTIFICATE-----
 	ClientCACert *string `json:"ClientCACert,omitempty" xml:"ClientCACert,omitempty"`
-	// Specifies whether to enable the client certificate authority (CA) public key for ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
+	// Specifies whether to enable the client certificate authority (CA) public key for ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
 	//
-	// - **1**: Enabled.
+	// - **1**: enable
 	//
-	// - **0**: Disabled.
+	// - **0**: disable
 	//
 	// example:
 	//
 	// 1
 	ClientCAEnabled *int32 `json:"ClientCAEnabled,omitempty" xml:"ClientCAEnabled,omitempty"`
-	// The client revocation certificate file for ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+	// The client revocation certificate file for ApsaraDB RDS for PostgreSQL cloud disk instances.
 	//
 	// > This parameter is required when ClientCrlEnabled is set to **1**.
 	//
@@ -116,11 +116,11 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// -----BEGIN X509 CRL-----MIIB****19mg==-----END X509 CRL-----
 	ClientCertRevocationList *string `json:"ClientCertRevocationList,omitempty" xml:"ClientCertRevocationList,omitempty"`
-	// Specifies whether to enable the client certificate revocation list (CRL) for ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
+	// Specifies whether to enable the client certificate revocation list (CRL) for ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
 	//
-	// - **1**: Enabled.
+	// - **1**: enable
 	//
-	// - **0**: Disabled.
+	// - **0**: disable
 	//
 	// > This parameter can be configured only when ClientCAEnabled is set to **1**.
 	//
@@ -136,7 +136,7 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// rm-uf6wjk5****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -146,9 +146,9 @@ type ModifyDBInstanceSSLRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The [forced SSL encryption switch](https://help.aliyun.com/document_detail/95715.html) for ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server instances. Valid values:
 	//
-	// - **1**: Enabled.
+	// - **1**: enabled
 	//
-	// - **0**: Disabled.
+	// - **0**: disabled
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// zht123456
 	PassWord *string `json:"PassWord,omitempty" xml:"PassWord,omitempty"`
-	// The authentication method for the replication permission of ApsaraDB RDS for PostgreSQL instances that use cloud disks. Valid values:
+	// The authentication method for the replication permission of ApsaraDB RDS for PostgreSQL cloud disk instances. Valid values:
 	//
 	// - **cert**
 	//
@@ -170,7 +170,7 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// - **verify-ca**
 	//
-	// - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later.
+	// - **verify-full**: supported by ApsaraDB RDS for PostgreSQL 12 and later
 	//
 	// > This parameter can be configured only when ClientCAEnabled is set to **1**.
 	//
@@ -182,15 +182,15 @@ type ModifyDBInstanceSSLRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// Specifies whether to enable SSL encryption. Valid values:
 	//
-	// - **1**: Enabled.
+	// 	- **1**: enable
 	//
-	// - **0**: Disabled.
+	// 	- **0**: disable
 	//
 	// example:
 	//
 	// 1
 	SSLEnabled *int32 `json:"SSLEnabled,omitempty" xml:"SSLEnabled,omitempty"`
-	// The content of the custom certificate for the server of ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+	// The content of the custom certificate for the server in ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL cloud disk instances.
 	//
 	// > This parameter is required when CAType is set to **custom**.
 	//
@@ -198,7 +198,7 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// -----BEGIN CERTIFICATE-----MIID*****QqEP-----END CERTIFICATE-----
 	ServerCert *string `json:"ServerCert,omitempty" xml:"ServerCert,omitempty"`
-	// The private key of the server certificate for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances that use cloud disks.
+	// The private key of the server certificate for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL cloud disk instances.
 	//
 	// > This parameter is required when CAType is set to **custom**.
 	//
@@ -206,9 +206,9 @@ type ModifyDBInstanceSSLRequest struct {
 	//
 	// -----BEGIN PRIVATE KEY-----MIIE****ihfg==-----END PRIVATE KEY-----
 	ServerKey *string `json:"ServerKey,omitempty" xml:"ServerKey,omitempty"`
-	// The [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for ApsaraDB RDS for SQL Server instances. Connections that use a version lower than the specified version are rejected. Valid values: 1.0, 1.1, and 1.2.
+	// Specifies the [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for ApsaraDB RDS for SQL Server instances. Connections using a version lower than the specified version are rejected. Valid values: 1.0, 1.1, and 1.2.
 	//
-	// For example, if you set this parameter to 1.1, the server accepts only client connection requests that use TLS 1.1 and TLS 1.2. Clients that attempt to establish connections by using TLS 1.0 are rejected.
+	// For example, if you select 1.1, the server accepts only client connection requests that use TLS 1.1 or TLS 1.2. Clients that attempt to establish connections by using TLS 1.0 are rejected.
 	//
 	// example:
 	//

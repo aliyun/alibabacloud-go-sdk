@@ -14,7 +14,7 @@ type iModifySQLCollectorRetentionResponseBody interface {
 }
 
 type ModifySQLCollectorRetentionResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

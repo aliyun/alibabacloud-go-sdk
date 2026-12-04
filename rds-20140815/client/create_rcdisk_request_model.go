@@ -50,7 +50,10 @@ type CreateRCDiskRequest struct {
 	//
 	// - **false**: Only an order is generated and no payment is made.
 	//
-	// > If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
+	//
+	//
+	//
+	// > If your payment method has insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
 	//
 	// >
 	//
@@ -64,7 +67,7 @@ type CreateRCDiskRequest struct {
 	//
 	// - **false**: no.
 	//
-	//  > If you purchase the cloud disk on a monthly basis, the auto-renewal epoch is 1 month. If you purchase the cloud disk on a yearly basis, the auto-renewal epoch is 1 year.
+	//  > When you purchase a cloud disk on a monthly basis, the auto-renewal epoch is one month. When you purchase a cloud disk on a yearly basis, the auto-renewal epoch is one year.
 	//
 	// example:
 	//
@@ -90,7 +93,7 @@ type CreateRCDiskRequest struct {
 	//
 	// cloud_auto
 	DiskCategory *string `json:"DiskCategory,omitempty" xml:"DiskCategory,omitempty"`
-	// The name of the cloud disk. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+	// The name of the cloud disk. The name must be 2 to 128 characters in length and can contain Unicode letters (including English letters, Chinese characters, and digits). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
 	//
 	// example:
 	//
@@ -98,31 +101,31 @@ type CreateRCDiskRequest struct {
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - **Postpaid**: pay-as-you-go. Cloud disks of this billing method do not need to be mounted to instances. You can also mount a pay-as-you-go cloud disk to an instance of any billing method during creation as needed.
+	// - **Postpaid**: pay-as-you-go. Cloud disks of this billing method do not need to be mounted to instances. You can also mount them to instances of any billing method during creation as needed.
 	//
-	// - **Prepaid**: subscription. A cloud disk of this billing method must be mounted to a subscription instance. You must specify the **InstanceId*	- parameter, which is the instance ID of a subscription instance.
+	// - **Prepaid**: subscription. Cloud disks of this billing method must be mounted to subscription instances. You must specify the **InstanceId*	- parameter, which is the instance ID of a subscription instance.
 	//
 	// example:
 	//
 	// Postpaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
-	// Instance ID of the instance to which the cloud disk is attached. If **InstanceChargeType*	- is set to **Prepaid**, you must specify instance ID of a subscription instance.
+	// Instance ID of the instance to which the cloud disk is attached. If **InstanceChargeType*	- is set to **Prepaid*	- (subscription), you must specify instance ID of a subscription instance.
 	//
 	// example:
 	//
 	// rc-v28c6k3jupp61m2t****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The performance level of the ESSD. This parameter does not apply to a standard SSD. Valid values:
+	// The performance level of the ESSD cloud disk. This parameter does not apply to a standard SSD. Valid values:
 	//
-	// - **PL0**: A single ESSD can deliver up to 10,000 random read/write IOPS.
+	// - **PL0**: A single ESSD cloud disk can deliver up to 10,000 random read/write IOPS.
 	//
-	// - **PL1*	- (default): A single ESSD can deliver up to 50,000 random read/write IOPS.
+	// - **PL1*	- (default): A single ESSD cloud disk can deliver up to 50,000 random read/write IOPS.
 	//
-	// - **PL2**: A single ESSD can deliver up to 100,000 random read/write IOPS.
+	// - **PL2**: A single ESSD cloud disk can deliver up to 100,000 random read/write IOPS.
 	//
-	// - **PL3**: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
+	// - **PL3**: A single ESSD cloud disk can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/2859916.html).
+	// For more information about how to select the performance level of an ESSD cloud disk, see [ESSD cloud disks](https://help.aliyun.com/document_detail/2859916.html).
 	//
 	// example:
 	//
@@ -162,7 +165,7 @@ type CreateRCDiskRequest struct {
 	//
 	// - **cloud_auto**: 1 to 65,536.
 	//
-	// - **cloud_essd**: The valid values vary based on the value of **PerformanceLevel**.
+	// - **cloud_essd**: The valid values depend on the **PerformanceLevel*	- parameter.
 	//
 	//   - PL0: 1 to 65,536.
 	//
@@ -172,19 +175,19 @@ type CreateRCDiskRequest struct {
 	//
 	//   - PL3: 1,261 to 65,536.
 	//
-	// If you specify the **SnapshotId*	- parameter and the size of the snapshot is greater than the value of **Size**, the created cloud disk is the same size as the snapshot. If the snapshot size is smaller than the value of **Size**, the created cloud disk is the size specified by **Size**.
+	// If you specify the **SnapshotId*	- parameter and the snapshot size is larger than the value of **Size**, the created cloud disk size is the same as the snapshot size. If the snapshot size is smaller than the value of **Size**, the created cloud disk size is the value of **Size**.
 	//
 	// example:
 	//
 	// 2000
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The snapshot used to create the cloud disk.
+	// The ID of the snapshot used to create the cloud disk.
 	//
 	// - You can use RDS Custom snapshots and ECS snapshots (excluding shared snapshots).
 	//
-	// - If the size of the snapshot specified by **SnapshotId*	- is greater than the value of **Size**, the created cloud disk is the same size as the snapshot. If the snapshot size is smaller than the value of **Size**, the created cloud disk is the size specified by **Size**.
+	// - If the size of the snapshot specified by **SnapshotId*	- is larger than the value of **Size**, the created cloud disk size is the same as the snapshot size. If the snapshot size is smaller than the value of **Size**, the created cloud disk size is the value of **Size**.
 	//
-	// - You cannot use snapshots to create elastic ephemeral disks.
+	// - You cannot use snapshots to create ephemeral disks.
 	//
 	// - Snapshots created on or before July 15, 2013 cannot be used to create cloud disks.
 	//
@@ -194,9 +197,9 @@ type CreateRCDiskRequest struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The list of tags.
 	Tag []*CreateRCDiskRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The ID of the active zone.
+	// The zone ID. Ensure that the zone is active.
 	//
-	// This parameter is required if you do not specify the **InstanceId*	- parameter, which is the instance ID of the instance to which the cloud disk is mounted.
+	// This parameter is required when you do not specify the **InstanceId*	- parameter, which is the instance ID of the instance to which the cloud disk is mounted.
 	//
 	// example:
 	//
@@ -370,13 +373,13 @@ func (s *CreateRCDiskRequest) Validate() error {
 }
 
 type CreateRCDiskRequestTag struct {
-	// The tag key. You can specify up to N tag keys at a time. Valid values of N: **1*	- to **20**. Empty strings are not allowed.
+	// The tag key. You can specify N tag keys at a time. Valid values of N: **1*	- to **20**. Empty strings are not allowed.
 	//
 	// example:
 	//
 	// testkey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value that corresponds to the tag key. You can specify up to N tag values at a time. Valid values of N: **1*	- to **20**. Empty strings are allowed.
+	// The tag value that corresponds to the tag key. You can specify N tag values at a time. Valid values of N: **1*	- to **20**. Empty strings are allowed.
 	//
 	// example:
 	//

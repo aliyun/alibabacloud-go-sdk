@@ -36,23 +36,23 @@ type ReplaceRCInstanceSystemDiskRequest struct {
 	//
 	// rc-m5ei7b1w38w2l91x****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Reserved parameter. Not supported.
+	// A reserved parameter. This parameter is not supported.
 	//
 	// example:
 	//
 	// None
 	IsLocalDisk *bool `json:"IsLocalDisk,omitempty" xml:"IsLocalDisk,omitempty"`
-	// The name of the new key pair. If you do not specify this parameter, you must reset the key pair after the operating system is reinstalled.
+	// The name of the new key pair. If you do not specify this parameter, you must configure a key pair after the operating system is reinstalled.
 	//
 	// example:
 	//
 	// testKeyPairName
 	KeyPairName *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
-	// The new logon password for the RDS Custom instance. If you do not specify this parameter, you must reset the logon password after the operating system is reinstalled.
+	// The new logon password for the RDS Custom instance. If you do not specify this parameter, you must set a logon password after the operating system is reinstalled.
 	//
 	// - The password must be 8 to 30 characters in length.
 	//
-	// - The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: ()`~!@#$%^&*-_+=.
+	// - The password must contain characters from at least three of the following categories: uppercase letters, lowercase letters, digits, and special characters. Special characters include: ()`~!@#$%^&*-_+=.
 	//
 	// example:
 	//

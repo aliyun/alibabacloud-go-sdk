@@ -66,21 +66,21 @@ func (s *DescribeRCNodePoolResponseBody) Validate() error {
 }
 
 type DescribeRCNodePoolResponseBodyNodePoolList struct {
-	// Indicates whether automatic payment is enabled. Valid values:
+	// Specifies whether to enable automatic payment. Valid values:
 	//
 	// - **true*	- (default): Automatic payment is enabled. Make sure that your account balance is sufficient.
 	//
-	// - **false**: Only an order is generated and no payment is made.
+	// - **false**: An order is generated but no payment is made.
 	//
 	// example:
 	//
 	// true
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// Indicates whether auto-renewal is enabled for the instance. Valid values:
+	// Specifies whether to enable auto-renewal for the instance. Valid values:
 	//
-	// 	- **true*	- (default): Auto-renewal is enabled.
+	// 	- **true*	- (default): yes
 	//
-	// 	- **false**: Auto-renewal is disabled.
+	// 	- **false**: no
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeRCNodePoolResponseBodyNodePoolList struct {
 	//
 	// c463aaa89e2b84cacacfbf23c4867****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Indicates whether joining an ACK cluster is allowed.
+	// Specifies whether the node pool is allowed to join an ACK cluster.
 	//
 	// example:
 	//
@@ -126,9 +126,9 @@ type DescribeRCNodePoolResponseBodyNodePoolList struct {
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
 	// The billing method. Valid values:
 	//
-	// 	- **Prepaid**: Subscription.
+	// 	- **Prepaid**: subscription
 	//
-	// 	- **Postpaid**: Pay-as-you-go.
+	// 	- **Postpaid**: pay-as-you-go
 	//
 	// example:
 	//
@@ -146,19 +146,19 @@ type DescribeRCNodePoolResponseBodyNodePoolList struct {
 	//
 	// mysql.i8.large.2cm
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// A reserved parameter. This parameter is not supported.
+	// A reserved parameter. This parameter is not currently supported.
 	//
 	// example:
 	//
 	// None
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
-	// A reserved parameter. This parameter is not supported.
+	// A reserved parameter. This parameter is not currently supported.
 	//
 	// example:
 	//
 	// None
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	// A reserved parameter. This parameter is not supported.
+	// A reserved parameter. This parameter is not currently supported.
 	//
 	// example:
 	//
@@ -194,11 +194,11 @@ type DescribeRCNodePoolResponseBodyNodePoolList struct {
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The unit of the subscription duration for the subscription Billable methods. Valid values:
+	// The unit of the billing duration for the subscription billing method. Valid values:
 	//
-	// - **Year**: Year.
+	// - **Year**: year
 	//
-	// - **Month*	- (default): Month.
+	// - **Month*	- (default): month
 	//
 	// example:
 	//
@@ -210,31 +210,31 @@ type DescribeRCNodePoolResponseBodyNodePoolList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-acfmy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// A reserved parameter. This parameter is not supported.
+	// A reserved parameter. This parameter is not currently supported.
 	//
 	// example:
 	//
 	// None
 	SecurityEnhancementStrategy *string `json:"SecurityEnhancementStrategy,omitempty" xml:"SecurityEnhancementStrategy,omitempty"`
-	// The ID of the security group.
+	// The security group ID.
 	//
 	// example:
 	//
 	// sg-uf6av412xaxixuez****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// A reserved parameter. This parameter is not supported.
+	// A reserved parameter. This parameter is not currently supported.
 	//
 	// example:
 	//
 	// None
 	SpotStrategy *string `json:"SpotStrategy,omitempty" xml:"SpotStrategy,omitempty"`
-	// The specifications of the system cloud disk.
+	// The system cloud disk specifications.
 	SystemDisk *DescribeRCNodePoolResponseBodyNodePoolListSystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
 	// The list of tags.
 	Tag []*DescribeRCNodePoolResponseBodyNodePoolListTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
@@ -564,23 +564,23 @@ type DescribeRCNodePoolResponseBodyNodePoolListDataDisk struct {
 	//
 	// cloud_essd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// A reserved parameter. This parameter is not supported.
+	// A reserved parameter. This parameter is not currently supported.
 	//
 	// example:
 	//
 	// None
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// Indicates whether the cloud disk is encrypted. Valid values:
+	// Specifies whether to encrypt the cloud disk. Valid values:
 	//
-	// - **true**: The cloud disk is encrypted.
+	// - **true**: yes
 	//
-	// - **false*	- (default): The cloud disk is not encrypted.
+	// - **false*	- (default): no
 	//
 	// example:
 	//
 	// false
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The performance level of the ESSD cloud disk. Valid values:
+	// The performance level of the cloud disk. Valid values:
 	//
 	// - **PL0**: A single cloud disk delivers up to 10,000 random read/write IOPS.
 	//
@@ -666,7 +666,7 @@ type DescribeRCNodePoolResponseBodyNodePoolListSystemDisk struct {
 	//
 	// cloud_essd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The performance level of the ESSD cloud disk. Valid values:
+	// The performance level of the cloud disk. Valid values:
 	//
 	// - **PL0**: A single cloud disk delivers up to 10,000 random read/write IOPS.
 	//

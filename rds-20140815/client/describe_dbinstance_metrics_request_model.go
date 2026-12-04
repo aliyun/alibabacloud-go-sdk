@@ -18,7 +18,7 @@ type iDescribeDBInstanceMetricsRequest interface {
 }
 
 type DescribeDBInstanceMetricsRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DescribeDBInstanceMetricsRequest struct {
 	//
 	// pgm-bp1s1j103lo6****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//

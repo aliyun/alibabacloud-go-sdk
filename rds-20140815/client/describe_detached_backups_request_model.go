@@ -34,7 +34,7 @@ type iDescribeDetachedBackupsRequest interface {
 }
 
 type DescribeDetachedBackupsRequest struct {
-	// The ID of the backup set.
+	// The backup set ID.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeDetachedBackupsRequest struct {
 	//
 	// Success
 	BackupStatus *string `json:"BackupStatus,omitempty" xml:"BackupStatus,omitempty"`
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DescribeDetachedBackupsRequest struct {
 	//
 	// 2021-03-15T16:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The page number. Valid values: any integer greater than 0 and less than or equal to the maximum integer value.
+	// The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type.
 	//
 	// > Default value: 1.
 	//
@@ -104,7 +104,7 @@ type DescribeDetachedBackupsRequest struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//

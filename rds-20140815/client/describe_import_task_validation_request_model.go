@@ -18,7 +18,7 @@ type iDescribeImportTaskValidationRequest interface {
 }
 
 type DescribeImportTaskValidationRequest struct {
-	// The instance ID. You can call the DescribeDBInstances operation to obtain this ID.
+	// The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
 	//
 	// This parameter is required.
 	//

@@ -28,13 +28,13 @@ type iDescribePostgresExtensionsRequest interface {
 }
 
 type DescribePostgresExtensionsRequest struct {
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribePostgresExtensionsRequest struct {
 	//
 	// pgm-bp156o9ti493****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database. You can call the DescribeDatabases operation to query the database name.
+	// The name of the database. You can call the DescribeDatabases operation to query the name.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type DescribePostgresExtensionsRequest struct {
 	DBName       *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

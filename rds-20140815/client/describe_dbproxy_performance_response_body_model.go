@@ -30,7 +30,7 @@ type DescribeDBProxyPerformanceResponseBody struct {
 	//
 	// lsme****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// An internal parameter. You can ignore this parameter.
+	// The internal parameter. You can ignore this parameter.
 	//
 	// example:
 	//

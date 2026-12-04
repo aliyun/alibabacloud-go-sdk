@@ -58,7 +58,7 @@ type CreateGadInstanceMemberRequest struct {
 	//
 	// cn-hangzhou
 	CentralRegionId *string `json:"CentralRegionId,omitempty" xml:"CentralRegionId,omitempty"`
-	// The JSON array of database information in the central node. All database information in the array is synchronized to the current unit node. Parameter description:
+	// The JSON array of database information on the central node. All database information in the array is used for synchronization to the current unit node. Parameter description:
 	//
 	// 	- **name**: the name of the database.
 	//
@@ -98,7 +98,7 @@ type CreateGadInstanceMemberRequest struct {
 	//
 	// }`
 	//
-	// > For more information, see [Objects for migration, synchronization, or subscription](https://help.aliyun.com/document_detail/209545.html).
+	// > For more information, see [Objects to migrate, synchronize, or subscribe to](https://help.aliyun.com/document_detail/209545.html).
 	//
 	// This parameter is required.
 	//
@@ -207,9 +207,9 @@ func (s *CreateGadInstanceMemberRequest) Validate() error {
 type CreateGadInstanceMemberRequestUnitNode struct {
 	// The name of the new unit node. The naming rules are as follows:
 	//
-	// - The name must be **2*	- to **255*	- characters in length.
+	// - The name must be **2 to 255*	- characters in length.
 	//
-	// - The name must start with a letter or a Chinese character and can contain letters, digits, Chinese characters, underscores (_), and hyphens (-).
+	// - The name must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).
 	//
 	// - The name cannot start with `http://` or `https://`.
 	//
@@ -217,7 +217,7 @@ type CreateGadInstanceMemberRequestUnitNode struct {
 	//
 	// test
 	DBInstanceDescription *string `json:"DBInstanceDescription,omitempty" xml:"DBInstanceDescription,omitempty"`
-	// The storage capacity of the new unit node. Unit: GB. The storage capacity increases in increments of 5 GB. For more information about the valid values, see [Instance types](https://help.aliyun.com/document_detail/26312.html). You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.
+	// The storage capacity of the new unit node. Unit: GB. The value must be a multiple of 5. For more information about the valid values, see [ApsaraDB RDS instance types](https://help.aliyun.com/document_detail/26312.html). You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.
 	//
 	// example:
 	//
@@ -239,19 +239,19 @@ type CreateGadInstanceMemberRequestUnitNode struct {
 	//
 	// cloud_essd
 	DBInstanceStorageType *string `json:"DBInstanceStorageType,omitempty" xml:"DBInstanceStorageType,omitempty"`
-	// The instance type of the new unit node. For more information about the valid values, see [Primary instance types](https://help.aliyun.com/document_detail/26312.html). You can also call the DescribeAvailableResource operation to query the available instance types in the target region.
+	// The instance type of the new unit node. For more information about the valid values, see [Primary ApsaraDB RDS instance types](https://help.aliyun.com/document_detail/26312.html). You can also call the DescribeAvailableResource operation to query the available instance types in the target region.
 	//
 	// example:
 	//
 	// rds.mysql.t1.small
 	DbInstanceClass *string `json:"DbInstanceClass,omitempty" xml:"DbInstanceClass,omitempty"`
-	// The resolution policy for primary key conflicts that occur during synchronization on the new unit node. Valid values:
+	// The resolution policy for primary key conflicts that occur during data synchronization on the new unit node. Valid values:
 	//
-	// 	- **overwrite**: Overwrites the conflicting primary keys in the destination node.
+	// 	- **overwrite**: Overwrites the conflicting primary keys on the destination node.
 	//
 	// 	- **interrupt**: Interrupts the synchronization task, reports an error, and exits.
 	//
-	// 	- **ignore**: Overwrites the conflicting primary keys in the current node.
+	// 	- **ignore**: Overwrites the conflicting primary keys on the current node.
 	//
 	// This parameter is required.
 	//
@@ -305,11 +305,11 @@ type CreateGadInstanceMemberRequestUnitNode struct {
 	//
 	// cn-hangzhou
 	RegionID *string `json:"RegionID,omitempty" xml:"RegionID,omitempty"`
-	// The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. A maximum of 1,000 entries can be added. The following two formats are supported:
+	// The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. A maximum of 1,000 entries can be added. The following formats are supported:
 	//
 	// 	- IP address format, such as `10.10.XX.XX`.
 	//
-	// 	- CIDR format, such as `10.10.XX.XX/24`. **24*	- indicates the length of the prefix in the IP address, and the valid values are **1*	- to **32**.
+	// 	- CIDR format, such as `10.10.XX.XX/24`. **24*	- indicates the length of the prefix in the IP address, and the valid values are **1 to 32**.
 	//
 	// example:
 	//
@@ -337,7 +337,7 @@ type CreateGadInstanceMemberRequestUnitNode struct {
 	//
 	// cn-hangzhou-j
 	ZoneID *string `json:"ZoneID,omitempty" xml:"ZoneID,omitempty"`
-	// The zone ID of the secondary node for the new unit node. You can call the DescribeRegions operation to query the zone ID where the node is active.
+	// The zone ID of the secondary node for the new unit node. You can call the DescribeRegions operation to query the active zones.
 	//
 	// 	- If the value is the same as the **ZoneId*	- of the current unit node, it is a single-zone deployment.
 	//
@@ -347,7 +347,7 @@ type CreateGadInstanceMemberRequestUnitNode struct {
 	//
 	// cn-hangzhou-j
 	ZoneIDSlave1 *string `json:"ZoneIDSlave1,omitempty" xml:"ZoneIDSlave1,omitempty"`
-	// The zone ID of the logger node for the new unit node. You can call the DescribeRegions operation to query the zone ID where the node is active.
+	// The zone ID of the logger node for the new unit node. You can call the DescribeRegions operation to query the active zones.
 	//
 	// 	- If the value is the same as the **ZoneId*	- of the current unit node, it is a single-zone deployment.
 	//

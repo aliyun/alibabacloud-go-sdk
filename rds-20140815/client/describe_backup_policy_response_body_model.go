@@ -88,19 +88,19 @@ type DescribeBackupPolicyResponseBody struct {
 	AdvancedBackupPolicyEnabled *bool                                                 `json:"AdvancedBackupPolicyEnabled,omitempty" xml:"AdvancedBackupPolicyEnabled,omitempty"`
 	AdvancedDataPolicies        *DescribeBackupPolicyResponseBodyAdvancedDataPolicies `json:"AdvancedDataPolicies,omitempty" xml:"AdvancedDataPolicies,omitempty" type:"Struct"`
 	AdvancedLogPolicies         *DescribeBackupPolicyResponseBodyAdvancedLogPolicies  `json:"AdvancedLogPolicies,omitempty" xml:"AdvancedLogPolicies,omitempty" type:"Struct"`
-	// The number of archived backups retained for an **ApsaraDB RDS for MySQL*	- instance.
+	// The number of archive backups retained for the **ApsaraDB RDS for MySQL*	- instance.
 	//
 	// example:
 	//
 	// 1
 	ArchiveBackupKeepCount *string `json:"ArchiveBackupKeepCount,omitempty" xml:"ArchiveBackupKeepCount,omitempty"`
-	// The retention cycle of archived backups for an **ApsaraDB RDS for MySQL*	- instance.
+	// The retention period of archive backups for the **ApsaraDB RDS for MySQL*	- instance.
 	//
 	// example:
 	//
 	// ByMonth
 	ArchiveBackupKeepPolicy *string `json:"ArchiveBackupKeepPolicy,omitempty" xml:"ArchiveBackupKeepPolicy,omitempty"`
-	// The number of days for which archived backups are retained for an **ApsaraDB RDS for MySQL*	- instance.
+	// The number of days for which archive backups are retained for the **ApsaraDB RDS for MySQL*	- instance.
 	//
 	// example:
 	//
@@ -108,9 +108,9 @@ type DescribeBackupPolicyResponseBody struct {
 	ArchiveBackupRetentionPeriod *string `json:"ArchiveBackupRetentionPeriod,omitempty" xml:"ArchiveBackupRetentionPeriod,omitempty"`
 	// The backup interval. Unit: minutes.
 	//
-	// 	- For an ApsaraDB RDS for MySQL instance, this parameter indicates the [snapshot backup frequency](https://help.aliyun.com/document_detail/98818.html) rather than the snapshot backup cycle.
+	// 	- For ApsaraDB RDS for MySQL instances: the [snapshot backup frequency](https://help.aliyun.com/document_detail/98818.html), not the snapshot backup cycle.
 	//
-	// 	- For an ApsaraDB RDS for SQL Server instance, this parameter indicates the log backup frequency.
+	// 	- For ApsaraDB RDS for SQL Server instances: the log backup frequency.
 	//
 	// example:
 	//
@@ -118,35 +118,35 @@ type DescribeBackupPolicyResponseBody struct {
 	BackupInterval *string `json:"BackupInterval,omitempty" xml:"BackupInterval,omitempty"`
 	// Indicates whether log backup is enabled. Valid values:
 	//
-	// 	- **Enable**: yes
+	// 	- **Enable**: yes.
 	//
-	// 	- **Disabled**: no
+	// 	- **Disabled**: no.
 	//
-	// **For an ApsaraDB RDS for SQL Server instance:**
+	// **For ApsaraDB RDS for SQL Server instances:**
 	//
-	// - **Enable*	- is returned only when instance log backup frequency of the instance is set to **Every 5 Minutes**.
+	// - **Enable*	- is returned only when instance log backup frequency is **every 5 minutes**.
 	//
-	// - **Disabled*	- is returned when instance log backup frequency is set to **Every 30 Minutes*	- or **Same as Data Backup**. **Refer to the value of BackupInterval**.
+	// - **Disabled*	- is returned when instance log backup frequency is **every 30 minutes*	- or **the same as the data backup frequency**. **Refer to the value of BackupInterval**.
 	//
 	// example:
 	//
 	// Enable
 	BackupLog *string `json:"BackupLog,omitempty" xml:"BackupLog,omitempty"`
-	// The backup method for an **ApsaraDB RDS for SQL Server instance with cloud disks**. Valid values:
+	// The backup method for **ApsaraDB RDS for SQL Server instances with cloud disks**. Valid values:
 	//
-	// 	- **Physical**: physical backup
+	// 	- **Physical**: physical backup.
 	//
-	// 	- **Snapshot**: snapshot backup
+	// 	- **Snapshot**: snapshot backup.
 	//
 	// example:
 	//
 	// Physical
 	BackupMethod *string `json:"BackupMethod,omitempty" xml:"BackupMethod,omitempty"`
-	// The secondary node backup setting for an **ApsaraDB RDS for SQL Server Cluster Edition*	- instance. Valid values:
+	// The secondary node backup setting for **ApsaraDB RDS for SQL Server Cluster Edition*	- instances. Valid values:
 	//
-	// - **1**: prefer secondary node
+	// - **1**: prefer secondary node.
 	//
-	// - **2**: force primary node
+	// - **2**: force primary node.
 	//
 	// > This parameter is returned only when SupportModifyBackupPriority is set to True.
 	//
@@ -162,11 +162,11 @@ type DescribeBackupPolicyResponseBody struct {
 	BackupRetentionPeriod *int32 `json:"BackupRetentionPeriod,omitempty" xml:"BackupRetentionPeriod,omitempty"`
 	// Indicates whether backup within seconds is enabled for **ApsaraDB RDS for MySQL*	- and **ApsaraDB RDS for PostgreSQL*	- instances. Valid values:
 	//
-	// - **Flash**: enabled
+	// - **Flash**: enabled.
 	//
-	// - **Standard**: disabled
+	// - **Standard**: disabled.
 	//
-	// > This parameter takes effect only when the **BackupPolicyMode*	- parameter is set to **DataBackupPolicy**.
+	// > This parameter takes effect only when **BackupPolicyMode*	- is set to **DataBackupPolicy**.
 	//
 	// example:
 	//
@@ -174,15 +174,15 @@ type DescribeBackupPolicyResponseBody struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The backup compression method. Valid values:
 	//
-	// 	- **0**: no compression
+	// 	- **0**: no compression.
 	//
-	// 	- **1**: zlib compression
+	// 	- **1**: zlib compression.
 	//
-	// 	- **2**: parallel zlib compression
+	// 	- **2**: parallel zlib compression.
 	//
-	// 	- **4**: QuickLZ compression with database and table restoration enabled
+	// 	- **4**: quicklz compression with database and table restoration enabled.
 	//
-	// 	- **8**: QuickLZ compression without database and table restoration supported
+	// 	- **8**: quicklz compression without database and table restoration supported.
 	//
 	// example:
 	//
@@ -190,15 +190,15 @@ type DescribeBackupPolicyResponseBody struct {
 	CompressType *string `json:"CompressType,omitempty" xml:"CompressType,omitempty"`
 	// Indicates whether log backup is enabled. Valid values:
 	//
-	// 	- **1**: enabled
+	// 	- **1**: enabled.
 	//
-	// 	- **0**: disabled
+	// 	- **0**: disabled.
 	//
-	// **For an ApsaraDB RDS for SQL Server instance:**
+	// **For ApsaraDB RDS for SQL Server instances:**
 	//
-	// - **1*	- is returned only when instance log backup frequency of the instance is set to **Every 5 Minutes**.
+	// - **1*	- is returned only when instance log backup frequency is **every 5 minutes**.
 	//
-	// - **0*	- is returned when instance log backup frequency is set to **Every 30 Minutes*	- or **Same as Data Backup**. **Refer to the value of BackupInterval**.
+	// - **0*	- is returned when instance log backup frequency is **every 30 minutes*	- or **the same as the data backup frequency**. **Refer to the value of BackupInterval**.
 	//
 	// example:
 	//
@@ -210,21 +210,21 @@ type DescribeBackupPolicyResponseBody struct {
 	//
 	// False
 	EnableImmutableBackup *bool `json:"EnableImmutableBackup,omitempty" xml:"EnableImmutableBackup,omitempty"`
-	// Indicates whether incremental backup is enabled for an **ApsaraDB RDS for SQL Server*	- instance. Valid values:
+	// Indicates whether incremental backup is enabled for the **ApsaraDB RDS for SQL Server*	- instance. Valid values:
 	//
-	// 	- **True**: yes
+	// 	- **True**: yes.
 	//
-	// 	- **False**: no
+	// 	- **False**: no.
 	//
 	// example:
 	//
 	// True
 	EnableIncrementDataBackup *bool `json:"EnableIncrementDataBackup,omitempty" xml:"EnableIncrementDataBackup,omitempty"`
-	// Indicates whether point-in-time recovery (PITR) is enabled for an **ApsaraDB RDS for MySQL*	- instance. PITR is an upgraded version of log backup. Valid values:
+	// Indicates whether point-in-time recovery (PITR) is enabled for the **ApsaraDB RDS for MySQL*	- instance. PITR is an upgraded version of log backup. Valid values:
 	//
-	// - **True**: yes
+	// - **True**: yes.
 	//
-	// - **False**: no
+	// - **False**: no.
 	//
 	// > For more information, see [Configure a point-in-time recovery policy](https://help.aliyun.com/document_detail/2666046.html).
 	//
@@ -232,37 +232,37 @@ type DescribeBackupPolicyResponseBody struct {
 	//
 	// True
 	EnablePitrProtection *bool `json:"EnablePitrProtection,omitempty" xml:"EnablePitrProtection,omitempty"`
-	// Indicates whether binary logs are forcibly deleted when the storage usage of an **ApsaraDB RDS for MySQL*	- instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:
+	// Indicates whether binary logs are forcibly deleted when the storage usage of the **ApsaraDB RDS for MySQL*	- instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:
 	//
-	// 	- **Disable**: no
+	// 	- **Disable**: no.
 	//
-	// 	- **Enable**: yes
+	// 	- **Enable**: yes.
 	//
 	// example:
 	//
 	// Enable
 	HighSpaceUsageProtection *string `json:"HighSpaceUsageProtection,omitempty" xml:"HighSpaceUsageProtection,omitempty"`
-	// The interval for high-frequency incremental backups. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.
+	// The high-frequency incremental backup interval. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.
 	//
 	// example:
 	//
 	// 120
 	IncBackupInterval *int32 `json:"IncBackupInterval,omitempty" xml:"IncBackupInterval,omitempty"`
-	// The number of hours for which local binary log backups are retained for an **ApsaraDB RDS for MySQL*	- instance.
+	// The number of hours for which binary log backups are retained for the **ApsaraDB RDS for MySQL*	- instance.
 	//
 	// example:
 	//
 	// 0
 	LocalLogRetentionHours *int32 `json:"LocalLogRetentionHours,omitempty" xml:"LocalLogRetentionHours,omitempty"`
-	// The maximum storage usage of binary logs for an **ApsaraDB RDS for MySQL*	- instance.
+	// The maximum storage usage of binary logs for the **ApsaraDB RDS for MySQL*	- instance.
 	//
 	// example:
 	//
 	// 30
 	LocalLogRetentionSpace *string `json:"LocalLogRetentionSpace,omitempty" xml:"LocalLogRetentionSpace,omitempty"`
-	// The log backup frequency for an **ApsaraDB RDS for SQL Server*	- instance. Valid values:
+	// The log backup frequency for the **ApsaraDB RDS for SQL Server*	- instance. Valid values:
 	//
-	// 	- **LogInterval**: every 30 minutes
+	// 	- **LogInterval**: every 30 minutes.
 	//
 	// 	- Default value: the same as the data backup cycle specified by **PreferredBackupPeriod**.
 	//
@@ -270,7 +270,7 @@ type DescribeBackupPolicyResponseBody struct {
 	//
 	// LogInterval
 	LogBackupFrequency *string `json:"LogBackupFrequency,omitempty" xml:"LogBackupFrequency,omitempty"`
-	// The number of local binary logs retained for an **ApsaraDB RDS for MySQL*	- instance.
+	// The number of local binary logs retained for the **ApsaraDB RDS for MySQL*	- instance.
 	//
 	// example:
 	//
@@ -282,7 +282,7 @@ type DescribeBackupPolicyResponseBody struct {
 	//
 	// 7
 	LogBackupRetentionPeriod *int32 `json:"LogBackupRetentionPeriod,omitempty" xml:"LogBackupRetentionPeriod,omitempty"`
-	// The number of days to which an **ApsaraDB RDS for MySQL*	- instance can be restored by using PITR.
+	// The number of days for which point-in-time recovery is supported for the **ApsaraDB RDS for MySQL*	- instance.
 	//
 	// example:
 	//
@@ -290,19 +290,19 @@ type DescribeBackupPolicyResponseBody struct {
 	PitrRetentionPeriod *int32 `json:"PitrRetentionPeriod,omitempty" xml:"PitrRetentionPeriod,omitempty"`
 	// The data backup cycle. Separate multiple values with commas (,). Valid values:
 	//
-	// 	- **Monday**: Monday
+	// 	- **Monday**: Monday.
 	//
-	// 	- **Tuesday**: Tuesday
+	// 	- **Tuesday**: Tuesday.
 	//
-	// 	- **Wednesday**: Wednesday
+	// 	- **Wednesday**: Wednesday.
 	//
-	// 	- **Thursday**: Thursday
+	// 	- **Thursday**: Thursday.
 	//
-	// 	- **Friday**: Friday
+	// 	- **Friday**: Friday.
 	//
-	// 	- **Saturday**: Saturday
+	// 	- **Saturday**: Saturday.
 	//
-	// 	- **Sunday**: Sunday
+	// 	- **Sunday**: Sunday.
 	//
 	// example:
 	//
@@ -314,19 +314,19 @@ type DescribeBackupPolicyResponseBody struct {
 	//
 	// 15:00Z-16:00Z
 	PreferredBackupTime *string `json:"PreferredBackupTime,omitempty" xml:"PreferredBackupTime,omitempty"`
-	// The time of the next backup. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).
+	// The next backup time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC).
 	//
 	// example:
 	//
 	// 2018-01-19T15:15Z
 	PreferredNextBackupTime *string `json:"PreferredNextBackupTime,omitempty" xml:"PreferredNextBackupTime,omitempty"`
-	// The data retention policy for archived backups of a deleted **ApsaraDB RDS for MySQL*	- instance. Valid values:
+	// The data retention policy for archive backups of deleted **ApsaraDB RDS for MySQL*	- instances. Valid values:
 	//
-	// 	- **None**: does not retain archived backups
+	// 	- **None**: do not retain.
 	//
-	// 	- **Lastest**: retains only the last archived backup
+	// 	- **Lastest**: retain the last one.
 	//
-	// 	- **All**: retains all archived backups
+	// 	- **All**: retain all.
 	//
 	// example:
 	//
@@ -338,11 +338,11 @@ type DescribeBackupPolicyResponseBody struct {
 	//
 	// B87E2AB3-B7C9-4394-9160-7F639F732031
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the secondary node backup option can be modified for an **ApsaraDB RDS for SQL Server*	- instance. Valid values:
+	// Indicates whether the secondary node backup option can be modified for the **ApsaraDB RDS for SQL Server*	- instance. Valid values:
 	//
-	// - **True**: yes
+	// - **True**: yes.
 	//
-	// - **False**: no
+	// - **False**: no.
 	//
 	// example:
 	//
@@ -354,21 +354,21 @@ type DescribeBackupPolicyResponseBody struct {
 	//
 	// 0
 	SupportReleasedKeep *int32 `json:"SupportReleasedKeep,omitempty" xml:"SupportReleasedKeep,omitempty"`
-	// Indicates whether snapshot backup is supported for an **ApsaraDB RDS for SQL Server*	- instance. Valid values:
+	// Indicates whether snapshot backup is supported for the **ApsaraDB RDS for SQL Server*	- instance. Valid values:
 	//
-	// - **1**: yes
+	// - **1**: yes.
 	//
-	// - **0**: no
+	// - **0**: no.
 	//
 	// example:
 	//
 	// 1
 	SupportVolumeShadowCopy *int32 `json:"SupportVolumeShadowCopy,omitempty" xml:"SupportVolumeShadowCopy,omitempty"`
-	// Indicates whether the [5-minute log backup feature](https://help.aliyun.com/document_detail/95717.html) is supported for an **ApsaraDB RDS for SQL Server*	- instance. Valid values:
+	// Indicates whether the [5-minute log backup feature](https://help.aliyun.com/document_detail/95717.html) is supported for the **ApsaraDB RDS for SQL Server*	- instance. Valid values:
 	//
-	// - **0**: not supported
+	// - **0**: not supported.
 	//
-	// - **1**: supported
+	// - **1**: supported.
 	//
 	// example:
 	//

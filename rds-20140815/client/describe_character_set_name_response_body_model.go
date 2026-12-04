@@ -19,7 +19,7 @@ type iDescribeCharacterSetNameResponseBody interface {
 
 type DescribeCharacterSetNameResponseBody struct {
 	CharacterSetNameItems *DescribeCharacterSetNameResponseBodyCharacterSetNameItems `json:"CharacterSetNameItems,omitempty" xml:"CharacterSetNameItems,omitempty" type:"Struct"`
-	// The type of the database engine.
+	// The database engine type.
 	//
 	// example:
 	//

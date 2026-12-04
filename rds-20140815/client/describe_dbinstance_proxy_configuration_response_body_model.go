@@ -47,7 +47,7 @@ type DescribeDBInstanceProxyConfigurationResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"check_interval_seconds\\":\\"0\\",\\"max_failed_login_attempts\\":\\"0\\",\\"blocking_seconds\\":\\"0\\",\\"status\\":\\"Disable\\"}
+	// {\"check_interval_seconds\":\"0\",\"max_failed_login_attempts\":\"0\",\"blocking_seconds\":\"0\",\"status\":\"Disable\"}
 	AttacksProtectionConfiguration *string `json:"AttacksProtectionConfiguration,omitempty" xml:"AttacksProtectionConfiguration,omitempty"`
 	// Indicates whether short-lived connection optimization is enabled. Valid values:
 	//
@@ -61,7 +61,7 @@ type DescribeDBInstanceProxyConfigurationResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"status\\":\\"Disable\\"}
+	// {\"status\":\"Disable\"}
 	PersistentConnectionsConfiguration *string `json:"PersistentConnectionsConfiguration,omitempty" xml:"PersistentConnectionsConfiguration,omitempty"`
 	// The request ID.
 	//
@@ -81,7 +81,7 @@ type DescribeDBInstanceProxyConfigurationResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"status\\":\\"Enable\\"}
+	// {\"status\":\"Enable\"}
 	TransparentSwitchConfiguration *string `json:"TransparentSwitchConfiguration,omitempty" xml:"TransparentSwitchConfiguration,omitempty"`
 }
 

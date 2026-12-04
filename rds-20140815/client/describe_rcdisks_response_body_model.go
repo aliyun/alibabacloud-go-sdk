@@ -117,41 +117,41 @@ func (s *DescribeRCDisksResponseBody) Validate() error {
 }
 
 type DescribeRCDisksResponseBodyDisks struct {
-	// The time when the disk was attached.
+	// The time when the cloud disk was attached.
 	//
 	// example:
 	//
 	// 2017-12-05T2340:00Z
 	AttachedTime *string `json:"AttachedTime,omitempty" xml:"AttachedTime,omitempty"`
-	// Indicates whether burstable performance is enabled. Valid values:
+	// Specifies whether bursting is enabled. Valid values:
 	//
 	// - true: Yes.
 	//
 	// - false: No.
 	//
-	// This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see ESSD AutoPL cloud disks.
+	// This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see ESSD AutoPL disks.
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The disk category. Valid values:
+	// The category of the cloud disk. Valid values:
 	//
-	// - **cloud_efficiency**: Ultra cloud disk.
+	// - **cloud_efficiency**: ultra disk
 	//
-	// - **cloud_ssd**: Standard SSD cloud disk.
+	// - **cloud_ssd**: standard SSD
 	//
-	// - **cloud_essd**: ESSD cloud disk.
+	// - **cloud_essd**: ESSD
 	//
-	// - **cloud_auto**: Premium performance disk.
+	// - **cloud_auto**: premium performance disk
 	//
 	// example:
 	//
 	// cloud_auto
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The time when the cloud disk was created. The time follows the ISO 8601 standard and is displayed in UTC.
+	// The time when the cloud disk was created. The time is displayed in UTC and follows the ISO 8601 standard.
 	//
 	// example:
 	//
 	// 2024-10-22T02:41:37Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// Indicates whether automatic snapshots are deleted along with the cloud disk. Valid values:
+	// Specifies whether to delete automatic snapshots when the cloud disk is released. Valid values:
 	//
 	// - true: Deletes the snapshots on the cloud disk.
 	//
@@ -161,53 +161,53 @@ type DescribeRCDisksResponseBodyDisks struct {
 	//
 	// true
 	DeleteAutoSnapshot *bool `json:"DeleteAutoSnapshot,omitempty" xml:"DeleteAutoSnapshot,omitempty"`
-	// Indicates whether the disk is released when the instance is released. Valid values:
+	// Specifies whether to release the cloud disk when the instance is released. Valid values:
 	//
-	// - true: The disk is released when the instance is released.
+	// - true: Releases the cloud disk when the instance is released.
 	//
-	// - false: The disk is retained when the instance is released.
+	// - false: Retains the cloud disk when the instance is released.
 	//
 	// example:
 	//
 	// true
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// The disk description.
+	// The description of the cloud disk.
 	//
 	// example:
 	//
 	// zd_test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The mount point of the disk.
+	// The mount point of the cloud disk.
 	//
 	// example:
 	//
 	// /dev/xvda
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The billing method of the disk.
+	// The billing method of the cloud disk.
 	//
-	// Only **PostPaid*	- (pay-as-you-go) is supported.
+	// Only **PostPaid*	- is supported: pay-as-you-go.
 	//
 	// example:
 	//
 	// PostPaid
 	DiskChargeType *string `json:"DiskChargeType,omitempty" xml:"DiskChargeType,omitempty"`
-	// The disk ID.
+	// The cloud disk ID.
 	//
 	// example:
 	//
 	// rcd-wz9f3peueu5npsl****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// The disk name.
+	// The cloud disk name.
 	//
 	// example:
 	//
 	// fvt-ecs-bcfb3627
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
-	// Indicates whether the cloud disk is encrypted. Valid values:
+	// Specifies whether to filter only encrypted cloud disks. Valid values:
 	//
 	// - true: Yes.
 	//
-	// - false: No.
+	// - false (default): No.
 	//
 	// example:
 	//
@@ -219,7 +219,7 @@ type DescribeRCDisksResponseBodyDisks struct {
 	//
 	// none
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × capacity - baseline performance}. Baseline performance = min{1,800 + 50 × capacity, 50,000}.
+	// The provisioned read and write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}. Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
 	//
 	// This parameter is supported only when Category is set to cloud_auto.
 	//
@@ -227,7 +227,7 @@ type DescribeRCDisksResponseBodyDisks struct {
 	//
 	// 4000
 	IOPS *int64 `json:"IOPS,omitempty" xml:"IOPS,omitempty"`
-	// The ID of the image used to create the RDS Custom instance. This parameter has a value only if the cloud disk was created from an image. Otherwise, the value is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
+	// The ID of the image used to create the RDS Custom instance. This parameter has a value only if the cloud disk was created from an image. Otherwise, this parameter is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
 	//
 	// example:
 	//
@@ -239,21 +239,21 @@ type DescribeRCDisksResponseBodyDisks struct {
 	//
 	// rc-e8w1cn7634kiam****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The performance level of the ESSD cloud disk (not standard SSD). Valid values:
+	// The performance level of the ESSD. Valid values:
 	//
-	// - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+	// - PL0: up to 10,000 random read/write IOPS per disk
 	//
-	// - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
+	// - PL1: up to 50,000 random read/write IOPS per disk
 	//
-	// - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
+	// - PL2: up to 100,000 random read/write IOPS per disk
 	//
-	// - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
+	// - PL3: up to 1,000,000 random read/write IOPS per disk
 	//
 	// example:
 	//
 	// PL0
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// Indicates whether the disk is removable.
+	// Specifies whether the cloud disk is detachable.
 	Portable *bool `json:"Portable,omitempty" xml:"Portable,omitempty"`
 	// The region ID.
 	//
@@ -261,37 +261,35 @@ type DescribeRCDisksResponseBodyDisks struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the disk belongs.
+	// The ID of the resource group to which the cloud disk belongs.
 	//
 	// example:
 	//
 	// rg-aekzescnje5khnq
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The serial number of the disk.
+	// The serial number of the cloud disk.
 	//
 	// example:
 	//
 	// bp18um4r4f2fve2****
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
-	// The disk size. Unit: GiB.
+	// The size of the cloud disk. Unit: GiB.
 	//
 	// example:
 	//
 	// 60
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The ID of the snapshot used to create the cloud disk.
-	//
-	// If no snapshot was specified when the cloud disk was created, the value is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
+	// The ID of the snapshot used to create the cloud disk. If no snapshot was specified when the cloud disk was created, this parameter is empty. The value remains unchanged throughout the lifecycle of the cloud disk.
 	//
 	// example:
 	//
 	// rcds-bp67acfmxazb4p****
 	SourceSnapshotId *string `json:"SourceSnapshotId,omitempty" xml:"SourceSnapshotId,omitempty"`
-	// The disk status. Valid values:
+	// The cloud disk status. Valid values:
 	//
 	// - In_use: In use.
 	//
-	// - Available: Available.
+	// - Available: Unattached.
 	//
 	// - Attaching: Attaching.
 	//
@@ -305,7 +303,7 @@ type DescribeRCDisksResponseBodyDisks struct {
 	//
 	// In_use
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk is in a public cloud block storage cluster, the value is empty.
+	// The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk is in a public cloud block storage cluster, this parameter is empty.
 	//
 	// example:
 	//
@@ -317,9 +315,9 @@ type DescribeRCDisksResponseBodyDisks struct {
 	//
 	// ss-i-bp1j4i2jdf3owlhe****
 	StorageSetId *string `json:"StorageSetId,omitempty" xml:"StorageSetId,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tag []*DescribeRCDisksResponseBodyDisksTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The disk type. Valid values:
+	// The cloud disk type. Valid values:
 	//
 	// - system: System cloud disk.
 	//

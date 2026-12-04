@@ -34,7 +34,7 @@ type iDescribeDBProxyPerformanceRequest interface {
 }
 
 type DescribeDBProxyPerformanceRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// rm-t4n3a****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// A reserved parameter. You do not need to specify this parameter.
+	// The reserved parameter. You do not need to configure this parameter.
 	//
 	// example:
 	//
@@ -58,13 +58,15 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// exclusive
 	DBProxyInstanceType *string `json:"DBProxyInstanceType,omitempty" xml:"DBProxyInstanceType,omitempty"`
-	// The aggregation dimension. You cannot specify both service and server at the same time. Valid values:
+	// The aggregation dimension. Valid values:
 	//
 	// - service: aggregates monitoring metrics by proxy endpoint.
 	//
 	// - node: aggregates monitoring metrics by proxy node.
 	//
 	// - server: aggregates monitoring metrics by database node.
+	//
+	// You cannot specify both service and server at the same time.
 	//
 	// example:
 	//
@@ -74,7 +76,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// service
 	Dimension *string `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
-	// The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+	// The end time of the query. The end time must be later than or equal to the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//
@@ -102,7 +104,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// - **Maxscale_CpuUsage**: CPU utilization
 	//
-	// To query multiple performance metrics, separate the metrics with commas (,). You can query up to six performance metrics at a time.
+	// To query multiple performance metrics, separate them with commas (,). You can query up to six performance metrics at a time.
 	//
 	// This parameter is required.
 	//
@@ -111,7 +113,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	// Maxscale_CpuUsage
 	MetricsName *string `json:"MetricsName,omitempty" xml:"MetricsName,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query the ID.
 	//
 	// This parameter is required.
 	//

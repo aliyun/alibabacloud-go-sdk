@@ -30,7 +30,7 @@ type iDescribeUpgradeMajorVersionTasksRequest interface {
 }
 
 type DescribeUpgradeMajorVersionTasksRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeUpgradeMajorVersionTasksRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The page number.
 	//
-	// Valid values: an integer greater than 0 and up to the maximum value of the Integer data type.
+	// Valid values: a positive integer up to the maximum value of the Integer data type.
 	//
 	// Default value: **1**.
 	//
@@ -80,7 +80,7 @@ type DescribeUpgradeMajorVersionTasksRequest struct {
 	//
 	// 12.0
 	TargetMajorVersion *string `json:"TargetMajorVersion,omitempty" xml:"TargetMajorVersion,omitempty"`
-	// A reserved parameter. No configuration is required.
+	// A reserved parameter. You do not need to specify this parameter.
 	//
 	// example:
 	//

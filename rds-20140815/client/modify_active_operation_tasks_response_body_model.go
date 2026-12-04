@@ -16,7 +16,7 @@ type iModifyActiveOperationTasksResponseBody interface {
 }
 
 type ModifyActiveOperationTasksResponseBody struct {
-	// The O&M task IDs. Multiple IDs are separated with commas (,).
+	// The IDs of the O&M tasks. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//

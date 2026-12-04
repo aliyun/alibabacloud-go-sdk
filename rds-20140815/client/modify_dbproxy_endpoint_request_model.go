@@ -62,27 +62,27 @@ type ModifyDBProxyEndpointRequest struct {
 	//
 	// 10
 	CausalConsistReadTimeout *string `json:"CausalConsistReadTimeout,omitempty" xml:"CausalConsistReadTimeout,omitempty"`
-	// The proxy features to be enabled for the proxy endpoint. Separate multiple features with semicolons (;). Format: `Feature 1:Status;Feature 2:Status;...`. Do not add a semicolon (;) at the end.
+	// The proxy features that you want to enable for the proxy endpoint. Separate multiple features with semicolons (;). Format: `Feature 1:Status;Feature 2:Status;...`. Do not add a semicolon (;) at the end.
 	//
 	// Valid values for features:
 	//
-	// 	- **ReadWriteSpliting**: read/write splitting
+	// 	- **ReadWriteSpliting**: Read/write splitting.
 	//
-	// 	- **ConnectionPersist**: connection pool
+	// 	- **ConnectionPersist**: Connection pool.
 	//
-	// 	- **TransactionReadSqlRouteOptimizeStatus**: transaction splitting
+	// 	- **TransactionReadSqlRouteOptimizeStatus**: Transaction splitting.
 	//
-	// 	- **AZProximityAccess**: nearest access
+	// 	- **AZProximityAccess**: Nearest access.
 	//
-	// 	- **CausalConsistRead**: read consistency
+	// 	- **CausalConsistRead**: Read consistency.
 	//
-	// 	- **HtapFilter**: HTAP automatic request distribution among row store and column store nodes
+	// 	- **HtapFilter**: HTAP automatic request distribution among row store and column store nodes.
 	//
 	// Valid values for status:
 	//
-	// 	- **1**: enabled
+	// 	- **1**: Enabled.
 	//
-	// 	- **0**: disabled
+	// 	- **0**: Disabled.
 	//
 	// > - ApsaraDB RDS for PostgreSQL supports only **ReadWriteSpliting**.
 	//
@@ -92,7 +92,7 @@ type ModifyDBProxyEndpointRequest struct {
 	//
 	// ReadWriteSpliting:1;ConnectionPersist:0
 	ConfigDBProxyFeatures *string `json:"ConfigDBProxyFeatures,omitempty" xml:"ConfigDBProxyFeatures,omitempty"`
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -110,19 +110,19 @@ type ModifyDBProxyEndpointRequest struct {
 	//
 	// gos787jog2wk0y****
 	DBProxyEndpointId *string `json:"DBProxyEndpointId,omitempty" xml:"DBProxyEndpointId,omitempty"`
-	// The database proxy engine type. This parameter is deprecated and does not need to be specified.
+	// This parameter is deprecated and does not need to be configured.
 	//
 	// example:
 	//
 	// normal
 	DBProxyEngineType *string `json:"DBProxyEngineType,omitempty" xml:"DBProxyEngineType,omitempty"`
-	// The description of the proxy terminal.
+	// The description of the proxy endpoint.
 	//
 	// example:
 	//
 	// test-proxy
 	DbEndpointAliases *string `json:"DbEndpointAliases,omitempty" xml:"DbEndpointAliases,omitempty"`
-	// The execution cost threshold to execute SQL in HTAP automatic request distribution among row store and column store nodes.
+	// The execution cost threshold for SQL statements in HTAP automatic request distribution among row store and column store nodes.
 	//
 	// example:
 	//
@@ -136,11 +136,11 @@ type ModifyDBProxyEndpointRequest struct {
 	DbEndpointMinSlaveCount *string `json:"DbEndpointMinSlaveCount,omitempty" xml:"DbEndpointMinSlaveCount,omitempty"`
 	// The operation type. Valid values:
 	//
-	// 	- **Modify**: Modifies the proxy terminal. This is the default value.
+	// 	- **Modify**: Modifies the proxy endpoint. This is the default value.
 	//
-	// 	- **Create**: Creates a proxy terminal.
+	// 	- **Create**: Creates a proxy endpoint.
 	//
-	// 	- **Delete**: Deletes a proxy terminal.
+	// 	- **Delete**: Deletes the proxy endpoint.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ModifyDBProxyEndpointRequest struct {
 	DbEndpointOperator *string `json:"DbEndpointOperator,omitempty" xml:"DbEndpointOperator,omitempty"`
 	// The read/write mode. Valid values:
 	//
-	// 	- **ReadWrite**: Connects to the primary instance and accepts write requests.
+	// 	- **ReadWrite**: Connects to the primary instance and can accept write requests.
 	//
 	// 	- **ReadOnly**: Does not connect to the primary instance and cannot accept write requests. This is the default value.
 	//
@@ -160,27 +160,27 @@ type ModifyDBProxyEndpointRequest struct {
 	//
 	// ReadWrite
 	DbEndpointReadWriteMode *string `json:"DbEndpointReadWriteMode,omitempty" xml:"DbEndpointReadWriteMode,omitempty"`
-	// The type of the proxy terminal. This parameter is reserved and does not need to be specified.
+	// The type of the proxy endpoint. This parameter is reserved and does not need to be specified.
 	//
 	// example:
 	//
 	// RWSplit
 	DbEndpointType *string `json:"DbEndpointType,omitempty" xml:"DbEndpointType,omitempty"`
-	// The specific time when the modification takes effect. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+	// The specific time when the modification takes effect. Specify the time in the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
-	// >This parameter is required when **EffectiveTime*	- is set to **SpecificTime**.
+	// >**EffectiveTime*	- is required when **SpecificTime*	- is set to **SpecificTime**.
 	//
 	// example:
 	//
 	// 2023-05-06T07:08:09Z
 	EffectiveSpecificTime *string `json:"EffectiveSpecificTime,omitempty" xml:"EffectiveSpecificTime,omitempty"`
-	// The effective period. Valid values:
+	// The time when the modification takes effect. Valid values:
 	//
-	// 	- **Immediate**: Takes effect immediately.
+	// 	- **Immediate**: The modification immediately takes effect.
 	//
-	// 	- **MaintainTime**: Takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// 	- **MaintainTime**: The modification takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	//
-	// 	- **SpecificTime**: Takes effect at a specified time.
+	// 	- **SpecificTime**: The modification takes effect at a specified time.
 	//
 	// Default value: **MaintainTime**.
 	//
@@ -191,27 +191,27 @@ type ModifyDBProxyEndpointRequest struct {
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The read weight allocation pattern. Valid values:
 	//
-	// 	- **Standard**: Automatically allocates weights based on instance specifications. This is the default value.
+	// 	- **Standard**: Automatically allocates read weights based on instance specifications. This is the default value.
 	//
-	// 	- **Custom**: custom weight allocation
+	// 	- **Custom**: Manually allocates read weights.
 	//
-	// > This parameter is required only when read/write splitting is enabled. For more information about the weight allocation pattern, see [Read weight allocation](https://help.aliyun.com/document_detail/96076.html) for MySQL and [Enable and configure the database proxy service](https://help.aliyun.com/document_detail/418272.html) for PostgreSQL.
+	// > This parameter is required only when read/write splitting is enabled. For more information about the read weight allocation pattern, see [Read weight distribution](https://help.aliyun.com/document_detail/96076.html) for MySQL and [Enable and configure the database proxy](https://help.aliyun.com/document_detail/418272.html) for PostgreSQL.
 	//
 	// example:
 	//
 	// Standard
 	ReadOnlyInstanceDistributionType *string `json:"ReadOnlyInstanceDistributionType,omitempty" xml:"ReadOnlyInstanceDistributionType,omitempty"`
-	// The maximum latency threshold for read-only instances in read/write splitting. If the latency of a read-only instance exceeds this threshold, read traffic is not routed to the instance. Unit: seconds. If you do not specify this parameter, the original value is retained. Valid values: **0*	- to **3600**.
+	// The maximum latency threshold for read-only instances in read/write splitting. If the latency of a read-only instance exceeds this threshold, read traffic is not forwarded to the instance. Unit: seconds. If you do not specify this parameter, the original value is retained. Valid values: **0*	- to **3600**.
 	//
 	// > - This parameter is required only when read/write splitting is enabled.
 	//
-	// > - Default value: **30*	- when the read/write property is set to read/write (read/write splitting), and **-1*	- (shutdown) when the read/write property is set to read-only.
+	// > - Default value: **30*	- when the read/write property is set to Read/Write (read/write splitting), and **-1*	- (shutdown) when the read/write property is set to Read-only.
 	//
 	// example:
 	//
 	// 30
 	ReadOnlyInstanceMaxDelayTime *string `json:"ReadOnlyInstanceMaxDelayTime,omitempty" xml:"ReadOnlyInstanceMaxDelayTime,omitempty"`
-	// The custom read weight distribution. You can specify the read request weights for the primary instance and read-only instances. The weight must be a multiple of 100, and the maximum value is 10000. Format:
+	// The custom read weights of the primary and read-only instances. The weight must be a multiple of 100 and can be up to 10000. Format:
 	//
 	// - Standard instance: `{"Primary instance ID":"Weight","Read-only instance ID":"Weight"...}`
 	//
@@ -227,7 +227,7 @@ type ModifyDBProxyEndpointRequest struct {
 	//
 	// {"rm-uf6wjk5****":"500","rr-tfhfgk5xxx":"200"...}
 	ReadOnlyInstanceWeight *string `json:"ReadOnlyInstanceWeight,omitempty" xml:"ReadOnlyInstanceWeight,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query the ID.
 	//
 	// example:
 	//
@@ -235,13 +235,13 @@ type ModifyDBProxyEndpointRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the vSwitch in the zone of the proxy endpoint. The default value is the ID of the vSwitch associated with the default terminal of the proxy instance. You can call the DescribeVSwitches operation to query existing vSwitches.
+	// The vSwitch ID of the zone for the proxy endpoint. Default value: the vSwitch ID of the default terminal for the proxy instance. You can call the DescribeVSwitches operation to query created vSwitches.
 	//
 	// example:
 	//
 	// vsw-uf6adz52c2p****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of the VPC in the zone of the proxy endpoint. The default value is the ID of the VPC associated with the default terminal of the proxy instance. You can call the DescribeDBInstanceAttribute operation to query the default VPC of the instance.
+	// The VPC ID of the zone for the proxy endpoint. Default value: the VPC ID of the default terminal for the proxy instance. You can call the DescribeDBInstanceAttribute operation to query the default VPC of the instance.
 	//
 	// example:
 	//

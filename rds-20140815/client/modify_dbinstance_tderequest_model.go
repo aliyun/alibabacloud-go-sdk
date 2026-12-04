@@ -42,19 +42,19 @@ type ModifyDBInstanceTDERequest struct {
 	//
 	// Format:
 	//
-	// - Public endpoint: `oss-<region ID>.aliyuncs.com:<bucket name>:<certificate file name with extension>`
+	// - Public endpoint: `oss-<region ID>.aliyuncs.com:<bucket name>:<certificate file name (with extension)>`
 	//
-	// - Internal network address: `oss-<region ID>-internal.aliyuncs.com:<bucket name>:<certificate file name with extension>`
+	// - Internal endpoint: `oss-<region ID>-internal.aliyuncs.com:<bucket name>:<certificate file name (with extension)>`
 	//
-	// > - This parameter is active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.
+	// > - This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition.
 	//
-	// > - You can call the [DescribeRegions](https://help.aliyun.com/document_detail/26243.html) operation to query active region IDs.
+	// > - You can call the [DescribeRegions](https://help.aliyun.com/document_detail/26243.html) operation to query available region IDs.
 	//
 	// example:
 	//
 	// oss-ap-southeast-1.aliyuncs.com:****:key.cer
 	Certificate *string `json:"Certificate,omitempty" xml:"Certificate,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -62,9 +62,9 @@ type ModifyDBInstanceTDERequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The names of the databases for which you want to enable TDE. You can specify multiple database names separated by commas (,). A maximum of 50 database names can be specified.
+	// The names of the databases for which you want to enable TDE. You can specify multiple database names separated by commas (,). You can specify up to 50 database names.
 	//
-	// > This parameter is required and active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.
+	// > This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition. This parameter is required.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ModifyDBInstanceTDERequest struct {
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
 	// The ID of the custom key.
 	//
-	// > This parameter is available only for RDS MySQL or RDS PostgreSQL instances.
+	// > This parameter is available only for MySQL or PostgreSQL instances.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type ModifyDBInstanceTDERequest struct {
 	//
 	// - **true**: Rotates the key.
 	//
-	// - **false**: Does not rotate the key. This is the default value.
+	// - **false*	- (default): Does not rotate the key.
 	//
 	// > This parameter is applicable only to RDS PostgreSQL instances.
 	//
@@ -92,9 +92,9 @@ type ModifyDBInstanceTDERequest struct {
 	IsRotate     *bool   `json:"IsRotate,omitempty" xml:"IsRotate,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The password of the certificate.
+	// The certificate password.
 	//
-	// > This parameter is active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.
+	// > This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ type ModifyDBInstanceTDERequest struct {
 	//
 	// Format:
 	//
-	// - Public endpoint: `oss-<region ID>.aliyuncs.com:<bucket name>:<private key file name with extension>`
+	// - Public endpoint: `oss-<region ID>.aliyuncs.com:<bucket name>:<private key file name (with extension)>`
 	//
-	// - Internal network address: `oss-<region ID>-internal.aliyuncs.com:<bucket name>:<private key file name with extension>`
+	// - Internal endpoint: `oss-<region ID>-internal.aliyuncs.com:<bucket name>:<private key file name (with extension)>`
 	//
-	// > - This parameter is active only for SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, and SQL Server Enterprise instance.
+	// > - This parameter is available only for instances that run SQL Server 2019 Standard Edition, SQL Server 2022 Standard Edition, SQL Server 2025 Standard Edition, or SQL Server Enterprise Edition.
 	//
-	// > - You can call the [DescribeRegions](https://help.aliyun.com/document_detail/26243.html) operation to query active region IDs.
+	// > - You can call the [DescribeRegions](https://help.aliyun.com/document_detail/26243.html) operation to query available region IDs.
 	//
 	// example:
 	//
@@ -118,9 +118,9 @@ type ModifyDBInstanceTDERequest struct {
 	PrivateKey           *string `json:"PrivateKey,omitempty" xml:"PrivateKey,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The global resource descriptor of the role, which is used to specify the role. For details, see [RAM role overview](https://help.aliyun.com/document_detail/93689.html).
+	// The global resource descriptor of the role, which is used to specify the specific role. For more information, see [RAM role overview](https://help.aliyun.com/document_detail/93689.html).
 	//
-	// > This parameter is active only for ApsaraDB RDS for MySQL and ApsaraDB RDS for PostgreSQL instances.
+	// > This parameter is available only for MySQL and PostgreSQL instances.
 	//
 	// example:
 	//

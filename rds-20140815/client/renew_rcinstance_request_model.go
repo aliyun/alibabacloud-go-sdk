@@ -46,14 +46,14 @@ type iRenewRCInstanceRequest interface {
 type RenewRCInstanceRequest struct {
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// - **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
+	// - **true**: enables automatic payment. Make sure that your account balance is sufficient.
 	//
-	// - **false**: Only an order is generated. No payment is made.
-	//
-	//
+	// - **false**: generates an unpaid order without deducting fees.
 	//
 	//
-	// > Default value: true. If your payment method has insufficient balance, set AutoPay to false. In this case, an unpaid order is generated. You can log on to the ApsaraDB RDS console to pay for the order.
+	//
+	//
+	// > Default value: true. If the balance of your payment method is insufficient, you can change the AutoPay Settings to false to generate an unpaid order. Then, you can log on to the ApsaraDB RDS console to complete the payment.
 	//
 	// >
 	//
@@ -61,33 +61,33 @@ type RenewRCInstanceRequest struct {
 	//
 	// true
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// Specifies whether to enable auto-renewal. Valid values:
+	// Specifies whether to enable auto-renewal for the instance. Valid values:
 	//
-	// 	- **true**: Auto-renewal is enabled.
+	// 	- **true**: yes.
 	//
-	// 	- **false*	- (default): Auto-renewal is disabled.
+	// 	- **false*	- (default): no.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *string `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// Specifies whether to use coupons. Valid values:
+	// Specifies whether to use vouchers. Valid values:
 	//
-	// 	- **true*	- (default): Coupons are used.
+	// 	- **true*	- (default): uses vouchers.
 	//
-	// 	- **false**: Coupons are not used.
+	// 	- **false**: does not use vouchers.
 	//
 	// example:
 	//
 	// true
 	AutoUseCoupon *bool `json:"AutoUseCoupon,omitempty" xml:"AutoUseCoupon,omitempty"`
-	// The additional information about the order.
+	// The additional information of the order.
 	//
 	// example:
 	//
-	// {\\"promotion_input_param\\":\\"{\\\\\\"promotionFilter\\\\\\":{},\\\\\\"promotionOptionCode\\\\\\":\\\\\\"youhui_quan\\\\\\"}\\"}
+	// {\"promotion_input_param\":\"{\\\"promotionFilter\\\":{},\\\"promotionOptionCode\\\":\\\"youhui_quan\\\"}\"}
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
-	// The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -114,17 +114,17 @@ type RenewRCInstanceRequest struct {
 	// rc-dh2jf9n6j4s14926****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The billing method of the target instance. Only **Prepaid*	- (upfront, subscription) is supported.
+	// The billing method of the target instance. Only **Prepaid*	- (subscription) is supported.
 	//
 	// example:
 	//
 	// Prepaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// Specifies whether to use annual subscription. Valid values:
+	// Specifies whether to align the subscription period. Valid values:
 	//
-	// - **true**: Annual subscription is used.
+	// - **true**: aligns the subscription period.
 	//
-	// - **false*	- (default): Annual subscription is not used.
+	// - **false*	- (default): does not align the subscription period.
 	//
 	// example:
 	//
@@ -151,7 +151,7 @@ type RenewRCInstanceRequest struct {
 	// buy
 	Resource             *string `json:"Resource,omitempty" xml:"Resource,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The unit of the renewal duration specified by the **UsedTime*	- parameter. Valid values:
+	// The unit of the subscription duration, which is the unit of the **UsedTime*	- parameter. Valid values:
 	//
 	// - **1**: year
 	//
@@ -163,11 +163,11 @@ type RenewRCInstanceRequest struct {
 	//
 	// 2
 	TimeType *string `json:"TimeType,omitempty" xml:"TimeType,omitempty"`
-	// The subscription duration. Valid values:
+	// Specifies the subscription duration. Valid values:
 	//
-	// 	- If **TimeType*	- is set to **1*	- (year), the valid values of UsedTime are **1 to 5**.
+	// 	- If the **TimeType*	- parameter is set to **1*	- (year), valid values are **1*	- to **5**.
 	//
-	// 	- If **TimeType*	- is set to **2*	- (month), the valid values of UsedTime are **1 to 11**.
+	// 	- If the **TimeType*	- parameter is set to **2*	- (month), valid values are **1*	- to **11**.
 	//
 	// This parameter is required.
 	//

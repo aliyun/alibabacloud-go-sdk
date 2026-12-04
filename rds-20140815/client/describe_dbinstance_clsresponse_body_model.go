@@ -52,7 +52,7 @@ type DescribeDBInstanceCLSResponseBody struct {
 	//
 	// AES_256_GCM
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The custom Key Management Service (KMS) master key ID.
+	// The custom KMS master key ID.
 	//
 	// Note
 	//
@@ -64,9 +64,9 @@ type DescribeDBInstanceCLSResponseBody struct {
 	EncryptionKey *string `json:"EncryptionKey,omitempty" xml:"EncryptionKey,omitempty"`
 	// The column encryption key mode. Valid values:
 	//
-	// - client_key: configures a user-generated random key on the client side.
+	// - client_key: Configures a user-generated random key on the client side.
 	//
-	// - kms_key: configures a custom key by using Alibaba Cloud KMS.
+	// - kms_key: Configures a custom key by using Alibaba Cloud Key Management Service (KMS).
 	//
 	// Note
 	//

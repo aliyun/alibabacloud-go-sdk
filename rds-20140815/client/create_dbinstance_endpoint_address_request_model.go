@@ -44,7 +44,7 @@ type CreateDBInstanceEndpointAddressRequest struct {
 	//
 	// rm-****
 	ConnectionStringPrefix *string `json:"ConnectionStringPrefix,omitempty" xml:"ConnectionStringPrefix,omitempty"`
-	// The ID of the endpoint. You can call the DescribeDBInstanceEndpoints operation to query the ID.
+	// The endpoint ID of the instance. You can call the DescribeDBInstanceEndpoints operation to query the endpoint ID.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type CreateDBInstanceEndpointAddressRequest struct {
 	//
 	// ep-****
 	DBInstanceEndpointId *string `json:"DBInstanceEndpointId,omitempty" xml:"DBInstanceEndpointId,omitempty"`
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type CreateDBInstanceEndpointAddressRequest struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.
+	// The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
 	//
 	// example:
 	//

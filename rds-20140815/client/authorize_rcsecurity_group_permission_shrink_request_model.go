@@ -20,11 +20,11 @@ type iAuthorizeRCSecurityGroupPermissionShrinkRequest interface {
 }
 
 type AuthorizeRCSecurityGroupPermissionShrinkRequest struct {
-	// The rule direction. Valid values:
+	// The direction of the rule. Valid values:
 	//
-	// - **ingress**: inbound traffic to the security group.
+	// - **ingress**: inbound
 	//
-	// - **egress**: outbound traffic from the security group.
+	// - **egress**: outbound
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type AuthorizeRCSecurityGroupPermissionShrinkRequest struct {
 	//
 	// sg-2ze27hs990o2hn9****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The security group information.
+	// The security group rules.
 	SecurityGroupPermissionsShrink *string `json:"SecurityGroupPermissions,omitempty" xml:"SecurityGroupPermissions,omitempty"`
 }
 

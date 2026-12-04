@@ -24,11 +24,11 @@ type iDescribeParameterGroupsRequest interface {
 }
 
 type DescribeParameterGroupsRequest struct {
-	// The parameter overview information.
+	// Specifies whether to return the parameter overview information. Valid values:
 	//
-	// - **false**: Returns parameter overview information. This is the default value.
+	// - **false**: returns the parameter overview information. This is the default value.
 	//
-	// - **true**: Does not return parameter overview information.
+	// - **true**: does not return the parameter overview information.
 	//
 	// example:
 	//
@@ -43,7 +43,7 @@ type DescribeParameterGroupsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

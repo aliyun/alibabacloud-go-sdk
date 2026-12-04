@@ -18,7 +18,7 @@ type iDeleteDBInstanceEndpointAddressResponseBody interface {
 type DeleteDBInstanceEndpointAddressResponseBody struct {
 	// The list of returned data.
 	Data *DeleteDBInstanceEndpointAddressResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *DeleteDBInstanceEndpointAddressResponseBody) Validate() error {
 }
 
 type DeleteDBInstanceEndpointAddressResponseBodyData struct {
-	// The ID of the endpoint.
+	// The endpoint ID of the instance.
 	//
 	// example:
 	//

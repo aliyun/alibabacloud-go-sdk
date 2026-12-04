@@ -38,7 +38,7 @@ type QueryRecommendByCodeResponseBody struct {
 	//
 	// 90496720-2319-42A8-87CD-FCE4DF95EBED
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the request is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - **true**: The request is successful.
 	//

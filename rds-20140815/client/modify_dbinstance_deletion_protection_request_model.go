@@ -26,7 +26,7 @@ type iModifyDBInstanceDeletionProtectionRequest interface {
 }
 
 type ModifyDBInstanceDeletionProtectionRequest struct {
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type ModifyDBInstanceDeletionProtectionRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// Specifies whether to enable release protection for the ApsaraDB RDS instance. Valid values:
 	//
-	// 	- **true**: Enabled.
+	// 	- **true**: Enables release protection.
 	//
-	// 	- **false**: Disabled.
+	// 	- **false**: Disables release protection.
 	//
 	// This parameter is required.
 	//

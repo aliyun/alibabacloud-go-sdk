@@ -26,15 +26,15 @@ type iDetachWhitelistTemplateToInstanceResponseBody interface {
 type DetachWhitelistTemplateToInstanceResponseBody struct {
 	// The response code. Valid values:
 	//
-	// - **200**: Normal.
+	// - **200**: normal
 	//
-	// - **400**: Client fault.
+	// - **400**: client fault
 	//
-	// - **401**: Failed to authenticate.
+	// - **401**: authentication failed
 	//
-	// - **404**: The requested page is not found.
+	// - **404**: requested page not found
 	//
-	// - **500**: Server fault.
+	// - **500**: server fault
 	//
 	// example:
 	//
@@ -44,11 +44,11 @@ type DetachWhitelistTemplateToInstanceResponseBody struct {
 	Data *DetachWhitelistTemplateToInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code. Valid values:
 	//
-	// - **200**: Successful.
+	// - **200**: normal
 	//
-	// - **400**: Client error.
+	// - **400**: client error
 	//
-	// - **500**: Server error.
+	// - **500**: server error
 	//
 	// example:
 	//
@@ -68,9 +68,9 @@ type DetachWhitelistTemplateToInstanceResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: successful
 	//
-	// - **false**: The request failed.
+	// - **false**: failed
 	//
 	// example:
 	//
@@ -152,9 +152,9 @@ func (s *DetachWhitelistTemplateToInstanceResponseBody) Validate() error {
 type DetachWhitelistTemplateToInstanceResponseBodyData struct {
 	// The returned status. Valid values:
 	//
-	// - **ok**: Successful.
+	// - **ok**: normal return
 	//
-	// - **error**: Failed.
+	// - **error**: error return
 	//
 	// example:
 	//

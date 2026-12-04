@@ -20,11 +20,11 @@ type iAuthorizeRCSecurityGroupPermissionRequest interface {
 }
 
 type AuthorizeRCSecurityGroupPermissionRequest struct {
-	// The rule direction. Valid values:
+	// The direction of the rule. Valid values:
 	//
-	// - **ingress**: inbound traffic to the security group.
+	// - **ingress**: inbound
 	//
-	// - **egress**: outbound traffic from the security group.
+	// - **egress**: outbound
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type AuthorizeRCSecurityGroupPermissionRequest struct {
 	//
 	// sg-2ze27hs990o2hn9****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The security group information.
+	// The security group rules.
 	SecurityGroupPermissions []*AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions `json:"SecurityGroupPermissions,omitempty" xml:"SecurityGroupPermissions,omitempty" type:"Repeated"`
 }
 
@@ -104,13 +104,13 @@ func (s *AuthorizeRCSecurityGroupPermissionRequest) Validate() error {
 }
 
 type AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions struct {
-	// The destination IP address range for outbound authorization. Both CIDR format and IPv4 format IP address ranges are supported.
+	// The destination IP address range for outbound authorization. CIDR format and IPv4 format IP addresses are supported.
 	//
 	// example:
 	//
 	// 192.168.0.1/12
 	DestCidrIp *string `json:"DestCidrIp,omitempty" xml:"DestCidrIp,omitempty"`
-	// The protocol type. This parameter is not case-sensitive. Valid values:
+	// The protocol type. The value is not case-sensitive. Valid values:
 	//
 	//
 	//
@@ -134,9 +134,9 @@ type AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions struct {
 	//
 	// Accept
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The destination port range for the transport layer protocol. Valid values:
+	// The range of destination ports for the transport layer protocol. Valid values:
 	//
-	// - TCP or UDP: **1*	- to **65535**. Separate the start port and the end port with a forward slash (/). Example: **1/200**. Invalid example: **200/1**.
+	// - TCP or UDP: **1*	- to **65535**. Use a forward slash (/) to separate the start port and the end port. Correct example: **1/200**. Incorrect example: **200/1**.
 	//
 	// - ICMP: **-1/-1**.
 	//
@@ -148,21 +148,21 @@ type AuthorizeRCSecurityGroupPermissionRequestSecurityGroupPermissions struct {
 	//
 	// 80/80
 	PortRange *string `json:"PortRange,omitempty" xml:"PortRange,omitempty"`
-	// The rule priority. Valid values: 1 to 100. A smaller value indicates a higher priority. If multiple security group rules have the same priority, the drop rule takes precedence.
+	// The priority of the rule. Valid values: 1 to 100. A smaller value indicates a higher priority. If multiple rules have the same priority, the drop rule takes precedence.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The source IP address range for inbound authorization. Both CIDR format and IPv4 format IP address ranges are supported.
+	// The source IP address range for inbound authorization. CIDR format and IPv4 format IP addresses are supported.
 	//
 	// example:
 	//
 	// 192.168.0.1/12
 	SourceCidrIp *string `json:"SourceCidrIp,omitempty" xml:"SourceCidrIp,omitempty"`
-	// The source port range for the transport layer protocol. Valid values:
+	// The range of source ports for the transport layer protocol. Valid values:
 	//
-	// - TCP or UDP: **1*	- to **65535**. Separate the start port and the end port with a forward slash (/). Example: **1/200**. Invalid example: **200/1**.
+	// - TCP or UDP: **1*	- to **65535**. Use a forward slash (/) to separate the start port and the end port. Correct example: **1/200**. Incorrect example: **200/1**.
 	//
 	// - ICMP: **-1/-1**.
 	//

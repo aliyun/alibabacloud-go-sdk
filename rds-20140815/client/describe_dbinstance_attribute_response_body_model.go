@@ -107,6 +107,7 @@ type DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute struct {
 	CanTempUpgrade                 *bool                                                                                 `json:"CanTempUpgrade,omitempty" xml:"CanTempUpgrade,omitempty"`
 	Category                       *string                                                                               `json:"Category,omitempty" xml:"Category,omitempty"`
 	ColdDataEnabled                *bool                                                                                 `json:"ColdDataEnabled,omitempty" xml:"ColdDataEnabled,omitempty"`
+	ColdDataType                   *string                                                                               `json:"ColdDataType,omitempty" xml:"ColdDataType,omitempty"`
 	Collation                      *string                                                                               `json:"Collation,omitempty" xml:"Collation,omitempty"`
 	CompressionMode                *string                                                                               `json:"CompressionMode,omitempty" xml:"CompressionMode,omitempty"`
 	CompressionRatio               *string                                                                               `json:"CompressionRatio,omitempty" xml:"CompressionRatio,omitempty"`
@@ -248,6 +249,10 @@ func (s *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute) GetCat
 
 func (s *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute) GetColdDataEnabled() *bool {
 	return s.ColdDataEnabled
+}
+
+func (s *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute) GetColdDataType() *string {
+	return s.ColdDataType
 }
 
 func (s *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute) GetCollation() *string {
@@ -635,6 +640,11 @@ func (s *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute) SetCat
 
 func (s *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute) SetColdDataEnabled(v bool) *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute {
 	s.ColdDataEnabled = &v
+	return s
+}
+
+func (s *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute) SetColdDataType(v string) *DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute {
+	s.ColdDataType = &v
 	return s
 }
 

@@ -30,7 +30,7 @@ type CreateDdrInstanceResponseBody struct {
 	//
 	// rm-****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The ID of the new instance.
+	// The instance ID of the new instance.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreateDdrInstanceResponseBody struct {
 	//
 	// 2038691****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The port used to connect to the new instance.
+	// The port number of the new instance.
 	//
 	// > The **DBInstanceNetType*	- parameter determines whether the port is an internal port or a public port.
 	//

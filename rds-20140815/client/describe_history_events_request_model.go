@@ -56,15 +56,15 @@ type DescribeHistoryEventsRequest struct {
 	//
 	// All
 	ArchiveStatus *string `json:"ArchiveStatus,omitempty" xml:"ArchiveStatus,omitempty"`
-	// The system event categorization. Valid values:
+	// The category of the system event. Valid values:
 	//
-	// - **Exception**: abnormal event
+	// - **Exception**: exception events
 	//
 	// - **Optimize**: optimization events
 	//
-	// - **Notification**: notification event
+	// - **Notification**: notification events
 	//
-	// - **Maintenance**: scheduled maintenance event
+	// - **Maintenance**: scheduled maintenance events
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type DescribeHistoryEventsRequest struct {
 	//
 	// - **SystemFailure.Redeploy**: The instance undergoes redeployment due to a system fault.
 	//
-	// - **SystemFailure.Delete**: The instance is released because instance creation failed.
+	// - **SystemFailure.Delete**: The instance is released due to a failed creation.
 	//
 	// - **InstanceFailure.Reboot**: The instance is restarted due to an instance fault.
 	//
@@ -130,13 +130,13 @@ type DescribeHistoryEventsRequest struct {
 	//
 	// - **AccountUnbalanced.Delete**: The pay-as-you-go instance is released due to an overdue payment.
 	//
-	// > You can specify only instance system events for this parameter. Disk system events are not supported.
+	// > This parameter can only be set to an instance system event, not a disk system event.
 	//
 	// example:
 	//
 	// SystemFailure.Reboot
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The start time of the time range to query the task start time. This parameter specifies that the start time of the task must be later than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in `UTC +0`. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically converted to 30 days ago.
+	// The start time of the time range to query tasks based on their start time. This parameter specifies that the start time of the task must be later than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically converted to 30 days ago.
 	//
 	// This parameter is required.
 	//
@@ -144,13 +144,13 @@ type DescribeHistoryEventsRequest struct {
 	//
 	// 2022-01-02T11:31:03Z
 	FromStartTime *string `json:"FromStartTime,omitempty" xml:"FromStartTime,omitempty"`
-	// The RDS instance ID.
+	// The ApsaraDB RDS instance ID.
 	//
 	// example:
 	//
 	// rm-uf62br2491p5l****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The page number. The value must be greater than 0 and cannot exceed the maximum value of an integer. Default value: **1**.
+	// The page number. The value must be greater than 0 and cannot exceed the maximum value of the integer type. Default value: **1**.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ type DescribeHistoryEventsRequest struct {
 	//
 	// - **User**: user
 	//
-	// > If you do not specify this parameter, all resource types are queried.
+	// > If this parameter is left empty, all resource types are queried.
 	//
 	// example:
 	//
@@ -195,7 +195,7 @@ type DescribeHistoryEventsRequest struct {
 	//
 	// 241535739
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The end time of the time range to query the task start time. This parameter specifies that the start time of the task must be earlier than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in `UTC +0`.
+	// The end time of the time range to query tasks based on their start time. This parameter specifies that the start time of the task must be earlier than the specified time. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//

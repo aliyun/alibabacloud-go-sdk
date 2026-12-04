@@ -48,7 +48,7 @@ type DescribeImportTaskResponseBody struct {
 	//
 	// 5.7
 	DbVersion *string `json:"DbVersion,omitempty" xml:"DbVersion,omitempty"`
-	// The task details.
+	// The detailed information about the task.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type DescribeImportTaskResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The category of the source instance. Valid values:
 	//
-	// - **ECS**: Alibaba Cloud ECS.
+	// - **ECS**: an Alibaba Cloud ECS instance.
 	//
-	// - **other**: Other.
+	// - **other**: an instance of another type.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type DescribeImportTaskResponseBody struct {
 	//
 	// Importing
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The name of the destination disaster recovery instance for the switchover.
+	// The name of the target disaster recovery instance for the switchover.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type DescribeImportTaskResponseBody struct {
 	//
 	// test01
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The task type, which is used to query tasks of specific types. Separate multiple values with commas (,). A maximum of 30 values are supported. By default, this parameter is left empty, which indicates that no limit is applied.
+	// The task type. This parameter is used to query tasks of a specific type. Separate multiple task types with commas (,). You can specify up to 30 task types. By default, this parameter is left empty, which indicates that no limit is applied.
 	//
 	// example:
 	//

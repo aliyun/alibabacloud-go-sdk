@@ -18,7 +18,7 @@ type iGetDBInstanceTopologyRequest interface {
 }
 
 type GetDBInstanceTopologyRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//

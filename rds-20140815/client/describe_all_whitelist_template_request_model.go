@@ -28,11 +28,11 @@ type iDescribeAllWhitelistTemplateRequest interface {
 }
 
 type DescribeAllWhitelistTemplateRequest struct {
-	// Specifies whether to enable fuzzy match. Valid values:
+	// Specifies whether to enable fuzzy search. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enables fuzzy search.
 	//
-	// - **false**: Disabled.
+	// - **false**: disables fuzzy search.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeAllWhitelistTemplateRequest struct {
 	//
 	// 10
 	MaxRecordsPerPage *int32 `json:"MaxRecordsPerPage,omitempty" xml:"MaxRecordsPerPage,omitempty"`
-	// The current page number.
+	// The page number.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +68,7 @@ type DescribeAllWhitelistTemplateRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The name of the whitelist template. Specify this parameter for fuzzy match. You can call the DescribeWhitelistTemplate operation to obtain the template name.
+	// The name of the whitelist template. Specify this parameter to perform a fuzzy search. You can call the DescribeWhitelistTemplate operation to obtain the template name.
 	//
 	// example:
 	//

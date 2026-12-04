@@ -28,14 +28,14 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The token used to return more results. You do not need to specify this parameter for the first query. If a query does not return all results, pass in the token returned from the previous query to continue the query.
+	// The token used to return more results. You do not need to specify this parameter for the first query. If a query does not return all results, you can pass the token returned from the previous query to continue the query.
 	//
 	// example:
 	//
 	// 212db86sca4384811e0b5e8707ec21345
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerId   *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query available region IDs.
+	// The region ID. You can call the DescribeRegions operation to view available region IDs.
 	//
 	// This parameter is required.
 	//
@@ -43,27 +43,27 @@ type ListTagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of instance IDs. You can query tags for multiple instances at a time. Valid values of the number of instances: **1*	- to **50**.
+	// The instance IDs. You can query the labels of multiple instances at a time. Valid values: **1*	- to **50**.
 	//
-	// >You must specify at least one of the **ResourceId*	- and **Tag.Key*	- parameters.
+	// > You must specify at least one of the **ResourceId*	- and **Tag.Key*	- parameters.
 	//
 	// example:
 	//
-	// rm-uf6wjk5xxxxxxx
+	// ["rm-uf6wjk****"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - **INSTANCE**: regular ApsaraDB RDS instance.
+	// - **INSTANCE**: regular ApsaraDB RDS instance
 	//
-	// - **CUSTOM**: RDS Custom instance.
+	// - **CUSTOM**: RDS Custom instance
 	//
-	// - **CUSTOMDEPLOYMENTSET**: RDS Custom deployment set.
+	// - **CUSTOMDEPLOYMENTSET**: RDS Custom deployment set
 	//
-	// - **CUSTOMDISK**: RDS Custom cloud disk.
+	// - **CUSTOMDISK**: RDS Custom cloud disk
 	//
-	// - **CUSTOMSNAPSHOT**: RDS Custom snapshot.
+	// - **CUSTOMSNAPSHOT**: RDS Custom snapshot
 	//
 	// This parameter is required.
 	//
@@ -171,13 +171,13 @@ func (s *ListTagResourcesRequest) Validate() error {
 type ListTagResourcesRequestTag struct {
 	// The tag key. You can query N tag keys at a time. Valid values of N: **1*	- to **20**. Empty strings are not allowed.
 	//
-	// >You must specify at least one of the **ResourceId*	- and **Tag.Key*	- parameters.
+	// > You must specify at least one of the **ResourceId*	- and **Tag.Key*	- parameters.
 	//
 	// example:
 	//
 	// testkey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value that corresponds to the tag key. You can query N tag values at a time. Valid values of N: **1*	- to **20**. Empty strings are allowed.
+	// The tag value corresponding to the tag key. You can query N tag values at a time. Valid values of N: **1*	- to **20**. Empty strings are allowed.
 	//
 	// example:
 	//

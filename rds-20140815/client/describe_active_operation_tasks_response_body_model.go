@@ -129,7 +129,7 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// 1
 	AllowChange *string `json:"AllowChange,omitempty" xml:"AllowChange,omitempty"`
-	// The event level code. Valid values: S1 (system O&M) and S0 (exception recovery).
+	// The event level code. Valid values: S1 (system O&M) and S0 (risk fix).
 	//
 	// example:
 	//
@@ -145,9 +145,9 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// System O&M
+	// 系统运维
 	ChangeLevelZh *string `json:"ChangeLevelZh,omitempty" xml:"ChangeLevelZh,omitempty"`
-	// The time when the task was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -165,13 +165,13 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// mysql
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The kernel version.
+	// The kernel version number.
 	//
 	// example:
 	//
 	// 5.7
 	DbVersion *string `json:"DbVersion,omitempty" xml:"DbVersion,omitempty"`
-	// The latest time to which the task execution time can be adjusted. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The deadline for adjusting the task execution time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Instance interruption
+	// 实例闪断
 	ImpactZh *string `json:"ImpactZh,omitempty" xml:"ImpactZh,omitempty"`
 	// The instance alias or description.
 	//
@@ -213,13 +213,13 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// rm-wz96h8jujh512****
 	InsName *string `json:"InsName,omitempty" xml:"InsName,omitempty"`
-	// The time when the task was modified. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The modification time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2018-05-30T14:30:00Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The preparation time required between the start time and the switchover time. The time is in the HH:mm:ss format.
+	// The preparation time required between the start time and the switchover time. Format: HH:mm:ss.
 	//
 	// example:
 	//
@@ -237,7 +237,7 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// userCancel
 	ResultInfo *string `json:"ResultInfo,omitempty" xml:"ResultInfo,omitempty"`
-	// The time when the backend executes the task. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The time when the backend executes the task. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -247,7 +247,7 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// 	- **3**: pending tasks.
 	//
-	// 	- **4**: tasks in progress.
+	// 	- **4**: in-progress tasks.
 	//
 	// 	- **5**: successfully completed tasks.
 	//
@@ -261,7 +261,7 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The instance shards.
 	SubInsNames []*string `json:"SubInsNames,omitempty" xml:"SubInsNames,omitempty" type:"Repeated"`
-	// The time when the backend initiates the switchover. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The time when the backend initiates the switchover. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -279,11 +279,11 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	TaskParams *string `json:"TaskParams,omitempty" xml:"TaskParams,omitempty"`
 	// The task type. Valid values:
 	//
-	// 	- **rds_apsaradb_ha**: primary and secondary node switch.
+	// 	- **rds_apsaradb_ha**: primary/secondary node switch.
 	//
 	// 	- **rds_apsaradb_transfer**: instance migration.
 	//
-	// 	- **rds_apsaradb_upgrade**: minor engine version update.
+	// 	- **rds_apsaradb_upgrade**: minor version update.
 	//
 	// 	- **rds_apsaradb_maxscale**: proxy minor version upgrade.
 	//
@@ -301,7 +301,7 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Minor engine version update
+	// 小版本升级
 	TaskTypeZh *string `json:"TaskTypeZh,omitempty" xml:"TaskTypeZh,omitempty"`
 }
 

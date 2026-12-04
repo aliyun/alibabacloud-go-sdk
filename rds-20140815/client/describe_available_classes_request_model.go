@@ -36,23 +36,23 @@ type iDescribeAvailableClassesRequest interface {
 type DescribeAvailableClassesRequest struct {
 	// The instance edition. Valid values:
 	//
-	// 	- Regular instances
+	// 	- Standard instances
 	//
-	//     	- **Basic**: Basic Edition
+	//     	- **Basic**: Basic series
 	//
 	//     	- **HighAvailability**: high availability series
 	//
-	//     	- **cluster**: Cluster Edition (only applicable to MySQL and PostgreSQL)
+	//     	- **cluster**: Cluster Edition (only for MySQL and PostgreSQL)
 	//
-	//     	- **AlwaysOn**: AlwaysOn
+	//     	- **AlwaysOn**: Cluster Edition for SQL Server
 	//
 	//     	- **Finance**: RDS Enterprise Edition
 	//
 	// 	- Serverless instances
 	//
-	//     	- **serverless_basic**: Serverless Basic Edition (only applicable to MySQL and PostgreSQL)
+	//     	- **serverless_basic**: Serverless Basic series (only for MySQL and PostgreSQL)
 	//
-	//     	- **serverless_standard**: Serverless high availability series (only applicable to MySQL and PostgreSQL)
+	//     	- **serverless_standard**: Serverless high availability series (only for MySQL and PostgreSQL)
 	//
 	//     	- **serverless_ha**: SQL Server Serverless high availability series
 	//
@@ -66,25 +66,25 @@ type DescribeAvailableClassesRequest struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The commodity code of the instance. Valid values:
 	//
-	// - **bards**: pay-as-you-go primary instances on the China site
+	// - **bards**: pay-as-you-go primary instance (Alibaba Cloud China site)
 	//
-	// - **rds**: subscription primary instances on the China site
+	// - **rds**: subscription primary instance (Alibaba Cloud China site)
 	//
-	// - **rords**: pay-as-you-go read-only instances on the China site
+	// - **rords**: pay-as-you-go read-only instance (Alibaba Cloud China site)
 	//
-	// - **rds_rordspre_public_cn**: subscription read-only instances on the China site
+	// - **rds_rordspre_public_cn**: subscription read-only instance (Alibaba Cloud China site)
 	//
-	// - **bards_intl**: pay-as-you-go primary instances on the international site
+	// - **bards_intl**: pay-as-you-go primary instance (Alibaba Cloud International site)
 	//
-	// - **rds_intl**: subscription primary instances on the international site
+	// - **rds_intl**: subscription primary instance (Alibaba Cloud International site)
 	//
-	// - **rords_intl**: pay-as-you-go read-only instances on the international site
+	// - **rords_intl**: pay-as-you-go read-only instance (Alibaba Cloud International site)
 	//
-	// - **rds_rordspre_public_intl**: subscription read-only instances on the international site
+	// - **rds_rordspre_public_intl**: subscription read-only instance (Alibaba Cloud International site)
 	//
-	// - **rds_serverless_public_cn**: serverless instances on the China site
+	// - **rds_serverless_public_cn**: serverless instance (Alibaba Cloud China site)
 	//
-	// - **rds_serverless_public_intl**: serverless instances on the international site
+	// - **rds_serverless_public_intl**: serverless instance (Alibaba Cloud International site)
 	//
 	// > This parameter is required when you query read-only instances.
 	//
@@ -100,11 +100,11 @@ type DescribeAvailableClassesRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The instance storage type. Valid values:
 	//
-	// 	- **general_essd**: Premium ESSD
+	// 	- **general_essd**: premium performance disk
 	//
 	// 	- **local_ssd**: premium local SSD
 	//
-	// 	- **cloud_ssd**: standard SSD
+	// 	- **cloud_ssd**: standard SSD cloud disk
 	//
 	// 	- **cloud_essd0**: PL0 ESSD
 	//
@@ -114,7 +114,7 @@ type DescribeAvailableClassesRequest struct {
 	//
 	// 	- **cloud_essd3**: PL3 ESSD
 	//
-	// > Serverless instances support only PL1 ESSDs. You must set this parameter to **cloud_essd**.
+	// > Serverless instances support only PL1 ESSD. You must set this parameter to **cloud_essd**.
 	//
 	// This parameter is required.
 	//
@@ -140,7 +140,7 @@ type DescribeAvailableClassesRequest struct {
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
 	// The database engine version of the instance. Valid values:
 	//
-	// - Regular instances
+	// - Standard instances
 	//
 	//     - MySQL: **5.5, 5.6, 5.7, and 8.0**
 	//
@@ -180,7 +180,7 @@ type DescribeAvailableClassesRequest struct {
 	//
 	// Prepaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
-	// The order type. Set the value to **BUY**.
+	// The order type. Valid value: **BUY**.
 	//
 	// example:
 	//

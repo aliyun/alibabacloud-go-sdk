@@ -18,7 +18,7 @@ type iDescribeActionEventPolicyResponseBody interface {
 }
 
 type DescribeActionEventPolicyResponseBody struct {
-	// The status of the historical events feature.
+	// Indicates whether the event history feature is enabled.
 	//
 	// example:
 	//

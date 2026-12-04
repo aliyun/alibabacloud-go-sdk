@@ -34,15 +34,15 @@ type iAllocateReadWriteSplittingConnectionRequest interface {
 }
 
 type AllocateReadWriteSplittingConnectionRequest struct {
-	// The prefix of the read-only endpoint. The prefix must be unique, can contain lowercase letters and hyphens (-), must start with a letter, and cannot exceed 30 characters in length.
+	// The prefix of the read-only endpoint. The prefix must be unique and can contain only lowercase letters and hyphens. It must start with a letter and be up to 30 characters in length.
 	//
-	// > By default, the prefix is in the format of "instance name + rw".
+	// > By default, the prefix consists of the instance name followed by "rw".
 	//
 	// example:
 	//
 	// rr-m5e****-rw.mysql.rds.aliyuncs.com
 	ConnectionStringPrefix *string `json:"ConnectionStringPrefix,omitempty" xml:"ConnectionStringPrefix,omitempty"`
-	// The ID of the primary instance. You can call DescribeDBInstances to query the instance ID.
+	// Instance ID of the primary instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type AllocateReadWriteSplittingConnectionRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The mode of read weight distribution. Valid values:
+	// The read weight distribution mode. Valid values:
 	//
-	// - **Standard**: Read weights are automatically assigned based on instance specifications.
+	// - **Standard**: automatic distribution based on instance specifications
 	//
-	// - **Custom**: Read weights are manually assigned.
+	// - **Custom**: custom weight distribution
 	//
 	// example:
 	//
@@ -70,11 +70,11 @@ type AllocateReadWriteSplittingConnectionRequest struct {
 	MaxDelayTime *string `json:"MaxDelayTime,omitempty" xml:"MaxDelayTime,omitempty"`
 	// The network type of the read-only endpoint. Valid values:
 	//
-	// - **Internet**: public endpoint.
+	// - **Internet**: public network
 	//
-	// - **Intranet**: internal endpoint.
+	// - **Intranet**: internal network
 	//
-	// > The default value is Intranet, and the network type of the internal endpoint is the same as that of the primary instance.
+	// > Default value: Intranet. The internal network type is consistent with that of the primary instance.
 	//
 	// example:
 	//
@@ -90,15 +90,15 @@ type AllocateReadWriteSplittingConnectionRequest struct {
 	Port                 *string `json:"Port,omitempty" xml:"Port,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The read weight distribution, which specifies the ratio of read requests that are routed to the primary instance and read-only instances. The value is incremented in steps of 100. Maximum value: 10000.
+	// The read weight distribution, which specifies the ratio of read requests routed to the primary and read-only instances. The value must be a multiple of 100. Maximum value: 10000.
 	//
 	// 	- Format for ApsaraDB RDS instances: `{"<Read-only instance ID>":<Weight>,"master":<Weight>,"slave":<Weight>}`
 	//
-	// 	- Format for MyBASE instances: `[{"instanceName":"<Primary instance ID>","weight":<Weight>,"role":"master"},{"instanceName":"<Primary instance ID>","weight":<Weight>,"role":"slave"},{"instanceName":"<Read-only instance ID>","weight":<Weight>,"role":"master"}]`
+	// 	- Format for ApsaraDB MyBase instances: `[{"instanceName":"<Primary instance ID>","weight":<Weight>,"role":"master"},{"instanceName":"<Primary instance ID>","weight":<Weight>,"role":"slave"},{"instanceName":"<Read-only instance ID>","weight":<Weight>,"role":"master"}]`
 	//
-	// > - This parameter is required when **DistributionType*	- is set to **Custom**.
+	// > - If **DistributionType*	- is set to **Custom**, this parameter is required.
 	//
-	// > - This parameter is invalid when **DistributionType*	- is set to **Standard**.
+	// > - If **DistributionType*	- is set to **Standard**, this parameter is invalid.
 	//
 	// example:
 	//

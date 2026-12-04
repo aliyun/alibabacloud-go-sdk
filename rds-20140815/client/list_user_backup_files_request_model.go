@@ -32,21 +32,21 @@ type iListUserBackupFilesRequest interface {
 }
 
 type ListUserBackupFilesRequest struct {
-	// Queries target user backups by user backup ID.
+	// The ID of the user backup.
 	//
 	// example:
 	//
 	// b-kwwvr7v8t7of****
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// Queries target user backups by comment.
+	// The comment of the user backup.
 	//
-	// > You can enter a partial comment of the target user backup for fuzzy match.
+	// > You can enter a partial comment of the target user backup for a fuzzy match.
 	//
 	// example:
 	//
 	// BackupTest
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// Queries target user backups by the OSS download URL of the user backup file. For more information about how to obtain the OSS download URL of a user backup file, see [Obtain the URL of an uploaded object](https://help.aliyun.com/document_detail/39607.html).
+	// The OSS download URL of the user backup file. For more information about how to obtain the OSS download URL of a user backup file, see [Obtain the URL of an uploaded object](https://help.aliyun.com/document_detail/39607.html).
 	//
 	// example:
 	//
@@ -61,7 +61,7 @@ type ListUserBackupFilesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
 	//
 	// example:
 	//
@@ -69,15 +69,15 @@ type ListUserBackupFilesRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Queries target user backups by the status of the user backup file. Valid values:
+	// The status of the user backup file. Valid values:
 	//
 	// 	- **Importing**: The backup is being imported.
 	//
 	// 	- **Failed**: The import failed.
 	//
-	// 	- **CheckSuccess**: The verification passed.
+	// 	- **CheckSuccess**: The verification is successful.
 	//
-	// 	- **BackupSuccess**: The import succeeded.
+	// 	- **BackupSuccess**: The import is successful.
 	//
 	// 	- **Deleted**: The backup is deleted.
 	//
@@ -85,7 +85,7 @@ type ListUserBackupFilesRequest struct {
 	//
 	// CheckSuccess
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Queries target user backups by tag.
+	// The tags of the user backup.
 	//
 	// example:
 	//

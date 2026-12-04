@@ -20,19 +20,19 @@ type iDescribeOperatorPermissionResponseBody interface {
 }
 
 type DescribeOperatorPermissionResponseBody struct {
-	// The effective period of the authorization. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The effective period of the authorization. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
 	//
 	// example:
 	//
 	// 2026-10-12T02:27:04Z
 	CreatedTime *string `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The time when the authorization expires. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
+	// The time when the authorization expires. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2030-01-01T11:58:17Z
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The types of permissions that are granted. Valid values:
+	// The type of authorization obtained. Valid values:
 	//
 	// - **Control**: configuration permissions. Allows you to view and modify instance configurations.
 	//
@@ -40,7 +40,7 @@ type DescribeOperatorPermissionResponseBody struct {
 	//
 	// example:
 	//
-	// Control,Data
+	// Data
 	Privileges *string `json:"Privileges,omitempty" xml:"Privileges,omitempty"`
 	// The ID of the request.
 	//

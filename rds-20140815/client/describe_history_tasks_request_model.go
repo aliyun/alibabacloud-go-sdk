@@ -46,13 +46,13 @@ type iDescribeHistoryTasksRequest interface {
 }
 
 type DescribeHistoryTasksRequest struct {
-	// The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than the specified value. Unit: seconds. Default value: 0, which indicates no limit.
+	// The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than this value. Unit: seconds. Default value: 0, which indicates no limit.
 	//
 	// example:
 	//
 	// 0
 	FromExecTime *int32 `json:"FromExecTime,omitempty" xml:"FromExecTime,omitempty"`
-	// The start time of the time range to query the task start time. This parameter specifies that the start time of the task is later than the specified time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically converted to 30 days ago.
+	// The start time of the task start time range. This parameter specifies that only tasks whose start time is later than this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically converted to 30 days ago.
 	//
 	// This parameter is required.
 	//
@@ -73,7 +73,7 @@ type DescribeHistoryTasksRequest struct {
 	// Instance
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number of the query result. Valid values: positive integers.
+	// The page number of the returned page. Valid values: positive integers.
 	//
 	// Default value: **1**.
 	//
@@ -106,11 +106,11 @@ type DescribeHistoryTasksRequest struct {
 	//
 	// - **Scheduled**: Pending execution.
 	//
-	// - **Running**: Running.
+	// - **Running**: Executing.
 	//
-	// - **Succeed**: Succeeded.
+	// - **Succeed**: Executed successfully.
 	//
-	// - **Failed**: Failed.
+	// - **Failed**: Execution failed.
 	//
 	// - **Cancelling**: Cancelling.
 	//
@@ -136,13 +136,13 @@ type DescribeHistoryTasksRequest struct {
 	//
 	// autotest_dispatch_cases
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than or equal to the specified value. Unit: seconds. Default value: 0, which indicates no limit.
+	// The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is not less than this value. Unit: seconds. Default value: 0, which indicates no limit.
 	//
 	// example:
 	//
 	// 0
 	ToExecTime *int32 `json:"ToExecTime,omitempty" xml:"ToExecTime,omitempty"`
-	// The end time of the time range to query the task start time. This parameter specifies that the start time of the task is earlier than the specified time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The end time of the task start time range. This parameter specifies that only tasks whose start time is earlier than this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//

@@ -40,7 +40,7 @@ type ResetAccountPasswordRequest struct {
 	//
 	// > 	- The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
 	//
-	// > 	- Special characters include `!@#$&%^*()_+-=`
+	// > 	- Special characters include `!@#$&%^*()_+-=`.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type ResetAccountPasswordRequest struct {
 	//
 	// Test123456
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//

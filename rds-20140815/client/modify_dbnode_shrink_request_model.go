@@ -38,7 +38,7 @@ type iModifyDBNodeShrinkRequest interface {
 }
 
 type ModifyDBNodeShrinkRequest struct {
-	// Specifies whether to automatically pay for the order.
+	// Specifies whether to enable automatic payment.
 	//
 	// Valid values:
 	//
@@ -71,7 +71,7 @@ type ModifyDBNodeShrinkRequest struct {
 	//
 	// rm-bp1k8s41l2o52****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The new instance storage capacity. Unit: GB. For details, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
+	// The new instance storage capacity. Unit: GB. For details, see [Instance specifications](https://help.aliyun.com/document_detail/26312.html).
 	//
 	// example:
 	//
@@ -79,11 +79,11 @@ type ModifyDBNodeShrinkRequest struct {
 	DBInstanceStorage *string `json:"DBInstanceStorage,omitempty" xml:"DBInstanceStorage,omitempty"`
 	// The storage type of the instance. Valid values:
 	//
-	// 	- **cloud_essd**: PL1 ESSD.
+	// 	- **cloud_essd**: PL1 ESSD
 	//
-	// 	- **cloud_essd2**: PL2 ESSD.
+	// 	- **cloud_essd2**: PL2 ESSD
 	//
-	// 	- **cloud_essd3**: PL3 ESSD.
+	// 	- **cloud_essd3**: PL3 ESSD
 	//
 	// example:
 	//
@@ -93,11 +93,11 @@ type ModifyDBNodeShrinkRequest struct {
 	//
 	// > This parameter applies to ApsaraDB RDS for MySQL Cluster Edition instances.
 	DBNodeShrink *string `json:"DBNode,omitempty" xml:"DBNode,omitempty"`
-	// Specifies whether to perform a precheck before the node modifications. Valid values:
+	// Specifies whether to perform a precheck before the node modification. Valid values:
 	//
-	// 	- **true**: A precheck is performed, but the modifications are not applied. The precheck includes checks on request parameters, request format, service limits, and inventory.
+	// 	- **true**: A precheck is performed, but the modification is not executed. The check items include request parameters, request format, business limits, and inventory.
 	//
-	// 	- **false**: A normal request is sent, and the modifications are directly applied after the precheck is passed (default).
+	// 	- **false**: A normal request is sent, and the modification is executed immediately after the request passes the precheck. This is the default value.
 	//
 	// example:
 	//
@@ -105,7 +105,7 @@ type ModifyDBNodeShrinkRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The effective period. Valid values:
 	//
-	// 	- **Immediate*	- (default): The modifications immediately take effect.
+	// 	- **Immediate*	- (default): The modifications take effect immediately.
 	//
 	// 	- **MaintainTime**: The modifications take effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	//
@@ -115,13 +115,13 @@ type ModifyDBNodeShrinkRequest struct {
 	EffectiveTime *string `json:"EffectiveTime,omitempty" xml:"EffectiveTime,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to asynchronously apply the modifications. Valid values:
+	// Specifies whether to asynchronously execute the modification. Valid values:
 	//
-	// 	- **true**: Only an order is generated, and the modifications are asynchronously applied (default).
+	// 	- **true**: Only an order is generated, and the modification is executed asynchronously. This is the default value.
 	//
-	// 	- **false**: The modifications are synchronously applied after the precheck is passed.
+	// 	- **false**: The modification is executed synchronously after the request passes the check.
 	//
-	// > Default value: true. The modifications are asynchronously applied. If you set this parameter to false, the modifications are synchronously applied, and the API response time is relatively long.
+	// > Default value: true. The modification is executed asynchronously. If you set this parameter to false, the modification is executed synchronously, and the API response time is relatively long.
 	//
 	// example:
 	//

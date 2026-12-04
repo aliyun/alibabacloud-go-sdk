@@ -14,7 +14,7 @@ type iModifyResourceGroupResponseBody interface {
 }
 
 type ModifyResourceGroupResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

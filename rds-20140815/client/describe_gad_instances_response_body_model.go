@@ -16,7 +16,7 @@ type iDescribeGadInstancesResponseBody interface {
 }
 
 type DescribeGadInstancesResponseBody struct {
-	// The list of GAD clusters.
+	// The list of ApsaraDB RDS global active database clusters.
 	GadInstances []*DescribeGadInstancesResponseBodyGadInstances `json:"GadInstances,omitempty" xml:"GadInstances,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -80,7 +80,7 @@ type DescribeGadInstancesResponseBodyGadInstances struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The list of nodes in the cluster.
 	GadInstanceMembers []*DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers `json:"GadInstanceMembers,omitempty" xml:"GadInstanceMembers,omitempty" type:"Repeated"`
-	// The ID of the GAD cluster.
+	// The ID of the ApsaraDB RDS global active database cluster.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeGadInstancesResponseBodyGadInstances struct {
 	//
 	// 2021-10-21T03:01:20Z
 	ModificationTime *string `json:"ModificationTime,omitempty" xml:"ModificationTime,omitempty"`
-	// The database engine of the GAD cluster.
+	// The database engine of the ApsaraDB RDS global active database cluster.
 	//
 	// > Only **mysql*	- is supported.
 	//
@@ -102,11 +102,11 @@ type DescribeGadInstancesResponseBodyGadInstances struct {
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
 	// The status of the cluster. Valid values:
 	//
-	// 	- **activation**: running
+	// 	- **activation**: The cluster is running.
 	//
-	// 	- **creating**: being created
+	// 	- **creating**: The cluster is being created.
 	//
-	// 	- **replica_adding**: adding nodes
+	// 	- **replica_adding**: Nodes are being added to the cluster.
 	//
 	// example:
 	//
@@ -205,13 +205,13 @@ type DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers struct {
 	//
 	// rm-bp1npi2j8****
 	DBInstanceID *string `json:"DBInstanceID,omitempty" xml:"DBInstanceID,omitempty"`
-	// The JSON array that contains the Data Transmission Service (DTS) synchronization information.
+	// The JSON array that contains Data Transmission Service (DTS) synchronization information.
 	//
 	// > Each unit node (secondary node) synchronizes data with the central node (primary node) through DTS. This parameter contains the DTS synchronization link ID and request ID.
 	//
 	// example:
 	//
-	// {\\"dtsInstanceId\\":\\"dtsm9t107c****\\",\\"dtsRequestId\\":\\"190F0C6C-4BE6-5676-989B-DBDE6D34CD9C\\"}
+	// {\"dtsInstanceId\":\"dtsm9t107c****\",\"dtsRequestId\":\"190F0C6C-4BE6-5676-989B-DBDE6D34CD9C\"}
 	DtsInstance *string `json:"DtsInstance,omitempty" xml:"DtsInstance,omitempty"`
 	// The database engine of the node in the cluster.
 	//
@@ -233,17 +233,17 @@ type DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The role of the node in the GAD cluster. Valid values:
+	// The node type in the ApsaraDB RDS global active database cluster. Valid values:
 	//
-	// 	- **CENTRAL**: the central node, which is the only primary node in the cluster. All unit nodes synchronize data from this node.
+	// 	- **CENTRAL**: The central node, which is the only primary node in the cluster. All unit nodes synchronize data from this node.
 	//
-	// 	- **UNIT**: the unit node. A cluster can have up to 10 unit nodes, and all unit nodes synchronize data from the central node.
+	// 	- **UNIT**: The unit node. A cluster can contain up to 10 unit nodes, and all unit nodes synchronize data from the central node.
 	//
 	// example:
 	//
@@ -251,9 +251,9 @@ type DescribeGadInstancesResponseBodyGadInstancesGadInstanceMembers struct {
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
 	// The status of the node. Valid values:
 	//
-	// 	- **activation**: running
+	// 	- **activation**: The node is running.
 	//
-	// 	- **creating**: being created
+	// 	- **creating**: The node is being created.
 	//
 	// example:
 	//

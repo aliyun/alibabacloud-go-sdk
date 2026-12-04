@@ -44,7 +44,7 @@ type CheckCloudResourceAuthorizedRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -53,7 +53,7 @@ type CheckCloudResourceAuthorizedRequest struct {
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	SecurityToken        *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
-	// The ID of the destination region. You can call the DescribeRegions operation to query the region ID.
+	// The destination region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// example:
 	//

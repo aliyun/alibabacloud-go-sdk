@@ -24,7 +24,7 @@ type iDescribeHistoryTasksResponseBody interface {
 type DescribeHistoryTasksResponseBody struct {
 	// The task list.
 	Items []*DescribeHistoryTasksResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number of the query result.
+	// The page number of the returned page.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type DescribeHistoryTasksResponseBody struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique request ID. If you encounter any issues, provide this request ID for troubleshooting.
+	// The unique ID of the request. If you encounter any issues, provide this request ID to the technical support team for troubleshooting.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *DescribeHistoryTasksResponseBody) Validate() error {
 }
 
 type DescribeHistoryTasksResponseBodyItems struct {
-	// The allowed operation information. In actual use, the operation action is matched in this information based on currentStepName and status. If no action is matched, the current status of the task does not support the operation. Example:
+	// The information about allowed operations. During actual use, the operation action is matched in this information based on currentStepName and status. If no action is matched, the current task status does not support the operation. Example:
 	//
 	// ```
 	//
@@ -173,7 +173,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// {\\"steps\\":[{\\"action_info\\":{\\"Waiting\\":[\\"modifySwitchTime\\"]},\\"step_name\\":\\"exec_task\\"}]}
+	// {\"steps\":[{\"action_info\":{\"Waiting\":[\"modifySwitchTime\"]},\"step_name\":\"exec_task\"}]}
 	ActionInfo *string `json:"ActionInfo,omitempty" xml:"ActionInfo,omitempty"`
 	// The ID of the requesting user. If callerSource is User, this parameter represents the user UID.
 	//
@@ -191,7 +191,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// User
 	CallerUid *string `json:"CallerUid,omitempty" xml:"CallerUid,omitempty"`
-	// The name of the current step. If this parameter is empty, the task has not started.
+	// The name of the currently executed step. If this parameter is empty, the task has not started.
 	//
 	// example:
 	//
@@ -239,11 +239,11 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// 79.0
 	Progress *float32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The cause of the current task.
+	// The reason why the current task was initiated.
 	//
 	// example:
 	//
-	// ****
+	// The user initiated an instance configuration change
 	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
 	// The region ID.
 	//
@@ -267,11 +267,11 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// - Scheduled: Pending execution.
 	//
-	// - Running: Running.
+	// - Running: Executing.
 	//
-	// - Succeed: Succeeded.
+	// - Succeed: Executed successfully.
 	//
-	// - Failed: Failed.
+	// - Failed: Execution failed.
 	//
 	// - Cancelling: Cancelling.
 	//
@@ -287,7 +287,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// {\\"callerUid\\":\\"test\\"}
+	// {\"callerUid\":\"test\"}
 	TaskDetail *string `json:"TaskDetail,omitempty" xml:"TaskDetail,omitempty"`
 	// The task ID.
 	//

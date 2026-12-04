@@ -34,7 +34,7 @@ type DescribeDBProxyRequest struct {
 	//
 	// rm-bp1ja4f56s7us****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// This parameter is deprecated. You do not need to configure it.
+	// Deprecated. You do not need to configure this parameter.
 	//
 	// example:
 	//

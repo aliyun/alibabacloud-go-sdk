@@ -30,23 +30,23 @@ type iModifyInstanceCrossBackupPolicyResponseBody interface {
 }
 
 type ModifyInstanceCrossBackupPolicyResponseBody struct {
-	// Indicates whether the overall cross-region backup feature is enabled. Valid values:
+	// The status of the overall cross-region backup switch. Valid values:
 	//
-	// 	- **Disable**: The feature is disabled.
+	// 	- **Disable**: disabled.
 	//
-	// 	- **Enable**: The feature is enabled.
+	// 	- **Enable**: enabled.
 	//
 	// example:
 	//
 	// Enable
 	BackupEnabled *string `json:"BackupEnabled,omitempty" xml:"BackupEnabled,omitempty"`
-	// The ID of the destination region for cross-region backup.
+	// The ID of the destination region for cross-region backups.
 	//
 	// example:
 	//
 	// cn-shanghai
 	CrossBackupRegion *string `json:"CrossBackupRegion,omitempty" xml:"CrossBackupRegion,omitempty"`
-	// The retention type of cross-region backups. Default value: **1**, which indicates that all backups are retained.
+	// The retention type for cross-region backups. Default value: **1**, which indicates that all backups are retained.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type ModifyInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Indicates whether cross-region log backup is enabled. Valid values:
+	// The status of the cross-region log backup switch. Valid values:
 	//
-	// 	- **Disable**: Cross-region log backup is disabled.
+	// 	- **Disable**: disabled.
 	//
-	// 	- **Enable**: Cross-region log backup is enabled.
+	// 	- **Enable**: enabled.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ModifyInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type ModifyInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// 1
 	RetentType *int32 `json:"RetentType,omitempty" xml:"RetentType,omitempty"`
-	// The retention period of cross-region backups. Valid values: **7 to 1825**. Unit: days.
+	// The number of days to retain cross-region backups. Valid values: **7 to 1825**.
 	//
 	// example:
 	//

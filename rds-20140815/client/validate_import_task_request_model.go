@@ -36,7 +36,7 @@ type iValidateImportTaskRequest interface {
 }
 
 type ValidateImportTaskRequest struct {
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -97,7 +97,7 @@ type ValidateImportTaskRequest struct {
 	//
 	// ECS
 	SourcePlatform *string `json:"SourcePlatform,omitempty" xml:"SourcePlatform,omitempty"`
-	// The port number for backup transmission.
+	// The port number used for backup transmission.
 	//
 	// This parameter is required.
 	//
@@ -113,7 +113,7 @@ type ValidateImportTaskRequest struct {
 	//
 	// myadmin
 	User *string `json:"User,omitempty" xml:"User,omitempty"`
-	// The path to the XtraBackup tool on the source instance.
+	// The path of the XtraBackup tool on the source instance.
 	//
 	// example:
 	//

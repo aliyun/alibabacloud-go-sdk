@@ -36,7 +36,7 @@ type DescribeDBInstanceNetInfoRequest struct {
 	//
 	// ETnLKlblzczshOTUbOC****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -60,9 +60,9 @@ type DescribeDBInstanceNetInfoRequest struct {
 	//
 	// example:
 	//
-	// test
+	// 1
 	Flag *int32 `json:"Flag,omitempty" xml:"Flag,omitempty"`
-	// The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in the dedicated cluster belongs.
+	// The name of the group to which the general-purpose ApsaraDB RDS for MySQL instance in a dedicated cluster belongs.
 	//
 	// example:
 	//

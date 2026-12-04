@@ -60,7 +60,7 @@ type CreateDBProxyEndpointAddressRequest struct {
 	//
 	// Public
 	DBProxyConnectStringNetType *string `json:"DBProxyConnectStringNetType,omitempty" xml:"DBProxyConnectStringNetType,omitempty"`
-	// The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the ID.
+	// The ID of the database proxy endpoint. You can call the DescribeDBProxyEndpoint operation to query the endpoint ID.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +68,7 @@ type CreateDBProxyEndpointAddressRequest struct {
 	//
 	// ta9um4****
 	DBProxyEndpointId *string `json:"DBProxyEndpointId,omitempty" xml:"DBProxyEndpointId,omitempty"`
-	// A reserved parameter. No configuration is required.
+	// Reserved parameter. No configuration is required.
 	//
 	// example:
 	//
@@ -90,13 +90,13 @@ type CreateDBProxyEndpointAddressRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The VPC ID of the new database proxy endpoint. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.
+	// The ID of the VPC to which the new database proxy endpoint belongs. You can call the DescribeDBInstanceAttribute operation to query the VPC ID.
 	//
 	// > This parameter is required when **DBProxyConnectStringNetType*	- is set to **VPC**.
 	//
@@ -104,7 +104,7 @@ type CreateDBProxyEndpointAddressRequest struct {
 	//
 	// vpc-bp****
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
-	// The vSwitch ID of the new database proxy endpoint. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.
+	// The ID of the vSwitch to which the new database proxy endpoint belongs. You can call the DescribeDBInstanceAttribute operation to query the vSwitch ID.
 	//
 	// > This parameter is required when **DBProxyConnectStringNetType*	- is set to **VPC**.
 	//

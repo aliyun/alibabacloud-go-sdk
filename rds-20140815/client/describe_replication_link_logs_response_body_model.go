@@ -104,45 +104,45 @@ type DescribeReplicationLinkLogsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// [Check rds empty]\\nCheck rds databases: success\\n[Check source connectivity]\\nCheck ip connectable: success\\nCheck port connectable: success\\nCheck database connectable: success\\nCheck account replication privilege: success\\nCheck account createrole privilege: success\\nCheck account monitor privilege: success\\n[Check source version]\\nCheck major version consistent: success\\n[Check source glibc version]\\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\\n[Check disk size]\\nCheck disk size enough: success\\n[Check wal keep size]\\nCheck wal keep size large enough: success\\n[Check spec params]\\nCheck if spec params too large: success\\n [Check triggers]\\nCheck triggers compatible: success\\n[Check user functions]\\nCheck user functions compatible: success\\n*Migrate check success*
+	// [Check rds empty]\nCheck rds databases: success\n[Check source connectivity]\nCheck ip connectable: success\nCheck port connectable: success\nCheck database connectable: success\nCheck account replication privilege: success\nCheck account createrole privilege: success\nCheck account monitor privilege: success\n[Check source version]\nCheck major version consistent: success\n[Check source glibc version]\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\n[Check disk size]\nCheck disk size enough: success\n[Check wal keep size]\nCheck wal keep size large enough: success\n[Check spec params]\nCheck if spec params too large: success\n [Check triggers]\nCheck triggers compatible: success\n[Check user functions]\nCheck user functions compatible: success\n*Migrate check success*
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// The creation time (UTC).
+	// The creation time in UTC.
 	//
 	// example:
 	//
 	// 2022-02-25T06:57:41Z
 	GmtCreated *string `json:"GmtCreated,omitempty" xml:"GmtCreated,omitempty"`
-	// The modification time (UTC).
+	// The modification time in UTC.
 	//
 	// example:
 	//
 	// 2022-03-01T06:39:51Z
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The synchronization information. This is a reserved field.
+	// The replication information. This is a reserved field.
 	//
 	// example:
 	//
 	// None
 	ReplicationInfo *string `json:"ReplicationInfo,omitempty" xml:"ReplicationInfo,omitempty"`
-	// The synchronization state. Valid values:
+	// The replication state. Valid values:
 	//
-	// - **steaming**: Synchronization is in progress.
+	// - **steaming**: Synchronizing.
 	//
-	// - **finish**: Synchronization is completed.
+	// - **finish**: Completed.
 	//
-	// - **disconnect**: Synchronization is disconnected.
+	// - **disconnect**: Disconnected.
 	//
 	// example:
 	//
 	// finish
 	ReplicationState *string `json:"ReplicationState,omitempty" xml:"ReplicationState,omitempty"`
-	// The database account used for data synchronization.
+	// The database account used for data replication.
 	//
 	// example:
 	//
 	// testdbuser
 	ReplicatorAccount *string `json:"ReplicatorAccount,omitempty" xml:"ReplicatorAccount,omitempty"`
-	// The password of the synchronization account.
+	// The password of the replication account.
 	//
 	// example:
 	//
@@ -156,9 +156,9 @@ type DescribeReplicationLinkLogsResponseBodyItems struct {
 	SourceAddress *string `json:"SourceAddress,omitempty" xml:"SourceAddress,omitempty"`
 	// The category of the source instance. Valid values:
 	//
-	// - other: The source instance is of another type.
+	// - other: Other.
 	//
-	// - aliyunRDS: The source instance is an ApsaraDB RDS instance.
+	// - aliyunRDS: ApsaraDB RDS instance.
 	//
 	// example:
 	//
@@ -188,15 +188,15 @@ type DescribeReplicationLinkLogsResponseBodyItems struct {
 	//
 	// test01
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The node stage. Valid values:
+	// The task stage. Valid values:
 	//
-	// - **precheck**: The node is in the dry run stage.
+	// - **precheck**: Precheck.
 	//
-	// - **basebackup**: The node is in the basic backup stage.
+	// - **basebackup**: Basic backup.
 	//
-	// - **startup**: The node is in the startup stage.
+	// - **startup**: Startup.
 	//
-	// - **increment**: The node is in the incremental synchronization stage.
+	// - **increment**: Incremental synchronization.
 	//
 	// example:
 	//
@@ -204,11 +204,11 @@ type DescribeReplicationLinkLogsResponseBodyItems struct {
 	TaskStage *string `json:"TaskStage,omitempty" xml:"TaskStage,omitempty"`
 	// The task status. Valid values:
 	//
-	// - **success**: The task is successful.
+	// - **success**: Successful.
 	//
-	// - **failure**: The task failed.
+	// - **failure**: Failed.
 	//
-	// - **running**: The task is running.
+	// - **running**: Running.
 	//
 	// example:
 	//
@@ -216,9 +216,9 @@ type DescribeReplicationLinkLogsResponseBodyItems struct {
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
 	// The task type. Valid values:
 	//
-	// - **create**: Creates a synchronization link.
+	// - **create**: Creates a replication link.
 	//
-	// - **create-dryrun**: Performs a precheck for creating a synchronization link.
+	// - **create-dryrun**: Performs a precheck for creating a replication link.
 	//
 	// example:
 	//

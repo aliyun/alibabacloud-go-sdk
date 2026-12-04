@@ -36,7 +36,7 @@ type ModifyRCInstanceChargeTypeResponseBody struct {
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
 	// The expiration time.
 	//
-	// > This parameter is not returned if the billing method is changed to pay-as-you-go.
+	// >This parameter is not returned if the billing method is changed to pay-as-you-go.
 	ExpiredTime []*string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty" type:"Repeated"`
 	// The reserved parameter. This parameter is not supported.
 	FeeOfInstances []*ModifyRCInstanceChargeTypeResponseBodyFeeOfInstances `json:"FeeOfInstances,omitempty" xml:"FeeOfInstances,omitempty" type:"Repeated"`

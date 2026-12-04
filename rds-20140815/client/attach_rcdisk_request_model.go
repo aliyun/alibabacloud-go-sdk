@@ -20,7 +20,7 @@ type iAttachRCDiskRequest interface {
 }
 
 type AttachRCDiskRequest struct {
-	// Specifies whether to release the cloud disk when the instance is released. Valid values:
+	// Specifies whether the cloud disk is released together with the instance when the instance is released. Valid values:
 	//
 	// - true: The cloud disk is released.
 	//
@@ -30,9 +30,9 @@ type AttachRCDiskRequest struct {
 	//
 	// When you configure this parameter, take note of the following items:
 	//
-	// If you set DeleteWithInstance to false and the instance is locked for security reasons (the "LockReason" : "security" attribute is included in OperationLocks), the cloud disk is released along with the instance regardless of this parameter setting.
+	// If you set DeleteWithInstance to false and the instance is locked for security reasons (OperationLocks contains "LockReason" : "security"), this property of the cloud disk is ignored and the cloud disk is released together with the instance.
 	//
-	// If the cloud disk you want to attach is an elastic ephemeral disk, you must set DeleteWithInstance to true.
+	// If the cloud disk to be attached is an elastic ephemeral disk, you must set DeleteWithInstance to true.
 	//
 	// This parameter cannot be configured for cloud disks that have the multi-attach feature enabled.
 	//
@@ -40,7 +40,7 @@ type AttachRCDiskRequest struct {
 	//
 	// false
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// The ID of the cloud disk to be attached. The cloud disk (DiskId) and the instance (InstanceId) must be in the same zone.
+	// The ID of the cloud disk to be attached. The cloud disk specified by DiskId and the instance specified by InstanceId must be in the same zone.
 	//
 	// This parameter is required.
 	//

@@ -32,7 +32,7 @@ type iModifyDBInstanceSecurityGroupRuleRequest interface {
 }
 
 type ModifyDBInstanceSecurityGroupRuleRequest struct {
-	// Instance ID of the instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/2628785.html) operation to query instance ID.
+	// The instance ID. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/2628785.html) operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type ModifyDBInstanceSecurityGroupRuleRequest struct {
 	//
 	// zht_test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The transport layer protocol type. Valid values:
+	// The transport-layer Protocol Type. Valid values:
 	//
 	// - TCP
 	//
@@ -62,7 +62,7 @@ type ModifyDBInstanceSecurityGroupRuleRequest struct {
 	IpProtocol   *string `json:"IpProtocol,omitempty" xml:"IpProtocol,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The range of destination ports for the transport layer protocol (TCP or UDP) that is supported by the security group.
+	// The port range for the transport layer protocol (TCP or UDP) that is allowed by the destination security group.
 	//
 	// Valid values: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
 	//
@@ -74,7 +74,7 @@ type ModifyDBInstanceSecurityGroupRuleRequest struct {
 	PortRange            *string `json:"PortRange,omitempty" xml:"PortRange,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the security group rule. You can call the [DescribeDBInstanceSecurityGroupRule](https://help.aliyun.com/document_detail/2834044.html) operation to query the ID.
+	// The security group rule ID. You can call the [DescribeDBInstanceSecurityGroupRule](https://help.aliyun.com/document_detail/2834044.html) operation to query the security group rule ID.
 	//
 	// This parameter is required.
 	//

@@ -22,7 +22,7 @@ type iAddRCInstancesToDeploymentSetRequest interface {
 }
 
 type AddRCInstancesToDeploymentSetRequest struct {
-	// The group number of the ECS instance in the deployment set. You can specify this parameter when the deployment set policy is the AvailabilityGroup policy. Valid values: 1 to 7.
+	// The group number of the ECS instance in the deployment set. This parameter is used to specify the group number of the instance in the deployment set when the deployment set policy that the ECS instance is to join or be adjusted to is the high availability (active) policy of the deployment set group (AvailabilityGroup). Valid values: 1 to 7.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type AddRCInstancesToDeploymentSetRequest struct {
 	DeploymentSetId *string `json:"DeploymentSetId,omitempty" xml:"DeploymentSetId,omitempty"`
 	// Specifies whether to forcibly release the running instance. Valid values:
 	//
-	// 	- **true**: Yes.
+	// 	- **true**: Forcibly releases the instance.
 	//
-	// 	- **false*	- (default): No.
+	// 	- **false*	- (default): Does not forcibly release the instance.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type AddRCInstancesToDeploymentSetRequest struct {
 	//
 	// rc-aaaa,rc-bbb
 	RCInstanceIds *string `json:"RCInstanceIds,omitempty" xml:"RCInstanceIds,omitempty"`
-	// The region ID. You can call DescribeRegions to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// This parameter is required.
 	//

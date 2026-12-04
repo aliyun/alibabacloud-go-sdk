@@ -18,7 +18,7 @@ type iListUserBackupFilesResponseBody interface {
 type ListUserBackupFilesResponseBody struct {
 	// The list of user backup file details.
 	Records []*ListUserBackupFilesResponseBodyRecords `json:"Records,omitempty" xml:"Records,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListUserBackupFilesResponseBodyRecords struct {
 	//
 	// example:
 	//
-	// {\\"binlogPosition\\":\\"154\\",\\"binlogFile\\":\\"0.000002\\"}
+	// {\"binlogPosition\":\"154\",\"binlogFile\":\"0.000002\"}
 	BinlogInfo *string `json:"BinlogInfo,omitempty" xml:"BinlogInfo,omitempty"`
 	// The comment of the user backup.
 	//
@@ -96,7 +96,7 @@ type ListUserBackupFilesResponseBodyRecords struct {
 	//
 	// mysql
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The database engine version.
+	// The database version.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type ListUserBackupFilesResponseBodyRecords struct {
 	//
 	// example:
 	//
-	// {\\"Accept-Ranges\\":\\"bytes\\",\\"Connection\\":\\"keep-alive\\",\\"Content-Length\\":81014337,\\"Content-Type\\":\\"application/octet-stream\\",\\"Date\\":1623309548000,\\"ETag\\":\\"889FE9E5FCEBFE4781829488A352863B-1\\",\\"Last-Modified\\":1622186844000,\\"Server\\":\\"AliyunOSS\\",\\"x-oss-hash-crc64ecma\\":\\"5793608435727323129\\",\\"x-oss-object-type\\":\\"Multipart\\",\\"x-oss-request-id\\":\\"60C1BCEC92572F37318BD499\\",\\"x-oss-server-time\\":\\"166\\",\\"x-oss-storage-class\\":\\"Standard\\"}
+	// {\"Accept-Ranges\":\"bytes\",\"Connection\":\"keep-alive\",\"Content-Length\":81014337,\"Content-Type\":\"application/octet-stream\",\"Date\":1623309548000,\"ETag\":\"889FE9E5FCEBFE4781829488A352863B-1\",\"Last-Modified\":1622186844000,\"Server\":\"AliyunOSS\",\"x-oss-hash-crc64ecma\":\"5793608435727323129\",\"x-oss-object-type\":\"Multipart\",\"x-oss-request-id\":\"60C1BCEC92572F37318BD499\",\"x-oss-server-time\":\"166\",\"x-oss-storage-class\":\"Standard\"}
 	OssFileMetaData *string `json:"OssFileMetaData,omitempty" xml:"OssFileMetaData,omitempty"`
 	// The name of the user backup file in OSS.
 	//
@@ -174,9 +174,9 @@ type ListUserBackupFilesResponseBodyRecords struct {
 	//
 	// 	- **Failed**: The import failed.
 	//
-	// 	- **CheckSuccess**: The verification passed.
+	// 	- **CheckSuccess**: The verification is successful.
 	//
-	// 	- **BackupSuccess**: The import succeeded.
+	// 	- **BackupSuccess**: The import is successful.
 	//
 	// 	- **Deleted**: The backup is deleted.
 	//

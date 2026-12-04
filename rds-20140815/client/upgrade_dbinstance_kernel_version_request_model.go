@@ -26,9 +26,9 @@ type iUpgradeDBInstanceKernelVersionRequest interface {
 }
 
 type UpgradeDBInstanceKernelVersionRequest struct {
-	// The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
 	//
-	// > 	- The storage type of the ApsaraDB RDS for PostgreSQL instance must be **cloud disk**. You can call the [restart the instance](https://help.aliyun.com/document_detail/26230.html) operation to restart an instance with Premium Local SSDs to automatically upgrade the instance to the latest minor engine version.
+	// > 	- The storage type of the ApsaraDB RDS for PostgreSQL instance must be **cloud disk**. An instance with Premium Local SSDs can be restarted by calling the [restart instance](https://help.aliyun.com/document_detail/26230.html) operation to automatically upgrade to the latest minor engine version.
 	//
 	// > 	- Only ApsaraDB RDS for SQL Server 2019 instances support minor engine version upgrades.
 	//
@@ -49,7 +49,7 @@ type UpgradeDBInstanceKernelVersionRequest struct {
 	//
 	// 2020-01-15T00:00:00Z
 	SwitchTime *string `json:"SwitchTime,omitempty" xml:"SwitchTime,omitempty"`
-	// The target minor database version. Format:
+	// The minor engine version to upgrade to. Format:
 	//
 	// 	- **PostgreSQL**: `rds_postgres_<Major version number>00_<Minor version number>`. Example: `rds_postgres_1200_20200830` for PostgreSQL 12 version 20200830.
 	//
@@ -63,9 +63,9 @@ type UpgradeDBInstanceKernelVersionRequest struct {
 	//
 	// 	- **SQL Server**: `<Minor version number>`. Example: `15.0.4073.23`.
 	//
-	// If you do not specify this parameter, the instance is upgraded to the latest minor database version by default.
+	// If you do not specify this parameter, the instance is upgraded to the latest minor engine version by default.
 	//
-	// > For more information about minor database versions, see [Release notes for minor engine versions of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/126002.html), [Release notes for minor engine versions of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96060.html), and [Release notes for minor engine versions of ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/213577.html).
+	// > For more information about minor engine versions, see [Release notes for minor engine versions of ApsaraDB RDS for PostgreSQL](https://help.aliyun.com/document_detail/126002.html), [Release notes for minor engine versions of ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/96060.html), and [Release notes for minor engine versions of ApsaraDB RDS for SQL Server](https://help.aliyun.com/document_detail/213577.html).
 	//
 	// example:
 	//
@@ -73,11 +73,11 @@ type UpgradeDBInstanceKernelVersionRequest struct {
 	TargetMinorVersion *string `json:"TargetMinorVersion,omitempty" xml:"TargetMinorVersion,omitempty"`
 	// The time when the upgrade is performed. Valid values:
 	//
-	// 	- **Immediate**: The upgrade is immediately performed. This is the default value.
+	// 	- **Immediate*	- (default): The upgrade is immediately performed.
 	//
-	// 	- **MaintainTime**: The upgrade is performed within the specified maintenance window. For more information about how to modify the maintenance window, see ModifyDBInstanceMaintainTime.
+	// 	- **MaintainTime**: The upgrade is performed within the maintenance window. For more information about how to modify the maintenance window, see ModifyDBInstanceMaintainTime.
 	//
-	// 	- **SpecifyTime**: The upgrade is performed at the specified time.
+	// 	- **SpecifyTime**: The upgrade is performed at a specified time.
 	//
 	// example:
 	//

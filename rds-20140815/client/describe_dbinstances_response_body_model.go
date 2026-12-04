@@ -25,7 +25,7 @@ type iDescribeDBInstancesResponseBody interface {
 
 type DescribeDBInstancesResponseBody struct {
 	Items *DescribeDBInstancesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
-	// The pagination token. If the response is paginated, you can pass this value to the **NextToken*	- parameter in the next call to retrieve the next page.
+	// The pagination token. If the response is paginated, you can pass this value to the **NextToken*	- parameter in the next call to retrieve the next page of results.
 	//
 	// example:
 	//
@@ -174,6 +174,7 @@ type DescribeDBInstancesResponseBodyItemsDBInstance struct {
 	BurstingEnabled              *bool                                                                `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
 	Category                     *string                                                              `json:"Category,omitempty" xml:"Category,omitempty"`
 	ColdDataEnabled              *bool                                                                `json:"ColdDataEnabled,omitempty" xml:"ColdDataEnabled,omitempty"`
+	ColdDataType                 *string                                                              `json:"ColdDataType,omitempty" xml:"ColdDataType,omitempty"`
 	ConnectionMode               *string                                                              `json:"ConnectionMode,omitempty" xml:"ConnectionMode,omitempty"`
 	ConnectionString             *string                                                              `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
 	CreateTime                   *string                                                              `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
@@ -262,6 +263,10 @@ func (s *DescribeDBInstancesResponseBodyItemsDBInstance) GetCategory() *string {
 
 func (s *DescribeDBInstancesResponseBodyItemsDBInstance) GetColdDataEnabled() *bool {
 	return s.ColdDataEnabled
+}
+
+func (s *DescribeDBInstancesResponseBodyItemsDBInstance) GetColdDataType() *string {
+	return s.ColdDataType
 }
 
 func (s *DescribeDBInstancesResponseBodyItemsDBInstance) GetConnectionMode() *string {
@@ -504,6 +509,11 @@ func (s *DescribeDBInstancesResponseBodyItemsDBInstance) SetCategory(v string) *
 
 func (s *DescribeDBInstancesResponseBodyItemsDBInstance) SetColdDataEnabled(v bool) *DescribeDBInstancesResponseBodyItemsDBInstance {
 	s.ColdDataEnabled = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyItemsDBInstance) SetColdDataType(v string) *DescribeDBInstancesResponseBodyItemsDBInstance {
+	s.ColdDataType = &v
 	return s
 }
 

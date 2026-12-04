@@ -28,26 +28,26 @@ type iCopyDatabaseRequest interface {
 }
 
 type CopyDatabaseRequest struct {
-	// The instance name. **This parameter is required**.
+	// The name of the instance. **This parameter is required.**
 	//
 	// example:
 	//
 	// rm-wz9s06u4drm******
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The destination database name. **This parameter is required**.
+	// The name of the destination database. **This parameter is required.**
 	//
 	// example:
 	//
 	// db2***
 	DstDBName *string `json:"DstDBName,omitempty" xml:"DstDBName,omitempty"`
 	OwnerId   *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The reserved account.
+	// Specifies whether to retain the accounts.
 	//
 	// example:
 	//
 	// 1
 	ReserveAccount *int32 `json:"ReserveAccount,omitempty" xml:"ReserveAccount,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -55,7 +55,7 @@ type CopyDatabaseRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source database name. **This parameter is required**.
+	// The name of the source database. **This parameter is required.**
 	//
 	// example:
 	//

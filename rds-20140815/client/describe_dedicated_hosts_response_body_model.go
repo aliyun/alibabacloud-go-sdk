@@ -18,7 +18,7 @@ type iDescribeDedicatedHostsResponseBody interface {
 }
 
 type DescribeDedicatedHostsResponseBody struct {
-	// The host group ID.
+	// The dedicated host group ID.
 	//
 	// example:
 	//

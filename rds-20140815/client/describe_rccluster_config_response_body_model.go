@@ -24,7 +24,7 @@ type DescribeRCClusterConfigResponseBody struct {
 	//
 	// apiVersion: v1****
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The expiration time of the KubeConfig. The time is in UTC and follows the RFC 3339 format.
+	// The expiration time of the KubeConfig file. The time is displayed in UTC and follows the RFC 3339 standard.
 	//
 	// example:
 	//

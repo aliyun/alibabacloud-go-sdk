@@ -51,7 +51,7 @@ type EvaluateLocalExtendDiskRequest struct {
   ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
   ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-  // The storage capacity after scaling. Unit: GB.
+  // The storage capacity after the expansion. Unit: GB.
   // 
   // example:
   // 

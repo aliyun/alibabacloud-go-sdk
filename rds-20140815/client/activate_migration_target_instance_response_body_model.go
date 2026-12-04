@@ -28,7 +28,7 @@ type ActivateMigrationTargetInstanceResponseBody struct {
 	//
 	// pgm-bp102g323jd4****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ActivateMigrationTargetInstanceResponseBody struct {
 	//
 	// 5432
 	SourcePort *int64 `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//

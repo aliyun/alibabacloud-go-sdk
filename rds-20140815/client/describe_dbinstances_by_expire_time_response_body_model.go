@@ -23,7 +23,7 @@ type iDescribeDBInstancesByExpireTimeResponseBody interface {
 
 type DescribeDBInstancesByExpireTimeResponseBody struct {
 	Items *DescribeDBInstancesByExpireTimeResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
-	// The page number. Valid values: an integer greater than **0*	- and less than or equal to the maximum value of the Integer data type.
+	// The page number. Valid values: any integer greater than **0*	- and up to the maximum value of the Integer type.
 	//
 	// Default value: **1**.
 	//
@@ -37,7 +37,7 @@ type DescribeDBInstancesByExpireTimeResponseBody struct {
 	//
 	// 2
 	PageRecordCount *int32 `json:"PageRecordCount,omitempty" xml:"PageRecordCount,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

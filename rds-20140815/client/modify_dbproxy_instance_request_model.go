@@ -38,7 +38,7 @@ type iModifyDBProxyInstanceRequest interface {
 }
 
 type ModifyDBProxyInstanceRequest struct {
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -76,9 +76,9 @@ type ModifyDBProxyInstanceRequest struct {
 	DBProxyInstanceType *string `json:"DBProxyInstanceType,omitempty" xml:"DBProxyInstanceType,omitempty"`
 	// The list of proxy nodes.
 	//
-	// > This parameter is required when the current proxy instance is active in a multi-zone deployment.
+	// > This parameter is required when the current proxy instance is deployed across multiple active zones.
 	DBProxyNodes []*ModifyDBProxyInstanceRequestDBProxyNodes `json:"DBProxyNodes,omitempty" xml:"DBProxyNodes,omitempty" type:"Repeated"`
-	// The specified time when the modifications take effect. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+	// The specific time when the modification takes effect. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
 	// > This parameter is required when **EffectiveTime*	- is set to **SpecificTime**.
 	//
@@ -86,13 +86,13 @@ type ModifyDBProxyInstanceRequest struct {
 	//
 	// 2019-07-10T13:15:12Z
 	EffectiveSpecificTime *string `json:"EffectiveSpecificTime,omitempty" xml:"EffectiveSpecificTime,omitempty"`
-	// The time when the modifications take effect. Valid values:
+	// The time when the modification takes effect. Valid values:
 	//
-	// 	- **Immediate**: The modifications take effect immediately.
+	// 	- **Immediate**: The modification immediately takes effect.
 	//
-	// 	- **MaintainTime**: The modifications take effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// 	- **MaintainTime**: The modification takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	//
-	// 	- **SpecificTime**: The modifications take effect at a specified time.
+	// 	- **SpecificTime**: The modification takes effect at a specified time.
 	//
 	// Default value: **MaintainTime**.
 	//
@@ -100,12 +100,12 @@ type ModifyDBProxyInstanceRequest struct {
 	//
 	// MaintainTime
 	EffectiveTime *string `json:"EffectiveTime,omitempty" xml:"EffectiveTime,omitempty"`
-	// The list of zones to which the proxy is migrated.
+	// The list of active zones for proxy migration.
 	//
-	// > Currently, only ApsaraDB RDS for MySQL instances with cloud disks support proxy instance migration across zones.
+	// > Currently, only ApsaraDB RDS for MySQL instances with cloud disks support migrating proxy instances to other active zones.
 	MigrateAZ []*ModifyDBProxyInstanceRequestMigrateAZ `json:"MigrateAZ,omitempty" xml:"MigrateAZ,omitempty" type:"Repeated"`
 	OwnerId   *int64                                   `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query the ID.
 	//
 	// example:
 	//
@@ -277,7 +277,7 @@ type ModifyDBProxyInstanceRequestDBProxyNodes struct {
 	//
 	// 1
 	CpuCores *string `json:"cpuCores,omitempty" xml:"cpuCores,omitempty"`
-	// The number of proxy nodes in the zone. Valid values: **1*	- and **2**.
+	// The number of proxy nodes in the zone. Valid values: **1*	- to **2**.
 	//
 	// > This parameter is required when **DBProxyNodes*	- is specified.
 	//

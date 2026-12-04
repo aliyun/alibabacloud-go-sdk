@@ -162,6 +162,7 @@ func (s *ListRCVClustersResponseBodyVClusters) Validate() error {
 type ListRCVClustersResponseBodyVClustersMysqlOperator struct {
 	DashboardPublicEndpoint           *string `json:"DashboardPublicEndpoint,omitempty" xml:"DashboardPublicEndpoint,omitempty"`
 	DashboardPublicEndpointExpireTime *string `json:"DashboardPublicEndpointExpireTime,omitempty" xml:"DashboardPublicEndpointExpireTime,omitempty"`
+	DashboardPublicSourceCidrIps      *string `json:"DashboardPublicSourceCidrIps,omitempty" xml:"DashboardPublicSourceCidrIps,omitempty"`
 	DashboardUsername                 *string `json:"DashboardUsername,omitempty" xml:"DashboardUsername,omitempty"`
 	DashboardVpcEndpoint              *string `json:"DashboardVpcEndpoint,omitempty" xml:"DashboardVpcEndpoint,omitempty"`
 	DeployTime                        *string `json:"DeployTime,omitempty" xml:"DeployTime,omitempty"`
@@ -182,6 +183,10 @@ func (s *ListRCVClustersResponseBodyVClustersMysqlOperator) GetDashboardPublicEn
 
 func (s *ListRCVClustersResponseBodyVClustersMysqlOperator) GetDashboardPublicEndpointExpireTime() *string {
 	return s.DashboardPublicEndpointExpireTime
+}
+
+func (s *ListRCVClustersResponseBodyVClustersMysqlOperator) GetDashboardPublicSourceCidrIps() *string {
+	return s.DashboardPublicSourceCidrIps
 }
 
 func (s *ListRCVClustersResponseBodyVClustersMysqlOperator) GetDashboardUsername() *string {
@@ -207,6 +212,11 @@ func (s *ListRCVClustersResponseBodyVClustersMysqlOperator) SetDashboardPublicEn
 
 func (s *ListRCVClustersResponseBodyVClustersMysqlOperator) SetDashboardPublicEndpointExpireTime(v string) *ListRCVClustersResponseBodyVClustersMysqlOperator {
 	s.DashboardPublicEndpointExpireTime = &v
+	return s
+}
+
+func (s *ListRCVClustersResponseBodyVClustersMysqlOperator) SetDashboardPublicSourceCidrIps(v string) *ListRCVClustersResponseBodyVClustersMysqlOperator {
+	s.DashboardPublicSourceCidrIps = &v
 	return s
 }
 

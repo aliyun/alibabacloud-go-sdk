@@ -30,11 +30,11 @@ type iCreateGADInstanceRequest interface {
 }
 
 type CreateGADInstanceRequest struct {
-	// The ID of the primary instance. You can call the DescribeDBInstances operation to query the ID. This instance serves as the central node (primary node) of the ApsaraDB RDS global active database cluster.
+	// The ID of the primary instance. You can call the DescribeDBInstances operation to query the instance ID. This instance serves as the central node (primary node) of the ApsaraDB RDS GAD cluster.
 	//
-	// > 	- A primary instance ID can serve as the central node of only one ApsaraDB RDS global active database cluster.
+	// > 	- A primary instance ID can serve as the central node of only one ApsaraDB RDS GAD cluster.
 	//
-	// > 	- Only primary ApsaraDB RDS for MySQL instances in the China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), and China (Chengdu) regions can serve as the central node of an ApsaraDB RDS global active database cluster.
+	// > 	- Only primary ApsaraDB RDS for MySQL instances in the China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), and China (Chengdu) regions can serve as the central node of an ApsaraDB RDS GAD cluster.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type CreateGADInstanceRequest struct {
 	//
 	// test
 	CentralRdsDtsAdminAccount *string `json:"CentralRdsDtsAdminAccount,omitempty" xml:"CentralRdsDtsAdminAccount,omitempty"`
-	// The password of the privileged account for the central node.
+	// The password of the privileged account of the central node.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type CreateGADInstanceRequest struct {
 	//
 	// cn-hangzhou
 	CentralRegionId *string `json:"CentralRegionId,omitempty" xml:"CentralRegionId,omitempty"`
-	// The JSON array of database information in the central node. All database information in the array is used for synchronization to the current unit node (secondary node). Parameter description:
+	// The JSON array of database information in the central node. All database information in the array is used for synchronization to the current unit node (secondary node). Metric description:
 	//
 	// 	- **name**: the name of the database.
 	//
-	// 	- **all**: specifies whether to synchronize all data in the current database or table. Valid values: **true*	- and **false**.
+	// 	- **all**: specifies whether to perform synchronization for all data in the current database or table. Valid values: **true*	- and **false**.
 	//
-	// 	- **Table**: the name of the table. If the **all*	- parameter is set to **false**, you must also include the names of the tables to be synchronized in the JSON array.
+	// 	- **Table**: the name of the table. If the **all*	- parameter is set to **false**, you must also include the names of the tables that require synchronization in the JSON array.
 	//
 	// Example: `{
 	//
@@ -112,7 +112,7 @@ type CreateGADInstanceRequest struct {
 	//
 	// {    "testdb": {     "name": "testdb",     "all": false,     "Table": {       "order": {         "name": "order",         "all": true       },       "ordernew": {         "name": "ordernew",         "all": true       }     }   } }
 	DBList *string `json:"DBList,omitempty" xml:"DBList,omitempty"`
-	// The name of the ApsaraDB RDS global active database cluster.
+	// The name of the ApsaraDB RDS GAD cluster.
 	//
 	// example:
 	//
@@ -301,7 +301,7 @@ type CreateGADInstanceRequestUnitNode struct {
 	//
 	// test
 	DBInstanceDescription *string `json:"DBInstanceDescription,omitempty" xml:"DBInstanceDescription,omitempty"`
-	// The storage capacity of the new unit node. Unit: GB. The storage capacity increases in increments of 5 GB. For more information about the valid values, see [Primary instance types](https://help.aliyun.com/document_detail/26312.html). You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.
+	// The storage capacity of the new unit node. Unit: GB. The storage capacity increases in increments of 5 GB. For more information about the valid values, see [Instance types](https://help.aliyun.com/document_detail/26312.html). You can also call the DescribeAvailableResource operation to query the available storage capacity range for the target instance type.
 	//
 	// example:
 	//
@@ -335,7 +335,7 @@ type CreateGADInstanceRequestUnitNode struct {
 	//
 	// rds.mysql.t1.small
 	DbInstanceClass *string `json:"DbInstanceClass,omitempty" xml:"DbInstanceClass,omitempty"`
-	// The resolution policy for primary key conflicts that occur during synchronization on the new unit node. Valid values:
+	// The conflict resolution policy for primary key conflicts that occur during synchronization on the new unit node. Valid values:
 	//
 	// 	- **overwrite**: overwrites the conflicting primary keys in the destination node.
 	//
@@ -359,7 +359,7 @@ type CreateGADInstanceRequestUnitNode struct {
 	//
 	// 	- **micro**
 	//
-	// > For more information about the differences between specifications, see [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
+	// > For more information about the differences between the specifications, see [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
 	//
 	// This parameter is required.
 	//
@@ -407,11 +407,11 @@ type CreateGADInstanceRequestUnitNode struct {
 	//
 	// cn-hangzhou
 	RegionID *string `json:"RegionID,omitempty" xml:"RegionID,omitempty"`
-	// The [IP whitelist](https://help.aliyun.com/document_detail/43185.html) of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. A maximum of 1,000 entries are supported. The following two formats are supported:
+	// The [IP whitelist](https://help.aliyun.com/document_detail/43185.html) of the new unit node. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following formats are supported:
 	//
 	// 	- IP address format, such as `10.10.10.10`.
 	//
-	// 	- CIDR block format, such as `10.10.10.10/24` (Classless Inter-Domain Routing, where **24*	- indicates the length of the prefix in the address, ranging from **1*	- to **32**).
+	// 	- CIDR format, such as `10.10.10.10/24`. **24*	- indicates the length of the prefix in the CIDR block, and the valid values are **1*	- to **32**.
 	//
 	// example:
 	//
@@ -435,7 +435,7 @@ type CreateGADInstanceRequestUnitNode struct {
 	//
 	// cn-hangzhou-j
 	ZoneID *string `json:"ZoneID,omitempty" xml:"ZoneID,omitempty"`
-	// The active zone ID of the secondary node for the new unit node. You can call the DescribeRegions operation to query the active zone ID.
+	// The active zone ID of the secondary node for the new unit node. You can invoke the DescribeRegions operation to query the active zone ID.
 	//
 	// 	- If this value is the same as the **ZoneId*	- of the current unit node, it is a single-zone deployment.
 	//
@@ -445,7 +445,7 @@ type CreateGADInstanceRequestUnitNode struct {
 	//
 	// cn-hangzhou-j
 	ZoneIDSlave1 *string `json:"ZoneIDSlave1,omitempty" xml:"ZoneIDSlave1,omitempty"`
-	// The active zone ID of the logger node for the new unit node. You can call the DescribeRegions operation to query the active zone ID.
+	// The active zone ID of the logger node for the new unit node. You can invoke the DescribeRegions operation to query the active zone ID.
 	//
 	// 	- If this value is the same as the **ZoneId*	- of the current unit node, it is a single-zone deployment.
 	//

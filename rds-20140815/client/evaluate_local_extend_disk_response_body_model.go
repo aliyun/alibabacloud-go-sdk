@@ -22,7 +22,7 @@ type iEvaluateLocalExtendDiskResponseBody interface {
 }
 
 type EvaluateLocalExtendDiskResponseBody struct {
-  // Indicates whether the resource is available. Valid values:
+  // Specifies whether the disk space is available. Valid values:
   // 
   // - **true**: Available.
   // 
@@ -38,7 +38,7 @@ type EvaluateLocalExtendDiskResponseBody struct {
   // 
   // rm-wz9s06u4drm******
   DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-  // The transmission type of the database instance.
+  // The transfer type of the database instance.
   // 
   // example:
   // 

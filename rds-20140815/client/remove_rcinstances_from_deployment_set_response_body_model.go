@@ -72,11 +72,11 @@ type RemoveRCInstancesFromDeploymentSetResponseBodyResults struct {
 	//
 	// rc-w9htiydssds
 	RCInstanceId *string `json:"RCInstanceId,omitempty" xml:"RCInstanceId,omitempty"`
-	// The status of the node. Valid values:
+	// The node status. Valid values:
 	//
-	// 	- **Success**: Successful.
+	// 	- **Success**: The operation succeeded.
 	//
-	// 	- **Failed**: Failed.
+	// 	- **Failed**: The operation failed.
 	//
 	// example:
 	//

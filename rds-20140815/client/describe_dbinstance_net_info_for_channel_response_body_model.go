@@ -21,7 +21,7 @@ type DescribeDBInstanceNetInfoForChannelResponseBody struct {
 	DBInstanceNetInfos *DescribeDBInstanceNetInfoForChannelResponseBodyDBInstanceNetInfos `json:"DBInstanceNetInfos,omitempty" xml:"DBInstanceNetInfos,omitempty" type:"Struct"`
 	// The network type of the instance. Valid values:
 	//
-	// 	- **VPC**: virtual private cloud (VPC).
+	// 	- **VPC**: VPC.
 	//
 	// 	- **Classic**: classic network.
 	//
@@ -29,7 +29,7 @@ type DescribeDBInstanceNetInfoForChannelResponseBody struct {
 	//
 	// VPC
 	InstanceNetworkType *string `json:"InstanceNetworkType,omitempty" xml:"InstanceNetworkType,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

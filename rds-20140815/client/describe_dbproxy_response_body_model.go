@@ -50,7 +50,7 @@ type iDescribeDBProxyResponseBody interface {
 type DescribeDBProxyResponseBody struct {
 	DBProxyAVZones            *DescribeDBProxyResponseBodyDBProxyAVZones            `json:"DBProxyAVZones,omitempty" xml:"DBProxyAVZones,omitempty" type:"Struct"`
 	DBProxyConnectStringItems *DescribeDBProxyResponseBodyDBProxyConnectStringItems `json:"DBProxyConnectStringItems,omitempty" xml:"DBProxyConnectStringItems,omitempty" type:"Struct"`
-	// This is an internal parameter and can be ignored.
+	// An internal parameter. You can ignore this parameter.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type DescribeDBProxyResponseBody struct {
 	DBProxyInstanceLatestMinorVersion *string `json:"DBProxyInstanceLatestMinorVersion,omitempty" xml:"DBProxyInstanceLatestMinorVersion,omitempty"`
 	// example:
 	//
-	// 2.25.9
+	// ["2.25.9_20251028"]
 	DBProxyInstanceMinorVersions *DescribeDBProxyResponseBodyDBProxyInstanceMinorVersions `json:"DBProxyInstanceMinorVersions,omitempty" xml:"DBProxyInstanceMinorVersions,omitempty" type:"Struct"`
 	// The name of the proxy instance.
 	//
@@ -78,15 +78,15 @@ type DescribeDBProxyResponseBody struct {
 	//
 	// gos787jog2wk0ye1****
 	DBProxyInstanceName *string `json:"DBProxyInstanceName,omitempty" xml:"DBProxyInstanceName,omitempty"`
-	// The number of enabled proxy instances.
+	// The number of proxy instances that are enabled.
 	//
 	// example:
 	//
 	// 1
 	DBProxyInstanceNum *int32 `json:"DBProxyInstanceNum,omitempty" xml:"DBProxyInstanceNum,omitempty"`
-	// This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.
+	// This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.
 	//
-	// Format: `CPU/Memory`.
+	// Format: `CPU cores/Memory`.
 	//
 	// Example: 4/8 indicates 4 CPU cores and 8 GB of memory.
 	//
@@ -110,11 +110,11 @@ type DescribeDBProxyResponseBody struct {
 	DBProxyInstanceStatus *string `json:"DBProxyInstanceStatus,omitempty" xml:"DBProxyInstanceStatus,omitempty"`
 	// The type of the proxy service. Valid values:
 	//
-	// - 1: shared proxy
+	// - 1: Shared proxy.
 	//
-	// - 2: dedicated proxy
+	// - 2: Dedicated proxy.
 	//
-	// - 3: general-purpose database proxy
+	// - 3: General-purpose database proxy.
 	//
 	// > ApsaraDB RDS for PostgreSQL does not support shared proxies.
 	//
@@ -122,20 +122,20 @@ type DescribeDBProxyResponseBody struct {
 	//
 	// 2
 	DBProxyInstanceType *string `json:"DBProxyInstanceType,omitempty" xml:"DBProxyInstanceType,omitempty"`
-	// This is an internal parameter and can be ignored.
+	// An internal parameter. You can ignore this parameter.
 	//
 	// example:
 	//
 	// 18
 	DBProxyKindCode *string                                  `json:"DBProxyKindCode,omitempty" xml:"DBProxyKindCode,omitempty"`
 	DBProxyNodes    *DescribeDBProxyResponseBodyDBProxyNodes `json:"DBProxyNodes,omitempty" xml:"DBProxyNodes,omitempty" type:"Struct"`
-	// The status of connection persistence. Valid values:
+	// The connection keep-alive status. Valid values:
 	//
-	// - **Enabled**: enabled
+	// - **Enabled**: Enabled.
 	//
-	// - **Disabled**: disabled
+	// - **Disabled**: Disabled.
 	//
-	// - **Unsupported**: The instance does not support connection persistence.
+	// - **Unsupported**: The instance does not support connection keep-alive.
 	//
 	// example:
 	//
@@ -143,16 +143,16 @@ type DescribeDBProxyResponseBody struct {
 	DBProxyPersistentConnectionStatus *string `json:"DBProxyPersistentConnectionStatus,omitempty" xml:"DBProxyPersistentConnectionStatus,omitempty"`
 	// The status of the database proxy feature. Valid values:
 	//
-	// - Shutdown: disabled
+	// - Shutdown: Disabled.
 	//
-	// - Startup: enabled
+	// - Startup: Enabled.
 	//
 	// example:
 	//
 	// Startup
 	DBProxyServiceStatus *string                                          `json:"DBProxyServiceStatus,omitempty" xml:"DBProxyServiceStatus,omitempty"`
 	DbProxyEndpointItems *DescribeDBProxyResponseBodyDbProxyEndpointItems `json:"DbProxyEndpointItems,omitempty" xml:"DbProxyEndpointItems,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

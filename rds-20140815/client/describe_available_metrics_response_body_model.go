@@ -108,9 +108,9 @@ type DescribeAvailableMetricsResponseBodyItems struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The category of the enhanced monitoring metric. Valid values:
 	//
-	// - **os**: operating system metrics
+	// - **os**: operating system metrics.
 	//
-	// - **db**: database metrics
+	// - **db**: database metrics.
 	//
 	// example:
 	//
@@ -128,13 +128,13 @@ type DescribeAvailableMetricsResponseBodyItems struct {
 	//
 	// CPU usage
 	GroupKeyType *string `json:"GroupKeyType,omitempty" xml:"GroupKeyType,omitempty"`
-	// The statistical method of the enhanced monitoring metric. Valid values:
+	// The statistical method for the enhanced monitoring metric. Valid values:
 	//
-	// - **avg**: average value
+	// - **avg**: average value.
 	//
-	// - **min**: minimum value
+	// - **min**: minimum value.
 	//
-	// - **max**: maximum value
+	// - **max**: maximum value.
 	//
 	// example:
 	//

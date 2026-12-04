@@ -18,19 +18,19 @@ type iUpgradeDBProxyInstanceKernelVersionResponseBody interface {
 }
 
 type UpgradeDBProxyInstanceKernelVersionResponseBody struct {
-	// The ID of the database proxy.
+	// The proxy ID.
 	//
 	// example:
 	//
 	// bu9****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 44537EC8-DFA2-4745-B579-E733FF2C5B9A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//

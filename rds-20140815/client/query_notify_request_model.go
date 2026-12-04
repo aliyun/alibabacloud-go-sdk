@@ -30,7 +30,7 @@ type QueryNotifyRequest struct {
 	//
 	// 2022-05-02T08:38:37Z
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The page number. Valid values: integers greater than **0*	- and less than or equal to the maximum value of the Integer type.
+	// The page number. Valid values: integers greater than **0*	- and less than or equal to the maximum value of the Integer data type.
 	//
 	// Default value: **1**.
 	//
@@ -62,11 +62,11 @@ type QueryNotifyRequest struct {
 	To *string `json:"To,omitempty" xml:"To,omitempty"`
 	// Specifies whether the query results include confirmed notifications. Valid values:
 	//
-	// - **true**: Includes confirmed notifications.
+	// - **true**: The query results include confirmed notifications.
 	//
-	// - **false**: Does not include confirmed notifications.
+	// - **false**: The query results do not include confirmed notifications.
 	//
-	// > Confirmed notifications are those that have been marked as confirmed by calling the ConfirmNotify operation.
+	// > Confirmed notifications are notifications that have been marked as confirmed by calling the ConfirmNotify operation.
 	//
 	// This parameter is required.
 	//

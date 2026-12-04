@@ -28,7 +28,7 @@ type iRebuildDBInstanceRequest interface {
 }
 
 type RebuildDBInstanceRequest struct {
-	// The instance ID in the dedicated cluster.
+	// The ID of the instance in the dedicated cluster.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type RebuildDBInstanceRequest struct {
 	//
 	// rm-uf6wjk5xxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The dedicated cluster ID. You can call DescribeDedicatedHostGroups to query the dedicated cluster ID.
+	// The ID of the dedicated cluster. You can call the DescribeDedicatedHostGroups operation to obtain the dedicated cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -44,16 +44,14 @@ type RebuildDBInstanceRequest struct {
 	//
 	// dhg-4nxxxxxxx
 	DedicatedHostGroupId *string `json:"DedicatedHostGroupId,omitempty" xml:"DedicatedHostGroupId,omitempty"`
-	// The ID of the host on which the secondary instance is to be rebuilt.
-	//
-	// >If you do not specify this parameter, the secondary instance is preferentially rebuilt on the original host. If the original host does not have sufficient space, the system selects a host that does not contain the primary instance. If no host with sufficient space is found, an insufficient space error is returned.
+	// The ID of the host on which you want to rebuild the secondary instance. If you do not specify this parameter, the system preferentially rebuilds the secondary instance on the original host. If the original host does not have sufficient storage space, the system selects a host that does not contain the primary instance. If sufficient storage space is still unavailable, an insufficient storage space error is returned.
 	//
 	// example:
 	//
 	// i-bpxxxxxxx
 	DedicatedHostId *string `json:"DedicatedHostId,omitempty" xml:"DedicatedHostId,omitempty"`
 	OwnerId         *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The type of secondary instance to rebuild. Valid values:
+	// The type of the secondary instance that you want to rebuild. Valid values:
 	//
 	// 	- **FOLLOWER**: secondary node.
 	//
@@ -63,7 +61,7 @@ type RebuildDBInstanceRequest struct {
 	//
 	// FOLLOWER
 	RebuildNodeType *string `json:"RebuildNodeType,omitempty" xml:"RebuildNodeType,omitempty"`
-	// The region ID. You can call DescribeRegions to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to obtain the region ID.
 	//
 	// example:
 	//

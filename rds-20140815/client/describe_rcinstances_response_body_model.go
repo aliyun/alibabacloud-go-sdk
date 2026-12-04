@@ -137,11 +137,11 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// 8
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// Specifies whether the instance is allowed to join an ACK cluster. If the parameter settings are **1**, the created instance can be added to an ACK cluster by calling the **AttachRCInstances*	- API operation to efficiently manage containerized applications. Valid values:
+	// Specifies whether the instance can be added to an ACK cluster. If the parameter settings are **1**, the created instance can be added to an ACK cluster by calling the **AttachRCInstances*	- API operation to efficiently manage containerized applications. Valid values:
 	//
-	// - **1**: yes
+	// - **1**: yes.
 	//
-	// - **0*	- (default): no
+	// - **0**: no. This is the default value.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// ds-bp14k1xvolvsy4z3****
 	DeploymentSetId *string `json:"DeploymentSetId,omitempty" xml:"DeploymentSetId,omitempty"`
-	// The description.
+	// The description of the instance.
 	//
 	// example:
 	//
@@ -171,15 +171,15 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// testHostName
 	EcsHostName *string `json:"EcsHostName,omitempty" xml:"EcsHostName,omitempty"`
-	// The time when the instance expires. The time follows the ISO 8601 standard and uses the UTC+0 time zone in the `yyyy-MM-ddTHH:mm:ssZ` format.
+	// The time when the instance expires. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
 	//
-	// > The expiration time displayed in the console is 8 hours ahead of this time.
+	// > The expiration time displayed in the console is 8 hours ahead of the UTC time.
 	//
 	// example:
 	//
 	// 2025-05-02T16:00:00Z
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The time when the task was created in GMT.
+	// The time when the instance was created in GMT.
 	//
 	// example:
 	//
@@ -191,7 +191,7 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// 172.16.XX.XX
 	HostIp *string `json:"HostIp,omitempty" xml:"HostIp,omitempty"`
-	// The hostname of the host.
+	// The hostname.
 	//
 	// example:
 	//
@@ -203,11 +203,11 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// aliyun_3_x64_20G_alibase_20250117.vhd
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The billing method. Valid values:
+	// The billing method of the instance. Valid values:
 	//
-	// 	- **PrePaid**: subscription
+	// 	- **PrePaid**: subscription.
 	//
-	// 	- **PostPaid**: pay-as-you-go
+	// 	- **PostPaid**: pay-as-you-go.
 	//
 	// example:
 	//
@@ -259,7 +259,7 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// CentOS 7.4 64-bit
 	OSName *string `json:"OSName,omitempty" xml:"OSName,omitempty"`
-	// The type of the operating system. The operating system can be Windows Server or Linux. Valid values:
+	// The type of the operating system, which can be Windows Server or Linux. Valid values:
 	//
 	// - windows
 	//
@@ -287,7 +287,7 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// sg-2vcbcivwfxiozhtp****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The bidding strategy for the pay-as-you-go instance. Valid values:
+	// The bidding policy for the pay-as-you-go instance. Valid values:
 	//
 	// - **NoSpot**: The instance is a regular pay-as-you-go instance.
 	//
@@ -303,7 +303,7 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// 2017-12-10T04:04Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The instance status. Valid values:
+	// The status of the instance. Valid values:
 	//
 	// - **Pending**: The instance is being created.
 	//
@@ -321,22 +321,22 @@ type DescribeRCInstancesResponseBodyRCInstances struct {
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The stop mode of the instance. KeepCharging indicates the standard mode. StopCharging indicates the economical mode. Not-applicable indicates that the instance does not support the economical mode.
+	// The stop mode of the instance. KeepCharging indicates the standard stop mode. StopCharging indicates the economical stop mode. Not-applicable indicates that the instance does not support the economical stop mode.
 	//
 	// example:
 	//
 	// KeepCharging
 	StoppedMode *string `json:"StoppedMode,omitempty" xml:"StoppedMode,omitempty"`
-	// The queried instance and tag details.
+	// The details of the queried instances and tags.
 	TagResources []*DescribeRCInstancesResponseBodyRCInstancesTagResources `json:"TagResources,omitempty" xml:"TagResources,omitempty" type:"Repeated"`
-	// The tag details.
+	// The details of the tags.
 	Tags []*DescribeRCInstancesResponseBodyRCInstancesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The VPC attributes.
 	//
 	// if can be null:
 	// true
 	VpcAttributes *DescribeRCInstancesResponseBodyRCInstancesVpcAttributes `json:"VpcAttributes,omitempty" xml:"VpcAttributes,omitempty" type:"Struct"`
-	// The ID of the VPC.
+	// The ID of the virtual private cloud (VPC).
 	//
 	// example:
 	//
@@ -709,9 +709,9 @@ type DescribeRCInstancesResponseBodyRCInstancesTagResources struct {
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance
+	// - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance.
 	//
-	// - `ALIYUN::RDS::CUSTOM`: RDS Custom instance
+	// - `ALIYUN::RDS::CUSTOM`: RDS Custom instance.
 	//
 	// example:
 	//
@@ -788,9 +788,9 @@ type DescribeRCInstancesResponseBodyRCInstancesTags struct {
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance
+	// - `ALIYUN::RDS::INSTANCE`: ApsaraDB RDS instance.
 	//
-	// - `ALIYUN::RDS::CUSTOM`: RDS Custom instance
+	// - `ALIYUN::RDS::CUSTOM`: RDS Custom instance.
 	//
 	// example:
 	//

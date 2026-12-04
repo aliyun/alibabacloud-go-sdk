@@ -102,7 +102,7 @@ type DescribeCustinsResourceInfoResponseBodyData struct {
 	//
 	// rm-wz9s06u4drm******
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The maximum number of I/O requests per second.
+	// The maximum number of I/O operations per second.
 	//
 	// example:
 	//
@@ -138,19 +138,19 @@ type DescribeCustinsResourceInfoResponseBodyData struct {
 	//
 	// 2023-10-25
 	MaxIopsAdjustDeadline *string `json:"MaxIopsAdjustDeadline,omitempty" xml:"MaxIopsAdjustDeadline,omitempty"`
-	// The maximum number of I/O requests per second.
+	// The maximum number of I/O operations per second.
 	//
 	// example:
 	//
 	// 100
 	MaxIopsIncreaseRatio *string `json:"MaxIopsIncreaseRatio,omitempty" xml:"MaxIopsIncreaseRatio,omitempty"`
-	// The maximum number of I/O requests per second.
+	// The maximum number of I/O operations per second.
 	//
 	// example:
 	//
 	// 20
 	MaxIopsIncreaseRatioValue *string `json:"MaxIopsIncreaseRatioValue,omitempty" xml:"MaxIopsIncreaseRatioValue,omitempty"`
-	// The maximum adjustable ratio for the memory.
+	// The maximum adjustable ratio for memory.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type DescribeCustinsResourceInfoResponseBodyData struct {
 	//
 	// 30
 	OriginMaxConn *string `json:"OriginMaxConn,omitempty" xml:"OriginMaxConn,omitempty"`
-	// The maximum number of I/O requests per second.
+	// The maximum number of I/O operations per second.
 	//
 	// example:
 	//

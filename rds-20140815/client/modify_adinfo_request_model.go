@@ -32,31 +32,31 @@ type iModifyADInfoRequest interface {
 }
 
 type ModifyADInfoRequest struct {
-	// The username of the Active Directory (AD) domain.
+	// The username of the AD domain account.
 	//
 	// example:
 	//
 	// test_account
 	ADAccountName *string `json:"ADAccountName,omitempty" xml:"ADAccountName,omitempty"`
-	// The Domain Name System (DNS) name of the Active Directory (AD) domain.
+	// The Domain Name System (DNS) name of the AD domain.
 	//
 	// example:
 	//
 	// example.com
 	ADDNS *string `json:"ADDNS,omitempty" xml:"ADDNS,omitempty"`
-	// The password of the Active Directory (AD) domain.
+	// The password of the AD domain account.
 	//
 	// example:
 	//
 	// test_password
 	ADPassword *string `json:"ADPassword,omitempty" xml:"ADPassword,omitempty"`
-	// The IP address of the Active Directory (AD) domain.
+	// The IP address of the AD domain.
 	//
 	// example:
 	//
 	// 47.100.XX.XX
 	ADServerIpAddress *string `json:"ADServerIpAddress,omitempty" xml:"ADServerIpAddress,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the token on the client side. The token must be unique across different requests. It can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
 	//
 	// example:
 	//

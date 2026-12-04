@@ -18,9 +18,9 @@ type iDescribeRenewalPriceResponseBody interface {
 }
 
 type DescribeRenewalPriceResponseBody struct {
-	// The pricing information.
+	// The price information.
 	PriceInfo *DescribeRenewalPriceResponseBodyPriceInfo `json:"PriceInfo,omitempty" xml:"PriceInfo,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ func (s *DescribeRenewalPriceResponseBody) Validate() error {
 }
 
 type DescribeRenewalPriceResponseBodyPriceInfo struct {
-	// The pricing information.
+	// The promotion information.
 	ActivityInfo *DescribeRenewalPriceResponseBodyPriceInfoActivityInfo `json:"ActivityInfo,omitempty" xml:"ActivityInfo,omitempty" type:"Struct"`
 	Coupons      *DescribeRenewalPriceResponseBodyPriceInfoCoupons      `json:"Coupons,omitempty" xml:"Coupons,omitempty" type:"Struct"`
 	// The currency.
@@ -212,7 +212,7 @@ type DescribeRenewalPriceResponseBodyPriceInfoActivityInfo struct {
 	//
 	// 123456
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

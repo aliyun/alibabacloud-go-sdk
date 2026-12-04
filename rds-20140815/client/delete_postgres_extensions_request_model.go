@@ -30,7 +30,7 @@ type iDeletePostgresExtensionsRequest interface {
 }
 
 type DeletePostgresExtensionsRequest struct {
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, and you must ensure that the value is unique across different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DeletePostgresExtensionsRequest struct {
 	//
 	// pgm-bp156o9ti493****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database where the extension resides. Separate multiple databases with commas (,).
+	// The names of the databases where the extensions reside. Separate multiple database names with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type DeletePostgresExtensionsRequest struct {
 	//
 	// test_db
 	DBNames *string `json:"DBNames,omitempty" xml:"DBNames,omitempty"`
-	// The name of the extension. Separate multiple extensions with commas (,).
+	// The names of the extensions. Separate multiple extension names with commas (,).
 	//
 	// This parameter is required.
 	//

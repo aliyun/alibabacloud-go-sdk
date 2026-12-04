@@ -34,7 +34,7 @@ type DescribeAccountMaskingPrivilegeRequest struct {
 	//
 	// rm-t4n8t18o******6d5
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
@@ -49,7 +49,7 @@ type DescribeAccountMaskingPrivilegeRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The account name. You can specify a specific account to query.
+	// The name of the account. You can specify an account to query.
 	//
 	// example:
 	//

@@ -22,13 +22,13 @@ type iDescribePostgresExtensionsResponseBody interface {
 type DescribePostgresExtensionsResponseBody struct {
 	// The list of installed extensions in the specified database.
 	InstalledExtensions []*DescribePostgresExtensionsResponseBodyInstalledExtensions `json:"InstalledExtensions,omitempty" xml:"InstalledExtensions,omitempty" type:"Repeated"`
-	// The overview information about the extensions.
+	// The overview information about extensions.
 	//
 	// example:
 	//
 	// None
 	Overview map[string]interface{} `json:"Overview,omitempty" xml:"Overview,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -111,7 +111,7 @@ type DescribePostgresExtensionsResponseBodyInstalledExtensions struct {
 	//
 	// - **index_support**: index support
 	//
-	// - **information_sta**t: information statistics
+	// - **information_stat**: information statistics
 	//
 	// - **geography_space**: geospatial
 	//
@@ -165,9 +165,9 @@ type DescribePostgresExtensionsResponseBodyInstalledExtensions struct {
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
 	// The priority of the extension. Valid values:
 	//
-	// - **0**: displayed by default
+	// - **0**: default display
 	//
-	// - **1**: displayed with priority
+	// - **1**: priority display
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ type DescribePostgresExtensionsResponseBodyInstalledExtensions struct {
 	Requires *string `json:"Requires,omitempty" xml:"Requires,omitempty"`
 	// The Alibaba Cloud account ID.
 	//
-	// > This parameter is returned only for exclusive extensions (extensions written by users). Each Alibaba Cloud account displays only its own exclusive extensions.
+	// > This parameter is returned only for exclusive plugins (plugins written by users). Each Alibaba Cloud account can view only its own exclusive plugins.
 	//
 	// example:
 	//
@@ -333,7 +333,7 @@ type DescribePostgresExtensionsResponseBodyUninstalledExtensions struct {
 	Requires *string `json:"Requires,omitempty" xml:"Requires,omitempty"`
 	// The Alibaba Cloud account ID.
 	//
-	// > This parameter is returned only for exclusive extensions (extensions written by users). Each Alibaba Cloud account displays only its own exclusive extensions.
+	// > This parameter is returned only for exclusive plugins (plugins written by users). Each Alibaba Cloud account can view only its own exclusive plugins.
 	//
 	// example:
 	//

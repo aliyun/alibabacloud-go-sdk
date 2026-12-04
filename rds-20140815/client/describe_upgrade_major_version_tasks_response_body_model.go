@@ -129,27 +129,27 @@ type DescribeUpgradeMajorVersionTasksResponseBodyItems struct {
 	//
 	// After
 	CollectStatMode *string `json:"CollectStatMode,omitempty" xml:"CollectStatMode,omitempty"`
-	// The detailed information of the task.
+	// The details of the task.
 	//
 	// example:
 	//
-	// 2021-10-27 15:03:05 --- do upgrade precheck on slave succcess.\\n2021-10-27 15:03:11 --- begin to upgrade major version, source instance will locked in readonly mode.\\n2021-10-27 15:03:21 --- upgrade master success.\\n2021-10-27 15:06:10 --- exchange source and target instance dns success.\\n
+	// 2021-10-27 15:03:05 --- do upgrade precheck on slave succcess.\n2021-10-27 15:03:11 --- begin to upgrade major version, source instance will locked in readonly mode.\n2021-10-27 15:03:21 --- upgrade master success.\n2021-10-27 15:06:10 --- exchange source and target instance dns success.\n
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// The end time of the major engine version upgrade.
 	//
-	// The value is a UNIX timestamp. Unit: milliseconds.
+	// The time is displayed as a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1614237779000
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The final result of the task.
+	// Indicates whether the task is successful.
 	//
-	// 	- **Success**: Successful.
+	// 	- **Success**: The task is successful.
 	//
-	// 	- **Failed**: Failed.
+	// 	- **Failed**: The task failed.
 	//
-	// 	- **Running**: In progress.
+	// 	- **Running**: The task is running.
 	//
 	// example:
 	//
@@ -169,23 +169,23 @@ type DescribeUpgradeMajorVersionTasksResponseBodyItems struct {
 	SourceMajorVersion *string `json:"SourceMajorVersion,omitempty" xml:"SourceMajorVersion,omitempty"`
 	// The start time of the major engine version upgrade.
 	//
-	// The value is a UNIX timestamp. Unit: milliseconds.
+	// The time is displayed as a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1614236007000
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The end time of the switchover from the original instance to the new instance.
+	// The end time of the instance switchover from the original instance to the new instance.
 	//
-	// The value is a UNIX timestamp. Unit: milliseconds.
+	// The time is displayed as a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1714237539000
 	SwitchEndTime *string `json:"SwitchEndTime,omitempty" xml:"SwitchEndTime,omitempty"`
-	// The time when the service is switched over from the original instance to the new instance.
+	// The time of the instance switchover from the original instance to the new instance.
 	//
-	// The value is a UNIX timestamp. Unit: milliseconds.
+	// The time is displayed as a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -225,9 +225,9 @@ type DescribeUpgradeMajorVersionTasksResponseBodyItems struct {
 	//
 	// Valid values:
 	//
-	// - **clone**: No cutover.
+	// - **clone**: No cutover is performed.
 	//
-	// - **switch**: Cutover.
+	// - **switch**: A cutover is performed.
 	//
 	// example:
 	//
@@ -245,7 +245,7 @@ type DescribeUpgradeMajorVersionTasksResponseBodyItems struct {
 	CutOver *bool `json:"cutOver,omitempty" xml:"cutOver,omitempty"`
 	// The estimated synchronization time for the logical replication latency. Unit: seconds.
 	//
-	// > This parameter is only applicable to **zero-downtime*	- major engine version upgrades.
+	// > This parameter is applicable only to **zero-downtime*	- major engine version upgrades.
 	//
 	// example:
 	//
@@ -253,23 +253,23 @@ type DescribeUpgradeMajorVersionTasksResponseBodyItems struct {
 	TotalLogicRepDelayTime *int32 `json:"totalLogicRepDelayTime,omitempty" xml:"totalLogicRepDelayTime,omitempty"`
 	// The logical replication latency. Unit: MB.
 	//
-	// > This parameter is only applicable to **zero-downtime*	- major engine version upgrades.
+	// > This parameter is applicable only to **zero-downtime*	- major engine version upgrades.
 	//
 	// example:
 	//
 	// 1
 	TotalLogicRepLatencyMB *int32 `json:"totalLogicRepLatencyMB,omitempty" xml:"totalLogicRepLatencyMB,omitempty"`
-	// The temporary **internal endpoint*	- of the higher-version instance for zero-downtime major engine version upgrades. The format is `****.pg.rds.aliyuncs.com`.
+	// The temporary internal endpoint of the new instance with a later major engine version during a zero-downtime major engine version upgrade. The format is `****.pg.rds.aliyuncs.com`.
 	//
-	// > This parameter is only applicable to **zero-downtime*	- major engine version upgrades.
+	// > This parameter is applicable only to **zero-downtime*	- major engine version upgrades.
 	//
 	// example:
 	//
 	// ****.pg.rds.aliyuncs.com
 	ZeroDownTimeConnectionString *string `json:"zeroDownTimeConnectionString,omitempty" xml:"zeroDownTimeConnectionString,omitempty"`
-	// The port of the higher-version instance, which is the same as the port of the source instance.
+	// The port of the new instance with a later major engine version, which is the same as the port of the source instance.
 	//
-	// > This parameter is only applicable to **zero-downtime*	- major engine version upgrades.
+	// > This parameter is applicable only to **zero-downtime*	- major engine version upgrades.
 	//
 	// example:
 	//

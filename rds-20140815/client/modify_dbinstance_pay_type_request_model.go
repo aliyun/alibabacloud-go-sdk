@@ -30,7 +30,7 @@ type ModifyDBInstancePayTypeRequest struct {
 	//
 	// rm-bp****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The billing method. Set the value to **Prepaid**, which specifies the subscription billing method.
+	// The billing method. Set the value to **Prepaid**, which indicates the subscription billing method.
 	//
 	// This parameter is required.
 	//
@@ -38,11 +38,11 @@ type ModifyDBInstancePayTypeRequest struct {
 	//
 	// Prepaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The unit of the subscription duration. Valid values:
+	// The subscription period. Valid values:
 	//
-	// - **Year**
+	// - **Year**: yearly subscription
 	//
-	// - **Month**
+	// - **Month**: monthly subscription
 	//
 	// This parameter is required.
 	//
@@ -51,11 +51,11 @@ type ModifyDBInstancePayTypeRequest struct {
 	// Year
 	Period          *string `json:"Period,omitempty" xml:"Period,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The subscription duration:
+	// The subscription duration. Valid values:
 	//
-	// - If **Period*	- is set to **Year**, valid values are 1 to 5.
+	// - If the **Period*	- parameter is set to **Year**, valid values are 1 to 5.
 	//
-	// - If **Period*	- is set to **Month**, valid values are 1 to 11.
+	// - If the **Period*	- parameter is set to **Month**, valid values are 1 to 11.
 	//
 	// example:
 	//

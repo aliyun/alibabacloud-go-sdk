@@ -16,13 +16,13 @@ type iDescribeDBInstanceMonitorResponseBody interface {
 }
 
 type DescribeDBInstanceMonitorResponseBody struct {
-	// The interval at which monitoring data is collected. Unit: seconds.
+	// The data collection interval for monitoring. Unit: seconds.
 	//
 	// example:
 	//
 	// 60
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

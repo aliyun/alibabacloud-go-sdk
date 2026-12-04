@@ -46,11 +46,11 @@ type iCreateOrderForDeleteDBNodesRequest interface {
 type CreateOrderForDeleteDBNodesRequest struct {
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// 1. **true**: enables automatic payment. You must ensure that your account balance is sufficient.
+	// - **true**: Enables automatic payment. You must ensure that your account balance is sufficient.
 	//
-	// 1. **false**: generates an unpaid order without deducting fees.
+	// - **false**: Generates an unpaid order without deducting fees.
 	//
-	// > Default value: true. If your payment method has an insufficient balance, you can change the Settings of the AutoPay parameter to false. In this case, an unpaid order is generated, and you can logon to the ApsaraDB RDS console to pay for the order.
+	// Default value: true. If your payment method has an insufficient balance, you can set the AutoPay parameter to false to generate an unpaid order. Then, you can log on to the ApsaraDB RDS console to complete the payment.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CreateOrderForDeleteDBNodesRequest struct {
 	//
 	// None
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can be up to 64 characters in length and cannot contain non-ASCII characters.
 	//
 	// example:
 	//
@@ -100,9 +100,7 @@ type CreateOrderForDeleteDBNodesRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The list of node IDs.
 	DBNodeId []*string `json:"DBNodeId,omitempty" xml:"DBNodeId,omitempty" type:"Repeated"`
-	// The current database engine version. Valid values:
-	//
-	// MySQL: **5.5, 5.6, 5.7, and 8.0**
+	// The current database engine version. Valid values for MySQL: **5.5**, **5.6**, **5.7**, and **8.0**.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iRevokeAccountPrivilegeRequest interface {
 }
 
 type RevokeAccountPrivilegeRequest struct {
-	// The account name.
+	// The name of the account.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type RevokeAccountPrivilegeRequest struct {
 	//
 	// test1
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type RevokeAccountPrivilegeRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The database name. All permissions of the account on this database are revoked. Separate multiple database names with commas (,).
+	// The name of the database from which you want to revoke all permissions of the account. Separate multiple database names with commas (,).
 	//
 	// This parameter is required.
 	//

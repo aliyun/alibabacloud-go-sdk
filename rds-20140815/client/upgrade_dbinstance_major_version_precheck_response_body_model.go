@@ -20,13 +20,13 @@ type iUpgradeDBInstanceMajorVersionPrecheckResponseBody interface {
 }
 
 type UpgradeDBInstanceMajorVersionPrecheckResponseBody struct {
-	// The instance name.
+	// The name of the instance.
 	//
 	// example:
 	//
 	// pgm-bp1c808s731l****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type UpgradeDBInstanceMajorVersionPrecheckResponseBody struct {
 	//
 	// 12.0
 	TargetMajorVersion *string `json:"TargetMajorVersion,omitempty" xml:"TargetMajorVersion,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

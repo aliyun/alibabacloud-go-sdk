@@ -30,7 +30,7 @@ type DescribeRCInstanceDdosCountRequest struct {
 	//
 	// ecs
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The region ID of the RDS Custom instance.
+	// The region ID of the Custom instance.
 	//
 	// example:
 	//

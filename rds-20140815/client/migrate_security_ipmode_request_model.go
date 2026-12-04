@@ -20,7 +20,7 @@ type iMigrateSecurityIPModeRequest interface {
 }
 
 type MigrateSecurityIPModeRequest struct {
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// This parameter is required.
 	//

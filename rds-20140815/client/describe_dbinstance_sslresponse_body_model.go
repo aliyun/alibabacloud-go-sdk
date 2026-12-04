@@ -54,7 +54,7 @@ type iDescribeDBInstanceSSLResponseBody interface {
 }
 
 type DescribeDBInstanceSSLResponseBody struct {
-	// The authentication method of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+	// The authentication method for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
 	//
 	// - **cert**
 	//
@@ -62,49 +62,51 @@ type DescribeDBInstanceSSLResponseBody struct {
 	//
 	// - **verify-ca**
 	//
-	// - **verify-full*	- (supported by ApsaraDB RDS for PostgreSQL 12 and later)
+	// - **verify-full**: Supported by ApsaraDB RDS for PostgreSQL 12 and later.
 	//
 	// example:
 	//
 	// cert
 	ACL *string `json:"ACL,omitempty" xml:"ACL,omitempty"`
-	// The server certificate type of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+	// The server certificate type for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
 	//
-	// - **aliyun**: The cloud certificate is used.
+	// - **aliyun**: Cloud certificate.
 	//
-	// - **custom**: A custom certificate is used.
+	// - **custom**: Custom certificate.
+	//
+	// - **self-signed**: self-signing certificate. This value is returned for existing instances that use self-signing certificates.
 	//
 	// example:
 	//
 	// aliyun
 	CAType *string `json:"CAType,omitempty" xml:"CAType,omitempty"`
-	// The public key of the client certificate authority (CA) for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The public key of the client certificate authority (CA) for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
 	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE-----MIID*****viXk=-----END CERTIFICATE-----
 	ClientCACert *string `json:"ClientCACert,omitempty" xml:"ClientCACert,omitempty"`
-	// The expiration time of the public key of the client certificate authorization authority (CA) for the ApsaraDB RDS for PostgreSQL instance with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The expiration time of the public key of the client certificate authority (CA) for an ApsaraDB RDS for PostgreSQL instance with cloud disks. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// This parameter is not supported. You can ignore this parameter.
 	//
 	// example:
 	//
-	// -
+	// 2027-11-09T00:00:00Z
 	ClientCACertExpireTime *string `json:"ClientCACertExpireTime,omitempty" xml:"ClientCACertExpireTime,omitempty"`
-	// The client certificate revocation certificate file of the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The client certificate revocation list file for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
 	//
 	// example:
 	//
 	// -----BEGIN X509 CRL-----MIIB****19mg==-----END X509 CRL-----
 	ClientCertRevocationList *string `json:"ClientCertRevocationList,omitempty" xml:"ClientCertRevocationList,omitempty"`
-	// The endpoint that is protected by SSL.
+	// The SSL-protected endpoint.
 	//
 	// example:
 	//
 	// rm-bp162dfr55g47****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// Indicates whether the [forced Secure Sockets Layer (SSL) encryption feature](https://help.aliyun.com/document_detail/95715.html) is enabled for the ApsaraDB RDS for SQL Server instance. Valid values:
+	// Specifies whether the [forced SSL encryption](https://help.aliyun.com/document_detail/95715.html) feature is enabled for an ApsaraDB RDS for SQL Server instance. Valid values:
 	//
 	// - **1**: Enabled.
 	//
@@ -114,11 +116,11 @@ type DescribeDBInstanceSSLResponseBody struct {
 	//
 	// 1
 	ForceEncryption *string `json:"ForceEncryption,omitempty" xml:"ForceEncryption,omitempty"`
-	// The current SSL link configuration status of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+	// The current SSL link configuration status for an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
 	//
 	// - **success**: Successful.
 	//
-	// - **setting**: Being configured.
+	// - **setting**: Configuring.
 	//
 	// - **failed**: Failed.
 	//
@@ -126,13 +128,13 @@ type DescribeDBInstanceSSLResponseBody struct {
 	//
 	// setting
 	LastModifyStatus *string `json:"LastModifyStatus,omitempty" xml:"LastModifyStatus,omitempty"`
-	// The reason for the current SSL link configuration status of the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The reason for the current SSL link configuration status of an ApsaraDB RDS for PostgreSQL instance with cloud disks.
 	//
 	// example:
 	//
 	// Modify DB Instance SSL Config.
 	ModifyStatusReason *string `json:"ModifyStatusReason,omitempty" xml:"ModifyStatusReason,omitempty"`
-	// The authentication method for replication permissions of the ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
+	// The authentication method for the replication permission of an ApsaraDB RDS for PostgreSQL instance with cloud disks. Valid values:
 	//
 	// - **cert**
 	//
@@ -140,7 +142,7 @@ type DescribeDBInstanceSSLResponseBody struct {
 	//
 	// - **verify-ca**
 	//
-	// - **verify-full*	- (supported by ApsaraDB RDS for PostgreSQL 12 and later)
+	// - **verify-full**: Supported by ApsaraDB RDS for PostgreSQL 12 and later.
 	//
 	// example:
 	//
@@ -152,9 +154,9 @@ type DescribeDBInstanceSSLResponseBody struct {
 	//
 	// 7705151C-E242-55AF-9929-2A3C39D979D2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the SSL certificate needs to be updated. Valid values:
+	// Specifies whether the SSL certificate needs to be updated. Valid values:
 	//
-	// > The SSL certificate is valid for one year. If the certificate is not renewed after it expires, client programs that use encrypted connections cannot connect to the instance.
+	// > An SSL certificate is valid for one year. If the certificate is not updated after it expires, client programs that use encrypted connections cannot connect to the instance.
 	//
 	// <details>
 	//
@@ -180,23 +182,23 @@ type DescribeDBInstanceSSLResponseBody struct {
 	//
 	// Yes
 	RequireUpdate *string `json:"RequireUpdate,omitempty" xml:"RequireUpdate,omitempty"`
-	// The list of server certificates that need to be updated for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The server certificate item that needs to be updated for an ApsaraDB RDS for PostgreSQL instance with cloud disks. If an update is required, ServerCert is returned. If no update is required, this parameter is empty.
 	//
 	// example:
 	//
-	// -
+	// ServerCert
 	RequireUpdateItem *string `json:"RequireUpdateItem,omitempty" xml:"RequireUpdateItem,omitempty"`
-	// The reason why the certificates need to be updated for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The reason why the certificate needs to be updated for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
 	//
 	// example:
 	//
-	// -
+	// The server certificate is about to expire or has expired
 	RequireUpdateReason *string `json:"RequireUpdateReason,omitempty" xml:"RequireUpdateReason,omitempty"`
-	// The creation time of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks. This parameter is valid only when CAType is set to aliyun.
+	// The time when the server certificate was created for an ApsaraDB RDS for PostgreSQL instance with cloud disks. This parameter is valid only when CAType is set to aliyun. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
-	// -
+	// 2024-06-16T08:16:43Z
 	SSLCreateTime *string `json:"SSLCreateTime,omitempty" xml:"SSLCreateTime,omitempty"`
 	// The SSL encryption status. Valid values:
 	//
@@ -230,25 +232,25 @@ type DescribeDBInstanceSSLResponseBody struct {
 	//
 	// 2025-06-16T08:16:43Z
 	SSLExpireTime *string `json:"SSLExpireTime,omitempty" xml:"SSLExpireTime,omitempty"`
-	// The URL of the CA certificate that is used to issue the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The URL of the CA certificate that issued the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
 	//
 	// example:
 	//
-	// -
+	// https://example.com/rds/server-ca.pem
 	ServerCAUrl *string `json:"ServerCAUrl,omitempty" xml:"ServerCAUrl,omitempty"`
-	// The content of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The content of the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
 	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE-----MIID*****QqEP-----END CERTIFICATE-----
 	ServerCert *string `json:"ServerCert,omitempty" xml:"ServerCert,omitempty"`
-	// The private key of the server certificate for the ApsaraDB RDS for PostgreSQL instance with cloud disks.
+	// The private key of the server certificate for an ApsaraDB RDS for PostgreSQL instance with cloud disks.
 	//
 	// example:
 	//
 	// -----BEGIN PRIVATE KEY-----MIIE****ihfg==-----END PRIVATE KEY-----
 	ServerKey *string `json:"ServerKey,omitempty" xml:"ServerKey,omitempty"`
-	// The specified [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for the ApsaraDB RDS for SQL Server instance. Valid values: 1.0, 1.1, and 1.2.
+	// The specified [minimum TLS version](https://help.aliyun.com/document_detail/95715.html) for an ApsaraDB RDS for SQL Server instance. Valid values: 1.0, 1.1, and 1.2.
 	//
 	// example:
 	//

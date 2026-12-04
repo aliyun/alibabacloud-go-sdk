@@ -34,25 +34,25 @@ type iModifyInstanceCrossBackupPolicyRequest interface {
 }
 
 type ModifyInstanceCrossBackupPolicyRequest struct {
-	// Specifies whether to enable the overall cross-region backup feature, which includes data backup and log backup. Valid values:
+	// Specifies whether to enable the overall cross-region backup switch, which includes data backup and log backup. Valid values:
 	//
-	// 	- **0**: disabled
+	// 	- **0**: disabled.
 	//
-	// 	- **1**: enabled
+	// 	- **1**: enabled.
 	//
-	// > When you enable cross-region backup, you must specify the destination region ID.
+	// >When you enable cross-region backup, you must specify the destination region ID.
 	//
 	// example:
 	//
 	// 1
 	BackupEnabled *string `json:"BackupEnabled,omitempty" xml:"BackupEnabled,omitempty"`
-	// The ID of the destination region for cross-region backup.
+	// The ID of the destination region for cross-region backups.
 	//
 	// example:
 	//
 	// cn-shanghai
 	CrossBackupRegion *string `json:"CrossBackupRegion,omitempty" xml:"CrossBackupRegion,omitempty"`
-	// The retention type of cross-region backups. Only **1*	- is supported, which indicates that all backups are retained.
+	// The retention type for cross-region backups. Valid value: **1**, which indicates that all backups are retained.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ type ModifyInstanceCrossBackupPolicyRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Specifies whether to enable cross-region log backup. Valid values:
+	// Specifies whether to enable the cross-region log backup switch. Valid values:
 	//
-	// 	- **0**: disabled
+	// 	- **0**: disabled.
 	//
-	// 	- **1**: enabled
+	// 	- **1**: enabled.
 	//
-	// > You can configure this parameter only when the overall cross-region backup feature is enabled.
+	// >You can configure this parameter only when the overall cross-region backup switch is enabled.
 	//
 	// example:
 	//
@@ -89,13 +89,13 @@ type ModifyInstanceCrossBackupPolicyRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The retention method for cross-region backups. Only **1*	- is supported, which indicates that backups are retained based on a specified retention period.
+	// The retention method for cross-region backups. Valid value: **1**, which indicates that backups are retained based on a specified retention period.
 	//
 	// example:
 	//
 	// 1
 	RetentType *int32 `json:"RetentType,omitempty" xml:"RetentType,omitempty"`
-	// The retention period of cross-region backups. Valid values: **7 to 1825**. Unit: days.
+	// The number of days to retain cross-region backups. Valid values: **7 to 1825**.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iCreateDBInstanceEndpointResponseBody interface {
 type CreateDBInstanceEndpointResponseBody struct {
 	// The list of returned data.
 	Data *CreateDBInstanceEndpointResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type CreateDBInstanceEndpointResponseBodyData struct {
 	//
 	// rm-****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The endpoint ID of the instance.
+	// The ID of the endpoint for the instance.
 	//
 	// example:
 	//

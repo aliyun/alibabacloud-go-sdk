@@ -29,7 +29,7 @@ type DescribeSQLLogRecordsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of SQL audit logs on the current page.
+	// The number of SQL Audit logs on the current page.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type iDescribeCloudMigrationResultRequest interface {
 }
 
 type DescribeCloudMigrationResultRequest struct {
-	// The ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.
+	// The instance ID of the target instance. You can invoke the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -55,9 +55,9 @@ type DescribeCloudMigrationResultRequest struct {
 	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The internal IP address of the self-managed PostgreSQL database.
 	//
-	// - In the scenario of migrating a self-managed PostgreSQL database on an ECS instance to the cloud with one click, set this parameter to the private IP address of the ECS instance. For more information about how to obtain the IP address, see [View IP addresses](https://help.aliyun.com/document_detail/273914.html).
+	// - In the one-click cloud migration scenario for a self-managed PostgreSQL database on an ECS instance, set this parameter to the private IP address of the ECS instance. For more information about how to obtain the IP address, see [View IP addresses](https://help.aliyun.com/document_detail/273914.html).
 	//
-	// - In the scenario of migrating a self-managed PostgreSQL database in an on-premises data center to the cloud with one click, set this parameter to the internal IP address of the data center.
+	// - In the one-click cloud migration scenario for a self-managed PostgreSQL database in a data center, set this parameter to the internal IP address of the data center.
 	//
 	// example:
 	//
@@ -69,13 +69,13 @@ type DescribeCloudMigrationResultRequest struct {
 	//
 	// 5432
 	SourcePort *int64 `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
-	// The ID of the task. You can obtain the task ID from the response when you call the CreateCloudMigrationTask operation to create an ApsaraDB RDS for PostgreSQL cloud migration task.
+	// The ID of the task. You can obtain the task ID from the response message when you call the CreateCloudMigrationTask operation to create an ApsaraDB RDS for PostgreSQL cloud migration task.
 	//
 	// example:
 	//
 	// 440437220
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The name of the task. You can obtain the task name from the response when you call the CreateCloudMigrationTask operation to create an ApsaraDB RDS for PostgreSQL cloud migration task.
+	// The name of the task. You can obtain the task name from the response message when you call the CreateCloudMigrationTask operation to create an ApsaraDB RDS for PostgreSQL cloud migration task.
 	//
 	// example:
 	//

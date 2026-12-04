@@ -50,7 +50,7 @@ type DescribeVpcsRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The cloud product type.
+	// The cloud service type.
 	//
 	// example:
 	//

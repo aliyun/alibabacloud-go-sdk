@@ -28,7 +28,7 @@ type DetachGadInstanceMemberRequest struct {
 	//
 	// gad-rm-bp1npi2j8****
 	GadInstanceName *string `json:"GadInstanceName,omitempty" xml:"GadInstanceName,omitempty"`
-	// The ID of the ApsaraDB RDS instance that corresponds to the unit node you want to remove. You can call DescribeGadInstances to query the instance ID.
+	// The ID of the ApsaraDB RDS instance that serves as the unit node to be removed. You can call the DescribeGadInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type DetachGadInstanceMemberRequest struct {
 	//
 	// rm-bp1npi2j8****
 	MemberInstanceName *string `json:"MemberInstanceName,omitempty" xml:"MemberInstanceName,omitempty"`
-	// The region ID of the central node in the cluster. You can call DescribeGadInstances to query the region ID.
+	// The region ID of the central node in the cluster. You can call the DescribeGadInstances operation to query the region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. You can call DescribeDBInstanceAttribute to query the resource group ID.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
 	//
 	// example:
 	//

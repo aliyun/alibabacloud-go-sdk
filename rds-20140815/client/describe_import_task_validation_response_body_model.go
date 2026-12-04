@@ -40,9 +40,9 @@ type DescribeImportTaskValidationResponseBody struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//

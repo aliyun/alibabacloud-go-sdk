@@ -24,9 +24,9 @@ type DescribeHADiagnoseConfigResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The availability detection method used by Alibaba Cloud for the ApsaraDB RDS instance. Valid values:
 	//
-	// - **LONG**: persistent connection.
+	// - **LONG**: persistent connection
 	//
-	// - **SHORT**: short-lived connection.
+	// - **SHORT**: short-lived connection
 	//
 	// example:
 	//

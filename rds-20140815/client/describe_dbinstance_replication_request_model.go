@@ -34,7 +34,7 @@ type DescribeDBInstanceReplicationRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. You can leave this parameter empty.
+	// The resource group ID. This parameter can be left empty.
 	//
 	// example:
 	//

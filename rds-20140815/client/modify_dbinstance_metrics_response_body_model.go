@@ -24,7 +24,7 @@ type ModifyDBInstanceMetricsResponseBody struct {
 	//
 	// pgm-bp1s1j103lo6****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

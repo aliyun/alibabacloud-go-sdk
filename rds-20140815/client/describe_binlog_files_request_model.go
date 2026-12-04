@@ -30,7 +30,7 @@ type iDescribeBinlogFilesRequest interface {
 }
 
 type DescribeBinlogFilesRequest struct {
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DescribeBinlogFilesRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The end time of the query. The end time must be later than the start time.
 	//
-	// Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type DescribeBinlogFilesRequest struct {
 	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: any integer greater than 0 that does not exceed the maximum value of Integer.
+	// The page number. Valid values: any positive integer up to the maximum value of the Integer type.
 	//
 	// Default value: **1**.
 	//
@@ -72,7 +72,7 @@ type DescribeBinlogFilesRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The start time of the query.
 	//
-	// Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
 	//
 	// This parameter is required.
 	//

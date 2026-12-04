@@ -26,7 +26,7 @@ type iModifyDBInstanceNetworkExpireTimeRequest interface {
 }
 
 type ModifyDBInstanceNetworkExpireTimeRequest struct {
-	// The number of days for the classic network endpoint reservation. Valid values: **1 to 120**. Unit: days.
+	// The number of days to retain the classic network endpoint. Valid values: **1 to 120**. Unit: days.
 	//
 	// This parameter is required.
 	//
@@ -34,9 +34,9 @@ type ModifyDBInstanceNetworkExpireTimeRequest struct {
 	//
 	// 7
 	ClassicExpiredDays *int32 `json:"ClassicExpiredDays,omitempty" xml:"ClassicExpiredDays,omitempty"`
-	// The classic network connectivity endpoint to be extended. Two types of classic network endpoints are supported:
+	// The classic network endpoint to be extended. Classic network endpoints are of the following types:
 	//
-	// 	- Classic network internal network endpoint
+	// 	- Classic network internal endpoint
 	//
 	// 	- Classic network read/write splitting endpoint
 	//
@@ -46,7 +46,7 @@ type ModifyDBInstanceNetworkExpireTimeRequest struct {
 	//
 	// rm-uf6wjk5****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//

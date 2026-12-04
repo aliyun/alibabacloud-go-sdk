@@ -22,11 +22,11 @@ type iTransformDBInstancePayTypeResponseBody interface {
 }
 
 type TransformDBInstancePayTypeResponseBody struct {
-	// The billing method. Valid values:
+	// The billing method.
 	//
-	// - POSTPAY: Pay-as-you-go.
+	// - POSTPAY: pay-as-you-go
 	//
-	// - PREPAY: Subscription.
+	// - PREPAY: subscription
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type TransformDBInstancePayTypeResponseBody struct {
 	//
 	// 2020-04-20T10:00:00Z
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The ID of the order.
+	// The order ID.
 	//
 	// example:
 	//
 	// 20515760028****
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -51,7 +51,7 @@ type UpdateUserBackupFileRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
 	//
 	// example:
 	//

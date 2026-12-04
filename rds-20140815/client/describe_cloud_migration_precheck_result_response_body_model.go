@@ -22,7 +22,7 @@ type iDescribeCloudMigrationPrecheckResultResponseBody interface {
 }
 
 type DescribeCloudMigrationPrecheckResultResponseBody struct {
-	// The list of pre-check reports for one-click cloud migration.
+	// The list of cloud migration precheck reports.
 	Items []*DescribeCloudMigrationPrecheckResultResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -42,7 +42,7 @@ type DescribeCloudMigrationPrecheckResultResponseBody struct {
 	//
 	// 7E4A6E1B-789B-5F16-9736-39AA57FC7374
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -117,11 +117,11 @@ func (s *DescribeCloudMigrationPrecheckResultResponseBody) Validate() error {
 }
 
 type DescribeCloudMigrationPrecheckResultResponseBodyItems struct {
-	// The content of the pre-check report for cloud migration.
+	// The content of the cloud migration precheck report.
 	//
 	// example:
 	//
-	// [Check rds empty]\\nCheck rds databases: success\\n[Check source connectivity]\\nCheck ip connectable: success\\nCheck port connectable: success\\nCheck database connectable: success\\nCheck account replication privilege: success\\nCheck account createrole privilege: success\\nCheck account monitor privilege: success\\n[Check source version]\\nCheck major version consistent: success\\n[Check source glibc version]\\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\\n[Check disk size]\\nCheck disk size enough: success\\n[Check wal keep size]\\nCheck wal keep size large enough: success\\n[Check spec params]\\nCheck if spec params too large: success\\n [Check triggers]\\nCheck triggers compatible: success\\n[Check user functions]\\nCheck user functions compatible: success\\n*Migrate check success*
+	// [Check rds empty]\nCheck rds databases: success\n[Check source connectivity]\nCheck ip connectable: success\nCheck port connectable: success\nCheck database connectable: success\nCheck account replication privilege: success\nCheck account createrole privilege: success\nCheck account monitor privilege: success\n[Check source version]\nCheck major version consistent: success\n[Check source glibc version]\nCheck source glibc version compatible: warning(warning:source glibc version is not compatible with rds pg)\n[Check disk size]\nCheck disk size enough: success\n[Check wal keep size]\nCheck wal keep size large enough: success\n[Check spec params]\nCheck if spec params too large: success\n [Check triggers]\nCheck triggers compatible: success\n[Check user functions]\nCheck user functions compatible: success\n*Migrate check success*
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// The time when the task was created.
 	//

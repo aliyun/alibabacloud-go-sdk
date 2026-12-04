@@ -32,13 +32,13 @@ type CreateRCImageRequest struct {
 	//
 	// rc-vma9w5z699x93204****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query available regions.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the snapshot used to create the custom image. You can call the DescribeRCSnapshots operation to query the snapshot ID.
+	// The ID of the snapshot used to create the custom image. You can call the DescribeRCSnapshots operation to query snapshot IDs.
 	//
 	// example:
 	//

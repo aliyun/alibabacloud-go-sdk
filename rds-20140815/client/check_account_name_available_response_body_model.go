@@ -16,13 +16,13 @@ type iCheckAccountNameAvailableResponseBody interface {
 }
 
 type CheckAccountNameAvailableResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 5E4AA101-1EE5-41C0-AE6D-0F066331AC1C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

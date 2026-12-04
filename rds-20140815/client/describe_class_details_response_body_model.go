@@ -36,11 +36,11 @@ type iDescribeClassDetailsResponseBody interface {
 }
 
 type DescribeClassDetailsResponseBody struct {
-	// The instance edition. Valid values:
+	// The edition. Valid values:
 	//
 	// 	- **Basic**: Basic Edition
 	//
-	// 	- **HighAvailability**: high availability series
+	// 	- **HighAvailability**: High availability Edition
 	//
 	// 	- **AlwaysOn**: Cluster Edition
 	//
@@ -56,13 +56,13 @@ type DescribeClassDetailsResponseBody struct {
 	//
 	// mysql.n2.medium.1
 	ClassCode *string `json:"ClassCode,omitempty" xml:"ClassCode,omitempty"`
-	// The instance family.
+	// The instance type family.
 	//
 	// example:
 	//
 	// x
 	ClassGroup *string `json:"ClassGroup,omitempty" xml:"ClassGroup,omitempty"`
-	// The number of CPU cores of the instance type. Unit: cores.
+	// The number of CPU cores corresponding to the instance type. Unit: cores.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type DescribeClassDetailsResponseBody struct {
 	//
 	// local_ssd
 	DBInstanceStorageType *string `json:"DBInstanceStorageType,omitempty" xml:"DBInstanceStorageType,omitempty"`
-	// The instruction set architecture.
+	// The architecture.
 	//
 	// example:
 	//
@@ -96,17 +96,17 @@ type DescribeClassDetailsResponseBody struct {
 	//
 	// 4000
 	MaxConnections *string `json:"MaxConnections,omitempty" xml:"MaxConnections,omitempty"`
-	// The maximum I/O bandwidth of the instance type. Unit: Mbit/s.
+	// The maximum I/O bandwidth corresponding to the instance type. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 1024
 	MaxIOMBPS *string `json:"MaxIOMBPS,omitempty" xml:"MaxIOMBPS,omitempty"`
-	// The maximum IOPS of the instance type. Unit: operations per second.
+	// The maximum IOPS corresponding to the instance type. Unit: operations per second.
 	//
 	// example:
 	//
-	// N/A
+	// 1000
 	MaxIOPS *string `json:"MaxIOPS,omitempty" xml:"MaxIOPS,omitempty"`
 	// The memory capacity. Unit: GB.
 	//
@@ -114,15 +114,15 @@ type DescribeClassDetailsResponseBody struct {
 	//
 	// 2GB
 	MemoryClass *string `json:"MemoryClass,omitempty" xml:"MemoryClass,omitempty"`
-	// The reference price.
+	// The price.
 	//
 	// <props="china">Unit: cents (CNY).
 	//
 	// <props="intl">Unit: cents (USD).
 	//
-	// >	- If you specify a pay-as-you-go commodity code in the CommodityCode parameter, the hourly price is displayed.
+	// >	- If you specify a pay-as-you-go commodity code for the CommodityCode parameter, the hourly price is displayed.
 	//
-	// >	- If you specify a subscription commodity code in the CommodityCode parameter, the monthly price is displayed.
+	// >	- If you specify a subscription commodity code for the CommodityCode parameter, the monthly price is displayed.
 	//
 	// example:
 	//

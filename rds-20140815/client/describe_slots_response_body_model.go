@@ -16,13 +16,13 @@ type iDescribeSlotsResponseBody interface {
 }
 
 type DescribeSlotsResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 76AF0609-4195-5DFC-BC78-3AD76FF872BB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of replication slots for the instance.
+	// The list of replication slots of the instance.
 	Slots []*DescribeSlotsResponseBodySlots `json:"Slots,omitempty" xml:"Slots,omitempty" type:"Repeated"`
 }
 
@@ -72,7 +72,7 @@ type DescribeSlotsResponseBodySlots struct {
 	//
 	// db_test01
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The plugin used by the replication slot.
+	// The plug-in used by the replication slot.
 	//
 	// example:
 	//
@@ -86,9 +86,9 @@ type DescribeSlotsResponseBodySlots struct {
 	SlotName *string `json:"SlotName,omitempty" xml:"SlotName,omitempty"`
 	// The status of the replication slot. Valid values:
 	//
-	// - ACTIVE: active
+	// - ACTIVE: Active.
 	//
-	// - INACTIVE: inactive
+	// - INACTIVE: Inactive.
 	//
 	// example:
 	//
@@ -96,21 +96,21 @@ type DescribeSlotsResponseBodySlots struct {
 	SlotStatus *string `json:"SlotStatus,omitempty" xml:"SlotStatus,omitempty"`
 	// The type of the replication slot. Valid values:
 	//
-	// - physical: physical
+	// - physical: Physical.
 	//
-	// - logical: logical
+	// - logical: Logical.
 	//
 	// example:
 	//
 	// logical
 	SlotType *string `json:"SlotType,omitempty" xml:"SlotType,omitempty"`
-	// The latency of the logical subscription for the subscriber that corresponds to the current replication slot, in seconds.
+	// The logical subscription latency of the subscriber corresponding to the replication slot. Unit: seconds.
 	//
 	// example:
 	//
 	// 0
 	SubReplayLag *string `json:"SubReplayLag,omitempty" xml:"SubReplayLag,omitempty"`
-	// Indicates whether the replication slot is temporary. Valid values:
+	// Specifies whether the replication slot is temporary. Valid values:
 	//
 	// - true: Yes.
 	//
@@ -120,7 +120,7 @@ type DescribeSlotsResponseBodySlots struct {
 	//
 	// false
 	Temporary *string `json:"Temporary,omitempty" xml:"Temporary,omitempty"`
-	// The volume of accumulated logs in the replication slot.
+	// The amount of accumulated logs in the replication slot.
 	//
 	// example:
 	//

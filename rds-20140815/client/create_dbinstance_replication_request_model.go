@@ -34,7 +34,7 @@ type CreateDBInstanceReplicationRequest struct {
 	//
 	// replication-channel-001
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type CreateDBInstanceReplicationRequest struct {
 	//
 	// 192.168.1.100
 	MasterHost *string `json:"MasterHost,omitempty" xml:"MasterHost,omitempty"`
-	// The password of the primary database used to authenticate the replication user. The password must be Base64-encoded in advance.
+	// The password of the primary database, which is used to authenticate the replication user. The password must be Base64-encoded in advance.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type CreateDBInstanceReplicationRequest struct {
 	//
 	// U2VjdXJlUGFzczEyMyE=
 	MasterPassword *string `json:"MasterPassword,omitempty" xml:"MasterPassword,omitempty"`
-	// The port number of the primary database. Typically, the port is 3306 for MySQL.
+	// The port number of the primary database, which is typically 3306 for MySQL.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type CreateDBInstanceReplicationRequest struct {
 	//
 	// 3306
 	MasterPort *int32 `json:"MasterPort,omitempty" xml:"MasterPort,omitempty"`
-	// The username of the primary database used to establish a replication connection.
+	// The username of the primary database, which is used to establish a replication connection.
 	//
 	// This parameter is required.
 	//

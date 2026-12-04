@@ -30,13 +30,13 @@ type ModifyEventInfoRequest struct {
 	//
 	// - **immediate**: Executes the task immediately.
 	//
-	// The recoverTime parameter specifies the recovery time. The time must be in UTC+0 and in the yyyy-MM-ddTHH:mm:ssZ format. When the recoverMode parameter is set to timePoint, the recoverTime parameter is required.
+	// The recoverTime parameter specifies the recovery time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ. When the recoverMode parameter is set to timePoint, the recoverTime parameter is required.
 	//
 	// example:
 	//
 	// {"recoverTime":"2023-04-17T14:02:35Z","recoverMode":"timePoint"}
 	ActionParams *string `json:"ActionParams,omitempty" xml:"ActionParams,omitempty"`
-	// The action to process the event. Valid values:
+	// The action to be performed on the event. Valid values:
 	//
 	// - **archive**: Archives the event.
 	//

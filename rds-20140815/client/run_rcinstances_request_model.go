@@ -116,11 +116,11 @@ type RunRCInstancesRequest struct {
 	//
 	// 1
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// Specifies whether to enable automatic payment. Valid values:
+	// Specifies whether to automatically pay for the order. Valid values:
 	//
-	// - **true*	- (default): Automatic payment is enabled. You must ensure that your account balance is sufficient.
+	// - **true*	- (default): Automatic payment. You must ensure that your account balance is sufficient.
 	//
-	// - **false**: Only an order is generated and no payment is deducted.
+	// - **false**: The order is generated but no payment is deducted.
 	//
 	// > If the balance of your payment method is insufficient, you can set the AutoPay parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
 	//
@@ -130,21 +130,21 @@ type RunRCInstancesRequest struct {
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// Specifies whether to enable auto-renewal for the instance. Valid values:
 	//
-	// - **true*	- (default): yes
+	// 	- **true*	- (default): Yes.
 	//
-	// - **false**: no
+	// 	- **false**: No.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// Specifies whether to automatically use a coupon. Valid values:
+	// Specifies whether to automatically use coupons. Valid values:
 	//
-	// - **true*	- (default): yes
+	// 	- **true*	- (default): Yes.
 	//
-	// - **false**: no
+	// 	- **false**: No.
 	//
-	// > If you use a coupon and then downgrade the instance configuration, the amount deducted by the voucher is not refunded.
+	// > If you use a coupon and then downgrade the instance configuration, the amount deducted by the voucher will not be refunded.
 	//
 	// example:
 	//
@@ -156,13 +156,13 @@ type RunRCInstancesRequest struct {
 	//
 	// {"rds_ai_app":"true"}
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ACK Edge cluster information.
+	// The information about the ACK Edge cluster.
 	CreateAckEdgeParam *RunRCInstancesRequestCreateAckEdgeParam `json:"CreateAckEdgeParam,omitempty" xml:"CreateAckEdgeParam,omitempty" type:"Struct"`
 	// A reserved parameter. This parameter is not supported.
 	//
@@ -170,35 +170,35 @@ type RunRCInstancesRequest struct {
 	//
 	// None
 	CreateExtraParam *string `json:"CreateExtraParam,omitempty" xml:"CreateExtraParam,omitempty"`
-	// Specifies whether the instance is allowed to join an ACK cluster. When this parameter is set to **1**, the created instance can be added to an ACK cluster by calling the **AttachRCInstances*	- API operation, which enables efficient management of containerized applications.
+	// Specifies whether the instance is allowed to be added to an ACK cluster. When the parameter is set to **1**, the created instance can be added to an ACK cluster by calling the **AttachRCInstances*	- API operation, which enables efficient management of containerized applications.
 	//
-	// - **1**: yes
+	// - **1**: Yes.
 	//
-	// - **0*	- (default): no
+	// - **0*	- (default): No.
 	//
 	// example:
 	//
 	// 0
 	CreateMode *string `json:"CreateMode,omitempty" xml:"CreateMode,omitempty"`
-	// The data cloud disks.
+	// The list of data cloud disks.
 	DataDisk []*RunRCInstancesRequestDataDisk `json:"DataDisk,omitempty" xml:"DataDisk,omitempty" type:"Repeated"`
 	// Specifies whether to enable release protection. Valid values:
 	//
-	// - **true**: enabled
+	// 	- **true**: Enabled.
 	//
-	// - **false*	- (default): disabled
+	// 	- **false*	- (default): Disabled.
 	//
 	// example:
 	//
 	// false
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The deployment set ID.
+	// The ID of the deployment set.
 	//
 	// example:
 	//
 	// ds-uf6670sipmph********
 	DeploymentSetId *string `json:"DeploymentSetId,omitempty" xml:"DeploymentSetId,omitempty"`
-	// The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+	// The description of the instance. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -206,9 +206,9 @@ type RunRCInstancesRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Specifies whether to perform a dry run before creating the instance. Valid values:
 	//
-	// - **true**: performs a dry run without creating the instance. The dry run checks items such as request parameters, request format, service limits, and inventory.
+	// 	- **true**: Performs a dry run without creating the instance. The check items include the request parameters, request format, service limits, and available resources.
 	//
-	// - **false*	- (default): sends a normal request and creates the instance directly after the check passes.
+	// 	- **false*	- (default): Sends a normal request and creates the instance directly after the request passes the check.
 	//
 	// example:
 	//
@@ -216,37 +216,37 @@ type RunRCInstancesRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The hostname of the instance. The hostname must be 2 to 64 characters in length.
 	//
-	// - The hostname can be segmented by periods (.). Each segment can contain letters, digits, and hyphens (-).
+	// - It can be separated into multiple segments by periods (.). Each segment can contain letters, digits, and hyphens (-).
 	//
-	// - A period (.) or hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.
+	// - It cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
 	//
 	// example:
 	//
 	// testHost1
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
-	// The image ID of the instance.
+	// The ID of the image used by the instance.
 	//
 	// example:
 	//
 	// image-dsvjzw2ii8n4******
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The billing method. Valid values:
+	// The billing method of the instance. Valid values:
 	//
-	// - **Prepaid**: subscription
+	// 	- **Prepaid**: Subscription.
 	//
-	// - **Postpaid**: pay-as-you-go
+	// 	- **Postpaid**: Pay-as-you-go.
 	//
 	// example:
 	//
 	// Prepaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
-	// The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The default value is the instance ID. When you create multiple RDS Custom instances, you can specify sequential instance names in batches. The names can contain square brackets ([]) and commas (,). For more information, see [Create an RDS Custom instance](https://www.alibabacloud.com/help/en/rds/apsaradb-rds-for-mysql/create-an-rds-custom-instance#00481f9ba381u).
+	// The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and can contain letters, Chinese characters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The default value is the instance ID. When you create multiple RDS Custom instances, you can specify sequential instance names in batches. The names can contain square brackets ([]) and commas (,). For more information, see [Create an RDS Custom instance](https://www.alibabacloud.com/help/en/rds/apsaradb-rds-for-mysql/create-an-rds-custom-instance#00481f9ba381u).
 	//
 	// example:
 	//
 	// rc-node-[99,1]-rchost
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The instance type. For the instance types supported by RDS Custom instances, see [RDS Custom instance types](https://help.aliyun.com/document_detail/2844823.html).
+	// The instance type. For more information about the instance types supported by RDS Custom instances, see [RDS Custom instance types](https://help.aliyun.com/document_detail/2844823.html).
 	//
 	// This parameter is required.
 	//
@@ -280,37 +280,37 @@ type RunRCInstancesRequest struct {
 	//
 	// dell5502
 	KeyPairName *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
-	// The network-related attribute parameters.
+	// The network-related properties.
 	NetworkOptions *RunRCInstancesRequestNetworkOptions `json:"NetworkOptions,omitempty" xml:"NetworkOptions,omitempty" type:"Struct"`
-	// The password of the instance account. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: `()~!@#$%^&*-_+=|{}[]:;\\"<>,.?/`.
+	// The password of the instance account. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: `()~!@#$%^&*-_+=|{}[]:;\"<>,.?/`.
 	//
 	// example:
 	//
 	// TestRDS123!
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// Specifies whether to use the password preset in the image. If you specify this parameter, you must leave the Password parameter empty and ensure that a password is preset in the image. Default value: false.
+	// Specifies whether to use the password preset in the image. If you specify this parameter, you must leave the Password parameter empty and ensure that the image has a preset password. Default value: false.
 	PasswordInherit *bool `json:"PasswordInherit,omitempty" xml:"PasswordInherit,omitempty"`
-	// The subscription duration of the resource. Default value: **1**.
+	// The subscription duration of the instance. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The unit of the billing duration for the subscription billing method. Valid values:
+	// The time unit of the billing duration for the subscription billing method. Valid values:
 	//
-	// - **Year**
+	// - **Year**: Year.
 	//
-	// - **Month*	- (default)
+	// - **Month*	- (default): Month.
 	//
 	// example:
 	//
 	// Month
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The private IP address of the instance. When you assign a private IP address to a VPC-connected ECS instance, you must select an available IP address from the CIDR block of the vSwitch specified by VSwitchId.
+	// The private IP address of the instance. When you specify a private IP address for a VPC-connected ECS instance, the IP address must be selected from the idle CIDR block of the vSwitch specified by VSwitchId.
 	//
 	// example:
 	//
-	// ``10.1.**.**``
+	// `10.1.**.**`
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
 	// The coupon code.
 	//
@@ -318,7 +318,7 @@ type RunRCInstancesRequest struct {
 	//
 	// 72329885****
 	PromotionCode *string `json:"PromotionCode,omitempty" xml:"PromotionCode,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query available regions.
+	// The region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -326,13 +326,13 @@ type RunRCInstancesRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The time-based elastic rule.
+	// The scheduled scaling rule.
 	//
 	// example:
 	//
@@ -346,19 +346,21 @@ type RunRCInstancesRequest struct {
 	SecurityEnhancementStrategy *string `json:"SecurityEnhancementStrategy,omitempty" xml:"SecurityEnhancementStrategy,omitempty"`
 	// The ID of the security group to which the instance belongs. Instances in the same security group can access each other. The maximum number of instances that a security group can contain depends on the security group type. For more information, see the "Security groups" section in [Limits](https://help.aliyun.com/document_detail/25412.html).
 	//
-	// > The SecurityGroupId parameter determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is a VPC-connected instance and the VSwitchId parameter is required.
+	// > The SecurityGroupId parameter determines the network type of the instance. For example, if the network type of the specified security group is VPC, the instance is a VPC-connected instance, and you must also specify the VSwitchId parameter.
 	//
 	// example:
 	//
 	// sg-uf6av412xaxixu******
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The security groups to which the instance is added. You can add the instance to up to 10 security groups. Note: You cannot specify both SecurityGroupId and SecurityGroupIds.N at the same time.
+	// The security groups to which the instance is added. You can add the instance to up to 10 security groups.
+	//
+	// Note: You cannot specify both SecurityGroupId and SecurityGroupIds.N at the same time.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
 	// The bidding policy for the pay-as-you-go instance. This parameter takes effect only when the **InstanceChargeType*	- parameter is set to **PostPaid**. Valid values:
 	//
-	// - **NoSpot**: regular pay-as-you-go instance
+	// - **NoSpot**: Regular pay-as-you-go instance.
 	//
-	// - **SpotAsPriceGo**: system automatically bids based on the current market price
+	// - **SpotAsPriceGo**: The system automatically places a bid based on the current market price.
 	//
 	// Default value: **NoSpot**.
 	//
@@ -368,29 +370,29 @@ type RunRCInstancesRequest struct {
 	SpotStrategy *string `json:"SpotStrategy,omitempty" xml:"SpotStrategy,omitempty"`
 	// The form of RDS Custom. Valid values:
 	//
-	// - **eni**: dual ENI
+	// - **eni**: Dual ENI.
 	//
-	// - **edge**: edge node pool
+	// - **edge**: Edge node pool.
 	//
-	// - **share**: VPC
+	// - **share**: VPC.
 	//
 	// example:
 	//
 	// share
 	SupportCase *string `json:"SupportCase,omitempty" xml:"SupportCase,omitempty"`
-	// The system cloud disk.
+	// The system cloud disk configurations.
 	SystemDisk *RunRCInstancesRequestSystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
 	// The list of tags.
 	Tag []*RunRCInstancesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The instance user data. The raw data can be up to 32 KB in size.
 	//
-	// Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt and use Base64 encoding before transmission, and then perform decryption and use it inside the instance. The following example shows how to transform a script to a Base64 character string:
+	// Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt the information, encode the characters in Base64, and then pass it. Perform decryption inside the instance before use. The following example shows how to transform a script to a Base64 string:
 	//
 	// ```
 	//
-	// echo -n \\"#!/bin/sh
+	// echo -n \"#!/bin/sh
 	//
-	// echo "Hello World"\\" | base64 -w 0
+	// echo "Hello World"\" | base64 -w 0
 	//
 	// ```
 	//
@@ -398,17 +400,17 @@ type RunRCInstancesRequest struct {
 	//
 	// IyEvYmluL3NoCmVjaG8gIkhlbGxvIFdvcmxkLiBUaGUgdGltZSBpcyBub3cgJChkYXRlIC1SKSIhIHwgdGVlIC9yb290L3VzZXJkYXRhX3Rlc3QudHh0
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// Specifies whether the custom data is encoded in Base64.
+	// Specifies whether the user data is encoded in Base64.
 	//
-	// - **true**: yes
+	// - **true**: Yes.
 	//
-	// - **false*	- (default): no
+	// - **false*	- (default): No.
 	//
 	// example:
 	//
 	// true
 	UserDataInBase64 *bool `json:"UserDataInBase64,omitempty" xml:"UserDataInBase64,omitempty"`
-	// The vSwitch ID of the target instance. If you create a VPC-connected RDS Custom instance, you must specify a vSwitch ID, and the security group and the vSwitch must belong to the same VPC.
+	// The ID of the vSwitch to which the target instance belongs. If you create a VPC-connected RDS Custom instance, you must specify the vSwitch ID, and the security group and the vSwitch must belong to the same VPC.
 	//
 	// > If you configure the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave the ZoneId parameter empty, and the system automatically selects the zone where the specified vSwitch resides.
 	//
@@ -926,13 +928,13 @@ func (s *RunRCInstancesRequestCreateAckEdgeParam) Validate() error {
 type RunRCInstancesRequestDataDisk struct {
 	// The category of the data cloud disk. Valid values:
 	//
-	// - **cloud_efficiency**: ultra disk
+	// - **cloud_efficiency**: Ultra disk.
 	//
-	// - **cloud_ssd**: standard SSD
+	// - **cloud_ssd**: standard SSD.
 	//
-	// - **cloud_essd*	- (default): ESSD
+	// - **cloud_essd*	- (default): ESSD.
 	//
-	// - **cloud_auto**: premium performance disk
+	// - **cloud_auto**: premium performance disk.
 	//
 	// example:
 	//
@@ -946,7 +948,7 @@ type RunRCInstancesRequestDataDisk struct {
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
 	// The mount point of the data cloud disk.
 	//
-	// > This parameter is applicable only to full images. You can set this parameter to the mount point of the data cloud disk in the full image, and modify the **DataDisk.Size*	- and **DataDisk.Category*	- parameters to change the category and size of the data cloud disk in the full image.
+	// > This parameter is applicable only to full image scenarios. You can set this parameter to the mount point of the data cloud disk in the full image, and modify the corresponding **DataDisk.Size*	- and **DataDisk.Category*	- parameters to change the category and size of the data cloud disk in the full image.
 	//
 	// example:
 	//
@@ -954,15 +956,15 @@ type RunRCInstancesRequestDataDisk struct {
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
 	// Specifies whether to encrypt the cloud disk. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: Yes.
 	//
-	// - **false*	- (default): no
+	// - **false*	- (default): No.
 	//
 	// example:
 	//
 	// false
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The performance level of the data cloud disk when it is an ESSD. For the performance differences of ESSD, see [ESSD](https://help.aliyun.com/document_detail/2859916.html). Valid values:
+	// The performance level of the data cloud disk when it is an Enhanced SSD (ESSD). For more information about the performance differences among Enhanced SSDs (ESSDs), see [Enhanced SSDs (ESSDs)](https://help.aliyun.com/document_detail/2859916.html). Valid values:
 	//
 	// - **PL0**
 	//
@@ -976,35 +978,35 @@ type RunRCInstancesRequestDataDisk struct {
 	//
 	// PL1
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// The size of the data cloud disk. Unit: GiB. Valid values:
+	// Snapshot size of the data cloud disk. Unit: GiB. Valid values:
 	//
-	// - cloud_efficiency: 20 to 32,768
+	// - cloud_efficiency: 20 to 32,768.
 	//
-	// - cloud_ssd: 20 to 32,768
+	// - cloud_ssd: 20 to 32,768.
 	//
-	// - cloud_auto: 1 to 65,536
+	// - cloud_auto: 1 to 65,536.
 	//
-	// - cloud_essd: The valid values vary based on the **DataDisk.PerformanceLevel*	- parameter.
+	// - cloud_essd: The valid values vary based on the value of **DataDisk.PerformanceLevel**.
 	//
-	//   - PL0: 1 to 65,536
+	//   - PL0: 1 to 65,536.
 	//
-	//   - PL1: 20 to 65,536
+	//   - PL1: 20 to 65,536.
 	//
-	//   - PL2: 461 to 65,536
+	//   - PL2: 461 to 65,536.
 	//
-	//   - PL3: 1,261 to 65,536
+	//   - PL3: 1,261 to 65,536.
 	//
-	// If you specify the **DataDisk.SnapshotId*	- parameter and the size of the snapshot specified by this parameter is larger than the value of **DataDisk.Size**, the created cloud disk has the same size as the snapshot. If the snapshot size is smaller than the value of **DataDisk.Size**, the created cloud disk has the size specified by **DataDisk.Size**.
+	// If you specify the **DataDisk.SnapshotId*	- parameter and snapshot size of the snapshot specified by this parameter is larger than the value of **DataDisk.Size**, the created cloud disk has the same size as the snapshot. If snapshot size of the snapshot is smaller than the value of **DataDisk.Size**, the created cloud disk has snapshot size specified by **DataDisk.Size**.
 	//
 	// example:
 	//
 	// 20
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The snapshot used to create the data cloud disk.
+	// The ID of the snapshot used to create the data cloud disk.
 	//
-	// - If the size of the snapshot specified by **DataDisk.SnapshotId*	- is larger than the value of **DataDisk.Size**, the created cloud disk has the same size as the snapshot. If the snapshot size is smaller than the value of **DataDisk.Size**, the created cloud disk has the size specified by **DataDisk.Size**.
+	// - If snapshot size of the snapshot specified by **DataDisk.SnapshotId*	- is larger than the value of **DataDisk.Size**, the created cloud disk has the same size as the snapshot. If snapshot size of the snapshot is smaller than the value of **DataDisk.Size**, the created cloud disk has snapshot size specified by **DataDisk.Size**.
 	//
-	// - Snapshots cannot be used to create elastic ephemeral disks.
+	// - You cannot use a snapshot to create an elastic ephemeral disk.
 	//
 	// - Snapshots created on or before July 15, 2013 cannot be used to create cloud disks.
 	//
@@ -1092,13 +1094,15 @@ func (s *RunRCInstancesRequestDataDisk) Validate() error {
 type RunRCInstancesRequestNetworkOptions struct {
 	// Specifies whether to enable the Jumbo Frame feature for the instance. Valid values:
 	//
-	// - false: disables the Jumbo Frame feature. The maximum transmission unit (MTU) of all ENIs (including the primary ENI and secondary ENIs) on the instance is set to 1500.
+	// false: Disables the Jumbo Frame feature. The maximum transmission unit (MTU) of all ENIs (including the primary ENI and secondary ENIs) on the instance is set to 1500.
 	//
-	// - true: enables the Jumbo Frame feature. The MTU of all ENIs (including the primary ENI and secondary ENIs) on the instance is set to 8500.
+	// true: Enables the Jumbo Frame feature. The MTU of all ENIs (including the primary ENI and secondary ENIs) on the instance is set to 8500.
 	//
 	// Default value: false.
 	//
-	// Note: Only specific instance types of the eighth generation and later support the Jumbo Frame feature. For more information, see ECS instance MTU.
+	// Note
+	//
+	// Only specific instance types of the eighth generation and later support the Jumbo Frame feature. For more information, see ECS instance MTU.
 	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
 }
 
@@ -1126,19 +1130,19 @@ func (s *RunRCInstancesRequestNetworkOptions) Validate() error {
 type RunRCInstancesRequestSystemDisk struct {
 	// The category of the system cloud disk. Valid values:
 	//
-	// - **cloud_efficiency**: ultra disk
+	// - **cloud_efficiency**: Ultra disk.
 	//
-	// - **cloud_ssd**: standard SSD
+	// - **cloud_ssd**: standard SSD.
 	//
-	// - **cloud_essd*	- (default): ESSD
+	// - **cloud_essd*	- (default): ESSD.
 	//
-	// - **cloud_auto**: premium performance disk
+	// - **cloud_auto**: premium performance disk.
 	//
 	// example:
 	//
 	// cloud_essd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The performance level of the system cloud disk when it is an ESSD. For the performance differences of ESSD, see [ESSD](https://help.aliyun.com/document_detail/2859916.html). Valid values:
+	// The performance level of the system cloud disk when it is an Enhanced SSD (ESSD). For more information about the performance differences among Enhanced SSDs (ESSDs), see [Enhanced SSDs (ESSDs)](https://help.aliyun.com/document_detail/2859916.html). Valid values:
 	//
 	// - **PL0**
 	//
@@ -1154,21 +1158,21 @@ type RunRCInstancesRequestSystemDisk struct {
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
 	// The size of the system cloud disk. Unit: GiB. The value must be greater than or equal to the size of the image specified by the **ImageId*	- parameter. Valid values:
 	//
-	// - **cloud_efficiency**: 20 to 2048
+	// - **cloud_efficiency**: 20 to 2048.
 	//
-	// - **cloud_ssd**: 20 to 2048
+	// - **cloud_ssd**: 20 to 2048.
 	//
-	// - **cloud_auto**: 1 to 2048
+	// - **cloud_auto**: 1 to 2048.
 	//
-	// - **cloud_essd**: The valid values vary based on the **SystemDisk.PerformanceLevel*	- parameter.
+	// - **cloud_essd**: The valid values vary based on the value of **SystemDisk.PerformanceLevel**.
 	//
-	//   - PL0: 1 to 2048
+	//   - PL0: 1 to 2048.
 	//
-	//   - PL1: 20 to 2048
+	//   - PL1: 20 to 2048.
 	//
-	//   - PL2: 461 to 2048
+	//   - PL2: 461 to 2048.
 	//
-	//   - PL3: 1,261 to 2048
+	//   - PL3: 1,261 to 2048.
 	//
 	// example:
 	//

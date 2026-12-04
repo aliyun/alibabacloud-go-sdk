@@ -44,13 +44,13 @@ type DescribeDBMiniEngineVersionsResponseBody struct {
 	//
 	// 1
 	PageNumbers *int32 `json:"PageNumbers,omitempty" xml:"PageNumbers,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// EFB6083A-7699-489B-8278-C0CB4793A96E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -158,13 +158,13 @@ type DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems struct {
 	//
 	// 20231213
 	ExpireDate *string `json:"ExpireDate,omitempty" xml:"ExpireDate,omitempty"`
-	// The expiration status of the minor Milvus version. Valid values:
+	// The expiration status of the minor engine version. Valid values:
 	//
-	// - **vaild**: The minor Milvus version is valid.
+	// - **vaild**: The minor engine version is valid.
 	//
-	// - **expired**: The minor Milvus version has expired.
+	// - **expired**: The minor engine version has expired.
 	//
-	// > If the offline status is Offline, the minor Milvus version is offline and the expiration status is ignored. If the offline status is Online and the expiration status is expired, the minor Milvus version has reached its end of life. If the offline status is Online and the expiration status is vaild, the minor Milvus version is still within its lifecycle.
+	// > If the deprecation status is Offline, the minor engine version is deprecated and the expiration status is ignored. If the deprecation status is Online and the expiration status is expired, the minor engine version has reached its end of life. If the deprecation status is Online and the expiration status is vaild, the minor engine version is still within its lifecycle.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems struct {
 	//
 	// 	- **Basic**: Basic Edition.
 	//
-	// 	- **HighAvailability**: High-availability Edition.
+	// 	- **HighAvailability**: high-availability series.
 	//
 	// 	- **Finance**: RDS Enterprise Edition.
 	//
@@ -202,21 +202,21 @@ type DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems struct {
 	ReleaseNote *string `json:"ReleaseNote,omitempty" xml:"ReleaseNote,omitempty"`
 	// The release type. Valid values:
 	//
-	// 	- **LTS**: Long-term support (LTS) version.
+	// 	- **LTS**: long-term support version
 	//
-	// 	- **BETA**: Beta version.
+	// 	- **BETA**: beta version
 	//
 	// example:
 	//
 	// BETA
 	ReleaseType *string `json:"ReleaseType,omitempty" xml:"ReleaseType,omitempty"`
-	// The offline status of the minor Milvus version. Valid values:
+	// The deprecation status of the minor engine version. Valid values:
 	//
-	// - **Offline**: The minor Milvus version is offline.
+	// - **Offline**: The minor engine version is deprecated.
 	//
-	// - **Online**: The minor Milvus version is online.
+	// - **Online**: The minor engine version is active.
 	//
-	// > If the offline status is Offline, the minor Milvus version is offline and the expiration status is ignored. If the offline status is Online and the expiration status is expired, the minor Milvus version has reached its end of life. If the offline status is Online and the expiration status is vaild, the minor Milvus version is still within its lifecycle.
+	// > If the deprecation status is Offline, the minor engine version is deprecated and the expiration status is ignored. If the deprecation status is Online and the expiration status is expired, the minor engine version has reached its end of life. If the deprecation status is Online and the expiration status is vaild, the minor engine version is still within its lifecycle.
 	//
 	// example:
 	//
@@ -224,9 +224,9 @@ type DescribeDBMiniEngineVersionsResponseBodyMinorVersionItems struct {
 	StatusDesc *string `json:"StatusDesc,omitempty" xml:"StatusDesc,omitempty"`
 	// Instance tag that corresponds to the minor engine version. Valid values:
 	//
-	// - **pgsql_docker_image**: Instance tag for general instances.
+	// - **pgsql_docker_image**: instance tag for general instances
 	//
-	// - **pgsql_babelfish_image**: Instance tag for Babelfish-enabled instances.
+	// - **pgsql_babelfish_image**: instance tag for Babelfish-enabled instances
 	//
 	// > This parameter is returned only for **PostgreSQL**.
 	//

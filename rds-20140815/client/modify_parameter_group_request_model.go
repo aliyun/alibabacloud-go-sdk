@@ -36,7 +36,7 @@ type ModifyParameterGroupRequest struct {
 	//
 	// 	- **Collectivity**: adds or modifies parameters. This is the default value.
 	//
-	// >The parameters specified in the **Parameters*	- parameter are added to the current parameter template, or the existing parameters in the current parameter template are modified. Other parameters in the current parameter template remain unaffected.
+	// >The parameters specified in the **Parameters*	- parameter are added to the current parameter template, or the existing parameters in the current parameter template are modified. Other parameters in the current parameter template are not affected.
 	//
 	// 	- **Individual**: overwrites parameters.
 	//
@@ -55,7 +55,7 @@ type ModifyParameterGroupRequest struct {
 	//
 	// test
 	ParameterGroupDesc *string `json:"ParameterGroupDesc,omitempty" xml:"ParameterGroupDesc,omitempty"`
-	// The ID of the parameter template. You can call the DescribeParameterGroups operation to query the ID of the parameter template.
+	// The ID of the parameter template. You can call the DescribeParameterGroups operation to query the parameter template ID.
 	//
 	// This parameter is required.
 	//
@@ -75,7 +75,7 @@ type ModifyParameterGroupRequest struct {
 	//
 	// testgroup1
 	ParameterGroupName *string `json:"ParameterGroupName,omitempty" xml:"ParameterGroupName,omitempty"`
-	// The JSON string of parameters and values. Format: {"Parameter 1":"Value 1","Parameter 2":"Value 2"...}. For more information about the parameters that can be modified, see [Set the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html) or [Set the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html).
+	// The JSON string of parameters and their values. Format: {"Parameter 1":"Value 1","Parameter 2":"Value 2"...}. For more information about the parameters that can be modified, see [Configure the parameters of an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96063.html) or [Configure the parameters of an ApsaraDB RDS for PostgreSQL instance](https://help.aliyun.com/document_detail/96751.html).
 	//
 	// > 	- If the **ModifyMode*	- parameter is set to **Individual**, the specified parameters overwrite the original parameters in the parameter template.
 	//
@@ -97,7 +97,7 @@ type ModifyParameterGroupRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID of the resource group.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
 	//
 	// example:
 	//

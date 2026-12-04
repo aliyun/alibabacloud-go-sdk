@@ -66,15 +66,15 @@ func (s *DescribeHistoryEventsStatResponseBody) Validate() error {
 }
 
 type DescribeHistoryEventsStatResponseBodyItems struct {
-	// The categorization of system events. Valid values:
+	// The category of the system event. Valid values:
 	//
-	// - **Exception**: abnormal events.
+	// - **Exception**: Exception events.
 	//
-	// - **Optimize**: optimization events.
+	// - **Optimize**: Optimization events.
 	//
-	// - **Notification**: notification events.
+	// - **Notification**: Notification events.
 	//
-	// - **Maintenance**: scheduled O&M events.
+	// - **Maintenance**: Scheduled O&M events.
 	//
 	// example:
 	//

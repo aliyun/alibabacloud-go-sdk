@@ -20,7 +20,7 @@ type iModifyReadonlyInstanceDelayReplicationTimeResponseBody interface {
 }
 
 type ModifyReadonlyInstanceDelayReplicationTimeResponseBody struct {
-	// The instance ID of the read-only instance.
+	// The ID of the read-only instance.
 	//
 	// example:
 	//

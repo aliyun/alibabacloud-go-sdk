@@ -39,7 +39,7 @@ type DescribeDBInstanceNetInfoResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The whitelist mode. Valid values:
 	//
-	// 	- **normal**: general mode.
+	// 	- **normal**: standard mode.
 	//
 	// 	- **safety**: enhanced whitelist mode.
 	//

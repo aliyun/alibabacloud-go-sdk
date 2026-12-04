@@ -22,7 +22,7 @@ type iSwitchDBInstanceVpcRequest interface {
 }
 
 type SwitchDBInstanceVpcRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -30,9 +30,9 @@ type SwitchDBInstanceVpcRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The private IP address of the instance. The IP address must be within the CIDR block of the vSwitch specified by the **VSwitchId*	- parameter.
+	// The private IP address of the instance. The IP address must fall within the CIDR block of the vSwitch specified by the **VSwitchId*	- parameter.
 	//
-	// > You can call the DescribeVSwitches operation to query the CIDR block of the vSwitch.
+	// > You can call the DescribeVSwitches operation to query the CIDR block of the destination vSwitch.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type SwitchDBInstanceVpcRequest struct {
 	ResourceOwnerId  *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The VPC ID.
 	//
-	// > The VPC and the ApsaraDB RDS instance must be in the same region.
+	// > The VPC must reside in the same region as the ApsaraDB RDS instance.
 	//
 	// This parameter is required.
 	//
@@ -51,7 +51,7 @@ type SwitchDBInstanceVpcRequest struct {
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
 	// The vSwitch ID.
 	//
-	// > The vSwitch and the ApsaraDB RDS instance must be in the same zone.
+	// > The vSwitch must reside in the same zone as the ApsaraDB RDS instance.
 	//
 	// This parameter is required.
 	//

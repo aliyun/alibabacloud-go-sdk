@@ -28,7 +28,7 @@ type DescribeVSwitchesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. This value corresponds to the value specified for the **PageSize*	- request parameter.
+	// The number of entries per page. The value corresponds to the **PageSize*	- request parameter.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type DescribeVSwitchesResponseBody struct {
 	//
 	// 8A68AEA1-AFBD-53F8-9BBB-06555EAE5C0E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
 	// 2
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The list of vSwitch information.
+	// The list of vSwitches.
 	VSwitchs []*DescribeVSwitchesResponseBodyVSwitchs `json:"VSwitchs,omitempty" xml:"VSwitchs,omitempty" type:"Repeated"`
 }
 
@@ -137,11 +137,11 @@ type DescribeVSwitchesResponseBodyVSwitchs struct {
 	//
 	// vSwitchDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the vSwitch is the default vSwitch.
+	// Indicates whether the vSwitch is the default vSwitch. Valid values:
 	//
-	// 	- **true**: The vSwitch is the default vSwitch.
+	// 	- **true**: yes
 	//
-	// 	- **false**: The vSwitch is not the default vSwitch.
+	// 	- **false**: no
 	//
 	// example:
 	//
@@ -163,13 +163,13 @@ type DescribeVSwitchesResponseBodyVSwitchs struct {
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-bp1pnaz94xc****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The vSwitch name.
+	// The name of the vSwitch.
 	//
 	// example:
 	//

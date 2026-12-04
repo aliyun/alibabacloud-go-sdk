@@ -54,30 +54,35 @@ type MigrateToOtherZoneRequest struct {
 	//
 	// 	- **Basic**: Basic Edition.
 	//
-	// 	- **HighAvailability**: High-availability Edition.
+	// 	- **HighAvailability**: high-availability series.
 	//
-	// 	- **AlwaysOn**: Cluster Edition for SQL Server.
+	// 	- **AlwaysOn**: SQL Server Cluster Edition.
 	//
-	// 	- **cluster**: Cluster Edition for MySQL.
+	// 	- **cluster**: MySQL Cluster Edition.
 	//
 	// 	- **Finance**: RDS Enterprise Edition.
 	//
 	// example:
 	//
 	// HighAvailability
-	Category        *string `json:"Category,omitempty" xml:"Category,omitempty"`
+	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
+	// The custom extended parameter, which is used to pass additional internal information.
+	//
+	// example:
+	//
+	// This is an internal reserved field and does not need to be specified
 	CustomExtraInfo *string `json:"CustomExtraInfo,omitempty" xml:"CustomExtraInfo,omitempty"`
-	// The instance type code of the destination instance. Only instance type changes are supported. Storage type changes are not supported.
+	// The destination instance type code. You can only change the instance type, not the storage type.
 	//
-	// When the **IsModifySpec*	- parameter settings are **true**, you must specify at least one of this parameter and **DBInstanceStorage**.
+	// When **IsModifySpec*	- is set to **true**, you must specify at least one of this parameter and **DBInstanceStorage**.
 	//
-	// For more information about instance type codes, see [ApsaraDB RDS for MySQL primary instance types](https://help.aliyun.com/document_detail/276975.html).
+	// For more information about instance type codes, see [Primary ApsaraDB RDS for MySQL instance types](https://help.aliyun.com/document_detail/276975.html).
 	//
 	// example:
 	//
 	// mysql.x4.xlarge.2
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -85,11 +90,11 @@ type MigrateToOtherZoneRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The destination storage capacity. When the **IsModifySpec*	- parameter settings are **true**, you must specify at least one of this parameter and **DBInstanceClass**.
+	// The destination storage capacity. When **IsModifySpec*	- is set to **true**, you must specify at least one of this parameter and **DBInstanceClass**.
 	//
 	// Unit: GB.
 	//
-	// Valid values: The storage capacity that can be expanded varies by instance type. For more information, see [ApsaraDB RDS for MySQL primary instance types](https://help.aliyun.com/document_detail/276975.html).
+	// Valid values: The available storage capacity varies based on the instance type. For more information, see [Primary ApsaraDB RDS for MySQL instance types](https://help.aliyun.com/document_detail/276975.html).
 	//
 	// example:
 	//
@@ -103,19 +108,19 @@ type MigrateToOtherZoneRequest struct {
 	//
 	// - cloud_essd3: PL3 ESSD.
 	//
-	// - cloud_ssd: standard SSD. This is not recommended because standard SSDs are no longer available in some regions.
+	// - cloud_ssd: standard SSD. This storage type is not recommended and is no longer sold in some regions.
 	//
 	// example:
 	//
 	// cloud_essd
 	DBInstanceStorageType *string `json:"DBInstanceStorageType,omitempty" xml:"DBInstanceStorageType,omitempty"`
-	// The effective period. Valid values:
+	// The effective time. Valid values:
 	//
-	// 	- **Immediate**: Takes effect immediately. This is the default value.
+	// 	- **Immediate**: The migration takes effect immediately. This is the default value.
 	//
-	// 	- **MaintainTime**: Takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// 	- **MaintainTime**: The migration takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	//
-	// 	- **ScheduleTime**: Takes effect at a specified time.
+	// 	- **ScheduleTime**: The migration takes effect at a specified time.
 	//
 	// > If you set this parameter to **ScheduleTime**, you must also specify the **SwitchTime*	- parameter.
 	//
@@ -123,25 +128,25 @@ type MigrateToOtherZoneRequest struct {
 	//
 	// Immediate
 	EffectiveTime *string `json:"EffectiveTime,omitempty" xml:"EffectiveTime,omitempty"`
-	// The Buffer Pool Extension (BPE) feature switch for premium cloud disks. Valid values:
+	// Specifies whether to enable the Buffer Pool Extension (BPE) feature for premium performance disks. Valid values:
 	//
 	//  - **1**: Enables the feature.
 	//
 	//  - **0**: Disables the feature.
 	//
-	// > For more information about the BPE feature, see [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html).
+	// > For more information about the Buffer Pool Extension (BPE) feature, see [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html).
 	//
 	// example:
 	//
 	// 0
 	IoAccelerationEnabled *string `json:"IoAccelerationEnabled,omitempty" xml:"IoAccelerationEnabled,omitempty"`
-	// Specifies whether to change the specifications during zone migration. Valid values:
+	// Specifies whether to change the specifications of the instance during the zone migration.
 	//
-	// - **true**: Changes the specifications. If you set this parameter to **true**, you must specify at least one of the **DBInstanceClass*	- or **DBInstanceStorage*	- parameters.
+	// - **true**: Changes the specifications. If you set this parameter to **true**, you must specify at least one of the **DBInstanceClass*	- and **DBInstanceStorage*	- parameters.
 	//
 	// - **false**: Does not change the specifications. This is the default value.
 	//
-	// > This parameter is only applicable to ApsaraDB RDS for MySQL instances.
+	// > This parameter is applicable only to ApsaraDB RDS for MySQL instances.
 	//
 	// example:
 	//
@@ -151,19 +156,19 @@ type MigrateToOtherZoneRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The custom effective time for switching zones. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
+	// The custom effective time for zone switchover. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
-	// >This parameter is used together with the **EffectiveTime*	- parameter and is required only when **EffectiveTime*	- is set to **ScheduleTime**.
+	// > This parameter is used together with the **EffectiveTime*	- parameter and is required only when **EffectiveTime*	- is set to **ScheduleTime**.
 	//
 	// example:
 	//
 	// 2021-12-14T15:15:15Z
 	SwitchTime *string `json:"SwitchTime,omitempty" xml:"SwitchTime,omitempty"`
-	// The ID of the virtual private cloud (VPC). The VPC cannot be changed during instance migration and must remain the same.
+	// The ID of the virtual private cloud (VPC). The VPC cannot be changed during the instance migration and must remain the same.
 	//
 	// - This parameter is required when you migrate a VPC-connected instance across zones.
 	//
-	// - If the instance runs SQL Server, the VPC can be changed during instance migration.
+	// - If the instance runs SQL Server, the VPC can be changed during the instance migration.
 	//
 	// example:
 	//
@@ -171,9 +176,9 @@ type MigrateToOtherZoneRequest struct {
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
 	// The vSwitch ID.
 	//
-	// - This parameter is required when you migrate a VPC-connected instance across zones. You can call the DescribeVSwitches operation to query the created vSwitches.
+	// - This parameter is required when you migrate a VPC-connected instance across zones. You can call the DescribeVSwitches operation to query created vSwitches.
 	//
-	// - When you migrate an ApsaraDB RDS for PostgreSQL or ApsaraDB RDS for SQL Server instance across zones and configure a secondary zone, you can specify multiple vSwitch IDs separated by commas (,). The vSwitch IDs must correspond to the zones.
+	// - When you configure a secondary zone for an ApsaraDB RDS for PostgreSQL or ApsaraDB RDS for SQL Server instance during zone migration, you can specify multiple vSwitch IDs separated by commas (,). The vSwitch IDs correspond to the zones.
 	//
 	// example:
 	//
@@ -189,7 +194,7 @@ type MigrateToOtherZoneRequest struct {
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 	// The ID of secondary zone 1.
 	//
-	// >This parameter is required for instances that are not Basic Edition.
+	// > This parameter is required for instances that are not of Basic Edition.
 	//
 	// example:
 	//
@@ -197,7 +202,7 @@ type MigrateToOtherZoneRequest struct {
 	ZoneIdSlave1 *string `json:"ZoneIdSlave1,omitempty" xml:"ZoneIdSlave1,omitempty"`
 	// The ID of secondary zone 2.
 	//
-	// >This parameter is only applicable to RDS Enterprise Edition instances.
+	// > This parameter is valid only for instances of RDS Enterprise Edition.
 	//
 	// example:
 	//

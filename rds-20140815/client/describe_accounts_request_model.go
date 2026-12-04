@@ -30,9 +30,9 @@ type DescribeAccountsRequest struct {
 	//
 	// zhttest
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
 	//
-	// >SQL Server 2017 Cluster Edition instances are not supported.
+	// > ApsaraDB RDS for SQL Server 2017 Cluster Edition instances are not supported.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DescribeAccountsRequest struct {
 	//
 	// rm-bp1v6z81ho9******
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The page number. Default value: **1**. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
+	// The page number. Default value: **1**. The value must be a positive integer that does not exceed the maximum value of the Integer type.
 	//
 	// example:
 	//

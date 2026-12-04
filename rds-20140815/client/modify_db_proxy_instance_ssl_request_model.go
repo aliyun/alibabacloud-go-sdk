@@ -24,7 +24,7 @@ type iModifyDbProxyInstanceSslRequest interface {
 }
 
 type ModifyDbProxyInstanceSslRequest struct {
-	// A reserved parameter. No configuration is required.
+	// A reserved parameter. You do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type ModifyDbProxyInstanceSslRequest struct {
 	//
 	// 	- 0: Disables Secure Sockets Layer (SSL) encryption.
 	//
-	// 	- 1: Enables Secure Sockets Layer (SSL) encryption or modifies the Secure Sockets Layer (SSL) encryption endpoint.
+	// 	- 1: Enables Secure Sockets Layer (SSL) encryption or modifies the endpoint for Secure Sockets Layer (SSL) encryption.
 	//
 	// 	- 2: Updates the certificate validity period.
 	//
-	// > Performing the preceding operations restarts the instance. Proceed with caution.
+	// >Performing the preceding operations restarts the instance. Proceed with caution.
 	//
 	// This parameter is required.
 	//

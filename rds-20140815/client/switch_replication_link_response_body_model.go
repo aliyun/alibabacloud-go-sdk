@@ -20,7 +20,7 @@ type iSwitchReplicationLinkResponseBody interface {
 }
 
 type SwitchReplicationLinkResponseBody struct {
-	// The instance ID of the disaster recovery instance.
+	// The disaster recovery instance ID.
 	//
 	// example:
 	//

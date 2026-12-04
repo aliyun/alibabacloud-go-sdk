@@ -20,7 +20,7 @@ type iGetDBInstanceTopologyResponseBody interface {
 }
 
 type GetDBInstanceTopologyResponseBody struct {
-	// An internal parameter. You can ignore this parameter.
+	// The internal parameter. You can ignore this parameter.
 	//
 	// example:
 	//
@@ -28,7 +28,7 @@ type GetDBInstanceTopologyResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The topology details.
 	Data *GetDBInstanceTopologyResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// An internal parameter. You can ignore this parameter.
+	// The internal parameter. You can ignore this parameter.
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type GetDBInstanceTopologyResponseBodyDataConnections struct {
 	//
 	// rm-m5ezban****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The network endpoint type of the instance. Valid values:
+	// The type of the network endpoint for the instance. Valid values:
 	//
 	// 	- **vpc**: internal endpoint.
 	//
@@ -253,7 +253,7 @@ type GetDBInstanceTopologyResponseBodyDataNodes struct {
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
 	// The ID of the dedicated cluster.
 	//
-	// > An empty value is returned for instances that are not deployed in a dedicated cluster.
+	// > An empty value is returned for instances that do not belong to a dedicated cluster.
 	//
 	// example:
 	//
@@ -261,7 +261,7 @@ type GetDBInstanceTopologyResponseBodyDataNodes struct {
 	DedicatedHostGroupId *string `json:"DedicatedHostGroupId,omitempty" xml:"DedicatedHostGroupId,omitempty"`
 	// The ID of the host in the dedicated cluster.
 	//
-	// > An empty value is returned for instances that are not deployed in a dedicated cluster.
+	// > An empty value is returned for instances that do not belong to a dedicated cluster.
 	//
 	// example:
 	//
@@ -269,13 +269,13 @@ type GetDBInstanceTopologyResponseBodyDataNodes struct {
 	DedicatedHostId *string `json:"DedicatedHostId,omitempty" xml:"DedicatedHostId,omitempty"`
 	// The unique identifier of the instance.
 	//
-	// > **-1*	- is returned for instances that are not deployed in a dedicated cluster.
+	// > **-1*	- is returned for instances that do not belong to a dedicated cluster.
 	//
 	// example:
 	//
 	// 349054
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The role of the node. Valid values:
+	// The node type. Valid values:
 	//
 	// 	- **Master**: primary node.
 	//

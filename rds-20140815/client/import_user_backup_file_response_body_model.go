@@ -27,13 +27,13 @@ type ImportUserBackupFileResponseBody struct {
 	//
 	// b-n8tpg24c6i0v****
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// A140DD14-DCC9-4548-9C72-52A49A58A310
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the user backup is imported. If the import is successful, **true*	- is returned. Otherwise, an error message is returned.
+	// Indicates whether the user backup was imported. If the import was successful, **true*	- is returned. Otherwise, an error message is returned.
 	//
 	// example:
 	//

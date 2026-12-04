@@ -22,7 +22,7 @@ type iDescribeUpgradeMajorVersionPrecheckTaskResponseBody interface {
 }
 
 type DescribeUpgradeMajorVersionPrecheckTaskResponseBody struct {
-	// The list of attributes in the check reports for major engine version upgrades.
+	// The list of attributes in the pre-check report for the major engine version upgrade.
 	Items []*DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -42,7 +42,7 @@ type DescribeUpgradeMajorVersionPrecheckTaskResponseBody struct {
 	//
 	// D1586777-41B5-5F9E-81E8-93DFDD379024
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries in the upgrade check report.
+	// The total number of entries in the pre-check report for the major engine version upgrade.
 	//
 	// example:
 	//
@@ -117,25 +117,25 @@ func (s *DescribeUpgradeMajorVersionPrecheckTaskResponseBody) Validate() error {
 }
 
 type DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems struct {
-	// The time when the check is performed. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the pre-check is performed. The time is displayed as a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1635143903000
 	CheckTime *string `json:"CheckTime,omitempty" xml:"CheckTime,omitempty"`
-	// The content of the check report for the major engine version upgrade.
+	// The content of the pre-check report for the major engine version upgrade.
 	//
 	// example:
 	//
-	// [user_check_report]User check success\\n[pg_upgrade_internal.log]Performing...
+	// [user_check_report]User check success\n[pg_upgrade_internal.log]Performing...
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// The expiration time of the check report. The value is a UNIX timestamp. Unit: milliseconds.
+	// The expiration time of the pre-check report. The time is displayed as a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1635748703000
 	EffectiveTime *string `json:"EffectiveTime,omitempty" xml:"EffectiveTime,omitempty"`
-	// The recommended minimum disk capacity for the upgrade. Unit: GB.
+	// The minimum recommended disk capacity for the upgrade. Unit: GB.
 	//
 	// > This parameter is returned only for ApsaraDB RDS for PostgreSQL instances.
 	//
@@ -143,7 +143,7 @@ type DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems struct {
 	//
 	// 100
 	RecommendDiskSize *int32 `json:"RecommendDiskSize,omitempty" xml:"RecommendDiskSize,omitempty"`
-	// The recommended minimum memory size for the upgrade. Unit: GB.
+	// The minimum recommended memory size for the upgrade. Unit: GB.
 	//
 	// > This parameter is returned only for ApsaraDB RDS for PostgreSQL instances.
 	//
@@ -161,15 +161,17 @@ type DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems struct {
 	//
 	// 32
 	RecommendMemSize *int32 `json:"RecommendMemSize,omitempty" xml:"RecommendMemSize,omitempty"`
-	// The result of the check for the major engine version upgrade. Valid values:
+	// The result of the pre-check for the major engine version upgrade.
 	//
-	// - Success: The check is successful.
+	// Valid values:
 	//
-	// - Fail: The check fails.
+	// - Success: The pre-check is successful.
 	//
-	// - warning: A warning is returned. You must check the report to determine whether to continue the upgrade.
+	// - Fail: The pre-check fails.
 	//
-	// > If the check result is **Fail**, check the value of the **Detail*	- parameter, troubleshoot the error, and try again. For more information about common errors and solutions, see [Interpret check reports for major engine version upgrades of ApsaraDB RDS for PostgreSQL instances](https://help.aliyun.com/document_detail/218391.html).
+	// - warning: A warning is returned. You must check the report to determine whether to proceed with the upgrade.
+	//
+	// > If the result is **Fail**, check the value of the **Detail*	- parameter to troubleshoot the error and try again. For more information about common errors and solutions, see [Interpret pre-check reports for ApsaraDB RDS for PostgreSQL major engine version upgrades](https://help.aliyun.com/document_detail/218391.html).
 	//
 	// example:
 	//
@@ -187,7 +189,7 @@ type DescribeUpgradeMajorVersionPrecheckTaskResponseBodyItems struct {
 	//
 	// 12.0
 	TargetMajorVersion *string `json:"TargetMajorVersion,omitempty" xml:"TargetMajorVersion,omitempty"`
-	// The ID of the check task before the major engine version upgrade.
+	// The ID of the pre-check task for the major engine version upgrade.
 	//
 	// example:
 	//

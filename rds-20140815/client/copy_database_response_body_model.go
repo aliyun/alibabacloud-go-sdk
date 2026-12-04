@@ -20,13 +20,13 @@ type iCopyDatabaseResponseBody interface {
 }
 
 type CopyDatabaseResponseBody struct {
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
 	// test02
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The database status. Valid values:
+	// The status of the database. Valid values:
 	//
 	// 	- **Creating**: The database is being created.
 	//
@@ -38,13 +38,13 @@ type CopyDatabaseResponseBody struct {
 	//
 	// Creating
 	DBStatus *string `json:"DBStatus,omitempty" xml:"DBStatus,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 1AD222E9-E606-4A42-BF6D-8A4442913CEF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

@@ -20,13 +20,13 @@ type iDetachRCDiskRequest interface {
 }
 
 type DetachRCDiskRequest struct {
-	// A reserved parameter. This parameter is not supported.
+	// A reserved parameter that is not currently supported.
 	//
 	// example:
 	//
 	// none
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// The ID of the cloud disk to detach.
+	// The ID of the cloud disk to be detached.
 	//
 	// This parameter is required.
 	//

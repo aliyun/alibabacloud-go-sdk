@@ -28,13 +28,13 @@ type DescribeAllWhitelistTemplateResponseBody struct {
 	//
 	// - **200**: Normal.
 	//
-	// - **400**: Client error.
+	// - **400**: Client fault.
 	//
 	// - **401**: Failed to authenticate.
 	//
 	// - **404**: Requested page not found.
 	//
-	// - **500**: Server error.
+	// - **500**: Server fault.
 	//
 	// example:
 	//
@@ -60,17 +60,17 @@ type DescribeAllWhitelistTemplateResponseBody struct {
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 16C62438-491B-5C02-9B49-BA924A1372A2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ func (s *DescribeAllWhitelistTemplateResponseBody) Validate() error {
 }
 
 type DescribeAllWhitelistTemplateResponseBodyData struct {
-	// The current page number.
+	// The page number.
 	//
 	// example:
 	//
@@ -158,9 +158,9 @@ type DescribeAllWhitelistTemplateResponseBodyData struct {
 	CurrPageNumbers *int32 `json:"CurrPageNumbers,omitempty" xml:"CurrPageNumbers,omitempty"`
 	// Indicates whether the queried data has a next page. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
-	// - **false**: No.
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -168,9 +168,9 @@ type DescribeAllWhitelistTemplateResponseBodyData struct {
 	HasNext *bool `json:"HasNext,omitempty" xml:"HasNext,omitempty"`
 	// Indicates whether the queried data has a previous page. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
-	// - **false**: No.
+	// - **false**: no.
 	//
 	// example:
 	//

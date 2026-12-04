@@ -65,6 +65,8 @@ type iCreateDBInstanceShrinkRequest interface {
 	GetDeletionProtection() *bool
 	SetDryRun(v bool) *CreateDBInstanceShrinkRequest
 	GetDryRun() *bool
+	SetEnableLakehouse(v bool) *CreateDBInstanceShrinkRequest
+	GetEnableLakehouse() *bool
 	SetEncryptionKey(v string) *CreateDBInstanceShrinkRequest
 	GetEncryptionKey() *string
 	SetEngine(v string) *CreateDBInstanceShrinkRequest
@@ -142,11 +144,11 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// Valid values: **1*	- to **20**. Default value: **1**.
 	//
-	// > - When you create multiple ApsaraDB RDS for MySQL instances, you can use the **Tag.Key*	- and **Tag.Value*	- parameters to add tags to the instances in the same batch. This facilitates instance management by tag after creation.
+	// > - When you create multiple ApsaraDB RDS for MySQL instances, you can use the **Tag.Key*	- and **Tag.Value*	- parameters to add tags to the instances in the same batch. This facilitates instance management by tag after the instances are created.
 	//
-	// > - After multiple instances are created, the operation returns only the **TaskId**, **RequestId**, and **Message*	- parameters, and does not return other detail parameters. To query the details of a specific instance, you can call the DescribeDBInstanceAttribute operation.
+	// > - After multiple ApsaraDB RDS for MySQL instances are created, the operation returns only the **TaskId**, **RequestId**, and **Message*	- parameters, and does not return other detail parameters. To query the details of a specific instance, you can call the DescribeDBInstanceAttribute operation.
 	//
-	// > - If **Engine*	- is not set to **MySQL*	- and the value of this parameter is greater than **1**, the operation fails and returns the error code `InvalidParam.Engine`.
+	// > - If **Engine*	- is not set to **MySQL*	- and the value of this parameter is greater than **1**, the operation fails and returns the error code InvalidParam.Engine.
 	//
 	// example:
 	//
@@ -166,9 +168,9 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// - **true**: enables automatic payment. You must ensure that your account balance is sufficient.
 	//
-	// - **false**: generates an order without deducting fees.
+	// - **false**: generates an order but does not deduct fees.
 	//
-	// > The default value is true. If your payment method has an insufficient balance, you can set AutoPay to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to pay the order manually.
+	// > Default value: true. If your payment method has an insufficient balance, you can set AutoPay to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
 	//
 	// example:
 	//
@@ -198,31 +200,31 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// Auto
 	AutoUpgradeMinorVersion *string `json:"AutoUpgradeMinorVersion,omitempty" xml:"AutoUpgradeMinorVersion,omitempty"`
-	// Specifies whether to use vouchers. Valid values:
+	// Specifies whether to use a voucher. Valid values:
 	//
-	// 	- **true**: uses vouchers.
+	// 	- **true**: uses a voucher.
 	//
-	// 	- **false**: does not use vouchers. This is the default value.
+	// 	- **false**: does not use a voucher. This is the default value.
 	//
-	// > If you use vouchers and later need to downgrade the instance configuration, the amount deducted by the vouchers will not be refunded.
+	// > If you use a voucher and later need to downgrade the instance, the amount deducted by the voucher will not be refunded.
 	//
 	// example:
 	//
 	// true
 	AutoUseCoupon *bool `json:"AutoUseCoupon,omitempty" xml:"AutoUseCoupon,omitempty"`
-	// The configuration information of Babelfish for ApsaraDB RDS for PostgreSQL.
+	// The configuration information for Babelfish for ApsaraDB RDS for PostgreSQL.
 	//
 	// Configuration format: {"babelfishEnabled":"true","migrationMode":"xxxxxxx","masterUsername":"xxxxxxx","masterUserPassword":"xxxxxxxx"}
 	//
 	// Parameter description:
 	//
-	// - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true*	- to enable Babelfish. By default, Babelfish is disabled.
+	// - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true*	- to enable Babelfish. By default, Babelfish is disabled if this parameter is not specified.
 	//
-	// - **migrationMode**: the database mode. Set the value to **single-db*	- for the single-database mode or **multi-db*	- for the multi-database mode.
+	// - **migrationMode**: the database mode. Set the value to **single-db*	- for the single-database mode, or **multi-db*	- for the multi-database mode.
 	//
-	// - **masterUsername**: the initial administrator account. The username must be 1 to 63 characters in length and can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It cannot start with pg.
+	// - **masterUsername**: the initial administrator account. The username can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It can be up to 63 characters in length and cannot start with pg.
 	//
-	// - **masterUserPassword**: the password of the administrator account. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `! @ # $ % ^ & 	- () _ + - =`.
+	// - **masterUserPassword**: the password of the administrator account. The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. It must be 8 to 32 characters in length. Special characters include ! @ # $ % ^ & 	- () _ + - =.
 	//
 	// > This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Babelfish overview](https://help.aliyun.com/document_detail/428613.html).
 	//
@@ -231,19 +233,19 @@ type CreateDBInstanceShrinkRequest struct {
 	// {"babelfishEnabled":"true","migrationMode":"single-db","masterUsername":"babelfish_user","masterUserPassword":"Babelfish123!"}
 	BabelfishConfig *string `json:"BabelfishConfig,omitempty" xml:"BabelfishConfig,omitempty"`
 	BpeEnabled      *string `json:"BpeEnabled,omitempty" xml:"BpeEnabled,omitempty"`
-	// Specifies whether to enable the I/O performance burst feature for premium cloud disks. Valid values:
+	// Specifies whether to enable the I/O performance burst feature for premium performance cloud disks. Valid values:
 	//
 	// 	- **true**: enables the feature.
 	//
-	// 	- **false**: disables the feature.
+	// 	- **false**: shutdown.
 	//
-	// > For more information about the I/O performance burst feature for premium cloud disks, see [What is a premium cloud disk?](https://help.aliyun.com/document_detail/2340501.html).
+	// > For more information about the I/O performance burst feature for premium performance cloud disks, see [What are premium performance cloud disks?](https://help.aliyun.com/document_detail/2340501.html).
 	//
 	// example:
 	//
 	// false
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The extended business parameters.
+	// The business extension parameter.
 	//
 	// example:
 	//
@@ -255,7 +257,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	//     	- **Basic**: Basic Edition.
 	//
-	//     	- **HighAvailability**: high-availability series.
+	//     	- **HighAvailability**: high availability series.
 	//
 	//     	- **cluster**: Cluster Edition for MySQL or PostgreSQL.
 	//
@@ -263,15 +265,15 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	//     	- **Finance**: RDS Enterprise Edition.
 	//
-	//     > This parameter is required when you create a SQL Server RDS Enterprise Edition<props="china">, Basic Edition Standard Edition, or Basic Edition Enterprise Edition instance. For example, when you create a Basic Edition 2022 RDS Enterprise Edition (2022_ent) instance, you must set this parameter to Basic.
+	//     > This parameter is required when you create a SQL Server Cluster Edition<props="china">, Basic Edition Standard Edition, or Basic Edition Enterprise Edition instance. For example, when you create a Basic Edition 2022 Cluster Edition (2022_ent) instance, you must set this parameter to Basic.
 	//
 	// 	- Serverless instances
 	//
 	//     	- **serverless_basic**: Serverless Basic Edition. This value is applicable only to MySQL and PostgreSQL.
 	//
-	//     	- **serverless_standard**: Serverless high-availability series. This value is applicable only to MySQL and PostgreSQL.
+	//     	- **serverless_standard**: Serverless high availability series. This value is applicable only to MySQL and PostgreSQL.
 	//
-	//     	- **serverless_ha**: Serverless high-availability series for SQL Server.
+	//     	- **serverless_ha**: SQL Server Serverless high availability series.
 	//
 	//     > This parameter is required when PayType is set to Serverless.
 	//
@@ -279,17 +281,17 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// HighAvailability
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that the value is unique across different requests. The value can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for premium cloud disks. Valid values:
+	// Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for premium performance cloud disks. Valid values:
 	//
 	// - **true**: enables the feature.
 	//
-	// - **false**: disables the feature.
+	// - **false**: shutdown.
 	//
 	// example:
 	//
@@ -301,9 +303,9 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 	- **Safe**: database proxy mode.
 	//
-	// The default value is allocated by the RDS system.
+	// By default, the system allocates an access mode.
 	//
-	// > SQL Server 2012, 2016, and 2017 instances support only the standard access mode.
+	// > SQL Server 2012, 2016, and 2017 instances only support the standard access mode.
 	//
 	// example:
 	//
@@ -311,7 +313,7 @@ type CreateDBInstanceShrinkRequest struct {
 	ConnectionMode *string `json:"ConnectionMode,omitempty" xml:"ConnectionMode,omitempty"`
 	// The internal endpoint of the database.
 	//
-	// Endpoint format: `xxx.mysql.rds.aliyuncs.com`, where `xxx` is the prefix of the instance ID, such as rm-uf6wjk5***.
+	// Endpoint format: xxx.mysql.rds.aliyuncs.com, where xxx is the prefix of the instance ID, such as rm-uf6wjk5***.
 	//
 	// example:
 	//
@@ -319,28 +321,33 @@ type CreateDBInstanceShrinkRequest struct {
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
 	// The strategy for creating multiple instances at a time. This parameter takes effect only when **Amount*	- is greater than 1. Valid values:
 	//
-	// 	- **Atomicity**: atomicity. All instances in the same batch are created successfully, or if one instance fails to be created, all instances fail to be created. This is the default value.
+	// 	- **Atomicity**: atomic strategy. All instances in the same batch are created successfully, or if one instance fails to be created, all instances fail to be created. This is the default value.
 	//
-	// 	- **Partial**: non-atomicity. The creation of an instance is not affected by other instances in the same batch.
+	// 	- **Partial**: non-atomic strategy. The creation of an instance is not affected by other instances in the same batch.
 	//
 	// example:
 	//
 	// Atomicity
-	CreateStrategy  *string `json:"CreateStrategy,omitempty" xml:"CreateStrategy,omitempty"`
-	CustomExtraInfo *string `json:"CustomExtraInfo,omitempty" xml:"CustomExtraInfo,omitempty"`
-	// The instance type. You can specify a standard or YiTian instance type. For details, see [Primary ApsaraDB RDS instance types](https://help.aliyun.com/document_detail/26312.html).
+	CreateStrategy *string `json:"CreateStrategy,omitempty" xml:"CreateStrategy,omitempty"`
+	// The custom extension parameter used to pass additional information internally.
 	//
-	// To create a Serverless instance, specify one of the following values:
+	// example:
+	//
+	// Internal reserved field. You do not need to specify it
+	CustomExtraInfo *string `json:"CustomExtraInfo,omitempty" xml:"CustomExtraInfo,omitempty"`
+	// The instance type. You can specify a standard or YiTian instance type. For more details, see [Primary instance types](https://help.aliyun.com/document_detail/26312.html).
+	//
+	// To create a Serverless instance, set this parameter to one of the following values:
 	//
 	// - MySQL Basic Edition: **mysql.n2.serverless.1c**
 	//
-	// - MySQL high-availability series: **mysql.n2.serverless.2c**
+	// - MySQL high availability series: **mysql.n2.serverless.2c**
 	//
 	// - SQL Server: **mssql.mem2.serverless.s2**
 	//
 	// - PostgreSQL Basic Edition: **pg.n2.serverless.1c**
 	//
-	// - PostgreSQL high-availability series: **pg.n2.serverless.2c**
+	// - PostgreSQL high availability series: **pg.n2.serverless.2c**
 	//
 	// This parameter is required.
 	//
@@ -348,9 +355,9 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// mysql.n2.medium.2c
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// The description of the instance. The description must be 2 to 255 characters in length. It must start with a letter and can contain letters, digits, Chinese characters, and hyphens (-).
+	// The instance name. The name must be 2 to 255 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, and hyphens (-).
 	//
-	// > The description cannot start with http:// or https://.
+	// >It cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -364,7 +371,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// Intranet
 	DBInstanceNetType *string `json:"DBInstanceNetType,omitempty" xml:"DBInstanceNetType,omitempty"`
-	// Instance storage capacity of the instance. Unit: GB. Instance storage capacity increases in increments of 5 GB. For more information about the valid values, see [Primary ApsaraDB RDS instance types](https://help.aliyun.com/document_detail/26312.html).
+	// Instance storage capacity of the instance. Unit: GB. Instance storage capacity increases in increments of 5 GB. For more information about the valid values, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
 	//
 	// This parameter is required.
 	//
@@ -374,9 +381,9 @@ type CreateDBInstanceShrinkRequest struct {
 	DBInstanceStorage *int32 `json:"DBInstanceStorage,omitempty" xml:"DBInstanceStorage,omitempty"`
 	// The instance storage type. Valid values:
 	//
-	// 	- **local_ssd**: premium local SSD (recommended).
+	// 	- **local_ssd**: high-performance local SSD (recommended).
 	//
-	// 	- **general_essd**: premium cloud disk (recommended).
+	// 	- **general_essd**: premium performance cloud disk (recommended).
 	//
 	// 	- **cloud_essd**: PL1 ESSD.
 	//
@@ -384,15 +391,15 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 	- **cloud_essd3**: PL3 ESSD.
 	//
-	// 	- **cloud_ssd**: standard SSD (not recommended, and no longer available in some regions).
+	// 	- **cloud_ssd**: standard SSD (not recommended, and unavailable in some regions).
 	//
 	// The default value of this parameter is automatically determined based on the instance type specified by **DBInstanceClass**:
 	//
-	// 	- If the instance type code indicates a premium local SSD, the default value is **local_ssd**.
+	// 	- If the instance type is a high-performance local SSD type, the default value is **local_ssd**.
 	//
-	// 	- If the instance type code indicates a cloud disk, the default value is **cloud_essd**.
+	// 	- If the instance type is a cloud disk type, the default value is **cloud_essd**.
 	//
-	// > Serverless instances support only PL1 ESSDs and premium cloud disks.
+	// > Serverless instances only support PL1 ESSDs and premium performance cloud disks.
 	//
 	// example:
 	//
@@ -410,7 +417,7 @@ type CreateDBInstanceShrinkRequest struct {
 	DBIsIgnoreCase *string `json:"DBIsIgnoreCase,omitempty" xml:"DBIsIgnoreCase,omitempty"`
 	// The ID of the parameter template. You can call the DescribeParameterGroups operation to query the parameter template ID.
 	//
-	// > This parameter is supported only by MySQL and PostgreSQL. If you do not specify this parameter, the default parameter template is used. You can also create a custom parameter template and specify it here.
+	// > This parameter is supported only for MySQL and PostgreSQL. If you do not specify this parameter, the default parameter template is used. You can also create a custom parameter template and use it here.
 	//
 	// example:
 	//
@@ -420,17 +427,17 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// - If **Engine*	- is set to **MySQL**:
 	//
-	//     - This parameter configures the UTC time zone. Valid values: **-12:59*	- to **+13:00**.
+	//     - This parameter specifies the UTC time zone. Valid values: **-12:59*	- to **+13:00**.
 	//
-	//     - For an instance with premium local SSDs, you can specify a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
+	//     - For an instance with Premium Local SSDs, you can use a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
 	//
 	// - If **Engine*	- is set to **PostgreSQL**:
 	//
-	//     - This parameter configures a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
+	//     - This parameter specifies a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
 	//
-	//     - This parameter can be configured only for ApsaraDB RDS for PostgreSQL instances with cloud disks.
+	//     - This parameter can be configured only when the instance uses cloud disks.
 	//
-	// > - You can set the time zone when you purchase a primary instance. Read-only instances do not support time zone settings and inherit the time zone of the primary instance.
+	// > - You can set the time zone when you purchase a primary instance. Read-only instances do not support parameter settings and inherit the time zone of the primary instance.
 	//
 	// > - If you do not specify this parameter, the system selects the default time zone based on the region where the instance is created.
 	//
@@ -438,19 +445,19 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// +08:00
 	DBTimeZone *string `json:"DBTimeZone,omitempty" xml:"DBTimeZone,omitempty"`
-	// The ID of the dedicated cluster host group.
+	// The ID of the dedicated host group.
 	//
-	// This parameter is required when you create an instance in a dedicated cluster.
+	// Specify this parameter when you create an ApsaraDB RDS instance in a dedicated cluster.
 	//
-	// - You can call the DescribeDedicatedHostGroups operation to query the host group information.
+	// - You can call the DescribeDedicatedHostGroups operation to query dedicated host groups.
 	//
-	// - If you have not created a host group, you can call the CreateDedicatedHostGroup operation to create one.
+	// - If you have not created a dedicated host group, you can call the CreateDedicatedHostGroup operation to create one.
 	//
 	// example:
 	//
 	// dhg-4n****
 	DedicatedHostGroupId *string `json:"DedicatedHostGroupId,omitempty" xml:"DedicatedHostGroupId,omitempty"`
-	// Specifies whether to enable the release protection feature for the ApsaraDB RDS instance. This feature is supported only for pay-as-you-go instances. Valid values:
+	// Specifies whether to enable the release protection feature for the instance. This feature is supported only for pay-as-you-go instances. Valid values:
 	//
 	// 	- **true**: enables the feature.
 	//
@@ -460,7 +467,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// true
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// Specifies whether to perform a precheck for the instance creation operation. Valid values:
+	// Specifies whether to perform a precheck on the instance creation operation. Valid values:
 	//
 	// 	- **true**: performs a precheck but does not create the instance. The check items include request parameters, request format, business limits, and inventory.
 	//
@@ -469,14 +476,15 @@ type CreateDBInstanceShrinkRequest struct {
 	// example:
 	//
 	// false
-	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	DryRun          *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	EnableLakehouse *bool `json:"EnableLakehouse,omitempty" xml:"EnableLakehouse,omitempty"`
 	// The ID of the key used for cloud disk encryption in the same region. If you specify this parameter, cloud disk encryption is enabled and cannot be disabled. You must also specify **RoleARN**.
 	//
 	// You can view the key ID in the Key Management Service (KMS) console or create a new key. For more information, see [Create a CMK](https://help.aliyun.com/document_detail/181610.html).
 	//
-	// > - For ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server instances, you do not need to specify this parameter. You only need to specify **RoleARN*	- to use the service key to create an instance with cloud disk encryption enabled.
+	// > - For ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server, you do not need to specify this parameter. You only need to specify **RoleARN*	- to use the service key to create an instance with cloud disk encryption enabled.
 	//
-	// > - If RAM authorization requires RAM users to enable cloud disk encryption when creating instances, the instances cannot be created if cloud disk encryption is not enabled. Configure the following RAM policy for the RAM user:
+	// > - You can use RAM authorization to require RAM users to enable cloud disk encryption when they create instances. If cloud disk encryption is not enabled, the instances cannot be created. The following RAM policy configuration is used:
 	//
 	// `{"Version":"1","Statement":[{"Effect":"Deny","Action":"rds:CreateDBInstance","Resource":"*","Condition":{"StringEquals":{"rds:DiskEncryptionRequired":"false"}}}]}`
 	//
@@ -506,9 +514,9 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 	- Regular instances
 	//
-	//     	- MySQL: **5.5**, **5.6**, **5.7**, and **8.0**
+	//     	- MySQL: **5.5**, **5.6**, **5.7**, **8.0**, and **8.4**
 	//
-	//     	- SQL Server: **08r2_ent_ha*	- (cloud disk edition, discontinued), **2008r2*	- (premium local SSD, discontinued), **2012*	- (Enterprise Edition standalone), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, **2022_web**, **2025_ent**, and **2025_std**
+	//     	- SQL Server: **08r2_ent_ha*	- (cloud disk edition, discontinued), **2008r2*	- (high-performance local SSD edition, discontinued), **2012*	- (Enterprise Edition Basic), **2012_ent_ha**, **2012_std_ha**, **2012_web**, **2014_ent_ha**, **2014_std_ha**, **2016_ent_ha**, **2016_std_ha**, **2016_web**, **2017_ent**, **2017_std_ha**, **2017_web**, **2019_ent**, **2019_std_ha**, **2019_web**, **2022_ent**, **2022_std_ha**, **2022_web**, **2025_ent**, and **2025_std**
 	//
 	//     	- PostgreSQL: **10.0**, **11.0**, **12.0**, **13.0**, **14.0**, **15.0**, **16.0**, **17.0**, and **18.0**
 	//
@@ -524,11 +532,11 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// > - MariaDB does not support Serverless instances.
 	//
-	// > - For SQL Server instances, `_ent` indicates Enterprise Cluster Edition, `_ent_ha` indicates Enterprise Edition, `_std_ha` indicates Standard Edition, and `_web` indicates Web Edition.
+	// > - For SQL Server instances, _ent indicates the Cluster Edition, _ent_ha indicates the Enterprise Edition, _std_ha indicates the Standard Edition, and _web indicates the Web Edition.
 	//
 	// > - SQL Server 2014 instances are not available on the international site.
 	//
-	// > - Babelfish for ApsaraDB RDS for PostgreSQL instances support only major version 15.0.
+	// > - Babelfish for ApsaraDB RDS for PostgreSQL instances only support major version 15.0.
 	//
 	// This parameter is required.
 	//
@@ -538,31 +546,31 @@ type CreateDBInstanceShrinkRequest struct {
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
 	// Specifies whether to enable [native replication for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/2856526.html). Valid values:
 	//
-	// - **ON**: enables the feature.
+	// - **true**: enables the feature.
 	//
-	// - **OFF**: disables the feature.
+	// - **false**: disables the feature.
 	//
 	// example:
 	//
-	// ON
+	// true
 	ExternalReplication *bool `json:"ExternalReplication,omitempty" xml:"ExternalReplication,omitempty"`
 	// The network type of the instance. Valid values:
 	//
-	// 	- **VPC**: VPC.
+	// 	- **VPC**: Virtual Private Cloud (VPC).
 	//
 	// 	- **Classic**: classic network.
 	//
-	// > 	- ApsaraDB RDS for MySQL cloud disk instances support only VPCs. You must set this parameter to **VPC**.
+	// > 	- ApsaraDB RDS for MySQL cloud disk instances only support VPCs. You must set this parameter to **VPC**.
 	//
-	// > 	- ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for MariaDB instances support only VPCs. You must set this parameter to **VPC**.
+	// > 	- ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for MariaDB instances only support VPCs. You must set this parameter to **VPC**.
 	//
-	// > 	- ApsaraDB RDS for SQL Server Basic Edition and Web Edition instances support both the classic network and VPCs. Other instances support only VPCs. You must set this parameter to **VPC**.
+	// > 	- ApsaraDB RDS for SQL Server Basic Edition and Web Edition instances support both the classic network and VPCs. Other instances only support VPCs. You must set this parameter to **VPC**.
 	//
 	// example:
 	//
 	// VPC
 	InstanceNetworkType *string `json:"InstanceNetworkType,omitempty" xml:"InstanceNetworkType,omitempty"`
-	// Specifies whether to enable the [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html) feature for premium cloud disks. Valid values:
+	// Specifies whether to enable the [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html) feature for premium performance cloud disks. Valid values:
 	//
 	//  - **1**: enables the feature.
 	//
@@ -588,7 +596,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// - **Prepaid**: subscription.
 	//
-	// - **Serverless**: serverless billing method. MariaDB instances are not supported. For more information, see [Overview of ApsaraDB RDS for MySQL Serverless instances](https://help.aliyun.com/document_detail/411291.html), [Overview of ApsaraDB RDS for SQL Server Serverless instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of ApsaraDB RDS for PostgreSQL Serverless instances](https://help.aliyun.com/document_detail/607742.html).
+	// - **Serverless**: Serverless billing method. MariaDB instances are not supported. For more information, see [Overview of ApsaraDB RDS for MySQL Serverless instances](https://help.aliyun.com/document_detail/411291.html), [Overview of ApsaraDB RDS for SQL Server Serverless instances](https://help.aliyun.com/document_detail/604344.html), and [Overview of ApsaraDB RDS for PostgreSQL Serverless instances](https://help.aliyun.com/document_detail/607742.html).
 	//
 	// > The system automatically generates an order and completes the payment. You do not need to manually confirm the payment.
 	//
@@ -598,11 +606,11 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// Postpaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The subscription period of the subscription instance. Valid values:
+	// The subscription period unit of the subscription instance. Valid values:
 	//
-	// 	- **Year**: yearly subscription.
+	// 	- **Year**: year.
 	//
-	// 	- **Month**: monthly subscription.
+	// 	- **Month**: month.
 	//
 	// > This parameter is required when **PayType*	- is set to **Prepaid**.
 	//
@@ -610,7 +618,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// Year
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The port used to initialize the instance during creation. Valid values:
+	// The port used to initialize the instance upon creation. Valid values:
 	//
 	// - MySQL: 1000 to 65534
 	//
@@ -620,7 +628,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The internal IP address of the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on **VPCId*	- and **VSwitchId**.
+	// Settings for the internal network IP address of the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on **VPCId*	- and **VSwitchId**.
 	//
 	// example:
 	//
@@ -632,7 +640,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// aliwood-1688-mobile-promotion
 	PromotionCode *string `json:"PromotionCode,omitempty" xml:"PromotionCode,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) operation to query the region ID.
+	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -647,9 +655,9 @@ type CreateDBInstanceShrinkRequest struct {
 	// rg-acfmy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The global resource descriptor (ARN) used for the authorization of the ApsaraDB RDS service account to access KMS. You can invoke the CheckCloudResourceAuthorized operation to query the ARN.
+	// The global resource descriptor (ARN) of the RAM role that is used for the authorization of the ApsaraDB RDS service account to access KMS. You can call the CheckCloudResourceAuthorized operation to query the resource descriptor.
 	//
-	// 	Notice: When you enable cloud disk encryption, you must specify **RoleARN**.
+	// 	Notice: You must specify **RoleARN*	- when you enable cloud disk encryption.
 	//
 	// example:
 	//
@@ -659,7 +667,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 	- IP addresses, such as 10.10.XX.XX.
 	//
-	// 	- CIDR blocks, such as 10.10.XX.XX/24. In this example, 24 indicates the length of the prefix in the CIDR block, and the prefix length ranges from 1 to 32.
+	// 	- CIDR blocks, such as 10.10.XX.XX/24. The number 24 indicates the length of the prefix in the CIDR block, and the prefix length ranges from 1 to 32.
 	//
 	// This parameter is required.
 	//
@@ -667,17 +675,17 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 10.10.XX.XX/24
 	SecurityIPList *string `json:"SecurityIPList,omitempty" xml:"SecurityIPList,omitempty"`
-	// The settings for the ApsaraDB RDS Serverless instance. This parameter is required when you create a Serverless instance.
+	// The settings for the Serverless instance. This parameter is required when you create a Serverless instance.
 	//
 	// > MariaDB does not support Serverless instances.
 	ServerlessConfigShrink *string `json:"ServerlessConfig,omitempty" xml:"ServerlessConfig,omitempty"`
-	// Specifies whether to enable automatic storage expansion. This parameter is supported only by MySQL and PostgreSQL. Valid values:
+	// Specifies whether to enable automatic storage expansion. This parameter is supported only for MySQL and PostgreSQL. Valid values:
 	//
 	// 	- **Enable**: enables automatic storage expansion.
 	//
 	// 	- **Disable**: disables automatic storage expansion. This is the default value.
 	//
-	// > You can also call the ModifyDasInstanceConfig operation to adjust this setting after the instance is created. For more information, see [Enable automatic storage expansion](https://help.aliyun.com/document_detail/173826.html).
+	// > You can also call the ModifyDasInstanceConfig operation to adjust this setting after the instance is created. For more information, see [Configure automatic storage expansion](https://help.aliyun.com/document_detail/173826.html).
 	//
 	// example:
 	//
@@ -701,7 +709,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 50
 	StorageThreshold *int32 `json:"StorageThreshold,omitempty" xml:"StorageThreshold,omitempty"`
-	// The upper limit of the total storage capacity for automatic storage expansion. The automatic expansion does not cause the total storage capacity of the instance to exceed this value. Unit: GB.
+	// The upper limit of the total storage capacity for automatic storage expansion. Automatic storage expansion does not cause the total storage capacity of the instance to exceed this value. Unit: GB.
 	//
 	// > - The value must be greater than or equal to 0.
 	//
@@ -711,17 +719,17 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 2000
 	StorageUpperBound *int32 `json:"StorageUpperBound,omitempty" xml:"StorageUpperBound,omitempty"`
-	// Deprecated. You do not need to configure this parameter.
+	// Deprecated. You do not need to specify this parameter.
 	//
 	// example:
 	//
 	// gbk
 	SystemDBCharset *string `json:"SystemDBCharset,omitempty" xml:"SystemDBCharset,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tag []*CreateDBInstanceShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The ID of the host on which the logger instance is created in the dedicated cluster.
 	//
-	// This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.
+	// This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system allocates a host by default.
 	//
 	// - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
 	//
@@ -735,7 +743,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// This parameter is required when you create an instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
 	//
-	// - You can call the DescribeDedicatedHosts operation to query the host information in the host group.
+	// - You can call the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
 	//
 	// - If you do not have a host, you can call the CreateDedicatedHost operation to add one.
 	//
@@ -745,7 +753,7 @@ type CreateDBInstanceShrinkRequest struct {
 	TargetDedicatedHostIdForMaster *string `json:"TargetDedicatedHostIdForMaster,omitempty" xml:"TargetDedicatedHostIdForMaster,omitempty"`
 	// The ID of the host on which the secondary instance is created in the dedicated cluster.
 	//
-	// This parameter is required when you create a high-availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.
+	// This parameter is required when you create a high availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system allocates a host by default.
 	//
 	// - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
 	//
@@ -755,13 +763,13 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// i-bp****
 	TargetDedicatedHostIdForSlave *string `json:"TargetDedicatedHostIdForSlave,omitempty" xml:"TargetDedicatedHostIdForSlave,omitempty"`
-	// The minor engine version of the ApsaraDB RDS instance. This parameter is required only when you create a MySQL or PostgreSQL instance.
+	// The minor engine version of the instance. This parameter is required only when you create a MySQL or PostgreSQL instance.
 	//
 	// Format:
 	//
-	// 	- MySQL: `<Instance version>_<Numeric version number>`. Examples: `rds_20200229`, `xcluster_20200229`, and `xcluster80_20200229`. Description:
+	// 	- MySQL: <Instance version>_<Numeric version number>. Examples: rds_20200229, xcluster_20200229, and xcluster80_20200229. Description:
 	//
-	//     	- rds: high-availability series or Basic Edition.
+	//     	- rds: high availability series or Basic Edition.
 	//
 	//     	- xcluster: MySQL 5.7 RDS Enterprise Edition.
 	//
@@ -769,13 +777,13 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	//     > You can invoke the DescribeDBMiniEngineVersions operation to query the numeric version number. For more information about the differences between versions, see [AliSQL release notes](https://help.aliyun.com/document_detail/96060.html).
 	//
-	// 	- PostgreSQL: `rds_postgres_<Major version>00_<Minor version number>`. Example: `rds_postgres_1400_20220830`. Description:
+	// 	- PostgreSQL: rds_postgres_<Major version>00_<Minor version number>. Example: rds_postgres_1400_20220830. Description:
 	//
-	//     	- 1400: PostgreSQL major version 14.
+	//     	- 1400: The major version of PostgreSQL is 14.
 	//
-	//     	- 20220830: AliPG minor engine version. You can invoke the DescribeDBMiniEngineVersions operation to query the minor engine version. For more information about the differences between versions, see [PostgreSQL release notes](https://help.aliyun.com/document_detail/126002.html).
+	//     	- 20220830: The minor kernel version of AliPG. You can invoke the DescribeDBMiniEngineVersions operation to query the minor kernel version. For more information about the differences between versions, see [PostgreSQL release notes](https://help.aliyun.com/document_detail/126002.html).
 	//
-	//     > If Babelfish is enabled in **BabelfishConfig**, the minor engine version format for the ApsaraDB RDS for PostgreSQL instance is `rds_postgres_<Major version>00_<AliPG minor engine version>_babelfish`.
+	//     > If Babelfish is enabled in **BabelfishConfig**, the minor engine version format for an ApsaraDB RDS for PostgreSQL instance is rds_postgres_<Major version>00_<AliPG minor engine version>_babelfish.
 	//
 	// example:
 	//
@@ -783,9 +791,9 @@ type CreateDBInstanceShrinkRequest struct {
 	TargetMinorVersion *string `json:"TargetMinorVersion,omitempty" xml:"TargetMinorVersion,omitempty"`
 	// The subscription duration. Valid values:
 	//
-	// 	- If **Period*	- is set to **Year**, the valid values of **UsedTime*	- are **1*	- to **5**.
+	// 	- If **Period*	- is set to **Year**, valid values for **UsedTime*	- are **1*	- to **5**.
 	//
-	// 	- If **Period*	- is set to **Month**, the valid values of **UsedTime*	- are **1*	- to **11**.
+	// 	- If **Period*	- is set to **Month**, valid values for **UsedTime*	- are **1*	- to **11**.
 	//
 	// > This parameter is required when **PayType*	- is set to **Prepaid**.
 	//
@@ -795,7 +803,7 @@ type CreateDBInstanceShrinkRequest struct {
 	UsedTime *string `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
 	// The ID of the user backup. You can call the ListUserBackupFiles operation to query the backup ID. If you specify this parameter, the instance is created based on the user backup.
 	//
-	// If you specify this parameter, the following limits apply:
+	// To specify this parameter, the following limits apply:
 	//
 	// - **PayType*	- must be set to **Postpaid**.
 	//
@@ -819,21 +827,21 @@ type CreateDBInstanceShrinkRequest struct {
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
 	// The vSwitch ID.
 	//
-	// - **Zone mapping**: The zone of the vSwitch specified by VSwitchId must correspond to the zone of the primary node (ZoneId) and the zone of the secondary node (ZoneIdSlave1). If you specify two vSwitch IDs, their sequence must match the sequence of ZoneId and ZoneIdSlave1.
+	// - **Zone mapping**: The zone of the vSwitch specified by VSwitchId must match the zone of the primary node (ZoneId) and the zone of the secondary node (ZoneIdSlave1). If you specify two vSwitch IDs, their sequence must match the sequence of ZoneId and ZoneIdSlave1.
 	//
 	// - **Network type limit**: **InstanceNetworkType*	- must be set to **VPC**.
 	//
-	// - **Multiple vSwitches**: If you specify **ZoneIdSlave1*	- and the value is not **Auto**, you must specify two vSwitch IDs and separate them with a comma (,).
+	// - **Multiple vSwitches**: If you specify **ZoneIdSlave1*	- and the value is not **Auto**, you must specify two vSwitch IDs and separate them with commas (,).
 	//
-	// - **Character limit**: VSwitchId cannot contain special characters such as spaces, exclamation marks (!), number signs (#), yen signs (¥), ampersands (&), or percent signs (%).
+	// - **Character limit**: VSwitchId cannot contain special characters such as spaces, exclamation marks (!), number signs (#), currency symbols (¥), ampersands (&), and percent signs (%).
 	//
 	// example:
 	//
 	// vsw-****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The whitelist templates.
+	// The whitelist template list.
 	//
-	// When you need to configure multiple IP addresses, separate multiple IP addresses or CIDR blocks with commas (,). Do not include spaces before or after the commas. Example: `192.168.0.1,172.16.213.9`.
+	// To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,). Do not add spaces before or after the commas. Example: 192.168.0.1,172.16.213.9.
 	//
 	// example:
 	//
@@ -841,13 +849,13 @@ type CreateDBInstanceShrinkRequest struct {
 	WhitelistTemplateList *string `json:"WhitelistTemplateList,omitempty" xml:"WhitelistTemplateList,omitempty"`
 	// The zone ID of the primary node.
 	//
-	// - If you specify a VPC and a vSwitch, you must specify the zone ID of the target vSwitch. Otherwise, the instance cannot be created.
+	// - If you specify a VPC and a vSwitch, you must set this parameter to the zone ID of the vSwitch. Otherwise, the instance cannot be created.
 	//
-	// - For a high-availability series instance, you must also specify **ZoneIdSlave1*	- to determine whether the instance uses a single-zone deployment or a multi-zone deployment.
+	// - For a high availability series instance, you must also specify **ZoneIdSlave1*	- to determine whether the instance uses a single-zone deployment or a multi-zone deployment.
 	//
 	// - For an RDS Enterprise Edition instance, you must also specify **ZoneIdSlave1*	- and **ZoneIdSlave2*	- to determine whether the instance uses a single-zone deployment or a multi-zone deployment.
 	//
-	// - For an ApsaraDB RDS for MySQL Cluster Edition instance, you must also specify **ZoneIdSlave1*	- for a two-node instance, and **ZoneIdSlave1*	- and **ZoneIdSlave2*	- for a three-node instance.
+	// - For a Cluster Edition instance, you must also specify **ZoneIdSlave1*	- for a two-node instance, and **ZoneIdSlave1*	- and **ZoneIdSlave2*	- for a three-node instance.
 	//
 	// example:
 	//
@@ -855,7 +863,7 @@ type CreateDBInstanceShrinkRequest struct {
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 	// The zone ID of the secondary node.
 	//
-	// - If you set this parameter to **Auto**, the instance uses a multi-zone deployment, and the system automatically selects a zone for the secondary node.
+	// - If you set this parameter to **Auto**, the instance uses a multi-zone deployment, and the system automatically selects an active zone for the secondary node.
 	//
 	// - If you set this parameter to the same value as **ZoneId**, the instance uses a single-zone deployment.
 	//
@@ -865,7 +873,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// cn-hangzhou-c
 	ZoneIdSlave1 *string `json:"ZoneIdSlave1,omitempty" xml:"ZoneIdSlave1,omitempty"`
-	// The zone ID of the second secondary node. ApsaraDB RDS for MySQL Cluster Edition instances support the creation of one or two secondary nodes when you create the instance. If you want to create a second secondary node, you can use this parameter to specify the zone of the second secondary node.
+	// The zone ID of the second secondary node. ApsaraDB RDS for MySQL Cluster Edition instances support the creation of one or two secondary nodes when you create the instance. If you need to create two secondary nodes, you can use this parameter to specify the zone of the second secondary node.
 	//
 	// example:
 	//
@@ -991,6 +999,10 @@ func (s *CreateDBInstanceShrinkRequest) GetDeletionProtection() *bool {
 
 func (s *CreateDBInstanceShrinkRequest) GetDryRun() *bool {
 	return s.DryRun
+}
+
+func (s *CreateDBInstanceShrinkRequest) GetEnableLakehouse() *bool {
+	return s.EnableLakehouse
 }
 
 func (s *CreateDBInstanceShrinkRequest) GetEncryptionKey() *string {
@@ -1273,6 +1285,11 @@ func (s *CreateDBInstanceShrinkRequest) SetDryRun(v bool) *CreateDBInstanceShrin
 	return s
 }
 
+func (s *CreateDBInstanceShrinkRequest) SetEnableLakehouse(v bool) *CreateDBInstanceShrinkRequest {
+	s.EnableLakehouse = &v
+	return s
+}
+
 func (s *CreateDBInstanceShrinkRequest) SetEncryptionKey(v string) *CreateDBInstanceShrinkRequest {
 	s.EncryptionKey = &v
 	return s
@@ -1462,11 +1479,11 @@ func (s *CreateDBInstanceShrinkRequest) Validate() error {
 }
 
 type CreateDBInstanceShrinkRequestTag struct {
-	// The tag key. You can specify this parameter to add a tag to the instance.
+	// The tag key. Specify this parameter to bind a tag to the instance.
 	//
-	// 	- If the specified tag key already exists, the tag key is directly added to the instance. You can call the ListTagResources operation to query existing tags.
+	// 	- If the specified tag key already exists, the tag key is directly bound to the instance. You can call the ListTagResources operation to query existing tags.
 	//
-	// 	- If the specified tag key does not exist, the tag key is created and then added to the instance.
+	// 	- If the specified tag key does not exist, the tag key is created and then bound to the instance.
 	//
 	// 	- Empty strings are not allowed.
 	//
@@ -1476,11 +1493,11 @@ type CreateDBInstanceShrinkRequestTag struct {
 	//
 	// testkey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value that corresponds to the tag key. You can specify this parameter to add a tag to the instance.
+	// The tag value corresponding to the tag key. Specify this parameter to bind a tag to the instance.
 	//
-	// 	- If the specified tag value exists for the corresponding tag key, the tag value is directly added to the instance. You can call the ListTagResources operation to query existing tags.
+	// 	- If the specified tag value exists for the corresponding tag key, the tag value is directly bound to the instance. You can call the ListTagResources operation to query existing tags.
 	//
-	// 	- If the specified tag value does not exist for the corresponding tag key, the tag value is created and then added to the instance.
+	// 	- If the specified tag value does not exist for the corresponding tag key, the tag value is created and then bound to the instance.
 	//
 	// 	- This parameter must be used together with **Tag.Key**.
 	//

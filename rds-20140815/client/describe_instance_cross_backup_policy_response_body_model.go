@@ -44,11 +44,11 @@ type iDescribeInstanceCrossBackupPolicyResponseBody interface {
 }
 
 type DescribeInstanceCrossBackupPolicyResponseBody struct {
-	// The status of the cross-region backup feature. Valid values:
+	// Indicates whether the cross-region backup feature is enabled. Valid values:
 	//
-	// 	- **Disable**: disabled.
+	// 	- **Disable**: Disabled.
 	//
-	// 	- **Enable**: enabled.
+	// 	- **Enable**: Enabled.
 	//
 	// example:
 	//
@@ -66,15 +66,15 @@ type DescribeInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// cn-shanghai
 	CrossBackupRegion *string `json:"CrossBackupRegion,omitempty" xml:"CrossBackupRegion,omitempty"`
-	// The storage type for cross-region backup. Default value: **1**, which indicates that each backup is retained.
+	// The retention type of cross-region backups. Default value: **1**, which indicates that all backups are retained.
 	//
 	// example:
 	//
 	// 1
 	CrossBackupType *string `json:"CrossBackupType,omitempty" xml:"CrossBackupType,omitempty"`
-	// The instance name. The name is 2 to 256 characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter or a Chinese character.
+	// The instance name. The name must be 2 to 256 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).
 	//
-	// >The name cannot start with http:// or https://.
+	// >It cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type DescribeInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The instance status. For more information, see [Instance states](https://help.aliyun.com/document_detail/26315.html).
+	// The instance status. For more information, see [Instance statuses](https://help.aliyun.com/document_detail/26315.html).
 	//
 	// example:
 	//
@@ -110,21 +110,21 @@ type DescribeInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// 	- **ManualLock**: The instance is manually locked.
 	//
-	// 	- **LockByExpiration**: The instance is automatically locked due to instance expiration.
+	// 	- **LockByExpiration**: The instance is automatically locked because it has expired.
 	//
 	// 	- **LockByRestoration**: The instance is automatically locked before a rollback.
 	//
-	// 	- **LockByDiskQuota**: The instance is automatically locked because the storage space is exhausted. The instance is inaccessible.
+	// 	- **LockByDiskQuota**: The instance is automatically locked because its storage space is exhausted. In this case, the instance is inaccessible.
 	//
 	// example:
 	//
 	// Unlock
 	LockMode *string `json:"LockMode,omitempty" xml:"LockMode,omitempty"`
-	// The status of the cross-region log backup feature. Valid values:
+	// Indicates whether cross-region log backup is enabled. Valid values:
 	//
-	// 	- **Disable**: disabled.
+	// 	- **Disable**: Disabled.
 	//
-	// 	- **Enable**: enabled.
+	// 	- **Enable**: Enabled.
 	//
 	// example:
 	//
@@ -148,13 +148,13 @@ type DescribeInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// CB7667B2-72C8-497B-9BD8-3B343CEF51AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The retention method for cross-region backup. Default value: **1**, which indicates that backups are retained based on the specified retention period.
+	// The retention method for cross-region backups. Default value: **1**, which indicates that backups are retained based on a specified retention period.
 	//
 	// example:
 	//
 	// 1
 	RetentType *int32 `json:"RetentType,omitempty" xml:"RetentType,omitempty"`
-	// The number of days for which cross-region backups are retained. Valid values: **7 to 1825**.
+	// The retention period of cross-region backups. Valid values: **7 to 1825**. Unit: days.
 	//
 	// example:
 	//

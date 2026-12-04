@@ -30,7 +30,7 @@ type DescribeWhitelistTemplateLinkedInstanceResponseBody struct {
 	//
 	// - **400**: Client fault.
 	//
-	// - **401**: Authentication failed.
+	// - **401**: Identity verification failed. Please authenticate.
 	//
 	// - **404**: The requested page is not found.
 	//
@@ -60,17 +60,17 @@ type DescribeWhitelistTemplateLinkedInstanceResponseBody struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 9F8C06AD-3F37-57A0-ABBF-ABD7824F55CE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: Failed.
 	//
 	// example:
 	//

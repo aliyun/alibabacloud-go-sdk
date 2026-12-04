@@ -62,13 +62,13 @@ func (s *DescribeRCInstanceDdosCountResponseBody) Validate() error {
 }
 
 type DescribeRCInstanceDdosCountResponseBodyDdosCount struct {
-	// The number of instances under blackhole filtering.
+	// The number of instances that are in the blackhole filtering status.
 	//
 	// example:
 	//
 	// 0
 	BlackholeCount *string `json:"BlackholeCount,omitempty" xml:"BlackholeCount,omitempty"`
-	// The number of instances that are undergoing traffic scrubbing.
+	// The number of instances for which traffic is being scrubbed.
 	//
 	// example:
 	//

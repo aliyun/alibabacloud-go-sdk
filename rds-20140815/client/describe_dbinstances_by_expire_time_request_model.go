@@ -36,7 +36,7 @@ type iDescribeDBInstancesByExpireTimeRequest interface {
 }
 
 type DescribeDBInstancesByExpireTimeRequest struct {
-	// The number of remaining available days of the instance. Valid values: **0*	- to **180**.
+	// The number of remaining available days for the instance. Valid values: **0*	- to **180**.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type DescribeDBInstancesByExpireTimeRequest struct {
 	ExpirePeriod *int32 `json:"ExpirePeriod,omitempty" xml:"ExpirePeriod,omitempty"`
 	// The expiration status of the instance. Valid values:
 	//
-	// - **True**: The instance has expired.
+	// - **True**: Expired.
 	//
-	// - **False**: The instance has not expired.
+	// - **False**: Not expired.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeDBInstancesByExpireTimeRequest struct {
 	Expired      *bool   `json:"Expired,omitempty" xml:"Expired,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: an integer greater than **0*	- and less than or equal to the maximum value of the Integer data type.
+	// The page number. Valid values: any integer greater than **0*	- and up to the maximum value of the Integer type.
 	//
 	// Default value: **1**.
 	//
@@ -76,7 +76,7 @@ type DescribeDBInstancesByExpireTimeRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type DescribeDBInstancesByExpireTimeRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The tags added to the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: `{"key1":"value1","key2":"value2"...}`.
+	// The tags of the instances to be queried, including TagKey and TagValue. You can specify up to 5 tags in a single request. Format: `{"key1":"value1","key2":"value2"...}`.
 	//
 	// example:
 	//

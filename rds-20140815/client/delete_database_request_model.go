@@ -18,7 +18,7 @@ type iDeleteDatabaseRequest interface {
 }
 
 type DeleteDatabaseRequest struct {
-	// The instance ID. You can call [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) to query the instance ID.
+	// Instance ID of the instance. You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/610396.html) operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DeleteDatabaseRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// You cannot delete multiple databases at a time.
 	//

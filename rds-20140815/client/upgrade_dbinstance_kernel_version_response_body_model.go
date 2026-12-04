@@ -26,7 +26,7 @@ type UpgradeDBInstanceKernelVersionResponseBody struct {
 	//
 	// rm-bp****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type UpgradeDBInstanceKernelVersionResponseBody struct {
 	//
 	// xcluster80_20210305
 	TargetMinorVersion *string `json:"TargetMinorVersion,omitempty" xml:"TargetMinorVersion,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//

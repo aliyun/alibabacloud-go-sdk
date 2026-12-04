@@ -24,7 +24,7 @@ type iDescribeMigrateTaskByIdRequest interface {
 }
 
 type DescribeMigrateTaskByIdRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type DescribeMigrateTaskByIdRequest struct {
 	//
 	// rm-bp11e1tzg****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the OSS backup migration task. You can call the DescribeMigrateTasks operation to query the ID.
+	// The ID of the backup-to-cloud task. You can call the DescribeMigrateTasks operation to query the ID.
 	//
 	// This parameter is required.
 	//

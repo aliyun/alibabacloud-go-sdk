@@ -36,27 +36,27 @@ type iDescribeDedicatedHostsRequest interface {
 type DescribeDedicatedHostsRequest struct {
 	// Specifies whether the host allows instance allocation. Valid values:
 	//
-	// 	- **0**: Not allowed.
+	// 	- **0**: Instance allocation is not allowed.
 	//
-	// 	- **1**: Allowed.
+	// 	- **1**: Instance allocation is allowed.
 	//
 	// example:
 	//
 	// 1
 	AllocationStatus *string `json:"AllocationStatus,omitempty" xml:"AllocationStatus,omitempty"`
-	// The dedicated cluster ID. You can call the DescribeDedicatedHostGroups operation to obtain the dedicated cluster ID.
+	// The dedicated cluster ID. You can call the DescribeDedicatedHostGroups operation to query the ID.
 	//
 	// example:
 	//
 	// dhg-7a9xxxxxxxx
 	DedicatedHostGroupId *string `json:"DedicatedHostGroupId,omitempty" xml:"DedicatedHostGroupId,omitempty"`
-	// The host ID of the dedicated cluster.
+	// The dedicated host ID.
 	//
 	// example:
 	//
 	// ch-t4nn100ddxxxxxxxx
 	DedicatedHostId *string `json:"DedicatedHostId,omitempty" xml:"DedicatedHostId,omitempty"`
-	// The host status. Valid values:
+	// The status of the host. Valid values:
 	//
 	//  	- **0**: Creating.
 	//
@@ -64,7 +64,7 @@ type DescribeDedicatedHostsRequest struct {
 	//
 	//  	- **2**: Down.
 	//
-	//  	- **3**: Down and offline (host replacement in progress).
+	//  	- **3**: Down and being replaced.
 	//
 	//  	- **4**: Offline.
 	//
@@ -78,7 +78,7 @@ type DescribeDedicatedHostsRequest struct {
 	HostStatus *string `json:"HostStatus,omitempty" xml:"HostStatus,omitempty"`
 	// The storage type of the host. Valid values:
 	//
-	// 	- **dhg_cloud_ssd**: ESSD cloud disk.
+	// 	- **dhg_cloud_ssd**: standard SSD.
 	//
 	// 	- **dhg_local_ssd**: local SSD.
 	//
@@ -93,7 +93,7 @@ type DescribeDedicatedHostsRequest struct {
 	// 102565235
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query region IDs.
 	//
 	// example:
 	//

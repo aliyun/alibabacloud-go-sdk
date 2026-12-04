@@ -14,7 +14,7 @@ type iRemoveTagsFromResourceResponseBody interface {
 }
 
 type RemoveTagsFromResourceResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

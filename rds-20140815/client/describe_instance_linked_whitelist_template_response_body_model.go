@@ -70,7 +70,7 @@ type DescribeInstanceLinkedWhitelistTemplateResponseBody struct {
 	//
 	// - **true**: The request is successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type DescribeInstanceLinkedWhitelistTemplateResponseBodyData struct {
 	//
 	// rm-bp191w771k******
 	InsName *string `json:"InsName,omitempty" xml:"InsName,omitempty"`
-	// The paginated whitelist template information.
+	// The information about the whitelist templates returned in pages.
 	Templates []*DescribeInstanceLinkedWhitelistTemplateResponseBodyDataTemplates `json:"Templates,omitempty" xml:"Templates,omitempty" type:"Repeated"`
 }
 

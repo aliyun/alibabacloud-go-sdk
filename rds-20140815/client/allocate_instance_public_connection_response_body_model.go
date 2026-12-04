@@ -30,7 +30,7 @@ type AllocateInstancePublicConnectionResponseBody struct {
 	//
 	// rm-bp1****
 	DbInstanceName *string `json:"DbInstanceName,omitempty" xml:"DbInstanceName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

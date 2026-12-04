@@ -22,13 +22,13 @@ type iCreateReadOnlyDBInstanceResponseBody interface {
 }
 
 type CreateReadOnlyDBInstanceResponseBody struct {
-	// The internal database connection address of the read-only instance.
+	// The internal database endpoint of the created read-only instance.
 	//
 	// example:
 	//
 	// rr-****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The read-only instance ID.
+	// The instance ID of the created read-only instance.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type CreateReadOnlyDBInstanceResponseBody struct {
 	//
 	// 10078937****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The internal database connection port of the read-only instance.
+	// The internal database port of the created read-only instance.
 	//
 	// example:
 	//

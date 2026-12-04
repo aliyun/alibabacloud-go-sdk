@@ -32,17 +32,17 @@ type iDescribeMigrateTaskByIdResponseBody interface {
 }
 
 type DescribeMigrateTaskByIdResponseBody struct {
-	// The type of the OSS backup migration task. Valid values:
+	// The type of the backup-to-cloud task. Valid values:
 	//
-	// - **FULL**: restores data by using a full log file.
+	// - **FULL**: restores data by using a full backup file.
 	//
-	// - **UPDF**: restores incremental data by using differential or log log files.
+	// - **UPDF**: restores incremental data by using an incremental backup file or a log file.
 	//
 	// example:
 	//
 	// FULL
 	BackupMode *string `json:"BackupMode,omitempty" xml:"BackupMode,omitempty"`
-	// The time when the OSS backup migration task was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The time when the backup-to-cloud task was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type DescribeMigrateTaskByIdResponseBody struct {
 	//
 	// mytestdb
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The description of the OSS backup migration task.
+	// The description of the backup-to-cloud task.
 	//
 	// example:
 	//
 	// Success to DBCC checkdb asynchronously
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the OSS backup migration task ended. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The time when the backup-to-cloud task ended. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -74,15 +74,15 @@ type DescribeMigrateTaskByIdResponseBody struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// Specifies whether the import overwrites the existing database. Valid values:
 	//
-	// - **False**: no
+	// - **False**: no.
 	//
-	// - **True**: yes
+	// - **True**: yes.
 	//
 	// example:
 	//
 	// False
 	IsDBReplaced *string `json:"IsDBReplaced,omitempty" xml:"IsDBReplaced,omitempty"`
-	// The ID of the OSS backup migration task.
+	// The ID of the OSS backup-to-cloud task.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type DescribeMigrateTaskByIdResponseBody struct {
 	//
 	// 6ED3635A-01F9-47BD-B9C8-CB3FD70A336E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the OSS backup migration task. Valid values:
+	// The status of the backup-to-cloud task. Valid values:
 	//
 	// - **NoStart**: The task is not started.
 	//

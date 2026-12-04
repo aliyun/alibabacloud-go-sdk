@@ -38,7 +38,7 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// rm-uf6wjk5****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The instance ID. If the **Amount*	- parameter is set to a value greater than **1**, the number of instance IDs returned corresponds to the value, separated by commas.
+	// The ID of the instance. If you set the **Amount*	- parameter to a value greater than **1**, the IDs of the corresponding number of instances are returned and separated by commas.
 	//
 	// For example, if the **Amount*	- parameter is set to **3**, three instance IDs are returned. Example:
 	//
@@ -48,9 +48,9 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Indicates whether the current request requires a precheck before creating the instance.
+	// Indicates that the current request requires a precheck before the instance is created.
 	//
-	// 	- The return value is fixed to **true**.
+	// 	- The value is fixed to **true**.
 	//
 	// 	- If no precheck is performed, this parameter is not returned.
 	//
@@ -58,7 +58,7 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// true
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// Indicates whether the precheck for creating the instance is successful. Valid values:
+	// Indicates whether the precheck for creating the instance passed. Valid values:
 	//
 	// 	- **true**: Passed.
 	//
@@ -80,7 +80,7 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// Batch Create DBInstance Task Is In Process.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The order ID.
+	// The ID of the order.
 	//
 	// example:
 	//
@@ -92,29 +92,29 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 1E43AAE0-BEE8-43DA-860D-EAF2AA0724DC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the instance is successfully tagged. Valid values:
+	// Indicates whether tags were successfully bound to the instance. Valid values:
 	//
-	// 	- **true**: Succeeded.
+	// 	- **true**: Successful.
 	//
 	// 	- **false**: Failed.
 	//
-	// > If no tag is bound to the instance, this parameter is not returned.
+	// > If no tags are bound to the instance, this parameter is not returned.
 	//
 	// example:
 	//
 	// true
 	TagResult *bool `json:"TagResult,omitempty" xml:"TagResult,omitempty"`
-	// The task ID of the batch creation task.
+	// The ID of the batch creation task.
 	//
 	// 	- This parameter is returned only when the **Amount*	- parameter is greater than 1.
 	//
-	// 	- Currently, you cannot view the task by using the value of **TaskId**.
+	// 	- You cannot currently view the task by using the **TaskId*	- value.
 	//
 	// example:
 	//

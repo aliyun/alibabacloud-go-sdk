@@ -14,7 +14,7 @@ type iModifyParameterTimedScheduleTaskResponseBody interface {
 }
 
 type ModifyParameterTimedScheduleTaskResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iModifyDBInstanceConnectionStringResponseBody interface {
 }
 
 type ModifyDBInstanceConnectionStringResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

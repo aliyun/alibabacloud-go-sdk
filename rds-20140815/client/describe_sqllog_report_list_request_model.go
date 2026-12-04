@@ -30,7 +30,7 @@ type iDescribeSQLLogReportListRequest interface {
 }
 
 type DescribeSQLLogReportListRequest struct {
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DescribeSQLLogReportListRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
 	// > The end time must be later than the start time.
 	//
@@ -50,9 +50,9 @@ type DescribeSQLLogReportListRequest struct {
 	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. The value must be greater than **0*	- and cannot exceed the maximum value of the Integer data type.
+	// The page number. The value must be greater than **0*	- and cannot exceed the maximum value of the Integer type.
 	//
-	// Default value: **1**
+	// Default value: **1**.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type DescribeSQLLogReportListRequest struct {
 	//
 	// - **100**
 	//
-	// Default value: **30**
+	// Default value: **30**.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DescribeSQLLogReportListRequest struct {
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//

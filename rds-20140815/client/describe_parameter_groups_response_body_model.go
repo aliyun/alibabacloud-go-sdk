@@ -19,7 +19,7 @@ type iDescribeParameterGroupsResponseBody interface {
 
 type DescribeParameterGroupsResponseBody struct {
 	ParameterGroups *DescribeParameterGroupsResponseBodyParameterGroups `json:"ParameterGroups,omitempty" xml:"ParameterGroups,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -27,11 +27,11 @@ type DescribeParameterGroupsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// **[Deprecated]*	- Indicates whether the specified region has parameter templates. Valid values:
 	//
-	// 	- true: No parameter templates exist.
+	// 	- true: The region does not have parameter templates.
 	//
-	// 	- false: Parameter templates exist.
+	// 	- false: The region has parameter templates.
 	//
-	// 	Warning: This parameter is deprecated and is not recommended.
+	// 	Warning: This parameter is deprecated. We recommend that you do not use it.
 	//
 	// example:
 	//

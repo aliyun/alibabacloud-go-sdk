@@ -90,12 +90,12 @@ type CreateRCNodePoolShrinkRequest struct {
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// - **true**: Automatic payment is enabled. Make sure that your account balance is sufficient.
+	// - **true**: Automatic payment is enabled. You must ensure that your account balance is sufficient.
 	//
 	// - **false**: Only an order is generated and no payment is made.
 	//
 	//
-	// > Default value: **true**. If the balance of your payment method is insufficient, you can set the AutoPay parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
+	// > Default value: true. If your payment method has insufficient balance, you can set the AutoPay parameter to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.
 	//
 	// >
 	//
@@ -105,13 +105,13 @@ type CreateRCNodePoolShrinkRequest struct {
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// Specifies whether to enable auto-renewal for the instance. This parameter is valid only when you create a subscription instance. Valid values:
 	//
-	// 	- **true**: yes.
+	// 	- **true**: Yes.
 	//
-	// 	- **false**: no.
+	// 	- **false**: No.
 	//
-	// > 	- If the subscription duration is one month, the auto-renewal cycle is 1 month.
+	// > 	- If you purchase the instance on a monthly basis, the epoch of the Unified Auto Renewal Cycle is one month.
 	//
-	// > 	- If the subscription duration is one year, the auto-renewal cycle is 1 year.
+	// > 	- If you purchase the instance on a yearly basis, the epoch of the Unified Auto Renewal Cycle is one year.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type CreateRCNodePoolShrinkRequest struct {
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The RDS Custom container cluster ID.
+	// The ID of the RDS Custom container cluster.
 	//
 	// This parameter is required.
 	//
@@ -131,17 +131,17 @@ type CreateRCNodePoolShrinkRequest struct {
 	//
 	// c463aaa89e2b84cacacfbf23c4867****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Specifies whether the instance is allowed to join an ACK cluster. When this parameter is set to **1**, the created instance can be added to an ACK cluster for efficient management of containerized applications.
+	// Specifies whether to allow the instance to join an ACK cluster. If the parameter settings are set to **1**, the created instance can be added to an ACK cluster for efficient management of containerized applications. Valid values:
 	//
-	// - **1**: yes.
+	// - **1**: Yes.
 	//
-	// - **0*	- (default): no.
+	// - **0**: No. This is the default value.
 	//
 	// example:
 	//
 	// 1
 	CreateMode *string `json:"CreateMode,omitempty" xml:"CreateMode,omitempty"`
-	// The data cloud disks.
+	// The list of data cloud disks.
 	DataDiskShrink *string `json:"DataDisk,omitempty" xml:"DataDisk,omitempty"`
 	// The deployment set ID.
 	//
@@ -157,9 +157,9 @@ type CreateRCNodePoolShrinkRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Specifies whether to perform a dry run before creating the instance. Valid values:
 	//
-	// 	- **true**: A dry run is performed and no instance is created. The system checks the request parameters, request format, service limits, and available resources.
+	// 	- **true**: Performs a dry run without creating the instance. The system checks items such as request parameters, request format, business limits, and resource inventory.
 	//
-	// 	- **false*	- (default): A normal request is sent and the instance is created if the request passes the dry run.
+	// 	- **false**: Does not perform a dry run and sends a normal request. If the request passes the check, the instance is directly created. This is the default value.
 	//
 	// example:
 	//
@@ -179,9 +179,9 @@ type CreateRCNodePoolShrinkRequest struct {
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
 	// The billing method. Valid values:
 	//
-	// 	- **Prepaid**: subscription.
+	// 	- **Prepaid**: Subscription.
 	//
-	// 	- **Postpaid**: pay-as-you-go.
+	// 	- **Postpaid**: Pay-as-you-go.
 	//
 	// example:
 	//
@@ -201,25 +201,25 @@ type CreateRCNodePoolShrinkRequest struct {
 	//
 	// mysql.i8.large.2cm
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Reserved parameter. Not supported.
+	// The reserved parameter. This parameter is not supported.
 	//
 	// example:
 	//
 	// None
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
-	// Reserved parameter. Not supported.
+	// The reserved parameter. This parameter is not supported.
 	//
 	// example:
 	//
 	// None
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	// Reserved parameter. Not supported.
+	// The reserved parameter. This parameter is not supported.
 	//
 	// example:
 	//
 	// None
 	IoOptimized *string `json:"IoOptimized,omitempty" xml:"IoOptimized,omitempty"`
-	// The key pair name. Only one key pair name is supported.
+	// The key pair name. Only one name is supported.
 	//
 	// example:
 	//
@@ -243,11 +243,11 @@ type CreateRCNodePoolShrinkRequest struct {
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The time unit of the subscription billing method. Valid values:
+	// The time unit of the billing for the subscription Billable methods. Valid values:
 	//
-	// - **Year**: year.
+	// - **Year**: Year.
 	//
-	// - **Month*	- (default): month.
+	// - **Month**: Month. Default value.
 	//
 	// example:
 	//
@@ -267,19 +267,19 @@ type CreateRCNodePoolShrinkRequest struct {
 	//
 	// rg-acfmy****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Reserved parameter. Not supported.
+	// The reserved parameter. This parameter is not supported.
 	//
 	// example:
 	//
 	// None
 	SecurityEnhancementStrategy *string `json:"SecurityEnhancementStrategy,omitempty" xml:"SecurityEnhancementStrategy,omitempty"`
-	// The security group ID. You can specify an existing security group ID. If the specified security group does not exist, a security group is automatically created.
+	// The security group ID. You can specify an existing security group ID. If the specified security group does not exist, the system performs automatic creation of a security group.
 	//
 	// example:
 	//
 	// sg-m5e9abdu1rtxa12b****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// Reserved parameter. Not supported.
+	// The reserved parameter. This parameter is not supported.
 	//
 	// example:
 	//
@@ -293,9 +293,9 @@ type CreateRCNodePoolShrinkRequest struct {
 	SupportCase *string `json:"SupportCase,omitempty" xml:"SupportCase,omitempty"`
 	// The system cloud disk.
 	SystemDiskShrink *string `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tag []*CreateRCNodePoolShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// Reserved parameter. Not supported.
+	// The reserved parameter. This parameter is not supported.
 	//
 	// example:
 	//
@@ -303,7 +303,7 @@ type CreateRCNodePoolShrinkRequest struct {
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
 	// The vSwitch ID.
 	//
-	// > The vSwitch must be in the same zone as the RDS instance.
+	// > The vSwitch must reside in the same zone as the RDS instance.
 	//
 	// This parameter is required.
 	//
@@ -649,13 +649,13 @@ func (s *CreateRCNodePoolShrinkRequest) Validate() error {
 }
 
 type CreateRCNodePoolShrinkRequestTag struct {
-	// The tag key. You can create up to N tag keys at a time. Valid values of N: **1*	- to **20**. The tag key cannot be an empty string.
+	// The tag key. You can create up to N tag keys at a time. Valid values of N: **1*	- to **20**. Empty strings are not allowed.
 	//
 	// example:
 	//
 	// testkey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value that corresponds to the tag key. You can create up to N tag values at a time. Valid values of N: **1*	- to **20**. The tag value can be an empty string.
+	// The tag value that corresponds to the tag key. You can create up to N tag values at a time. Valid values of N: **1*	- to **20**. Empty strings are allowed.
 	//
 	// example:
 	//

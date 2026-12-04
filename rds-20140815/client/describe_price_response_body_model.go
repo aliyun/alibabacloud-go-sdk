@@ -34,7 +34,7 @@ type DescribePriceResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"autoPay\\":false}"
+	// {\"autoPay\":false}"
 	OrderParams *string `json:"OrderParams,omitempty" xml:"OrderParams,omitempty"`
 	// The pricing information.
 	PriceInfo *DescribePriceResponseBodyPriceInfo `json:"PriceInfo,omitempty" xml:"PriceInfo,omitempty" type:"Struct"`
@@ -53,13 +53,13 @@ type DescribePriceResponseBody struct {
 	//
 	// true
 	ShowDiscount *bool `json:"ShowDiscount,omitempty" xml:"ShowDiscount,omitempty"`
-	// The estimated hourly fee calculated based on the maximum number of RCUs selected.
+	// The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
 	//
 	// example:
 	//
 	// 2**
 	TradeMaxRCUAmount *float32 `json:"TradeMaxRCUAmount,omitempty" xml:"TradeMaxRCUAmount,omitempty"`
-	// The estimated hourly fee calculated based on the minimum number of RCUs selected.
+	// The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
 	//
 	// example:
 	//
@@ -195,19 +195,19 @@ type DescribePriceResponseBodyPriceInfo struct {
 	// 10508
 	OriginalPrice *float32                                   `json:"OriginalPrice,omitempty" xml:"OriginalPrice,omitempty"`
 	RuleIds       *DescribePriceResponseBodyPriceInfoRuleIds `json:"RuleIds,omitempty" xml:"RuleIds,omitempty" type:"Struct"`
-	// The estimated hourly fee calculated based on the maximum number of RCUs selected.
+	// The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
 	//
 	// example:
 	//
 	// 1**
 	TradeMaxRCUAmount *float32 `json:"TradeMaxRCUAmount,omitempty" xml:"TradeMaxRCUAmount,omitempty"`
-	// The estimated hourly fee calculated based on the minimum number of RCUs selected.
+	// The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
 	//
 	// example:
 	//
 	// 2**
 	TradeMinRCUAmount *float32 `json:"TradeMinRCUAmount,omitempty" xml:"TradeMinRCUAmount,omitempty"`
-	// The final price, which is the original price minus the discount.
+	// The final price, which is the original price minus the discount amount.
 	//
 	// example:
 	//

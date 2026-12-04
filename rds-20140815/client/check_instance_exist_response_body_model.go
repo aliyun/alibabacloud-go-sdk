@@ -16,11 +16,11 @@ type iCheckInstanceExistResponseBody interface {
 }
 
 type CheckInstanceExistResponseBody struct {
-	// Indicates whether the specified instance exists. Valid values:
+	// Indicates whether the target instance exists. Valid values:
 	//
-	// 	- **true**: Target instance exists.
+	// - **true**: The instance exists.
 	//
-	// 	- **false**: Target instance does not exist.
+	// - **false**: The instance does not exist.
 	//
 	// example:
 	//

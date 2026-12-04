@@ -22,7 +22,7 @@ type CreateBackupResponseBody struct {
 	//
 	// 507****
 	BackupJobId *string `json:"BackupJobId,omitempty" xml:"BackupJobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

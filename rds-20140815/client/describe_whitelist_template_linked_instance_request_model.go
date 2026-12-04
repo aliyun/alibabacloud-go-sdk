@@ -22,7 +22,7 @@ type iDescribeWhitelistTemplateLinkedInstanceRequest interface {
 }
 
 type DescribeWhitelistTemplateLinkedInstanceRequest struct {
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query the ID.
 	//
 	// example:
 	//

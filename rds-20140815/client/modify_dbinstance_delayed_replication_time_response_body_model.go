@@ -26,7 +26,7 @@ type ModifyDBInstanceDelayedReplicationTimeResponseBody struct {
 	//
 	// rr-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The replication delay time of the read-only instance. Unit: seconds.
+	// The replication delay time for the read-only instance. Unit: seconds.
 	//
 	// example:
 	//

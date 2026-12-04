@@ -28,13 +28,13 @@ type iUpgradeDBInstanceEngineVersionRequest interface {
 }
 
 type UpgradeDBInstanceEngineVersionRequest struct {
-	// The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -44,21 +44,15 @@ type UpgradeDBInstanceEngineVersionRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The effective period. Valid values:
 	//
-	// 	- **Immediate*	- (default): The upgrade takes effect immediately.
+	// 	- **Immediate*	- (default): Takes effect immediately.
 	//
-	// 	- **MaintainTime**: The upgrade takes effect during the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
+	// 	- **MaintainTime**: Takes effect within the maintenance window. For more information, see ModifyDBInstanceMaintainTime.
 	//
 	// example:
 	//
 	// Immediate
 	EffectiveTime *string `json:"EffectiveTime,omitempty" xml:"EffectiveTime,omitempty"`
-	// The target database engine version. Valid values:
-	//
-	// 	- **8.0**
-	//
-	// 	- **5.7**
-	//
-	// 	- **5.6**
+	// The target major engine version. Valid values: **8.4**, **8.0**, **5.7**, and **5.6**.
 	//
 	// This parameter is required.
 	//

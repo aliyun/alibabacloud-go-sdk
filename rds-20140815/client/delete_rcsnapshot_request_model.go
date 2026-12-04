@@ -20,9 +20,9 @@ type iDeleteRCSnapshotRequest interface {
 type DeleteRCSnapshotRequest struct {
 	// Specifies whether to force delete a snapshot that has been used to create a cloud disk. Valid values:
 	//
-	// - **true**: Force deletes the snapshot. After the snapshot is forcefully deleted, the cloud disk cannot be reinitialized.
+	// - **true**: force deletes the snapshot. After the snapshot is forcibly deleted, the cloud disk cannot be reinitialized.
 	//
-	// - **false*	- (default): Does not force delete the snapshot.
+	// - **false*	- (default): does not force delete the snapshot.
 	//
 	// example:
 	//

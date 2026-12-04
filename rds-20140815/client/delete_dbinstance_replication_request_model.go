@@ -26,7 +26,7 @@ type DeleteDBInstanceReplicationRequest struct {
 	//
 	// replication-channel-001
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DeleteDBInstanceReplicationRequest struct {
 	//
 	// 1234567890123456
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to obtain the region ID.
+	// The region ID. You can call the DescribeRegions operation to query the region ID.
 	//
 	// This parameter is required.
 	//

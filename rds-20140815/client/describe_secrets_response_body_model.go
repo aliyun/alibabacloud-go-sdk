@@ -20,7 +20,7 @@ type iDescribeSecretsResponseBody interface {
 }
 
 type DescribeSecretsResponseBody struct {
-	// The page number of the query result.
+	// The page number.
 	//
 	// example:
 	//

@@ -25,7 +25,7 @@ type iDeleteParameterGroupRequest interface {
 
 type DeleteParameterGroupRequest struct {
 	OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The parameter template ID. You can call the DescribeParameterGroups operation to query the parameter template ID.
+	// The ID of the parameter template. You can call the DescribeParameterGroups operation to query parameter template IDs.
 	//
 	// This parameter is required.
 	//
@@ -33,7 +33,7 @@ type DeleteParameterGroupRequest struct {
 	//
 	// rpg-gfs****
 	ParameterGroupId *string `json:"ParameterGroupId,omitempty" xml:"ParameterGroupId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the region ID.
+	// The region ID. You can call the DescribeRegions operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -41,7 +41,7 @@ type DeleteParameterGroupRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the resource group ID.
 	//
 	// example:
 	//

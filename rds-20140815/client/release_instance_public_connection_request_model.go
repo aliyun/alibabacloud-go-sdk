@@ -24,7 +24,7 @@ type iReleaseInstancePublicConnectionRequest interface {
 }
 
 type ReleaseInstancePublicConnectionRequest struct {
-	// The public endpoint. You can call DescribeDBInstanceNetInfo to query the public endpoint.
+	// The public endpoint. You can call the DescribeDBInstanceNetInfo operation to query the public endpoint.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type ReleaseInstancePublicConnectionRequest struct {
 	//
 	// rm-uf6wjk5****.mysql.rds.aliyuncs.com
 	CurrentConnectionString *string `json:"CurrentConnectionString,omitempty" xml:"CurrentConnectionString,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//

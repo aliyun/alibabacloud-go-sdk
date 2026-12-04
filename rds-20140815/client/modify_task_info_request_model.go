@@ -30,13 +30,13 @@ type iModifyTaskInfoRequest interface {
 type ModifyTaskInfoRequest struct {
 	// The parameters related to the action. You can add extensions based on your business requirements. When TaskAction is set to modifySwitchTime, set ActionParams to `{"recoverMode": "xxx", "recoverTime": "xxx"}`.
 	//
-	// recoverMode specifies the task recovery pattern. Valid values:
+	// recoverMode specifies the node recovery model pattern. Valid values:
 	//
-	// - **timePoint**: executes the task at a specified point in time.
+	// - **timePoint**: executes the node at a specified point in time.
 	//
-	// - **immediate**: executes the task immediately.
+	// - **immediate**: executes the node immediately.
 	//
-	// recoverTime specifies the recovery time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ. When recoverMode is set to timePoint, recoverTime is required.
+	// recoverTime specifies the recovery time in UTC+0. The format is yyyy-MM-ddTHH:mm:ssZ. This parameter is required when recoverMode is set to timePoint.
 	//
 	// example:
 	//
@@ -59,7 +59,7 @@ type ModifyTaskInfoRequest struct {
 	//
 	// ha_switch
 	StepName *string `json:"StepName,omitempty" xml:"StepName,omitempty"`
-	// The task action. Set the value to modifySwitchTime, which indicates modifying the switchover time or recovery time.
+	// The task action. Set the value to modifySwitchTime to modify the switchover time or recovery time.
 	//
 	// example:
 	//

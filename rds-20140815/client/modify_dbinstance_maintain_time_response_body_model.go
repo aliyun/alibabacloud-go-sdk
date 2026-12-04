@@ -14,7 +14,7 @@ type iModifyDBInstanceMaintainTimeResponseBody interface {
 }
 
 type ModifyDBInstanceMaintainTimeResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

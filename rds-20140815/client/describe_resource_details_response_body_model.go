@@ -58,7 +58,7 @@ type DescribeResourceDetailsResponseBody struct {
 	//
 	// 53002759
 	BackupSize *int64 `json:"BackupSize,omitempty" xml:"BackupSize,omitempty"`
-	// The storage capacity.
+	// The disk capacity.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type DescribeResourceDetailsResponseBody struct {
 	//
 	// cloud_essd
 	InstanceStorageType *string `json:"InstanceStorageType,omitempty" xml:"InstanceStorageType,omitempty"`
-	// The whitelist group specifications.
+	// The whitelist group specifications of the ApsaraDB RDS instance.
 	RdsEcsSecurityGroupRel []*DescribeResourceDetailsResponseBodyRdsEcsSecurityGroupRel `json:"RdsEcsSecurityGroupRel,omitempty" xml:"RdsEcsSecurityGroupRel,omitempty" type:"Repeated"`
 	// The region ID.
 	//
@@ -102,13 +102,13 @@ type DescribeResourceDetailsResponseBody struct {
 	//
 	// rg-acfmv3h25bj7yhq
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the instance. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following two formats are supported:
+	// The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the instance. Separate multiple entries with commas (,). Duplicate entries are not allowed. You can add up to 1,000 entries. The following formats are supported:
 	//
-	// 	- IP address format, such as 10.10.XX.XX.
+	// 	- IP addresses, such as 10.10.XX.XX.
 	//
-	// 	- CIDR format, such as 10.10.XX.XX/24. In this format, 24 indicates the length of the prefix in the IP address, and the value ranges from 1 to 32.
+	// 	- CIDR blocks, such as 10.10.XX.XX/24. In this example, 24 indicates the length of the prefix in the Classless Inter-Domain Routing (CIDR) block. The prefix length ranges from 1 to 32.
 	//
-	// If this parameter is not specified, the default whitelist of the original instance is used.
+	// If you do not specify this parameter, the default whitelist of the original instance is used.
 	//
 	// example:
 	//
@@ -278,7 +278,7 @@ func (s *DescribeResourceDetailsResponseBody) Validate() error {
 }
 
 type DescribeResourceDetailsResponseBodyRdsEcsSecurityGroupRel struct {
-	// The security group name.
+	// The name of the security group.
 	//
 	// example:
 	//

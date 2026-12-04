@@ -17,7 +17,7 @@ type iDescribeDatabasesResponseBody interface {
 
 type DescribeDatabasesResponseBody struct {
 	Databases *DescribeDatabasesResponseBodyDatabases `json:"Databases,omitempty" xml:"Databases,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

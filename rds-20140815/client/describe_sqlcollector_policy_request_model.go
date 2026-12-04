@@ -26,13 +26,13 @@ type iDescribeSQLCollectorPolicyRequest interface {
 }
 
 type DescribeSQLCollectorPolicyRequest struct {
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate request submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeSQLCollectorPolicyRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to query the ID.
+	// The ID of the resource group. You can call the DescribeDBInstanceAttribute operation to obtain the ID.
 	//
 	// example:
 	//

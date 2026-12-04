@@ -22,11 +22,11 @@ type iDeleteRCInstancesRequest interface {
 }
 
 type DeleteRCInstancesRequest struct {
-	// Specifies whether to perform a precheck before releasing the instances. Valid values:
+	// Specifies whether to perform a dry run on the instance release operation. Valid values:
 	//
-	// 	- **true**: Performs a precheck and does not release the instances.
+	// 	- **true**: Performs a dry run and does not release the instances.
 	//
-	// 	- **false*	- (default): Sends a normal request and directly releases the instances after the check passes.
+	// 	- **false*	- (default): Sends a normal request and releases the instances after the check passes.
 	//
 	// example:
 	//
@@ -34,13 +34,13 @@ type DeleteRCInstancesRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to forcibly release running instances. Valid values:
 	//
-	// 	- **Yes**: Forcibly releases the instances.
+	// - **true**: Forcibly releases the instances.
 	//
-	// 	- **No*	- (default): Does not forcibly release the instances.
+	// - **false*	- (default): Does not forcibly release the instances.
 	//
 	// example:
 	//
-	// Yes
+	// true
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
 	// The instance details.
 	//

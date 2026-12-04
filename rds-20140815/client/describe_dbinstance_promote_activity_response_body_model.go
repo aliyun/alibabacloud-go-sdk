@@ -32,9 +32,11 @@ type DescribeDBInstancePromoteActivityResponseBody struct {
 	//
 	// 22973492**********
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// - China site: 26842
+	// The business ID. Valid values:
 	//
-	// - International site: 26888
+	// - 26842: China site.
+	//
+	// - 26888: International site.
 	//
 	// example:
 	//
@@ -64,11 +66,11 @@ type DescribeDBInstancePromoteActivityResponseBody struct {
 	//
 	// MySQL
 	DBType *string `json:"DBType,omitempty" xml:"DBType,omitempty"`
-	// The dynamic attributes of the instance. For more information, see [Instance dynamics](https://help.aliyun.com/document_detail/2391834.html).
+	// The dynamic properties of the instance. For more information, see [Instance activities](https://help.aliyun.com/document_detail/2391834.html).
 	//
 	// example:
 	//
-	// 1 (indicating that the target instance does not participate in any promotional activities)
+	// 1 (The target instance is not enrolled in any promotional activities.)
 	IsActivity *string `json:"IsActivity,omitempty" xml:"IsActivity,omitempty"`
 	// The request ID.
 	//
