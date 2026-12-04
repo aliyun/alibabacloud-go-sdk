@@ -4641,7 +4641,9 @@ func (client *Client) DeletePrivateDnsDomainName(request *DeletePrivateDnsDomain
 //
 // Description:
 //
-// Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.
+// Deletes a specified private DNS endpoint.
+//
+// Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.
 //
 // @param request - DeletePrivateDnsEndpointRequest
 //
@@ -4693,7 +4695,9 @@ func (client *Client) DeletePrivateDnsEndpointWithOptions(request *DeletePrivate
 //
 // Description:
 //
-// Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.
+// Deletes a specified private DNS endpoint.
+//
+// Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.
 //
 // @param request - DeletePrivateDnsEndpointRequest
 //
@@ -6254,9 +6258,9 @@ func (client *Client) DescribeAclBackupList(request *DescribeAclBackupListReques
 //
 // Description:
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The QPS limit for a single user is 10 queries per second. If this limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+// The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
 //
 // @param request - DescribeAclCheckRequest
 //
@@ -6300,9 +6304,9 @@ func (client *Client) DescribeAclCheckWithOptions(request *DescribeAclCheckReque
 //
 // Description:
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The QPS limit for a single user is 10 queries per second. If this limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+// The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.
 //
 // @param request - DescribeAclCheckRequest
 //
@@ -6390,13 +6394,13 @@ func (client *Client) DescribeAclCheckQuota(request *DescribeAclCheckQuotaReques
 
 // Summary:
 //
-// Queries ACL check records in batches.
+// Queries ACL check lists in batches.
 //
 // Description:
 //
 // ## QPS limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+// The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - DescribeAclChecksRequest
 //
@@ -6436,13 +6440,13 @@ func (client *Client) DescribeAclChecksWithOptions(request *DescribeAclChecksReq
 
 // Summary:
 //
-// Queries ACL check records in batches.
+// Queries ACL check lists in batches.
 //
 // Description:
 //
 // ## QPS limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+// The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
 //
 // @param request - DescribeAclChecksRequest
 //
@@ -8266,11 +8270,11 @@ func (client *Client) DescribeDownloadTaskType(request *DescribeDownloadTaskType
 //
 // Description:
 //
-// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.
+// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
 //
 // @param request - DescribeEventLogRequest
 //
@@ -8378,11 +8382,11 @@ func (client *Client) DescribeEventLogWithOptions(request *DescribeEventLogReque
 //
 // Description:
 //
-// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.
+// Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+// The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.
 //
 // @param request - DescribeEventLogRequest
 //
@@ -8697,13 +8701,13 @@ func (client *Client) DescribeFirewallTrafficTrend(request *DescribeFirewallTraf
 
 // Summary:
 //
-// Queries the vSwitches created by the firewall.
+// Retrieves the vSwitches created by the firewall.
 //
 // Description:
 //
-// ### QPS limit
+// ### Rate limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
+// The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
 //
 // @param request - DescribeFirewallVSwitchRequest
 //
@@ -8779,13 +8783,13 @@ func (client *Client) DescribeFirewallVSwitchWithOptions(request *DescribeFirewa
 
 // Summary:
 //
-// Queries the vSwitches created by the firewall.
+// Retrieves the vSwitches created by the firewall.
 //
 // Description:
 //
-// ### QPS limit
+// ### Rate limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.
+// The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
 //
 // @param request - DescribeFirewallVSwitchRequest
 //
@@ -10227,7 +10231,13 @@ func (client *Client) DescribeInternetTimeTop(request *DescribeInternetTimeTopRe
 
 // Summary:
 //
-// Queries the top Internet traffic trend charts.
+// Queries the top trend chart for Internet traffic.
+//
+// Description:
+//
+// Queries the top trend data for Internet traffic.
+//
+// **Before you begin**: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.
 //
 // @param request - DescribeInternetTrafficTopRequest
 //
@@ -10319,7 +10329,13 @@ func (client *Client) DescribeInternetTrafficTopWithOptions(request *DescribeInt
 
 // Summary:
 //
-// Queries the top Internet traffic trend charts.
+// Queries the top trend chart for Internet traffic.
+//
+// Description:
+//
+// Queries the top trend data for Internet traffic.
+//
+// **Before you begin**: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.
 //
 // @param request - DescribeInternetTrafficTopRequest
 //
@@ -15029,15 +15045,15 @@ func (client *Client) DescribeResourceTypeAutoEnable(request *DescribeResourceTy
 
 // Summary:
 //
-// Retrieves the detailed data of intrusion prevention events.
+// Queries the detailed data of intrusion prevention events.
 //
 // Description:
 //
-// This operation queries and downloads detailed data of intrusion prevention events. Query 5 to 10 entries at a time. To prevent query timeouts, set the NoLocation parameter to true if IP geolocation information is not required.
+// This operation queries and downloads detailed data of intrusion prevention events. Query 5 to 10 entries at a time. To prevent query timeouts, set the NoLocation parameter to true if you do not need to return IP geolocation information.
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The QPS limit per user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
+// The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable frequency.
 //
 // @param request - DescribeRiskEventGroupRequest
 //
@@ -15177,15 +15193,15 @@ func (client *Client) DescribeRiskEventGroupWithOptions(request *DescribeRiskEve
 
 // Summary:
 //
-// Retrieves the detailed data of intrusion prevention events.
+// Queries the detailed data of intrusion prevention events.
 //
 // Description:
 //
-// This operation queries and downloads detailed data of intrusion prevention events. Query 5 to 10 entries at a time. To prevent query timeouts, set the NoLocation parameter to true if IP geolocation information is not required.
+// This operation queries and downloads detailed data of intrusion prevention events. Query 5 to 10 entries at a time. To prevent query timeouts, set the NoLocation parameter to true if you do not need to return IP geolocation information.
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The QPS limit per user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.
+// The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable frequency.
 //
 // @param request - DescribeRiskEventGroupRequest
 //
@@ -17091,7 +17107,7 @@ func (client *Client) DescribeTrFirewallV2RoutePolicyList(request *DescribeTrFir
 //
 // Description:
 //
-// Queries the details of a VPC firewall for an Enterprise Edition transit router. You can obtain the FirewallId by calling DescribeTrFirewallsV2List. If the firewall has not been created, you must first prepare an Enterprise Edition transit router in Cloud Enterprise Network (CEN) and then call CreateTrFirewallV2 to create the firewall and obtain the FirewallId.
+// Queries the details of a virtual private cloud (VPC) firewall for an Enterprise Edition transit router. You can obtain the FirewallId by calling DescribeTrFirewallsV2List. If the firewall is not created, you must first create an Enterprise Edition transit router in Cloud Enterprise Network (CEN) and then call CreateTrFirewallV2 to create the firewall and obtain the FirewallId.
 //
 // @param request - DescribeTrFirewallsV2DetailRequest
 //
@@ -17143,7 +17159,7 @@ func (client *Client) DescribeTrFirewallsV2DetailWithOptions(request *DescribeTr
 //
 // Description:
 //
-// Queries the details of a VPC firewall for an Enterprise Edition transit router. You can obtain the FirewallId by calling DescribeTrFirewallsV2List. If the firewall has not been created, you must first prepare an Enterprise Edition transit router in Cloud Enterprise Network (CEN) and then call CreateTrFirewallV2 to create the firewall and obtain the FirewallId.
+// Queries the details of a virtual private cloud (VPC) firewall for an Enterprise Edition transit router. You can obtain the FirewallId by calling DescribeTrFirewallsV2List. If the firewall is not created, you must first create an Enterprise Edition transit router in Cloud Enterprise Network (CEN) and then call CreateTrFirewallV2 to create the firewall and obtain the FirewallId.
 //
 // @param request - DescribeTrFirewallsV2DetailRequest
 //
@@ -21945,15 +21961,15 @@ func (client *Client) ModifyControlPolicy(request *ModifyControlPolicyRequest) (
 //
 // Summary:
 //
-// Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.
+// Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.
 //
 // Description:
 //
-// You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.
+// This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.
 //
 // ## QPS limit
 //
-// The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
 //
 // @param request - ModifyControlPolicyPositionRequest
 //
@@ -22015,15 +22031,15 @@ func (client *Client) ModifyControlPolicyPositionWithOptions(request *ModifyCont
 //
 // Summary:
 //
-// Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.
+// Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.
 //
 // Description:
 //
-// You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.
+// This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.
 //
 // ## QPS limit
 //
-// The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
 //
 // @param request - ModifyControlPolicyPositionRequest
 //

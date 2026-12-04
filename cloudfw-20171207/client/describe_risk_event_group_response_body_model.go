@@ -91,31 +91,31 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	AttackApp *string `json:"AttackApp,omitempty" xml:"AttackApp,omitempty"`
 	// The attack type of the intrusion prevention event. Valid values:
 	//
-	// - **1**: abnormal connection
+	// - **1**: Abnormal connection.
 	//
-	// - **2**: execute commands
+	// - **2**: Command execute.
 	//
-	// - **3**: brute-force attacks
+	// - **3**: Brute-force attacks.
 	//
-	// - **4**: scan
+	// - **4**: Scan.
 	//
-	// - **5**: other
+	// - **5**: Other.
 	//
-	// - **6**: information leak
+	// - **6**: Information leak.
 	//
-	// - **7**: DoS attack
+	// - **7**: DoS attack.
 	//
-	// - **8**: overflow attack
+	// - **8**: Overflow attack.
 	//
-	// - **9**: web attack
+	// - **9**: Web attack.
 	//
-	// - **10**: trojan backdoor
+	// - **10**: Trojan backdoor.
 	//
-	// - **11**: virus worm
+	// - **11**: Virus and worm.
 	//
-	// - **12**: mining behavior
+	// - **12**: Mining behavior.
 	//
-	// - **13**: reverse shell
+	// - **13**: Reverse shell.
 	//
 	// example:
 	//
@@ -129,9 +129,9 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The traffic direction of the intrusion prevention event. Valid values:
 	//
-	// - **in**: inbound
+	// - **in**: Inbound.
 	//
-	// - **out**: outbound
+	// - **out**: Outbound.
 	//
 	// example:
 	//
@@ -161,39 +161,51 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	//
 	// Web Directory Traversal Attack
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The time when the intrusion event first occurred. The value is a UNIX timestamp in seconds.
+	// The time when the intrusion event first occurred. The value is a UNIX timestamp accurate to seconds.
 	//
 	// example:
 	//
 	// 1534408189
 	FirstEventTime *int32 `json:"FirstEventTime,omitempty" xml:"FirstEventTime,omitempty"`
+	// The specific threat intelligence value matched by the event, such as an IP address, domain name, or URL. This parameter is returned only for events from the threat intelligence source and is empty for other sources.
+	//
+	// example:
+	//
+	// www.example.com
+	HitContent *string `json:"HitContent,omitempty" xml:"HitContent,omitempty"`
+	// The type of threat intelligence matched by the event. Valid values: ip, domain, and url. This parameter is returned only for events from the threat intelligence source and is empty for other sources.
+	//
+	// example:
+	//
+	// domain
+	HitType *string `json:"HitType,omitempty" xml:"HitType,omitempty"`
 	// The IP geolocation information. This struct contains the **CityId**, **CityName**, **CountryId**, and **CountryName*	- parameters.
 	//
 	// **CityId*	- indicates the ID of the city to which the IP address belongs. **CityName*	- indicates the name of the city to which the IP address belongs. **CountryId*	- indicates the ID of the country to which the IP address belongs. **CountryName*	- indicates the name of the country to which the IP address belongs.
 	IPLocationInfo *DescribeRiskEventGroupResponseBodyDataListIPLocationInfo `json:"IPLocationInfo,omitempty" xml:"IPLocationInfo,omitempty" type:"Struct"`
-	// The time when the intrusion prevention event last occurred. The value is a UNIX timestamp in seconds.
+	// The time when the intrusion prevention event last occurred. The value is a UNIX timestamp accurate to seconds.
 	//
 	// example:
 	//
 	// 1534408267
 	LastEventTime *int32 `json:"LastEventTime,omitempty" xml:"LastEventTime,omitempty"`
-	// The private IP information of the intrusion prevention event. This information is returned as an array of **RegionNo**, **ResourceInstanceId**, **ResourceInstanceName**, and **ResourcePrivateIP**.
+	// The private IP address information of the intrusion prevention event. This information is returned as an array of **RegionNo**, **ResourceInstanceId**, **ResourceInstanceName**, and **ResourcePrivateIP**.
 	//
 	// **RegionNo*	- indicates the region ID to which the IP address belongs. **ResourceInstanceId*	- indicates the instance ID to which the IP address belongs. **ResourceInstanceName*	- indicates the name of the instance to which the IP address belongs. **ResourcePrivateIP*	- indicates the IP address.
 	ResourcePrivateIPList []*DescribeRiskEventGroupResponseBodyDataListResourcePrivateIPList `json:"ResourcePrivateIPList,omitempty" xml:"ResourcePrivateIPList,omitempty" type:"Repeated"`
 	// The public IP address type of the intrusion prevention event. Valid values:
 	//
-	// - **EIP**: elastic IP address (EIP)
+	// - **EIP**: Elastic IP address.
 	//
-	// - **EcsPublicIP**: public IP addresses of Elastic Compute Service (ECS) instances
+	// - **EcsPublicIP**: Public IP addresses of Elastic Compute Service (ECS) instances.
 	//
-	// - **EcsEIP**: EIP of an ECS instance
+	// - **EcsEIP**: EIP of an ECS instance.
 	//
-	// - **NatPublicIP**: public IP address of a NAT gateway
+	// - **NatPublicIP**: Public IP address of a NAT gateway.
 	//
-	// - **NatEIP**: EIP of a NAT gateway
+	// - **NatEIP**: EIP of a NAT gateway.
 	//
-	// - **SlbPublicIp**: public IP address of an SLB instance
+	// - **SlbPublicIp**: Public IP address of an SLB instance.
 	//
 	// example:
 	//
@@ -207,9 +219,9 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
 	// The defense status. Valid values:
 	//
-	// - **1**: alert
+	// - **1**: Alert.
 	//
-	// - **2**: block
+	// - **2**: Block.
 	//
 	// example:
 	//
@@ -217,11 +229,11 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	RuleResult *int32 `json:"RuleResult,omitempty" xml:"RuleResult,omitempty"`
 	// The source of the detection rule for the intrusion prevention event. Valid values:
 	//
-	// - **1**: basic protection
+	// - **1**: Basic protection.
 	//
-	// - **2**: virtual patches
+	// - **2**: Virtual patches.
 	//
-	// - **4**: threat intelligence
+	// - **4**: Threat intelligence.
 	//
 	// example:
 	//
@@ -235,7 +247,7 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	SrcIP *string `json:"SrcIP,omitempty" xml:"SrcIP,omitempty"`
 	// Deprecated
 	//
-	// The source IP address label, which serves as an identity to indicate whether the IP address is one of the back-to-origin IP addresses of cloud services.
+	// The source IP address label, which provides the identity of whether the IP address is one of the back-to-origin IP addresses of a cloud service.
 	//
 	// example:
 	//
@@ -245,7 +257,7 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	SrcIPTags []*string `json:"SrcIPTags,omitempty" xml:"SrcIPTags,omitempty" type:"Repeated"`
 	// The list of source private IP addresses for the intrusion prevention event.
 	SrcPrivateIPList []*string `json:"SrcPrivateIPList,omitempty" xml:"SrcPrivateIPList,omitempty" type:"Repeated"`
-	// The intelligence labels for critical event protection.
+	// The intelligence tags label for critical event protection.
 	//
 	// example:
 	//
@@ -253,19 +265,19 @@ type DescribeRiskEventGroupResponseBodyDataList struct {
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
 	// The destination VPC information of the intrusion prevention event. This structure contains the **EcsInstanceId**, **EcsInstanceName**, **NetworkInstanceId**, **NetworkInstanceName**, and **RegionNo*	- parameters.
 	//
-	// **EcsInstanceId*	- indicates the instance ID of the ECS instance in the VPC. **EcsInstanceName*	- indicates the name of the ECS instance in the VPC. **NetworkInstanceId*	- indicates the instance ID of the VPC-connected instance. **NetworkInstanceName*	- indicates the name of the VPC-connected instance. **RegionNo*	- indicates the region ID to which the VPC-connected instance belongs.
+	// **EcsInstanceId*	- indicates the ECS instance ID in the VPC. **EcsInstanceName*	- indicates the name of the ECS instance in the VPC. **NetworkInstanceId*	- indicates the VPC-connected instance ID. **NetworkInstanceName*	- indicates the VPC-connected instance name. **RegionNo*	- indicates the region ID to which the VPC-connected instance belongs.
 	VpcDstInfo *DescribeRiskEventGroupResponseBodyDataListVpcDstInfo `json:"VpcDstInfo,omitempty" xml:"VpcDstInfo,omitempty" type:"Struct"`
 	// The source VPC information of the intrusion prevention event. This structure contains the **EcsInstanceId**, **EcsInstanceName**, **NetworkInstanceId**, **NetworkInstanceName**, and **RegionNo*	- parameters.
 	//
-	// **EcsInstanceId*	- indicates the instance ID of the ECS instance in the VPC. **EcsInstanceName*	- indicates the name of the ECS instance in the VPC. **NetworkInstanceId*	- indicates the instance ID of the VPC-connected instance. **NetworkInstanceName*	- indicates the name of the VPC-connected instance. **RegionNo*	- indicates the region ID to which the VPC-connected instance belongs.
+	// **EcsInstanceId*	- indicates the ECS instance ID in the VPC. **EcsInstanceName*	- indicates the name of the ECS instance in the VPC. **NetworkInstanceId*	- indicates the VPC-connected instance ID. **NetworkInstanceName*	- indicates the VPC-connected instance name. **RegionNo*	- indicates the region ID to which the VPC-connected instance belongs.
 	VpcSrcInfo *DescribeRiskEventGroupResponseBodyDataListVpcSrcInfo `json:"VpcSrcInfo,omitempty" xml:"VpcSrcInfo,omitempty" type:"Struct"`
 	// The security level of the intrusion prevention event. Valid values:
 	//
-	// - **1**: low
+	// - **1**: Low.
 	//
-	// - **2**: medium
+	// - **2**: Medium.
 	//
-	// - **3**: high
+	// - **3**: High.
 	//
 	// example:
 	//
@@ -315,6 +327,14 @@ func (s *DescribeRiskEventGroupResponseBodyDataList) GetEventName() *string {
 
 func (s *DescribeRiskEventGroupResponseBodyDataList) GetFirstEventTime() *int32 {
 	return s.FirstEventTime
+}
+
+func (s *DescribeRiskEventGroupResponseBodyDataList) GetHitContent() *string {
+	return s.HitContent
+}
+
+func (s *DescribeRiskEventGroupResponseBodyDataList) GetHitType() *string {
+	return s.HitType
 }
 
 func (s *DescribeRiskEventGroupResponseBodyDataList) GetIPLocationInfo() *DescribeRiskEventGroupResponseBodyDataListIPLocationInfo {
@@ -422,6 +442,16 @@ func (s *DescribeRiskEventGroupResponseBodyDataList) SetFirstEventTime(v int32) 
 	return s
 }
 
+func (s *DescribeRiskEventGroupResponseBodyDataList) SetHitContent(v string) *DescribeRiskEventGroupResponseBodyDataList {
+	s.HitContent = &v
+	return s
+}
+
+func (s *DescribeRiskEventGroupResponseBodyDataList) SetHitType(v string) *DescribeRiskEventGroupResponseBodyDataList {
+	s.HitType = &v
+	return s
+}
+
 func (s *DescribeRiskEventGroupResponseBodyDataList) SetIPLocationInfo(v *DescribeRiskEventGroupResponseBodyDataListIPLocationInfo) *DescribeRiskEventGroupResponseBodyDataList {
 	s.IPLocationInfo = v
 	return s
@@ -526,25 +556,25 @@ func (s *DescribeRiskEventGroupResponseBodyDataList) Validate() error {
 }
 
 type DescribeRiskEventGroupResponseBodyDataListIPLocationInfo struct {
-	// The ID of the city.
+	// The city ID.
 	//
 	// example:
 	//
 	// 510100
 	CityId *string `json:"CityId,omitempty" xml:"CityId,omitempty"`
-	// The name of the city.
+	// The city name.
 	//
 	// example:
 	//
 	// Chengdu
 	CityName *string `json:"CityName,omitempty" xml:"CityName,omitempty"`
-	// The ID of the country.
+	// The country ID.
 	//
 	// example:
 	//
 	// CN
 	CountryId *string `json:"CountryId,omitempty" xml:"CountryId,omitempty"`
-	// The name of the country.
+	// The country name.
 	//
 	// example:
 	//
@@ -613,7 +643,7 @@ type DescribeRiskEventGroupResponseBodyDataListResourcePrivateIPList struct {
 	//
 	// i-wz92jf4scg2zb74p****
 	ResourceInstanceId *string `json:"ResourceInstanceId,omitempty" xml:"ResourceInstanceId,omitempty"`
-	// The name of the instance.
+	// The instance name.
 	//
 	// example:
 	//
@@ -676,7 +706,7 @@ func (s *DescribeRiskEventGroupResponseBodyDataListResourcePrivateIPList) Valida
 }
 
 type DescribeRiskEventGroupResponseBodyDataListVpcDstInfo struct {
-	// The instance ID of the ECS instance.
+	// The ECS instance ID.
 	//
 	// example:
 	//
@@ -688,13 +718,13 @@ type DescribeRiskEventGroupResponseBodyDataListVpcDstInfo struct {
 	//
 	// LD-shenzhen-zy****
 	EcsInstanceName *string `json:"EcsInstanceName,omitempty" xml:"EcsInstanceName,omitempty"`
-	// The instance ID of the VPC-connected instance.
+	// The VPC-connected instance ID.
 	//
 	// example:
 	//
 	// vpc-uf6e9a9zyokj2ywuo****
 	NetworkInstanceId *string `json:"NetworkInstanceId,omitempty" xml:"NetworkInstanceId,omitempty"`
-	// The name of the VPC-connected instance.
+	// The VPC-connected instance name.
 	//
 	// example:
 	//
@@ -766,7 +796,7 @@ func (s *DescribeRiskEventGroupResponseBodyDataListVpcDstInfo) Validate() error 
 }
 
 type DescribeRiskEventGroupResponseBodyDataListVpcSrcInfo struct {
-	// The instance ID of the ECS instance.
+	// The ECS instance ID.
 	//
 	// example:
 	//
@@ -778,13 +808,13 @@ type DescribeRiskEventGroupResponseBodyDataListVpcSrcInfo struct {
 	//
 	// LD-shenzhen-zy****
 	EcsInstanceName *string `json:"EcsInstanceName,omitempty" xml:"EcsInstanceName,omitempty"`
-	// The instance ID of the VPC-connected instance.
+	// The VPC-connected instance ID.
 	//
 	// example:
 	//
 	// vpc-uf6e9a9zyokj2ywuo****
 	NetworkInstanceId *string `json:"NetworkInstanceId,omitempty" xml:"NetworkInstanceId,omitempty"`
-	// The name of the VPC-connected instance.
+	// The VPC-connected instance name.
 	//
 	// example:
 	//

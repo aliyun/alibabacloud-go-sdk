@@ -18,7 +18,7 @@ type iDescribeFirewallVSwitchResponseBody interface {
 }
 
 type DescribeFirewallVSwitchResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *DescribeFirewallVSwitchResponseBody) Validate() error {
 }
 
 type DescribeFirewallVSwitchResponseBodyVswitchList struct {
-	// The available IP address count.
+	// The number of available IP addresses.
 	//
 	// example:
 	//
@@ -115,19 +115,19 @@ type DescribeFirewallVSwitchResponseBodyVswitchList struct {
 	//
 	// cn-shanghai
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The VPC-connected instance ID.
+	// The instance ID of the VPC-connected instance.
 	//
 	// example:
 	//
 	// vpc-2zeez7gymz5r4pi****am
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-bp10qla9mgi42eo****
 	VswitchId *string `json:"VswitchId,omitempty" xml:"VswitchId,omitempty"`
-	// The vSwitch name.
+	// The name of the vSwitch.
 	//
 	// example:
 	//
@@ -253,7 +253,7 @@ func (s *DescribeFirewallVSwitchResponseBodyVswitchList) Validate() error {
 }
 
 type DescribeFirewallVSwitchResponseBodyVswitchListFirewallList struct {
-	// The firewall instance ID.
+	// The instance ID of the firewall.
 	//
 	// example:
 	//

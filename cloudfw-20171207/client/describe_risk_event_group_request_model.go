@@ -72,7 +72,7 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// - **1**: abnormal connection.
 	//
-	// - **2**: command execute.
+	// - **2**: commands to execute.
 	//
 	// - **3**: brute-force attacks.
 	//
@@ -88,7 +88,7 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// - **9**: web attack.
 	//
-	// - **10**: trojan or backdoor.
+	// - **10**: trojan backdoor.
 	//
 	// - **11**: virus or worm.
 	//
@@ -96,7 +96,7 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// - **13**: reverse shell.
 	//
-	// > If you do not provide Settings for this parameter, events of all attack types are queried.
+	// > If you do not configure the Settings for this parameter, events of all attack types are queried.
 	//
 	// example:
 	//
@@ -116,17 +116,17 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// 10
 	BuyVersion *int64 `json:"BuyVersion,omitempty" xml:"BuyVersion,omitempty"`
-	// Settings for the paging page number to return in a paged query.
+	// The paging Settings that specify which page of data to return in a paged query.
 	//
-	// Default value: **1**.
+	// Default value: **1**, which indicates that the first page is returned.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *string `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The risk event type.
+	// The risk event type. Valid values:
 	//
-	// Valid value: **session**, which indicates intrusion prevention events.
+	// - **session**: intrusion prevention events. This is the only valid value.
 	//
 	// This parameter is required.
 	//
@@ -134,7 +134,7 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// session
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The direction of the traffic in the intrusion prevention events. Valid values:
+	// The traffic direction of the intrusion prevention events. Valid values:
 	//
 	// - **in**: inbound.
 	//
@@ -146,7 +146,7 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The destination IP address to query. If you specify this parameter, intrusion prevention events that involve the specified destination IP address are queried.
+	// The destination IP address that you want to query. If you specify this parameter, intrusion prevention events that involve this destination IP address are queried.
 	//
 	// example:
 	//
@@ -154,13 +154,13 @@ type DescribeRiskEventGroupRequest struct {
 	DstIP *string `json:"DstIP,omitempty" xml:"DstIP,omitempty"`
 	// The instance ID of the destination VPC-connected instance.
 	//
-	// > Settings for this parameter are required only when FirewallType is set to VpcFirewall.
+	// > You only need to configure the Settings for this parameter when FirewallType is set to VpcFirewall.
 	//
 	// example:
 	//
 	// vpc-uf6e9a9zyokj2ywuo****
 	DstNetworkInstanceId *string `json:"DstNetworkInstanceId,omitempty" xml:"DstNetworkInstanceId,omitempty"`
-	// The end time of the query. The value is a UNIX timestamp in seconds. The end time must not be earlier than the start time. Both NAT and VPC queries include the end time.
+	// The end time of the query. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -174,7 +174,7 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// wooden horse rear door communication
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The type of the Cloud Firewall. Valid values:
+	// The type of the cloud firewall. Valid values:
 	//
 	// - **VpcFirewall**: virtual private cloud (VPC) firewalls.
 	//
@@ -202,9 +202,9 @@ type DescribeRiskEventGroupRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// Specifies whether to query the geolocation information of IP addresses. Valid values:
 	//
-	// - **true**: does not query the IP geolocation information.
+	// - **true**: does not query the geolocation information of IP addresses.
 	//
-	// - **false*	- (default): queries the IP geolocation information.
+	// - **false*	- (default): queries the geolocation information of IP addresses.
 	//
 	// example:
 	//
@@ -220,9 +220,9 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// Settings for the paging size in a paged query.
+	// The paging Settings for the number of entries to return on each page in a paged query.
 	//
-	// Default value: **6**. Maximum value: **10**.
+	// Default value: **6**, which indicates that 6 entries are returned on each page. Maximum value: **10**.
 	//
 	// example:
 	//
@@ -254,17 +254,17 @@ type DescribeRiskEventGroupRequest struct {
 	//
 	// 1
 	RuleSource *string `json:"RuleSource,omitempty" xml:"RuleSource,omitempty"`
-	// The field by which to sort the results. Valid values:
+	// The field based on which the results are sorted. Valid values:
 	//
-	// - **VulLevel*	- (default): sorts the results by risk level.
+	// - **VulLevel*	- (default): sorts the results based on the risk level.
 	//
-	// - **LastTime**: sorts the results by the most recent occurrence time.
+	// - **LastTime**: sorts the results based on the time when the event last occurred.
 	//
 	// example:
 	//
 	// LastTime
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
-	// The source IP address to query. If you specify this parameter, intrusion prevention events that involve the specified source IP address are queried.
+	// The source IP address that you want to query. If you specify this parameter, intrusion prevention events that involve this source IP address are queried.
 	//
 	// example:
 	//
@@ -272,7 +272,7 @@ type DescribeRiskEventGroupRequest struct {
 	SrcIP *string `json:"SrcIP,omitempty" xml:"SrcIP,omitempty"`
 	// The instance ID of the source VPC-connected instance.
 	//
-	// > Settings for this parameter are required only when FirewallType is set to VpcFirewall.
+	// > You only need to configure the Settings for this parameter when FirewallType is set to VpcFirewall.
 	//
 	// example:
 	//
@@ -288,11 +288,11 @@ type DescribeRiskEventGroupRequest struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The security level of the intrusion prevention events. Valid values:
 	//
-	// - **1**: low-risk.
+	// - **1**: low risk.
 	//
-	// - **2**: medium-risk.
+	// - **2**: medium risk.
 	//
-	// - **3**: high-risk.
+	// - **3**: high risk.
 	//
 	// > If you do not specify this parameter, events at all security levels are queried.
 	//

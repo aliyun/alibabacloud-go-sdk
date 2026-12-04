@@ -78,7 +78,7 @@ type DescribeIPSRulesRequest struct {
 	//
 	// CVE-2026-25253
 	Cve *string `json:"Cve,omitempty" xml:"Cve,omitempty"`
-	// The enabling status.
+	// The enabled status.
 	//
 	// example:
 	//
@@ -174,13 +174,13 @@ type DescribeIPSRulesRequest struct {
 	//
 	// UpdateTime
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
-	// The source IP address of the visitor.
+	// The source IP address of the requester.
 	//
 	// example:
 	//
 	// 8.139.222.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The instance ID of the virtual private cloud (VPC) border firewalls.
+	// The instance ID of the virtual private cloud (VPC) firewalls.
 	//
 	// example:
 	//

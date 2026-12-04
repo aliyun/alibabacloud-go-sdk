@@ -22,7 +22,7 @@ type iModifyControlPolicyPositionRequest interface {
 }
 
 type ModifyControlPolicyPositionRequest struct {
-	// The traffic direction of the IPv4 access control policy for the Internet firewall. Valid values:
+	// The traffic direction of the IPv4 access control policy for the Internet Border firewall. Valid values:
 	//
 	// - in: inbound traffic.
 	//
@@ -34,7 +34,7 @@ type ModifyControlPolicyPositionRequest struct {
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The language of the response message. Valid values:
+	// The language of the message to receive. Valid values:
 	//
 	// - zh (default): Chinese.
 	//
@@ -44,9 +44,13 @@ type ModifyControlPolicyPositionRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The new priority for the IPv4 access control policy of the Internet firewall. The priority is a number. A smaller number indicates a higher priority. The value 1 indicates the highest priority.
+	// The new priority settings for the IPv4 access control policy for the Internet Border firewall.
 	//
-	// > The new priority value cannot be outside the range of existing priorities for IPv4 policies. Otherwise, the API call fails. Before you call this operation, call [DescribePolicyPriorUsed](https://help.aliyun.com/document_detail/138862.html) to query the priority range of IPv4 policies for a specific traffic direction.
+	// Policy priority is represented by a number. A value of 1 indicates the highest priority. A larger value indicates a lower priority.
+	//
+	// > The new priority value must be within the policy priority range of the existing IPv4 policies for the Internet Border firewall. Otherwise, an error occurs when you invoke this operation.
+	//
+	// > Before invoking this operation, invoke the [DescribePolicyPriorUsed](https://help.aliyun.com/document_detail/138862.html) operation to query the policy priority range of IPv4 policies for a specified traffic direction of the Internet Border firewall.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +58,7 @@ type ModifyControlPolicyPositionRequest struct {
 	//
 	// 1
 	NewOrder *string `json:"NewOrder,omitempty" xml:"NewOrder,omitempty"`
-	// The current priority of the IPv4 access control policy that you want to modify.
+	// The current priority of the IPv4 access control policy for the Internet Border firewall that you want to modify.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +68,7 @@ type ModifyControlPolicyPositionRequest struct {
 	OldOrder *string `json:"OldOrder,omitempty" xml:"OldOrder,omitempty"`
 	// Deprecated
 	//
-	// The source IP address of the visitor.
+	// The source IP address of the requester.
 	//
 	// example:
 	//

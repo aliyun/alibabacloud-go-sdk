@@ -20,13 +20,13 @@ type iDescribeInternetTrafficTopResponseBody interface {
 }
 
 type DescribeInternetTrafficTopResponseBody struct {
-	// The number of traffic data records.
+	// The number of traffic data entries.
 	//
 	// example:
 	//
 	// 10
 	DataCount *int32 `json:"DataCount,omitempty" xml:"DataCount,omitempty"`
-	// The traffic data list.
+	// The list of traffic data entries.
 	DataList []*DescribeInternetTrafficTopResponseBodyDataList `json:"DataList,omitempty" xml:"DataList,omitempty" type:"Repeated"`
 	// The traffic data type.
 	//
@@ -112,13 +112,13 @@ type DescribeInternetTrafficTopResponseBodyDataList struct {
 	//
 	// 47.12
 	DataValue *string `json:"DataValue,omitempty" xml:"DataValue,omitempty"`
-	// Indicates whether the item is subscribed.
+	// Indicates whether it is subscribed.
 	//
 	// example:
 	//
 	// false
 	IsSubscribed *bool `json:"IsSubscribed,omitempty" xml:"IsSubscribed,omitempty"`
-	// The label list.
+	// The list of labels.
 	LabelList []*string `json:"LabelList,omitempty" xml:"LabelList,omitempty" type:"Repeated"`
 	// The number of sessions.
 	//

@@ -28,13 +28,13 @@ type iDescribeFirewallVSwitchRequest interface {
 }
 
 type DescribeFirewallVSwitchRequest struct {
-	// The virtual private cloud (VPC) border firewalls instance ID.
+	// The instance ID of the virtual private cloud (VPC) firewalls at the border.
 	//
 	// example:
 	//
 	// vfw-tr-5b202e7f0be64611****
 	FirewallId *string `json:"FirewallId,omitempty" xml:"FirewallId,omitempty"`
-	// The language type.
+	// The language.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeFirewallVSwitchRequest struct {
 	//
 	// 102910763545****
 	MemberUid *string `json:"MemberUid,omitempty" xml:"MemberUid,omitempty"`
-	// The current page number.
+	// The page number.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type DescribeFirewallVSwitchRequest struct {
 	//
 	// cn-beijing
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The VPC-connected instance ID.
+	// The instance ID of the VPC-connected instance.
 	//
 	// example:
 	//

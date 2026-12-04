@@ -66,7 +66,7 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	//
 	// cen-37nddhri7jf0d2****
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The ID of the zone used for the firewall connection.
+	// The ID of the zone used for the firewall attachment.
 	//
 	// example:
 	//
@@ -78,19 +78,19 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	//
 	// vpc-firewall-description
 	FirewallDescription *string `json:"FirewallDescription,omitempty" xml:"FirewallDescription,omitempty"`
-	// The ID of the firewall elastic network interface (ENI).
+	// The ID of the elastic network interface (ENI) of the firewall.
 	//
 	// example:
 	//
 	// eni-uf621u00nafypeex****
 	FirewallEniId *string `json:"FirewallEniId,omitempty" xml:"FirewallEniId,omitempty"`
-	// The ID of the virtual private cloud (VPC) to which the firewall ENI belongs.
+	// The ID of the VPC where the ENI of the firewall resides.
 	//
 	// example:
 	//
 	// vpc-2zeppcci782zeh2bk****
 	FirewallEniVpcId *string `json:"FirewallEniVpcId,omitempty" xml:"FirewallEniVpcId,omitempty"`
-	// The ID of the vSwitch to which the firewall ENI belongs.
+	// The ID of the vSwitch where the ENI of the firewall resides.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	//
 	// cloudfirewall-manual
 	FirewallName *string `json:"FirewallName,omitempty" xml:"FirewallName,omitempty"`
-	// The deployment mode of the VPC firewall service for the transit router. Valid values: **PrimaryStandby*	- (primary/secondary mode) and **MultiPrimary*	- (active-active mode).
+	// The deployment mode of the transit router firewall service. Valid values: **PrimaryStandby*	- (primary/secondary mode) and **MultiPrimary*	- (active-active mode).
 	//
 	// example:
 	//
 	// PrimaryStandby
 	FirewallServiceMode *string `json:"FirewallServiceMode,omitempty" xml:"FirewallServiceMode,omitempty"`
-	// The list of zone IDs used by the VPC firewall service for the transit router.
+	// The list of zone IDs used by the transit router firewall service.
 	FirewallServiceZones []*string `json:"FirewallServiceZones,omitempty" xml:"FirewallServiceZones,omitempty" type:"Repeated"`
 	// The status of the firewall. Valid values:
 	//
@@ -128,7 +128,7 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	//
 	// Ready
 	FirewallStatus *string `json:"FirewallStatus,omitempty" xml:"FirewallStatus,omitempty"`
-	// The CIDR block of the subnet that stores the firewall ENI in the firewall VPC in automatic mode.
+	// The subnet CIDR block that stores the firewall ENI in the firewall VPC in automatic mode.
 	//
 	// example:
 	//
@@ -136,9 +136,9 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	FirewallSubnetCidr *string `json:"FirewallSubnetCidr,omitempty" xml:"FirewallSubnetCidr,omitempty"`
 	// The status of the VPC firewall. Valid values:
 	//
-	// - **opened**: The VPC firewall is enabled.
+	// - **opened**: enabled
 	//
-	// - **closed**: The VPC firewall is disabled.
+	// - **closed**: disabled
 	//
 	// - **notconfigured**: The VPC firewall is not configured.
 	//
@@ -157,7 +157,7 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	//
 	// opened
 	FirewallSwitchStatus *string `json:"FirewallSwitchStatus,omitempty" xml:"FirewallSwitchStatus,omitempty"`
-	// The CIDR block of the firewall VPC in automatic mode.
+	// The VPC CIDR block of the firewall in automatic mode.
 	//
 	// example:
 	//
@@ -177,15 +177,15 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The routing mode. Valid values:
 	//
-	// - **managed**: Automatic mode.
+	// - **managed**: automatic mode
 	//
-	// - **manual**: Manual mode.
+	// - **manual**: manual mode
 	//
 	// example:
 	//
 	// managed
 	RouteMode *string `json:"RouteMode,omitempty" xml:"RouteMode,omitempty"`
-	// The attachment ID used to connect to the transit router in the firewall VPC in automatic mode.
+	// The ID of the transit router attachment in the firewall VPC in automatic mode.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	TrAttachmentId *string `json:"TrAttachmentId,omitempty" xml:"TrAttachmentId,omitempty"`
 	// Deprecated
 	//
-	// The primary CIDR block of the subnet used to connect to the transit router in the firewall VPC in automatic mode.
+	// The primary subnet CIDR block used to connect to the transit router in the firewall VPC in automatic mode.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	TrAttachmentMasterZone *string `json:"TrAttachmentMasterZone,omitempty" xml:"TrAttachmentMasterZone,omitempty"`
 	// Deprecated
 	//
-	// The secondary CIDR block of the subnet used to connect to the transit router in the firewall VPC in automatic mode.
+	// The secondary subnet CIDR block used to connect to the transit router in the firewall VPC in automatic mode.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ type DescribeTrFirewallsV2DetailResponseBody struct {
 	//
 	// cn-hangzhou-i
 	TrAttachmentSlaveZone *string `json:"TrAttachmentSlaveZone,omitempty" xml:"TrAttachmentSlaveZone,omitempty"`
-	// The list of zones and vSwitch CIDR block information for the transit router connection.
+	// The list of zones and vSwitch CIDR blocks for the transit router attachment.
 	TrAttachmentZones []*DescribeTrFirewallsV2DetailResponseBodyTrAttachmentZones `json:"TrAttachmentZones,omitempty" xml:"TrAttachmentZones,omitempty" type:"Repeated"`
 	// The ID of the transit router instance.
 	//
@@ -471,13 +471,13 @@ func (s *DescribeTrFirewallsV2DetailResponseBody) Validate() error {
 }
 
 type DescribeTrFirewallsV2DetailResponseBodyTrAttachmentZones struct {
-	// The CIDR block of the vSwitch for the transit router connection.
+	// The CIDR block of the vSwitch for the transit router attachment.
 	//
 	// example:
 	//
 	// 10.0.2.0/24
 	VSwitchCidr *string `json:"VSwitchCidr,omitempty" xml:"VSwitchCidr,omitempty"`
-	// The zone ID of the vSwitch for the transit router connection.
+	// The zone ID of the vSwitch for the transit router attachment.
 	//
 	// example:
 	//

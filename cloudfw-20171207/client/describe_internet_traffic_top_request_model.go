@@ -50,7 +50,7 @@ type DescribeInternetTrafficTopRequest struct {
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The end time. The value is a UNIX timestamp in seconds.
+	// The end time. Specify a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type DescribeInternetTrafficTopRequest struct {
 	//
 	// 1734055824
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The language type.
+	// The language.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type DescribeInternetTrafficTopRequest struct {
 	//
 	// 50
 	Limit *string `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The rule protection result.
+	// The defense result of the rule.
 	//
 	// example:
 	//
@@ -82,13 +82,13 @@ type DescribeInternetTrafficTopRequest struct {
 	//
 	// 1
 	RuleSource *string `json:"RuleSource,omitempty" xml:"RuleSource,omitempty"`
-	// Specifies whether to display the country name.
+	// Specifies whether to display country names.
 	//
 	// example:
 	//
 	// China
 	ShowCountryName *string `json:"ShowCountryName,omitempty" xml:"ShowCountryName,omitempty"`
-	// The sorting method.
+	// The sort order.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type DescribeInternetTrafficTopRequest struct {
 	//
 	// 117.82.14.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The start time. The value is a UNIX timestamp in seconds.
+	// The start time. Specify a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//

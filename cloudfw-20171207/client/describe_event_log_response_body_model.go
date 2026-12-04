@@ -18,7 +18,7 @@ type iDescribeEventLogResponseBody interface {
 }
 
 type DescribeEventLogResponseBody struct {
-	// The data list.
+	// The list of ISPs.
 	DataList []*DescribeEventLogResponseBodyDataList `json:"DataList,omitempty" xml:"DataList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,7 +83,7 @@ func (s *DescribeEventLogResponseBody) Validate() error {
 }
 
 type DescribeEventLogResponseBodyDataList struct {
-	// The application type supported by the access control policy. Use ApplicationNameList instead. Valid values:
+	// The application type supported by the access control policy. We recommend that you use ApplicationNameList. Valid values:
 	//
 	// - **FTP**
 	//
@@ -147,7 +147,7 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// - **10**: Trojan backdoor.
 	//
-	// - **11**: Virus or worm.
+	// - **11**: Virus and worm.
 	//
 	// - **12**: Mining behavior.
 	//
@@ -227,9 +227,9 @@ type DescribeEventLogResponseBodyDataList struct {
 	RuleResult *int32 `json:"RuleResult,omitempty" xml:"RuleResult,omitempty"`
 	// The source of the detection rule for the intrusion prevention event. Valid values:
 	//
-	// - **1**: Basic defense.
+	// - **1**: Basic protection.
 	//
-	// - **2**: Virtual patches.
+	// - **2**: Virtual Patches.
 	//
 	// - **4**: Threat intelligence.
 	//
@@ -237,7 +237,7 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// 0
 	RuleSource *int64 `json:"RuleSource,omitempty" xml:"RuleSource,omitempty"`
-	// The SNI used when the TLS connection is established.
+	// The Server Name Indication (SNI) used when the TLS connection is established.
 	//
 	// example:
 	//
@@ -285,13 +285,13 @@ type DescribeEventLogResponseBodyDataList struct {
 	//
 	// TLSv1.3
 	SslProtocol *string `json:"SslProtocol,omitempty" xml:"SslProtocol,omitempty"`
-	// The start time of the data. The value is a UNIX timestamp in seconds.
+	// The start time of the data. The value is a timestamp in seconds.
 	//
 	// example:
 	//
 	// 1751423362
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The URL path.
+	// The document path.
 	//
 	// example:
 	//

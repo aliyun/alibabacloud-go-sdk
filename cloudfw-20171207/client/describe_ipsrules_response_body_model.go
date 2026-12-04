@@ -60,7 +60,7 @@ type DescribeIPSRulesResponseBody struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type DescribeIPSRulesResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of rules.
 	Rules []*DescribeIPSRulesResponseBodyRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total number of rules.
 	//
 	// example:
 	//
@@ -215,15 +215,13 @@ type DescribeIPSRulesResponseBodyRules struct {
 	//
 	// alert
 	DefaultMode *string `json:"DefaultMode,omitempty" xml:"DefaultMode,omitempty"`
-	// The rule description.
+	// The description of the rule.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The supported engine mode.
-	//
-	// This value takes effect only when DefaultMode is set to drop (Block). It is not applicable in other modes.
+	// The supported engine mode. This parameter takes effect only when DefaultMode is set to drop (Block). In other modes, this value is not applicable.
 	//
 	// example:
 	//
@@ -247,7 +245,7 @@ type DescribeIPSRulesResponseBodyRules struct {
 	//
 	// Nmap scan detection
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The rule UUID.
+	// The UUID of the rule.
 	//
 	// example:
 	//
@@ -259,7 +257,7 @@ type DescribeIPSRulesResponseBodyRules struct {
 	//
 	// 1775101028
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// Indicates whether the rule is a custom rule.
+	// Specifies whether the rule is user-defined.
 	//
 	// example:
 	//

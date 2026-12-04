@@ -24,7 +24,7 @@ type DescribeAclChecksRequest struct {
 	//
 	// VPC
 	AclType *string `json:"AclType,omitempty" xml:"AclType,omitempty"`
-	// The language.
+	// The language type.
 	//
 	// example:
 	//

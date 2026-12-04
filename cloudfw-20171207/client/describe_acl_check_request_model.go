@@ -15,12 +15,14 @@ type iDescribeAclCheckRequest interface {
 	GetPageNo() *int32
 	SetPageSize(v int32) *DescribeAclCheckRequest
 	GetPageSize() *int32
+	SetProcessStatus(v string) *DescribeAclCheckRequest
+	GetProcessStatus() *string
 	SetTaskId(v string) *DescribeAclCheckRequest
 	GetTaskId() *string
 }
 
 type DescribeAclCheckRequest struct {
-	// The language in which messages are received.
+	// The language type for receiving messages.
 	//
 	// example:
 	//
@@ -42,6 +44,24 @@ type DescribeAclCheckRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The processing status. Valid values:
+	//
+	// - Pending: Unprocessed.
+	//
+	// - Success: Processed successfully.
+	//
+	// - Processing: In progress.
+	//
+	// - Ignored: Ignored.
+	//
+	// - Failed: Processing failed.
+	//
+	// - PendingOrFailed: Unprocessed or processing failed.
+	//
+	// example:
+	//
+	// Pending
+	ProcessStatus *string `json:"ProcessStatus,omitempty" xml:"ProcessStatus,omitempty"`
 	// The task ID.
 	//
 	// This parameter is required.
@@ -72,6 +92,10 @@ func (s *DescribeAclCheckRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribeAclCheckRequest) GetProcessStatus() *string {
+	return s.ProcessStatus
+}
+
 func (s *DescribeAclCheckRequest) GetTaskId() *string {
 	return s.TaskId
 }
@@ -88,6 +112,11 @@ func (s *DescribeAclCheckRequest) SetPageNo(v int32) *DescribeAclCheckRequest {
 
 func (s *DescribeAclCheckRequest) SetPageSize(v int32) *DescribeAclCheckRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeAclCheckRequest) SetProcessStatus(v string) *DescribeAclCheckRequest {
+	s.ProcessStatus = &v
 	return s
 }
 

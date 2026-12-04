@@ -124,7 +124,7 @@ type DescribeAclChecksResponseBodyCheckRecordsRecords struct {
 	//
 	// 10
 	AclTotalCount *int64 `json:"AclTotalCount,omitempty" xml:"AclTotalCount,omitempty"`
-	// The name of the ACL check.
+	// The ACL check name.
 	//
 	// example:
 	//
@@ -142,7 +142,13 @@ type DescribeAclChecksResponseBodyCheckRecordsRecords struct {
 	//
 	// AddressBookGather
 	CheckType *string `json:"CheckType,omitempty" xml:"CheckType,omitempty"`
-	// The timestamp of the latest check. Unit: seconds.
+	// The error message.
+	//
+	// example:
+	//
+	// Internal error
+	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The timestamp of the latest check, in seconds.
 	//
 	// example:
 	//
@@ -190,6 +196,10 @@ func (s *DescribeAclChecksResponseBodyCheckRecordsRecords) GetCheckType() *strin
 	return s.CheckType
 }
 
+func (s *DescribeAclChecksResponseBodyCheckRecordsRecords) GetErrorMessage() *string {
+	return s.ErrorMessage
+}
+
 func (s *DescribeAclChecksResponseBodyCheckRecordsRecords) GetLastCheckTime() *string {
 	return s.LastCheckTime
 }
@@ -224,6 +234,11 @@ func (s *DescribeAclChecksResponseBodyCheckRecordsRecords) SetCheckStatus(v stri
 
 func (s *DescribeAclChecksResponseBodyCheckRecordsRecords) SetCheckType(v string) *DescribeAclChecksResponseBodyCheckRecordsRecords {
 	s.CheckType = &v
+	return s
+}
+
+func (s *DescribeAclChecksResponseBodyCheckRecordsRecords) SetErrorMessage(v string) *DescribeAclChecksResponseBodyCheckRecordsRecords {
+	s.ErrorMessage = &v
 	return s
 }
 

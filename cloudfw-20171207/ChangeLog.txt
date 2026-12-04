@@ -1,3 +1,6 @@
+2026-12-04 Version: v11.0.6
+- Generated golang 2017-12-07 for Cloudfw.
+
 2026-11-25 Version: v12.0.0
 - Update API AddDnsFirewallPolicy: delete request parameters SourceIp.
 - Update API DescribePolicyAdvancedConfig: add response parameters Body.Eips.

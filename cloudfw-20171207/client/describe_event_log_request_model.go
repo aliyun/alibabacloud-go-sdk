@@ -64,13 +64,13 @@ type DescribeEventLogRequest struct {
 	//
 	// - **10**: Trojan backdoor.
 	//
-	// - **11**: Virus or worm.
+	// - **11**: Virus and worm.
 	//
 	// - **12**: Mining behavior.
 	//
 	// - **13**: Reverse shell.
 	//
-	// > If you do not specify this parameter, all attack types are queried.
+	// > If you do not specify this parameter, events of all attack types are queried.
 	//
 	// example:
 	//
@@ -96,11 +96,11 @@ type DescribeEventLogRequest struct {
 	//
 	// 1731551104
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The type of the Cloud Firewall. Valid values:
+	// The type of Cloud Firewall. Valid values:
 	//
 	// - **VpcFirewall**: VPC firewall.
 	//
-	// - **InternetFirewall*	- (default): Internet Border firewall.
+	// - **InternetFirewall*	- (default): Internet border firewall.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type DescribeEventLogRequest struct {
 	//
 	// ]
 	FirewallType *string `json:"FirewallType,omitempty" xml:"FirewallType,omitempty"`
-	// The language of the response message.
+	// The language in which you want to receive messages.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type DescribeEventLogRequest struct {
 	//
 	// - **2**: Block.
 	//
-	// > If you do not specify this parameter, all defense statuses are queried.
+	// > If you do not specify this parameter, events in all defense statuses are queried.
 	//
 	// example:
 	//
