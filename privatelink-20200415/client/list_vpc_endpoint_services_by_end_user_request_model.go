@@ -30,17 +30,17 @@ type iListVpcEndpointServicesByEndUserRequest interface {
 }
 
 type ListVpcEndpointServicesByEndUserRequest struct {
-	// The number of entries to return on each page. Valid values: **1*	- to **1000**. Default value: **50**.
+	// The number of entries to return per page. Valid values: **1*	- to **1000**. Default value: **50**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token.
+	// The token for the next query. Valid values:
 	//
-	// - If this is your first request, do not specify this parameter.
+	// - If this is the first query or no next query is to be sent, leave this parameter empty.
 	//
-	// - If more results are available, set this parameter to the **NextToken*	- value from the previous response to retrieve the next page.
+	// - If a next query is to be sent, set this parameter to the **NextToken*	- value returned from the previous API call.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListVpcEndpointServicesByEndUserRequest struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -74,21 +74,23 @@ type ListVpcEndpointServicesByEndUserRequest struct {
 	//
 	// com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The region ID of the endpoint service.
+	// The ID of the region to which the endpoint service belongs.
 	//
 	// example:
 	//
 	// cn-beijing
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
-	// The type of the endpoint service.
+	// The endpoint type. Valid values:
 	//
-	// Only **Interface*	- is supported. An interface endpoint allows you to use Application Load Balancers (ALBs), Classic Load Balancers (CLBs), and Network Load Balancers (NLBs) as service resources.
+	// - **Interface**: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.
+	//
+	// - **GatewayLoadBalancer**: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.
 	//
 	// example:
 	//
 	// Interface
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
-	// A list of tags to filter resources. You can specify up to 20 tags.
+	// The list of tags.
 	Tag []*ListVpcEndpointServicesByEndUserRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -195,17 +197,17 @@ func (s *ListVpcEndpointServicesByEndUserRequest) Validate() error {
 }
 
 type ListVpcEndpointServicesByEndUserRequestTag struct {
-	// The key of the tag. The tag key cannot be an empty string.
+	// The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag. The tag value can be an empty string.
+	// The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

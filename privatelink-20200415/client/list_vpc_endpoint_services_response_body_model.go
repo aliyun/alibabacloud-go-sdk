@@ -28,11 +28,11 @@ type ListVpcEndpointServicesResponseBody struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token for the next query. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no further results exist.
+	// - If **NextToken*	- is empty, no next query is to be sent.
 	//
-	// - If **NextToken*	- has a value, use it as the starting token for the next query.
+	// - If **NextToken*	- returns a value, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type ListVpcEndpointServicesResponseBody struct {
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The collection of endpoint services.
+	// The endpoint services.
 	Services []*ListVpcEndpointServicesResponseBodyServices `json:"Services,omitempty" xml:"Services,omitempty" type:"Repeated"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -121,11 +121,11 @@ func (s *ListVpcEndpointServicesResponseBody) Validate() error {
 }
 
 type ListVpcEndpointServicesResponseBodyServices struct {
-	// The IP address version. Valid values:
+	// The IP version. Valid values:
 	//
-	// - **IPv4**: IPv4 type.
+	// - **IPv4**: IPv4.
 	//
-	// - **DualStack**: Dual-stack type.
+	// - **DualStack**: Dual-stack.
 	//
 	// example:
 	//
@@ -133,33 +133,33 @@ type ListVpcEndpointServicesResponseBodyServices struct {
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
 	// Specifies whether to automatically accept endpoint connections. Valid values:
 	//
-	// - **true**: Automatically accept endpoint connections.
+	// - **true**: Automatically accepts endpoint connections.
 	//
-	// - **false**: Do not automatically accept endpoint connections.
+	// - **false**: Does not automatically accept endpoint connections.
 	//
 	// example:
 	//
 	// true
 	AutoAcceptEnabled *bool `json:"AutoAcceptEnabled,omitempty" xml:"AutoAcceptEnabled,omitempty"`
-	// The default maximum bandwidth. Unit: Mbps.
+	// The default peak bandwidth of the connection. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 1024
 	ConnectBandwidth *int32 `json:"ConnectBandwidth,omitempty" xml:"ConnectBandwidth,omitempty"`
-	// The time when the endpoint service was created.
+	// The time when the endpoint service was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-09-24T17:15:10Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The maximum bandwidth of the endpoint connection. Unit: Mbps.
+	// The maximum bandwidth of the endpoint connection. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 1024
 	MaxBandwidth *int32 `json:"MaxBandwidth,omitempty" xml:"MaxBandwidth,omitempty"`
-	// The minimum bandwidth of the endpoint connection. Unit: Mbps.
+	// The minimum bandwidth of the endpoint connection. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -167,15 +167,15 @@ type ListVpcEndpointServicesResponseBodyServices struct {
 	MinBandwidth *int32 `json:"MinBandwidth,omitempty" xml:"MinBandwidth,omitempty"`
 	// The payer. Valid values:
 	//
-	// - **Endpoint**: the service consumer.
+	// - **Endpoint**: The service consumer.
 	//
-	// - **EndpointService**: the service provider.
+	// - **EndpointService**: The service provider.
 	//
 	// example:
 	//
 	// Endpoint
 	Payer *string `json:"Payer,omitempty" xml:"Payer,omitempty"`
-	// The region where the endpoint service is deployed.
+	// The region to which the endpoint service belongs.
 	//
 	// example:
 	//
@@ -189,9 +189,9 @@ type ListVpcEndpointServicesResponseBodyServices struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The business status of the endpoint service. Valid values:
 	//
-	// - **Normal**: The endpoint service is running as expected.
+	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+	// - **FinancialLocked**: Locked due to overdue payment.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type ListVpcEndpointServicesResponseBodyServices struct {
 	//
 	// This is my EndpointService.
 	ServiceDescription *string `json:"ServiceDescription,omitempty" xml:"ServiceDescription,omitempty"`
-	// The domain name of the endpoint service.
+	// The service domain name of the endpoint service.
 	//
 	// example:
 	//
@@ -221,15 +221,15 @@ type ListVpcEndpointServicesResponseBodyServices struct {
 	//
 	// com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The type of the service resource. Valid values:
+	// The service resource type. Valid values:
 	//
-	// - **slb**: The service resource is a CLB instance.
+	// - **slb**: Classic Load Balancer (CLB) for traditional load balancing.
 	//
-	// - **alb**: The service resource is an ALB instance.
+	// - **alb**: Application Load Balancer (ALB) for application load balancing.
 	//
-	// - **nlb**: The service resource is an NLB instance.
+	// - **nlb**: Network Load Balancer (NLB) for network load balancing.
 	//
-	// - **gwlb**: The service resource is a GWLB instance.
+	// - **gwlb**: Gateway Load Balancer (GWLB) for gateway load balancing.
 	//
 	// example:
 	//
@@ -251,7 +251,7 @@ type ListVpcEndpointServicesResponseBodyServices struct {
 	ServiceStatus *string `json:"ServiceStatus,omitempty" xml:"ServiceStatus,omitempty"`
 	// Deprecated
 	//
-	// Indicates whether the endpoint service supports IPv6. Valid values:
+	// Specifies whether the endpoint service supports IPv6. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -263,19 +263,19 @@ type ListVpcEndpointServicesResponseBodyServices struct {
 	ServiceSupportIPv6 *bool `json:"ServiceSupportIPv6,omitempty" xml:"ServiceSupportIPv6,omitempty"`
 	// The type of the endpoint service. Valid values:
 	//
-	// - **Interface**: an interface endpoint. You can add CLB, ALB, and NLB instances as service resources.
+	// -  **Interface**: The interface endpoint. You can add service resource types such as Classic Load Balancer (CLB) for traditional load balancing, Application Load Balancer (ALB) for application load balancing, and Network Load Balancer (NLB) for network load balancing.
 	//
-	// - **GatewayLoadBalancer**: a Gateway Load Balancer endpoint. You can add GWLB instances as service resources.
+	// -  **GatewayLoadBalancer**: The Gateway Load Balancer endpoint (GWLBe). You can add Gateway Load Balancer (GWLB) for gateway load balancing as a service resource.
 	//
 	// example:
 	//
 	// Interface
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
-	// The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from these regions.
+	// The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
 	SupportedRegionSet []*ListVpcEndpointServicesResponseBodyServicesSupportedRegionSet `json:"SupportedRegionSet,omitempty" xml:"SupportedRegionSet,omitempty" type:"Repeated"`
 	// The list of tags.
 	Tags []*ListVpcEndpointServicesResponseBodyServicesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// Specifies whether zonal affinity is enabled. Valid values:
+	// Specifies whether zone affinity is supported. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -511,7 +511,7 @@ type ListVpcEndpointServicesResponseBodyServicesSupportedRegionSet struct {
 	//
 	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: Locked due to an overdue payment.
+	// - **FinancialLocked**: Locked due to overdue payment.
 	//
 	// example:
 	//
@@ -519,7 +519,7 @@ type ListVpcEndpointServicesResponseBodyServicesSupportedRegionSet struct {
 	RegionBusinessStatus *string `json:"RegionBusinessStatus,omitempty" xml:"RegionBusinessStatus,omitempty"`
 	// The status of the region supported by the endpoint service. Valid values:
 	//
-	// - **Pending**: The status is being updated.
+	// - **Pending**: The region is being modified.
 	//
 	// - **Available**: The region is available.
 	//
@@ -534,6 +534,12 @@ type ListVpcEndpointServicesResponseBodyServicesSupportedRegionSet struct {
 	// Available
 	RegionServiceStatus *string `json:"RegionServiceStatus,omitempty" xml:"RegionServiceStatus,omitempty"`
 	// Deprecated
+	//
+	// **[Deprecated]*	- This field is deprecated. To obtain the ID of the region supported by the endpoint service, use SupportedRegionId.
+	//
+	// example:
+	//
+	// cn-beijing
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
 	// The ID of the region supported by the endpoint service.
 	//

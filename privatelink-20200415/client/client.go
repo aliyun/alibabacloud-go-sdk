@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,52 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("regional")
-	client.EndpointMap = map[string]*string{
-		"cn-beijing":            dara.String("privatelink.cn-beijing.aliyuncs.com"),
-		"cn-zhengzhou-jva":      dara.String("privatelink.cn-zhengzhou-jva.aliyuncs.com"),
-		"cn-heyuan":             dara.String("privatelink.cn-heyuan.aliyuncs.com"),
-		"cn-zhangjiakou":        dara.String("privatelink.cn-zhangjiakou.aliyuncs.com"),
-		"ap-northeast-2":        dara.String("privatelink.ap-northeast-2.aliyuncs.com"),
-		"ap-northeast-1":        dara.String("privatelink.ap-northeast-1.aliyuncs.com"),
-		"ap-southeast-1":        dara.String("privatelink.ap-southeast-1.aliyuncs.com"),
-		"ap-southeast-2":        dara.String("privatelink.ap-southeast-2.aliyuncs.com"),
-		"ap-southeast-3":        dara.String("privatelink.ap-southeast-3.aliyuncs.com"),
-		"ap-southeast-5":        dara.String("privatelink.ap-southeast-5.aliyuncs.com"),
-		"ap-southeast-6":        dara.String("privatelink.ap-southeast-6.aliyuncs.com"),
-		"ap-southeast-7":        dara.String("privatelink.ap-southeast-7.aliyuncs.com"),
-		"ap-southeast-8":        dara.String("privatelink.ap-southeast-8.aliyuncs.com"),
-		"cn-zhongwei":           dara.String("privatelink.cn-zhongwei.aliyuncs.com"),
-		"cn-wulanchabu":         dara.String("privatelink.cn-wulanchabu.aliyuncs.com"),
-		"cn-qingdao":            dara.String("privatelink.cn-qingdao.aliyuncs.com"),
-		"cn-wuhan-lr":           dara.String("privatelink.cn-wuhan-lr.aliyuncs.com"),
-		"cn-shanghai":           dara.String("privatelink.cn-shanghai.aliyuncs.com"),
-		"cn-hongkong":           dara.String("privatelink.cn-hongkong.aliyuncs.com"),
-		"cn-shenzhen":           dara.String("privatelink.cn-shenzhen.aliyuncs.com"),
-		"cn-nanjing":            dara.String("privatelink.cn-nanjing.aliyuncs.com"),
-		"cn-fuzhou":             dara.String("privatelink.cn-fuzhou.aliyuncs.com"),
-		"cn-chengdu":            dara.String("privatelink.cn-chengdu.aliyuncs.com"),
-		"cn-guangzhou":          dara.String("privatelink.cn-guangzhou.aliyuncs.com"),
-		"cn-huhehaote":          dara.String("privatelink.cn-huhehaote.aliyuncs.com"),
-		"cn-hangzhou":           dara.String("privatelink.cn-hangzhou.aliyuncs.com"),
-		"us-southeast-1":        dara.String("privatelink.us-southeast-1.aliyuncs.com"),
-		"eu-west-1":             dara.String("privatelink.eu-west-1.aliyuncs.com"),
-		"eu-west-2":             dara.String("privatelink.eu-west-2.aliyuncs.com"),
-		"eu-central-1":          dara.String("privatelink.eu-central-1.aliyuncs.com"),
-		"us-east-1":             dara.String("privatelink.us-east-1.aliyuncs.com"),
-		"sa-east-1":             dara.String("privatelink.sa-east-1.aliyuncs.com"),
-		"us-west-1":             dara.String("privatelink.us-west-1.aliyuncs.com"),
-		"na-south-1":            dara.String("privatelink.na-south-1.aliyuncs.com"),
-		"me-east-1":             dara.String("privatelink.me-east-1.aliyuncs.com"),
-		"ap-south-1":            dara.String("privatelink.ap-south-1.aliyuncs.com"),
-		"me-central-1":          dara.String("privatelink.me-central-1.aliyuncs.com"),
-		"cn-shenzhen-finance-1": dara.String("privatelink.cn-shenzhen-finance-1.aliyuncs.com"),
-		"cn-beijing-finance-1":  dara.String("privatelink.cn-beijing-finance-1.aliyuncs.com"),
-		"cn-shanghai-finance-1": dara.String("privatelink.cn-shanghai-finance-1.aliyuncs.com"),
-		"cn-wulanchabu-gic-1":   dara.String("privatelink.cn-wulanchabu-gic-1.aliyuncs.com"),
-		"cn-heyuan-acdr-1":      dara.String("privatelink.cn-heyuan-acdr-1.aliyuncs.com"),
-		"cn-north-2-gov-1":      dara.String("privatelink.cn-north-2-gov-1.aliyuncs.com"),
+	client.ProductId = dara.String("Privatelink")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
 	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -103,13 +66,13 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Adds an account ID to the whitelist of an endpoint service.
+// Adds an account to the service whitelist of an endpoint service.
 //
 // Description:
 //
-// - Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+// - Before adding an account to the service whitelist, ensure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
-// - You cannot repeatedly call the **AddUserToVpcEndpointService*	- operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.
+// - The **AddUserToVpcEndpointService*	- operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.
 //
 // @param request - AddUserToVpcEndpointServiceRequest
 //
@@ -177,13 +140,13 @@ func (client *Client) AddUserToVpcEndpointServiceWithOptions(request *AddUserToV
 
 // Summary:
 //
-// Adds an account ID to the whitelist of an endpoint service.
+// Adds an account to the service whitelist of an endpoint service.
 //
 // Description:
 //
-// - Before you add an account ID to the whitelist of an endpoint service, make sure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+// - Before adding an account to the service whitelist, ensure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
-// - You cannot repeatedly call the **AddUserToVpcEndpointService*	- operation to add the ID of an Alibaba Cloud account to the whitelist of an endpoint service within a specified period of time.
+// - The **AddUserToVpcEndpointService*	- operation does not support concurrent additions of accounts to the service whitelist within the same Alibaba Cloud account.
 //
 // @param request - AddUserToVpcEndpointServiceRequest
 //
@@ -205,13 +168,13 @@ func (client *Client) AddUserToVpcEndpointService(request *AddUserToVpcEndpointS
 //
 // Description:
 //
-// - **AddZoneToVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the state of the zone.
+// - **AddZoneToVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the status of the endpoint zone:
 //
-//   - If the zone is in the **Creating*	- state, the zone is being added.
+//   - If the endpoint zone is in the **Creating*	- state, the endpoint zone is being added.
 //
-//   - If the zone is in the Wait state, the zone is added.
+//   - If you can find the zone in the endpoint, the endpoint zone has been added.
 //
-// - You cannot repeatedly call the **AddZoneToVpcEndpoint*	- operation to add a zone to an endpoint within a specified period of time.
+// - **AddZoneToVpcEndpoint*	- does not support concurrently adding zones to the same endpoint instance.
 //
 // @param request - AddZoneToVpcEndpointRequest
 //
@@ -291,13 +254,13 @@ func (client *Client) AddZoneToVpcEndpointWithOptions(request *AddZoneToVpcEndpo
 //
 // Description:
 //
-// - **AddZoneToVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the state of the zone.
+// - **AddZoneToVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint zone has not been added yet. The system adds the zone in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the status of the endpoint zone:
 //
-//   - If the zone is in the **Creating*	- state, the zone is being added.
+//   - If the endpoint zone is in the **Creating*	- state, the endpoint zone is being added.
 //
-//   - If the zone is in the Wait state, the zone is added.
+//   - If you can find the zone in the endpoint, the endpoint zone has been added.
 //
-// - You cannot repeatedly call the **AddZoneToVpcEndpoint*	- operation to add a zone to an endpoint within a specified period of time.
+// - **AddZoneToVpcEndpoint*	- does not support concurrently adding zones to the same endpoint instance.
 //
 // @param request - AddZoneToVpcEndpointRequest
 //
@@ -315,11 +278,11 @@ func (client *Client) AddZoneToVpcEndpoint(request *AddZoneToVpcEndpointRequest)
 
 // Summary:
 //
-// Adds a service resource to an endpoint service.
+// Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.
 //
 // Description:
 //
-// - Before you add a service resource to an endpoint service, ensure that the endpoint service is in the **Active*	- state. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+// - Before you add a service resource to an endpoint service, make sure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
 // - The **AttachResourceToVpcEndpointService*	- operation does not support concurrently adding service resources to the same endpoint service instance.
 //
@@ -393,11 +356,11 @@ func (client *Client) AttachResourceToVpcEndpointServiceWithOptions(request *Att
 
 // Summary:
 //
-// Adds a service resource to an endpoint service.
+// Adds a service resource to an endpoint service by calling the AttachResourceToVpcEndpointService operation.
 //
 // Description:
 //
-// - Before you add a service resource to an endpoint service, ensure that the endpoint service is in the **Active*	- state. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+// - Before you add a service resource to an endpoint service, make sure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
 // - The **AttachResourceToVpcEndpointService*	- operation does not support concurrently adding service resources to the same endpoint service instance.
 //
@@ -417,17 +380,17 @@ func (client *Client) AttachResourceToVpcEndpointService(request *AttachResource
 
 // Summary:
 //
-// Associates an endpoint with a security group.
+// Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.
 //
 // Description:
 //
-// - **AttachSecurityGroupToVpcEndpoint*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) operation to query the state of the endpoint.
+// - **AttachSecurityGroupToVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the status of the endpoint:
 //
-//   - If the endpoint is in the **Pending*	- state, the endpoint is being associated with the security group.
+//   - If the endpoint is in the **Pending*	- state, the endpoint is being added.
 //
-//   - If the endpoint is in the **Active*	- state, the endpoint is associated with the security group.
+//   - If the endpoint is in the **Active*	- state, the endpoint is added.
 //
-// - You cannot repeatedly call the **AttachSecurityGroupToVpcEndpoint*	- operation to associate an endpoint with a security group within a specified period of time.
+// - **AttachSecurityGroupToVpcEndpoint*	- does not support concurrently adding the same endpoint instance to a security group.
 //
 // @param request - AttachSecurityGroupToVpcEndpointRequest
 //
@@ -491,17 +454,17 @@ func (client *Client) AttachSecurityGroupToVpcEndpointWithOptions(request *Attac
 
 // Summary:
 //
-// Associates an endpoint with a security group.
+// Calls the AttachSecurityGroupToVpcEndpoint operation to add an endpoint to a security group.
 //
 // Description:
 //
-// - **AttachSecurityGroupToVpcEndpoint*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) operation to query the state of the endpoint.
+// - **AttachSecurityGroupToVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the status of the endpoint:
 //
-//   - If the endpoint is in the **Pending*	- state, the endpoint is being associated with the security group.
+//   - If the endpoint is in the **Pending*	- state, the endpoint is being added.
 //
-//   - If the endpoint is in the **Active*	- state, the endpoint is associated with the security group.
+//   - If the endpoint is in the **Active*	- state, the endpoint is added.
 //
-// - You cannot repeatedly call the **AttachSecurityGroupToVpcEndpoint*	- operation to associate an endpoint with a security group within a specified period of time.
+// - **AttachSecurityGroupToVpcEndpoint*	- does not support concurrently adding the same endpoint instance to a security group.
 //
 // @param request - AttachSecurityGroupToVpcEndpointRequest
 //
@@ -519,7 +482,7 @@ func (client *Client) AttachSecurityGroupToVpcEndpoint(request *AttachSecurityGr
 
 // Summary:
 //
-// Modifies a resource group.
+// Changes the resource group.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -571,7 +534,7 @@ func (client *Client) ChangeResourceGroupWithOptions(request *ChangeResourceGrou
 
 // Summary:
 //
-// Modifies a resource group.
+// Changes the resource group.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -589,7 +552,7 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// Queries whether PrivateLink is activated.
+// Calls the CheckProductOpen operation to query whether PrivateLink is activated.
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
@@ -618,7 +581,7 @@ func (client *Client) CheckProductOpenWithOptions(runtime *dara.RuntimeOptions) 
 
 // Summary:
 //
-// Queries whether PrivateLink is activated.
+// Calls the CheckProductOpen operation to query whether PrivateLink is activated.
 //
 // @return CheckProductOpenResponse
 func (client *Client) CheckProductOpen() (_result *CheckProductOpenResponse, _err error) {
@@ -638,7 +601,11 @@ func (client *Client) CheckProductOpen() (_result *CheckProductOpenResponse, _er
 //
 // Description:
 //
-// *CreateVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the creation status of the endpoint:
+// The **CreateVpcEndpoint*	- operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+//
+// - If the endpoint is in the **Creating*	- state, the endpoint is being created.
+//
+// - If the endpoint is in the **Active*	- state, the endpoint is created.
 //
 // @param request - CreateVpcEndpointRequest
 //
@@ -766,7 +733,11 @@ func (client *Client) CreateVpcEndpointWithOptions(request *CreateVpcEndpointReq
 //
 // Description:
 //
-// *CreateVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns an instance ID, but the endpoint is not yet created. The background node is still in progress. You can invoke [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the creation status of the endpoint:
+// The **CreateVpcEndpoint*	- operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+//
+// - If the endpoint is in the **Creating*	- state, the endpoint is being created.
+//
+// - If the endpoint is in the **Active*	- state, the endpoint is created.
 //
 // @param request - CreateVpcEndpointRequest
 //
@@ -790,7 +761,7 @@ func (client *Client) CreateVpcEndpoint(request *CreateVpcEndpointRequest) (_res
 //
 // - Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see [Create a load balancer instance](https://help.aliyun.com/document_detail/174064.html).
 //
-// - **CreateVpcEndpointService*	- is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
+// - **CreateVpcEndpointService*	- is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
 //
 //   - If the endpoint service is in the **Creating*	- state, the endpoint service is being created.
 //
@@ -900,7 +871,7 @@ func (client *Client) CreateVpcEndpointServiceWithOptions(request *CreateVpcEndp
 //
 // - Before you create an endpoint service, make sure that you have created a load balancing resource that supports PrivateLink. For more information, see [Create a load balancer instance](https://help.aliyun.com/document_detail/174064.html).
 //
-// - **CreateVpcEndpointService*	- is an asynchronous operation. After a request is sent, the system returns an instance ID, but the endpoint service is not yet created. The background node is still running. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
+// - **CreateVpcEndpointService*	- is an asynchronous operation. After a request is sent, the system returns an instance ID while the endpoint service is being created as a background node. You can invoke [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the creation status of the endpoint service:
 //
 //   - If the endpoint service is in the **Creating*	- state, the endpoint service is being created.
 //
@@ -926,13 +897,13 @@ func (client *Client) CreateVpcEndpointService(request *CreateVpcEndpointService
 //
 // Description:
 //
-// - Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.
+// - Before deleting an endpoint, delete the zones that have been added to the endpoint.
 //
-// - **DeleteVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the status of the endpoint.
+// - **DeleteVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the deletion status of the endpoint:
 //
-//   - If the endpoint status is **Deleting**, the endpoint is being deleted.
+//   - If the endpoint is in the **Deleting*	- state, the endpoint is being deleted.
 //
-//   - If the endpoint cannot be queried, the endpoint has been deleted.
+//   - If the specified endpoint cannot be found, the endpoint is deleted.
 //
 // @param request - DeleteVpcEndpointRequest
 //
@@ -996,13 +967,13 @@ func (client *Client) DeleteVpcEndpointWithOptions(request *DeleteVpcEndpointReq
 //
 // Description:
 //
-// - Before you delete an endpoint, make sure that all zones associated with the endpoint have been deleted.
+// - Before deleting an endpoint, delete the zones that have been added to the endpoint.
 //
-// - **DeleteVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID and deletes the endpoint in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the status of the endpoint.
+// - **DeleteVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID, but the endpoint is not yet deleted. The deletion task continues to run in the background. You can call [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) to query the deletion status of the endpoint:
 //
-//   - If the endpoint status is **Deleting**, the endpoint is being deleted.
+//   - If the endpoint is in the **Deleting*	- state, the endpoint is being deleted.
 //
-//   - If the endpoint cannot be queried, the endpoint has been deleted.
+//   - If the specified endpoint cannot be found, the endpoint is deleted.
 //
 // @param request - DeleteVpcEndpointRequest
 //
@@ -1024,15 +995,15 @@ func (client *Client) DeleteVpcEndpoint(request *DeleteVpcEndpointRequest) (_res
 //
 // Description:
 //
-// - Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.
+// - Before you delete an endpoint service, disconnect endpoint connections and remove service resources.
 //
-// - **DeleteVpcEndpointService*	- is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) operation to check whether the endpoint service is deleted.
+// - **DeleteVpcEndpointService*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the deletion status of the endpoint service:
 //
 //   - If the endpoint service is in the **Deleting*	- state, the endpoint service is being deleted.
 //
-//   - If the endpoint service cannot be queried, the endpoint service is deleted.
+//   - If the endpoint service cannot be found, the endpoint service is deleted.
 //
-// - You cannot repeatedly call the **DeleteVpcEndpointService*	- operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.
+// - **DeleteVpcEndpointService*	- does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.
 //
 // @param request - DeleteVpcEndpointServiceRequest
 //
@@ -1096,15 +1067,15 @@ func (client *Client) DeleteVpcEndpointServiceWithOptions(request *DeleteVpcEndp
 //
 // Description:
 //
-// - Before you delete an endpoint service, you must disconnect the endpoint from the endpoint service and remove the service resources.
+// - Before you delete an endpoint service, disconnect endpoint connections and remove service resources.
 //
-// - **DeleteVpcEndpointService*	- is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) operation to check whether the endpoint service is deleted.
+// - **DeleteVpcEndpointService*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/183542.html) to query the deletion status of the endpoint service:
 //
 //   - If the endpoint service is in the **Deleting*	- state, the endpoint service is being deleted.
 //
-//   - If the endpoint service cannot be queried, the endpoint service is deleted.
+//   - If the endpoint service cannot be found, the endpoint service is deleted.
 //
-// - You cannot repeatedly call the **DeleteVpcEndpointService*	- operation to delete an endpoint service that belongs to an Alibaba Cloud account within a specified period of time.
+// - **DeleteVpcEndpointService*	- does not support concurrent deletion of endpoint services within the same Alibaba Cloud account.
 //
 // @param request - DeleteVpcEndpointServiceRequest
 //
@@ -1122,7 +1093,7 @@ func (client *Client) DeleteVpcEndpointService(request *DeleteVpcEndpointService
 
 // Summary:
 //
-// Queries the regions that support PrivateLink.
+// Queries the regions supported by PrivateLink.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -1174,7 +1145,7 @@ func (client *Client) DescribeRegionsWithOptions(request *DescribeRegionsRequest
 
 // Summary:
 //
-// Queries the regions that support PrivateLink.
+// Queries the regions supported by PrivateLink.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -1270,13 +1241,13 @@ func (client *Client) DescribeZones(request *DescribeZonesRequest) (_result *Des
 
 // Summary:
 //
-// Removes a service resource from an endpoint service.
+// Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.
 //
 // Description:
 //
-// - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active*	- status. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+// - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
-// - The **DetachResourceFromVpcEndpointService*	- operation does not support the concurrent removal of service resources from the same endpoint service instance.
+// - The **DetachResourceFromVpcEndpointService*	- operation does not support concurrent removal of service resources from the same endpoint service instance.
 //
 // @param request - DetachResourceFromVpcEndpointServiceRequest
 //
@@ -1348,13 +1319,13 @@ func (client *Client) DetachResourceFromVpcEndpointServiceWithOptions(request *D
 
 // Summary:
 //
-// Removes a service resource from an endpoint service.
+// Calls the DetachResourceFromVpcEndpointService operation to remove a service resource from an endpoint service.
 //
 // Description:
 //
-// - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active*	- status. Call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the status of the endpoint service.
+// - Before you remove a service resource from an endpoint service, make sure that the endpoint service is in the **Active*	- state. You can call the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
-// - The **DetachResourceFromVpcEndpointService*	- operation does not support the concurrent removal of service resources from the same endpoint service instance.
+// - The **DetachResourceFromVpcEndpointService*	- operation does not support concurrent removal of service resources from the same endpoint service instance.
 //
 // @param request - DetachResourceFromVpcEndpointServiceRequest
 //
@@ -1372,17 +1343,17 @@ func (client *Client) DetachResourceFromVpcEndpointService(request *DetachResour
 
 // Summary:
 //
-// Disassociates an endpoint from a security group.
+// Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.
 //
 // Description:
 //
-// - **DetachSecurityGroupFromVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to check whether the endpoint is disassociated from the security group.
+// - **DetachSecurityGroupFromVpcEndpoint*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the removal status of the endpoint:
 //
-//   - If the endpoint is in the **Pending*	- state, the endpoint is being disassociated from the security group.
+//   - If the endpoint is in the **Pending*	- state, the endpoint is being removed.
 //
-//   - If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.
+//   - If the endpoint cannot be found in the security group, the endpoint has been removed.
 //
-// - You cannot repeatedly call the **DetachSecurityGroupFromVpcEndpoint*	- operation to disassociate an endpoint from a security group within a specified period of time.
+// - **DetachSecurityGroupFromVpcEndpoint*	- does not support concurrently removing the same endpoint instance from a security group.
 //
 // @param request - DetachSecurityGroupFromVpcEndpointRequest
 //
@@ -1446,17 +1417,17 @@ func (client *Client) DetachSecurityGroupFromVpcEndpointWithOptions(request *Det
 
 // Summary:
 //
-// Disassociates an endpoint from a security group.
+// Removes an endpoint from a security group by calling the DetachSecurityGroupFromVpcEndpoint operation.
 //
 // Description:
 //
-// - **DetachSecurityGroupFromVpcEndpoint*	- is an asynchronous operation. After you send a request, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to check whether the endpoint is disassociated from the security group.
+// - **DetachSecurityGroupFromVpcEndpoint*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint has not yet been removed from the security group. The removal task continues in the background. You can call [ListVpcEndpoints](https://help.aliyun.com/document_detail/183558.html) to query the removal status of the endpoint:
 //
-//   - If the endpoint is in the **Pending*	- state, the endpoint is being disassociated from the security group.
+//   - If the endpoint is in the **Pending*	- state, the endpoint is being removed.
 //
-//   - If you cannot query the endpoint in the security group, the endpoint is disassociated from the security group.
+//   - If the endpoint cannot be found in the security group, the endpoint has been removed.
 //
-// - You cannot repeatedly call the **DetachSecurityGroupFromVpcEndpoint*	- operation to disassociate an endpoint from a security group within a specified period of time.
+// - **DetachSecurityGroupFromVpcEndpoint*	- does not support concurrently removing the same endpoint instance from a security group.
 //
 // @param request - DetachSecurityGroupFromVpcEndpointRequest
 //
@@ -1576,19 +1547,19 @@ func (client *Client) DisableVpcEndpointConnection(request *DisableVpcEndpointCo
 
 // Summary:
 //
-// Closes connections in an endpoint zone.
+// Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.
 //
 // Description:
 //
-// - You can call this operation only when the state of the endpoint is **Connected*	- and the state of the zone associated with the endpoint is **Connected*	- or **Migrated**.
+// - You can call this operation only when the endpoint connection is in the **Connected*	- state and the endpoint zone is in the **Connected*	- or **Migrated*	- state.
 //
-// - **DisableVpcEndpointZoneConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the status of the task.
+// - **DisableVpcEndpointZoneConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the connection status of the endpoint zone:
 //
-//   - If the zone is in the **Disconnecting*	- state, the task is running.
+//   - If the endpoint zone is in the **Disconnecting*	- state, the connection is being disconnected.
 //
-//   - If the zone is in the **Disconnected*	- state, the task is successful.
+//   - If the endpoint zone is in the **Disconnected*	- state, the connection is disconnected.
 //
-// - You cannot repeatedly call the **DisableVpcEndpointZoneConnection*	- operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.
+// - **DisableVpcEndpointZoneConnection*	- does not support concurrent disconnection requests for the same endpoint instance in the same zone.
 //
 // @param request - DisableVpcEndpointZoneConnectionRequest
 //
@@ -1660,19 +1631,19 @@ func (client *Client) DisableVpcEndpointZoneConnectionWithOptions(request *Disab
 
 // Summary:
 //
-// Closes connections in an endpoint zone.
+// Calls the DisableVpcEndpointZoneConnection operation to disconnect an endpoint zone connection.
 //
 // Description:
 //
-// - You can call this operation only when the state of the endpoint is **Connected*	- and the state of the zone associated with the endpoint is **Connected*	- or **Migrated**.
+// - You can call this operation only when the endpoint connection is in the **Connected*	- state and the endpoint zone is in the **Connected*	- or **Migrated*	- state.
 //
-// - **DisableVpcEndpointZoneConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) operation to query the status of the task.
+// - **DisableVpcEndpointZoneConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the disconnection of the endpoint zone connection is not yet complete and the task continues to run in the background. You can call [ListVpcEndpointZones](https://help.aliyun.com/document_detail/183560.html) to query the connection status of the endpoint zone:
 //
-//   - If the zone is in the **Disconnecting*	- state, the task is running.
+//   - If the endpoint zone is in the **Disconnecting*	- state, the connection is being disconnected.
 //
-//   - If the zone is in the **Disconnected*	- state, the task is successful.
+//   - If the endpoint zone is in the **Disconnected*	- state, the connection is disconnected.
 //
-// - You cannot repeatedly call the **DisableVpcEndpointZoneConnection*	- operation to allow an endpoint service to reject a connection request from the endpoint in the zone within a specified period of time.
+// - **DisableVpcEndpointZoneConnection*	- does not support concurrent disconnection requests for the same endpoint instance in the same zone.
 //
 // @param request - DisableVpcEndpointZoneConnectionRequest
 //
@@ -1690,17 +1661,17 @@ func (client *Client) DisableVpcEndpointZoneConnection(request *DisableVpcEndpoi
 
 // Summary:
 //
-// Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.
+// Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.
 //
 // Description:
 //
-// - **EnableVpcEndpointConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the status of the endpoint service connection:
+// - **EnableVpcEndpointConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the endpoint service connection status:
 //
 //   - If the connection is in the **Connecting*	- state, the endpoint service connection is being established.
 //
 //   - If the connection is in the **Connected*	- state, the endpoint service connection is established.
 //
-// - The **EnableVpcEndpointConnection*	- operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).
+// - **EnableVpcEndpointConnection*	- does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.
 //
 // @param request - EnableVpcEndpointConnectionRequest
 //
@@ -1772,17 +1743,17 @@ func (client *Client) EnableVpcEndpointConnectionWithOptions(request *EnableVpcE
 
 // Summary:
 //
-// Calls the EnableVpcEndpointConnection operation, and the endpoint service accepts the connection request from the endpoint.
+// Accepts an endpoint connection request for an endpoint service by calling the EnableVpcEndpointConnection operation.
 //
 // Description:
 //
-// - **EnableVpcEndpointConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID. However, the endpoint service connection is not yet established, and the connection task is still being run in the background. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the status of the endpoint service connection:
+// - **EnableVpcEndpointConnection*	- is an asynchronous operation. After a request is sent, the system returns a request ID, but the endpoint service connection is not yet established and the connection node is still running in the background. You can invoke the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/183568.html) operation to query the endpoint service connection status:
 //
 //   - If the connection is in the **Connecting*	- state, the endpoint service connection is being established.
 //
 //   - If the connection is in the **Connected*	- state, the endpoint service connection is established.
 //
-// - The **EnableVpcEndpointConnection*	- operation does not support concurrently accepting endpoint connection requests under the same Alibaba Cloud account (primary account).
+// - **EnableVpcEndpointConnection*	- does not support concurrent requests to accept endpoint connections within the same Alibaba Cloud account.
 //
 // @param request - EnableVpcEndpointConnectionRequest
 //
@@ -1910,7 +1881,7 @@ func (client *Client) EnableVpcEndpointZoneConnection(request *EnableVpcEndpoint
 
 // Summary:
 //
-// Queries the attributes of an endpoint.
+// Retrieves the attributes of an endpoint.
 //
 // @param request - GetVpcEndpointAttributeRequest
 //
@@ -1962,7 +1933,7 @@ func (client *Client) GetVpcEndpointAttributeWithOptions(request *GetVpcEndpoint
 
 // Summary:
 //
-// Queries the attributes of an endpoint.
+// Retrieves the attributes of an endpoint.
 //
 // @param request - GetVpcEndpointAttributeRequest
 //
@@ -1980,7 +1951,7 @@ func (client *Client) GetVpcEndpointAttribute(request *GetVpcEndpointAttributeRe
 
 // Summary:
 //
-// Call `GetVpcEndpointServiceAttribute` to retrieve the properties of an endpoint service in your account.
+// Queries the attributes of an endpoint service that belongs to the current account.
 //
 // @param request - GetVpcEndpointServiceAttributeRequest
 //
@@ -2032,7 +2003,7 @@ func (client *Client) GetVpcEndpointServiceAttributeWithOptions(request *GetVpcE
 
 // Summary:
 //
-// Call `GetVpcEndpointServiceAttribute` to retrieve the properties of an endpoint service in your account.
+// Queries the attributes of an endpoint service that belongs to the current account.
 //
 // @param request - GetVpcEndpointServiceAttributeRequest
 //
@@ -2050,17 +2021,17 @@ func (client *Client) GetVpcEndpointServiceAttribute(request *GetVpcEndpointServ
 
 // Summary:
 //
-// Queries the tags that are added to resources.
+// Queries the tags that are bound to resources.
 //
 // Description:
 //
-// - You must specify **ResourceId.N*	- or **Tag.N*	- in the request to specify the object that you want to query.
+// - Specify at least **ResourceId.N*	- or **Tag.N*	- (**Tag.N.Key*	- and **Tag.N.Value**) in the request to determine the objects to query.
 //
-// - **Tag.N*	- is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only **Tag.N.Key**, all tag values that are associated with the specified key are returned. If you specify only **Tag.N.Value**, an error message is returned.
+// - **Tag.N*	- is a tag of a resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is returned.
 //
-// - If you specify **Tag.N*	- and **ResourceId.N*	- to filter tags, **ResourceId.N*	- must match all specified key-value pairs.
+// - If you specify both **Tag.N*	- and **ResourceId.N*	- to filter tags, **ResourceId.N*	- must match all specified tag key-value pairs.
 //
-// - If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.
+// - If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -2124,17 +2095,17 @@ func (client *Client) ListTagResourcesWithOptions(request *ListTagResourcesReque
 
 // Summary:
 //
-// Queries the tags that are added to resources.
+// Queries the tags that are bound to resources.
 //
 // Description:
 //
-// - You must specify **ResourceId.N*	- or **Tag.N*	- in the request to specify the object that you want to query.
+// - Specify at least **ResourceId.N*	- or **Tag.N*	- (**Tag.N.Key*	- and **Tag.N.Value**) in the request to determine the objects to query.
 //
-// - **Tag.N*	- is a resource tag that consists of a key-value pair (Tag.N.Key and Tag.N.Value). If you specify only **Tag.N.Key**, all tag values that are associated with the specified key are returned. If you specify only **Tag.N.Value**, an error message is returned.
+// - **Tag.N*	- is a tag of a resource and consists of a key-value pair. If you specify only **Tag.N.Key**, all tag values associated with the tag key are returned. If you specify only **Tag.N.Value**, an error is returned.
 //
-// - If you specify **Tag.N*	- and **ResourceId.N*	- to filter tags, **ResourceId.N*	- must match all specified key-value pairs.
+// - If you specify both **Tag.N*	- and **ResourceId.N*	- to filter tags, **ResourceId.N*	- must match all specified tag key-value pairs.
 //
-// - If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.
+// - If you specify multiple tag key-value pairs, the resources that contain all specified key-value pairs are returned.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -2258,7 +2229,7 @@ func (client *Client) ListVpcEndpointConnections(request *ListVpcEndpointConnect
 
 // Summary:
 //
-// Queries the security group that is associated with an endpoint.
+// Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.
 //
 // @param request - ListVpcEndpointSecurityGroupsRequest
 //
@@ -2318,7 +2289,7 @@ func (client *Client) ListVpcEndpointSecurityGroupsWithOptions(request *ListVpcE
 
 // Summary:
 //
-// Queries the security group that is associated with an endpoint.
+// Calls the ListVpcEndpointSecurityGroups operation to query the security groups that are associated with an endpoint.
 //
 // @param request - ListVpcEndpointSecurityGroupsRequest
 //
@@ -2414,7 +2385,7 @@ func (client *Client) ListVpcEndpointServiceResources(request *ListVpcEndpointSe
 
 // Summary:
 //
-// Queries the whitelist of an endpoint service.
+// Queries the service whitelist of an endpoint service.
 //
 // @param request - ListVpcEndpointServiceUsersRequest
 //
@@ -2447,6 +2418,10 @@ func (client *Client) ListVpcEndpointServiceUsersWithOptions(request *ListVpcEnd
 
 	if !dara.IsNil(request.ServiceId) {
 		query["ServiceId"] = request.ServiceId
+	}
+
+	if !dara.IsNil(request.UserARN) {
+		query["UserARN"] = request.UserARN
 	}
 
 	if !dara.IsNil(request.UserId) {
@@ -2482,7 +2457,7 @@ func (client *Client) ListVpcEndpointServiceUsersWithOptions(request *ListVpcEnd
 
 // Summary:
 //
-// Queries the whitelist of an endpoint service.
+// Queries the service whitelist of an endpoint service.
 //
 // @param request - ListVpcEndpointServiceUsersRequest
 //
@@ -2500,7 +2475,7 @@ func (client *Client) ListVpcEndpointServiceUsers(request *ListVpcEndpointServic
 
 // Summary:
 //
-// Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.
+// Queries the endpoint services that belong to the current account.
 //
 // @param request - ListVpcEndpointServicesRequest
 //
@@ -2600,7 +2575,7 @@ func (client *Client) ListVpcEndpointServicesWithOptions(request *ListVpcEndpoin
 
 // Summary:
 //
-// Call the ListVpcEndpointServices operation to query the endpoint services owned by your account.
+// Queries the endpoint services that belong to the current account.
 //
 // @param request - ListVpcEndpointServicesRequest
 //
@@ -2618,7 +2593,7 @@ func (client *Client) ListVpcEndpointServices(request *ListVpcEndpointServicesRe
 
 // Summary:
 //
-// Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.
+// Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.
 //
 // @param request - ListVpcEndpointServicesByEndUserRequest
 //
@@ -2698,7 +2673,7 @@ func (client *Client) ListVpcEndpointServicesByEndUserWithOptions(request *ListV
 
 // Summary:
 //
-// Call the ListVpcEndpointServicesByEndUser operation to retrieve a list of endpoint services for which the current account is whitelisted. This list includes services that you can connect to by creating new endpoints, as well as services that are already connected to your existing ones.
+// Calls the ListVpcEndpointServicesByEndUser operation to query the endpoint service information in the authorization whitelist of the current account, including services under the current account and other accounts. This covers services that you can use to create an endpoint for association, and services that are already associated with created endpoints.
 //
 // @param request - ListVpcEndpointServicesByEndUserRequest
 //
@@ -2794,7 +2769,7 @@ func (client *Client) ListVpcEndpointZones(request *ListVpcEndpointZonesRequest)
 
 // Summary:
 //
-// Queries a list of endpoints.
+// Queries endpoints.
 //
 // @param request - ListVpcEndpointsRequest
 //
@@ -2894,7 +2869,7 @@ func (client *Client) ListVpcEndpointsWithOptions(request *ListVpcEndpointsReque
 
 // Summary:
 //
-// Queries a list of endpoints.
+// Queries endpoints.
 //
 // @param request - ListVpcEndpointsRequest
 //
@@ -2912,7 +2887,11 @@ func (client *Client) ListVpcEndpoints(request *ListVpcEndpointsRequest) (_resul
 
 // Summary:
 //
-// Activates PrivateLink.
+// Enables the PrivateLink service.
+//
+// Description:
+//
+// This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.
 //
 // @param request - OpenPrivateLinkServiceRequest
 //
@@ -2956,7 +2935,11 @@ func (client *Client) OpenPrivateLinkServiceWithOptions(request *OpenPrivateLink
 
 // Summary:
 //
-// Activates PrivateLink.
+// Enables the PrivateLink service.
+//
+// Description:
+//
+// This operation is used only to enable PrivateLink for the first time. Before you call this operation, call CheckProductOpen to query the activation status. If Success is true, the service is already enabled and you do not need to call this operation again. If you call this operation for an account that has already enabled the service, the OrderOpend error is returned.
 //
 // @param request - OpenPrivateLinkServiceRequest
 //
@@ -2974,13 +2957,13 @@ func (client *Client) OpenPrivateLinkService(request *OpenPrivateLinkServiceRequ
 
 // Summary:
 //
-// Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.
+// Removes a user account from the service whitelist of an endpoint service.
 //
 // Description:
 //
-// - Before removing a user account from the service whitelist, make sure the endpoint service is in the **Active*	- state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+// - Before removing a user from the service whitelist, make sure that the endpoint service is in the **Active*	- state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
-// - The **RemoveUserFromVpcEndpointService*	- operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.
+// - The **RemoveUserFromVpcEndpointService*	- operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.
 //
 // @param request - RemoveUserFromVpcEndpointServiceRequest
 //
@@ -3048,13 +3031,13 @@ func (client *Client) RemoveUserFromVpcEndpointServiceWithOptions(request *Remov
 
 // Summary:
 //
-// Calls the RemoveUserFromVpcEndpointService operation to remove a user account from the service whitelist of an endpoint service.
+// Removes a user account from the service whitelist of an endpoint service.
 //
 // Description:
 //
-// - Before removing a user account from the service whitelist, make sure the endpoint service is in the **Active*	- state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
+// - Before removing a user from the service whitelist, make sure that the endpoint service is in the **Active*	- state. You can invoke the [GetVpcEndpointServiceAttribute](https://help.aliyun.com/document_detail/469330.html) operation to query the endpoint service status.
 //
-// - The **RemoveUserFromVpcEndpointService*	- operation does not support concurrent removal of user accounts from the service whitelist of the same endpoint service.
+// - The **RemoveUserFromVpcEndpointService*	- operation does not support concurrent requests to remove users from the service whitelist of the same endpoint service.
 //
 // @param request - RemoveUserFromVpcEndpointServiceRequest
 //
@@ -3364,7 +3347,7 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 //
 // Description:
 //
-// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.
+// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
 //
 // @param request - UpdateVpcEndpointAttributeRequest
 //
@@ -3456,7 +3439,7 @@ func (client *Client) UpdateVpcEndpointAttributeWithOptions(request *UpdateVpcEn
 //
 // Description:
 //
-// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent modification of endpoint attributes within the same Alibaba Cloud account.
+// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
 //
 // @param request - UpdateVpcEndpointAttributeRequest
 //

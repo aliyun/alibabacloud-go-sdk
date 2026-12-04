@@ -40,11 +40,11 @@ type iListVpcEndpointServicesRequest interface {
 }
 
 type ListVpcEndpointServicesRequest struct {
-	// The IP address version. Valid values:
+	// The IP version. Valid values:
 	//
-	// - **IPv4**: IPv4 type.
+	// - **IPv4**: IPv4.
 	//
-	// - **DualStack**: Dual-stack type.
+	// - **DualStack**: Dual-stack.
 	//
 	// example:
 	//
@@ -52,33 +52,33 @@ type ListVpcEndpointServicesRequest struct {
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
 	// Specifies whether to automatically accept endpoint connections. Valid values:
 	//
-	// - **true**: Automatically accept endpoint connections.
+	// - **true**: Automatically accepts endpoint connections.
 	//
-	// - **false**: Do not automatically accept endpoint connections.
+	// - **false**: Does not automatically accept endpoint connections.
 	//
 	// example:
 	//
 	// false
 	AutoAcceptEnabled *bool `json:"AutoAcceptEnabled,omitempty" xml:"AutoAcceptEnabled,omitempty"`
-	// The number of entries to return per page. Valid values: **1*	- to **1000**. Default value: **50**.
+	// The number of entries to return on each page. Valid values: **1*	- to **1000**. Default value: **50**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token for the next query. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - Leave this parameter empty for the first query or when no further results exist.
+	// - If this is the first query or no next query is to be sent, you do not need to specify this parameter.
 	//
-	// - If another query is needed, set this parameter to the NextToken value returned in the previous API call.
+	// - If a next query is to be sent, set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the region where the endpoint service is deployed.
+	// The region ID of the endpoint service.
 	//
-	// Call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -100,9 +100,9 @@ type ListVpcEndpointServicesRequest struct {
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	// The business status of the endpoint service. Valid values:
 	//
-	// - **Normal**: The endpoint service is running as expected.
+	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: The endpoint service is locked due to an overdue payment.
+	// - **FinancialLocked**: Locked due to overdue payment.
 	//
 	// example:
 	//
@@ -120,15 +120,15 @@ type ListVpcEndpointServicesRequest struct {
 	//
 	// com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The type of the service resource. Valid values:
+	// The service resource type. Valid values:
 	//
-	// - **slb**: The service resource is a Classic Load Balancer (CLB) instance.
+	// - **slb**: Classic Load Balancer (CLB) for traditional load balancing.
 	//
-	// - **alb**: The service resource is an Application Load Balancer (ALB) instance.
+	// - **alb**: Application Load Balancer (ALB) for application load balancing.
 	//
-	// - **nlb**: The service resource is a Network Load Balancer (NLB) instance.
+	// - **nlb**: Network Load Balancer (NLB) for network load balancing.
 	//
-	// - **gwlb**: The service resource is a Gateway Load Balancer (GWLB) instance.
+	// - **gwlb**: Gateway Load Balancer (GWLB) for gateway load balancing.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ListVpcEndpointServicesRequest struct {
 	ServiceStatus *string `json:"ServiceStatus,omitempty" xml:"ServiceStatus,omitempty"`
 	// The list of tags.
 	Tag []*ListVpcEndpointServicesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// Specifies whether zonal affinity is enabled for domain name resolution. Valid values:
+	// Specifies whether to support zone affinity for the endpoint domain name of the connected service. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -310,17 +310,17 @@ func (s *ListVpcEndpointServicesRequest) Validate() error {
 }
 
 type ListVpcEndpointServicesRequestTag struct {
-	// The tag key of the instance. You can specify up to 20 tag keys. The key cannot be an empty string.
+	// The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// The key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the instance. You can specify up to 20 tag values. The value can be an empty string.
+	// The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
-	// The value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

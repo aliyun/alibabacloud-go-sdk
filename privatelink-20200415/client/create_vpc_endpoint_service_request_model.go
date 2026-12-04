@@ -46,7 +46,7 @@ type CreateVpcEndpointServiceRequest struct {
 	//
 	// - **DualStack**: dual-stack.
 	//
-	// > Only endpoint services whose backend resource type is nlb or gwlb support the DualStack IP address protocol. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.
+	// > Only endpoint services whose backend resource type is nlb or gwlb support DualStack. If the endpoint service supports dual-stack, the backend resources must also support dual-stack.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateVpcEndpointServiceRequest struct {
 	Payer *string `json:"Payer,omitempty" xml:"Payer,omitempty"`
 	// The region ID of the endpoint service.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/469325.html) operation to query the most recent region list.
+	// You can call [DescribeRegions](https://help.aliyun.com/document_detail/469325.html) to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -100,7 +100,7 @@ type CreateVpcEndpointServiceRequest struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources by adding service resources to the endpoint.
+	// The service resources of the endpoint service. You can add up to 10 resources during creation. After creation, you can add more resources to the endpoint service.
 	Resource []*CreateVpcEndpointServiceRequestResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Repeated"`
 	// The resource group ID.
 	//
@@ -124,7 +124,7 @@ type CreateVpcEndpointServiceRequest struct {
 	//
 	// - **gwlb**: Gateway Load Balancer (GWLB).
 	//
-	// > Access to TCPSSL listeners of NLB is not supported.
+	// > TCPSSL listeners of NLB are not supported for access.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type CreateVpcEndpointServiceRequest struct {
 	//
 	// false
 	ServiceSupportIPv6 *bool `json:"ServiceSupportIPv6,omitempty" xml:"ServiceSupportIPv6,omitempty"`
-	// The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
+	// The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.
 	SupportedRegionList []*string `json:"SupportedRegionList,omitempty" xml:"SupportedRegionList,omitempty" type:"Repeated"`
 	// The list of tags.
 	Tag []*CreateVpcEndpointServiceRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`

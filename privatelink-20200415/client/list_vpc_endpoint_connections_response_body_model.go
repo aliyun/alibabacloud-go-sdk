@@ -22,7 +22,7 @@ type iListVpcEndpointConnectionsResponseBody interface {
 }
 
 type ListVpcEndpointConnectionsResponseBody struct {
-	// The information about the endpoint connections.
+	// The endpoint connection information.
 	Connections []*ListVpcEndpointConnectionsResponseBodyConnections `json:"Connections,omitempty" xml:"Connections,omitempty" type:"Repeated"`
 	// The number of entries per page.
 	//
@@ -30,11 +30,11 @@ type ListVpcEndpointConnectionsResponseBody struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used for the next query. Valid values:
+	// Indicates whether a token exists for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query is to be sent.
+	// - If NextToken is empty, no next query exists.
 	//
-	// - If a value of **NextToken*	- is returned, the value is the token that is used for the next query.
+	// - If NextToken is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListVpcEndpointConnectionsResponseBody struct {
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of entries returned in the endpoint connection list.
+	// The total number of entries in the endpoint connection list.
 	//
 	// example:
 	//
@@ -127,21 +127,21 @@ type ListVpcEndpointConnectionsResponseBodyConnections struct {
 	//
 	// 3072
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The state of the endpoint connection. Valid values:
+	// The endpoint connection status. Valid values:
 	//
-	// - **Pending**: The endpoint connection is being modified.
+	// - **Pending**: Being modified.
 	//
-	// - **Connecting**: The endpoint connection is being established.
+	// - **Connecting**: Connecting.
 	//
-	// - **Connected**: The endpoint is connected to the endpoint service.
+	// - **Connected**: Connected.
 	//
-	// - **Disconnecting**: The endpoint is being disconnected from the endpoint service.
+	// - **Disconnecting**: Disconnecting.
 	//
-	// - **Disconnected**: The endpoint is disconnected from the endpoint service.
+	// - **Disconnected**: Disconnected.
 	//
-	// - **Deleting**: The endpoint connection is being deleted.
+	// - **Deleting**: Being deleted.
 	//
-	// - **ServiceDeleted**: The corresponding endpoint service is deleted.
+	// - **ServiceDeleted**: The corresponding endpoint service has been deleted.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type ListVpcEndpointConnectionsResponseBodyConnections struct {
 	//
 	// ep-hp33b2e43fays7s8****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The ID of the Alibaba Cloud account to which the endpoint belongs.
+	// The ID of the account to which the endpoint belongs.
 	//
 	// example:
 	//
@@ -165,29 +165,29 @@ type ListVpcEndpointConnectionsResponseBodyConnections struct {
 	//
 	// cn-hangzhou
 	EndpointRegionId *string `json:"EndpointRegionId,omitempty" xml:"EndpointRegionId,omitempty"`
-	// The ID of the virtual private cloud (VPC) to which the endpoint belongs.
+	// The VPC to which the endpoint belongs.
 	//
 	// example:
 	//
 	// vpc-hp356stwkxg3fn2xe****
 	EndpointVpcId *string `json:"EndpointVpcId,omitempty" xml:"EndpointVpcId,omitempty"`
-	// The time when the connection was modified.
+	// The time when the connection was modified. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-09-28T10:34:46Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The ID of the resource group to which the endpoint belongs.
+	// The resource group ID of the endpoint.
 	//
 	// example:
 	//
 	// rg-acfmw353z35v***
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+	// Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
 	//
-	// - **true**
+	// - **true**: Yes.
 	//
-	// - **false**
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -205,9 +205,9 @@ type ListVpcEndpointConnectionsResponseBodyConnections struct {
 	//
 	// cn-huhehaote
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
-	// - Scalability: automatic scaling. In this mode, the bandwidth configured for the endpoint connection does not take effect.
+	// - Scalability: automatic elastic scaling. In this mode, the connection bandwidth configured for the endpoint connection does not take effect.
 	//
-	// - BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the value of Bandwidth.
+	// - BandwidthLimit: the bandwidth limit of the endpoint connection. The bandwidth limit is the Bandwidth value.
 	//
 	// example:
 	//
@@ -356,19 +356,19 @@ func (s *ListVpcEndpointConnectionsResponseBodyConnections) Validate() error {
 }
 
 type ListVpcEndpointConnectionsResponseBodyConnectionsZones struct {
-	// The endpoint ENI ID.
+	// The endpoint elastic network interface (ENI) ID.
 	//
 	// example:
 	//
 	// eni-hp32lk0pyv6o94hs****
 	EniId *string `json:"EniId,omitempty" xml:"EniId,omitempty"`
-	// The ID of the endpoint ENI that is replaced in the smooth migration scenario.
+	// The ID of the endpoint network interface controller (NIC) that is replaced in a smooth migration of EPS resource scenario.
 	//
 	// example:
 	//
 	// eni-hp32lk0pyv6o94hs****
 	ReplacedEniId *string `json:"ReplacedEniId,omitempty" xml:"ReplacedEniId,omitempty"`
-	// The ID of the service resource that is replaced in the smooth migration scenario.
+	// The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.
 	//
 	// example:
 	//
@@ -386,7 +386,7 @@ type ListVpcEndpointConnectionsResponseBodyConnectionsZones struct {
 	//
 	// vsw-hp3uf6045ljdhd5zr****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The domain name of the zone.
+	// The zone domain name.
 	//
 	// example:
 	//
@@ -398,25 +398,25 @@ type ListVpcEndpointConnectionsResponseBodyConnectionsZones struct {
 	//
 	// cn-huhehaote-b
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
-	// The state of the zone. Valid values:
+	// The status of the zone. Valid values:
 	//
-	// - **Creating**: The zone is being created.
+	// - **Creating**: Being created.
 	//
-	// - **Wait**: The zone is waiting to be connected.
+	// - **Wait**: Waiting for connection.
 	//
-	// - **Connected**: The zone is connected.
+	// - **Connected**: Connected.
 	//
-	// - **Deleting**: The zone is being deleted.
+	// - **Deleting**: Being deleted.
 	//
-	// - **Disconnecting**: The zone is being disconnected.
+	// - **Disconnecting**: Disconnecting.
 	//
-	// - **Disconnected**: The zone is disconnected.
+	// - **Disconnected**: Disconnected.
 	//
-	// - **Connecting**: The zone is being connected.
+	// - **Connecting**: Connecting.
 	//
-	// - **Migrating**: The zone is being migrated.
+	// - **Migrating**: Being migrated.
 	//
-	// - **Migrated**: The zone is migrated.
+	// - **Migrated**: Migrated.
 	//
 	// example:
 	//

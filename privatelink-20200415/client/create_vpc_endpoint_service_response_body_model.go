@@ -60,7 +60,7 @@ type CreateVpcEndpointServiceResponseBody struct {
 	//
 	// false
 	AutoAcceptEnabled *bool `json:"AutoAcceptEnabled,omitempty" xml:"AutoAcceptEnabled,omitempty"`
-	// The time when the endpoint service was created.
+	// The time when the endpoint service was created. The time is in the YYYY-MM-DDTHH:mm:ssZ format and displayed in UTC.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type CreateVpcEndpointServiceResponseBody struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The business status of the endpoint service. Valid values:
 	//
-	// - **Normal**: normal.
+	// - **Normal**: Normal.
 	//
 	// - **FinancialLocked**: financial lock.
 	//
@@ -138,7 +138,7 @@ type CreateVpcEndpointServiceResponseBody struct {
 	//
 	// false
 	ServiceSupportIPv6 *bool `json:"ServiceSupportIPv6,omitempty" xml:"ServiceSupportIPv6,omitempty"`
-	// The list of regions supported by the endpoint service. Service consumers can initiate endpoint connections from the regions in the list.
+	// The list of regions supported by the endpoint service. Service consumers can create endpoint connections from the regions in this list.
 	SupportedRegionSet []*CreateVpcEndpointServiceResponseBodySupportedRegionSet `json:"SupportedRegionSet,omitempty" xml:"SupportedRegionSet,omitempty" type:"Repeated"`
 	// Indicates whether zone affinity is supported for the endpoint domain name of the endpoint service. Valid values:
 	//
@@ -302,7 +302,7 @@ func (s *CreateVpcEndpointServiceResponseBody) Validate() error {
 type CreateVpcEndpointServiceResponseBodySupportedRegionSet struct {
 	// The business status of the region supported by the endpoint service. Valid values:
 	//
-	// - **Normal**: normal.
+	// - **Normal**: Normal.
 	//
 	// - **FinancialLocked**: financial lock.
 	//
@@ -327,8 +327,10 @@ type CreateVpcEndpointServiceResponseBodySupportedRegionSet struct {
 	// Available
 	RegionServiceStatus *string `json:"RegionServiceStatus,omitempty" xml:"RegionServiceStatus,omitempty"`
 	// Deprecated
+	//
+	// **[Deprecated]*	- The region ID supported by the endpoint service. Use SupportedRegionId instead.
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
-	// The ID of the region supported by the endpoint service.
+	// The ID of a region supported by the endpoint service.
 	//
 	// example:
 	//

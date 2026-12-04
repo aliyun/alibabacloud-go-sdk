@@ -22,9 +22,9 @@ type CheckProductOpenResponseBody struct {
 	//
 	// 8D8992C1-6712-423C-BAC5-E5E817484C6B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether PrivateLink is activated.
+	// The activation status of PrivateLink.
 	//
-	// Only **true*	- is returned. The value indicates that PrivateLink is activated.
+	// The value can only be **true**, which indicates that PrivateLink is activated.
 	//
 	// example:
 	//

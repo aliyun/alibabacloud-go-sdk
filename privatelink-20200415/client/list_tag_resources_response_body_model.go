@@ -18,11 +18,11 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// Specifies whether a next query token is available. Valid values:
 	//
-	// - If this is your first request and no next requests are to be performed, you do not need to specify this parameter.
+	// - If this is the first query or no next query is available, you do not need to specify this parameter.
 	//
-	// - If a next request is to be performed, set the parameter to the value of NextToken that is returned from the last call.
+	// - If a next query is available, set the value to the **NextToken*	- value returned in the previous API call.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListTagResourcesResponseBody struct {
 	//
 	// 8D8992C1-6712-423C-BAC5-E5E817484C6B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resources to which the tags are added.
+	// The information about the resources to which tags are bound.
 	TagResources []*ListTagResourcesResponseBodyTagResources `json:"TagResources,omitempty" xml:"TagResources,omitempty" type:"Repeated"`
 }
 
@@ -93,23 +93,23 @@ type ListTagResourcesResponseBodyTagResources struct {
 	//
 	// ep-hp3i05294c2d2d******
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// - **vpcendpoint**: endpoint
+	// - **vpcendpoint**: endpoint.
 	//
-	// - **vpcendpointservice**: endpoint service
+	// - **vpcendpointservice**: endpoint service.
 	//
 	// example:
 	//
 	// vpcendpoint
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The key of tag N added to the resource.
+	// The tag key.
 	//
 	// example:
 	//
 	// endpoint
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The value of tag N added to the resource.
+	// The tag value.
 	//
 	// example:
 	//

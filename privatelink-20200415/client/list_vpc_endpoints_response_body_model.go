@@ -30,9 +30,9 @@ type ListVpcEndpointsResponseBody struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Indicates whether a next query exists. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no subsequent query is required.
 	//
 	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
@@ -40,13 +40,13 @@ type ListVpcEndpointsResponseBody struct {
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -121,7 +121,7 @@ func (s *ListVpcEndpointsResponseBody) Validate() error {
 }
 
 type ListVpcEndpointsResponseBodyEndpoints struct {
-	// The protocol version. Valid values:
+	// The IP version. Valid values:
 	//
 	// - **IPv4**: IPv4.
 	//
@@ -137,27 +137,27 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// 1024
 	Bandwidth *int64 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The endpoint connection status. Valid values:
+	// Endpoint connection status of the endpoint. Valid values:
 	//
-	// - **Pending**: being modified.
+	// - **Pending**: Endpoint connection is being modified.
 	//
-	// - **Connecting**: connecting.
+	// - **Connecting**: The endpoint is being connected.
 	//
-	// - **Connected**: connected.
+	// - **Connected**: The endpoint is connected.
 	//
-	// - **Disconnecting**: disconnecting.
+	// - **Disconnecting**: The endpoint is being disconnected.
 	//
-	// - **Disconnected**: disconnected.
+	// - **Disconnected**: The endpoint is disconnected.
 	//
-	// - **Deleting**: being deleted.
+	// - **Deleting**: Endpoint connection is being deleted.
 	//
-	// - **ServiceDeleted**: the corresponding endpoint service has been deleted.
+	// - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
 	//
 	// example:
 	//
 	// Disconnected
 	ConnectionStatus *string `json:"ConnectionStatus,omitempty" xml:"ConnectionStatus,omitempty"`
-	// The time when the endpoint was created.
+	// The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -171,9 +171,9 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	CrossRegionBandwidth *int32 `json:"CrossRegionBandwidth,omitempty" xml:"CrossRegionBandwidth,omitempty"`
 	// The business status of the endpoint. Valid values:
 	//
-	// - **Normal**: Normal.
+	// - **Normal**: normal.
 	//
-	// - **FinancialLocked**: locked due to overdue payment.
+	// - **FinancialLocked**: financial lock due to overdue payment.
 	//
 	// example:
 	//
@@ -185,13 +185,13 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// This is my Endpoint.
 	EndpointDescription *string `json:"EndpointDescription,omitempty" xml:"EndpointDescription,omitempty"`
-	// The endpoint domain name.
+	// The domain name of the endpoint.
 	//
 	// example:
 	//
 	// ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com
 	EndpointDomain *string `json:"EndpointDomain,omitempty" xml:"EndpointDomain,omitempty"`
-	// The endpoint ID.
+	// The ID of the endpoint.
 	//
 	// example:
 	//
@@ -203,15 +203,15 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// test
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The status of the endpoint. Valid values:
+	// The endpoint status. Valid values:
 	//
-	// - **Creating**: being created.
+	// - **Creating**: The endpoint is being created.
 	//
-	// - **Active**: available.
+	// - **Active**: The endpoint is available.
 	//
-	// - **Pending**: being modified.
+	// - **Pending**: The endpoint is being modified.
 	//
-	// - **Deleting**: being deleted.
+	// - **Deleting**: The endpoint is being deleted.
 	//
 	// example:
 	//
@@ -223,21 +223,21 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// - **Reverse**: reverse endpoint.
 	//
-	// - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can create a Gateway Load Balancer endpoint (GWLBe) to connect to a Gateway Load Balancer (GWLB) for load balancing.
+	// - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
 	//
 	// example:
 	//
 	// Interface
 	EndpointType *string `json:"EndpointType,omitempty" xml:"EndpointType,omitempty"`
-	// The RAM access policy. For more information about policy definitions, see [Basic elements of a permission policy](https://help.aliyun.com/document_detail/93738.html).
+	// The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
 	//
 	// example:
 	//
-	// {\\n  \\"Version\\": \\"1\\",\\n  \\"Statement\\": [\\n    {\\n      \\"Effect\\": \\"Allow\\",\\n      \\"Action\\": \\"*\\",\\n      \\"Principal\\": \\"*\\",\\n      \\"Resource\\": \\"*\\"\\n    }\\n  ]\\n}
+	// {\n  \"Version\": \"1\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"*\",\n      \"Principal\": \"*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}
 	PolicyDocument *string `json:"PolicyDocument,omitempty" xml:"PolicyDocument,omitempty"`
-	// Specifies whether managed protection is enabled. This parameter takes effect only for STS-based calls. Valid values:
+	// Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
 	//
-	// - **true**: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete it through STS.
+	// - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
 	//
 	// - **false**: disabled.
 	ProtectedEnabled *bool `json:"ProtectedEnabled,omitempty" xml:"ProtectedEnabled,omitempty"`
@@ -247,17 +247,17 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The instance ID of the resource group.
+	// The resource instance ID.
 	//
 	// example:
 	//
 	// 1
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
+	// Specifies whether the endpoint and the endpoint service belong to the same account. Valid values:
 	//
-	// - **true**: same account.
+	// - **true**: yes.
 	//
-	// - **false**: different accounts.
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -283,17 +283,17 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
 	// The list of tags.
 	Tags []*ListVpcEndpointsResponseBodyEndpointsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The ID of the virtual private cloud (VPC) to which the endpoint belongs.
+	// The VPC to which the endpoint belongs.
 	//
 	// example:
 	//
 	// vpc-hp356stwkxg3fn2xe****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:
+	// Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
 	//
-	// - **true**: enabled.
+	// - **true**: yes.
 	//
-	// - **false**: disabled.
+	// - **false**: no.
 	//
 	// example:
 	//

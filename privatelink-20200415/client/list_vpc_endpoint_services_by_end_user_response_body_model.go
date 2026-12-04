@@ -28,11 +28,11 @@ type ListVpcEndpointServicesByEndUserResponseBody struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If this parameter is empty, all results have been returned.
+	// - If **NextToken*	- is empty, no next query is available.
 	//
-	// - If a value is returned, use it in a subsequent request to retrieve the next page of results.
+	// - If **NextToken*	- returns a value, the value indicates the token used to start the next query.
 	//
 	// example:
 	//
@@ -123,19 +123,19 @@ func (s *ListVpcEndpointServicesByEndUserResponseBody) Validate() error {
 type ListVpcEndpointServicesByEndUserResponseBodyServices struct {
 	// The IP version. Valid values:
 	//
-	// - **IPv4**: The service supports IPv4.
+	// - **IPv4**: IPv4.
 	//
-	// - **DualStack**: The service supports both IPv4 and IPv6 (dual stack).
+	// - **DualStack**: dual-stack.
 	//
 	// example:
 	//
 	// IPv4
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
-	// Specifies whether connection requests are automatically accepted. Valid values:
+	// Specifies whether to automatically accept endpoint connections. Valid values:
 	//
-	// - **true**: Connection requests are automatically accepted.
+	// - **true**: automatically accepts endpoint connections.
 	//
-	// - **false**: Connection requests must be manually accepted.
+	// - **false**: does not automatically accept endpoint connections.
 	//
 	// example:
 	//
@@ -157,31 +157,33 @@ type ListVpcEndpointServicesByEndUserResponseBodyServices struct {
 	//
 	// rg-acfmy*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The domain name of the endpoint service.
+	// The domain name of the endpoint service that can be associated when you create an endpoint.
 	//
 	// example:
 	//
 	// epsrv-hp3vpx8yqxblby3i****.cn-huhehaote.privatelink.aliyuncs.com
 	ServiceDomain *string `json:"ServiceDomain,omitempty" xml:"ServiceDomain,omitempty"`
-	// The ID of the endpoint service.
+	// The ID of the endpoint service that can be associated when you create an endpoint.
 	//
 	// example:
 	//
 	// epsrv-hp3vpx8yqxblby3i****
 	ServiceId *string `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
-	// The name of the endpoint service.
+	// The name of the endpoint service that can be associated when you create an endpoint.
 	//
 	// example:
 	//
 	// com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The service resource type.
+	// The service resource type. Valid values:
 	//
-	// - **slb**: A Classic Load Balancer (CLB) instance.
+	// - **slb**: Classic Load Balancer (CLB).
 	//
-	// - **alb**: An Application Load Balancer (ALB) instance.
+	// - **alb**: Application Load Balancer (ALB).
 	//
-	// - **nlb**: A Network Load Balancer (NLB) instance.
+	// - **nlb**: Network Load Balancer (NLB).
+	//
+	// - **gwlb**: Gateway Load Balancer (GWLB).
 	//
 	// example:
 	//
@@ -189,36 +191,39 @@ type ListVpcEndpointServicesByEndUserResponseBodyServices struct {
 	ServiceResourceType *string `json:"ServiceResourceType,omitempty" xml:"ServiceResourceType,omitempty"`
 	// Specifies whether the endpoint service supports IPv6. Valid values:
 	//
-	// - **true**: The endpoint service supports IPv6.
+	// - **true**: yes.
 	//
-	// - **false**: The endpoint service does not support IPv6.
+	// - **false**: no.
 	//
 	// example:
 	//
 	// false
 	ServiceSupportIPv6 *bool `json:"ServiceSupportIPv6,omitempty" xml:"ServiceSupportIPv6,omitempty"`
-	// The type of the endpoint service.
+	// The endpoint type. Valid values:
 	//
-	// The value is always **Interface**. This indicates an interface endpoint where you can add service resources such as Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB).
+	// - **Interface**: interface endpoint. You can add Classic Load Balancer (CLB), Application Load Balancer (ALB), and Network Load Balancer (NLB) service resource types.
+	//
+	// - **GatewayLoadBalancer**: Gateway Load Balancer endpoint. You can add Gateway Load Balancer (GWLB) as a service resource.
 	//
 	// example:
 	//
 	// Interface
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
-	// A list of tags.
-	Tags                       []*ListVpcEndpointServicesByEndUserResponseBodyServicesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	VpcEndpointPolicySupported *bool                                                       `json:"VpcEndpointPolicySupported,omitempty" xml:"VpcEndpointPolicySupported,omitempty"`
-	// Specifies whether zone affinity is enabled. Valid values:
+	// The list of tags.
+	Tags []*ListVpcEndpointServicesByEndUserResponseBodyServicesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// Specifies whether the endpoint service supports the endpoint policy. A value of true indicates that the policy is supported. A value of false indicates that the policy is not supported.
+	VpcEndpointPolicySupported *bool `json:"VpcEndpointPolicySupported,omitempty" xml:"VpcEndpointPolicySupported,omitempty"`
+	// Specifies whether nearest access is enabled for the endpoint domain name connected to the service. Valid values:
 	//
-	// - **true**: Zone affinity is enabled.
+	// - **true**: yes.
 	//
-	// - **false**: Zone affinity is disabled.
+	// - **false**: no.
 	//
 	// example:
 	//
 	// false
 	ZoneAffinityEnabled *bool `json:"ZoneAffinityEnabled,omitempty" xml:"ZoneAffinityEnabled,omitempty"`
-	// The zones where the endpoint service is available.
+	// The zones of the endpoint service that can be associated when you create an endpoint.
 	Zones []*string `json:"Zones,omitempty" xml:"Zones,omitempty" type:"Repeated"`
 }
 
@@ -370,13 +375,13 @@ func (s *ListVpcEndpointServicesByEndUserResponseBodyServices) Validate() error 
 }
 
 type ListVpcEndpointServicesByEndUserResponseBodyServicesTags struct {
-	// The tag key.
+	// The tag key of the instance.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value.
+	// The tag value of the instance.
 	//
 	// example:
 	//

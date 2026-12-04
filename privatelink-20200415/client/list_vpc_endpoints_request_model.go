@@ -40,7 +40,7 @@ type iListVpcEndpointsRequest interface {
 }
 
 type ListVpcEndpointsRequest struct {
-	// The protocol version. Valid values:
+	// The IP version. Valid values:
 	//
 	// - **IPv4**: IPv4.
 	//
@@ -50,27 +50,27 @@ type ListVpcEndpointsRequest struct {
 	//
 	// IPv4
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
-	// The endpoint connection status. Valid values:
+	// Endpoint connection status of the endpoint. Valid values:
 	//
-	// - **Pending**: being modified.
+	// - **Pending**: Endpoint connection is being modified.
 	//
-	// - **Connecting**: connecting.
+	// - **Connecting**: The endpoint is being connected.
 	//
-	// - **Connected**: connected.
+	// - **Connected**: The endpoint is connected.
 	//
-	// - **Disconnecting**: disconnecting.
+	// - **Disconnecting**: The endpoint is being disconnected.
 	//
-	// - **Disconnected**: disconnected.
+	// - **Disconnected**: The endpoint is disconnected.
 	//
-	// - **Deleting**: being deleted.
+	// - **Deleting**: Endpoint connection is being deleted.
 	//
-	// - **ServiceDeleted**: the corresponding endpoint service has been deleted.
+	// - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
 	//
 	// example:
 	//
 	// Disconnected
 	ConnectionStatus *string `json:"ConnectionStatus,omitempty" xml:"ConnectionStatus,omitempty"`
-	// The ID of the endpoint that you want to query.
+	// The ID of the endpoint to query.
 	//
 	// example:
 	//
@@ -82,15 +82,15 @@ type ListVpcEndpointsRequest struct {
 	//
 	// test
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The status of the endpoint. Valid values:
+	// The endpoint status. Valid values:
 	//
-	// - **Creating**: being created.
+	// - **Creating**: The endpoint is being created.
 	//
-	// - **Active**: available.
+	// - **Active**: The endpoint is available.
 	//
-	// - **Pending**: being modified.
+	// - **Pending**: The endpoint is being modified.
 	//
-	// - **Deleting**: being deleted.
+	// - **Deleting**: The endpoint is being deleted.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type ListVpcEndpointsRequest struct {
 	//
 	// - **Reverse**: reverse endpoint.
 	//
-	// - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can create a Gateway Load Balancer endpoint (GWLBe) to connect to a Gateway Load Balancer (GWLB) for load balancing.
+	// - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
 	//
 	// example:
 	//
@@ -114,17 +114,17 @@ type ListVpcEndpointsRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Specifies whether to have a token for the next query. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// - If this is the first query or there is no next query, you do not need to specify this parameter.
+	// - For the first query or when no subsequent query is required, leave this parameter empty.
 	//
-	// - If a next query exists, set the value to the **NextToken*	- value returned by the previous API call.
+	// - For a subsequent query, set the value to the **NextToken*	- value returned from the previous API call.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID of the endpoints that you want to query.
+	// The region ID of the endpoints to query.
 	//
 	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
 	//
@@ -134,13 +134,13 @@ type ListVpcEndpointsRequest struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// 1
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The service name of the endpoint service associated with the endpoint that you want to query.
+	// The service name of the endpoint service associated with the endpoint to query.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type ListVpcEndpointsRequest struct {
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
 	// The list of tags.
 	Tag []*ListVpcEndpointsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The ID of the virtual private cloud (VPC) to which the endpoint belongs.
+	// The VPC to which the endpoint belongs.
 	//
 	// example:
 	//
@@ -312,7 +312,7 @@ func (s *ListVpcEndpointsRequest) Validate() error {
 type ListVpcEndpointsRequestTag struct {
 	// The tag key of the instance. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -320,7 +320,7 @@ type ListVpcEndpointsRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the instance. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

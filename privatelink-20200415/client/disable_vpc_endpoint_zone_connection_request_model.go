@@ -36,9 +36,9 @@ type DisableVpcEndpointZoneConnectionRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	//
-	// - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+	// - **true**: performs only a dry run. The system checks the request for potential issues, including missing parameter values, incorrect request syntax, and service limits. If the request fails the dry run, an error code is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): performs a dry run and performs the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.
+	// - **false*	- (default): performs a dry run and performs the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is directly performed.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type DisableVpcEndpointZoneConnectionRequest struct {
 	//
 	// ep-hp33b2e43fays7s8****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The ID of the region where the connection request from the endpoint is rejected.
+	// The region ID of the endpoint connection that you want to reject endpoint connection.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+	// You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -62,13 +62,13 @@ type DisableVpcEndpointZoneConnectionRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Specifies whether to close connections in the endpoint zone after migration. Valid values:
+	// Specifies whether to disconnect the legacy connection after smooth migration of EPS resource. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: disconnects the legacy connection.
 	//
-	// - **false*	- (default): no
+	// - **false*	- (default): does not disconnect the legacy connection.
 	//
-	// > Set the value to true if you want to close connections in the endpoint zone after migration.
+	// > Set this property to true when you want to disconnect the legacy connection in the endpoint zone after smooth migration of EPS resource.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type DisableVpcEndpointZoneConnectionRequest struct {
 	//
 	// epsrv-hp3vpx8yqxblby3i****
 	ServiceId *string `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
-	// The ID of the zone that is associated with the endpoint.
+	// The zone ID of the endpoint connection.
 	//
 	// This parameter is required.
 	//

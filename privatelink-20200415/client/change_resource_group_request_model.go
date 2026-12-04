@@ -18,7 +18,7 @@ type iChangeResourceGroupRequest interface {
 }
 
 type ChangeResourceGroupRequest struct {
-	// The resource group ID.
+	// The ID of the target resource group.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type ChangeResourceGroupRequest struct {
 	//
 	// rg-acfmy*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The resource IDs. You can specify up to 50 resource IDs.
+	// The ID of the PrivateLink resource for which you want to change the resource group.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type ChangeResourceGroupRequest struct {
 	//
 	// ep-hp3i05294c2d2d****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The type of resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// - **VpcEndpoint**: endpoint
+	// - **VpcEndpoint*	- (default): endpoint.
 	//
-	// - **VpcEndpointService**: endpoint service
+	// - **VpcEndpointService**: endpoint service.
 	//
 	// example:
 	//

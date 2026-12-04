@@ -19,22 +19,24 @@ type iListVpcEndpointServiceUsersResponseBody interface {
 	GetTotalCount() *string
 	SetUserARNs(v []*ListVpcEndpointServiceUsersResponseBodyUserARNs) *ListVpcEndpointServiceUsersResponseBody
 	GetUserARNs() []*ListVpcEndpointServiceUsersResponseBodyUserARNs
+	SetUserListType(v string) *ListVpcEndpointServiceUsersResponseBody
+	GetUserListType() *string
 	SetUsers(v []*ListVpcEndpointServiceUsersResponseBodyUsers) *ListVpcEndpointServiceUsersResponseBody
 	GetUsers() []*ListVpcEndpointServiceUsersResponseBodyUsers
 }
 
 type ListVpcEndpointServiceUsersResponseBody struct {
-	// The number of entries returned on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If no value is returned for **NextToken**, no next requests are performed.
+	// - If **NextToken*	- is empty, no next query is required.
 	//
-	// - If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
+	// - If **NextToken*	- has a return value, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -46,15 +48,25 @@ type ListVpcEndpointServiceUsersResponseBody struct {
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
 	// 3
 	TotalCount *string `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The whitelists in the format of Aliyun Resource Name (ARN).
+	// The list of service whitelist entries in the Alibaba Cloud account ARN format. This parameter is returned only when UserListType is set to UserARNs.
 	UserARNs []*ListVpcEndpointServiceUsersResponseBodyUserARNs `json:"UserARNs,omitempty" xml:"UserARNs,omitempty" type:"Repeated"`
-	// The Alibaba Cloud accounts in the whitelist of the endpoint service.
+	// The type of the service whitelist. Valid values:
+	//
+	// - Users: Returns only the Users list.
+	//
+	// - UserARNs: Returns only the UserARNs list.
+	//
+	// example:
+	//
+	// Users
+	UserListType *string `json:"UserListType,omitempty" xml:"UserListType,omitempty"`
+	// The list of service whitelist entries in the Alibaba Cloud account UID format. This parameter is returned only when UserListType is set to Users or left empty.
 	Users []*ListVpcEndpointServiceUsersResponseBodyUsers `json:"Users,omitempty" xml:"Users,omitempty" type:"Repeated"`
 }
 
@@ -86,6 +98,10 @@ func (s *ListVpcEndpointServiceUsersResponseBody) GetUserARNs() []*ListVpcEndpoi
 	return s.UserARNs
 }
 
+func (s *ListVpcEndpointServiceUsersResponseBody) GetUserListType() *string {
+	return s.UserListType
+}
+
 func (s *ListVpcEndpointServiceUsersResponseBody) GetUsers() []*ListVpcEndpointServiceUsersResponseBodyUsers {
 	return s.Users
 }
@@ -112,6 +128,11 @@ func (s *ListVpcEndpointServiceUsersResponseBody) SetTotalCount(v string) *ListV
 
 func (s *ListVpcEndpointServiceUsersResponseBody) SetUserARNs(v []*ListVpcEndpointServiceUsersResponseBodyUserARNs) *ListVpcEndpointServiceUsersResponseBody {
 	s.UserARNs = v
+	return s
+}
+
+func (s *ListVpcEndpointServiceUsersResponseBody) SetUserListType(v string) *ListVpcEndpointServiceUsersResponseBody {
+	s.UserListType = &v
 	return s
 }
 
@@ -143,7 +164,7 @@ func (s *ListVpcEndpointServiceUsersResponseBody) Validate() error {
 }
 
 type ListVpcEndpointServiceUsersResponseBodyUserARNs struct {
-	// The whitelist in the format of ARN.
+	// The user whitelist entry in the ARN format.
 	//
 	// example:
 	//
@@ -173,7 +194,7 @@ func (s *ListVpcEndpointServiceUsersResponseBodyUserARNs) Validate() error {
 }
 
 type ListVpcEndpointServiceUsersResponseBodyUsers struct {
-	// The ID of the Alibaba Cloud account in the whitelist of the endpoint service.
+	// The Alibaba Cloud account ID in the service whitelist.
 	//
 	// example:
 	//

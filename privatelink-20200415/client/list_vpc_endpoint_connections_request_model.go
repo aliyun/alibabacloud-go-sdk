@@ -34,21 +34,21 @@ type iListVpcEndpointConnectionsRequest interface {
 }
 
 type ListVpcEndpointConnectionsRequest struct {
-	// The state of the endpoint connection. Valid values:
+	// The endpoint connection status. Valid values:
 	//
-	// - **Pending**: The endpoint connection is being modified.
+	// - **Pending**: Being modified.
 	//
-	// - **Connecting**: The endpoint connection is being established.
+	// - **Connecting**: Connecting.
 	//
-	// - **Connected**: The endpoint is connected to the endpoint service.
+	// - **Connected**: Connected.
 	//
-	// - **Disconnecting**: The endpoint is being disconnected from the endpoint service.
+	// - **Disconnecting**: Disconnecting.
 	//
-	// - **Disconnected**: The endpoint is disconnected from the endpoint service.
+	// - **Disconnected**: Disconnected.
 	//
-	// - **Deleting**: The endpoint connection is being deleted.
+	// - **Deleting**: Being deleted.
 	//
-	// - **ServiceDeleted**: The corresponding endpoint service is deleted.
+	// - **ServiceDeleted**: The corresponding endpoint service has been deleted.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListVpcEndpointConnectionsRequest struct {
 	//
 	// ep-hp33b2e43fays7s8****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The ID of the Alibaba Cloud account to which the endpoint belongs.
+	// The ID of the account to which the endpoint belongs.
 	//
 	// example:
 	//
@@ -78,19 +78,19 @@ type ListVpcEndpointConnectionsRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used for the next query. Valid values:
+	// Specifies whether to include a token for the next query. Valid values:
 	//
-	// - You do not need to specify this parameter for the first query or if no next query is to be sent.
+	// - Leave this parameter empty for the first query or if no next query exists.
 	//
-	// - If a next query is to be sent, set the value to the value of **NextToken*	- that is returned from the last API call.
+	// - If a next query exists, set this parameter to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID of the endpoint connections that you want to query.
+	// The region ID of the endpoint connections to query.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -98,13 +98,13 @@ type ListVpcEndpointConnectionsRequest struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the service resource that is replaced in the smooth migration scenario.
+	// The ID of the service resource that is replaced in a smooth migration of EPS resource scenario.
 	//
 	// example:
 	//
 	// lb-hp32z1wp5peaoox2q****
 	ReplacedResourceId *string `json:"ReplacedResourceId,omitempty" xml:"ReplacedResourceId,omitempty"`
-	// The ID of the resource group to which the endpoint belongs.
+	// The resource group ID of the endpoint to query.
 	//
 	// example:
 	//

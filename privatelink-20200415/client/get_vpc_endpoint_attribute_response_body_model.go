@@ -62,17 +62,17 @@ type iGetVpcEndpointAttributeResponseBody interface {
 }
 
 type GetVpcEndpointAttributeResponseBody struct {
-	// The protocol version. Valid values:
+	// The IP version. Valid values:
 	//
 	// - **IPv4**: IPv4.
 	//
-	// - **DualStack**: dual-stack.
+	// - **DualStack**: Dual-stack.
 	//
 	// example:
 	//
 	// IPv4
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
-	// The bandwidth of the endpoint connection. Unit: Mbps.
+	// The connection bandwidth of the endpoint. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -80,31 +80,31 @@ type GetVpcEndpointAttributeResponseBody struct {
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The endpoint connection status. Valid values:
 	//
-	// - **Pending**: being modified.
+	// - **Pending**: The endpoint is being modified.
 	//
-	// - **Connecting**: connecting.
+	// - **Connecting**: The endpoint is being connected.
 	//
-	// - **Connected**: connected.
+	// - **Connected**: The endpoint is connected.
 	//
-	// - **Disconnecting**: disconnecting.
+	// - **Disconnecting**: The endpoint is being disconnected.
 	//
-	// - **Disconnected**: disconnected.
+	// - **Disconnected**: The endpoint is disconnected.
 	//
-	// - **Deleting**: being deleted.
+	// - **Deleting**: The endpoint is being deleted.
 	//
-	// - **ServiceDeleted**: the corresponding endpoint service has been deleted.
+	// - **ServiceDeleted**: The associated endpoint service is deleted.
 	//
 	// example:
 	//
 	// Connected
 	ConnectionStatus *string `json:"ConnectionStatus,omitempty" xml:"ConnectionStatus,omitempty"`
-	// The time when the endpoint was created.
+	// The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2021-09-24T18:00:07Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The cross-region bandwidth of the endpoint. Unit: Mbps.
+	// The cross-region bandwidth of the endpoint. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: Financial lock.
+	// - **FinancialLocked**: Locked due to overdue payments.
 	//
 	// example:
 	//
@@ -126,13 +126,13 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// This is my Endpoint.
 	EndpointDescription *string `json:"EndpointDescription,omitempty" xml:"EndpointDescription,omitempty"`
-	// The endpoint domain name.
+	// The domain name of the endpoint.
 	//
 	// example:
 	//
 	// ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com
 	EndpointDomain *string `json:"EndpointDomain,omitempty" xml:"EndpointDomain,omitempty"`
-	// The endpoint ID.
+	// The ID of the endpoint.
 	//
 	// example:
 	//
@@ -146,13 +146,13 @@ type GetVpcEndpointAttributeResponseBody struct {
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
 	// The status of the endpoint. Valid values:
 	//
-	// - **Creating**: being created.
+	// - **Creating**: The endpoint is being created.
 	//
-	// - **Active**: available.
+	// - **Active**: The endpoint is active.
 	//
-	// - **Pending**: being modified.
+	// - **Pending**: The endpoint is being modified.
 	//
-	// - **Deleting**: being deleted.
+	// - **Deleting**: The endpoint is being deleted.
 	//
 	// example:
 	//
@@ -160,11 +160,11 @@ type GetVpcEndpointAttributeResponseBody struct {
 	EndpointStatus *string `json:"EndpointStatus,omitempty" xml:"EndpointStatus,omitempty"`
 	// The endpoint type. Valid values:
 	//
-	// - **Interface**: interface endpoint.
+	// - **Interface**: Interface endpoint.
 	//
-	// - **Reverse**: reverse endpoint.
+	// - **Reverse**: Reverse endpoint.
 	//
-	// - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe).
+	// - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
 	//
 	// example:
 	//
@@ -172,15 +172,15 @@ type GetVpcEndpointAttributeResponseBody struct {
 	EndpointType *string `json:"EndpointType,omitempty" xml:"EndpointType,omitempty"`
 	// The payer. Valid values:
 	//
-	// - **Endpoint**: the service consumer.
+	// - **Endpoint**: The service consumer.
 	//
-	// - **EndpointService**: the service provider.
+	// - **EndpointService**: The service provider.
 	//
 	// example:
 	//
 	// Endpoint
 	Payer *string `json:"Payer,omitempty" xml:"Payer,omitempty"`
-	// The RAM access policy. For more information about the policy definition, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+	// The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
 	//
 	// example:
 	//
@@ -226,11 +226,11 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// }
 	PolicyDocument *string `json:"PolicyDocument,omitempty" xml:"PolicyDocument,omitempty"`
-	// Indicates whether managed protection is enabled. This parameter takes effect only when the STS calling method is used. Valid values:
+	// Indicates whether managed protection is enabled for STS calls. Valid values:
 	//
-	// **true**: enabled. After managed protection is enabled, only the same user who created the endpoint can modify or delete the endpoint by using STS.
+	// - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
 	//
-	// **false**: disabled.
+	// - **false**: Disabled.
 	//
 	// This parameter is required.
 	ProtectedEnabled *bool `json:"ProtectedEnabled,omitempty" xml:"ProtectedEnabled,omitempty"`
@@ -246,35 +246,35 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// 8D8992C1-6712-423C-BAC5-E5E817484C6B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmz7nocpei***
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether the endpoint and the endpoint service belong to the same Alibaba Cloud account. Valid values:
+	// Indicates whether the endpoint and the endpoint service belong to the same account. Valid values:
 	//
-	// - **true**: The endpoint and the endpoint service belong to the same account.
+	// - **true**: Yes.
 	//
-	// - **false**: The endpoint and the endpoint service belong to different accounts.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	ResourceOwner *bool `json:"ResourceOwner,omitempty" xml:"ResourceOwner,omitempty"`
-	// The ID of the endpoint service with which the endpoint is associated.
+	// The ID of the endpoint service associated with the endpoint.
 	//
 	// example:
 	//
 	// epsrv-hp3vpx8yqxblby3i****
 	ServiceId *string `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
-	// The name of the endpoint service with which the endpoint is associated.
+	// The name of the endpoint service associated with the endpoint.
 	//
 	// example:
 	//
 	// com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The region ID of the endpoint service with which the endpoint is associated.
+	// The region ID of the endpoint service associated with the endpoint.
 	//
 	// example:
 	//
@@ -286,17 +286,17 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// vpc-fdfhkjafhjvcvdjf****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// Indicates whether zone affinity is enabled for the endpoint domain name to resolve to the connected service. Valid values:
+	// Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:
 	//
-	// - **true**: enabled.
+	// - **true**: Yes.
 	//
-	// - **false**: disabled.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	ZoneAffinityEnabled *bool `json:"ZoneAffinityEnabled,omitempty" xml:"ZoneAffinityEnabled,omitempty"`
-	// The number of private IP addresses assigned to the endpoint elastic network interface (ENI) in each zone. The value is fixed to **1**.
+	// The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: **1**.
 	//
 	// example:
 	//

@@ -22,17 +22,17 @@ type iListVpcEndpointSecurityGroupsResponseBody interface {
 }
 
 type ListVpcEndpointSecurityGroupsResponseBody struct {
-	// The number of entries returned per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The returned value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. Valid values:
+	// Indicates whether there is a next query token. Valid values:
 	//
-	// - If no value is returned for **NextToken**, no next requests are performed.
+	// - If **NextToken*	- is empty, no next query exists.
 	//
-	// - If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
+	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListVpcEndpointSecurityGroupsResponseBody struct {
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED28DCAC0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the security groups.
+	// The security group information.
 	SecurityGroups []*ListVpcEndpointSecurityGroupsResponseBodySecurityGroups `json:"SecurityGroups,omitempty" xml:"SecurityGroups,omitempty" type:"Repeated"`
 	// The total number of entries returned.
 	//
@@ -121,19 +121,19 @@ func (s *ListVpcEndpointSecurityGroupsResponseBody) Validate() error {
 }
 
 type ListVpcEndpointSecurityGroupsResponseBodySecurityGroups struct {
-	// The ID of the security group that is associated with the endpoint.
+	// The ID of the security group associated with the endpoint.
 	//
 	// example:
 	//
 	// sg-hp33bw6ynvm2yb0e****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The associate status of the security group, valid values:
+	// The association status of the security group. Valid values:
 	//
-	// - Attaching: The security group is being attached.
+	// - Attaching: being associated.
 	//
-	// - Attached: The security group is attached.
+	// - Attached: associated.
 	//
-	// - Detaching: The security group is being detached.
+	// - Detaching: being disassociated.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iListVpcEndpointSecurityGroupsRequest interface {
 }
 
 type ListVpcEndpointSecurityGroupsRequest struct {
-	// The ID of the endpoint that you want to query.
+	// The ID of the endpoint to query.
 	//
 	// This parameter is required.
 	//
@@ -28,25 +28,25 @@ type ListVpcEndpointSecurityGroupsRequest struct {
 	//
 	// ep-hp33b2e43fays7s8****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The number of entries to return on each page. Valid values:**1*	- to **50**. Default value: **50**.
+	// The number of entries per page. Valid values: **1*	- to **50**. Default value: **50**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+	// Specifies whether there is a next query token. Valid values:
 	//
-	// - If this is your first request and no next requests are to be performed, you do not need to specify this parameter.
+	// - Leave this parameter empty for the first query or when no next query exists.
 	//
-	// - If a next request is to be performed, set the parameter to the value of **NextToken*	- that is returned from the last call.
+	// - If a next query exists, set this parameter to the **NextToken*	- value returned by the previous API call.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID of the endpoint that you want to query.
+	// The region ID of the endpoint to query.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the most recent region list.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//

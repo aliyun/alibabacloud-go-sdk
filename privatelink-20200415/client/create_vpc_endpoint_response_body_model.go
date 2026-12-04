@@ -46,13 +46,17 @@ type iCreateVpcEndpointResponseBody interface {
 }
 
 type CreateVpcEndpointResponseBody struct {
-	// The protocol version. Valid values:
+	// The IP version. Valid values:
+	//
+	// - **IPv4**: IPv4 (default).
+	//
+	// - **DualStack**: dual-stack.
 	//
 	// example:
 	//
 	// IPv4
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
-	// The connection bandwidth of the endpoint. Unit: Mbps.
+	// The connection bandwidth of the endpoint. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -60,23 +64,39 @@ type CreateVpcEndpointResponseBody struct {
 	Bandwidth *int64 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The endpoint connection status. Valid values:
 	//
+	// - **Pending**: Updating.
+	//
+	// - **Connecting**: Connecting.
+	//
+	// - **Connected**: Connected.
+	//
+	// - **Disconnecting**: Disconnecting.
+	//
+	// - **Disconnected**: Disconnected.
+	//
+	// - **Deleting**: Deleting.
+	//
 	// example:
 	//
 	// Disconnected
 	ConnectionStatus *string `json:"ConnectionStatus,omitempty" xml:"ConnectionStatus,omitempty"`
-	// The time when the endpoint was created.
+	// The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2022-01-02T19:11:12Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The cross-region bandwidth value of the endpoint. This parameter is applicable only when the endpoint and the endpoint service are in different regions. Unit: Mbps.
+	// The cross-region bandwidth of the endpoint. This parameter is returned only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 1000
 	CrossRegionBandwidth *int32 `json:"CrossRegionBandwidth,omitempty" xml:"CrossRegionBandwidth,omitempty"`
 	// The business status of the endpoint. Valid values:
+	//
+	// - **Normal**: Normal.
+	//
+	// - **FinancialLocked**: Locked due to overdue payment.
 	//
 	// example:
 	//
@@ -106,7 +126,15 @@ type CreateVpcEndpointResponseBody struct {
 	//
 	// test
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The endpoint status. Valid values:
+	// The status of the endpoint. Valid values:
+	//
+	// - **Creating**: Creating.
+	//
+	// - **Active**: Active.
+	//
+	// - **Pending**: Updating.
+	//
+	// - **Deleting**: Deleting.
 	//
 	// example:
 	//
@@ -142,7 +170,11 @@ type CreateVpcEndpointResponseBody struct {
 	//
 	// vpc-hp356stwkxg3fn2xe****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// Specifies whether to support zone affinity for the endpoint domain name when connecting to the service. Valid values:
+	// Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:
+	//
+	// - **true**: Yes.
+	//
+	// - **false**: No.
 	//
 	// example:
 	//
