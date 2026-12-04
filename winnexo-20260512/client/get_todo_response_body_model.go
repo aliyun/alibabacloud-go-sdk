@@ -34,19 +34,19 @@ type GetTodoResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The single result returned when you query by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.
+	// The single result returned when querying by todoId. This field is empty for other query types. The field set is the same as the flattened structure of getTodoDetail.
 	//
 	// example:
 	//
-	// Sample to-do key-value pair
+	// {"todoId":"todo_abc123","status":"PENDING","priority":"MEDIUM","title":"Governance approval","summary":"To-do item summary","sourceContext":{"source":"openapi"},"completedByUserId":"42","completedAt":"2026-10-12 10:00:00","messageId":"msg-1","gmtCreate":"2026-10-12 10:00:00","gmtModified":"2026-10-12 10:00:00"}
 	Todo map[string]interface{} `json:"todo,omitempty" xml:"todo,omitempty"`
-	// The multiple results returned when you query by workItemId or messageId. This field is empty for todoId queries.
+	// The multiple results returned when querying by workItemId or messageId. This field is empty when querying by todoId.
 	Todos []*GetTodoResponseBodyTodos `json:"todos,omitempty" xml:"todos,omitempty" type:"Repeated"`
 }
 
@@ -117,7 +117,7 @@ func (s *GetTodoResponseBody) Validate() error {
 }
 
 type GetTodoResponseBodyTodos struct {
-	// The assignees.
+	// All assignees.
 	Assignees []*GetTodoResponseBodyTodosAssignees `json:"assignees,omitempty" xml:"assignees,omitempty" type:"Repeated"`
 	// The completion time in UTC+8.
 	//
@@ -143,7 +143,7 @@ type GetTodoResponseBodyTodos struct {
 	//
 	// 2026-10-12 10:00:00
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The ID of the assistant message. This field is empty if there is no conversation source.
+	// The assistant message ID. This field is empty if there is no conversation source.
 	//
 	// example:
 	//
@@ -155,23 +155,23 @@ type GetTodoResponseBodyTodos struct {
 	//
 	// MEDIUM
 	Priority *string `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The list of questions in the original JSONB format.
+	// The question list in raw JSONB format.
 	//
 	// example:
 	//
-	// q1=Sample question
+	// {"Whether to approve":"Approved"}
 	Questions map[string]interface{} `json:"questions,omitempty" xml:"questions,omitempty"`
-	// The response content in the original JSONB format.
+	// The answer payload in raw JSONB format.
 	//
 	// example:
 	//
-	// result=Approved
+	// {"answers":[{"question":"Whether to approve","answer":["Approved"]}]}
 	ResultPayload map[string]interface{} `json:"resultPayload,omitempty" xml:"resultPayload,omitempty"`
-	// The source context passed through in its original format.
+	// The source context passed through as-is.
 	//
 	// example:
 	//
-	// source=openapi
+	// {"source":"openapi"}
 	SourceContext map[string]interface{} `json:"sourceContext,omitempty" xml:"sourceContext,omitempty"`
 	// The primary status of the to-do item.
 	//
@@ -191,7 +191,7 @@ type GetTodoResponseBodyTodos struct {
 	//
 	// Governance approval
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The ID of the to-do item.
+	// The to-do item ID.
 	//
 	// example:
 	//
@@ -347,13 +347,13 @@ func (s *GetTodoResponseBodyTodos) Validate() error {
 }
 
 type GetTodoResponseBodyTodosAssignees struct {
-	// The processing time in UTC+8. This field is empty if the item is unprocessed.
+	// The action time in UTC+8. This field is empty if no action is taken.
 	//
 	// example:
 	//
 	// 2026-10-16T10:30:00+08:00
 	ActedAt *string `json:"actedAt,omitempty" xml:"actedAt,omitempty"`
-	// The source of the assignee. Valid values: ORIGINAL and TRANSFERRED.
+	// The source of the assignee. Valid values: ORIGINAL, TRANSFERRED.
 	//
 	// example:
 	//
@@ -377,7 +377,7 @@ type GetTodoResponseBodyTodosAssignees struct {
 	//
 	// PENDING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The user ID of the person who transferred the task. This field is populated only when the task is transferred.
+	// The user ID of the transferor. This field is populated only when the to-do item is transferred.
 	//
 	// example:
 	//

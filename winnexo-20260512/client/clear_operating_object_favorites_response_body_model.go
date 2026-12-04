@@ -30,19 +30,19 @@ type iClearOperatingObjectFavoritesResponseBody interface {
 }
 
 type ClearOperatingObjectFavoritesResponseBody struct {
-	// The status code. SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The graph name. You can call listGraphs to obtain the value.
+	// The name of the graph. You can call listGraphs to obtain the graph name.
 	//
 	// example:
 	//
 	// crm
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -54,19 +54,19 @@ type ClearOperatingObjectFavoritesResponseBody struct {
 	//
 	// contract
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The digital employee name (operating object name, optional).
+	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
 	//
 	// example:
 	//
 	// customer_assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The number of remaining followed objects within the specified scope.
+	// The number of remaining subscribed objects in the exact scope.
 	//
 	// example:
 	//
 	// 0
 	RemainingCount *int64 `json:"remainingCount,omitempty" xml:"remainingCount,omitempty"`
-	// The number of physical follow records that were actually deleted.
+	// The number of physical subscription records that are actually deleted.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ClearOperatingObjectFavoritesResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the remaining record count has been verified as zero within the same transaction.
+	// Specifies whether the remaining records have been verified to be zero within the same transaction.
 	//
 	// example:
 	//

@@ -52,7 +52,7 @@ type GetUserCreditUsageResponseBody struct {
 	//
 	// The current zone list is illegal.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The remaining credits in real time.
+	// The real-time remaining credits.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type GetUserCreditUsageResponseBody struct {
 	//
 	// string_value
 	ShadowCreditLimit *string `json:"shadowCreditLimit,omitempty" xml:"shadowCreditLimit,omitempty"`
-	// The remaining shadow credits in real time.
+	// The real-time remaining shadow credits.
 	//
 	// example:
 	//
 	// string_value
 	ShadowRemainingCredits *string `json:"shadowRemainingCredits,omitempty" xml:"shadowRemainingCredits,omitempty"`
-	// The consumed shadow credits in real time.
+	// The real-time consumed shadow credits.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type GetUserCreditUsageResponseBody struct {
 	//
 	// 10000
 	TenantId *int64 `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The consumed credits in real time.
+	// The real-time consumed credits.
 	//
 	// example:
 	//

@@ -36,13 +36,13 @@ type iDisableConversationShareResponseBody interface {
 }
 
 type DisableConversationShareResponseBody struct {
-	// The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DisableConversationShareResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the source one-on-one session.
+	// The source one-on-one session ID.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type DisableConversationShareResponseBody struct {
 	//
 	// null
 	SharePath *string `json:"sharePath,omitempty" xml:"sharePath,omitempty"`
-	// The share token. This token is present when sharing is enabled and can be used to access the public share preview API operation.
+	// The share token, which is present when sharing is enabled. This token can be used to access the public sharing preview API operation.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ type DisableConversationShareResponseBody struct {
 	//
 	// null
 	ShareUrl *string `json:"shareUrl,omitempty" xml:"shareUrl,omitempty"`
-	// The currently specified user group IDs.
+	// The currently specified user group ID.
 	//
 	// example:
 	//
 	// []
 	ShareUserGroupIds []*string `json:"shareUserGroupIds,omitempty" xml:"shareUserGroupIds,omitempty" type:"Repeated"`
-	// The list of most recently specified user IDs.
+	// The list of recently specified user IDs.
 	//
 	// example:
 	//

@@ -104,11 +104,11 @@ func (s *QuerySourceUsageTrendResponseBody) Validate() error {
 }
 
 type QuerySourceUsageTrendResponseBodyTrend struct {
-	// The start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime.
+	// The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime.
 	//
 	// example:
 	//
-	// Start time of the natural bucket with the selected time zone. The first bucket may start earlier than the startTime
+	// The start time of the natural bucket with the selected time zone. The first bucket may start earlier than startTime
 	BucketStart *string `json:"bucketStart,omitempty" xml:"bucketStart,omitempty"`
 	// The number of retrieval recalls.
 	//
@@ -116,7 +116,7 @@ type QuerySourceUsageTrendResponseBodyTrend struct {
 	//
 	// 1
 	RetrievalCount *int64 `json:"retrievalCount,omitempty" xml:"retrievalCount,omitempty"`
-	// The deduplicated number of sources with retrieval events.
+	// The deduplicated number of sources that have retrieval events.
 	//
 	// example:
 	//
@@ -128,13 +128,13 @@ type QuerySourceUsageTrendResponseBodyTrend struct {
 	//
 	// 4
 	SourceCount *int64 `json:"sourceCount,omitempty" xml:"sourceCount,omitempty"`
-	// The number of times used by the agent.
+	// The number of times used in agents.
 	//
 	// example:
 	//
 	// 2
 	UsageCount *int64 `json:"usageCount,omitempty" xml:"usageCount,omitempty"`
-	// The deduplicated number of sources with usage events.
+	// The deduplicated number of sources that have usage events.
 	//
 	// example:
 	//

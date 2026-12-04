@@ -36,13 +36,13 @@ type ListChatSessionsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether more pages are available.
+	// Indicates whether there is a next page.
 	//
 	// example:
 	//
 	// true
 	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListChatSessionsResponseBody struct {
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The number of entries per page. Default value: 10.
+	// The number of entries returned per page. Default value: 10.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListChatSessionsResponseBody struct {
 	//
 	// example:
 	//
-	// {}
+	// ["[]"]
 	Sessions []interface{} `json:"sessions,omitempty" xml:"sessions,omitempty" type:"Repeated"`
 	// The effective tenant ID.
 	//

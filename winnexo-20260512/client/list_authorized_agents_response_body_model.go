@@ -24,7 +24,7 @@ type ListAuthorizedAgentsResponseBody struct {
 	//
 	// example:
 	//
-	// string_value
+	// ["weather"]
 	AgentNames []*string `json:"agentNames,omitempty" xml:"agentNames,omitempty" type:"Repeated"`
 	// The status code.
 	//
@@ -32,7 +32,7 @@ type ListAuthorizedAgentsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//

@@ -20,19 +20,19 @@ type iSaveGroupOutputFileToPersonalResourceResponseBody interface {
 }
 
 type SaveGroupOutputFileToPersonalResourceResponseBody struct {
-	// SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -100,25 +100,25 @@ func (s *SaveGroupOutputFileToPersonalResourceResponseBody) Validate() error {
 }
 
 type SaveGroupOutputFileToPersonalResourceResponseBodyResults struct {
-	// The business error code (i18n key) returned upon failure.
+	// The business error code (i18n key), returned when the operation fails.
 	//
 	// example:
 	//
 	// ERR.Robject.UserOutput.ItemNotFound
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error description returned upon failure. The description is internationalized based on the request locale.
+	// The error description, returned when the operation fails. The description is internationalized based on the requested locale.
 	//
 	// example:
 	//
-	// Group output does not exist
+	// The group deliverable does not exist
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The output item ID.
+	// The deliverable detail ID.
 	//
 	// example:
 	//
 	// item-1
 	ItemId *string `json:"itemId,omitempty" xml:"itemId,omitempty"`
-	// The sourceId of the newly created resource, returned upon success.
+	// The source ID of the newly created resource, returned when the operation is successful.
 	//
 	// example:
 	//

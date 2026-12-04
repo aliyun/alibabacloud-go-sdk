@@ -32,7 +32,7 @@ type MoveGroupResourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The collaboration space ID.
+	// The ID of the collaboration workspace.
 	//
 	// example:
 	//
@@ -44,25 +44,25 @@ type MoveGroupResourceResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The directory ID before the move.
+	// The ID of the directory before the move.
 	//
 	// example:
 	//
 	// example
 	SourceDirectoryId *string `json:"sourceDirectoryId,omitempty" xml:"sourceDirectoryId,omitempty"`
-	// The ID of the moved resource. This value remains unchanged before and after the move.
+	// The ID of the moved resource. The ID remains unchanged before and after the move.
 	//
 	// example:
 	//
 	// example
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The directory ID after the move.
+	// The ID of the directory after the move.
 	//
 	// example:
 	//

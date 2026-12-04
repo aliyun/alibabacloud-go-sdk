@@ -30,15 +30,15 @@ type ListAliDingMinutesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether more pages are available.
+	// Indicates whether there is a next page.
 	//
 	// example:
 	//
 	// false
 	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
-	// The location clusters.
+	// The location clustering.
 	Items []*ListAliDingMinutesResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type ListAliDingMinutesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// John Doe
+	// Zhang San
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
 	// The execution duration of the asynchronous task.
 	//
@@ -152,7 +152,7 @@ type ListAliDingMinutesResponseBodyItems struct {
 	//
 	// 2026-09-08T10:00:00+08:00
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The DingTalk meeting minutes ID.
+	// The ID of the DingTalk meeting transcript.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type ListAliDingMinutesResponseBodyItems struct {
 	//
 	// 2026-09-08T09:00:00+08:00
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The task status. Running is returned upon submission.
+	// The task status. The value Running is returned immediately after the task is submitted.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type ListAliDingMinutesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Weekly Project Meeting
+	// Project weekly meeting
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 }
 

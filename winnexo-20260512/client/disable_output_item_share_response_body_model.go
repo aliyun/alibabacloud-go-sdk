@@ -42,7 +42,7 @@ type DisableOutputItemShareResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -72,25 +72,25 @@ type DisableOutputItemShareResponseBody struct {
 	//
 	// false
 	ShareEnabled *bool `json:"shareEnabled,omitempty" xml:"shareEnabled,omitempty"`
-	// The time when sharing was most recently enabled, in ISO 8601 format.
+	// The ISO 8601 time when sharing was most recently enabled.
 	//
 	// example:
 	//
 	// 2026-11-16T13:00:00+00:00
 	ShareEnabledAt *string `json:"shareEnabledAt,omitempty" xml:"shareEnabledAt,omitempty"`
-	// The relative path for internal sharing. This value is empty when sharing is disabled.
+	// The relative path for in-site sharing. Empty when sharing is disabled.
 	//
 	// example:
 	//
 	// null
 	SharePath *string `json:"sharePath,omitempty" xml:"sharePath,omitempty"`
-	// The sharing token. This token exists when sharing is enabled and can be used to access the public sharing preview API operation.
+	// The share token, which exists when sharing is enabled. You can use this token to access the public share preview API.
 	//
 	// example:
 	//
 	// null
 	ShareToken *string `json:"shareToken,omitempty" xml:"shareToken,omitempty"`
-	// The current absolute sharing URL. This value is empty when sharing is disabled.
+	// The current absolute share URL. Empty when sharing is disabled.
 	//
 	// example:
 	//

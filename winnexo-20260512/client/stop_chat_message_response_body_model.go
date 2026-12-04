@@ -34,7 +34,7 @@ type StopChatMessageResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The reason for stopping.
+	// The termination reason.
 	//
 	// example:
 	//

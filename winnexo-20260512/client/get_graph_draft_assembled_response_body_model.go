@@ -30,13 +30,13 @@ type GetGraphDraftAssembledResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The knowledge graph name.
+	// The graph name.
 	//
 	// example:
 	//
 	// crm_graph
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetGraphDraftAssembledResponseBody struct {
 	//
 	// 1.2.0
 	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
-	// The raw Graph Schema YAML text trimmed by READ permissions, with $ref references within the authorized subgraph retained.
+	// The raw YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
 	//
 	// This parameter is required.
 	//

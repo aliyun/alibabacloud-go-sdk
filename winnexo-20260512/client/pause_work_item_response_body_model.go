@@ -124,7 +124,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
 	Attachments []*PauseWorkItemResponseBodyAttachments `json:"attachments,omitempty" xml:"attachments,omitempty" type:"Repeated"`
 	// The business status (seven states).
 	//
@@ -132,25 +132,25 @@ type PauseWorkItemResponseBody struct {
 	//
 	// PROCESSING
 	BusinessStatus *string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty"`
-	// Specifies whether the caller can delete the item.
+	// Indicates whether the caller can delete the work item.
 	//
 	// example:
 	//
 	// false
 	CanDelete *bool `json:"canDelete,omitempty" xml:"canDelete,omitempty"`
-	// Specifies whether the caller can manage the item.
+	// Indicates whether the caller can manage the work item.
 	//
 	// example:
 	//
 	// false
 	CanManage *bool `json:"canManage,omitempty" xml:"canManage,omitempty"`
-	// Specifies whether the visibility scope can be adjusted independently.
+	// Indicates whether the visibility scope can be adjusted independently.
 	//
 	// example:
 	//
 	// false
 	CanManageVisibility *bool `json:"canManageVisibility,omitempty" xml:"canManageVisibility,omitempty"`
-	// Specifies whether the caller can rename the item.
+	// Indicates whether the caller can rename the work item.
 	//
 	// example:
 	//
@@ -162,17 +162,17 @@ type PauseWorkItemResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The collaboration space ID.
+	// The collaboration workspace ID.
 	//
 	// example:
 	//
 	// example
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The list of user IDs of collaborators.
+	// The list of user IDs of the collaborators.
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	CollaboratorUserIds []*int64 `json:"collaboratorUserIds,omitempty" xml:"collaboratorUserIds,omitempty" type:"Repeated"`
 	// The associated conversation ID.
 	//
@@ -180,7 +180,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// example
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// The creation time (ISO8601).
+	// The creation time, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The creation source. Valid values: DEFAULT and TASK.
+	// The creation source. Valid values: DEFAULT, TASK.
 	//
 	// example:
 	//
@@ -246,13 +246,13 @@ type PauseWorkItemResponseBody struct {
 	//
 	// WORKFLOW
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// The time when the item last entered the processing state (ISO8601).
+	// The time when the work item last entered the processing state, in ISO 8601 format.
 	//
 	// example:
 	//
 	// example
 	LastProcessingAt *string `json:"lastProcessingAt,omitempty" xml:"lastProcessingAt,omitempty"`
-	// Specifies whether the topic is a free exploration topic during the compatibility period.
+	// Indicates whether the topic is a free exploration topic during the compatibility period.
 	//
 	// example:
 	//
@@ -262,7 +262,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	MemberUserIds []*int64 `json:"memberUserIds,omitempty" xml:"memberUserIds,omitempty" type:"Repeated"`
 	// The error description.
 	//
@@ -270,7 +270,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The modification time (ISO8601).
+	// The modification time, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -282,7 +282,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// The personal pinning status for the caller.
+	// The personal pin status of the caller.
 	//
 	// example:
 	//
@@ -312,31 +312,31 @@ type PauseWorkItemResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The execution ID of the task.
+	// The task execution ID.
 	//
 	// example:
 	//
 	// example
 	SourceExecutionId *string `json:"sourceExecutionId,omitempty" xml:"sourceExecutionId,omitempty"`
-	// The source ID of the task.
+	// The task source ID.
 	//
 	// example:
 	//
 	// example
 	SourceTaskId *string `json:"sourceTaskId,omitempty" xml:"sourceTaskId,omitempty"`
-	// The source name of the task.
+	// The task source name.
 	//
 	// example:
 	//
 	// example
 	SourceTaskName *string `json:"sourceTaskName,omitempty" xml:"sourceTaskName,omitempty"`
-	// The trigger key of the task.
+	// The task trigger key.
 	//
 	// example:
 	//
 	// example
 	SourceTriggerKey *string `json:"sourceTriggerKey,omitempty" xml:"sourceTriggerKey,omitempty"`
-	// The source type of the task.
+	// The task source type.
 	//
 	// example:
 	//
@@ -354,7 +354,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// example
 	TriggerTimezone *string `json:"triggerTimezone,omitempty" xml:"triggerTimezone,omitempty"`
-	// The trigger time of the task (ISO8601).
+	// The task trigger time, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -372,7 +372,7 @@ type PauseWorkItemResponseBody struct {
 	//
 	// example
 	Visibility *string `json:"visibility,omitempty" xml:"visibility,omitempty"`
-	// The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+	// The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
 	//
 	// example:
 	//
@@ -390,11 +390,11 @@ type PauseWorkItemResponseBody struct {
 	//
 	// example
 	WorkflowStatus *string `json:"workflowStatus,omitempty" xml:"workflowStatus,omitempty"`
-	// The list of IDs of bound workflow templates.
+	// The list of bound workflow template IDs.
 	//
 	// example:
 	//
-	// example
+	// ["tpl_example"]
 	WorkflowTemplateIds []*string `json:"workflowTemplateIds,omitempty" xml:"workflowTemplateIds,omitempty" type:"Repeated"`
 }
 
@@ -864,31 +864,31 @@ type PauseWorkItemResponseBodyAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
+	// The access URL of the attachment (OpenAPI 302 redirect).
 	//
 	// example:
 	//
 	// example
 	RefUrl *string `json:"refUrl,omitempty" xml:"refUrl,omitempty"`
-	// The resource ID of the attachment.
+	// The attachment resource ID.
 	//
 	// example:
 	//
 	// example
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The resource type of the attachment.
+	// The attachment resource type.
 	//
 	// example:
 	//
 	// example
 	ResourceKind *string `json:"resourceKind,omitempty" xml:"resourceKind,omitempty"`
-	// The size of the attachment in bytes.
+	// The attachment size in bytes.
 	//
 	// example:
 	//
 	// 1
 	SizeBytes *int64 `json:"sizeBytes,omitempty" xml:"sizeBytes,omitempty"`
-	// The title of the attachment.
+	// The attachment title.
 	//
 	// example:
 	//

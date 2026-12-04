@@ -30,7 +30,7 @@ type GetWorkItemAttachmentAccessResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

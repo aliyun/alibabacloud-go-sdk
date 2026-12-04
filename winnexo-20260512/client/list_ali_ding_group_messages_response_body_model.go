@@ -30,7 +30,7 @@ type ListAliDingGroupMessagesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether more pages are available.
+	// Indicates whether there is a next page.
 	//
 	// example:
 	//
@@ -38,13 +38,13 @@ type ListAliDingGroupMessagesResponseBody struct {
 	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
 	// The file information.
 	Items []*ListAliDingGroupMessagesResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The time when the next plan is scheduled.
+	// The time when next_plan is scheduled.
 	//
 	// example:
 	//
@@ -158,15 +158,15 @@ type ListAliDingGroupMessagesResponseBodyItems struct {
 	//
 	// - **MARKDOWN**: Markdown message.
 	//
-	// - **ACTIONCARD**: card message.
+	// - **ACTIONCARD**: Card message.
 	//
-	// > Markdown messages do not support message buttons.
+	// > Message buttons are not supported in Markdown messages.
 	//
 	// example:
 	//
 	// FILE
 	MessageType *string `json:"messageType,omitempty" xml:"messageType,omitempty"`
-	// The DingTalk ID of the business-side customer service representative.
+	// The DingTalk ID of the enterprise customer service representative.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type ListAliDingGroupMessagesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// John
+	// John Doe
 	SenderName *string `json:"senderName,omitempty" xml:"senderName,omitempty"`
 }
 
@@ -283,31 +283,31 @@ type ListAliDingGroupMessagesResponseBodyItemsAttachments struct {
 	//
 	// 1000
 	DurationMs *int64 `json:"durationMs,omitempty" xml:"durationMs,omitempty"`
-	// The new file name. This parameter is optional. If you do not specify this parameter or set it to an empty string, the original file name is retained.
+	// The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.
 	//
 	// example:
 	//
 	// Plan.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The file size, in **bytes**.
+	// The file size in **bytes**.
 	//
 	// example:
 	//
 	// 102400
 	FileSize *int64 `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
-	// The thumbnail height, in pixels.
+	// The thumbnail height in pixels.
 	//
 	// example:
 	//
 	// 1080
 	Height *int64 `json:"height,omitempty" xml:"height,omitempty"`
-	// The media type. The file name extension is in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.
+	// The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.
 	//
 	// example:
 	//
 	// application/pdf
 	MimeType *string `json:"mimeType,omitempty" xml:"mimeType,omitempty"`
-	// The image width, in pixels.
+	// The image width in pixels.
 	//
 	// example:
 	//

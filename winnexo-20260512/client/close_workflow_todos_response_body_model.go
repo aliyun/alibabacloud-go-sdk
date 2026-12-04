@@ -22,7 +22,7 @@ type iCloseWorkflowTodosResponseBody interface {
 }
 
 type CloseWorkflowTodosResponseBody struct {
-	// The number of closed to-do items. The value is 0 for idempotent repeated calls.
+	// The number of closed to-do items. For idempotent repeated calls, the value is 0.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CloseWorkflowTodosResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The workflow ID, returned as provided.
+	// The workflow ID, returned as is.
 	//
 	// example:
 	//

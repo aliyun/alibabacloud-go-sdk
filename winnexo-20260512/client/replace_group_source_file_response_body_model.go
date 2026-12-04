@@ -32,25 +32,25 @@ type iReplaceGroupSourceFileResponseBody interface {
 }
 
 type ReplaceGroupSourceFileResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.	- / InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.	- or InvalidParameter.*.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The OSS persistent storage path of the replacement file.
+	// The OSS persistence address of the replaced file.
 	//
 	// example:
 	//
 	// oss://example/new.txt
 	FilePath *string `json:"filePath,omitempty" xml:"filePath,omitempty"`
-	// The OSS persistent storage path of the replacement file.
+	// The OSS persistence address of the replaced file.
 	//
 	// example:
 	//
 	// https://example.com/new.txt
 	FilePublicUrl *string `json:"filePublicUrl,omitempty" xml:"filePublicUrl,omitempty"`
-	// The file record ID of the replacement file.
+	// The record ID of the replaced file.
 	//
 	// example:
 	//
@@ -66,9 +66,9 @@ type ReplaceGroupSourceFileResponseBody struct {
 	//
 	// example:
 	//
-	// Project resources
+	// Project materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

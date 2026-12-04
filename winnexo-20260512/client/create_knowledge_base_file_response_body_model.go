@@ -66,17 +66,13 @@ type CreateKnowledgeBaseFileResponseBody struct {
 	//
 	// 911656E1-9A09-5C77-BAAD-915EB4958D68
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The export scope. Valid values:
-	//
-	// - ALL: all.
-	//
-	// - SELECT: selected rows.
+	// The export scope. Valid values: ALL: all data. SELECT: selected rows.
 	//
 	// example:
 	//
 	// user_info projects pull_requests hook gists emails
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The unique identifier on the business system side, which is the business ID.
+	// The unique identifier in the business system, which is the business ID.
 	//
 	// example:
 	//

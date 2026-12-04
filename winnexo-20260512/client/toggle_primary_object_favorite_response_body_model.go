@@ -28,13 +28,13 @@ type TogglePrimaryObjectFavoriteResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The total number of follows by the user for the specified object type.
+	// The total number of follows for the user for this object type.
 	//
 	// example:
 	//
 	// 1
 	FavoriteCount *int64 `json:"favoriteCount,omitempty" xml:"favoriteCount,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -123,13 +123,13 @@ type TogglePrimaryObjectFavoriteResponseBodyResults struct {
 	//
 	// true
 	IsFavorited *bool `json:"isFavorited,omitempty" xml:"isFavorited,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// string_value
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The ID of the aligned object: target ID or KR ID.
+	// The ID of the aligned object, which is the objective ID or KR ID.
 	//
 	// example:
 	//

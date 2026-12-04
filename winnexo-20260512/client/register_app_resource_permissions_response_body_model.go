@@ -26,15 +26,15 @@ type RegisterAppResourcePermissionsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description. Empty if the request is successful.
+	// The error description. This parameter is empty if the request is successful.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The created or idempotently matched permission records.
+	// The newly created or idempotently matched permission records.
 	Records []*RegisterAppResourcePermissionsResponseBodyRecords `json:"records,omitempty" xml:"records,omitempty" type:"Repeated"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type RegisterAppResourcePermissionsResponseBodyRecords struct {
 	//
 	// 2026-10-16T10:30:00+08:00
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The expiration time with a time zone. If omitted, the permissions never expire.
+	// The expiration time with time zone. If omitted, the permissions never expire.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type RegisterAppResourcePermissionsResponseBodyRecords struct {
 	//
 	// 10086
 	GrantedBy *string `json:"grantedBy,omitempty" xml:"grantedBy,omitempty"`
-	// The principal ID. Omit this parameter for ALL_USERS.
+	// The principal ID. This parameter is omitted for ALL_USERS.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type RegisterAppResourcePermissionsResponseBodyRecords struct {
 	//
 	// Zhang San
 	GranteeName *string `json:"granteeName,omitempty" xml:"granteeName,omitempty"`
-	// The tenant to which the cross-tenant USER belongs.
+	// The tenant to which the cross-tenant user belongs.
 	//
 	// example:
 	//
@@ -154,13 +154,13 @@ type RegisterAppResourcePermissionsResponseBodyRecords struct {
 	//
 	// 1001
 	PermissionId *int64 `json:"permissionId,omitempty" xml:"permissionId,omitempty"`
-	// The dot-separated resource key with the first segment as the APP application key.
+	// The dot-separated resource key with the application key as the first segment.
 	//
 	// example:
 	//
 	// app.demo.resource_1
 	ResourceKey *string `json:"resourceKey,omitempty" xml:"resourceKey,omitempty"`
-	// The resource type. Fixed to APP_RESOURCE.
+	// The resource type. Set the value to APP_RESOURCE.
 	//
 	// example:
 	//

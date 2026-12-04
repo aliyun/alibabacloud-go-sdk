@@ -84,23 +84,23 @@ type GetWorkflowInstanceResponseBody struct {
 	//
 	// 2026-10-16T10:30:00+08:00
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The first active node. This value is null when the instance reaches a terminal state.
+	// The first active node. This value is null in the terminal state.
 	CurrentNode *GetWorkflowInstanceResponseBodyCurrentNode `json:"currentNode,omitempty" xml:"currentNode,omitempty" type:"Struct"`
-	// All active nodes. Parallel DAGs are supported.
+	// All active nodes, which support parallel DAGs.
 	CurrentNodes []*GetWorkflowInstanceResponseBodyCurrentNodes `json:"currentNodes,omitempty" xml:"currentNodes,omitempty" type:"Repeated"`
-	// The time when the current plan reached a terminal state. This value is null if the plan has not ended.
+	// The time when the current plan reached the terminal state. This value is null if the plan has not ended.
 	//
 	// example:
 	//
 	// 2026-10-16T10:30:00+08:00
 	EndedAt *string `json:"endedAt,omitempty" xml:"endedAt,omitempty"`
-	// The external initiator label. This label is not used for authentication.
+	// The external initiator label, which is not used for authentication.
 	//
 	// example:
 	//
-	// External Initiator Zhang San
+	// External initiator Zhang San
 	Initiator *string `json:"initiator,omitempty" xml:"initiator,omitempty"`
-	// The stable logical instance ID. This ID does not change when the work item is restarted.
+	// The stable logical instance ID, which remains unchanged when the work item is restarted.
 	//
 	// example:
 	//
@@ -144,19 +144,19 @@ type GetWorkflowInstanceResponseBody struct {
 	//
 	// 3
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The current run ID. This ID changes after a restart.
+	// The current run ID, which changes after a restart.
 	//
 	// example:
 	//
 	// run_20261016_abc123
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
+	// The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.
 	//
 	// example:
 	//
 	// RUNNING
 	RuntimeStatus *string `json:"runtimeStatus,omitempty" xml:"runtimeStatus,omitempty"`
-	// The time when the current plan node started for the first time. This value is null if the node has not been executed.
+	// The time when the current plan node was first started. This value is null if the node has not been executed.
 	//
 	// example:
 	//
@@ -448,7 +448,7 @@ type GetWorkflowInstanceResponseBodyCurrentNode struct {
 	//
 	// Zhang San
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The identifier of the handler or digital worker.
+	// The identifier of the handler or digital employee.
 	//
 	// example:
 	//
@@ -553,7 +553,7 @@ type GetWorkflowInstanceResponseBodyCurrentNodes struct {
 	//
 	// Zhang San
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The identifier of the handler or digital worker.
+	// The identifier of the handler or digital employee.
 	//
 	// example:
 	//
@@ -658,7 +658,7 @@ type GetWorkflowInstanceResponseBodyProgress struct {
 	//
 	// 3
 	CompletedCount *int64 `json:"completedCount,omitempty" xml:"completedCount,omitempty"`
-	// The total number of visible nodes in the current graph. This number is not fixed to six.
+	// The total number of visible nodes in the current graph, which is not fixed at six.
 	//
 	// example:
 	//

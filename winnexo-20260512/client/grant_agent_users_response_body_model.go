@@ -26,13 +26,13 @@ type GrantAgentUsersResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The number of authorization records processed in this request, including both newly created and updated records.
+	// The number of authorization records processed in this request, including newly created and updated records.
 	//
 	// example:
 	//
 	// 1
 	GrantedCount *int64 `json:"grantedCount,omitempty" xml:"grantedCount,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//

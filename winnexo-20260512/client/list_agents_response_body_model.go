@@ -26,9 +26,9 @@ type ListAgentsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The list of skill cards.
+	// The list of Skill cards.
 	Items []*ListAgentsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type ListAgentsResponseBodyItems struct {
 	//
 	// string_value
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Indicates whether the account is activated.
+	// Specifies whether the account is activated.
 	//
 	// example:
 	//

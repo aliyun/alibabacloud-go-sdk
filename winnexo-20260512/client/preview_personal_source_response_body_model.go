@@ -72,13 +72,13 @@ type PreviewPersonalSourceResponseBody struct {
 	//
 	// https://example.com/winnexo/resource
 	PreviewUrl *string `json:"previewUrl,omitempty" xml:"previewUrl,omitempty"`
-	// The public download URL of the file.
+	// The public download URL, which is the URL of the downloadable file.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	PublicUrl *string `json:"publicUrl,omitempty" xml:"publicUrl,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

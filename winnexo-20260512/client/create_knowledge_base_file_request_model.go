@@ -42,7 +42,7 @@ type iCreateKnowledgeBaseFileRequest interface {
 }
 
 type CreateKnowledgeBaseFileRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type CreateKnowledgeBaseFileRequest struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The file name extension. This parameter is optional. Examples: pdf and docx.
+	// The file name extension, such as pdf or docx. This parameter is optional.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateKnowledgeBaseFileRequest struct {
 	//
 	// exampleFileRecordId
 	FileRecordId *string `json:"fileRecordId,omitempty" xml:"fileRecordId,omitempty"`
-	// Not supported. Ignore this parameter.
+	// This parameter is not supported and is ignored.
 	//
 	// example:
 	//
@@ -106,25 +106,25 @@ type CreateKnowledgeBaseFileRequest struct {
 	//
 	// oklabs_tongyici
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the digital employee (operating object name). This parameter is optional.
+	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The resource labels. This parameter is optional. Specify a JSON string list, such as ["tagA","tagB"].
+	// The resource tags. This parameter is optional and is a JSON string array, such as ["tagA","tagB"].
 	//
 	// example:
 	//

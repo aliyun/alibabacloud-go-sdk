@@ -32,13 +32,13 @@ type ListGroupDirectoryResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The immediate subdirectories and resources on the current page. The queried directory itself is not included, and results are not recursively expanded.
+	// The direct child directories and resources on the current page. The queried directory itself is not included, and the results are not recursively expanded.
 	//
 	// example:
 	//
 	// []
 	Items []*ListGroupDirectoryResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The error description.
+	// The error message.
 	//
 	// example:
 	//
@@ -56,13 +56,13 @@ type ListGroupDirectoryResponseBody struct {
 	//
 	// 20
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of entries after filtering and before pagination. This includes both physical content and referenced content that match the filter criteria.
+	// The total number of items before pagination after filtering, including matched physical content and referenced content.
 	//
 	// example:
 	//
@@ -155,19 +155,19 @@ func (s *ListGroupDirectoryResponseBody) Validate() error {
 }
 
 type ListGroupDirectoryResponseBodyItems struct {
-	// The name of the directory creator or resource submitter.
+	// The name of the directory creator or the resource submitter.
 	//
 	// example:
 	//
 	// example
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
-	// The directory ownership category. This follows the service output, such as normal.
+	// The directory ownership category. The output of the service is used, such as normal.
 	//
 	// example:
 	//
 	// example
 	DirectoryKind *string `json:"directoryKind,omitempty" xml:"directoryKind,omitempty"`
-	// The directory type. Physical directories within the space have a value of GROUP. Reference directories retain their original type.
+	// The directory type. The value is GROUP for physical directories in the workspace. Reference directories retain their original types.
 	//
 	// example:
 	//
@@ -185,55 +185,55 @@ type ListGroupDirectoryResponseBodyItems struct {
 	//
 	// 1
 	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The directoryId of a directory or the sourceId of a resource.
+	// The directoryId of the directory or the sourceId of the resource.
 	//
 	// example:
 	//
 	// source_example
 	ItemId *string `json:"itemId,omitempty" xml:"itemId,omitempty"`
-	// The content type. Valid values: directory (subdirectory) and resource.
+	// The content type. Valid values: directory and resource.
 	//
 	// example:
 	//
 	// resource
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// The name of the last modifier.
+	// The name of the user who last modified the item.
 	//
 	// example:
 	//
 	// example
 	ModifierName *string `json:"modifierName,omitempty" xml:"modifierName,omitempty"`
-	// The content name.
+	// The name of the content.
 	//
 	// example:
 	//
-	// Project Resources
+	// Project resources
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of resource object bindings. This may be empty if metadata is missing or for referenced resources.
+	// The list of resource object bindings. This list may be empty if metadata is missing or for referenced resources.
 	//
 	// example:
 	//
 	// []
 	ObjectBindings []*ListGroupDirectoryResponseBodyItemsObjectBindings `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// Indicates whether the content is a read-only reference. A value of false does not indicate write permissions. Write operations still require creator or space administrator permissions.
+	// Specifies whether the content is a read-only reference. A value of false does not indicate that you have write permissions. Write operations still require the permissions of the creator or storage management administrator.
 	//
 	// example:
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The resource ownership category. This follows the service output.
+	// The resource ownership category. The output of the service is used.
 	//
 	// example:
 	//
 	// example
 	SourceKind *string `json:"sourceKind,omitempty" xml:"sourceKind,omitempty"`
-	// The resource parsing status. This field has a value only for resource items.
+	// The resource parsing status. This parameter has a value for resource items.
 	//
 	// example:
 	//
 	// READY
 	SourceStatus *string `json:"sourceStatus,omitempty" xml:"sourceStatus,omitempty"`
-	// The resource type. This field has a value only for resource items. The type display rules of the service are used.
+	// The resource type. This parameter has a value for resource items. The type display rules of the service are used.
 	//
 	// example:
 	//
@@ -389,7 +389,7 @@ func (s *ListGroupDirectoryResponseBodyItems) Validate() error {
 }
 
 type ListGroupDirectoryResponseBodyItemsObjectBindings struct {
-	// The name of the knowledge graph to which the binding belongs.
+	// The name of the graph to which the binding belongs.
 	//
 	// example:
 	//

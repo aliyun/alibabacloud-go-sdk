@@ -36,7 +36,7 @@ type iEnableConversationShareResponseBody interface {
 }
 
 type EnableConversationShareResponseBody struct {
-  // The result code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+  // SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
   // 
   // example:
   // 
@@ -54,7 +54,7 @@ type EnableConversationShareResponseBody struct {
   // 
   // 019FF406-1B10-0065-A97D-2D1920C2A03D
   RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-  // The ID of the source single-chat session.
+  // The source single-chat session ID.
   // 
   // example:
   // 
@@ -78,19 +78,19 @@ type EnableConversationShareResponseBody struct {
   // 
   // 2026-11-16T13:00:00+00:00
   ShareEnabledAt *string `json:"shareEnabledAt,omitempty" xml:"shareEnabledAt,omitempty"`
-  // The relative path for in-site sharing. This value is empty when sharing is disabled.
+  // The relative path for in-site sharing. This field is empty when sharing is disabled.
   // 
   // example:
   // 
   // /10001/share/chat/token
   SharePath *string `json:"sharePath,omitempty" xml:"sharePath,omitempty"`
-  // The sharing token. This token is present when sharing is enabled and can be used to access the public sharing preview API operation.
+  // The share token, which is present when sharing is enabled. You can use this token to access the public share preview API operation.
   // 
   // example:
   // 
   // exampleShareToken
   ShareToken *string `json:"shareToken,omitempty" xml:"shareToken,omitempty"`
-  // The absolute URL of the current sharing link. This value is empty when sharing is disabled.
+  // The absolute URL of the current share. This field is empty when sharing is disabled.
   // 
   // example:
   // 

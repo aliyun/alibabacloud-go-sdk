@@ -34,7 +34,7 @@ type GetChatSessionResponseBody struct {
 	//
 	// successful
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The message data details structure.
+	// The message data detail structure.
 	Messages []*GetChatSessionResponseBodyMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -124,13 +124,13 @@ type GetChatSessionResponseBodyMessages struct {
 	//
 	// Sample content
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Indicates whether the LLM context was cleared after this message.
+	// Indicates whether the large language model (LLM) context is cleared after this message.
 	//
 	// example:
 	//
 	// true
 	ContextCleared *bool `json:"contextCleared,omitempty" xml:"contextCleared,omitempty"`
-	// Indicates whether the message was copied from a shared conversation.
+	// Indicates whether the message is copied from a shared continued chat.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type GetChatSessionResponseBodyMessages struct {
 	//
 	// example:
 	//
-	// 1
+	// {"source":"openapi"}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
 	// The type.
 	//
@@ -160,7 +160,7 @@ type GetChatSessionResponseBodyMessages struct {
 	//
 	// string_value
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
-	// The username of the sharing source. This field has a value only when from_share is set to True.
+	// The username of the share source. This parameter has a value only when `from_share` is set to `True`.
 	//
 	// example:
 	//
@@ -313,13 +313,13 @@ func (s *GetChatSessionResponseBodyMessages) Validate() error {
 }
 
 type GetChatSessionResponseBodySession struct {
-	// 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+	// The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
 	//
 	// example:
 	//
 	// ACTIVE
 	ConversationArchiveStatus *string `json:"conversationArchiveStatus,omitempty" xml:"conversationArchiveStatus,omitempty"`
-	// 会话归档完成时间戳（秒）
+	// The timestamp when the conversation archiving is completed, in seconds.
 	//
 	// example:
 	//
@@ -337,19 +337,19 @@ type GetChatSessionResponseBodySession struct {
 	//
 	// exampleId
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Indicates whether the creation time exceeds 30 days.
+	// Indicates whether the creation time is more than 30 days ago.
 	//
 	// example:
 	//
 	// true
 	IsExpired *bool `json:"isExpired,omitempty" xml:"isExpired,omitempty"`
-	// The session metadata.
+	// The conversation metadata.
 	//
 	// example:
 	//
-	// exampleObjectId
+	// {"source":"openapi"}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The abstract model name used by the session. Valid values: quick, standard, and flagship.
+	// The abstract model name used for the session (quick/standard/flagship).
 	//
 	// example:
 	//
@@ -361,7 +361,7 @@ type GetChatSessionResponseBodySession struct {
 	//
 	// string_value
 	Object *string `json:"object,omitempty" xml:"object,omitempty"`
-	// The associated object ID.
+	// The ID of the associated object.
 	//
 	// example:
 	//
@@ -371,7 +371,7 @@ type GetChatSessionResponseBodySession struct {
 	//
 	// example:
 	//
-	// string_value
+	// ["Customer"]
 	OperatingObjectName []*string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty" type:"Repeated"`
 	// The title.
 	//

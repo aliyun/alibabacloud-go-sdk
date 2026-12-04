@@ -34,13 +34,13 @@ type GetAliDingMinutesContentResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The DingTalk minutes ID.
+	// The DingTalk meeting minutes ID.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type GetAliDingMinutesContentResponseBody struct {
 	//
 	// request-id
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The intelligent meeting summary content.
+	// The content of the intelligent meeting summary.
 	//
 	// example:
 	//
@@ -62,15 +62,15 @@ type GetAliDingMinutesContentResponseBody struct {
 	//
 	// example:
 	//
-	// Weekly Project Meeting
+	// Project Weekly Meeting
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The to-do item details.
+	// The content of the to-do details.
 	//
 	// example:
 	//
 	// {"dingtalkTodoList":[]}
 	TodoContent *string `json:"todoContent,omitempty" xml:"todoContent,omitempty"`
-	// The speech-type execution parameters.
+	// The execution parameters for the speech type.
 	Transcription []*GetAliDingMinutesContentResponseBodyTranscription `json:"transcription,omitempty" xml:"transcription,omitempty" type:"Repeated"`
 }
 
@@ -172,13 +172,13 @@ type GetAliDingMinutesContentResponseBodyTranscription struct {
 	//
 	// example:
 	//
-	// Meeting started
+	// Meeting starts
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The speaker.
 	//
 	// example:
 	//
-	// John
+	// Zhang San
 	Speaker *string `json:"speaker,omitempty" xml:"speaker,omitempty"`
 	// The avatar of the speaker. An empty string is returned if no avatar is available.
 	//

@@ -40,13 +40,13 @@ type ResolveWorkItemAttachmentAccessResponseBody struct {
 	//
 	// example
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

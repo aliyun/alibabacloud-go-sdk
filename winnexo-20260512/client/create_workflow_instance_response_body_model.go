@@ -60,7 +60,7 @@ type iCreateWorkflowInstanceResponseBody interface {
 }
 
 type CreateWorkflowInstanceResponseBody struct {
-	// The unique external requirement ID in the workspace.
+	// The unique external requirement ID within the workspace.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type CreateWorkflowInstanceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The collaboration workspace ID.
+	// The ID of the collaboration workspace.
 	//
 	// example:
 	//
@@ -84,21 +84,21 @@ type CreateWorkflowInstanceResponseBody struct {
 	//
 	// 2026-10-16T10:30:00+08:00
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The first active node. This value is null in the desired state.
+	// The first active node. This value is null in the terminal state.
 	CurrentNode *CreateWorkflowInstanceResponseBodyCurrentNode `json:"currentNode,omitempty" xml:"currentNode,omitempty" type:"Struct"`
 	// All active nodes. Parallel DAGs are supported.
 	CurrentNodes []*CreateWorkflowInstanceResponseBodyCurrentNodes `json:"currentNodes,omitempty" xml:"currentNodes,omitempty" type:"Repeated"`
-	// The time when the current plan reached the desired state. This value is null if the plan has not ended.
+	// The time when the current plan reached the terminal state. This value is null if the plan has not ended.
 	//
 	// example:
 	//
 	// 2026-10-16T10:30:00+08:00
 	EndedAt *string `json:"endedAt,omitempty" xml:"endedAt,omitempty"`
-	// The external initiator label. This label is not used for authentication.
+	// The label of the external initiator. This field is not used for authentication.
 	//
 	// example:
 	//
-	// External Initiator Zhang San
+	// External initiator Zhang San
 	Initiator *string `json:"initiator,omitempty" xml:"initiator,omitempty"`
 	// The stable logical instance ID. This ID does not change when the work item is restarted.
 	//
@@ -118,13 +118,13 @@ type CreateWorkflowInstanceResponseBody struct {
 	//
 	// ALL
 	PauseScope *string `json:"pauseScope,omitempty" xml:"pauseScope,omitempty"`
-	// The current physical plan revision ID.
+	// The revision ID of the current physical plan.
 	//
 	// example:
 	//
 	// plan_20261016_abc123
 	PlanId *string `json:"planId,omitempty" xml:"planId,omitempty"`
-	// The visible graph progress.
+	// The progress of the visible graph.
 	Progress *CreateWorkflowInstanceResponseBodyProgress `json:"progress,omitempty" xml:"progress,omitempty" type:"Struct"`
 	// The request tracking ID.
 	//
@@ -138,13 +138,13 @@ type CreateWorkflowInstanceResponseBody struct {
 	//
 	// APPROVED
 	ReviewStatus *string `json:"reviewStatus,omitempty" xml:"reviewStatus,omitempty"`
-	// The current physical plan revision number.
+	// The revision number of the current physical plan.
 	//
 	// example:
 	//
 	// 3
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The current run ID. This ID changes after a restart.
+	// The ID of the current run. This ID changes after a restart.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type CreateWorkflowInstanceResponseBody struct {
 	//
 	// RUNNING
 	RuntimeStatus *string `json:"runtimeStatus,omitempty" xml:"runtimeStatus,omitempty"`
-	// The time when the current plan node started for the first time. This value is null if the node has not been executed.
+	// The time when the current plan node was first started. This value is null if the node has not been executed.
 	//
 	// example:
 	//
@@ -174,19 +174,19 @@ type CreateWorkflowInstanceResponseBody struct {
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The workflow template ID bound during creation.
+	// The ID of the workflow template bound at creation.
 	//
 	// example:
 	//
 	// wft_20261016_abc123
 	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
-	// The current requirement title.
+	// The current title of the requirement.
 	//
 	// example:
 	//
-	// Quarterly Business Analysis Report
+	// Quarterly business analysis report
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The associated work item ID.
+	// The ID of the associated work item.
 	//
 	// example:
 	//
@@ -448,7 +448,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNode struct {
 	//
 	// Zhang San
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The identifier of the handler or digital worker.
+	// The identifier of the handler or digital employee.
 	//
 	// example:
 	//
@@ -464,7 +464,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNode struct {
 	//
 	// example:
 	//
-	// Requirement Confirmation
+	// Requirement confirmation
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
 	// The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
 	//
@@ -553,7 +553,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNodes struct {
 	//
 	// Zhang San
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The identifier of the handler or digital worker.
+	// The identifier of the handler or digital employee.
 	//
 	// example:
 	//
@@ -569,7 +569,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNodes struct {
 	//
 	// example:
 	//
-	// Requirement Confirmation
+	// Requirement confirmation
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
 	// The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
 	//
@@ -658,7 +658,7 @@ type CreateWorkflowInstanceResponseBodyProgress struct {
 	//
 	// 3
 	CompletedCount *int64 `json:"completedCount,omitempty" xml:"completedCount,omitempty"`
-	// The total number of visible nodes in the current graph. This is not fixed to six nodes.
+	// The total number of visible nodes in the current graph. This value is not fixed to six nodes.
 	//
 	// example:
 	//

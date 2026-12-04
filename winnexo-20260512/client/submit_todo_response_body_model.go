@@ -32,7 +32,7 @@ type SubmitTodoResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The completion time in ISO 8601 UTC format. This format differs from other fields formatted in UTC+8.
+	// The completion time in ISO 8601 UTC format. This format differs from other fields that use UTC+8 formatting.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type SubmitTodoResponseBody struct {
 	//
 	// COMPLETED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The answer array. The original text of the question must align with the to-do question.
+	// The answer array. The original text of the question must align with the to-do task question.
 	//
 	// example:
 	//

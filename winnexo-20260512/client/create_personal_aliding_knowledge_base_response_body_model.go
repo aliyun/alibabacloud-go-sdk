@@ -42,19 +42,19 @@ type CreatePersonalAlidingKnowledgeBaseResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The creation time in ISO 8601 format.
+	// The creation time in ISO8601 format.
 	//
 	// example:
 	//
 	// 2025-11-14T02:18:27Z
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The knowledge base URL. This echoes the input parameter for the caller to verify alignment.
+	// The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	KbUrl *string `json:"kbUrl,omitempty" xml:"kbUrl,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type CreatePersonalAlidingKnowledgeBaseResponseBody struct {
 	//
 	// p-toolset-3dcef7ca-31b9-4d1c-8692-1ef03099cad3
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the digital employee (operating object name, optional).
+	// The name of the digital employee, which is the operating object name. This parameter is optional.
 	//
 	// example:
 	//
@@ -80,9 +80,9 @@ type CreatePersonalAlidingKnowledgeBaseResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// The status. Valid values:
 	//
-	// - 200: Succeeded.
+	// - 200: Success.
 	//
-	// - 500: Failed.
+	// - 500: Failure.
 	//
 	// example:
 	//

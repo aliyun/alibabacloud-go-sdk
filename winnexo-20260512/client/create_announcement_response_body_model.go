@@ -28,7 +28,7 @@ type iCreateAnnouncementResponseBody interface {
 }
 
 type CreateAnnouncementResponseBody struct {
-	// The business ID of the notice.
+	// The business ID of the announcement.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type CreateAnnouncementResponseBody struct {
 	//
 	// 10001
 	CreatedBy *int64 `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The publish time in ISO 8601 format. This field is empty for drafts.
+	// The publish time in ISO 8601 format. This parameter is empty for drafts.
 	//
 	// example:
 	//
@@ -64,15 +64,15 @@ type CreateAnnouncementResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: retains the previously uploaded dictionary.
+	// The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.
 	//
 	// example:
 	//
 	// PLATFORM
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The refund status. You need to query and confirm the refund status during the refund process. Valid values:
+	// The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
 	//
-	// - SUCCESS: All succeeded.
+	// - SUCCESS: All successful.
 	//
 	// - FAIL: Failed.
 	//

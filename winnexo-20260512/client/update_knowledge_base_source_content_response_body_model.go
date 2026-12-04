@@ -52,7 +52,7 @@ type UpdateKnowledgeBaseSourceContentResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The unique identifier on the business system side, that is, the business ID.
+	// The unique identifier on the business system side, which is the business ID.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +68,7 @@ type UpdateKnowledgeBaseSourceContentResponseBody struct {
 	//
 	// string_value
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The task running status.
+	// The running status of the task.
 	//
 	// This parameter is required.
 	//

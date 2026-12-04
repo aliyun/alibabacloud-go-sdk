@@ -34,7 +34,7 @@ type iCreatePersonalDingtalkMeetingRequest interface {
 }
 
 type CreatePersonalDingtalkMeetingRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -66,25 +66,25 @@ type CreatePersonalDingtalkMeetingRequest struct {
 	//
 	// p-default-007735a2-58f5-47a5-9e37-ea3fd64e0899
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The meeting notes content (optional). The notes are used for auxiliary analysis.
+	// The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
 	//
 	// example:
 	//
 	// string_value
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
-	// The name of the digital employee (operating object name, optional).
+	// The name of the digital worker, which is the name of the operating object. This parameter is optional.
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//

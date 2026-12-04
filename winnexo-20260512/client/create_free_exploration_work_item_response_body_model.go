@@ -52,25 +52,25 @@ type CreateFreeExplorationWorkItemResponseBody struct {
 	//
 	// cg_9401
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The actual group topic ID, which can be associated in queryWorkItemFeed. It cannot be used as a workItemId in Workflow.
+	// The actual group topic ID, which can be associated in queryWorkItemFeed. This ID cannot be used as a Workflow workItemId.
 	//
 	// example:
 	//
 	// conv_20261105_9f2c
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// The user ID of the creator on the platform.
+	// The platform user ID of the creator.
 	//
 	// example:
 	//
 	// 10001
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The work item mode. The value is fixed to FREE_EXPLORATION.
+	// The work item mode. The value is fixed as FREE_EXPLORATION.
 	//
 	// example:
 	//
 	// FREE_EXPLORATION
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
+	// The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type CreateFreeExplorationWorkItemResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

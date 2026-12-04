@@ -20,19 +20,19 @@ type iUpdateChatSessionResponseBody interface {
 }
 
 type UpdateChatSessionResponseBody struct {
-	// The business status code. A value of 200 indicates success. A non-200 value indicates a backend error code (ERR.	- / InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A backend error code such as ERR.	- or InvalidParameter.	- indicates failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description. This is empty when the request is successful.
+	// The error description. This field is empty if the request is successful.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ func (s *UpdateChatSessionResponseBody) Validate() error {
 }
 
 type UpdateChatSessionResponseBodySession struct {
-	// 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+	// The session archiving status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
 	//
 	// example:
 	//
 	// ACTIVE
 	ConversationArchiveStatus *string `json:"conversationArchiveStatus,omitempty" xml:"conversationArchiveStatus,omitempty"`
-	// 会话归档完成时间戳（秒）
+	// The timestamp when the session archiving is completed, in seconds.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type UpdateChatSessionResponseBodySession struct {
 	//
 	// exampleId
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Indicates whether the creation time exceeds 30 days.
+	// Indicates whether the session has expired, which means the creation time is more than 30 days ago.
 	//
 	// example:
 	//
@@ -130,9 +130,9 @@ type UpdateChatSessionResponseBodySession struct {
 	//
 	// example:
 	//
-	// exampleObjectId
+	// {"source":"openapi"}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The abstract model name used by the session (quick/standard/flagship).
+	// The abstract model name used by the session, such as quick, standard, or flagship.
 	//
 	// example:
 	//
@@ -150,11 +150,11 @@ type UpdateChatSessionResponseBodySession struct {
 	//
 	// 2676
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// The operating object name.
+	// The operation object name.
 	//
 	// example:
 	//
-	// string_value
+	// ["string"]
 	OperatingObjectName []*string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty" type:"Repeated"`
 	// The title.
 	//

@@ -50,7 +50,7 @@ type ConvertDirectConversationToWorkResponseBody struct {
 	//
 	// exampleConversionId
 	ConversionId *string `json:"conversionId,omitempty" xml:"conversionId,omitempty"`
-	// The number of converted conversation turns.
+	// The number of converted session rounds.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ConvertDirectConversationToWorkResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Specifies whether retries are supported.
+	// Indicates whether retries are supported.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type ConvertDirectConversationToWorkResponseBody struct {
 	//
 	// exampleTargetSessionId
 	TargetSessionId *string `json:"targetSessionId,omitempty" xml:"targetSessionId,omitempty"`
-	// The cutoff message sequence number for the conversion.
+	// The message sequence number up to which the conversion is performed.
 	//
 	// example:
 	//

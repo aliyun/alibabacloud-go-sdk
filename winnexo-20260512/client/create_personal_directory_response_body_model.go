@@ -36,25 +36,25 @@ type iCreatePersonalDirectoryResponseBody interface {
 }
 
 type CreatePersonalDirectoryResponseBody struct {
-	// SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description.
+	// The schedule description.
 	//
 	// example:
 	//
 	// PublicApplication
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The folder type.
+	// The directory type.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ type CreatePersonalDirectoryResponseBody struct {
 	//
 	// 1772603692
 	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The last modification time.
+	// The last update time.
 	//
 	// example:
 	//
 	// 1763086707
 	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -84,19 +84,19 @@ type CreatePersonalDirectoryResponseBody struct {
 	//
 	// conn_ip_101
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the digital employee (operating object name, optional).
+	// The name of the digital employee (the name of the operating object, optional).
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
 	// wd-lxykjnnw4lyl9eq
 	ParentDirectoryId *string `json:"parentDirectoryId,omitempty" xml:"parentDirectoryId,omitempty"`
-	// The path.
+	// The table path.
 	//
 	// example:
 	//

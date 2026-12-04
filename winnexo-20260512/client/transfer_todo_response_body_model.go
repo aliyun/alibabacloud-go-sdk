@@ -42,7 +42,7 @@ type TransferTodoResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// The processing results for each target.
 	Targets []*TransferTodoResponseBodyTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
-	// The list of target user IDs for the transfer (1 to 100).
+	// The list of target user IDs for the transfer. Valid values: 1 to 100.
 	//
 	// example:
 	//

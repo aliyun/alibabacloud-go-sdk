@@ -72,7 +72,7 @@ type GetSourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The completion time in milliseconds.
+	// The completion time, in milliseconds.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type GetSourceResponseBody struct {
 	//
 	// true
 	HasNotes *bool `json:"hasNotes,omitempty" xml:"hasNotes,omitempty"`
-	// Indicates whether settings configurations exist.
+	// Indicates whether the settings configuration exists.
 	//
 	// example:
 	//
@@ -120,19 +120,19 @@ type GetSourceResponseBody struct {
 	//
 	// true
 	HasUnstructuredDocs *bool `json:"hasUnstructuredDocs,omitempty" xml:"hasUnstructuredDocs,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The username.
+	// The user name.
 	//
 	// example:
 	//
 	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The content of the meeting notes. This field is optional and is used for auxiliary analysis.
+	// The meeting notes content. This field is optional and is used for auxiliary analysis.
 	//
 	// example:
 	//
@@ -146,13 +146,13 @@ type GetSourceResponseBody struct {
 	//
 	// exampleObjectId
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// The object type, such as customer. This field has a value only when the type is mention.
+	// The object type, such as customer. This field has a value only when type is set to mention.
 	//
 	// example:
 	//
 	// string_value
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The name of the digital employee. This field is optional and represents the name of the operations object.
+	// The name of the digital employee (the name of the operations object, optional).
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type GetSourceResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The scope of the task.
+	// The task scope.
 	//
 	// example:
 	//
@@ -176,13 +176,13 @@ type GetSourceResponseBody struct {
 	//
 	// {"file_name":"report.pdf","file_type":"pdf"}
 	Settings map[string]interface{} `json:"settings,omitempty" xml:"settings,omitempty"`
-	// The ID of the skill output. This field is included when the output is saved as a resource.
+	// The skill output ID, which is included when the output is saved as a resource.
 	//
 	// example:
 	//
 	// exampleSkillOutputId
 	SkillOutputId *string `json:"skillOutputId,omitempty" xml:"skillOutputId,omitempty"`
-	// The ID of the data source.
+	// The data source ID.
 	//
 	// example:
 	//
@@ -502,13 +502,13 @@ type GetSourceResponseBodyObjectBindings struct {
 	//
 	// string_value
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// The ID of the recommended item. The value can be a **feedId*	- or a mini-app ID.
+	// The ID of the recommended item, which can be a **feedId*	- or a mini-app ID.
 	//
 	// example:
 	//
 	// exampleObjectId
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// The object type, such as customer. This field has a value only when the type is mention.
+	// The object type, such as customer. This field has a value only when type is set to mention.
 	//
 	// example:
 	//
@@ -556,7 +556,7 @@ func (s *GetSourceResponseBodyObjectBindings) Validate() error {
 }
 
 type GetSourceResponseBodyUnstructuredDocs struct {
-	// The completion time in milliseconds.
+	// The completion time, in milliseconds.
 	//
 	// example:
 	//
@@ -568,13 +568,13 @@ type GetSourceResponseBodyUnstructuredDocs struct {
 	//
 	// example.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The ID of the file record. This field is optional and corresponds to settings.file_record_id.
+	// The file record ID. This field is optional and corresponds to settings.file_record_id.
 	//
 	// example:
 	//
 	// exampleFileRecordId
 	FileRecordId *string `json:"fileRecordId,omitempty" xml:"fileRecordId,omitempty"`
-	// The file type.
+	// The file type. Valid values:
 	//
 	// - **file**: File.
 	//
@@ -584,13 +584,13 @@ type GetSourceResponseBodyUnstructuredDocs struct {
 	//
 	// pdf
 	FileType *string `json:"fileType,omitempty" xml:"fileType,omitempty"`
-	// The result of the session analysis in the form of an OSS URL. The URL expires in one hour.
+	// The session analysis result in the form of an OSS URL. The URL expires in one hour.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	OssUrl *string `json:"ossUrl,omitempty" xml:"ossUrl,omitempty"`
-	// The semantic ID of DocumentAgent.
+	// The DocumentAgent semantic ID.
 	//
 	// example:
 	//

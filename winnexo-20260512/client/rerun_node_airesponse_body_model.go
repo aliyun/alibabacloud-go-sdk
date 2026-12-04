@@ -38,7 +38,7 @@ type RerunNodeAIResponseBody struct {
 	//
 	// plan_example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
@@ -50,13 +50,13 @@ type RerunNodeAIResponseBody struct {
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the rerun request is accepted. A value of true indicates that the rerun is accepted, but does not mean that the AI has completed the task. Failures are returned through the Code and Message fields.
+	// Indicates whether the rerun request is accepted. A value of true indicates acceptance but does not mean that the AI task is complete. Failures are returned in the Code and Message fields.
 	//
 	// example:
 	//

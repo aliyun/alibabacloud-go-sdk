@@ -28,25 +28,25 @@ type ListGroupDirectoriesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The query root itself and all its descendant directories, including visible referenced directories in the space. The results are not paginated.
+	// The root directory and all its descendant directories, including visible referenced directories in the workspace. The results are not paginated.
 	//
 	// example:
 	//
 	// []
 	Directories []*ListGroupDirectoriesResponseBodyDirectories `json:"directories,omitempty" xml:"directories,omitempty" type:"Repeated"`
-	// The error description.
+	// The error message.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of returned directories, which equals the length of the directories array.
+	// The number of returned directories, which is equal to the length of the directories array.
 	//
 	// example:
 	//
@@ -127,13 +127,13 @@ type ListGroupDirectoriesResponseBodyDirectories struct {
 	//
 	// Project description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The directory ID, including the query root itself and its descendants.
+	// The directory ID, which includes the queried root directory and its descendants.
 	//
 	// example:
 	//
 	// dir_example
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The original directory type. The value is GROUP for physical directories in the space. Referenced directories retain their original type.
+	// The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.
 	//
 	// example:
 	//
@@ -143,15 +143,15 @@ type ListGroupDirectoriesResponseBodyDirectories struct {
 	//
 	// example:
 	//
-	// Project resources
+	// Project Materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The parent directory ID. This value is empty for the internal root of the space.
+	// The parent directory ID. This value is empty for the internal root directory of the workspace.
 	//
 	// example:
 	//
 	// dir_parent
 	ParentDirectoryId *string `json:"parentDirectoryId,omitempty" xml:"parentDirectoryId,omitempty"`
-	// Indicates whether the directory is a read-only referenced directory. A value of false still requires creator or administrator permissions to modify the directory. The internal root is always unmodifiable.
+	// Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.
 	//
 	// example:
 	//

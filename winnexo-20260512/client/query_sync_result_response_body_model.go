@@ -48,7 +48,7 @@ type QuerySyncResultResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The time when the task was completed (ISO 8601 format).
+	// The task completion time in ISO 8601 format.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type QuerySyncResultResponseBody struct {
 	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
 	// The department synchronization statistics. This field has a value when the task is completed.
 	DeptStats *QuerySyncResultResponseBodyDeptStats `json:"deptStats,omitempty" xml:"deptStats,omitempty" type:"Struct"`
-	// The execution duration, in seconds.
+	// The execution duration in seconds.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type QuerySyncResultResponseBody struct {
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
 	// The member synchronization statistics. This field has a value when syncMembers is set to true and the task is completed.
 	MemberStats *QuerySyncResultResponseBodyMemberStats `json:"memberStats,omitempty" xml:"memberStats,omitempty" type:"Struct"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type QuerySyncResultResponseBody struct {
 	//
 	// string_value
 	PlatformType *string `json:"platformType,omitempty" xml:"platformType,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The time when the task started (ISO 8601 format).
+	// The task execution start time in ISO 8601 format.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type QuerySyncResultResponseBody struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the task was submitted (ISO 8601 format).
+	// The task submission time in ISO 8601 format.
 	//
 	// example:
 	//

@@ -36,7 +36,7 @@ type RetryDirectoryFailedSourcesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The ID of the enterprise knowledge base folder. Failed resources in subfolders are recursively included.
+	// The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.
 	//
 	// example:
 	//
@@ -52,15 +52,15 @@ type RetryDirectoryFailedSourcesResponseBody struct {
 	//
 	// example:
 	//
-	// string_value
+	// ["ID"]
 	EnqueuedIds []*string `json:"enqueuedIds,omitempty" xml:"enqueuedIds,omitempty" type:"Repeated"`
-	// The total number of failed resources in the folder.
+	// The total number of failed resources in the directory.
 	//
 	// example:
 	//
 	// 1
 	FailedCount *int64 `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
-	// The list of failed data source IDs.
+	// The list of failed data sources.
 	FailedSources []*RetryDirectoryFailedSourcesResponseBodyFailedSources `json:"failedSources,omitempty" xml:"failedSources,omitempty" type:"Repeated"`
 	// The description of the status code.
 	//
@@ -68,13 +68,13 @@ type RetryDirectoryFailedSourcesResponseBody struct {
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of resources skipped because they are not in FAILED status.
+	// The number of skipped resources that are not in the FAILED state.
 	//
 	// example:
 	//

@@ -34,19 +34,19 @@ type iSaveGraphDraftResourceResponseBody interface {
 }
 
 type SaveGraphDraftResourceResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.	- / InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A backend error code (ERR.	- or InvalidParameter.*) indicates failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The draft change ID (the draftChangeId returned by listGraphDraftResources).
+	// The draft change ID, which is the draftChangeId returned by listGraphDraftResources.
 	//
 	// example:
 	//
 	// 401001
 	DraftChangeId *int64 `json:"draftChangeId,omitempty" xml:"draftChangeId,omitempty"`
-	// The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+	// The hash of the online content on which the draft is based when saved (the draft starting point). It is a 64-character SHA-256 hexadecimal string.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type SaveGraphDraftResourceResponseBody struct {
 	//
 	// object_type
 	ElementType *string `json:"elementType,omitempty" xml:"elementType,omitempty"`
-	// The last modified time in ISO 8601 format.
+	// The last modification time in ISO 8601 format.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type SaveGraphDraftResourceResponseBody struct {
 	//
 	// crm_graph
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type SaveGraphDraftResourceResponseBody struct {
 	//
 	// UPDATE
 	OperationType *string `json:"operationType,omitempty" xml:"operationType,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

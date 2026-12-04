@@ -38,13 +38,13 @@ type CreateKnowledgeBaseFeishuDocResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
 	// dir_tenant_kb_child
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The document URL.
+	// The URL of the document.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type CreateKnowledgeBaseFeishuDocResponseBody struct {
 	//
 	// example:
 	//
-	// Enterprise Policy
+	// Enterprise policies
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//
@@ -86,7 +86,7 @@ type CreateKnowledgeBaseFeishuDocResponseBody struct {
 	//
 	// src_feishu_doc_1
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The data source status after re-parsing.
+	// The status of the data source after re-parsing.
 	//
 	// example:
 	//

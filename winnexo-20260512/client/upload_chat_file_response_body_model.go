@@ -40,25 +40,25 @@ type UploadChatFileResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The content type of the file. Valid values:
 	//
-	// - **image**: Image.
+	// - **image**: image
 	//
-	// - **document**: General document.
+	// - **document**: general document
 	//
-	// - **alidoc**: Alibaba document.
+	// - **alidoc**: AliDoc
 	//
-	// - **text**: Text.
+	// - **text**: text
 	//
-	// - **video**: Video.
+	// - **video**: video
 	//
-	// - **audio**: Audio.
+	// - **audio**: audio
 	//
-	// - **archive**: Archive.
+	// - **archive**: archive
 	//
-	// - **app**: Application.
+	// - **app**: application
 	//
-	// - **link**: Shortcut.
+	// - **link**: shortcut
 	//
-	// - **other**: Other.
+	// - **other**: other
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type UploadChatFileResponseBody struct {
 	//
 	// example.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The publicly accessible URL of the AliDing online document.
+	// The publicly accessible URL of the DingTalk online document.
 	//
 	// example:
 	//
@@ -82,13 +82,13 @@ type UploadChatFileResponseBody struct {
 	//
 	// exampleFileRecordId
 	FileRecordId *string `json:"fileRecordId,omitempty" xml:"fileRecordId,omitempty"`
-	// The Yida attachment address.
+	// The Yida attachment URL.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	FileUrl *string `json:"fileUrl,omitempty" xml:"fileUrl,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type UploadChatFileResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The signature URL.
+	// The signed URL.
 	//
 	// example:
 	//

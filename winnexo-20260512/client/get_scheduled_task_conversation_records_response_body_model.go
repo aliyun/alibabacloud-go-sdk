@@ -34,7 +34,7 @@ type GetScheduledTaskConversationRecordsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether a next page exists.
+	// Indicates whether there is a next page.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type GetScheduledTaskConversationRecordsResponseBody struct {
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The collaboration group ID, such as cg_101. If you specify this parameter, the data is returned by group dimension, and the caller must be a valid group member. If you do not specify this parameter, the data is returned by personal dimension, excluding group tasks.
+	// The collaboration group ID, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type GetScheduledTaskConversationRecordsResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The list of tasks.
+	// The task list.
 	//
 	// example:
 	//
@@ -172,13 +172,13 @@ func (s *GetScheduledTaskConversationRecordsResponseBody) Validate() error {
 }
 
 type GetScheduledTaskConversationRecordsResponseBodyTasks struct {
-	// Pre-filters by a single task. If you do not specify this parameter, the execution records of all visible tasks are returned.
+	// Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.
 	//
 	// example:
 	//
 	// exampleCollaborationGroupId
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The list of sessions.
+	// The session list.
 	//
 	// example:
 	//
@@ -196,7 +196,7 @@ type GetScheduledTaskConversationRecordsResponseBodyTasks struct {
 	//
 	// Sample description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether public access is enabled.
+	// Indicates whether public access is allowed.
 	//
 	// example:
 	//
@@ -362,7 +362,7 @@ type GetScheduledTaskConversationRecordsResponseBodyTasksConversations struct {
 	//
 	// example:
 	//
-	// Daily sales weekly report
+	// Daily Sales Weekly Report
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// Indicates whether unread messages exist.
 	//

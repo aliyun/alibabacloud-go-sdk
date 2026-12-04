@@ -26,31 +26,31 @@ type iReplaceKnowledgeBaseAdminsResponseBody interface {
 }
 
 type ReplaceKnowledgeBaseAdminsResponseBody struct {
-	// 业务状态码：成功为 200，失败为后端错误码
+	// The response status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 知识库创建者
+	// The creator.
 	Creator *ReplaceKnowledgeBaseAdminsResponseBodyCreator `json:"creator,omitempty" xml:"creator,omitempty" type:"Struct"`
-	// 已配置的知识库根目录业务 ID
+	// The folder ID.
 	//
 	// example:
 	//
 	// kb_001
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// 用户组展开和去重后的有效审批人
+	// The effective approvers after user groups are expanded and deduplicated.
 	EffectiveApprovers []*ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers `json:"effectiveApprovers,omitempty" xml:"effectiveApprovers,omitempty" type:"Repeated"`
-	// 错误描述，成功时为空
+	// The returned message.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 配置完成后的管理员主体列表，包含创建者
+	// The configured administrator principals.
 	Principals []*ReplaceKnowledgeBaseAdminsResponseBodyPrincipals `json:"principals,omitempty" xml:"principals,omitempty" type:"Repeated"`
-	// 请求追踪 ID
+	// The request ID.
 	//
 	// example:
 	//
@@ -157,31 +157,31 @@ func (s *ReplaceKnowledgeBaseAdminsResponseBody) Validate() error {
 }
 
 type ReplaceKnowledgeBaseAdminsResponseBodyCreator struct {
-	// 是否为不可移除的创建者
+	// The mutable property.
 	//
 	// example:
 	//
 	// true
 	Immutable *bool `json:"immutable,omitempty" xml:"immutable,omitempty"`
-	// 用户 ID 或用户组 ID
+	// The principal ID.
 	//
 	// example:
 	//
 	// 10001
 	PrincipalId *string `json:"principalId,omitempty" xml:"principalId,omitempty"`
-	// 主体显示名称，无法解析时为空
+	// The principal name.
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	PrincipalName *string `json:"principalName,omitempty" xml:"principalName,omitempty"`
-	// 主体类型：USER 或 USER_GROUP
+	// The principal type.
 	//
 	// example:
 	//
 	// USER
 	PrincipalType *string `json:"principalType,omitempty" xml:"principalType,omitempty"`
-	// 权限来源：CREATOR 或 DIRECT
+	// The content of the readme file.
 	//
 	// example:
 	//
@@ -247,23 +247,23 @@ func (s *ReplaceKnowledgeBaseAdminsResponseBodyCreator) Validate() error {
 }
 
 type ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers struct {
-	// 产生该审批权限的主体 ID 列表
+	// The list of principal IDs that grant the permissions.
 	//
 	// example:
 	//
 	// ["10001","group-1"]
 	SourcePrincipalIds []*string `json:"sourcePrincipalIds,omitempty" xml:"sourcePrincipalIds,omitempty" type:"Repeated"`
-	// 有效审批用户 ID
+	// The user ID.
 	//
 	// example:
 	//
 	// 10001
 	UserId *int64 `json:"userId,omitempty" xml:"userId,omitempty"`
-	// 租户内显示名称，无法解析时为空
+	// The username.
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
 }
 
@@ -307,31 +307,33 @@ func (s *ReplaceKnowledgeBaseAdminsResponseBodyEffectiveApprovers) Validate() er
 }
 
 type ReplaceKnowledgeBaseAdminsResponseBodyPrincipals struct {
-	// 是否为不可移除的创建者
+	// The mutable property.
 	//
 	// example:
 	//
 	// true
 	Immutable *bool `json:"immutable,omitempty" xml:"immutable,omitempty"`
-	// 用户 ID 或用户组 ID
+	// The employee ID of the person in charge. An empty value indicates that the person in charge is not modified.
 	//
 	// example:
 	//
 	// 10001
 	PrincipalId *string `json:"principalId,omitempty" xml:"principalId,omitempty"`
-	// 主体显示名称，无法解析时为空
+	// The principal name.
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	PrincipalName *string `json:"principalName,omitempty" xml:"principalName,omitempty"`
-	// 主体类型：USER 或 USER_GROUP
+	// The principal type.
 	//
 	// example:
 	//
 	// USER
 	PrincipalType *string `json:"principalType,omitempty" xml:"principalType,omitempty"`
-	// 权限来源：CREATOR 或 DIRECT
+	// The source of the knowledge base.
+	//
+	// **XMD*	- represents a service group knowledge base.
 	//
 	// example:
 	//

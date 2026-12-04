@@ -36,13 +36,13 @@ type iCreatePersonalFeishuChatRequest interface {
 }
 
 type CreatePersonalFeishuChatRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The group chat session ID.
+	// The group chat ID.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type CreatePersonalFeishuChatRequest struct {
 	//
 	// oc_abc123
 	ChatId *string `json:"chatId,omitempty" xml:"chatId,omitempty"`
-	// The description of the source.
+	// The description.
 	//
 	// example:
 	//
-	// Product R&D group chat records
+	// Product R&D group chat history
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The directory ID.
 	//
@@ -62,31 +62,31 @@ type CreatePersonalFeishuChatRequest struct {
 	//
 	// dir_personal_1
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The start time for historical messages. Supports YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If not specified, all visible history is pulled.
+	// The start time of historical messages. The YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format is supported. If this parameter is not specified, all visible history is pulled.
 	//
 	// example:
 	//
 	// 2026-08-01 00:00:00
 	HistoryStartTime *string `json:"historyStartTime,omitempty" xml:"historyStartTime,omitempty"`
-	// The meeting notes content (optional). Used for auxiliary analysis.
+	// The content of meeting notes. This parameter is optional and is used for auxiliary analysis.
 	//
 	// example:
 	//
-	// Focus on extracting decisions and action items
+	// Extract key decisions and to-do items
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
-	// The digital employee name (operating object name, optional).
+	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
 	//
 	// example:
 	//
 	// R&D Assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type CreatePersonalFeishuChatRequest struct {
 	//
 	// ["R&D"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The tenant ID to take effect.
+	// The ID of the effective tenant.
 	//
 	// example:
 	//
@@ -240,13 +240,13 @@ type CreatePersonalFeishuChatRequestUpdateFrequency struct {
 	//
 	// 0 	- 	- 	- *
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// Specifies whether to enable the scheduled synchronization.
+	// Specifies whether to enable the feature.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The synchronization preset: hourly or daily_2am.
+	// The synchronization preset. Valid values: hourly and daily_2am.
 	//
 	// example:
 	//

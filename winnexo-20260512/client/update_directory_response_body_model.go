@@ -46,11 +46,11 @@ type UpdateDirectoryResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
+	// Indicates whether the API operation was successful. Valid values:
 	//
-	// - true: The call is successful.
+	// - true: The API operation was successful.
 	//
-	// - false: The call fails.
+	// - false: The API operation failed.
 	//
 	// example:
 	//

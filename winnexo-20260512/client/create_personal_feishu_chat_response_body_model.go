@@ -32,7 +32,7 @@ type iCreatePersonalFeishuChatResponseBody interface {
 }
 
 type CreatePersonalFeishuChatResponseBody struct {
-	// The group chat session ID.
+	// The group chat ID.
 	//
 	// example:
 	//
@@ -86,13 +86,13 @@ type CreatePersonalFeishuChatResponseBody struct {
 	//
 	// src_feishu_1
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The signing status. Valid values:
+	// The subscription status. Valid values:
 	//
-	// - CREATED: Created but not signed.
+	// - CREATED: Created but not subscribed.
 	//
-	// - SUCCESS: Signed successfully.
+	// - SUCCESS: Subscribed.
 	//
-	// - STOP: Terminated.
+	// - STOP: Unsubscribed.
 	//
 	// example:
 	//

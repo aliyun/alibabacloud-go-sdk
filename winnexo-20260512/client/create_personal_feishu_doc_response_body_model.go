@@ -32,7 +32,7 @@ type iCreatePersonalFeishuDocResponseBody interface {
 }
 
 type CreatePersonalFeishuDocResponseBody struct {
-	// SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type CreatePersonalFeishuDocResponseBody struct {
 	//
 	// 2026-08-26T10:00:00+08:00
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type CreatePersonalFeishuDocResponseBody struct {
 	//
 	// example:
 	//
-	// ProjectPlan
+	// Project proposal
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//

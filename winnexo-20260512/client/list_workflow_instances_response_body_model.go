@@ -34,7 +34,7 @@ type ListWorkflowInstancesResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The list of instances on the current page.
 	Items []*ListWorkflowInstancesResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The user-visible error message from the unified POP response wrapper.
+	// The user-visible error description from the unified POP response wrapper.
 	//
 	// example:
 	//
@@ -151,29 +151,29 @@ func (s *ListWorkflowInstancesResponseBody) Validate() error {
 }
 
 type ListWorkflowInstancesResponseBodyItems struct {
-	// The unique external requirement ID in the space.
+	// The unique external requirement ID within the space.
 	//
 	// example:
 	//
 	// REQ-1001
 	BusinessId *string `json:"businessId,omitempty" xml:"businessId,omitempty"`
-	// The collaboration space ID.
+	// The ID of the collaboration space.
 	//
 	// example:
 	//
 	// cg_20261016_abc123
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The time when the logical instance was created. The time is in the ISO 8601 format.
+	// The time when the logical instance was created. The time follows the ISO 8601 standard.
 	//
 	// example:
 	//
 	// 2026-10-16T10:30:00+08:00
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The first active node. This value is null if the instance is in a terminal state.
+	// The first active node. The value is null if the instance is in a terminal state.
 	CurrentNode *ListWorkflowInstancesResponseBodyItemsCurrentNode `json:"currentNode,omitempty" xml:"currentNode,omitempty" type:"Struct"`
 	// All active nodes. Parallel DAGs are supported.
 	CurrentNodes []*ListWorkflowInstancesResponseBodyItemsCurrentNodes `json:"currentNodes,omitempty" xml:"currentNodes,omitempty" type:"Repeated"`
-	// The time when the current plan reached a terminal state. This value is null if the plan has not ended.
+	// The time when the current plan reached a terminal state. The value is null if the plan has not ended.
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type ListWorkflowInstancesResponseBodyItems struct {
 	//
 	// RUNNING
 	RuntimeStatus *string `json:"runtimeStatus,omitempty" xml:"runtimeStatus,omitempty"`
-	// The time when the current plan node started for the first time. This value is null if the node has not been executed.
+	// The time when the current plan node started for the first time. The value is null if the node has not been executed.
 	//
 	// example:
 	//
@@ -247,7 +247,7 @@ type ListWorkflowInstancesResponseBodyItems struct {
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the workflow template bound at creation.
+	// The ID of the workflow template bound during creation.
 	//
 	// example:
 	//
@@ -704,7 +704,7 @@ type ListWorkflowInstancesResponseBodyItemsProgress struct {
 	//
 	// 3
 	CompletedCount *int64 `json:"completedCount,omitempty" xml:"completedCount,omitempty"`
-	// The total number of visible nodes in the current graph. This number is not fixed to six.
+	// The total number of visible nodes in the current graph. This number is not fixed at six.
 	//
 	// example:
 	//

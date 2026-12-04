@@ -26,7 +26,7 @@ type ExportWorkflowTemplateResponseBody struct {
   // 
   // 200
   Code *string `json:"code,omitempty" xml:"code,omitempty"`
-  // The error description.
+  // The error message.
   // 
   // example:
   // 
@@ -42,7 +42,7 @@ type ExportWorkflowTemplateResponseBody struct {
   // 
   // example:
   // 
-  // {"name":"Customer Complaint Handling Process","schemaVersion":2}
+  // {"name":"Customer complaint handling process","schemaVersion":2}
   Template *ExportWorkflowTemplateResponseBodyTemplate `json:"template,omitempty" xml:"template,omitempty" type:"Struct"`
 }
 
@@ -100,29 +100,29 @@ func (s *ExportWorkflowTemplateResponseBody) Validate() error {
 }
 
 type ExportWorkflowTemplateResponseBodyTemplate struct {
-  // The template description.
+  // The description of the template.
   // 
   // example:
   // 
   // Standard process for handling customer complaints
   Description *string `json:"description,omitempty" xml:"description,omitempty"`
-  // The node dependency edges. Each item contains from and to fields that reference stable step IDs.
+  // The node dependency edges. Each item contains from and to fields that reference stable stepIds.
   // 
   // example:
   // 
   // []
   Edges []map[string]interface{} `json:"edges,omitempty" xml:"edges,omitempty" type:"Repeated"`
-  // The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
+  // The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.
   // 
   // example:
   // 
   // {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
   Layout map[string]interface{} `json:"layout,omitempty" xml:"layout,omitempty"`
-  // The template name.
+  // The name of the template.
   // 
   // example:
   // 
-  // Customer Complaint Handling Process
+  // Customer complaint handling process
   Name *string `json:"name,omitempty" xml:"name,omitempty"`
   // The schema version of the template. The current value is 2, which is independent of the business version vN.
   // 
@@ -220,11 +220,11 @@ type ExportWorkflowTemplateResponseBodyTemplateSteps struct {
   // 
   // standard
   ModelMode *string `json:"modelMode,omitempty" xml:"modelMode,omitempty"`
-  // The step name.
+  // The name of the step.
   // 
   // example:
   // 
-  // Customer Complaint Handling Process
+  // Customer complaint handling process
   Name *string `json:"name,omitempty" xml:"name,omitempty"`
   // The name of the agent owner.
   // 
@@ -232,11 +232,7 @@ type ExportWorkflowTemplateResponseBodyTemplateSteps struct {
   // 
   // example
   OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-  // The owner type. Valid values:
-  // 
-  // - MEMBER: Human.
-  // 
-  // - AGENT: Agent.
+  // The type of the owner. Valid values: MEMBER (human) and AGENT (agent).
   // 
   // example:
   // 
@@ -248,37 +244,37 @@ type ExportWorkflowTemplateResponseBodyTemplateSteps struct {
   // 
   // 1
   OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-  // Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers, and review tasks are automatically sent to the owner.
+  // Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.
   // 
   // example:
   // 
   // false
   ReviewOutput *bool `json:"reviewOutput,omitempty" xml:"reviewOutput,omitempty"`
-  // The list of user IDs of the reviewers.
+  // The list of user IDs for the reviewers.
   // 
   // example:
   // 
-  // example
+  // [10001]
   ReviewerUserIds []*int64 `json:"reviewerUserIds,omitempty" xml:"reviewerUserIds,omitempty" type:"Repeated"`
-  // The step order.
+  // The sort order of the step.
   // 
   // example:
   // 
   // 1
   SortOrder *int64 `json:"sortOrder,omitempty" xml:"sortOrder,omitempty"`
-  // The step processing instructions.
+  // The processing instructions for the step.
   // 
   // example:
   // 
   // Collect customer information and submit it to the owner for review
   Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-  // An ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
+  // An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.
   // 
   // example:
   // 
   // [{"type":"text","content":"Organize input materials"}]
   SpecificationJson []map[string]interface{} `json:"specificationJson,omitempty" xml:"specificationJson,omitempty" type:"Repeated"`
-  // The step ID.
+  // The ID of the step.
   // 
   // example:
   // 

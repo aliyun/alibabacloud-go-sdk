@@ -34,19 +34,19 @@ type iCreateTodoRequest interface {
 }
 
 type CreateTodoRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are automatically removed.
+	// The list of platform user IDs of the assignees. You can specify 1 to 100 IDs. Duplicate IDs are removed.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 43
+	// ["10086","10087"]
 	AssigneeUserIds []*string `json:"assigneeUserIds,omitempty" xml:"assigneeUserIds,omitempty" type:"Repeated"`
 	// The ID of the collaboration workspace. This parameter is optional.
 	//
@@ -54,13 +54,13 @@ type CreateTodoRequest struct {
 	//
 	// cg_123
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
@@ -72,21 +72,21 @@ type CreateTodoRequest struct {
 	//
 	// MEDIUM
 	Priority *string `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The list of questions.
+	// The list of questions. You can specify 1 to N questions.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// example
+	// [{"question":"Whether to approve","mode":"SINGLE_CHOICE","required":"true","options":[{"label":"Approve","description":"Additional description for the option","recommended":"false"}],"allowCustom":"false","customLabel":"Other","customPlaceholder":"Please specify","customMaxLength":"200","placeholder":"Please enter","maxLength":"500"}]
 	Questions []*CreateTodoRequestQuestions `json:"questions,omitempty" xml:"questions,omitempty" type:"Repeated"`
-	// The source context. The value is passed through and stored in the database as-is without validation.
+	// The source context. The value is passed through and stored in the database as-is without verification.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// example
+	// {"source":"openapi"}
 	SourceContext map[string]interface{} `json:"sourceContext,omitempty" xml:"sourceContext,omitempty"`
 	// The source of the to-do item. Only OPEN_API is supported.
 	//
@@ -102,7 +102,7 @@ type CreateTodoRequest struct {
 	//
 	// 10000
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The title of the to-do item. The maximum length is 200 characters.
+	// The title of the to-do item. The title can be up to 200 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -245,13 +245,13 @@ type CreateTodoRequestQuestions struct {
 	//
 	// Other
 	CustomLabel *string `json:"customLabel,omitempty" xml:"customLabel,omitempty"`
-	// The maximum length of the custom input.
+	// The maximum length of custom input.
 	//
 	// example:
 	//
 	// 200
 	CustomMaxLength *int64 `json:"customMaxLength,omitempty" xml:"customMaxLength,omitempty"`
-	// The placeholder for the custom input.
+	// The placeholder for custom input.
 	//
 	// example:
 	//
@@ -271,7 +271,7 @@ type CreateTodoRequestQuestions struct {
 	//
 	// SINGLE_CHOICE
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), supplementary description (description), and whether it is recommended (recommended).
+	// The list of options for the question. This parameter is required for choice questions. Each option includes the option text (label), additional description (description), and whether it is recommended (recommended).
 	Options []*CreateTodoRequestQuestionsOptions `json:"options,omitempty" xml:"options,omitempty" type:"Repeated"`
 	// The placeholder for text questions.
 	//
@@ -279,13 +279,13 @@ type CreateTodoRequestQuestions struct {
 	//
 	// Please enter
 	Placeholder *string `json:"placeholder,omitempty" xml:"placeholder,omitempty"`
-	// The question text. This is a reference key and must be unique within the list.
+	// The text of the question. This is a reference key and must be unique within the list.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Whether to approve the request
+	// Whether to approve
 	Question *string `json:"question,omitempty" xml:"question,omitempty"`
 	// Specifies whether the question is required.
 	//
@@ -407,13 +407,13 @@ func (s *CreateTodoRequestQuestions) Validate() error {
 }
 
 type CreateTodoRequestQuestionsOptions struct {
-	// The supplementary description of the option.
+	// The additional description of the option.
 	//
 	// example:
 	//
-	// Supplementary description of the option
+	// Additional description for the option
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The option text. This is a reference key.
+	// The text of the option. This is a reference key.
 	//
 	// This parameter is required.
 	//

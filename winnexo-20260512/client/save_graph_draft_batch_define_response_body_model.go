@@ -46,7 +46,7 @@ type SaveGraphDraftBatchDefineResponseBody struct {
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -151,31 +151,31 @@ func (s *SaveGraphDraftBatchDefineResponseBody) Validate() error {
 }
 
 type SaveGraphDraftBatchDefineResponseBodyItems struct {
-	// The hash of the draft content itself, a 64-character SHA-256 hexadecimal string.
+	// The hash of the draft content itself, which is a 64-character SHA-256 hexadecimal string.
 	//
 	// example:
 	//
 	// a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
 	BaseContentHash *string `json:"baseContentHash,omitempty" xml:"baseContentHash,omitempty"`
-	// The active schema version number on which the draft is based.
+	// The version number of the active schema on which the draft is based.
 	//
 	// example:
 	//
 	// v1.0.3
 	BaseSchemaVersion *string `json:"baseSchemaVersion,omitempty" xml:"baseSchemaVersion,omitempty"`
-	// The unique draft change ID, referenced when revoking drafts or publishing.
+	// The unique ID of the draft change, which is referenced when revoking or publishing the draft.
 	//
 	// example:
 	//
 	// 401001
 	DraftChangeId *int64 `json:"draftChangeId,omitempty" xml:"draftChangeId,omitempty"`
-	// The online content hash on which the draft save is based (draft starting point), a 64-character SHA-256 hexadecimal string.
+	// The online content hash on which the draft is based when saved (the draft starting point), which is a 64-character SHA-256 hexadecimal string.
 	//
 	// example:
 	//
 	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	DraftContentHash *string `json:"draftContentHash,omitempty" xml:"draftContentHash,omitempty"`
-	// The element type. Currently, only text is supported.
+	// The element type. Only text is supported.
 	//
 	// This parameter is required.
 	//
@@ -195,7 +195,7 @@ type SaveGraphDraftBatchDefineResponseBodyItems struct {
 	//
 	// UPDATE
 	OperationType *string `json:"operationType,omitempty" xml:"operationType,omitempty"`
-	// The resource name of the agent runtime.
+	// The resource name during agent runtime.
 	//
 	// This parameter is required.
 	//

@@ -34,7 +34,7 @@ type iCreateGroupAliDingChatResponseBody interface {
 }
 
 type CreateGroupAliDingChatResponseBody struct {
-	// The session ID, typically used for JSSDK.
+	// The chat ID, typically used for JSSDK.
 	//
 	// example:
 	//
@@ -70,11 +70,11 @@ type CreateGroupAliDingChatResponseBody struct {
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The bot name.
+	// The name of the bot.
 	//
 	// example:
 	//
-	// CustomerProjectGroup
+	// Customer Project Group
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//
@@ -88,7 +88,7 @@ type CreateGroupAliDingChatResponseBody struct {
 	//
 	// GROUP
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The unique identifier on the business system side, that is, the business ID.
+	// The unique identifier in the business system, which is the business ID.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type CreateGroupAliDingChatResponseBody struct {
 	//
 	// - CREATED: Created but not signed.
 	//
-	// - SUCCESS: Signed.
+	// - SUCCESS: Signed successfully.
 	//
 	// - STOP: Terminated.
 	//

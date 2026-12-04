@@ -38,7 +38,7 @@ type ListAuthorizedUsersResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The details.
 	Items []*ListAuthorizedUsersResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListAuthorizedUsersResponseBody) Validate() error {
 }
 
 type ListAuthorizedUsersResponseBodyItems struct {
-	// The authorization expiration timestamp in milliseconds. If this parameter is not specified, the authorization never expires.
+	// The expiration timestamp of the authorization in milliseconds. If not specified, the authorization never expires.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type ListAuthorizedUsersResponseBodyItems struct {
 	//
 	// string_value
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The last modification time.
+	// The last update time.
 	//
 	// example:
 	//
@@ -164,11 +164,11 @@ type ListAuthorizedUsersResponseBodyItems struct {
 	//
 	// exampleGranteeId
 	GranteeId *string `json:"granteeId,omitempty" xml:"granteeId,omitempty"`
-	// The object type of the authorization target. Valid values:
+	// The authorization object type. Valid values:
 	//
-	// - USER
+	// - USER: User.
 	//
-	// - USER_GROUP
+	// - USER_GROUP: User group.
 	//
 	// example:
 	//
@@ -186,21 +186,21 @@ type ListAuthorizedUsersResponseBodyItems struct {
 	//
 	// 1
 	MemberCount *int64 `json:"memberCount,omitempty" xml:"memberCount,omitempty"`
-	// The permission member type. Valid values:
+	// The permission member types. Valid values:
 	//
-	// - **ORG**: enterprise.
+	// - **ORG**: Enterprise.
 	//
-	// - **DEPT**: department.
+	// - **DEPT**: Department.
 	//
-	// - **TAG**: custom tag.
+	// - **TAG**: Custom tag.
 	//
-	// - **CONVERSATION**: conversation.
+	// - **CONVERSATION**: Conversation.
 	//
-	// - **USER**: user.
+	// - **USER**: User.
 	//
 	// example:
 	//
-	// string_value
+	// ["[]"]
 	Permissions []*string `json:"permissions,omitempty" xml:"permissions,omitempty" type:"Repeated"`
 	// The user group ID. This parameter has a value only when granteeType is set to USER_GROUP.
 	//
@@ -208,7 +208,7 @@ type ListAuthorizedUsersResponseBodyItems struct {
 	//
 	// exampleUserGroupId
 	UserGroupId *string `json:"userGroupId,omitempty" xml:"userGroupId,omitempty"`
-	// The name of the user group.
+	// The user group name.
 	//
 	// example:
 	//

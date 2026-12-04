@@ -30,7 +30,7 @@ type iCreatePersonalTextResponseBody interface {
 }
 
 type CreatePersonalTextResponseBody struct {
-	// SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The response code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreatePersonalTextResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The creation time in ISO 8601 format.
+	// The creation time in ISO8601 format.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type CreatePersonalTextResponseBody struct {
 	//
 	// 04EE99E6-A0D9-5B04-81D1-7BEC0CB0AFDF
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The travel scale of the partner.
+	// The business travel scale of the partner.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type CreatePersonalTextResponseBody struct {
 	//
 	// 2000398
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The filter status.
+	// The filter status. Valid values:
 	//
 	// - 0: All.
 	//

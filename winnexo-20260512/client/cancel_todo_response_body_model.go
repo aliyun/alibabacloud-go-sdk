@@ -36,13 +36,13 @@ type CancelTodoResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CancelTodoResponseBody struct {
 	//
 	// CANCELLED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the canceled to-do item. This parameter is empty if the to-do item is located by workItemId.
+	// The ID of the canceled to-do item. This field is empty when the to-do item is located by workItemId.
 	//
 	// example:
 	//

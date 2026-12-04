@@ -28,7 +28,7 @@ type iUploadChatFileRequest interface {
 }
 
 type UploadChatFileRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If passed, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -36,25 +36,25 @@ type UploadChatFileRequest struct {
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
 	// The content type of the file. Valid values:
 	//
-	// - **image**: Image.
+	// - **image**: image
 	//
-	// - **document**: General document.
+	// - **document**: general document
 	//
-	// - **alidoc**: Alibaba document.
+	// - **alidoc**: AliDoc
 	//
-	// - **text**: Text.
+	// - **text**: text
 	//
-	// - **video**: Video.
+	// - **video**: video
 	//
-	// - **audio**: Audio.
+	// - **audio**: audio
 	//
-	// - **archive**: Archive.
+	// - **archive**: archive
 	//
-	// - **app**: Application.
+	// - **app**: application
 	//
-	// - **link**: Shortcut.
+	// - **link**: shortcut
 	//
-	// - **other**: Other.
+	// - **other**: other
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type UploadChatFileRequest struct {
 	//
 	// report.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The Yida attachment address.
+	// The Yida attachment URL.
 	//
 	// This parameter is required.
 	//
@@ -82,19 +82,19 @@ type UploadChatFileRequest struct {
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The tenant ID that takes effect.
+	// The ID of the effective tenant.
 	//
 	// example:
 	//

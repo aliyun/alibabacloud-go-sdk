@@ -46,7 +46,7 @@ type GetCollaborationGroupOutputItemPreviewResponseBody struct {
 	//
 	// # Technical solution
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Indicates whether the preview is downgraded to a download preview.
+	// Indicates whether the preview is degraded to a download preview.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type GetCollaborationGroupOutputItemPreviewResponseBody struct {
 	//
 	// example:
 	//
-	// Access denied to tenant 2147483647 because the user does not belong to the tenant
+	// Access denied to tenant 2147483647. The user does not belong to this tenant
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The preview type.
 	//

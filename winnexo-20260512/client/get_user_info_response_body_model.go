@@ -76,7 +76,7 @@ type GetUserInfoResponseBody struct {
 	//
 	// true
 	IsAdmin *bool `json:"isAdmin,omitempty" xml:"isAdmin,omitempty"`
-	// Indicates whether the currently logged-on tenant is the system tenant (tenantId=10000).
+	// Indicates whether the currently logged-on tenant is a system tenant (tenantId=10000).
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type GetUserInfoResponseBody struct {
 	//
 	// string_value
 	ProfileRole *string `json:"profileRole,omitempty" xml:"profileRole,omitempty"`
-	// The personal profile.
+	// The profile summary.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type GetUserInfoResponseBody struct {
 	TenantId *int64 `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
 	// The tenant list.
 	TenantList []*GetUserInfoResponseBodyTenantList `json:"tenantList,omitempty" xml:"tenantList,omitempty" type:"Repeated"`
-	// The current tenant name.
+	// The name of the current tenant.
 	//
 	// example:
 	//
@@ -152,11 +152,11 @@ type GetUserInfoResponseBody struct {
 	TenantName *string `json:"tenantName,omitempty" xml:"tenantName,omitempty"`
 	// The tenant type. Valid values:
 	//
-	// - user: individual
+	// - user: Individual.
 	//
-	// - org: enterprise
+	// - org: Enterprise.
 	//
-	// - group: group
+	// - group: Group.
 	//
 	// example:
 	//
@@ -398,11 +398,11 @@ type GetUserInfoResponseBodyTenantList struct {
 	TenantName *string `json:"tenantName,omitempty" xml:"tenantName,omitempty"`
 	// The tenant type. Valid values:
 	//
-	// - user: individual
+	// - user: Individual.
 	//
-	// - org: enterprise
+	// - org: Enterprise.
 	//
-	// - group: group
+	// - group: Group.
 	//
 	// example:
 	//

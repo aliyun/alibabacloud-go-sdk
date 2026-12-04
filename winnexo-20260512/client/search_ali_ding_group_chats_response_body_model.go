@@ -38,7 +38,7 @@ type SearchAliDingGroupChatsResponseBody struct {
 	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
 	// The user group tree node information.
 	Items []*SearchAliDingGroupChatsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -134,25 +134,25 @@ func (s *SearchAliDingGroupChatsResponseBody) Validate() error {
 }
 
 type SearchAliDingGroupChatsResponseBodyItems struct {
-	// The conversation ID. This ID is typically used for JSSDK.
+	// The conversation ID, which is generally used for JSSDK.
 	//
 	// example:
 	//
 	// cid-example
 	ChatId *string `json:"chatId,omitempty" xml:"chatId,omitempty"`
-	// The conversation type. Valid values:
+	// The type of the conversation:
 	//
-	// - **0**: one-on-one chat.
+	// - **0**: One-on-one chat
 	//
-	// - **1**: group chat.
+	// - **1**: Group chat
 	//
-	// > For a one-on-one chat, you do not need to specify **openConversationId**. Specify the employee ID in **receiverUserIdList**. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
+	// > For a one-on-one chat, **openConversationId*	- is not required. Set **receiverUserIdList*	- to the employee ID. For a one-on-one chat between two users, specify the employee ID of either user. For a one-on-one chat between a user and a bot, specify the employee ID of the user.
 	//
 	// example:
 	//
 	// INTERNAL_GROUP
 	ConversationType *string `json:"conversationType,omitempty" xml:"conversationType,omitempty"`
-	// Indicates whether the current user has enabled the Do Not Disturb mode.
+	// Indicates whether the current user has enabled the do-not-disturb mode.
 	//
 	// example:
 	//

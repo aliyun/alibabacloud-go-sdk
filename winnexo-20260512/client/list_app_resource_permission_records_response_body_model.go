@@ -34,19 +34,19 @@ type ListAppResourcePermissionRecordsResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The authorization records on the current page.
 	Items []*ListAppResourcePermissionRecordsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The error message. This parameter is empty if the request is successful.
+	// The error description. This field is empty if the request is successful.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The number of items per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 1
 	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
-	// The principal type filter.
+	// The grantee type filter.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type ListAppResourcePermissionRecordsResponseBodyItems struct {
 	//
 	// 10086
 	GranteeId *string `json:"granteeId,omitempty" xml:"granteeId,omitempty"`
-	// The principal name.
+	// The grantee name.
 	//
 	// example:
 	//
@@ -187,7 +187,7 @@ type ListAppResourcePermissionRecordsResponseBodyItems struct {
 	//
 	// 10000
 	GranteeTenantId *string `json:"granteeTenantId,omitempty" xml:"granteeTenantId,omitempty"`
-	// The principal ID filter.
+	// The grantee ID filter.
 	//
 	// example:
 	//

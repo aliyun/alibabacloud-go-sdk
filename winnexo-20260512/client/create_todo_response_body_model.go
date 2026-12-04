@@ -34,13 +34,13 @@ type CreateTodoResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The creation time in ISO 8601 format with a time zone. This format differs from the UTC+8 format string used in the list and details.
+	// The creation time in ISO 8601 format with time zone. This format is different from the UTC+8 format used in list and details responses.
 	//
 	// example:
 	//
 	// 2026-10-12T15:00:00+08:00
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The error description.
+	// The error message.
 	//
 	// example:
 	//

@@ -50,17 +50,17 @@ type UpdateWorkItemShrinkRequest struct {
 	//
 	// example
 	AcceptanceCriteria *string `json:"acceptanceCriteria,omitempty" xml:"acceptanceCriteria,omitempty"`
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The stable references for the attachments.
+	// The stable references for the input attachments.
 	//
 	// example:
 	//
-	// example
+	// [{"contentType":"application/pdf","refUrl":"example","resourceId":"res_example","resourceKind":"attachment","sizeBytes":1024,"title":"example"}]
 	AttachmentsShrink *string `json:"attachments,omitempty" xml:"attachments,omitempty"`
 	// The ID of the collaboration space.
 	//
@@ -74,7 +74,7 @@ type UpdateWorkItemShrinkRequest struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	CollaboratorUserIdsShrink *string `json:"collaboratorUserIds,omitempty" xml:"collaboratorUserIds,omitempty"`
 	// The ID of the associated conversation.
 	//
@@ -96,19 +96,19 @@ type UpdateWorkItemShrinkRequest struct {
 	//
 	// 3
 	ExpectedVersion *int64 `json:"expectedVersion,omitempty" xml:"expectedVersion,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The user ID of the owner. If not specified, the user ID of the caller is used.
+	// The user ID of the owner. If not specified, the default value is the ID of the caller.
 	//
 	// example:
 	//
@@ -142,11 +142,11 @@ type UpdateWorkItemShrinkRequest struct {
 	//
 	// wi_example
 	WorkItemId *string `json:"workItemId,omitempty" xml:"workItemId,omitempty"`
-	// The list of bound workflow template IDs. If not specified, the existing bindings are retained. If an empty array is provided, the bindings are cleared.
+	// The list of IDs of the bound workflow templates. If this parameter is not specified, the existing bindings are retained. If an empty array is passed, the bindings are cleared.
 	//
 	// example:
 	//
-	// example
+	// ["tpl_example"]
 	WorkflowTemplateIdsShrink *string `json:"workflowTemplateIds,omitempty" xml:"workflowTemplateIds,omitempty"`
 }
 

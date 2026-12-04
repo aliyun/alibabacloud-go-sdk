@@ -30,13 +30,13 @@ type GetScheduledTaskPushOptionsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The hint displayed when no third-party accounts are bound.
+	// The prompt message displayed when no third-party account is bound.
 	//
 	// example:
 	//
-	// No push channels are available
+	// No push channels available
 	EmptyHint *string `json:"emptyHint,omitempty" xml:"emptyHint,omitempty"`
-	// The response message.
+	// The message.
 	//
 	// example:
 	//
@@ -127,13 +127,13 @@ type GetScheduledTaskPushOptionsResponseBodyChannels struct {
 	ChannelName *string `json:"channelName,omitempty" xml:"channelName,omitempty"`
 	// The notification method. Valid values:
 	//
-	// - **hdm_alarm_sms**: SMS.
+	// - **hdm_alarm_sms**: SMS
 	//
-	// - **dingtalk**: DingTalk chatbot.
+	// - **dingtalk**: DingTalk chatbot
 	//
-	// - **hdm_alarm_sms_and_email**: SMS and email.
+	// - **hdm_alarm_sms_and_email**: SMS and email
 	//
-	// - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
+	// - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
 	//
 	// This parameter is required.
 	//
@@ -141,9 +141,9 @@ type GetScheduledTaskPushOptionsResponseBodyChannels struct {
 	//
 	// DINGTALK
 	ChannelType *string `json:"channelType,omitempty" xml:"channelType,omitempty"`
-	// The optional IM groups bound to this channel for the collaboration group. This value is empty when querying personal tasks.
+	// The optional IM groups bound to this channel for the collaboration group. This parameter is empty when querying personal tasks.
 	ImGroups []*GetScheduledTaskPushOptionsResponseBodyChannelsImGroups `json:"imGroups,omitempty" xml:"imGroups,omitempty" type:"Repeated"`
-	// The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, OPTIONS.
+	// The supported methods: HEAD, GET, POST, PUT, DELETE, PATCH, and OPTIONS.
 	Methods []*GetScheduledTaskPushOptionsResponseBodyChannelsMethods `json:"methods,omitempty" xml:"methods,omitempty" type:"Repeated"`
 }
 
@@ -214,7 +214,7 @@ func (s *GetScheduledTaskPushOptionsResponseBodyChannels) Validate() error {
 }
 
 type GetScheduledTaskPushOptionsResponseBodyChannelsImGroups struct {
-	// The external IM group ID.
+	// The ID of the external IM group.
 	//
 	// This parameter is required.
 	//
@@ -222,13 +222,13 @@ type GetScheduledTaskPushOptionsResponseBodyChannelsImGroups struct {
 	//
 	// cidExample
 	ImGroupId *string `json:"imGroupId,omitempty" xml:"imGroupId,omitempty"`
-	// The external IM group name.
+	// The name of the external IM group.
 	//
 	// example:
 	//
-	// Project Collaboration Group
+	// Project collaboration group
 	ImGroupName *string `json:"imGroupName,omitempty" xml:"imGroupName,omitempty"`
-	// The binding record ID of the IM group.
+	// The ID of the IM group binding record.
 	//
 	// This parameter is required.
 	//
@@ -278,13 +278,13 @@ func (s *GetScheduledTaskPushOptionsResponseBodyChannelsImGroups) Validate() err
 }
 
 type GetScheduledTaskPushOptionsResponseBodyChannelsMethods struct {
-	// The reason why the option is grayed out.
+	// The reason why the option is disabled.
 	//
 	// example:
 	//
-	// No push channel is bound
+	// No push channel bound
 	DisabledReason *string `json:"disabledReason,omitempty" xml:"disabledReason,omitempty"`
-	// Specifies whether the feature is enabled. This parameter is optional when type is set to web_search.
+	// Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
 	//
 	// This parameter is required.
 	//
@@ -306,7 +306,7 @@ type GetScheduledTaskPushOptionsResponseBodyChannelsMethods struct {
 	//
 	// example:
 	//
-	// Group Chatbot
+	// Group chatbot
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 }
 

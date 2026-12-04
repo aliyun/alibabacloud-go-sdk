@@ -30,13 +30,13 @@ type iListPersonalSourcesByObjectRequest interface {
 }
 
 type ListPersonalSourcesByObjectRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// token
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// 绑定对象所属图谱名称；与 objectType、objectId 共同精确定位对象
+	// The name of the graph. You can call listGraphs to obtain the value.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type ListPersonalSourcesByObjectRequest struct {
 	//
 	// crm_graph
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// 绑定对象记录 ID；后端按对象主键类型规范化后查询
+	// The ID of the associated variable.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type ListPersonalSourcesByObjectRequest struct {
 	//
 	// exampleObjectId
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// 绑定对象类型；先检查当前用户对目标对象记录的读权限
+	// The object type, such as customer. This parameter has a value when type is set to mention.
 	//
 	// This parameter is required.
 	//
@@ -60,31 +60,31 @@ type ListPersonalSourcesByObjectRequest struct {
 	//
 	// contract
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The code of the operator.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The ID of the operator.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// 页码，从 1 开始，默认 1；越界页返回空列表及授权后的总数
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
-	// 每页条数，范围 1-100，默认 20
+	// The page size.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// 租户ID，公共参数；winnexo-cli 通过 --tenant-id 显式传入
+	// The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
 	//
 	// example:
 	//

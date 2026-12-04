@@ -30,7 +30,7 @@ type iCreatePersonalFeishuMinuteResponseBody interface {
 }
 
 type CreatePersonalFeishuMinuteResponseBody struct {
-	// SUCCESS indicates success. In case of failure, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type CreatePersonalFeishuMinuteResponseBody struct {
 	//
 	// read:user,read:repo,write:repo,read:org,read:group
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The original project ID.
+	// The source item ID.
 	//
 	// example:
 	//

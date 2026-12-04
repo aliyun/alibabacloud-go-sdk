@@ -46,7 +46,7 @@ type ListAppResourceUserPermissionsResponseBody struct {
 	//
 	// 1
 	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
-	// The permission filter.
+	// The permission point filter.
 	//
 	// example:
 	//
@@ -151,7 +151,7 @@ func (s *ListAppResourceUserPermissionsResponseBody) Validate() error {
 }
 
 type ListAppResourceUserPermissionsResponseBodyItems struct {
-	// The permission filter.
+	// The permission point filter.
 	Permissions []*string `json:"permissions,omitempty" xml:"permissions,omitempty" type:"Repeated"`
 	// The resource key.
 	//

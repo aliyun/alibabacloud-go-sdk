@@ -26,7 +26,7 @@ type iQueryPrimaryObjectDataResponseBody interface {
 }
 
 type QueryPrimaryObjectDataResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.	- / InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A backend error code, such as ERR.	- or InvalidParameter.*, indicates failure.
 	//
 	// example:
 	//
@@ -36,9 +36,9 @@ type QueryPrimaryObjectDataResponseBody struct {
 	//
 	// example:
 	//
-	// string_value
+	// [{"name":"Sample customer"}]
 	Items []map[string]*string `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The error description. This parameter is empty if the request is successful.
+	// The error message. This field is empty if the request is successful.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type QueryPrimaryObjectDataResponseBody struct {
 	//
 	// 100
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

@@ -64,7 +64,7 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// Standard process for handling customer complaints
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.
+	// The node dependency edges. Each item contains from and to fields that reference stable stepIds. An explicit empty array indicates no dependencies.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// 2026-11-05T08:00:00Z
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
+	// The optional canvas layout, indexed by stepId. This affects only the display and does not determine dependencies.
 	//
 	// example:
 	//
 	// {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
 	Layout map[string]interface{} `json:"layout,omitempty" xml:"layout,omitempty"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// Customer complaint handling process
+	// Customer Complaint Handling Process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request tracking ID.
 	//
@@ -142,7 +142,11 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// Added a review step
 	VersionDescription *string `json:"versionDescription,omitempty" xml:"versionDescription,omitempty"`
-	// The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.
+	// The version status. Valid values:
+	//
+	// - DRAFT: Draft.
+	//
+	// - SUBMITTED: Submitted.
 	//
 	// example:
 	//
@@ -335,7 +339,7 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// example:
 	//
-	// Customer complaint handling process
+	// Customer Complaint Handling Process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The name of the agent owner.
 	//
@@ -343,7 +347,11 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// example
 	OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-	// The owner type. Valid values: MEMBER: Human. AGENT: Agent.
+	// The owner type. Valid values:
+	//
+	// - MEMBER: Human.
+	//
+	// - AGENT: Agent.
 	//
 	// example:
 	//
@@ -355,7 +363,7 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether the output is manually reviewed. Default value: false. This feature can only be enabled for digital workers, and review to-do items are automatically sent to the owner.
+	// Specifies whether to manually review the output. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.
 	//
 	// example:
 	//
@@ -365,9 +373,9 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// example:
 	//
-	// example
+	// [10086]
 	ReviewerUserIds []*int64 `json:"reviewerUserIds,omitempty" xml:"reviewerUserIds,omitempty" type:"Repeated"`
-	// The sort order of the step.
+	// The order of the step.
 	//
 	// example:
 	//
@@ -379,7 +387,7 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// Collect customer information and submit it to the owner for review
 	Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-	// The structured segment array for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.
+	// The array of structured segments for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.
 	//
 	// example:
 	//

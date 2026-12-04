@@ -28,7 +28,7 @@ type iGetSkillRequest interface {
 }
 
 type GetSkillRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type GetSkillRequest struct {
 	//
 	// false
 	IncludeSkillFiles *bool `json:"includeSkillFiles,omitempty" xml:"includeSkillFiles,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. Used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. Used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type GetSkillRequest struct {
 	//
 	// string_value
 	SkillCode *string `json:"skillCode,omitempty" xml:"skillCode,omitempty"`
-	// The name of the skill.
+	// The skill name.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type GetSkillRequest struct {
 	//
 	// 10000
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The view mode. Valid values: draft (draft or edit view) and published (published view, default).
+	// The view mode. Valid values: draft (draft/edit view) and published (published view, default).
 	//
 	// example:
 	//

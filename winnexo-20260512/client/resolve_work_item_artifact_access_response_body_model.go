@@ -28,7 +28,7 @@ type ResolveWorkItemArtifactAccessResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The short-term signed download URL of the artifact. You can send a GET request directly to this URL before it expires.
+	// The short-term signed download URL for the artifact. You can send a GET request to this URL before it expires.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type ResolveWorkItemArtifactAccessResponseBody struct {
 	//
 	// example
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request ID.
 	//
 	// example:
 	//

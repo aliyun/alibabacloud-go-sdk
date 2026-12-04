@@ -40,13 +40,13 @@ type ListPersonalDirectoryContentsResponseBody struct {
 	//
 	// The current zone list is illegal.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The page number.
+	// The total number of pages.
 	//
 	// example:
 	//
 	// 1
 	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
-	// The number of entries returned per page. Default value: 10.
+	// The number of items returned per page. Default value: 10.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type ListPersonalDirectoryContentsResponseBodyItems struct {
 	//
 	// 1
 	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The last modification time.
+	// The last update time.
 	//
 	// example:
 	//
@@ -201,31 +201,31 @@ type ListPersonalDirectoryContentsResponseBodyItems struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The object bindings.
 	ObjectBindings []*ListPersonalDirectoryContentsResponseBodyItemsObjectBindings `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The number of resources with the FAILED status. This parameter is returned only when the top-level KB directory is listed.
+	// The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
 	// 1
 	SourceFailedCount *int64 `json:"sourceFailedCount,omitempty" xml:"sourceFailedCount,omitempty"`
-	// The knowledge base (KB) ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+	// The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
 	//
 	// example:
 	//
 	// string_value
 	SourceKind *string `json:"sourceKind,omitempty" xml:"sourceKind,omitempty"`
-	// The number of resources with the READY status. This parameter is returned only when the top-level KB directory is listed.
+	// The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
 	// 1
 	SourceReadyCount *int64 `json:"sourceReadyCount,omitempty" xml:"sourceReadyCount,omitempty"`
-	// The resource status. This parameter has a value only when itemType is resource.
+	// The resource status. This parameter has a value only when itemType is set to resource.
 	//
 	// example:
 	//
 	// string_value
 	SourceStatus *string `json:"sourceStatus,omitempty" xml:"sourceStatus,omitempty"`
-	// The total number of resources under the directory and its subdirectories. This parameter is returned only when the top-level KB directory is listed.
+	// The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
@@ -396,25 +396,25 @@ func (s *ListPersonalDirectoryContentsResponseBodyItems) Validate() error {
 }
 
 type ListPersonalDirectoryContentsResponseBodyItemsObjectBindings struct {
-	// The bound object ID.
+	// The ID of the bound object.
 	//
 	// example:
 	//
 	// exampleObjectId
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// The object name.
+	// The name of the object.
 	//
 	// example:
 	//
 	// string_value
 	ObjectName *string `json:"objectName,omitempty" xml:"objectName,omitempty"`
-	// The bound object type, such as customer or project.
+	// The object type of the attached object, such as customer or project.
 	//
 	// example:
 	//
 	// string_value
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The display name of the object type, such as "Customer", resolved from the graph schema. The value is null when there is a cache miss.
+	// The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
 	//
 	// example:
 	//

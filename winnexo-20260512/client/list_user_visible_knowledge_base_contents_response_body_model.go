@@ -34,7 +34,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The list of skill cards.
 	Items []*ListUserVisibleKnowledgeBaseContentsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Product materials and user instructions
+	// Product materials and instructions
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The directory type.
 	//
@@ -199,7 +199,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	//
 	// resource
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// Indicates whether the resource has a pending knowledge base submission record.
+	// Indicates whether the resource has a pending knowledge base submission record for approval.
 	//
 	// example:
 	//
@@ -219,13 +219,13 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The object bindings.
 	ObjectBindings []map[string]interface{} `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The visibility mode of the knowledge base for digital employees.
+	// The visibility mode of the knowledge base for digital workers.
 	//
 	// example:
 	//
 	// PUBLIC
 	OoVisibilityMode *string `json:"ooVisibilityMode,omitempty" xml:"ooVisibilityMode,omitempty"`
-	// Indicates whether the item is read-only.
+	// Indicates whether the resource is read-only.
 	//
 	// example:
 	//
@@ -503,7 +503,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos struct {
 	//
 	// submission_example
 	SubmissionId *string `json:"submissionId,omitempty" xml:"submissionId,omitempty"`
-	// The user ID of the timesheet submitter.
+	// The user ID of the submitter.
 	//
 	// example:
 	//

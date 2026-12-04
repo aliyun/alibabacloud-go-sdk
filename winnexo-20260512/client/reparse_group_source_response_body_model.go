@@ -32,7 +32,7 @@ type ReparseGroupSourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type ReparseGroupSourceResponseBody struct {
 	//
 	// example:
 	//
-	// ProjectResource
+	// Project materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type DeleteTenantDirectoryResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The deletion mode that is actually used.
+	// The actual deletion mode used.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DeleteTenantDirectoryResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//

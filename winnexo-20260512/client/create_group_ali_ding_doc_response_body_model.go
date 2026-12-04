@@ -38,7 +38,7 @@ type CreateGroupAliDingDocResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type CreateGroupAliDingDocResponseBody struct {
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//
@@ -80,13 +80,13 @@ type CreateGroupAliDingDocResponseBody struct {
 	//
 	// TENANT
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The original project ID.
+	// The source project ID.
 	//
 	// example:
 	//
 	// src_feishu_doc_1
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The task running status.
+	// The running status of the task.
 	//
 	// example:
 	//

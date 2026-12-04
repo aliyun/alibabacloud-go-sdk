@@ -26,7 +26,7 @@ type iListActiveAnnouncementsResponseBody interface {
 }
 
 type ListActiveAnnouncementsResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.	- / InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.	- or InvalidParameter.*.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListActiveAnnouncementsResponseBody struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type ListActiveAnnouncementsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// The system will undergo maintenance tonight
+	// The system will be maintained tonight
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The user ID of the project creator.
 	//
@@ -187,15 +187,15 @@ type ListActiveAnnouncementsResponseBodyItems struct {
 	//
 	// 2026-08-21T14:00:00+08:00
 	EffectiveEnd *string `json:"effectiveEnd,omitempty" xml:"effectiveEnd,omitempty"`
-	// The effective start time in ISO 8601 format with time zone. If this parameter is not specified, the announcement takes effect immediately.
+	// The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
 	//
 	// example:
 	//
 	// 2026-08-20T14:00:00+08:00
 	EffectiveStart *string `json:"effectiveStart,omitempty" xml:"effectiveStart,omitempty"`
-	// The task priority.
+	// The priority of the free task.
 	//
-	// - Use the default priority of the project, as shown in the following figure. The default priority values are as follows:
+	// - Use the default priority of the project, as shown in the following figure. The default priorities are as follows:
 	//
 	//      - **-10**: Low. This is the default value.
 	//
@@ -207,9 +207,9 @@ type ListActiveAnnouncementsResponseBodyItems struct {
 	//
 	// ![](https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png)
 	//
-	// - Custom priority, as shown in the following figure, with an additional "Generally urgent" level.
+	// - Custom priority defined by the user, as shown in the following figure, with "Generally urgent" added.
 	//
-	// The actual value of this parameter is subject to the API response. A higher priority corresponds to a larger value.
+	// The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.
 	//
 	// ![](https://img.alicdn.com/imgextra/i1/O1CN01V67b3i1mkNvJiW8D1_!!6000000004992-2-tps-2128-1126.png)
 	//
@@ -223,17 +223,17 @@ type ListActiveAnnouncementsResponseBodyItems struct {
 	//
 	// 2026-08-20T14:00:00+08:00
 	PublishedAt *string `json:"publishedAt,omitempty" xml:"publishedAt,omitempty"`
-	// The task status. Running is returned upon submission.
+	// The task status. A value of Running is returned immediately after submission.
 	//
 	// example:
 	//
 	// PUBLISHED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The meeting title.
+	// The title of the scheduled meeting.
 	//
 	// example:
 	//
-	// System maintenance notice
+	// System Maintenance Notice
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 }
 

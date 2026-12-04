@@ -36,7 +36,7 @@ type ScheduleWorkItemResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether a new plan is created in this request.
+	// Indicates whether a plan is newly created in this request.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ScheduleWorkItemResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The ID of the physical plan.
+	// The physical plan ID.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ScheduleWorkItemResponseBody struct {
 	//
 	// 1
 	RunSeq *int64 `json:"runSeq,omitempty" xml:"runSeq,omitempty"`
-	// The ID of the work item.
+	// The work item ID.
 	//
 	// example:
 	//

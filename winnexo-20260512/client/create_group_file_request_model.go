@@ -32,7 +32,7 @@ type iCreateGroupFileRequest interface {
 }
 
 type CreateGroupFileRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token (issued by the console). When provided, the operation is performed on behalf of the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type CreateGroupFileRequest struct {
 	//
 	// example
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
 	// dir_example
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The file record ID. This parameter is optional and corresponds to settings.file_record_id.
+	// The file record ID (optional, corresponding to settings.file_record_id).
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type CreateGroupFileRequest struct {
 	//
 	// example
 	FileRecordId *string `json:"fileRecordId,omitempty" xml:"fileRecordId,omitempty"`
-	// The project group ID.
+	// The group ID.
 	//
 	// This parameter is required.
 	//
@@ -72,15 +72,15 @@ type CreateGroupFileRequest struct {
 	//
 	// example:
 	//
-	// Project Files
+	// Project Materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserId; if both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user identifier value, corresponding to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this or opsUserCode; if both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateGroupFileRequest struct {
 	//
 	// example
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The tenant ID.
+	// The effective tenant ID.
 	//
 	// example:
 	//

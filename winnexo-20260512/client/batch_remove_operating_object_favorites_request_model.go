@@ -28,13 +28,13 @@ type iBatchRemoveOperatingObjectFavoritesRequest interface {
 }
 
 type BatchRemoveOperatingObjectFavoritesRequest struct {
-	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The graph name.
+	// The name of the graph.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type BatchRemoveOperatingObjectFavoritesRequest struct {
 	//
 	// example:
 	//
-	// contract-001
+	// ["contract-001","contract-002"]
 	ObjectIds []*string `json:"objectIds,omitempty" xml:"objectIds,omitempty" type:"Repeated"`
 	// The object type, such as customer. This parameter has a value when type is set to mention.
 	//
@@ -58,7 +58,7 @@ type BatchRemoveOperatingObjectFavoritesRequest struct {
 	//
 	// contract
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The operating object name.
+	// The name of the operating object.
 	//
 	// This parameter is required.
 	//
@@ -66,19 +66,19 @@ type BatchRemoveOperatingObjectFavoritesRequest struct {
 	//
 	// customer_assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.
+	// The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using --tenant-id.
 	//
 	// example:
 	//

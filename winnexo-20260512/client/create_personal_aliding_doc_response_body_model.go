@@ -38,7 +38,7 @@ type CreatePersonalAlidingDocResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreatePersonalAlidingDocResponseBody struct {
 	//
 	// https://example.com/winnexo/resource
 	FilePublicUrl *string `json:"filePublicUrl,omitempty" xml:"filePublicUrl,omitempty"`
-	// The timestamp when the customer group was created. Unit: milliseconds.
+	// The timestamp when the customer group was created, in milliseconds.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type CreatePersonalAlidingDocResponseBody struct {
 	//
 	// user_info projects pull_requests hook gists emails
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The unique ID on the business system side, which is the business ID.
+	// The unique identifier on the business system side, which is the business ID.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type CreatePersonalAlidingDocResponseBody struct {
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
 	// The call status. Valid values:
 	//
-	// - **PENDING**: Waiting for a receipt.
+	// - **PENDING**: Waiting for receipt.
 	//
 	// - **SUCCESS**: Successful.
 	//

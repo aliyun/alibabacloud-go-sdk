@@ -38,7 +38,7 @@ type GetWorkItemAuditResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request tracking ID.
+	// The request trace ID.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ func (s *GetWorkItemAuditResponseBody) Validate() error {
 }
 
 type GetWorkItemAuditResponseBodyItems struct {
-	// The list of field change details. Each item includes the changed field and its values before and after the change.
+	// The list of field change details. Each item contains the changed field and its values before and after the change.
 	//
 	// example:
 	//
 	// [{"field":"title","before":"Old title","after":"New title"}]
 	Changes interface{} `json:"changes,omitempty" xml:"changes,omitempty"`
-	// The event description.
+	// The description of the event.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type GetWorkItemAuditResponseBodyItems struct {
 	//
 	// evt_20261105_0001
 	EventId *string `json:"eventId,omitempty" xml:"eventId,omitempty"`
-	// The audit event type, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
+	// The event type of the audit event, such as WORK_ITEM_UPDATED or TODO_COMPLETED.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type GetWorkItemAuditResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Zhang San
+	// John Doe
 	OperatorName *string `json:"operatorName,omitempty" xml:"operatorName,omitempty"`
 	// The user ID of the operator.
 	//
@@ -146,31 +146,31 @@ type GetWorkItemAuditResponseBodyItems struct {
 	//
 	// 10001
 	OperatorUserId *string `json:"operatorUserId,omitempty" xml:"operatorUserId,omitempty"`
-	// The list of questions to be confirmed related to the event.
+	// The list of pending questions involved in the event.
 	//
 	// example:
 	//
-	// [{"question":"Whether to continue execution"}]
+	// [{"question":"Whether to continue the execution"}]
 	Questions []interface{} `json:"questions,omitempty" xml:"questions,omitempty" type:"Repeated"`
-	// The event result payload as a JSON object. If no result is available, this field is empty.
+	// The result payload of the event, which is a JSON object. If no result is available, this value is empty.
 	//
 	// example:
 	//
 	// {"result":"ok"}
 	ResultPayload interface{} `json:"resultPayload,omitempty" xml:"resultPayload,omitempty"`
-	// The event status.
+	// The status of the event.
 	//
 	// example:
 	//
 	// ACTIVE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The event title.
+	// The title of the event.
 	//
 	// example:
 	//
-	// Investigate sales opportunities
+	// Investigate sales opportunity
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The ID of the associated to-do item. If no to-do item is associated, an empty string is returned.
+	// The ID of the associated to-do item. If no to-do item is associated, this value is an empty string.
 	//
 	// example:
 	//

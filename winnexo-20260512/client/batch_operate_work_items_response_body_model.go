@@ -30,31 +30,31 @@ type BatchOperateWorkItemsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The results for each item. The order of the results matches the order of the items in the request.
+	// The item-by-item results. The order is the same as that in the request.
 	//
 	// example:
 	//
-	// example
+	// [{"reason":"example","success":false,"workItemId":"example"}]
 	Items []*BatchOperateWorkItemsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of skipped or failed operations.
+	// The number of skipped or failed items.
 	//
 	// example:
 	//
 	// 1
 	Skipped *int64 `json:"skipped,omitempty" xml:"skipped,omitempty"`
-	// The number of successful operations.
+	// The number of successful items.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type BatchOperateWorkItemsResponseBodyItems struct {
 	//
 	// false
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The ID of the work item.
+	// The work item ID.
 	//
 	// example:
 	//

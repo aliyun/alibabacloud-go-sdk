@@ -38,7 +38,7 @@ type CreateGroupFileResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreateGroupFileResponseBody struct {
 	//
 	// example
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The project group ID.
+	// The group ID.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type CreateGroupFileResponseBody struct {
 	//
 	// example:
 	//
-	// Project Files
+	// Project Materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//
@@ -86,13 +86,13 @@ type CreateGroupFileResponseBody struct {
 	//
 	// example
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The signing status. Valid values:
+	// The signing status.
 	//
 	// - CREATED: Created but not signed.
 	//
-	// - SUCCESS: Signed successfully.
+	// - SUCCESS: Signing succeeded.
 	//
-	// - STOP: Terminated.
+	// - STOP: Unsigned (terminated).
 	//
 	// example:
 	//

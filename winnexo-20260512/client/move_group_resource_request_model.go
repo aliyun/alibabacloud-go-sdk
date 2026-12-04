@@ -28,13 +28,13 @@ type iMoveGroupResourceRequest interface {
 }
 
 type MoveGroupResourceRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The collaboration space ID.
+	// The ID of the collaboration workspace.
 	//
 	// This parameter is required.
 	//
@@ -42,19 +42,19 @@ type MoveGroupResourceRequest struct {
 	//
 	// group_example
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The real ID of the physical directory in the space where the resource currently resides. The root sentinel is not supported.
+	// The actual ID of the physical directory in the workspace where the resource currently resides. The root sentinel value is not supported.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type MoveGroupResourceRequest struct {
 	//
 	// example
 	SourceDirectoryId *string `json:"sourceDirectoryId,omitempty" xml:"sourceDirectoryId,omitempty"`
-	// The physical GROUP resource ID to be moved. Referenced resources are read-only.
+	// The ID of the physical GROUP resource to be moved. Referenced resources are read-only.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type MoveGroupResourceRequest struct {
 	//
 	// example
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The real ID of the target physical directory in the same space. This value must be different from the source directory ID.
+	// The actual ID of the target physical directory in the same workspace. It must be different from the source directory.
 	//
 	// This parameter is required.
 	//
@@ -78,7 +78,7 @@ type MoveGroupResourceRequest struct {
 	//
 	// example
 	TargetDirectoryId *string `json:"targetDirectoryId,omitempty" xml:"targetDirectoryId,omitempty"`
-	// The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
+	// The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
 	//
 	// example:
 	//

@@ -26,15 +26,15 @@ type ListRolesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The list of MCP cards.
+	// The MCP card list.
 	Items []*ListRolesResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type ListRolesResponseBodyItems struct {
 	//
 	// string_value
 	RoleName *string `json:"roleName,omitempty" xml:"roleName,omitempty"`
-	// Indicates whether the enable/disable operation is allowed. Super administrators and application users cannot be toggled.
+	// Indicates whether the enable or disable operation is allowed. This operation cannot be toggled for super administrators and application users.
 	//
 	// example:
 	//

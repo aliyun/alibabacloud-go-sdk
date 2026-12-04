@@ -26,7 +26,7 @@ type GetWorkItemRunSummariesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The execution summaries generated for the current plan and current turn. Previous summaries are not returned until new summaries are generated for affected nodes that are re-run.
+	// The run summaries generated for the current plan and current turn. Old summaries are not returned until new summaries are generated for rerun affected nodes.
 	//
 	// example:
 	//
@@ -104,25 +104,25 @@ func (s *GetWorkItemRunSummariesResponseBody) Validate() error {
 }
 
 type GetWorkItemRunSummariesResponseBodyItems struct {
-	// The ID of the node attempt.
+	// The node attempt ID.
 	//
 	// example:
 	//
 	// attempt_1
 	AttemptId *string `json:"attemptId,omitempty" xml:"attemptId,omitempty"`
-	// The sequence number of the node attempt, starting from 1.
+	// The node attempt sequence number, starting from 1.
 	//
 	// example:
 	//
 	// 1
 	AttemptSeq *int64 `json:"attemptSeq,omitempty" xml:"attemptSeq,omitempty"`
-	// The ID of the executor.
+	// The executor ID.
 	//
 	// example:
 	//
 	// agent_1001
 	ExecutorId *string `json:"executorId,omitempty" xml:"executorId,omitempty"`
-	// The name of the executor.
+	// The executor name.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ type GetWorkItemRunSummariesResponseBodyItems struct {
 	//
 	// AGENT
 	ExecutorType *string `json:"executorType,omitempty" xml:"executorType,omitempty"`
-	// The end time of the node, in ISO 8601 format.
+	// The end time of the node, in ISO8601 format.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type GetWorkItemRunSummariesResponseBodyItems struct {
 	//
 	// query.amount
 	NodeKey *string `json:"nodeKey,omitempty" xml:"nodeKey,omitempty"`
-	// The name of the node.
+	// The node name.
 	//
 	// example:
 	//
@@ -164,55 +164,55 @@ type GetWorkItemRunSummariesResponseBodyItems struct {
 	//
 	// plan_v3
 	PlanId *string `json:"planId,omitempty" xml:"planId,omitempty"`
-	// The execution result of the node, as a JSON object.
+	// The node execution result, as a JSON object.
 	//
 	// example:
 	//
 	// {"rows":3}
 	Result interface{} `json:"result,omitempty" xml:"result,omitempty"`
-	// The content of the execution summary. This field is empty if the summary is not generated.
+	// The body of the run summary. This field is empty if the summary is not generated.
 	//
 	// example:
 	//
-	// Completed the sales amount query, returning a total of 3 rows of data
+	// Sales amount query completed, returning 3 rows of data
 	RunSummary interface{} `json:"runSummary,omitempty" xml:"runSummary,omitempty"`
-	// The reason for the execution summary failure. This field is empty if the generation is successful.
+	// The reason for the run summary failure. This field is empty if the generation is successful.
 	//
 	// example:
 	//
 	// Model invocation timed out
 	RunSummaryError *string `json:"runSummaryError,omitempty" xml:"runSummaryError,omitempty"`
-	// The generation time of the execution summary, in ISO 8601 format.
+	// The generation time of the run summary, in ISO8601 format.
 	//
 	// example:
 	//
 	// 2026-11-05T08:06:00Z
 	RunSummaryGeneratedAt *string `json:"runSummaryGeneratedAt,omitempty" xml:"runSummaryGeneratedAt,omitempty"`
-	// The list of data sources referenced in the execution summary.
+	// The list of data sources referenced by the run summary.
 	//
 	// example:
 	//
 	// [{"name":"report.md"}]
 	RunSummarySources []interface{} `json:"runSummarySources,omitempty" xml:"runSummarySources,omitempty" type:"Repeated"`
-	// The generation status of the execution summary, such as COMPLETED, FAILED, or PROCESSING.
+	// The generation status of the run summary, such as COMPLETED, FAILED, or PROCESSING.
 	//
 	// example:
 	//
 	// COMPLETED
 	RunSummaryStatus *string `json:"runSummaryStatus,omitempty" xml:"runSummaryStatus,omitempty"`
-	// The list of tools used in the execution summary.
+	// The list of tools used by the run summary.
 	//
 	// example:
 	//
 	// [{"type":"SKILL","name":"sql_query"}]
 	RunSummaryTools []*GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools `json:"runSummaryTools,omitempty" xml:"runSummaryTools,omitempty" type:"Repeated"`
-	// The start time of the node, in ISO 8601 format.
+	// The start time of the node, in ISO8601 format.
 	//
 	// example:
 	//
 	// 2026-11-05T08:00:00Z
 	StartedAt *string `json:"startedAt,omitempty" xml:"startedAt,omitempty"`
-	// The sequence number of the node turn, starting from 1.
+	// The node turn sequence number, starting from 1.
 	//
 	// example:
 	//
@@ -413,7 +413,7 @@ func (s *GetWorkItemRunSummariesResponseBodyItems) Validate() error {
 }
 
 type GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools struct {
-	// The name of the tool.
+	// The tool name.
 	//
 	// example:
 	//

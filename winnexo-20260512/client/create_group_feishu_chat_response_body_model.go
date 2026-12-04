@@ -34,7 +34,7 @@ type iCreateGroupFeishuChatResponseBody interface {
 }
 
 type CreateGroupFeishuChatResponseBody struct {
-	// The DingTalk group chat session ID.
+	// The group chat ID.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type CreateGroupFeishuChatResponseBody struct {
 	//
 	// PERSONAL
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The original project ID.
+	// The source project ID.
 	//
 	// example:
 	//

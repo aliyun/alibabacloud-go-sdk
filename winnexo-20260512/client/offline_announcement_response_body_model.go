@@ -34,7 +34,7 @@ type OfflineAnnouncementResponseBody struct {
 	//
 	// 1001
 	AnnouncementId *int64 `json:"announcementId,omitempty" xml:"announcementId,omitempty"`
-	// Indicates whether the status was changed.
+	// Indicates whether a change was made.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type OfflineAnnouncementResponseBody struct {
 	//
 	// 2026-08-20T14:00:00+08:00
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ type OfflineAnnouncementResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The data source status after re-parsing.
+	// The status of the re-parsed data source.
 	//
 	// example:
 	//
 	// OFFLINE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The user who performed the update.
+	// The updater.
 	//
 	// example:
 	//

@@ -22,30 +22,31 @@ type iExecuteScheduledTaskResponseBody interface {
 }
 
 type ExecuteScheduledTaskResponseBody struct {
-  // 业务状态码：成功为 200，失败为后端错误码
+  // The business status code. A value of 200 indicates success, and other values indicate backend error codes.
   // 
   // example:
   // 
   // 200
   Code *string `json:"code,omitempty" xml:"code,omitempty"`
-  // 执行记录 ID
+  // The execution record ID.
   // 
   // example:
   // 
   // exampleExecutionId
   ExecutionId *string `json:"executionId,omitempty" xml:"executionId,omitempty"`
-  // 错误描述，成功时为空
+  // The error description. This field is empty if the request is successful.
   // 
   // example:
   // 
   // ok
   Message *string `json:"message,omitempty" xml:"message,omitempty"`
-  // 请求追踪 ID
+  // The request tracking ID.
   // 
   // example:
   // 
   // 019FF406-1B10-0065-A97D-2D1920C2A03D
   RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+  // The task execution metadata. This metadata can be passed through to the Chat pipeline to continue execution.
   TaskExecution *ExecuteScheduledTaskResponseBodyTaskExecution `json:"taskExecution,omitempty" xml:"taskExecution,omitempty" type:"Struct"`
 }
 
@@ -112,49 +113,68 @@ func (s *ExecuteScheduledTaskResponseBody) Validate() error {
 }
 
 type ExecuteScheduledTaskResponseBodyTaskExecution struct {
-  // 任务 AUTO 偏好：none=默认、performance=效果优先、credit=成本优先
+  // The AUTO preference for the task.
   // 
   // example:
   // 
   // none
   AutoPreference *string `json:"autoPreference,omitempty" xml:"autoPreference,omitempty"`
+  // The billing ID used for the Chat callback to end billing. The format is BL-{tenantId}-{32-character hexadecimal string}. This field may be empty.
+  // 
   // example:
   // 
   // BL-10000-0123456789abcdef0123456789abcdef
   BillingId *string `json:"billingId,omitempty" xml:"billingId,omitempty"`
+  // The ID of the collaboration group to which the task belongs. An empty value indicates a personal task.
+  // 
   // example:
   // 
   // exampleCollaborationGroupId
   CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
+  // Indicates whether web search is enabled.
   EnableWebSearch *bool `json:"enableWebSearch,omitempty" xml:"enableWebSearch,omitempty"`
+  // The execution record ID.
+  // 
   // example:
   // 
   // exampleExecutionId
   ExecutionId *string `json:"executionId,omitempty" xml:"executionId,omitempty"`
-  // 执行模型档位
+  // The execution model tier. Valid values: flagship, standard, and quick.
   // 
   // example:
   // 
   // auto
   Model *string `json:"model,omitempty" xml:"model,omitempty"`
+  // The list of digital employee names.
   OperatingObjectName []*string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty" type:"Repeated"`
+  // The list of associated skill codes.
   SkillCodes []*string `json:"skillCodes,omitempty" xml:"skillCodes,omitempty" type:"Repeated"`
+  // The task ID.
+  // 
   // example:
   // 
   // exampleTaskId
   TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
+  // The task name.
+  // 
   // example:
   // 
-  // 每日销售数据汇总
+  // Daily Sales Data Summary
   TaskName *string `json:"taskName,omitempty" xml:"taskName,omitempty"`
+  // The task understanding content.
+  // 
   // example:
   // 
-  // 每日汇总销售数据并生成报告
+  // Summarize daily sales data and generate a report
   TaskUnderstand *string `json:"taskUnderstand,omitempty" xml:"taskUnderstand,omitempty"`
+  // The ID of the tenant to which the task belongs.
+  // 
   // example:
   // 
   // 10000
   TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
+  // The ID of the user who owns the task.
+  // 
   // example:
   // 
   // 10001

@@ -28,7 +28,7 @@ type iRecommendNextActionsRequest interface {
 }
 
 type RecommendNextActionsRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -38,21 +38,21 @@ type RecommendNextActionsRequest struct {
 	//
 	// example:
 	//
-	// Only recommend next steps related to data analysis
+	// Recommend only next steps related to data analysis
 	CustomPrompt *string `json:"customPrompt,omitempty" xml:"customPrompt,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The output type: `conversation/skill/task`.
+	// The output type: conversation, skill, or task.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type RecommendNextActionsRequest struct {
 	//
 	// 10
 	RecentMessageCount *int64 `json:"recentMessageCount,omitempty" xml:"recentMessageCount,omitempty"`
-	// The session ID to filter by. If specified, returns all Active/Expired status information associated with this session.
+	// The session ID used for filtering. If specified, all Active and Expired status information associated with this session is returned.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type RecommendNextActionsRequest struct {
 	//
 	// exampleSessionId
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The tenant ID. This is a common parameter. In winnexo-cli, pass this value explicitly by using --tenant-id.
+	// The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
 	//
 	// example:
 	//

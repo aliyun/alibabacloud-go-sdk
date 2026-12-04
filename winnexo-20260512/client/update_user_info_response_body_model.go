@@ -96,7 +96,7 @@ func (s *UpdateUserInfoResponseBody) Validate() error {
 }
 
 type UpdateUserInfoResponseBodyUser struct {
-	// The profile picture URL of the user.
+	// The user profile picture URL.
 	//
 	// example:
 	//
@@ -108,55 +108,55 @@ type UpdateUserInfoResponseBodyUser struct {
 	//
 	// true
 	IsAdmin *bool `json:"isAdmin,omitempty" xml:"isAdmin,omitempty"`
-	// Indicates whether the current logged-in tenant is a system tenant.
+	// Indicates whether the current logon tenant is a system tenant.
 	//
 	// example:
 	//
 	// true
 	IsSystemTenant *bool `json:"isSystemTenant,omitempty" xml:"isSystemTenant,omitempty"`
-	// The language preference of the user.
+	// The user language preference.
 	//
 	// example:
 	//
 	// string_value
 	LanguagePreference *string `json:"languagePreference,omitempty" xml:"languagePreference,omitempty"`
-	// The name of the user.
+	// The user name.
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample_Name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The service description of the user.
+	// The user service description.
 	//
 	// example:
 	//
 	// string_value
 	Offering *string `json:"offering,omitempty" xml:"offering,omitempty"`
-	// The parsed result of the user service in JSON format.
+	// The user service parsing result in JSON format.
 	//
 	// example:
 	//
 	// string_value
 	ParsedOffering *string `json:"parsedOffering,omitempty" xml:"parsedOffering,omitempty"`
-	// The role of the user.
+	// The user role.
 	//
 	// example:
 	//
 	// string_value
 	ProfileRole *string `json:"profileRole,omitempty" xml:"profileRole,omitempty"`
-	// The role description of the user.
+	// The user role description.
 	//
 	// example:
 	//
 	// string_value
 	ProfileRoleInfo *string `json:"profileRoleInfo,omitempty" xml:"profileRoleInfo,omitempty"`
-	// The self-introduction of the user.
+	// The user self-introduction.
 	//
 	// example:
 	//
 	// string_value
 	SelfIntroduction *string `json:"selfIntroduction,omitempty" xml:"selfIntroduction,omitempty"`
-	// The ID of the current tenant.
+	// The current tenant ID.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type UpdateUserInfoResponseBodyUser struct {
 	TenantId *int64 `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
 	// The list of tenants to which the user belongs.
 	TenantList []*UpdateUserInfoResponseBodyUserTenantList `json:"tenantList,omitempty" xml:"tenantList,omitempty" type:"Repeated"`
-	// The name of the current tenant.
+	// The current tenant name.
 	//
 	// example:
 	//

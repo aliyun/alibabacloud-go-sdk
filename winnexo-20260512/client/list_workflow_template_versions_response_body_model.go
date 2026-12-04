@@ -30,7 +30,7 @@ type ListWorkflowTemplateVersionsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The current effective version number. An empty value indicates that only a draft exists.
+	// The current effective version number. An empty value indicates that only drafts exist.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListWorkflowTemplateVersionsResponseBody struct {
 	//
 	// example:
 	//
-	// [{"createdByUserId":1,"description":"Automatically generate weekly reports","gmtCreate":"2026-10-19T10:00:00+08:00","gmtModified":"2026-10-19T10:00:00+08:00","gmtSubmitted":"2026-10-19T10:00:00+08:00","isEffective":false,"name":"example","sourceVersion":"v1","status":"DRAFT","stepCount":3,"submittedByUserId":1,"updatedByUserId":1,"version":"v2","versionDescription":"Add a review step"}]
+	// [{"createdByUserId":1,"description":"Automatically generate weekly reports","gmtCreate":"2026-10-19T10:00:00+08:00","gmtModified":"2026-10-19T10:00:00+08:00","gmtSubmitted":"2026-10-19T10:00:00+08:00","isEffective":false,"name":"example","sourceVersion":"v1","status":"DRAFT","stepCount":3,"submittedByUserId":1,"updatedByUserId":1,"version":"v2","versionDescription":"Added approval step"}]
 	Items []*ListWorkflowTemplateVersionsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The error message.
 	//
@@ -138,31 +138,31 @@ func (s *ListWorkflowTemplateVersionsResponseBody) Validate() error {
 }
 
 type ListWorkflowTemplateVersionsResponseBodyItems struct {
-	// The ID of the user who created the version.
+	// The user ID of the creator of this version.
 	//
 	// example:
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The template description for this version. This can be displayed when version v1 has no version description.
+	// The template description for this version. This can be used for display when v1 has no version description.
 	//
 	// example:
 	//
 	// Automatically generate weekly reports
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The creation time of the version in ISO 8601 format.
+	// The time when the version was created, in ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-10-19T10:00:00+08:00
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The modification time of the version in ISO 8601 format.
+	// The time when the version was last modified, in ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-10-19T10:00:00+08:00
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The submission time of the version in ISO 8601 format. This is empty for drafts.
+	// The time when the version was submitted, in ISO 8601 format. This is empty for drafts.
 	//
 	// example:
 	//
@@ -188,9 +188,9 @@ type ListWorkflowTemplateVersionsResponseBodyItems struct {
 	SourceVersion *string `json:"sourceVersion,omitempty" xml:"sourceVersion,omitempty"`
 	// The version status. Valid values:
 	//
-	// - DRAFT: Draft.
+	// - DRAFT: draft
 	//
-	// - SUBMITTED: Submitted.
+	// - SUBMITTED: submitted
 	//
 	// example:
 	//
@@ -202,13 +202,13 @@ type ListWorkflowTemplateVersionsResponseBodyItems struct {
 	//
 	// 3
 	StepCount *int64 `json:"stepCount,omitempty" xml:"stepCount,omitempty"`
-	// The ID of the user who submitted the version. This is empty for drafts.
+	// The user ID of the user who submitted this version. This is empty for drafts.
 	//
 	// example:
 	//
 	// 1
 	SubmittedByUserId *int64 `json:"submittedByUserId,omitempty" xml:"submittedByUserId,omitempty"`
-	// The ID of the user who last modified the version.
+	// The user ID of the user who last modified this version.
 	//
 	// example:
 	//
@@ -220,11 +220,11 @@ type ListWorkflowTemplateVersionsResponseBodyItems struct {
 	//
 	// v2
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The persisted version change description. An empty value indicates that it is left blank.
+	// The persisted version change description. An empty value indicates that no description is provided.
 	//
 	// example:
 	//
-	// Added an approval step
+	// Added approval step
 	VersionDescription *string `json:"versionDescription,omitempty" xml:"versionDescription,omitempty"`
 }
 

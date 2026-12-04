@@ -36,7 +36,7 @@ type DeleteChatSessionResponseBody struct {
 	//
 	// true
 	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty"`
-	// Indicates whether the session is hard-deleted.
+	// Indicates whether the session is hard deleted.
 	//
 	// example:
 	//

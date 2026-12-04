@@ -26,15 +26,15 @@ type ListGraphDraftResourcesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The MCP card list.
+	// The list of MCP cards.
 	Items []*ListGraphDraftResourcesResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -106,13 +106,13 @@ type ListGraphDraftResourcesResponseBodyItems struct {
 	//
 	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 	BaseContentHash *string `json:"baseContentHash,omitempty" xml:"baseContentHash,omitempty"`
-	// The active schema version number on which the draft is based.
+	// The version number of the active schema on which the draft is based.
 	//
 	// example:
 	//
 	// 1.2.0
 	BaseSchemaVersion *string `json:"baseSchemaVersion,omitempty" xml:"baseSchemaVersion,omitempty"`
-	// The unique ID of the draft change. This ID is referenced when you revoke a draft or publish changes.
+	// The unique ID of the draft change, which is referenced when revoking or publishing the draft.
 	//
 	// This parameter is required.
 	//
@@ -120,25 +120,25 @@ type ListGraphDraftResourcesResponseBodyItems struct {
 	//
 	// 401001
 	DraftChangeId *int64 `json:"draftChangeId,omitempty" xml:"draftChangeId,omitempty"`
-	// The hash of the online content on which the draft was based when it was saved (draft starting point). The value is a 64-character SHA-256 hexadecimal string.
+	// The online content hash on which the draft was based when it was saved, which serves as the starting point of the draft. The value is a 64-character SHA-256 hexadecimal string.
 	//
 	// example:
 	//
 	// a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e
 	DraftContentHash *string `json:"draftContentHash,omitempty" xml:"draftContentHash,omitempty"`
-	// The edit mode. In the current implementation, the value is always YAML, which corresponds to sourceType.
+	// The edit mode. The current implementation is always YAML, which corresponds to sourceType.
 	//
 	// example:
 	//
 	// ADVANCED
 	EditMode *string `json:"editMode,omitempty" xml:"editMode,omitempty"`
-	// The actual publish effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.
+	// The actual publishing effect relative to the current online state. After a draft is saved, the online graph may have changed, and the operation intent is adjusted based on the current online state.
 	//
 	// example:
 	//
 	// UPDATE
 	EffectiveOperation *string `json:"effectiveOperation,omitempty" xml:"effectiveOperation,omitempty"`
-	// The element type. Currently, only text is supported.
+	// The element type. Only text is supported.
 	//
 	// This parameter is required.
 	//
@@ -152,19 +152,23 @@ type ListGraphDraftResourcesResponseBodyItems struct {
 	//
 	// 2026-09-07T09:00:00+00:00
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The last modification time in ISO 8601 format.
+	// The update time in ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-09-08T10:30:00+00:00
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// Indicates whether the draft baseline has expired. The value is true if the hash of the online content at the time the draft was saved is inconsistent with the hash of the current active content. The ONLINE_CHANGED risk is prompted during publishing.
+	// Specifies whether the draft baseline has expired. If the online content hash when the draft was saved is inconsistent with the current active content hash, the value is true, which indicates an ONLINE_CHANGED risk during publishing. Valid values:
+	//
+	// - true: The draft baseline has expired.
+	//
+	// - false: The draft baseline has not expired.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// true/false
+	// true
 	HasOnlineChanged *bool `json:"hasOnlineChanged,omitempty" xml:"hasOnlineChanged,omitempty"`
 	// The operation type.
 	//
@@ -172,7 +176,7 @@ type ListGraphDraftResourcesResponseBodyItems struct {
 	//
 	// UPDATE
 	OperationType *string `json:"operationType,omitempty" xml:"operationType,omitempty"`
-	// The resource name of the agent at runtime.
+	// The resource name in the agent runtime.
 	//
 	// This parameter is required.
 	//
@@ -188,11 +192,11 @@ type ListGraphDraftResourcesResponseBodyItems struct {
 	//
 	// element
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The online risk aggregation JSON text (risk_code / risk_message). The value is null if no risk exists.
+	// The aggregated JSON text of online risks, including risk_code and risk_message. If no risk exists, the value is null.
 	//
 	// example:
 	//
-	// {"risk_code": "ONLINE_CHANGED", "risk_message": "The online content has changed."}
+	// {"risk_code": "ONLINE_CHANGED", "risk_message": "The online content has changed"}
 	Risk *string `json:"risk,omitempty" xml:"risk,omitempty"`
 	// The skill source type.
 	//

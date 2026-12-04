@@ -28,7 +28,7 @@ type iRerunWorkflowNodeResponseBody interface {
 }
 
 type RerunWorkflowNodeResponseBody struct {
-	// The list of node keys affected by this rerun, which the caller can use to refresh data. This list is always included in a successful response and may be omitted in an error response.
+	// The list of node keys affected by this rerun, which the caller can use to refresh the nodes. This list is always included in a success response and may be omitted in an error response.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type RerunWorkflowNodeResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type RerunWorkflowNodeResponseBody struct {
 	//
 	// 2
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The current workflow run ID. This value remains unchanged when a fixed node generates a new revision.
+	// The current workflow run ID. This ID remains unchanged when a fixed node generates a new revision.
 	//
 	// example:
 	//

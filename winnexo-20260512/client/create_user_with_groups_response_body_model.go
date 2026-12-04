@@ -42,7 +42,7 @@ type CreateUserWithGroupsResponseBody struct {
 	//
 	// example:
 	//
-	// Zhang San
+	// John Doe
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// Indicates whether the user is newly created.
 	//

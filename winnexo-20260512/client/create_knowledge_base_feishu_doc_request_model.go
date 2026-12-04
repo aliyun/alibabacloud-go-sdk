@@ -38,7 +38,7 @@ type iCreateKnowledgeBaseFeishuDocRequest interface {
 }
 
 type CreateKnowledgeBaseFeishuDocRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreateKnowledgeBaseFeishuDocRequest struct {
 	//
 	// Enterprise policy document
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type CreateKnowledgeBaseFeishuDocRequest struct {
 	//
 	// dir_tenant_kb_child
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The document URL.
+	// The URL of the document.
 	//
 	// This parameter is required.
 	//
@@ -70,43 +70,43 @@ type CreateKnowledgeBaseFeishuDocRequest struct {
 	//
 	// example:
 	//
-	// Enterprise Policy
+	// Enterprise policies
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The meeting notes content (optional). Used for auxiliary analysis.
+	// The content of the meeting notes (optional), which is used for auxiliary analysis.
 	//
 	// example:
 	//
-	// Extract applicable scope and key clauses
+	// Extract the scope of application and key clauses
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
 	// The object bindings.
 	ObjectBindings []*CreateKnowledgeBaseFeishuDocRequestObjectBindings `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The digital employee name (operating object name, optional).
+	// The name of the digital employee (operating object name, optional).
 	//
 	// example:
 	//
 	// Enterprise Knowledge Assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The resource tags (optional, a JSON string list such as ["tagA","tagB"]).
+	// The resource tags (optional). The value is a JSON string list, such as ["tagA","tagB"].
 	//
 	// example:
 	//
-	// ["policy"]
+	// ["Policies"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
 	// The synchronization settings.
 	SyncConfig *CreateKnowledgeBaseFeishuDocRequestSyncConfig `json:"syncConfig,omitempty" xml:"syncConfig,omitempty" type:"Struct"`
-	// The tenant ID.
+	// The ID of the effective tenant.
 	//
 	// example:
 	//
@@ -322,13 +322,13 @@ func (s *CreateKnowledgeBaseFeishuDocRequestObjectBindings) Validate() error {
 }
 
 type CreateKnowledgeBaseFeishuDocRequestSyncConfig struct {
-	// The cron expression for the timed scheduling task.
+	// The cron expression for the timed scheduling node.
 	//
 	// example:
 	//
 	// 0 	- 	- 	- *
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// Specifies whether to enable or disable synchronization.
+	// **Enable/Disable**
 	//
 	// This parameter is required.
 	//
@@ -336,7 +336,7 @@ type CreateKnowledgeBaseFeishuDocRequestSyncConfig struct {
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The synchronization preset: hourly or daily_2am.
+	// The synchronization preset, such as hourly or daily_2am.
 	//
 	// example:
 	//

@@ -34,31 +34,31 @@ type iCreatePersonalPublicUrlRequest interface {
 }
 
 type CreatePersonalPublicUrlRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The resource description.
+	// The description of the resource.
 	//
 	// example:
 	//
 	// Project design document
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the target personal directory. If not specified, the current user\"s default personal root directory is used.
+	// The ID of the destination personal directory. If this parameter is not specified, the default personal root directory of the current user is used.
 	//
 	// example:
 	//
 	// dir_personal_child
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The resource name. If omitted, the URL is used.
+	// The name of the resource. If this parameter is omitted, the URL is used.
 	//
 	// example:
 	//
-	// Project Plan
+	// Project plan
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The analysis instruction.
+	// The analysis instructions.
 	//
 	// example:
 	//
@@ -68,21 +68,21 @@ type CreatePersonalPublicUrlRequest struct {
 	//
 	// example:
 	//
-	// R&D Assistant
+	// R&D assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The URL of the public HTTP/HTTPS web page.
+	// The URL of the public HTTP or HTTPS web page.
 	//
 	// This parameter is required.
 	//
@@ -90,13 +90,13 @@ type CreatePersonalPublicUrlRequest struct {
 	//
 	// https://example.com
 	OriginalUrl *string `json:"originalUrl,omitempty" xml:"originalUrl,omitempty"`
-	// The list of resource tag JSON strings.
+	// The list of resource tags in JSON string format.
 	//
 	// example:
 	//
 	// ["R&D"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
+	// The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type RenameKnowledgeBaseSourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The last modified time.
+	// The last update time.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type RenameKnowledgeBaseSourceResponseBody struct {
 	//
 	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request trace ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type RenameKnowledgeBaseSourceResponseBody struct {
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The data source status after re-parsing.
+	// The status of the data source after re-parsing.
 	//
 	// example:
 	//

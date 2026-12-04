@@ -38,13 +38,13 @@ type BatchRemoveOperatingObjectFavoritesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The graph name.
+	// The name of the graph.
 	//
 	// example:
 	//
 	// string_value
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type BatchRemoveOperatingObjectFavoritesResponseBody struct {
 	//
 	// string_value
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The digital worker name, which is the name of the operating object. This parameter is optional.
+	// The name of the digital worker, which is the name of the operating object. This parameter is optional.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type BatchRemoveOperatingObjectFavoritesResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// **The number of requested members before deduplication.**
+	// **The number of requested items before deduplication.**
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type BatchRemoveOperatingObjectFavoritesResponseBodyResults struct {
 	//
 	// exampleObjectId
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// Indicates whether the request has been processed.
+	// Indicates whether the request is processed.
 	//
 	// example:
 	//

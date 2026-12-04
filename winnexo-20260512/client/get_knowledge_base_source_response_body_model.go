@@ -54,13 +54,13 @@ type GetKnowledgeBaseSourceResponseBody struct {
 	//
 	// Sample description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The full path of the category to which the knowledge item belongs.
+	// The full path of the categorization.
 	//
 	// example:
 	//
@@ -72,13 +72,13 @@ type GetKnowledgeBaseSourceResponseBody struct {
 	//
 	// 1
 	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The last modification time.
+	// The last update time.
 	//
 	// example:
 	//
 	// 1
 	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type GetKnowledgeBaseSourceResponseBody struct {
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample_Name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//
@@ -96,19 +96,19 @@ type GetKnowledgeBaseSourceResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The unique identifier on the business system side, that is, the business ID.
+	// The unique identifier on the business system side, which is the business ID.
 	//
 	// example:
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+	// The ownership type of the knowledge base. Valid values: aliding_kb_doc (AliDing knowledge base document) and normal (common knowledge).
 	//
 	// example:
 	//
 	// string_value
 	SourceKind *string `json:"sourceKind,omitempty" xml:"sourceKind,omitempty"`
-	// The resource tags. This is optional and is a JSON string list, such as ["tagA","tagB"].
+	// The resource tags. This parameter is optional and is a JSON string list, such as ["tagA","tagB"].
 	//
 	// example:
 	//
@@ -116,11 +116,11 @@ type GetKnowledgeBaseSourceResponseBody struct {
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
 	// The type of the resource source. Valid values:
 	//
-	// - ExportTaskId: the resource export ID.
+	// - ExportTaskId: the resource export ID
 	//
-	// - TaskId: the Module execution task ID.
+	// - TaskId: the Module execution task ID
 	//
-	// - StatePath: the OSS path where the resource state is stored.
+	// - StatePath: the OSS address where the resource status is stored
 	//
 	// example:
 	//
@@ -128,9 +128,9 @@ type GetKnowledgeBaseSourceResponseBody struct {
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
 	// The data source status. Valid values:
 	//
-	// - **1**: online.
+	// - **1**: online
 	//
-	// - **0**: offline.
+	// - **0**: offline
 	//
 	// example:
 	//

@@ -36,13 +36,13 @@ type BatchOperateWorkItemsRequest struct {
 	//
 	// SCHEDULE
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The ID of the collaboration workspace.
+	// The collaboration workspace ID.
 	//
 	// This parameter is required.
 	//
@@ -58,13 +58,13 @@ type BatchOperateWorkItemsRequest struct {
 	//
 	// example
 	IdempotencyKey *string `json:"idempotencyKey,omitempty" xml:"idempotencyKey,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type BatchOperateWorkItemsRequest struct {
 	//
 	// 10000
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The IDs of the target work items. You can specify 1 to 100 IDs.
+	// The list of target work item IDs. Specify 1 to 100 IDs.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// example
+	// ["wi_example"]
 	WorkItemIds []*string `json:"workItemIds,omitempty" xml:"workItemIds,omitempty" type:"Repeated"`
 }
 

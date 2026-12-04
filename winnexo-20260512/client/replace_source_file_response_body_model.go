@@ -38,25 +38,25 @@ type ReplaceSourceFileResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The OSS persistent address of the file after replacement.
+	// The OSS persistence address of the file after the replacement.
 	//
 	// example:
 	//
 	// string_value
 	FilePath *string `json:"filePath,omitempty" xml:"filePath,omitempty"`
-	// The OSS persistent address of the file after replacement.
+	// The OSS persistence address of the file after the replacement.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	FilePublicUrl *string `json:"filePublicUrl,omitempty" xml:"filePublicUrl,omitempty"`
-	// The file record ID after replacement.
+	// The file record ID after the replacement.
 	//
 	// example:
 	//
 	// exampleFileRecordId
 	FileRecordId *string `json:"fileRecordId,omitempty" xml:"fileRecordId,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ReplaceSourceFileResponseBody struct {
 	//
 	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ type ReplaceSourceFileResponseBody struct {
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The data source type. The value is fixed to FILE.
+	// The data source type. The value is fixed as FILE.
 	//
 	// example:
 	//
 	// string_value
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The data source status after re-parsing.
+	// The data source status after reparsing.
 	//
 	// example:
 	//

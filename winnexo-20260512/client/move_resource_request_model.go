@@ -26,25 +26,25 @@ type iMoveResourceRequest interface {
 }
 
 type MoveResourceRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The code of the proxy user, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The ID of the proxy user, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The source directory ID, which is the personal directory where the resource currently resides.
+	// The ID of the source directory, which is the personal directory where the resource currently resides.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type MoveResourceRequest struct {
 	//
 	// 8
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The target directory ID, which is the personal directory to which the resource will be moved.
+	// The ID of the destination directory, which is the personal directory to which the resource will be moved.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +68,7 @@ type MoveResourceRequest struct {
 	//
 	// exampleTargetDirectoryId
 	TargetDirectoryId *string `json:"targetDirectoryId,omitempty" xml:"targetDirectoryId,omitempty"`
-	// The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant Management*	- > **Tenant Properties*	- in the left-side navigation pane.
+	// The tenant ID. You can view the tenant ID by logging on to the MaxCompute console and choosing **Tenant management*	- > **Tenant properties*	- in the left-side navigation pane.
 	//
 	// example:
 	//

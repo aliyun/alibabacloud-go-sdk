@@ -30,7 +30,7 @@ type iRetryKnowledgeBaseFailedSourcesResponseBody interface {
 }
 
 type RetryKnowledgeBaseFailedSourcesResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.	- / InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A backend error code (ERR.	- or InvalidParameter.*) indicates failure.
 	//
 	// example:
 	//
@@ -42,19 +42,19 @@ type RetryKnowledgeBaseFailedSourcesResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The number of data sources successfully enqueued for retry.
+	// The number of resources successfully enqueued for retry.
 	//
 	// example:
 	//
 	// 1
 	EnqueuedCount *int64 `json:"enqueuedCount,omitempty" xml:"enqueuedCount,omitempty"`
-	// The list of knowledge base source IDs that have been re-enqueued.
+	// The list of IDs of the knowledge base sources that have been re-enqueued.
 	//
 	// example:
 	//
-	// string_value
+	// ["ID"]
 	EnqueuedIds []*string `json:"enqueuedIds,omitempty" xml:"enqueuedIds,omitempty" type:"Repeated"`
-	// The total number of failed resources under the directory.
+	// The total number of failed resources in the directory.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ type RetryKnowledgeBaseFailedSourcesResponseBody struct {
 	FailedCount *int64 `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
 	// The list of failed data sources.
 	FailedSources []*RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources `json:"failedSources,omitempty" xml:"failedSources,omitempty" type:"Repeated"`
-	// The error description. This value is empty on success.
+	// The error message. This parameter is empty if the request is successful.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of data sources skipped because they are not in FAILED status.
+	// The number of skipped resources that are not in the FAILED state.
 	//
 	// example:
 	//
@@ -191,13 +191,13 @@ type RetryKnowledgeBaseFailedSourcesResponseBodyFailedSources struct {
 	//
 	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The data source type.
+	// The type of the data source.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type RunSkillResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The task creation time in ISO 8601 UTC format.
+	// The time when the task was created, in ISO 8601 UTC format.
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type RunSkillResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The asynchronous task ID, used for querying with getSkillRun.
+	// The asynchronous task ID, which is used to query the task by calling getSkillRun.
 	//
 	// example:
 	//
 	// exampleRunId
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The skill code that was actually executed.
+	// The code of the executed skill.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type RunSkillResponseBody struct {
 	//
 	// string_value
 	SkillName *string `json:"skillName,omitempty" xml:"skillName,omitempty"`
-	// The task status. Returns Running immediately upon submission.
+	// The task status. The value Running is returned immediately upon submission.
 	//
 	// example:
 	//

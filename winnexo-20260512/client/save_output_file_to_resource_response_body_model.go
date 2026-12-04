@@ -20,25 +20,25 @@ type iSaveOutputFileToResourceResponseBody interface {
 }
 
 type SaveOutputFileToResourceResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.	- or InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.	- or InvalidParameter.*.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description. This value is empty when the operation succeeds.
+	// The error description. This field is empty if the request is successful.
 	//
 	// example:
 	//
 	// The current zone list is illegal.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The per-record results, in the same order as the input itemIds. A failure of a single record does not affect other records.
+	// The results for each record, in the same order as the itemIds input parameter. The failure of a single record does not affect other records.
 	Results []*SaveOutputFileToResourceResponseBodyResults `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
 }
 
@@ -100,25 +100,25 @@ func (s *SaveOutputFileToResourceResponseBody) Validate() error {
 }
 
 type SaveOutputFileToResourceResponseBodyResults struct {
-	// The business error code (i18n key) returned on failure.
+	// The business error code, which is an i18n key. This field is returned only when the operation fails.
 	//
 	// example:
 	//
 	// string_value
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error description returned on failure, localized based on the request locale.
+	// The error description, internationalized based on the request locale. This field is returned only when the operation fails.
 	//
 	// example:
 	//
 	// string_value
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The output detail ID.
+	// The ID of the output detail.
 	//
 	// example:
 	//
 	// exampleItemId
 	ItemId *string `json:"itemId,omitempty" xml:"itemId,omitempty"`
-	// The sourceId of the newly created resource, returned on success.
+	// The sourceId of the newly created resource. This field is returned only when the operation is successful.
 	//
 	// example:
 	//

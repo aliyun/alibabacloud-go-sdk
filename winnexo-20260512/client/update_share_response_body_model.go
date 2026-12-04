@@ -82,7 +82,7 @@ type UpdateShareResponseBody struct {
 	//
 	// true
 	ShareEnabled *bool `json:"shareEnabled,omitempty" xml:"shareEnabled,omitempty"`
-	// The time when sharing was most recently enabled, in ISO 8601 format.
+	// The time when sharing was last enabled, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -94,25 +94,25 @@ type UpdateShareResponseBody struct {
 	//
 	// /10001/share/output/token
 	SharePath *string `json:"sharePath,omitempty" xml:"sharePath,omitempty"`
-	// The sharing token, which is returned when sharing is enabled. You can use this token to access the public sharing preview API.
+	// The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
 	//
 	// example:
 	//
 	// exampleShareToken
 	ShareToken *string `json:"shareToken,omitempty" xml:"shareToken,omitempty"`
-	// The absolute URL of the current sharing link. This parameter is empty when sharing is disabled.
+	// The current absolute sharing URL. This parameter is empty when sharing is disabled.
 	//
 	// example:
 	//
 	// https://example.com/10001/share/output/token
 	ShareUrl *string `json:"shareUrl,omitempty" xml:"shareUrl,omitempty"`
-	// The list of currently specified user group IDs.
+	// The current list of specified user group IDs.
 	//
 	// example:
 	//
 	// []
 	ShareUserGroupIds []*string `json:"shareUserGroupIds,omitempty" xml:"shareUserGroupIds,omitempty" type:"Repeated"`
-	// The list of currently specified user IDs.
+	// The current list of specified user IDs.
 	//
 	// example:
 	//
@@ -120,11 +120,11 @@ type UpdateShareResponseBody struct {
 	ShareUserIds []*int64 `json:"shareUserIds,omitempty" xml:"shareUserIds,omitempty" type:"Repeated"`
 	// The type of the current permission. Valid values:
 	//
-	// - period: Period type.
+	// - period: period type
 	//
-	// - objective: Objective type.
+	// - objective: objective type
 	//
-	// - kr: Key result type.
+	// - kr: key result type
 	//
 	// example:
 	//

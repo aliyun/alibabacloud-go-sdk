@@ -64,7 +64,7 @@ type CreateWorkflowTemplateDraftVersionResponseBody struct {
 	//
 	// Standard process for handling customer complaints
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The node dependency edges. Each item contains a from and to field, referencing stable step IDs.
+	// The node dependency edges. Each item contains from and to fields that reference stable step IDs.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type CreateWorkflowTemplateDraftVersionResponseBody struct {
 	//
 	// 2026-11-05T08:00:00Z
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+	// The optional canvas layout, indexed by step ID. This field affects only the display and does not determine dependencies.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type CreateWorkflowTemplateDraftVersionResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The step name. This field can be left empty for a draft and is required upon submission.
+	// The step name. This field can be empty for a draft but is required upon submission.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type CreateWorkflowTemplateDraftVersionResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The schema version of the template. The current value is 2, which is independent of the business version vN.
+	// The template schema version. The current value is 2, which is independent of the business version vN.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type CreateWorkflowTemplateDraftVersionResponseBody struct {
 	//
 	// example:
 	//
-	// Add a review step
+	// Added a review step
 	VersionDescription *string `json:"versionDescription,omitempty" xml:"versionDescription,omitempty"`
 	// The version status. Valid values:
 	//
@@ -335,7 +335,7 @@ type CreateWorkflowTemplateDraftVersionResponseBodySteps struct {
 	//
 	// standard
 	ModelMode *string `json:"modelMode,omitempty" xml:"modelMode,omitempty"`
-	// The step name. This field can be left empty for a draft and is required upon submission.
+	// The step name. This field can be empty for a draft but is required upon submission.
 	//
 	// example:
 	//
@@ -363,7 +363,7 @@ type CreateWorkflowTemplateDraftVersionResponseBodySteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether to manually review deliverables. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the owner.
+	// Specifies whether to manually review deliverables. Default value: false. This feature can be enabled only for digital workers. Review to-do items are automatically sent to the owner.
 	//
 	// example:
 	//
@@ -373,7 +373,7 @@ type CreateWorkflowTemplateDraftVersionResponseBodySteps struct {
 	//
 	// example:
 	//
-	// example
+	// [10086]
 	ReviewerUserIds []*int64 `json:"reviewerUserIds,omitempty" xml:"reviewerUserIds,omitempty" type:"Repeated"`
 	// The step order.
 	//

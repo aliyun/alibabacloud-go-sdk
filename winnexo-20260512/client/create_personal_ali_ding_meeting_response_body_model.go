@@ -72,7 +72,7 @@ type CreatePersonalAliDingMeetingResponseBody struct {
 	//
 	// user_info projects pull_requests hook gists emails
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The unique identifier on the business system side, that is, the business ID.
+	// The unique identifier on the business system side, which is the business ID.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type CreatePersonalAliDingMeetingResponseBody struct {
 	//
 	// - CREATED: Created but not signed.
 	//
-	// - SUCCESS: Signed.
+	// - SUCCESS: Signed successfully.
 	//
 	// - STOP: Terminated.
 	//

@@ -62,7 +62,7 @@ type GetNodeDetailResponseBody struct {
 	//
 	// {"thoughts":[],"skillCalls":[],"toolCalls":[],"replies":[],"artifacts":[]}
 	AgentWorkProcess *GetNodeDetailResponseBodyAgentWorkProcess `json:"agentWorkProcess,omitempty" xml:"agentWorkProcess,omitempty" type:"Struct"`
-	// The artifacts: saved node work records and artifacts.
+	// The artifacts. These include the saved node work records and artifacts.
 	//
 	// example:
 	//
@@ -80,25 +80,25 @@ type GetNodeDetailResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 会话归档状态 ACTIVE/ARCHIVING/ARCHIVED
+	// The conversation archive status. Valid values: ACTIVE, ARCHIVING, and ARCHIVED.
 	//
 	// example:
 	//
 	// ACTIVE
 	ConversationArchiveStatus *string `json:"conversationArchiveStatus,omitempty" xml:"conversationArchiveStatus,omitempty"`
-	// 会话归档完成时间戳（秒）
+	// The timestamp when the conversation archiving is completed, in seconds.
 	//
 	// example:
 	//
 	// 1735689600
 	ConversationArchivedTime *int64 `json:"conversationArchivedTime,omitempty" xml:"conversationArchivedTime,omitempty"`
-	// The node conversation ID. This parameter is empty if no conversation is created.
+	// The node conversation ID. This parameter is empty if the conversation is not created.
 	//
 	// example:
 	//
 	// conversation_example
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// Indicates whether the current node conversation can continue to receive input.
+	// Indicates whether the current node conversation accepts further input.
 	//
 	// example:
 	//
@@ -126,9 +126,9 @@ type GetNodeDetailResponseBody struct {
 	//
 	// example:
 	//
-	// Query signed amount
+	// Query signed contract amount
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
-	// The node type. The actual enum value is returned.
+	// The node type. The actual enumeration value is returned.
 	//
 	// example:
 	//
@@ -146,13 +146,13 @@ type GetNodeDetailResponseBody struct {
 	//
 	// {}
 	Result map[string]interface{} `json:"result,omitempty" xml:"result,omitempty"`
-	// Indicates whether there are pending follow-up turns to be dispatched.
+	// Indicates whether a follow-up turn is pending dispatch.
 	//
 	// example:
 	//
 	// false
 	ResumePending *bool `json:"resumePending,omitempty" xml:"resumePending,omitempty"`
-	// The run log: saved node work records and artifacts.
+	// The run log. This includes the saved node work records and artifacts.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type GetNodeDetailResponseBody struct {
 	//
 	// 2
 	StateVersion *int64 `json:"stateVersion,omitempty" xml:"stateVersion,omitempty"`
-	// The node running status. The actual enum value is returned.
+	// The node running status. The actual enumeration value is returned.
 	//
 	// example:
 	//
@@ -424,31 +424,31 @@ func (s *GetNodeDetailResponseBody) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcess struct {
-	// The artifacts: saved node work records and artifacts.
+	// The artifacts. These include the saved node work records and artifacts.
 	//
 	// example:
 	//
 	// []
 	Artifacts []*GetNodeDetailResponseBodyAgentWorkProcessArtifacts `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
-	// The replies: saved node work records and artifacts.
+	// The replies. These include the saved node work records and artifacts.
 	//
 	// example:
 	//
 	// []
 	Replies []*GetNodeDetailResponseBodyAgentWorkProcessReplies `json:"replies,omitempty" xml:"replies,omitempty" type:"Repeated"`
-	// The skill calls: saved node work records and artifacts.
+	// The skill calls. These include the saved node work records and artifacts.
 	//
 	// example:
 	//
 	// []
 	SkillCalls []*GetNodeDetailResponseBodyAgentWorkProcessSkillCalls `json:"skillCalls,omitempty" xml:"skillCalls,omitempty" type:"Repeated"`
-	// The thoughts: saved node work records and artifacts.
+	// The thoughts. These include the saved node work records and artifacts.
 	//
 	// example:
 	//
 	// []
 	Thoughts []*GetNodeDetailResponseBodyAgentWorkProcessThoughts `json:"thoughts,omitempty" xml:"thoughts,omitempty" type:"Repeated"`
-	// The tool calls: saved node work records and artifacts.
+	// The tool calls. These include the saved node work records and artifacts.
 	//
 	// example:
 	//
@@ -559,7 +559,7 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcess) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcessArtifacts struct {
-	// The registered artifact ID. This parameter may be empty for artifacts derived only from the result summary.
+	// The registered artifact ID. This value may be empty only for artifacts from the result summary.
 	//
 	// example:
 	//
@@ -571,7 +571,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessArtifacts struct {
 	//
 	// amount_report
 	ArtifactKey *string `json:"artifactKey,omitempty" xml:"artifactKey,omitempty"`
-	// The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry point and can be empty.
+	// The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
 	//
 	// example:
 	//
@@ -581,13 +581,13 @@ type GetNodeDetailResponseBodyAgentWorkProcessArtifacts struct {
 	//
 	// example:
 	//
-	// Signed amount statistics completed
+	// Signed contract amount statistics completed
 	Summary *string `json:"summary,omitempty" xml:"summary,omitempty"`
 	// The display title of the artifact.
 	//
 	// example:
 	//
-	// Signed amount statistics report
+	// Signed contract amount statistical report
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 	// The artifact type.
 	//
@@ -664,31 +664,31 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcessArtifacts) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcessReplies struct {
-	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.
+	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
 	//
 	// example:
 	//
 	// REPLY
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invocation and artifact metadata are JSON strings.
+	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
 	// Data query for this turn completed
 	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
-	// The time taken for this work record, in milliseconds. The value is 0 for artifact records.
+	// The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
 	//
 	// example:
 	//
 	// 1200
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The key of the parent node, not the conversation ID.
+	// The key of the associated node. This is not the conversation ID.
 	//
 	// example:
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
 	//
 	// example:
 	//
@@ -754,31 +754,31 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcessReplies) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcessSkillCalls struct {
-	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.
+	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
 	//
 	// example:
 	//
 	// SKILL_CALL
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invocation and artifact metadata are JSON strings.
+	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
 	// Data query for this turn completed
 	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
-	// The time taken for this work record, in milliseconds. The value is 0 for artifact records.
+	// The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
 	//
 	// example:
 	//
 	// 1200
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The key of the parent node, not the conversation ID.
+	// The key of the associated node. This is not the conversation ID.
 	//
 	// example:
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
 	//
 	// example:
 	//
@@ -844,31 +844,31 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcessSkillCalls) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcessThoughts struct {
-	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.
+	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
 	//
 	// example:
 	//
 	// THINK
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invocation and artifact metadata are JSON strings.
+	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
 	// Data query for this turn completed
 	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
-	// The time taken for this work record, in milliseconds. The value is 0 for artifact records.
+	// The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
 	//
 	// example:
 	//
 	// 1200
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The key of the parent node, not the conversation ID.
+	// The key of the associated node. This is not the conversation ID.
 	//
 	// example:
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
 	//
 	// example:
 	//
@@ -934,31 +934,31 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcessThoughts) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcessToolCalls struct {
-	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.
+	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
 	//
 	// example:
 	//
 	// TOOL_CALL
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invocation and artifact metadata are JSON strings.
+	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
 	// Data query for this turn completed
 	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
-	// The time taken for this work record, in milliseconds. The value is 0 for artifact records.
+	// The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
 	//
 	// example:
 	//
 	// 1200
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The key of the parent node, not the conversation ID.
+	// The key of the associated node. This is not the conversation ID.
 	//
 	// example:
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
 	//
 	// example:
 	//
@@ -1024,7 +1024,7 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcessToolCalls) Validate() error {
 }
 
 type GetNodeDetailResponseBodyArtifacts struct {
-	// The registered artifact ID. This parameter may be empty for artifacts derived only from the result summary.
+	// The registered artifact ID. This value may be empty only for artifacts from the result summary.
 	//
 	// example:
 	//
@@ -1036,7 +1036,7 @@ type GetNodeDetailResponseBodyArtifacts struct {
 	//
 	// amount_report
 	ArtifactKey *string `json:"artifactKey,omitempty" xml:"artifactKey,omitempty"`
-	// The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry point and can be empty.
+	// The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
 	//
 	// example:
 	//
@@ -1046,13 +1046,13 @@ type GetNodeDetailResponseBodyArtifacts struct {
 	//
 	// example:
 	//
-	// Signed amount statistics completed
+	// Signed contract amount statistics completed
 	Summary *string `json:"summary,omitempty" xml:"summary,omitempty"`
 	// The display title of the artifact.
 	//
 	// example:
 	//
-	// Signed amount statistics report
+	// Signed contract amount statistical report
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 	// The artifact type.
 	//
@@ -1129,31 +1129,31 @@ func (s *GetNodeDetailResponseBodyArtifacts) Validate() error {
 }
 
 type GetNodeDetailResponseBodyRunLog struct {
-	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, or ARTIFACT.
+	// The record type. Valid values: THINK, REPLY, TOOL_CALL, SKILL_CALL, and ARTIFACT.
 	//
 	// example:
 	//
 	// REPLY
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invocation and artifact metadata are JSON strings.
+	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
 	// Data query for this turn completed
 	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
-	// The time taken for this work record, in milliseconds. The value is 0 for artifact records.
+	// The time consumed by this work record, in milliseconds. The value is 0 for artifact records.
 	//
 	// example:
 	//
 	// 1200
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The key of the parent node, not the conversation ID.
+	// The key of the associated node. This is not the conversation ID.
 	//
 	// example:
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
 	//
 	// example:
 	//

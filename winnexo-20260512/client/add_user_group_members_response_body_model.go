@@ -24,7 +24,7 @@ type iAddUserGroupMembersResponseBody interface {
 }
 
 type AddUserGroupMembersResponseBody struct {
-	// The number of user group member relationships that were actually added.
+	// The actual number of user group member relationships added.
 	//
 	// example:
 	//
@@ -42,19 +42,19 @@ type AddUserGroupMembersResponseBody struct {
 	//
 	// successful
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of requested members before deduplication.
+	// **The number of requested members before deduplication.**
 	//
 	// example:
 	//
 	// 2
 	RequestedCount *int64 `json:"requestedCount,omitempty" xml:"requestedCount,omitempty"`
-	// The ID of the target user group.
+	// **The ID of the target user group.**
 	//
 	// example:
 	//

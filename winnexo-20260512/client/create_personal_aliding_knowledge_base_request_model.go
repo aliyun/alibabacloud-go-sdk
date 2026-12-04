@@ -34,7 +34,7 @@ type iCreatePersonalAlidingKnowledgeBaseRequest interface {
 }
 
 type CreatePersonalAlidingKnowledgeBaseRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type CreatePersonalAlidingKnowledgeBaseRequest struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The display name of the knowledge base. If not provided, the name is populated from the root node name pulled from the remote source.
+	// The display name of the knowledge base. If not provided, it is automatically populated with the root node name pulled from the remote server.
 	//
 	// example:
 	//
 	// string_value
 	KbName *string `json:"kbName,omitempty" xml:"kbName,omitempty"`
-	// The publicly accessible URL of the AliDing knowledge base.
+	// The publicly accessible URL of the DingTalk knowledge base.
 	//
 	// This parameter is required.
 	//
@@ -62,29 +62,29 @@ type CreatePersonalAlidingKnowledgeBaseRequest struct {
 	KbUrl *string `json:"kbUrl,omitempty" xml:"kbUrl,omitempty"`
 	// The object bindings.
 	ObjectBindings []*CreatePersonalAlidingKnowledgeBaseRequestObjectBindings `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The name of the digital employee (operating object name, optional).
+	// The name of the digital employee, which is the operating object name. This parameter is optional.
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The list of resource tag JSON strings applied to all child sources created during knowledge base synchronization.
+	// The list of JSON strings for resource tags applied to all child sources created during knowledge base synchronization.
 	//
 	// example:
 	//
-	// ["Key","KnowledgeBase"]
+	// ["Important","Knowledge base"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
 	// The synchronization settings.
 	SyncConfig *CreatePersonalAlidingKnowledgeBaseRequestSyncConfig `json:"syncConfig,omitempty" xml:"syncConfig,omitempty" type:"Struct"`
@@ -273,7 +273,7 @@ type CreatePersonalAlidingKnowledgeBaseRequestSyncConfig struct {
 	//
 	// string_value
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// Specifies whether to enable synchronization.
+	// Specifies whether to enable or disable synchronization.
 	//
 	// example:
 	//

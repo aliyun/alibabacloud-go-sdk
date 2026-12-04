@@ -38,11 +38,11 @@ type QueryWorkItemFeedResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The entries on the current page. The entryType determines the effective fields: WORK_ITEM maps to item, and TASK_GROUP maps to aggregation fields.
+	// The entries on the current page. The entryType field determines which fields take effect: item for WORK_ITEM, and aggregation fields for TASK_GROUP.
 	//
 	// example:
 	//
-	// example
+	// [{"entryType":"WORK_ITEM","hasMoreChildren":false,"item":{"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]},"items":[{"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]}],"latestWorkItemAt":"example","matchedWorkItemCount":1,"sourceTaskId":"example","taskName":"example"}]
 	Entries []*QueryWorkItemFeedResponseBodyEntries `json:"entries,omitempty" xml:"entries,omitempty" type:"Repeated"`
 	// Indicates whether more data is available.
 	//
@@ -68,17 +68,17 @@ type QueryWorkItemFeedResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of items in the visible pool by personal scope.
+	// The counts of items in the visible pool by personal scope.
 	//
 	// example:
 	//
-	// example
+	// {"ASSIGNED_TO_ME":2,"CREATED_BY_ME":1,"WAITING_FOR_ME":0}
 	ScopeCounts map[string]interface{} `json:"scopeCounts,omitempty" xml:"scopeCounts,omitempty"`
-	// The number of items in the visible pool by business status.
+	// The counts of items in the visible pool by business status.
 	//
 	// example:
 	//
-	// example
+	// {"PROCESSING":2}
 	StatusCounts map[string]interface{} `json:"statusCounts,omitempty" xml:"statusCounts,omitempty"`
 	// The total number of entries in the visible pool.
 	//
@@ -212,7 +212,7 @@ type QueryWorkItemFeedResponseBodyEntries struct {
 	//
 	// WORK_ITEM
 	EntryType *string `json:"entryType,omitempty" xml:"entryType,omitempty"`
-	// Indicates whether more child items are available.
+	// Indicates whether there are more child items to be displayed.
 	//
 	// example:
 	//
@@ -222,13 +222,13 @@ type QueryWorkItemFeedResponseBodyEntries struct {
 	//
 	// example:
 	//
-	// example
+	// {"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]}
 	Item *QueryWorkItemFeedResponseBodyEntriesItem `json:"item,omitempty" xml:"item,omitempty" type:"Struct"`
 	// The latest five work items in the task aggregation row.
 	//
 	// example:
 	//
-	// example
+	// [{"acceptanceCriteria":"example","appliedStatusVersion":1,"attachments":[{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}],"businessStatus":"PROCESSING","canDelete":false,"canManage":false,"canManageVisibility":false,"canRename":false,"collaborationGroupId":"example","collaboratorUserIds":[10001],"conversationId":"example","createdAt":"example","createdByUserId":1,"creationType":"DEFAULT","currentPlanId":"example","currentRevision":1,"currentRunId":"example","currentRunSeq":1,"currentStepName":"example","description":"example","inputVersion":1,"itemType":"WORKFLOW","lastProcessingAt":"example","legacyTopic":false,"memberUserIds":[10001],"modifiedAt":"example","ownerUserId":1,"pinned":false,"priority":"HIGH","progressCompleted":1,"progressTotal":1,"sourceExecutionId":"example","sourceTaskId":"example","sourceTaskName":"example","sourceTriggerKey":"example","sourceType":"example","title":"example","triggerTimezone":"example","triggeredAt":"example","version":1,"visibility":"example","visibilitySource":"SELF","workItemId":"example","workflowStatus":"example","workflowTemplateIds":["tpl_example"]}]
 	Items []*QueryWorkItemFeedResponseBodyEntriesItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The time of the latest work item, in ISO 8601 format.
 	//
@@ -371,9 +371,9 @@ type QueryWorkItemFeedResponseBodyEntriesItem struct {
 	//
 	// example:
 	//
-	// example
+	// [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
 	Attachments []*QueryWorkItemFeedResponseBodyEntriesItemAttachments `json:"attachments,omitempty" xml:"attachments,omitempty" type:"Repeated"`
-	// The business status (seven states).
+	// The business status, which includes seven states.
 	//
 	// example:
 	//
@@ -413,9 +413,9 @@ type QueryWorkItemFeedResponseBodyEntriesItem struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	CollaboratorUserIds []*int64 `json:"collaboratorUserIds,omitempty" xml:"collaboratorUserIds,omitempty" type:"Repeated"`
-	// The associated conversation ID.
+	// The ID of the associated conversation.
 	//
 	// example:
 	//
@@ -499,11 +499,11 @@ type QueryWorkItemFeedResponseBodyEntriesItem struct {
 	//
 	// false
 	LegacyTopic *bool `json:"legacyTopic,omitempty" xml:"legacyTopic,omitempty"`
-	// The list of user IDs of visible members.
+	// The list of user IDs of the visible members.
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	MemberUserIds []*int64 `json:"memberUserIds,omitempty" xml:"memberUserIds,omitempty" type:"Repeated"`
 	// The modification time, in ISO 8601 format.
 	//
@@ -517,7 +517,7 @@ type QueryWorkItemFeedResponseBodyEntriesItem struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// The pinned status for the caller.
+	// The personal pinning status for the caller.
 	//
 	// example:
 	//
@@ -541,31 +541,31 @@ type QueryWorkItemFeedResponseBodyEntriesItem struct {
 	//
 	// 1
 	ProgressTotal *int64 `json:"progressTotal,omitempty" xml:"progressTotal,omitempty"`
-	// The task execution ID.
+	// The execution ID of the task.
 	//
 	// example:
 	//
 	// example
 	SourceExecutionId *string `json:"sourceExecutionId,omitempty" xml:"sourceExecutionId,omitempty"`
-	// The task source ID.
+	// The source ID of the task.
 	//
 	// example:
 	//
 	// example
 	SourceTaskId *string `json:"sourceTaskId,omitempty" xml:"sourceTaskId,omitempty"`
-	// The task source name.
+	// The source name of the task.
 	//
 	// example:
 	//
 	// example
 	SourceTaskName *string `json:"sourceTaskName,omitempty" xml:"sourceTaskName,omitempty"`
-	// The task trigger key.
+	// The trigger key of the task.
 	//
 	// example:
 	//
 	// example
 	SourceTriggerKey *string `json:"sourceTriggerKey,omitempty" xml:"sourceTriggerKey,omitempty"`
-	// The task source type.
+	// The source type of the task.
 	//
 	// example:
 	//
@@ -583,7 +583,7 @@ type QueryWorkItemFeedResponseBodyEntriesItem struct {
 	//
 	// example
 	TriggerTimezone *string `json:"triggerTimezone,omitempty" xml:"triggerTimezone,omitempty"`
-	// The task trigger time, in ISO 8601 format.
+	// The trigger time of the task, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -613,17 +613,17 @@ type QueryWorkItemFeedResponseBodyEntriesItem struct {
 	//
 	// example
 	WorkItemId *string `json:"workItemId,omitempty" xml:"workItemId,omitempty"`
-	// The workflow status projection (four states).
+	// The four-state projection of the workflow status.
 	//
 	// example:
 	//
 	// example
 	WorkflowStatus *string `json:"workflowStatus,omitempty" xml:"workflowStatus,omitempty"`
-	// The list of bound workflow template IDs.
+	// The list of IDs of the bound workflow templates.
 	//
 	// example:
 	//
-	// example
+	// ["tpl_example"]
 	WorkflowTemplateIds []*string `json:"workflowTemplateIds,omitempty" xml:"workflowTemplateIds,omitempty" type:"Repeated"`
 }
 
@@ -1066,31 +1066,31 @@ type QueryWorkItemFeedResponseBodyEntriesItemAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+	// The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
 	//
 	// example:
 	//
 	// example
 	RefUrl *string `json:"refUrl,omitempty" xml:"refUrl,omitempty"`
-	// The attachment resource ID.
+	// The resource ID of the attachment.
 	//
 	// example:
 	//
 	// example
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The attachment resource type.
+	// The resource type of the attachment.
 	//
 	// example:
 	//
 	// example
 	ResourceKind *string `json:"resourceKind,omitempty" xml:"resourceKind,omitempty"`
-	// The attachment size in bytes.
+	// The size of the attachment in bytes.
 	//
 	// example:
 	//
 	// 1
 	SizeBytes *int64 `json:"sizeBytes,omitempty" xml:"sizeBytes,omitempty"`
-	// The attachment title.
+	// The title of the attachment.
 	//
 	// example:
 	//
@@ -1190,9 +1190,9 @@ type QueryWorkItemFeedResponseBodyEntriesItems struct {
 	//
 	// example:
 	//
-	// example
+	// [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
 	Attachments []*QueryWorkItemFeedResponseBodyEntriesItemsAttachments `json:"attachments,omitempty" xml:"attachments,omitempty" type:"Repeated"`
-	// The business status (seven states).
+	// The business status, which includes seven states.
 	//
 	// example:
 	//
@@ -1232,9 +1232,9 @@ type QueryWorkItemFeedResponseBodyEntriesItems struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	CollaboratorUserIds []*int64 `json:"collaboratorUserIds,omitempty" xml:"collaboratorUserIds,omitempty" type:"Repeated"`
-	// The associated conversation ID.
+	// The ID of the associated conversation.
 	//
 	// example:
 	//
@@ -1318,11 +1318,11 @@ type QueryWorkItemFeedResponseBodyEntriesItems struct {
 	//
 	// false
 	LegacyTopic *bool `json:"legacyTopic,omitempty" xml:"legacyTopic,omitempty"`
-	// The list of user IDs of visible members.
+	// The list of user IDs of the visible members.
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	MemberUserIds []*int64 `json:"memberUserIds,omitempty" xml:"memberUserIds,omitempty" type:"Repeated"`
 	// The modification time, in ISO 8601 format.
 	//
@@ -1336,7 +1336,7 @@ type QueryWorkItemFeedResponseBodyEntriesItems struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// The pinned status for the caller.
+	// The personal pinning status for the caller.
 	//
 	// example:
 	//
@@ -1360,31 +1360,31 @@ type QueryWorkItemFeedResponseBodyEntriesItems struct {
 	//
 	// 1
 	ProgressTotal *int64 `json:"progressTotal,omitempty" xml:"progressTotal,omitempty"`
-	// The task execution ID.
+	// The execution ID of the task.
 	//
 	// example:
 	//
 	// example
 	SourceExecutionId *string `json:"sourceExecutionId,omitempty" xml:"sourceExecutionId,omitempty"`
-	// The task source ID.
+	// The source ID of the task.
 	//
 	// example:
 	//
 	// example
 	SourceTaskId *string `json:"sourceTaskId,omitempty" xml:"sourceTaskId,omitempty"`
-	// The task source name.
+	// The source name of the task.
 	//
 	// example:
 	//
 	// example
 	SourceTaskName *string `json:"sourceTaskName,omitempty" xml:"sourceTaskName,omitempty"`
-	// The task trigger key.
+	// The trigger key of the task.
 	//
 	// example:
 	//
 	// example
 	SourceTriggerKey *string `json:"sourceTriggerKey,omitempty" xml:"sourceTriggerKey,omitempty"`
-	// The task source type.
+	// The source type of the task.
 	//
 	// example:
 	//
@@ -1402,7 +1402,7 @@ type QueryWorkItemFeedResponseBodyEntriesItems struct {
 	//
 	// example
 	TriggerTimezone *string `json:"triggerTimezone,omitempty" xml:"triggerTimezone,omitempty"`
-	// The task trigger time, in ISO 8601 format.
+	// The trigger time of the task, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -1432,17 +1432,17 @@ type QueryWorkItemFeedResponseBodyEntriesItems struct {
 	//
 	// example
 	WorkItemId *string `json:"workItemId,omitempty" xml:"workItemId,omitempty"`
-	// The workflow status projection (four states).
+	// The four-state projection of the workflow status.
 	//
 	// example:
 	//
 	// example
 	WorkflowStatus *string `json:"workflowStatus,omitempty" xml:"workflowStatus,omitempty"`
-	// The list of bound workflow template IDs.
+	// The list of IDs of the bound workflow templates.
 	//
 	// example:
 	//
-	// example
+	// ["tpl_example"]
 	WorkflowTemplateIds []*string `json:"workflowTemplateIds,omitempty" xml:"workflowTemplateIds,omitempty" type:"Repeated"`
 }
 
@@ -1885,31 +1885,31 @@ type QueryWorkItemFeedResponseBodyEntriesItemsAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+	// The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
 	//
 	// example:
 	//
 	// example
 	RefUrl *string `json:"refUrl,omitempty" xml:"refUrl,omitempty"`
-	// The attachment resource ID.
+	// The resource ID of the attachment.
 	//
 	// example:
 	//
 	// example
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The attachment resource type.
+	// The resource type of the attachment.
 	//
 	// example:
 	//
 	// example
 	ResourceKind *string `json:"resourceKind,omitempty" xml:"resourceKind,omitempty"`
-	// The attachment size in bytes.
+	// The size of the attachment in bytes.
 	//
 	// example:
 	//
 	// 1
 	SizeBytes *int64 `json:"sizeBytes,omitempty" xml:"sizeBytes,omitempty"`
-	// The attachment title.
+	// The title of the attachment.
 	//
 	// example:
 	//

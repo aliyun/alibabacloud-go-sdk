@@ -58,7 +58,7 @@ type GetUserResponseBody struct {
 	//
 	// string_value
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// Indicates whether the account is activated. Valid values:
+	// Specifies whether the account is activated. Valid values:
 	//
 	// - **true**: Activated.
 	//
@@ -98,7 +98,7 @@ type GetUserResponseBody struct {
 	//
 	// ["1023"]
 	UserGroupIds []*string `json:"userGroupIds,omitempty" xml:"userGroupIds,omitempty" type:"Repeated"`
-	// The user ID on the WINNEXO platform.
+	// The WINNEXO platform user ID.
 	//
 	// example:
 	//

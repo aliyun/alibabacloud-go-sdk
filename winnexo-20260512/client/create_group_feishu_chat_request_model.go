@@ -38,13 +38,13 @@ type iCreateGroupFeishuChatRequest interface {
 }
 
 type CreateGroupFeishuChatRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The DingTalk group chat session ID.
+	// The group chat ID.
 	//
 	// This parameter is required.
 	//
@@ -72,31 +72,31 @@ type CreateGroupFeishuChatRequest struct {
 	//
 	// exampleGroupId
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The start time for historical messages. The value must be in the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format. If this parameter is not specified, all visible historical messages are retrieved.
+	// The start time of historical messages. The format can be YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are retrieved.
 	//
 	// example:
 	//
 	// 2026-08-01
 	HistoryStartTime *string `json:"historyStartTime,omitempty" xml:"historyStartTime,omitempty"`
-	// The meeting notes content (optional). The notes are used for auxiliary analysis.
+	// The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
 	//
 	// example:
 	//
 	// Focus on identifying customer demands and to-do items
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
-	// The digital employee name (operating object name, optional).
+	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
@@ -106,9 +106,9 @@ type CreateGroupFeishuChatRequest struct {
 	//
 	// example:
 	//
-	// ["Key","File"]
+	// ["Key", "File"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The tenant ID. This is a common parameter. You can pass it explicitly by using --tenant-id in winnexo-cli.
+	// The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using --tenant-id.
 	//
 	// example:
 	//
@@ -253,19 +253,19 @@ func (s *CreateGroupFeishuChatRequest) Validate() error {
 }
 
 type CreateGroupFeishuChatRequestUpdateFrequency struct {
-	// The cron expression for the timed scheduling task.
+	// The cron expression for the timed scheduling node.
 	//
 	// example:
 	//
 	// 0 2 	- 	- *
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// **Enable/Disable**
+	// **Enable or disable**.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The synchronization preset: hourly or daily_2am.
+	// The synchronization preset. Valid values: hourly and daily_2am.
 	//
 	// example:
 	//

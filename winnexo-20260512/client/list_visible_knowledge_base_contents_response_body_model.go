@@ -58,7 +58,7 @@ type ListVisibleKnowledgeBaseContentsResponseBody struct {
 	//
 	// C474BFC7-7B11-5D92-971E-74AA82EC495B
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of context libraries that match the query conditions.
+	// The total number of context libraries that meet the query conditions.
 	//
 	// example:
 	//
@@ -173,15 +173,15 @@ type ListVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// 2025-11-14T02:18:27Z
+	// 1763086707000
 	GmtCreate *int64 `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
 	// The modification time.
 	//
 	// example:
 	//
-	// 2025-11-26T08:46:25Z
+	// 1764146785000
 	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The ID of the data item. When tabId and orgId are the same, itemId uniquely identifies a data item. The maximum length is 128 characters.
+	// The ID of the data item. If the tabId and orgId are the same, the itemId uniquely identifies a data item. The length cannot exceed 128 characters.
 	//
 	// example:
 	//
@@ -201,31 +201,35 @@ type ListVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The object bindings.
 	ObjectBindings []*ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The number of resources in the FAILED state. This field is returned only when listing top-level knowledge base directories.
+	// The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
 	// 1
 	SourceFailedCount *int64 `json:"sourceFailedCount,omitempty" xml:"sourceFailedCount,omitempty"`
-	// The knowledge base affiliation type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+	// The ownership type of the knowledge base. Valid values:
+	//
+	// - aliding_kb_doc: DingTalk knowledge base document.
+	//
+	// - normal: Common knowledge.
 	//
 	// example:
 	//
 	// string_value
 	SourceKind *string `json:"sourceKind,omitempty" xml:"sourceKind,omitempty"`
-	// The number of resources in the READY state. This field is returned only when listing top-level knowledge base directories.
+	// The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
 	// 1
 	SourceReadyCount *int64 `json:"sourceReadyCount,omitempty" xml:"sourceReadyCount,omitempty"`
-	// The resource status. This field has a value only when itemType is resource.
+	// The resource status. This parameter has a value only when itemType is set to resource.
 	//
 	// example:
 	//
 	// string_value
 	SourceStatus *string `json:"sourceStatus,omitempty" xml:"sourceStatus,omitempty"`
-	// The total number of resources under the directory and its subdirectories. This field is returned only when listing top-level knowledge base directories.
+	// The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
@@ -396,7 +400,7 @@ func (s *ListVisibleKnowledgeBaseContentsResponseBodyItems) Validate() error {
 }
 
 type ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings struct {
-	// The semantic graph name to which the object belongs. The object_id is unique within this graph.
+	// The name of the semantic graph to which the object belongs. The object_id is unique within this graph.
 	//
 	// example:
 	//
@@ -420,7 +424,7 @@ type ListVisibleKnowledgeBaseContentsResponseBodyItemsObjectBindings struct {
 	//
 	// table
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The display name of the object type (such as "Customer"), parsed from the graph schema. The value is null when the cache is missed.
+	// The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
 	//
 	// example:
 	//

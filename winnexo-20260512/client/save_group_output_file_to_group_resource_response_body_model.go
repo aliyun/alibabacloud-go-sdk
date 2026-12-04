@@ -106,19 +106,19 @@ type SaveGroupOutputFileToGroupResourceResponseBodyResults struct {
 	//
 	// ERR.Robject.UserOutput.ItemNotFound
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error description (internationalized based on the request locale), returned when the operation fails.
+	// The error description, returned when the operation fails. The description is internationalized based on the requested locale.
 	//
 	// example:
 	//
-	// Group output does not exist
+	// The group deliverable does not exist
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The output item ID.
+	// The deliverable detail ID.
 	//
 	// example:
 	//
 	// item-1
 	ItemId *string `json:"itemId,omitempty" xml:"itemId,omitempty"`
-	// The sourceId of the newly created resource, returned when the operation is successful.
+	// The source ID of the newly created resource, returned when the operation is successful.
 	//
 	// example:
 	//

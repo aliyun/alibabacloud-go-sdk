@@ -64,13 +64,13 @@ type SetWorkflowTemplateEffectiveVersionResponseBody struct {
 	//
 	// Standard process for handling customer complaints
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The node dependency edges. Each item contains a from and to field, referencing a stable stepId.
+	// The node dependency edges. Each item contains from and to fields that reference stable step IDs.
 	//
 	// example:
 	//
 	// []
 	Edges []map[string]interface{} `json:"edges,omitempty" xml:"edges,omitempty" type:"Repeated"`
-	// The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
+	// The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBody struct {
 	//
 	// 2026-11-05T08:00:00Z
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
+	// The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The step name. This can be empty for drafts but is required upon submission.
+	// The step name. This field can be empty for drafts but is required upon submission.
 	//
 	// example:
 	//
@@ -331,7 +331,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBodySteps struct {
 	//
 	// standard
 	ModelMode *string `json:"modelMode,omitempty" xml:"modelMode,omitempty"`
-	// The step name. This can be empty for drafts but is required upon submission.
+	// The step name. This field can be empty for drafts but is required upon submission.
 	//
 	// example:
 	//
@@ -355,7 +355,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBodySteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether to manually review deliverables. This is disabled by default and can only be enabled for digital employees. Review tasks are automatically sent to the owner.
+	// Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital employees, and review tasks are automatically sent to the owner.
 	//
 	// example:
 	//
@@ -373,13 +373,13 @@ type SetWorkflowTemplateEffectiveVersionResponseBodySteps struct {
 	//
 	// 1
 	SortOrder *int64 `json:"sortOrder,omitempty" xml:"sortOrder,omitempty"`
-	// The display text derived from ordered segments. Fixed titles are not added, and it is not stored independently.
+	// The display text derived from ordered segments. Fixed titles are not added, and the text is not stored independently.
 	//
 	// example:
 	//
 	// Collect customer information and submit it to the owner for review
 	Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-	// The array of ordered segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
+	// The array of ordered segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
 	//
 	// example:
 	//

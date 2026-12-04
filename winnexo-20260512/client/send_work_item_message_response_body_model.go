@@ -26,7 +26,7 @@ type iSendWorkItemMessageResponseBody interface {
 }
 
 type SendWorkItemMessageResponseBody struct {
-	// The business status code. A value of 200 indicates success. Other values indicate backend error codes.
+	// The business status code. The value is 200 for success, or a backend error code for failure.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type SendWorkItemMessageResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The ID of the assistant message. The reply is generated asynchronously in the background.
+	// The assistant message ID. The reply is generated asynchronously in the background.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type SendWorkItemMessageResponseBody struct {
 	//
 	// 01234567-89ab-4def-8123-456789abcdef
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The ID of the user message.
+	// The user message ID.
 	//
 	// example:
 	//

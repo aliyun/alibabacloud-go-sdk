@@ -44,9 +44,9 @@ type ReparseSourceResponseBody struct {
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample_name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type ReparseSourceResponseBody struct {
 	//
 	// string_value
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The data source status after re-parsing.
+	// The data source status after reparsing.
 	//
 	// This parameter is required.
 	//

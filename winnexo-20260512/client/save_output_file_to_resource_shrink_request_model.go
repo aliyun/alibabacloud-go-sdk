@@ -26,13 +26,13 @@ type iSaveOutputFileToResourceShrinkRequest interface {
 }
 
 type SaveOutputFileToResourceShrinkRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The ID of the target personal folder. If not specified, the user\"s default folder is automatically resolved.
+	// The ID of the target personal directory. If not provided, the default directory of the user is automatically resolved.
 	//
 	// example:
 	//
@@ -44,31 +44,27 @@ type SaveOutputFileToResourceShrinkRequest struct {
 	//
 	// example:
 	//
-	// string_value
+	// ["string_value"]
 	ItemIdsShrink *string `json:"itemIds,omitempty" xml:"itemIds,omitempty"`
-	// The save mode. Valid values:
-	//
-	// - link: Links the resource to the output in a 1:1 idempotent manner. Edits to the output are synchronized to the resource.
-	//
-	// - copy: Creates a snapshot copy. No limit on the number of copies.
+	// The save mode. Valid values: link (1:1 idempotent, where edits to the output are synchronized to the resource) and copy (unlimited copies, which creates a snapshot).
 	//
 	// example:
 	//
 	// link
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The tenant ID. This is a common parameter. In winnexo-cli, pass it explicitly with --tenant-id.
+	// The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.
 	//
 	// example:
 	//

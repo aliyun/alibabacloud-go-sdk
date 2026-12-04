@@ -38,25 +38,21 @@ type PreviewGroupSourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The text content. This field is used for the CONTENT preview type.
+	// The text content. This parameter is used for the CONTENT type.
 	//
 	// example:
 	//
 	// Sample content
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Indicates whether the preview is degraded to a download, meaning the resource cannot be opened in the online previewer. Valid values:
-	//
-	// - true: The preview is degraded to a download.
-	//
-	// - false: The resource can be previewed online.
+	// Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.
 	Degraded *bool `json:"degraded,omitempty" xml:"degraded,omitempty"`
-	// The file name extension. This field is used for the OSS_IMM preview type.
+	// The file name extension. This parameter is used for the OSS_IMM type.
 	//
 	// example:
 	//
 	// string_value
 	FileExt *string `json:"fileExt,omitempty" xml:"fileExt,omitempty"`
-	// The file name. This field is used for the OSS_IMM preview type.
+	// The file name. This parameter is used for the OSS_IMM type.
 	//
 	// example:
 	//
@@ -74,13 +70,13 @@ type PreviewGroupSourceResponseBody struct {
 	//
 	// OSS_IMM
 	PreviewType *string `json:"previewType,omitempty" xml:"previewType,omitempty"`
-	// The preview URL. This field is used for the OSS_IMM, DING_TALK, and VOICE_MEETING preview types.
+	// The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	PreviewUrl *string `json:"previewUrl,omitempty" xml:"previewUrl,omitempty"`
-	// The public download URL of the file.
+	// The public download URL, which is the URL of the downloadable file.
 	//
 	// example:
 	//

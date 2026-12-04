@@ -129,7 +129,7 @@ type ListVisibleKnowledgeBasesResponseBodyItems struct {
 	//
 	// {{7*7}}
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The directory ID. You can obtain this value by calling the API operation for retrieving the knowledge base directory.
+	// The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
 	//
 	// example:
 	//
@@ -159,19 +159,19 @@ type ListVisibleKnowledgeBasesResponseBodyItems struct {
 	//
 	// /test-folder-path1_1773194924773
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The number of resources in the FAILED state. This parameter is returned only when the top-level knowledge base directory list is queried.
+	// The number of resources in the FAILED state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
 	// 1
 	SourceFailedCount *int64 `json:"sourceFailedCount,omitempty" xml:"sourceFailedCount,omitempty"`
-	// The number of resources in the READY state. This parameter is returned only when the top-level knowledge base directory list is queried.
+	// The number of resources in the READY state. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//
 	// 1
 	SourceReadyCount *int64 `json:"sourceReadyCount,omitempty" xml:"sourceReadyCount,omitempty"`
-	// The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level knowledge base directory list is queried.
+	// The total number of resources in the directory and its subdirectories. This parameter is returned only when the top-level directory list of the knowledge base is queried.
 	//
 	// example:
 	//

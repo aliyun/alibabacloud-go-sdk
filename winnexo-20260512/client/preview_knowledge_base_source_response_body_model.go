@@ -36,49 +36,49 @@ type PreviewKnowledgeBaseSourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The text content. This is used for the CONTENT type.
+	// The text content. This parameter is used for the CONTENT type.
 	//
 	// example:
 	//
 	// Sample content
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The file name extension. This is used for the OSS_IMM type.
+	// The file name extension. This parameter is used for the OSS_IMM type.
 	//
 	// example:
 	//
 	// string_value
 	FileExt *string `json:"fileExt,omitempty" xml:"fileExt,omitempty"`
-	// The file name. This is used for the OSS_IMM type.
+	// The file name. This parameter is used for the OSS_IMM type.
 	//
 	// example:
 	//
 	// example.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, CONTENT.
+	// The preview type. Valid values: OSS_IMM, IMAGE, AUDIO, VIDEO, HTML, DING_TALK, VOICE_MEETING, and CONTENT.
 	//
 	// example:
 	//
 	// OSS_IMM
 	PreviewType *string `json:"previewType,omitempty" xml:"previewType,omitempty"`
-	// The preview URL. This is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
+	// The preview URL. This parameter is used for the OSS_IMM, DING_TALK, and VOICE_MEETING types.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	PreviewUrl *string `json:"previewUrl,omitempty" xml:"previewUrl,omitempty"`
-	// The public download URL of the file.
+	// The public download URL, which is the URL of the downloadable file.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	PublicUrl *string `json:"publicUrl,omitempty" xml:"publicUrl,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

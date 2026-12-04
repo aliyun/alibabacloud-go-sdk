@@ -36,7 +36,7 @@ type ListChatMessageContentsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Specifies whether there is a next page.
+	// Indicates whether there is a next page.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListChatMessageContentsResponseBody struct {
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The maximum number of data records returned in this request.
+	// The maximum number of data records returned in the current request.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type ListChatMessageContentsResponseBody struct {
 	//
 	// trace-chat-1
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the original project.
+	// The original project ID.
 	//
 	// example:
 	//
@@ -197,7 +197,7 @@ type ListChatMessageContentsResponseBodyItems struct {
 	//
 	// []
 	Attachments []*ListChatMessageContentsResponseBodyItemsAttachments `json:"attachments,omitempty" xml:"attachments,omitempty" type:"Repeated"`
-	// The ID of the message.
+	// The message ID.
 	//
 	// example:
 	//
@@ -209,13 +209,13 @@ type ListChatMessageContentsResponseBodyItems struct {
 	//
 	// - **ACTIONCARD**: Card message.
 	//
-	// > Message buttons cannot be used in Markdown messages.
+	// > Markdown messages do not support message buttons.
 	//
 	// example:
 	//
 	// POST
 	MessageType *string `json:"messageType,omitempty" xml:"messageType,omitempty"`
-	// The ID of the service record.
+	// The service record ID.
 	//
 	// example:
 	//
@@ -341,13 +341,13 @@ func (s *ListChatMessageContentsResponseBodyItems) Validate() error {
 }
 
 type ListChatMessageContentsResponseBodyItemsAttachments struct {
-	// The ID of the attachment.
+	// The attachment ID.
 	//
 	// example:
 	//
 	// file-1
 	AttachmentId *string `json:"attachmentId,omitempty" xml:"attachmentId,omitempty"`
-	// The total number of characters in the content.
+	// The total number of characters in the full content.
 	//
 	// example:
 	//
@@ -389,37 +389,37 @@ type ListChatMessageContentsResponseBodyItemsAttachments struct {
 	//
 	// ARREARAGE
 	FailureCode *string `json:"failureCode,omitempty" xml:"failureCode,omitempty"`
-	// The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use the taskId and requestId to troubleshoot the issue.
+	// The failure summary of the asynchronous task. This parameter is not returned if no failure information is available. You can use taskId and requestId for troubleshooting.
 	//
 	// example:
 	//
-	// Scheduling failed
+	// Scheduling failure
 	FailureReason *string `json:"failureReason,omitempty" xml:"failureReason,omitempty"`
 	// The new file name. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.
 	//
 	// example:
 	//
-	// Weekly_Report.pdf
+	// Weekly report.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// Specifies whether the standard package instance is found.
+	// Indicates whether the standard package instance is found.
 	//
 	// example:
 	//
 	// true
 	Found *bool `json:"found,omitempty" xml:"found,omitempty"`
-	// The ID of the message.
+	// The message ID.
 	//
 	// example:
 	//
 	// msg-1
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
-	// The type of the attachment.
+	// The attachment type.
 	//
 	// example:
 	//
 	// doc
 	Modality *string `json:"modality,omitempty" xml:"modality,omitempty"`
-	// The status of the data source. Valid values:
+	// The data source status. Valid values:
 	//
 	// - **1**: Online.
 	//
@@ -429,7 +429,7 @@ type ListChatMessageContentsResponseBodyItemsAttachments struct {
 	//
 	// PARSED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Specifies whether the scan result is truncated.
+	// Indicates whether the scan result is truncated.
 	//
 	// example:
 	//

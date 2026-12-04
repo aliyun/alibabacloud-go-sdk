@@ -32,13 +32,13 @@ type MoveKnowledgeBaseResourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The target knowledge base ID. This value is echoed from the request parameter.
+	// The target knowledge base ID, which is echoed back from the request parameters.
 	//
 	// example:
 	//
 	// exampleKnowledgeId
 	KnowledgeId *string `json:"knowledgeId,omitempty" xml:"knowledgeId,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -50,19 +50,19 @@ type MoveKnowledgeBaseResourceResponseBody struct {
 	//
 	// 375701FC-2FB9-5782-BE8F-A3F5E2F2158C
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The source directory ID. This value is echoed from the request parameter.
+	// The source directory ID, which is echoed back from the request parameters.
 	//
 	// example:
 	//
 	// exampleSourceDirectoryId
 	SourceDirectoryId *string `json:"sourceDirectoryId,omitempty" xml:"sourceDirectoryId,omitempty"`
-	// The unique identifier on the business system side, that is, the business ID.
+	// The unique identifier on the business system side, which is the business ID.
 	//
 	// example:
 	//
 	// 2000358
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The target directory ID. This value is echoed from the request parameter.
+	// The target directory ID, which is echoed back from the request parameters.
 	//
 	// example:
 	//

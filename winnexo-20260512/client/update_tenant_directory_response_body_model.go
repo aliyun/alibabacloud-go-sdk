@@ -26,13 +26,13 @@ type UpdateTenantDirectoryResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API operation.
+	// The business ID of the updated directory. You can refresh the configuration content by calling the corresponding configuration read API.
 	//
 	// example:
 	//
 	// kb-example
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The response message. The value is success if the request is successful. If the request fails, the message describes the cause of the error.
+	// The response message. The value is success if the request is successful. If the request fails, this parameter describes the cause of the error.
 	//
 	// example:
 	//

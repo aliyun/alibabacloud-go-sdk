@@ -28,7 +28,7 @@ type iResetWorkflowNodeConfigurationRequest interface {
 }
 
 type ResetWorkflowNodeConfigurationRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ResetWorkflowNodeConfigurationRequest struct {
 	//
 	// cg_9401
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The configuration version returned by the read API. This must be a non-negative integer. Refresh the data if a version conflict occurs.
+	// The configuration version returned by the read operation. The value must be a non-negative integer. If a version conflict occurs, you must refresh the version.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ResetWorkflowNodeConfigurationRequest struct {
 	//
 	// 3
 	ExpectedVersion *int64 `json:"expectedVersion,omitempty" xml:"expectedVersion,omitempty"`
-	// The current physical plan ID.
+	// The ID of the current physical plan.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type ResetWorkflowNodeConfigurationRequest struct {
 	//
 	// inst_2081
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The business node key.
+	// The key of the business node.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type ResetWorkflowNodeConfigurationRequest struct {
 	//
 	// node_7f3a2c
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//

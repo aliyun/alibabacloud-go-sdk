@@ -32,13 +32,13 @@ type DeleteAppResourcePermissionsResponseBody struct {
 	//
 	// 2
 	DeletedCount *int64 `json:"deletedCount,omitempty" xml:"deletedCount,omitempty"`
-	// The error message. Empty if the request is successful.
+	// The error description. This field is empty if the request is successful.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//

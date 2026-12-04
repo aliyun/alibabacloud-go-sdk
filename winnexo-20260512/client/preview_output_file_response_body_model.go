@@ -86,7 +86,7 @@ type PreviewOutputFileResponseBody struct {
 	//
 	// pptx
 	FileExt *string `json:"fileExt,omitempty" xml:"fileExt,omitempty"`
-	// The modification time in ISO8601 format.
+	// The modification time in ISO 8601 format.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type PreviewOutputFileResponseBody struct {
 	//
 	// example:
 	//
-	// Invalid request parameters
+	// Invalid request parameter
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The output item ID.
 	//
@@ -386,11 +386,11 @@ type PreviewOutputFileResponseBodySlides struct {
 	SlideIndex *int64 `json:"slideIndex,omitempty" xml:"slideIndex,omitempty"`
 	// The signing status. Valid values:
 	//
-	// - CREATED: created but not signed
+	// - CREATED: Created but not signed.
 	//
-	// - SUCCESS: signed successfully
+	// - SUCCESS: Signed.
 	//
-	// - STOP: terminated
+	// - STOP: Terminated.
 	//
 	// example:
 	//
@@ -462,7 +462,7 @@ type PreviewOutputFileResponseBodyVersion struct {
 	//
 	// AVAILABLE
 	Availability *string `json:"availability,omitempty" xml:"availability,omitempty"`
-	// Specifies whether the model supports multiple tool calls in a single response.
+	// Specifies whether the model supports initiating multiple tool calls in a single response.
 	Capabilities *PreviewOutputFileResponseBodyVersionCapabilities `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Struct"`
 	// The content revision number.
 	//
@@ -476,7 +476,7 @@ type PreviewOutputFileResponseBodyVersion struct {
 	//
 	// true
 	IsLatest *bool `json:"isLatest,omitempty" xml:"isLatest,omitempty"`
-	// The ID of the current latest version.
+	// The ID of the latest version.
 	//
 	// example:
 	//
@@ -622,37 +622,37 @@ func (s *PreviewOutputFileResponseBodyVersion) Validate() error {
 }
 
 type PreviewOutputFileResponseBodyVersionCapabilities struct {
-	// Indicates whether the version can be opened in a browser.
+	// Specifies whether the version can be opened in a browser.
 	//
 	// example:
 	//
 	// true
 	CanBrowserOpen *bool `json:"canBrowserOpen,omitempty" xml:"canBrowserOpen,omitempty"`
-	// Indicates whether the version can be downloaded.
+	// Specifies whether the version can be downloaded.
 	//
 	// example:
 	//
 	// true
 	CanDownload *bool `json:"canDownload,omitempty" xml:"canDownload,omitempty"`
-	// Indicates whether the course can be edited or deleted.
+	// Specifies whether the course can be edited or deleted.
 	//
 	// example:
 	//
 	// false
 	CanEdit *bool `json:"canEdit,omitempty" xml:"canEdit,omitempty"`
-	// Indicates whether the version can be restored to the latest version.
+	// Specifies whether the version can be restored to the latest version.
 	//
 	// example:
 	//
 	// false
 	CanRestore *bool `json:"canRestore,omitempty" xml:"canRestore,omitempty"`
-	// Indicates whether the version can be saved as knowledge.
+	// Specifies whether the version can be saved as knowledge.
 	//
 	// example:
 	//
 	// true
 	CanSaveAsKnowledge *bool `json:"canSaveAsKnowledge,omitempty" xml:"canSaveAsKnowledge,omitempty"`
-	// Indicates whether the version can be shared.
+	// Specifies whether the version can be shared.
 	//
 	// example:
 	//

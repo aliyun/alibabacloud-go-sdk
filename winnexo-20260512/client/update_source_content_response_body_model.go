@@ -32,13 +32,13 @@ type UpdateSourceContentResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The username.
+	// The user name.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type UpdateSourceContentResponseBody struct {
 	//
 	// - OSS: Object Storage Service (OSS).
 	//
-	// - ORIGIN: retains the previously uploaded dictionary.
+	// - ORIGIN: The previously uploaded dictionary is retained.
 	//
 	// This parameter is required.
 	//

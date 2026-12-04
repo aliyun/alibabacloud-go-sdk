@@ -28,7 +28,7 @@ type ListGraphSchemasResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The location clustering.
 	Items []*ListGraphSchemasResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ func (s *ListGraphSchemasResponseBody) Validate() error {
 }
 
 type ListGraphSchemasResponseBodyItems struct {
-	// The currently active schema version number. The value is 0.0.0 for a quick-created placeholder graph.
+	// The version number of the current active schema. For quick-created placeholder graphs, the value is 0.0.0.
 	//
 	// example:
 	//
 	// 0.0.0
 	ActiveVersion *string `json:"activeVersion,omitempty" xml:"activeVersion,omitempty"`
-	// The business description of the graph. An empty string is returned if this parameter is not configured.
+	// The business description of the graph. If not configured, an empty string is returned.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type ListGraphSchemasResponseBodyItems struct {
 	//
 	// CRM Graph
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The graph name.
+	// The name of the graph.
 	//
 	// This parameter is required.
 	//
@@ -134,7 +134,7 @@ type ListGraphSchemasResponseBodyItems struct {
 	//
 	// PUBLISHED
 	GraphStatus *string `json:"graphStatus,omitempty" xml:"graphStatus,omitempty"`
-	// Indicates whether the graph contains a draft.
+	// Specifies whether a draft is included.
 	//
 	// This parameter is required.
 	//
@@ -142,7 +142,7 @@ type ListGraphSchemasResponseBodyItems struct {
 	//
 	// false
 	HasDraft *bool `json:"hasDraft,omitempty" xml:"hasDraft,omitempty"`
-	// Indicates whether this is the default group.
+	// Specifies whether it is the default group.
 	//
 	// This parameter is required.
 	//
@@ -150,7 +150,7 @@ type ListGraphSchemasResponseBodyItems struct {
 	//
 	// false
 	IsDefault *bool `json:"isDefault,omitempty" xml:"isDefault,omitempty"`
-	// The number of object types. The value falls back to 0 if parsing fails.
+	// The number of object_type objects. If parsing fails, the default value is 0.
 	//
 	// This parameter is required.
 	//
@@ -158,7 +158,7 @@ type ListGraphSchemasResponseBodyItems struct {
 	//
 	// 12
 	ObjectTypeCount *int64 `json:"objectTypeCount,omitempty" xml:"objectTypeCount,omitempty"`
-	// The number of relations. The value falls back to 0 if parsing fails.
+	// The number of relations. If parsing fails, the default value is 0.
 	//
 	// This parameter is required.
 	//
@@ -166,7 +166,7 @@ type ListGraphSchemasResponseBodyItems struct {
 	//
 	// 5
 	RelationCount *int64 `json:"relationCount,omitempty" xml:"relationCount,omitempty"`
-	// The list of semantic tags. An empty array [] is returned if this parameter is not configured.
+	// The list of semantic tags. If not configured, an empty array [] is returned.
 	//
 	// This parameter is required.
 	SemanticTags []*string `json:"semanticTags,omitempty" xml:"semanticTags,omitempty" type:"Repeated"`

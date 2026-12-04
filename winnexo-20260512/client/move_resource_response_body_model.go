@@ -44,25 +44,25 @@ type MoveResourceResponseBody struct {
 	//
 	// E68654BD-F7BA-5837-8686-5645D739A47C
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The source directory ID, which echoes the input parameter.
+	// The source directory ID, which is echoed back from the request parameter.
 	//
 	// example:
 	//
 	// exampleSourceDirectoryId
 	SourceDirectoryId *string `json:"sourceDirectoryId,omitempty" xml:"sourceDirectoryId,omitempty"`
-	// The resource ID, which echoes the input parameter.
+	// The resource ID, which is echoed back from the request parameter.
 	//
 	// example:
 	//
 	// 2000627
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// True
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The target directory ID.
+	// The destination directory ID.
 	//
 	// example:
 	//

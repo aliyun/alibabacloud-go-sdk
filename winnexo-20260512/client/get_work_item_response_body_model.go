@@ -120,13 +120,13 @@ type GetWorkItemResponseBody struct {
 	//
 	// 1
 	AppliedStatusVersion *int64 `json:"appliedStatusVersion,omitempty" xml:"appliedStatusVersion,omitempty"`
-	// The list of input attachments.
+	// The list of attachments.
 	//
 	// example:
 	//
-	// example
+	// [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
 	Attachments []*GetWorkItemResponseBodyAttachments `json:"attachments,omitempty" xml:"attachments,omitempty" type:"Repeated"`
-	// The business status (seven states).
+	// The business status, which consists of seven states.
 	//
 	// example:
 	//
@@ -172,9 +172,9 @@ type GetWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	CollaboratorUserIds []*int64 `json:"collaboratorUserIds,omitempty" xml:"collaboratorUserIds,omitempty" type:"Repeated"`
-	// The ID of the associated session.
+	// The ID of the associated conversation.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The creation source. Valid values: DEFAULT, TASK.
+	// The creation source. Valid values: DEFAULT and TASK.
 	//
 	// example:
 	//
@@ -252,7 +252,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// example
 	LastProcessingAt *string `json:"lastProcessingAt,omitempty" xml:"lastProcessingAt,omitempty"`
-	// Indicates whether it is a legacy free exploration topic.
+	// Indicates whether the work item is a legacy free exploration topic during the compatibility period.
 	//
 	// example:
 	//
@@ -262,7 +262,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	MemberUserIds []*int64 `json:"memberUserIds,omitempty" xml:"memberUserIds,omitempty" type:"Repeated"`
 	// The error message.
 	//
@@ -282,7 +282,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// The personal pin status for the caller.
+	// The pin status for the caller.
 	//
 	// example:
 	//
@@ -360,7 +360,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// example
 	TriggeredAt *string `json:"triggeredAt,omitempty" xml:"triggeredAt,omitempty"`
-	// The optimistic version number.
+	// The optimistic lock version number.
 	//
 	// example:
 	//
@@ -372,7 +372,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// example
 	Visibility *string `json:"visibility,omitempty" xml:"visibility,omitempty"`
-	// The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
+	// The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
 	//
 	// example:
 	//
@@ -384,7 +384,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// example
 	WorkItemId *string `json:"workItemId,omitempty" xml:"workItemId,omitempty"`
-	// The four-state projection of the workflow status.
+	// The workflow status projection, which consists of four states.
 	//
 	// example:
 	//
@@ -394,7 +394,7 @@ type GetWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// ["tpl_example"]
 	WorkflowTemplateIds []*string `json:"workflowTemplateIds,omitempty" xml:"workflowTemplateIds,omitempty" type:"Repeated"`
 }
 
@@ -864,7 +864,7 @@ type GetWorkItemResponseBodyAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
+	// The access URL of the attachment, which is prefixed with an OpenAPI 302 redirect.
 	//
 	// example:
 	//

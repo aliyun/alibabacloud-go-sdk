@@ -24,19 +24,19 @@ type iListInstanceNodesResponseBody interface {
 }
 
 type ListInstanceNodesResponseBody struct {
-	// The business status code. The value 200 indicates success.
+	// The business status code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The physical workflow instance ID (planId).
+	// The physical workflow instance ID, which is the planId.
 	//
 	// example:
 	//
 	// plan_example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListInstanceNodesResponseBody struct {
 	//
 	// []
 	Nodes []*ListInstanceNodesResponseBodyNodes `json:"nodes,omitempty" xml:"nodes,omitempty" type:"Repeated"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -138,37 +138,37 @@ func (s *ListInstanceNodesResponseBody) Validate() error {
 }
 
 type ListInstanceNodesResponseBodyNodes struct {
-	// The conclusion of the node result. This field is empty if there is no conclusion.
+	// The conclusion of the node result. This parameter is empty if there is no conclusion.
 	//
 	// example:
 	//
 	// Analysis completed
 	Conclusion *string `json:"conclusion,omitempty" xml:"conclusion,omitempty"`
-	// The total number of seconds from the first run to the desired state. This field is empty if the time is missing.
+	// The total number of seconds from the first execution to the terminal state. This parameter is empty if the time is missing.
 	//
 	// example:
 	//
 	// 123
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The time when the node was first run. This field is empty for historical nodes or nodes that have not run.
+	// The time when the node was first executed. This parameter is empty for historical or unexecuted nodes.
 	//
 	// example:
 	//
 	// 2026-10-14T08:00:00Z
 	EnteredAt *string `json:"enteredAt,omitempty" xml:"enteredAt,omitempty"`
-	// The time when the node actually entered the desired state. This field is empty if the node has not finished.
+	// The time when the node actually entered the terminal state. This parameter is empty if the node has not finished.
 	//
 	// example:
 	//
 	// 2026-10-14T08:02:03Z
 	FinishedAt *string `json:"finishedAt,omitempty" xml:"finishedAt,omitempty"`
-	// The display name of the node assignee. This field is empty if the assignee is unknown.
+	// The display name of the node handler. This parameter is empty if the handler is unknown.
 	//
 	// example:
 	//
 	// Customer Success Manager (CSM) Assistant
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The lane of the node in the workflow graph.
+	// The lane position of the node in the workflow graph.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type ListInstanceNodesResponseBodyNodes struct {
 	//
 	// example:
 	//
-	// Query signed contract amount
+	// Query the signed amount
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
 	// The display sequence number of the node in the returned topology list, starting from 1.
 	//
@@ -204,13 +204,13 @@ type ListInstanceNodesResponseBodyNodes struct {
 	//
 	// 2
 	Rank *int64 `json:"rank,omitempty" xml:"rank,omitempty"`
-	// The original node running status, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.
+	// The original running status of the node, such as READY, RUNNING, WAITING, SUCCEEDED, or FAILED.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The wait reason: HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This field is empty when the node is not waiting.
+	// The reason for waiting, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This parameter is empty if the node is not waiting.
 	//
 	// example:
 	//

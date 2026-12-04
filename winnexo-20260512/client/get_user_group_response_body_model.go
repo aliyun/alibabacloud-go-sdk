@@ -26,7 +26,7 @@ type iGetUserGroupResponseBody interface {
 }
 
 type GetUserGroupResponseBody struct {
-	// **Direct child user group list**
+	// **The list of direct child user groups.**
 	ChildGroups []interface{} `json:"childGroups,omitempty" xml:"childGroups,omitempty" type:"Repeated"`
 	// The status code.
 	//
@@ -34,7 +34,7 @@ type GetUserGroupResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// **Direct member list of the current user group**
+	// **The list of direct members in the current user group.**
 	Members []interface{} `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
 	// The description of the status code.
 	//
@@ -42,7 +42,7 @@ type GetUserGroupResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// **Parent user group information. This value is empty for the root node.**
+	// **The parent user group information. This field is empty for the root node.**
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetUserGroupResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// **Target user group information**
+	// **The target user group information.**
 	//
 	// example:
 	//

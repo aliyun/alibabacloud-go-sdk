@@ -36,13 +36,13 @@ type CreateCustomOrgResponseBody struct {
 	//
 	// exampleCorpId
 	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
-	// The organization name.
+	// The name of the organization.
 	//
 	// example:
 	//
 	// string_value
 	CorpName *string `json:"corpName,omitempty" xml:"corpName,omitempty"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//

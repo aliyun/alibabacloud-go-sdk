@@ -64,7 +64,7 @@ type CreateWorkflowTemplateResponseBody struct {
 	//
 	// Standard process for handling customer complaints
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The node dependency edges. Each item contains from and to fields that reference stable step IDs. An explicit empty array indicates no dependencies.
+	// The node dependency edges. Each item contains from and to, referencing stable stepIds. An explicit empty array indicates no dependencies.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type CreateWorkflowTemplateResponseBody struct {
 	//
 	// 2026-11-05T08:00:00Z
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.
+	// The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
 	//
 	// example:
 	//
 	// {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
 	Layout map[string]interface{} `json:"layout,omitempty" xml:"layout,omitempty"`
-	// The error description.
+	// The error message.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type CreateWorkflowTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// Customer Complaint Handling Process
+	// Customer complaint handling process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request tracking ID.
 	//
@@ -122,7 +122,7 @@ type CreateWorkflowTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// [{"stepId":"collect","sortOrder":1,"name":"Collect Customer Information"}]
+	// [{"stepId":"collect","sortOrder":1,"name":"Collect customer information"}]
 	Steps []*CreateWorkflowTemplateResponseBodySteps `json:"steps,omitempty" xml:"steps,omitempty" type:"Repeated"`
 	// The template ID.
 	//
@@ -136,7 +136,7 @@ type CreateWorkflowTemplateResponseBody struct {
 	//
 	// v1
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The change description of the version. If the description for v1 is empty, the template description can be displayed.
+	// The change description of the version. If this field is empty for v1, the template description can be displayed.
 	//
 	// example:
 	//
@@ -339,7 +339,7 @@ type CreateWorkflowTemplateResponseBodySteps struct {
 	//
 	// example:
 	//
-	// Customer Complaint Handling Process
+	// Customer complaint handling process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The name of the agent assignee.
 	//
@@ -347,7 +347,7 @@ type CreateWorkflowTemplateResponseBodySteps struct {
 	//
 	// example
 	OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-	// The type of the assignee. Valid values:
+	// The assignee type. Valid values:
 	//
 	// - MEMBER: Human.
 	//
@@ -363,13 +363,13 @@ type CreateWorkflowTemplateResponseBodySteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether to manually review the output. By default, this feature is disabled. It can only be enabled for digital workers, and review tasks are automatically sent to the assignee.
+	// Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. Review tasks are automatically sent to the assignee.
 	//
 	// example:
 	//
 	// false
 	ReviewOutput *bool `json:"reviewOutput,omitempty" xml:"reviewOutput,omitempty"`
-	// The list of user IDs of the reviewers.
+	// The list of reviewer user IDs.
 	//
 	// example:
 	//
@@ -381,17 +381,17 @@ type CreateWorkflowTemplateResponseBodySteps struct {
 	//
 	// 1
 	SortOrder *int64 `json:"sortOrder,omitempty" xml:"sortOrder,omitempty"`
-	// The processing instructions for the step.
+	// The step processing instructions.
 	//
 	// example:
 	//
 	// Collect customer information and submit it to the assignee for review
 	Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-	// The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
+	// The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
 	//
 	// example:
 	//
-	// [{\"type\":\"text\",\"text\":\"Collect customer information\"}]
+	// [{"type":"text","content":"Collect customer information"}]
 	SpecificationJson []map[string]interface{} `json:"specificationJson,omitempty" xml:"specificationJson,omitempty" type:"Repeated"`
 	// The step ID.
 	//

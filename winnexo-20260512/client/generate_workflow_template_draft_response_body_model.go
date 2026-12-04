@@ -30,15 +30,15 @@ type GenerateWorkflowTemplateDraftResponseBody struct {
 	//
 	// example:
 	//
-	// {\"schemaVersion\":2,\"steps\":[]}
+	// {"schemaVersion":2,"steps":[]}
 	Draft *GenerateWorkflowTemplateDraftResponseBodyDraft `json:"draft,omitempty" xml:"draft,omitempty" type:"Struct"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -100,31 +100,31 @@ func (s *GenerateWorkflowTemplateDraftResponseBody) Validate() error {
 }
 
 type GenerateWorkflowTemplateDraftResponseBodyDraft struct {
-	// The description of the template.
+	// The template description.
 	//
 	// example:
 	//
 	// Standard process for handling customer complaints
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The node dependency edges. Each item contains a from field and a to field, which reference stable step IDs.
+	// The node dependency edges. Each item contains from and to fields that reference stable step IDs.
 	//
 	// example:
 	//
 	// []
 	Edges []map[string]interface{} `json:"edges,omitempty" xml:"edges,omitempty" type:"Repeated"`
-	// The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+	// The optional canvas layout, indexed by step ID. This parameter only affects the display and does not determine dependencies.
 	//
 	// example:
 	//
 	// {"collect":{"x":0,"y":0},"review":{"x":240,"y":0}}
 	Layout map[string]interface{} `json:"layout,omitempty" xml:"layout,omitempty"`
-	// The name of the template.
+	// The template name.
 	//
 	// example:
 	//
-	// Customer complaint handling process
+	// Customer Complaint Handling Process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The schema version of the template. The current value is 2, which is independent of the business version vN.
+	// The template structure version. The current value is 2, which is independent of the business version vN.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ type GenerateWorkflowTemplateDraftResponseBodyDraft struct {
 	//
 	// example:
 	//
-	// [{"stepId":"collect","sortOrder":1,"name":"Collect customer information"}]
+	// [{"stepId":"collect","sortOrder":1,"name":"Collect Customer Information"}]
 	Steps []*GenerateWorkflowTemplateDraftResponseBodyDraftSteps `json:"steps,omitempty" xml:"steps,omitempty" type:"Repeated"`
 }
 
@@ -220,11 +220,11 @@ type GenerateWorkflowTemplateDraftResponseBodyDraftSteps struct {
 	//
 	// standard
 	ModelMode *string `json:"modelMode,omitempty" xml:"modelMode,omitempty"`
-	// The name of the step.
+	// The step name.
 	//
 	// example:
 	//
-	// Customer complaint handling process
+	// Customer Complaint Handling Process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The name of the agent owner.
 	//
@@ -232,11 +232,7 @@ type GenerateWorkflowTemplateDraftResponseBodyDraftSteps struct {
 	//
 	// example
 	OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-	// The type of the owner. Valid values:
-	//
-	// - MEMBER: Human user.
-	//
-	// - AGENT: Agent.
+	// The owner type. Valid values: MEMBER (human) and AGENT (agent).
 	//
 	// example:
 	//
@@ -248,7 +244,7 @@ type GenerateWorkflowTemplateDraftResponseBodyDraftSteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether to manually review the output. Default value: false. This feature can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.
+	// Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers, and review tasks are automatically sent to the owner.
 	//
 	// example:
 	//
@@ -258,25 +254,25 @@ type GenerateWorkflowTemplateDraftResponseBodyDraftSteps struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	ReviewerUserIds []*int64 `json:"reviewerUserIds,omitempty" xml:"reviewerUserIds,omitempty" type:"Repeated"`
-	// The sort order of the step.
+	// The step order.
 	//
 	// example:
 	//
 	// 1
 	SortOrder *int64 `json:"sortOrder,omitempty" xml:"sortOrder,omitempty"`
-	// The processing instructions for the step.
+	// The step processing instructions.
 	//
 	// example:
 	//
 	// Collect customer information and submit it to the owner for review
 	Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-	// The ordered array of fragments. Supported types include text, mention, skill, app, files, and web_search. This field preserves the referenced identities and the order.
+	// The ordered array of segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
 	//
 	// example:
 	//
-	// [{"type":"text","text":"Collect customer information"}]
+	// [{"type":"text","content":"Collect customer information"}]
 	SpecificationJson []map[string]interface{} `json:"specificationJson,omitempty" xml:"specificationJson,omitempty" type:"Repeated"`
 	// The step ID.
 	//

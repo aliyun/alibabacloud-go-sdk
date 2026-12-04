@@ -52,13 +52,13 @@ type GetGroupSourceResponseBody struct {
 	//
 	// recorder function
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The time when the resource was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2026-08-26T10:00:00+08:00
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The time when the resource was last modified, in ISO 8601 format.
+	// The last modification time in ISO 8601 format.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type GetGroupSourceResponseBody struct {
 	//
 	// exampleGroupId
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type GetGroupSourceResponseBody struct {
 	//
 	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request trace ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -100,17 +100,13 @@ type GetGroupSourceResponseBody struct {
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The knowledge base ownership type. Valid values:
-	//
-	// - aliding_kb_doc: DingTalk knowledge base document.
-	//
-	// - normal: Common knowledge.
+	// The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
 	//
 	// example:
 	//
 	// string_value
 	SourceKind *string `json:"sourceKind,omitempty" xml:"sourceKind,omitempty"`
-	// The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
+	// The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
 	//
 	// example:
 	//
@@ -118,17 +114,17 @@ type GetGroupSourceResponseBody struct {
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
 	// The type of the resource source. Valid values:
 	//
-	// - ExportTaskId: The resource export ID.
+	// - ExportTaskId: the resource export ID.
 	//
-	// - TaskId: The module execution task ID.
+	// - TaskId: the module execution task ID.
 	//
-	// - StatePath: The OSS path where the resource state is stored.
+	// - StatePath: the OSS address where the resource status is stored.
 	//
 	// example:
 	//
 	// string_value
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The resource status. The initial status during the creation process is typically PENDING. If the on_create operation fails, the status is FAILED.
+	// The resource status. The initial status of the creation pipeline is typically PENDING. If the on_create operation fails, the status is FAILED.
 	//
 	// example:
 	//

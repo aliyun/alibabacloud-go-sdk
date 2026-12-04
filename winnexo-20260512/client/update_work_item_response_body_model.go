@@ -124,7 +124,7 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [{"attachmentId":"example","contentType":"example","refUrl":"example","resourceId":"example","resourceKind":"example","sizeBytes":1,"title":"example"}]
 	Attachments []*UpdateWorkItemResponseBodyAttachments `json:"attachments,omitempty" xml:"attachments,omitempty" type:"Repeated"`
 	// The business status (seven states).
 	//
@@ -172,7 +172,7 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	CollaboratorUserIds []*int64 `json:"collaboratorUserIds,omitempty" xml:"collaboratorUserIds,omitempty" type:"Repeated"`
 	// The ID of the associated conversation.
 	//
@@ -192,7 +192,7 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The creation source. Valid values: DEFAULT and TASK.
+	// The creation source. Valid values: DEFAULT, TASK.
 	//
 	// example:
 	//
@@ -252,7 +252,7 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// example
 	LastProcessingAt *string `json:"lastProcessingAt,omitempty" xml:"lastProcessingAt,omitempty"`
-	// Indicates whether it is a free exploration topic during the compatibility period.
+	// Indicates whether the topic is a free exploration topic during the compatibility period.
 	//
 	// example:
 	//
@@ -262,7 +262,7 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [10001]
 	MemberUserIds []*int64 `json:"memberUserIds,omitempty" xml:"memberUserIds,omitempty" type:"Repeated"`
 	// The error description.
 	//
@@ -282,7 +282,7 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// The personal pin status of the caller.
+	// The personal pin status for the caller.
 	//
 	// example:
 	//
@@ -348,13 +348,13 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// example
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The task trigger time zone.
+	// The time zone for the task trigger.
 	//
 	// example:
 	//
 	// example
 	TriggerTimezone *string `json:"triggerTimezone,omitempty" xml:"triggerTimezone,omitempty"`
-	// The task trigger time (ISO 8601).
+	// The time when the task was triggered (ISO 8601).
 	//
 	// example:
 	//
@@ -372,7 +372,7 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// example
 	Visibility *string `json:"visibility,omitempty" xml:"visibility,omitempty"`
-	// The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+	// The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
 	//
 	// example:
 	//
@@ -384,17 +384,17 @@ type UpdateWorkItemResponseBody struct {
 	//
 	// example
 	WorkItemId *string `json:"workItemId,omitempty" xml:"workItemId,omitempty"`
-	// The workflow status projection (four states).
+	// The four-state projection of the workflow status.
 	//
 	// example:
 	//
 	// example
 	WorkflowStatus *string `json:"workflowStatus,omitempty" xml:"workflowStatus,omitempty"`
-	// The list of IDs for the bound workflow templates.
+	// The list of associated workflow template IDs.
 	//
 	// example:
 	//
-	// example
+	// ["tpl_example"]
 	WorkflowTemplateIds []*string `json:"workflowTemplateIds,omitempty" xml:"workflowTemplateIds,omitempty" type:"Repeated"`
 }
 
@@ -864,7 +864,7 @@ type UpdateWorkItemResponseBodyAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
+	// The access URL for the attachment (prefixed with an OpenAPI 302 redirect).
 	//
 	// example:
 	//

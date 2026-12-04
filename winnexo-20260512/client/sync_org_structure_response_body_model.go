@@ -22,19 +22,19 @@ type iSyncOrgStructureResponseBody interface {
 }
 
 type SyncOrgStructureResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code (ERR.	- / InvalidParameter.*).
+	// The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.	- or InvalidParameter.*.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description. This value is empty when the request is successful.
+	// The error description. This field is empty when the request is successful.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type SyncOrgStructureResponseBody struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The asynchronous synchronization task ID, used for polling the status through querySyncResult.
+	// The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.
 	//
 	// example:
 	//

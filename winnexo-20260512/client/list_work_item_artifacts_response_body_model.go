@@ -32,15 +32,15 @@ type ListWorkItemArtifactsResponseBody struct {
 	//
 	// example:
 	//
-	// example
+	// [{"artifactId":"example","artifactKey":"example","attemptSeq":1,"contentType":"example","createdAt":"example","nodeKey":"example","planId":"example","ref":{"id":"example","kind":"WORK_ITEM_ARTIFACT","url":"example"},"runId":"example","sha256":"example","sizeBytes":1,"summary":"example","title":"example","turnSeq":1,"type":"example","workItemId":"example"}]
 	Items []*ListWorkItemArtifactsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -121,7 +121,7 @@ func (s *ListWorkItemArtifactsResponseBody) Validate() error {
 }
 
 type ListWorkItemArtifactsResponseBodyItems struct {
-	// The artifact ID.
+	// The ID of the artifact.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	ArtifactKey *string `json:"artifactKey,omitempty" xml:"artifactKey,omitempty"`
-	// The node attempt sequence number.
+	// The attempt sequence number of the node.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	NodeKey *string `json:"nodeKey,omitempty" xml:"nodeKey,omitempty"`
-	// The plan ID.
+	// The ID of the plan.
 	//
 	// example:
 	//
@@ -167,9 +167,9 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// example
+	// {"id":"example","kind":"WORK_ITEM_ARTIFACT","url":"example"}
 	Ref *ListWorkItemArtifactsResponseBodyItemsRef `json:"ref,omitempty" xml:"ref,omitempty" type:"Struct"`
-	// The run ID.
+	// The ID of the run.
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	Sha256 *string `json:"sha256,omitempty" xml:"sha256,omitempty"`
-	// The artifact size in bytes.
+	// The size of the artifact in bytes.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The session turn sequence number.
+	// The turn sequence number of the session.
 	//
 	// example:
 	//
@@ -211,7 +211,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The work item ID.
+	// The ID of the work item.
 	//
 	// example:
 	//
@@ -381,7 +381,7 @@ func (s *ListWorkItemArtifactsResponseBodyItems) Validate() error {
 }
 
 type ListWorkItemArtifactsResponseBodyItemsRef struct {
-	// The artifact ID.
+	// The ID of the artifact.
 	//
 	// example:
 	//
@@ -393,7 +393,7 @@ type ListWorkItemArtifactsResponseBodyItemsRef struct {
 	//
 	// WORK_ITEM_ARTIFACT
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The OpenAPI artifact access endpoint.
+	// The OpenAPI access URL for the artifact.
 	//
 	// example:
 	//

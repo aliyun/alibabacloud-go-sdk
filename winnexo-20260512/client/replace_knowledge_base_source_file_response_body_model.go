@@ -50,7 +50,7 @@ type ReplaceKnowledgeBaseSourceFileResponseBody struct {
 	//
 	// https://example.com/winnexo/resource
 	FilePublicUrl *string `json:"filePublicUrl,omitempty" xml:"filePublicUrl,omitempty"`
-	// The file record ID of the replacement file.
+	// The ID of the replacement file record.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type ReplaceKnowledgeBaseSourceFileResponseBody struct {
 	//
 	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type ReplaceKnowledgeBaseSourceFileResponseBody struct {
 	//
 	// string_value
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The task status. The value Running is returned upon submission.
+	// The task status. The value Running is returned immediately after the task is submitted.
 	//
 	// example:
 	//

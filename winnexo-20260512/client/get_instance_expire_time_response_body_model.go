@@ -34,7 +34,7 @@ type GetInstanceExpireTimeResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether a standard package instance is found.
+	// Indicates whether the standard package instance is found.
 	//
 	// example:
 	//
@@ -54,19 +54,19 @@ type GetInstanceExpireTimeResponseBody struct {
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	// The instance status. Valid values:
 	//
-	// - RUNNING: Running.
+	// - RUNNING: The instance is running.
 	//
-	// - TERMINATED: Terminated.
+	// - TERMINATED: The instance is terminated.
 	//
-	// - COMPLETED: Completed.
+	// - COMPLETED: The instance is completed.
 	//
-	// - ERROR: Error.
+	// - ERROR: An error occurred.
 	//
 	// example:
 	//
 	// string_value
 	InstanceStatus *string `json:"instanceStatus,omitempty" xml:"instanceStatus,omitempty"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//

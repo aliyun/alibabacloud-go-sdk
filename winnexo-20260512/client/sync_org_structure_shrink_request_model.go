@@ -32,13 +32,13 @@ type iSyncOrgStructureShrinkRequest interface {
 }
 
 type SyncOrgStructureShrinkRequest struct {
-	// 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+	// The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The enterprise identifier. This value must match the corpId returned by listAvailableConfigs.
+	// The enterprise identifier. The value must be the same as the corpId returned by listAvailableConfigs.
 	//
 	// This parameter is required.
 	//
@@ -46,25 +46,25 @@ type SyncOrgStructureShrinkRequest struct {
 	//
 	// exampleCorpId
 	CorpId *string `json:"corpId,omitempty" xml:"corpId,omitempty"`
-	// The department list. At least one root department must be included.
+	// The list of departments. The list must contain at least one root department.
 	//
 	// This parameter is required.
 	DepartmentsShrink *string `json:"departments,omitempty" xml:"departments,omitempty"`
-	// The member list. This parameter is required when syncMembers is set to true.
+	// The list of members. This parameter is required when syncMembers is set to true.
 	MembersShrink *string `json:"members,omitempty" xml:"members,omitempty"`
-	// 代理用户编码（租户内唯一），仅当应用凭证配置为 source_uid 时使用
+	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理用户ID（WINNEXO 平台用户ID），仅当应用凭证配置为 winnexo_uid 时使用
+	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The platform type. Valid values: saml, oauth2, or custom.
+	// The platform type. Valid values: saml, oauth2, and custom.
 	//
 	// This parameter is required.
 	//
@@ -72,13 +72,13 @@ type SyncOrgStructureShrinkRequest struct {
 	//
 	// saml
 	PlatformType *string `json:"platformType,omitempty" xml:"platformType,omitempty"`
-	// The SSO configuration ID. For SAML/OAuth2, this parameter is optional. If not specified, the value is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.
+	// The SSO configuration ID. This parameter is optional for SAML and OAuth2. If not specified, it is automatically derived based on corpId. If multiple IdPs use the same corpId, you must explicitly specify this parameter. Otherwise, an AMBIGUOUS error is returned. This parameter is not required for custom.
 	//
 	// example:
 	//
 	// exampleSsoSettingsId
 	SsoSettingsId *string `json:"ssoSettingsId,omitempty" xml:"ssoSettingsId,omitempty"`
-	// Specifies whether to synchronize member relationships. In custom mode, this parameter is forced to false.
+	// Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.
 	//
 	// example:
 	//
