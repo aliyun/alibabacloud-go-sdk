@@ -31,12 +31,14 @@ type iListResourceInstancesShrinkRequest interface {
 	GetPageSize() *int32
 	SetSort(v string) *ListResourceInstancesShrinkRequest
 	GetSort() *string
+	SetSystemDiskPerformanceLevel(v string) *ListResourceInstancesShrinkRequest
+	GetSystemDiskPerformanceLevel() *string
 	SetZone(v string) *ListResourceInstancesShrinkRequest
 	GetZone() *string
 }
 
 type ListResourceInstancesShrinkRequest struct {
-	// The billing method of the machines to filter. Valid values:
+	// Filters machines by billing method. Valid values:
 	//
 	// - PrePaid: Subscription.
 	//
@@ -46,7 +48,7 @@ type ListResourceInstancesShrinkRequest struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The search keyword. You can search by machine ID or IP address.
+	// The keyword used for search. You can search by machine ID or IP address.
 	//
 	// example:
 	//
@@ -58,13 +60,13 @@ type ListResourceInstancesShrinkRequest struct {
 	//
 	// 10.224.xx.xx
 	InstanceIP *string `json:"InstanceIP,omitempty" xml:"InstanceIP,omitempty"`
-	// Filters the results by instance ID. For information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
+	// Filters instances by ID. For more information about how to obtain the instance ID, see [ListResourceInstances](https://help.aliyun.com/document_detail/412129.html).
 	//
 	// example:
 	//
 	// i-bp1jd6x3uots****a
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Filters the results by instance name.
+	// Filters instances by name.
 	//
 	// example:
 	//
@@ -76,7 +78,7 @@ type ListResourceInstancesShrinkRequest struct {
 	//
 	// Ready
 	InstanceStatus *string `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
-	// Filters the results by label.
+	// Filters by label.
 	//
 	// example:
 	//
@@ -88,13 +90,13 @@ type ListResourceInstancesShrinkRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number of the machine instance list in the dedicated resource group. Pages start from 1. Default value: 1.
+	// The page number of the dedicated resource group machine list. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The paging Settings for the number of machines to return on each page in a paged query. Default value: 100.
+	// The paging settings for the number of machines to display on each page during a paged query. Default value: 100.
 	//
 	// example:
 	//
@@ -106,6 +108,12 @@ type ListResourceInstancesShrinkRequest struct {
 	//
 	// CreateTime
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
+	// The performance level (PL) of the system cloud disk.
+	//
+	// example:
+	//
+	// PL1
+	SystemDiskPerformanceLevel *string `json:"SystemDiskPerformanceLevel,omitempty" xml:"SystemDiskPerformanceLevel,omitempty"`
 	// The zone of the machine.
 	//
 	// example:
@@ -166,6 +174,10 @@ func (s *ListResourceInstancesShrinkRequest) GetSort() *string {
 	return s.Sort
 }
 
+func (s *ListResourceInstancesShrinkRequest) GetSystemDiskPerformanceLevel() *string {
+	return s.SystemDiskPerformanceLevel
+}
+
 func (s *ListResourceInstancesShrinkRequest) GetZone() *string {
 	return s.Zone
 }
@@ -222,6 +234,11 @@ func (s *ListResourceInstancesShrinkRequest) SetPageSize(v int32) *ListResourceI
 
 func (s *ListResourceInstancesShrinkRequest) SetSort(v string) *ListResourceInstancesShrinkRequest {
 	s.Sort = &v
+	return s
+}
+
+func (s *ListResourceInstancesShrinkRequest) SetSystemDiskPerformanceLevel(v string) *ListResourceInstancesShrinkRequest {
+	s.SystemDiskPerformanceLevel = &v
 	return s
 }
 

@@ -16,7 +16,7 @@ type iUpdateServiceInstanceResponseBody interface {
 }
 
 type UpdateServiceInstanceResponseBody struct {
-	// The success message.
+	// The success message of the operation.
 	//
 	// example:
 	//

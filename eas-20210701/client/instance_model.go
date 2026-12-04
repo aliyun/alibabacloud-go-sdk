@@ -86,31 +86,31 @@ type Instance struct {
 	//
 	// 0.444
 	CurrentAmount *float32 `json:"CurrentAmount,omitempty" xml:"CurrentAmount,omitempty"`
-	// Indicates whether the instance is removed from active service rotation.
+	// Indicates whether the instance is isolated.
 	//
 	// example:
 	//
 	// false
 	Detached *bool `json:"Detached,omitempty" xml:"Detached,omitempty"`
-	// The IP address of the instance in your VPC.
+	// The IP address of the instance in the user VPC.
 	//
 	// example:
 	//
 	// 192.168.1.100
 	ExternalIP *string `json:"ExternalIP,omitempty" xml:"ExternalIP,omitempty"`
-	// The port number of the instance in your VPC.
+	// The port number of the instance in the user VPC.
 	//
 	// example:
 	//
 	// 8080
 	ExternalInstancePort *int32 `json:"ExternalInstancePort,omitempty" xml:"ExternalInstancePort,omitempty"`
-	// The IP address of the instance\\"s host.
+	// The host IP address of the instance.
 	//
 	// example:
 	//
 	// 11.0.XX.XX
 	HostIP *string `json:"HostIP,omitempty" xml:"HostIP,omitempty"`
-	// The name of the instance\\"s host.
+	// The hostname of the host where the instance resides.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type Instance struct {
 	//
 	// ecs.c7.large
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Indicates whether the instance is running the latest version.
+	// Indicates whether the instance is the latest version.
 	//
 	// example:
 	//
@@ -158,13 +158,13 @@ type Instance struct {
 	//
 	// false
 	IsSpot *bool `json:"IsSpot,omitempty" xml:"IsSpot,omitempty"`
-	// Indicates whether the instance accepts traffic.
+	// Indicates whether the instance receives traffic.
 	//
 	// example:
 	//
 	// false
 	Isolated *bool `json:"Isolated,omitempty" xml:"Isolated,omitempty"`
-	// The status of the instance when it last exited.
+	// The last exit state of the instance.
 	LastState []map[string]interface{} `json:"LastState,omitempty" xml:"LastState,omitempty" type:"Repeated"`
 	// The namespace of the instance.
 	//
@@ -172,19 +172,19 @@ type Instance struct {
 	//
 	// foo
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The original price of the spot instance before discounts.
+	// The original price of the spot instance before discount.
 	//
 	// example:
 	//
 	// 2.2
 	OriginalAmount *float32 `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// The number of processes that have started in the instance.
+	// The number of processes that have been started in the instance.
 	//
 	// example:
 	//
 	// 1
 	ReadyProcesses *int32 `json:"ReadyProcesses,omitempty" xml:"ReadyProcesses,omitempty"`
-	// The identifier for the current status of the instance.
+	// The reason for the current state of the instance.
 	//
 	// example:
 	//
@@ -196,7 +196,7 @@ type Instance struct {
 	//
 	// xwq-sglang-dist-7dff0
 	ReplicaName *string `json:"ReplicaName,omitempty" xml:"ReplicaName,omitempty"`
-	// The type of the resource group to which the instance belongs. Valid values include PublicResource and PrivateResource.
+	// The type of the resource group to which the instance belongs, such as PublicResource and PrivateResource.
 	//
 	// example:
 	//
@@ -208,7 +208,7 @@ type Instance struct {
 	//
 	// 1
 	RestartCount *int32 `json:"RestartCount,omitempty" xml:"RestartCount,omitempty"`
-	// The server role of the instance. Valid values include Queue, DataLoader, and Standard.
+	// The service role to which the instance belongs, such as Queue, DataLoader, and Standard.
 	//
 	// example:
 	//
@@ -216,7 +216,7 @@ type Instance struct {
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
 	// Deprecated
 	//
-	// The start time of the instance. (Deprecated. Use StartTime instead.)
+	// The start time of the instance. **[Deprecated]*	- Use StartTime instead.
 	//
 	// example:
 	//
@@ -228,31 +228,31 @@ type Instance struct {
 	//
 	// 2021-05-27T09:46:05Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the instance.
+	// The instance status.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The IP address of the host in the dedicated network.
+	// The IP address of the VPC where the host resides.
 	//
 	// example:
 	//
 	// 192.168.xx.xx
 	TenantHostIP *string `json:"TenantHostIP,omitempty" xml:"TenantHostIP,omitempty"`
-	// The IP address of the instance in the dedicated network.
+	// The IP address of the VPC where the instance resides.
 	//
 	// example:
 	//
 	// 192.168.xx.xx
 	TenantInstanceIP *string `json:"TenantInstanceIP,omitempty" xml:"TenantInstanceIP,omitempty"`
-	// The total number of processes for the instance.
+	// The total number of processes in the instance.
 	//
 	// example:
 	//
 	// 1
 	TotalProcesses *int32 `json:"TotalProcesses,omitempty" xml:"TotalProcesses,omitempty"`
-	// The zone where the instance is located.
+	// The zone to which the instance belongs.
 	//
 	// example:
 	//

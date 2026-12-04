@@ -66,7 +66,7 @@ func (s *ListTenantAddonsResponseBody) Validate() error {
 }
 
 type ListTenantAddonsResponseBodyAddons struct {
-	// The plugin attributes.
+	// The plugin properties.
 	//
 	// example:
 	//

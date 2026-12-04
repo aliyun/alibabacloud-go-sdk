@@ -18,7 +18,7 @@ type iCreateFaultInjectionRequest interface {
 type CreateFaultInjectionRequest struct {
 	// Detailed parameters for each fault type:
 	//
-	// 1. CpuFullloadTask (CPU full-load fault)
+	// 1. CpuFullloadTask (CPU full load)
 	//
 	// `
 	//
@@ -38,7 +38,7 @@ type CreateFaultInjectionRequest struct {
 	//
 	// `
 	//
-	// 2. MemLoadTask (Memory load fault)
+	// 2. MemLoadTask (Memory load)
 	//
 	// `
 	//
@@ -182,7 +182,9 @@ type CreateFaultInjectionRequest struct {
 	//
 	// }
 	FaultArgs interface{} `json:"FaultArgs,omitempty" xml:"FaultArgs,omitempty"`
-	// The fault type. Device faults include CPU full load, memory load, network fault, disk read/write hang, and disk fill.
+	// The fault type.
+	//
+	// Device faults: 1. CPU full load; 2. Memory load; 3. Network fault; 4. Disk read/write stress; 5. Disk fill.
 	//
 	// example:
 	//

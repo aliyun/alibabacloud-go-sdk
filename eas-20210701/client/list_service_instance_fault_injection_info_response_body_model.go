@@ -66,9 +66,9 @@ func (s *ListServiceInstanceFaultInjectionInfoResponseBody) Validate() error {
 }
 
 type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
-	// Detailed parameters for each fault type:
+	// The detailed parameters for each fault type:
 	//
-	// 1. CpuFullloadTask (CPU full load fault)
+	// 1. CpuFullloadTask (CPU full-load fault)
 	//
 	// `
 	//
@@ -88,7 +88,7 @@ type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
 	//
 	// `
 	//
-	// 2. MemLoadTask (memory load fault)
+	// 2. MemLoadTask (Memory load fault)
 	//
 	// `
 	//
@@ -108,9 +108,9 @@ type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
 	//
 	// `
 	//
-	// 3. NetworkTask (network fault)
+	// 3. NetworkTask (Network fault)
 	//
-	// 3.a. NetworkDelayAction (network delay)
+	// 3.a. NetworkDelayAction (Network delay)
 	//
 	// `
 	//
@@ -132,7 +132,7 @@ type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
 	//
 	// `
 	//
-	// 3.b. NetworkCorruptAction (network packet corruption)
+	// 3.b. NetworkCorruptAction (Network packet corruption)
 	//
 	// `
 	//
@@ -152,7 +152,7 @@ type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
 	//
 	// `
 	//
-	// 3.c. NetworkLossAction (network packet loss)
+	// 3.c. NetworkLossAction (Network packet loss)
 	//
 	// `
 	//
@@ -172,7 +172,7 @@ type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
 	//
 	// `
 	//
-	// 4. DiskBurnTask (disk read/write fault)
+	// 4. DiskBurnTask (Disk read/write fault)
 	//
 	// `
 	//
@@ -196,7 +196,7 @@ type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
 	//
 	// `
 	//
-	// 5. DiskFillTask (disk fill fault)
+	// 5. DiskFillTask (Disk fill fault)
 	//
 	// `
 	//
@@ -240,15 +240,15 @@ type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList struct {
 	FaultStatus *ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoListFaultStatus `json:"FaultStatus,omitempty" xml:"FaultStatus,omitempty" type:"Struct"`
 	// The fault type. Valid values:
 	//
-	// - CpuFullloadTask: CPU full load fault.
+	// - CpuFullloadTask: CPU full-load fault.
 	//
-	// - MemLoadTask: memory load fault.
+	// - MemLoadTask: Memory load fault.
 	//
-	// - NetworkTask: network fault.
+	// - NetworkTask: Network fault.
 	//
-	// - DiskBurnTask: disk read/write fault.
+	// - DiskBurnTask: Disk read/write fault.
 	//
-	// - DiskFillTask: disk fill fault.
+	// - DiskFillTask: Disk fill fault.
 	//
 	// example:
 	//
@@ -303,11 +303,11 @@ func (s *ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList) Validat
 type ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoListFaultStatus struct {
 	// The fault status. Valid values:
 	//
-	// - FaultNotInjected: The task is created but the fault is not injected.
+	// - FaultNotInjected: The task is created but the fault is not successfully injected.
 	//
 	// - FaultInjectedSuccess: The fault is successfully injected.
 	//
-	// - FaultInjectedFailure: The fault injection failed, which may be caused by parameter errors or system issues.
+	// - FaultInjectedFailure: The fault injection fails, which may be caused by parameter errors or system issues.
 	//
 	// example:
 	//

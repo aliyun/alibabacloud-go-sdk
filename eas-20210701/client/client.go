@@ -644,7 +644,7 @@ func (client *Client) CreateConfig(ClusterId *string, ConfigType *string, Name *
 //
 // Description:
 //
-// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
 //
 // @param request - CreateFaultInjectionRequest
 //
@@ -699,7 +699,7 @@ func (client *Client) CreateFaultInjectionWithOptions(ClusterId *string, Service
 //
 // Description:
 //
-// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
 //
 // @param request - CreateFaultInjectionRequest
 //
@@ -1074,7 +1074,7 @@ func (client *Client) CreateGroup(request *CreateGroupRequest) (_result *CreateG
 //
 // Description:
 //
-// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - CreateResourceRequest
 //
@@ -1123,6 +1123,10 @@ func (client *Client) CreateResourceWithOptions(request *CreateResourceRequest, 
 		body["SelfManagedResourceOptions"] = request.SelfManagedResourceOptions
 	}
 
+	if !dara.IsNil(request.SystemDiskPerformanceLevel) {
+		body["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel
+	}
+
 	if !dara.IsNil(request.SystemDiskSize) {
 		body["SystemDiskSize"] = request.SystemDiskSize
 	}
@@ -1165,7 +1169,7 @@ func (client *Client) CreateResourceWithOptions(request *CreateResourceRequest, 
 //
 // Description:
 //
-// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS before you call this operation.**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - CreateResourceRequest
 //
@@ -1188,7 +1192,7 @@ func (client *Client) CreateResource(request *CreateResourceRequest) (_result *C
 //
 // Description:
 //
-// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - CreateResourceInstancesRequest
 //
@@ -1223,6 +1227,10 @@ func (client *Client) CreateResourceInstancesWithOptions(ClusterId *string, Reso
 
 	if !dara.IsNil(request.Labels) {
 		body["Labels"] = request.Labels
+	}
+
+	if !dara.IsNil(request.SystemDiskPerformanceLevel) {
+		body["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel
 	}
 
 	if !dara.IsNil(request.SystemDiskSize) {
@@ -1267,7 +1275,7 @@ func (client *Client) CreateResourceInstancesWithOptions(ClusterId *string, Reso
 //
 // Description:
 //
-// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - CreateResourceInstancesRequest
 //
@@ -1747,15 +1755,15 @@ func (client *Client) CreateServiceMirror(ClusterId *string, ServiceName *string
 //
 // ## Request description
 //
-// - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
+// - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
 //
-// - **Request rate limit**: A maximum of 100 requests per second.
+// - **Rate limit**: Up to 100 requests per second.
 //
-// - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+// - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
 //
 // - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
 //
-// - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+// - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
 //
 // - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
 //
@@ -1818,15 +1826,15 @@ func (client *Client) CreateServiceRolloutWithOptions(ClusterId *string, Service
 //
 // ## Request description
 //
-// - **Mutually exclusive policies**: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.
+// - **Mutually exclusive policies**: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.
 //
-// - **Request rate limit**: A maximum of 100 requests per second.
+// - **Rate limit**: Up to 100 requests per second.
 //
-// - **Authorization information**: You must have the eas:CreateServiceRollout permission to call this operation.
+// - **Authorization**: You must have the eas:CreateServiceRollout permission to call this operation.
 //
 // - **Resource ARN**: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.
 //
-// - **Pause a rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
+// - **Pause rollout**: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.
 //
 // - **Monitoring and rollback**: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.
 //
@@ -2063,7 +2071,7 @@ func (client *Client) DeleteBenchmarkTask(ClusterId *string, TaskName *string, r
 //
 // ## Request description
 //
-// This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+// This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
 //
 // @param request - DeleteConfigRequest
 //
@@ -2110,7 +2118,7 @@ func (client *Client) DeleteConfigWithOptions(ClusterId *string, ConfigType *str
 //
 // ## Request description
 //
-// This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.
+// This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.
 //
 // @param request - DeleteConfigRequest
 //
@@ -2133,7 +2141,7 @@ func (client *Client) DeleteConfig(ClusterId *string, ConfigType *string, Name *
 //
 // Description:
 //
-// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
 //
 // @param request - DeleteFaultInjectionRequest
 //
@@ -2178,7 +2186,7 @@ func (client *Client) DeleteFaultInjectionWithOptions(ClusterId *string, Service
 //
 // Description:
 //
-// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
 //
 // @param request - DeleteFaultInjectionRequest
 //
@@ -2407,7 +2415,7 @@ func (client *Client) DeleteGatewayIntranetLinkedVpcPeer(ClusterId *string, Gate
 //
 // Description:
 //
-// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param tmpReq - DeleteGatewayLabelRequest
 //
@@ -2464,7 +2472,7 @@ func (client *Client) DeleteGatewayLabelWithOptions(ClusterId *string, GatewayId
 //
 // Description:
 //
-// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - DeleteGatewayLabelRequest
 //
@@ -3375,7 +3383,7 @@ func (client *Client) DeleteServiceRollout(ClusterId *string, ServiceName *strin
 
 // Summary:
 //
-// Deletes a virtual resource group that contains no resources or instances.
+// Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
 //
 // @param request - DeleteVirtualResourceRequest
 //
@@ -3416,7 +3424,7 @@ func (client *Client) DeleteVirtualResourceWithOptions(ClusterId *string, Virtua
 
 // Summary:
 //
-// Deletes a virtual resource group that contains no resources or instances.
+// Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.
 //
 // @param request - DeleteVirtualResourceRequest
 //
@@ -3495,7 +3503,7 @@ func (client *Client) DescribeArtifact(ClusterId *string, ArtifactName *string, 
 
 // Summary:
 //
-// Queries details about the configurations of a stress testing task.
+// Retrieves the detailed configuration of a specified stress testing task.
 //
 // @param request - DescribeBenchmarkTaskRequest
 //
@@ -3536,7 +3544,7 @@ func (client *Client) DescribeBenchmarkTaskWithOptions(ClusterId *string, TaskNa
 
 // Summary:
 //
-// Queries details about the configurations of a stress testing task.
+// Retrieves the detailed configuration of a specified stress testing task.
 //
 // @param request - DescribeBenchmarkTaskRequest
 //
@@ -3555,7 +3563,7 @@ func (client *Client) DescribeBenchmarkTask(ClusterId *string, TaskName *string,
 
 // Summary:
 //
-// Queries the report of a stress testing task.
+// Retrieves the report of a specified stress testing task.
 //
 // @param request - DescribeBenchmarkTaskReportRequest
 //
@@ -3602,7 +3610,7 @@ func (client *Client) DescribeBenchmarkTaskReportWithOptions(ClusterId *string, 
 
 // Summary:
 //
-// Queries the report of a stress testing task.
+// Retrieves the report of a specified stress testing task.
 //
 // @param request - DescribeBenchmarkTaskReportRequest
 //
@@ -3741,7 +3749,7 @@ func (client *Client) DescribeGroup(ClusterId *string, GroupName *string, reques
 
 // Summary:
 //
-// Obtains a list of endpoints of service groups.
+// Retrieves a list of group endpoints.
 //
 // @param request - DescribeGroupEndpointsRequest
 //
@@ -3782,7 +3790,7 @@ func (client *Client) DescribeGroupEndpointsWithOptions(ClusterId *string, Group
 
 // Summary:
 //
-// Obtains a list of endpoints of service groups.
+// Retrieves a list of group endpoints.
 //
 // @param request - DescribeGroupEndpointsRequest
 //
@@ -5083,7 +5091,7 @@ func (client *Client) DetachGatewayDomain(ClusterId *string, GatewayId *string, 
 
 // Summary:
 //
-// Switches a container service to development mode or exits development mode.
+// Enables or disables development mode for a container service.
 //
 // @param request - DevelopServiceRequest
 //
@@ -5130,7 +5138,7 @@ func (client *Client) DevelopServiceWithOptions(ClusterId *string, ServiceName *
 
 // Summary:
 //
-// Switches a container service to development mode or exits development mode.
+// Enables or disables development mode for a container service.
 //
 // @param request - DevelopServiceRequest
 //
@@ -5991,7 +5999,7 @@ func (client *Client) ListResourceInstanceWorker(ClusterId *string, ResourceId *
 
 // Summary:
 //
-// Queries the machine instances in a specified dedicated resource group.
+// Retrieves a list of machine instances in a specified dedicated resource group.
 //
 // @param tmpReq - ListResourceInstancesRequest
 //
@@ -6058,6 +6066,10 @@ func (client *Client) ListResourceInstancesWithOptions(ClusterId *string, Resour
 		query["Sort"] = request.Sort
 	}
 
+	if !dara.IsNil(request.SystemDiskPerformanceLevel) {
+		query["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel
+	}
+
 	if !dara.IsNil(request.Zone) {
 		query["Zone"] = request.Zone
 	}
@@ -6088,7 +6100,7 @@ func (client *Client) ListResourceInstancesWithOptions(ClusterId *string, Resour
 
 // Summary:
 //
-// Queries the machine instances in a specified dedicated resource group.
+// Retrieves a list of machine instances in a specified dedicated resource group.
 //
 // @param request - ListResourceInstancesRequest
 //
@@ -6344,7 +6356,7 @@ func (client *Client) ListServiceContainers(ClusterId *string, ServiceName *stri
 //
 // Description:
 //
-// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - ListServiceInstanceFaultInjectionInfoRequest
 //
@@ -6389,7 +6401,7 @@ func (client *Client) ListServiceInstanceFaultInjectionInfoWithOptions(ClusterId
 //
 // Description:
 //
-// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS).**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - ListServiceInstanceFaultInjectionInfoRequest
 //
@@ -7406,7 +7418,7 @@ func (client *Client) StartService(ClusterId *string, ServiceName *string, reque
 
 // Summary:
 //
-// Stops a specified stress testing task.
+// Stops the specified stress testing task.
 //
 // @param request - StopBenchmarkTaskRequest
 //
@@ -7447,7 +7459,7 @@ func (client *Client) StopBenchmarkTaskWithOptions(ClusterId *string, TaskName *
 
 // Summary:
 //
-// Stops a specified stress testing task.
+// Stops the specified stress testing task.
 //
 // @param request - StopBenchmarkTaskRequest
 //
@@ -8181,7 +8193,7 @@ func (client *Client) UpdateResourceDLink(ClusterId *string, ResourceId *string,
 
 // Summary:
 //
-// Updates the scheduling status of a machine instance in a dedicated resource group.
+// Updates the scheduling status of machine instances in a dedicated resource group.
 //
 // @param request - UpdateResourceInstanceRequest
 //
@@ -8200,6 +8212,10 @@ func (client *Client) UpdateResourceInstanceWithOptions(ClusterId *string, Resou
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Action) {
 		body["Action"] = request.Action
+	}
+
+	if !dara.IsNil(request.NewDiskPerformanceLevel) {
+		body["NewDiskPerformanceLevel"] = request.NewDiskPerformanceLevel
 	}
 
 	if !dara.IsNil(request.NewDiskSize) {
@@ -8236,7 +8252,7 @@ func (client *Client) UpdateResourceInstanceWithOptions(ClusterId *string, Resou
 
 // Summary:
 //
-// Updates the scheduling status of a machine instance in a dedicated resource group.
+// Updates the scheduling status of machine instances in a dedicated resource group.
 //
 // @param request - UpdateResourceInstanceRequest
 //
@@ -8564,11 +8580,11 @@ func (client *Client) UpdateServiceCronScaler(ClusterId *string, ServiceName *st
 
 // Summary:
 //
-// Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+// Updates the attributes of a service instance. Currently, only isolating service instances is supported.
 //
 // Description:
 //
-// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - UpdateServiceInstanceRequest
 //
@@ -8629,11 +8645,11 @@ func (client *Client) UpdateServiceInstanceWithOptions(ClusterId *string, Servic
 
 // Summary:
 //
-// Updates the attributes of a service instance. Currently, only service instance isolation is supported.
+// Updates the attributes of a service instance. Currently, only isolating service instances is supported.
 //
 // Description:
 //
-// *Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of Elastic Algorithm Service (EAS) before you call this operation.**
+// *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/144261.html) of EAS.**
 //
 // @param request - UpdateServiceInstanceRequest
 //
@@ -8796,7 +8812,7 @@ func (client *Client) UpdateServiceMirror(ClusterId *string, ServiceName *string
 
 // Summary:
 //
-// Updates a service rollout plan.
+// Updates the service rollout plan.
 //
 // Description:
 //
@@ -8808,9 +8824,9 @@ func (client *Client) UpdateServiceMirror(ClusterId *string, ServiceName *string
 //
 // - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
 //
-// - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
+// - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
 //
-// - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+// - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
 //
 // @param request - UpdateServiceRolloutRequest
 //
@@ -8865,7 +8881,7 @@ func (client *Client) UpdateServiceRolloutWithOptions(ClusterId *string, Service
 
 // Summary:
 //
-// Updates a service rollout plan.
+// Updates the service rollout plan.
 //
 // Description:
 //
@@ -8877,9 +8893,9 @@ func (client *Client) UpdateServiceRolloutWithOptions(ClusterId *string, Service
 //
 // - **Immediate effect**: Updates take effect immediately and affect the ongoing service rollout process.
 //
-// - **Rollback operation**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.
+// - **Rollback operations**: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.
 //
-// - **Pause does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
+// - **Pausing does not affect parameters**: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.
 //
 // @param request - UpdateServiceRolloutRequest
 //
@@ -9034,7 +9050,7 @@ func (client *Client) UpdateServiceVersion(ClusterId *string, ServiceName *strin
 //
 // Description:
 //
-// Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+// Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
 //
 // @param request - UpdateServiceVersionRemarkRequest
 //
@@ -9085,7 +9101,7 @@ func (client *Client) UpdateServiceVersionRemarkWithOptions(ClusterId *string, S
 //
 // Description:
 //
-// Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
+// Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.
 //
 // @param request - UpdateServiceVersionRemarkRequest
 //

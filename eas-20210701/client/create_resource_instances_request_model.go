@@ -19,6 +19,8 @@ type iCreateResourceInstancesRequest interface {
 	GetEcsInstanceType() *string
 	SetLabels(v map[string]*string) *CreateResourceInstancesRequest
 	GetLabels() map[string]*string
+	SetSystemDiskPerformanceLevel(v string) *CreateResourceInstancesRequest
+	GetSystemDiskPerformanceLevel() *string
 	SetSystemDiskSize(v int32) *CreateResourceInstancesRequest
 	GetSystemDiskSize() *int32
 	SetUserData(v string) *CreateResourceInstancesRequest
@@ -50,7 +52,7 @@ type CreateResourceInstancesRequest struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The number of instances to create. Valid values: 1 to 100.
+	// The number of new instances to create. Valid values: 1 to 100.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +74,13 @@ type CreateResourceInstancesRequest struct {
 	//
 	// {"key":"value"}
 	Labels map[string]*string `json:"Labels,omitempty" xml:"Labels,omitempty"`
-	// The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
+	// The performance level (PL) of the system disk.
+	//
+	// example:
+	//
+	// PL1
+	SystemDiskPerformanceLevel *string `json:"SystemDiskPerformanceLevel,omitempty" xml:"SystemDiskPerformanceLevel,omitempty"`
+	// The size of the system disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
 	//
 	// example:
 	//
@@ -122,6 +130,10 @@ func (s *CreateResourceInstancesRequest) GetLabels() map[string]*string {
 	return s.Labels
 }
 
+func (s *CreateResourceInstancesRequest) GetSystemDiskPerformanceLevel() *string {
+	return s.SystemDiskPerformanceLevel
+}
+
 func (s *CreateResourceInstancesRequest) GetSystemDiskSize() *int32 {
 	return s.SystemDiskSize
 }
@@ -156,6 +168,11 @@ func (s *CreateResourceInstancesRequest) SetEcsInstanceType(v string) *CreateRes
 
 func (s *CreateResourceInstancesRequest) SetLabels(v map[string]*string) *CreateResourceInstancesRequest {
 	s.Labels = v
+	return s
+}
+
+func (s *CreateResourceInstancesRequest) SetSystemDiskPerformanceLevel(v string) *CreateResourceInstancesRequest {
+	s.SystemDiskPerformanceLevel = &v
 	return s
 }
 

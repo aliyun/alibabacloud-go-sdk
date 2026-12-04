@@ -16,13 +16,13 @@ type iDeleteVirtualResourceResponseBody interface {
 }
 
 type DeleteVirtualResourceResponseBody struct {
-	// The information about the operation result.
+	// The operation result message.
 	//
 	// example:
 	//
 	// Successfully deleted virtual resource eas-vr-npovr28onap1xxxxxx
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

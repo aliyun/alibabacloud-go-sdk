@@ -18,13 +18,13 @@ type iCreateVirtualResourceRequest interface {
 }
 
 type CreateVirtualResourceRequest struct {
-	// Specifies whether to disable the retention period of preemptible instances.
+	// Specifies whether to disable the protection period for spot instances.
 	//
 	// example:
 	//
 	// true
 	DisableSpotProtectionPeriod *bool `json:"DisableSpotProtectionPeriod,omitempty" xml:"DisableSpotProtectionPeriod,omitempty"`
-	// The resources in the virtual resource group.
+	// The list of resources included in the virtual resource group.
 	Resources []*CreateVirtualResourceRequestResources `json:"Resources,omitempty" xml:"Resources,omitempty" type:"Repeated"`
 	// The name of the virtual resource group. Default value: the ID of the virtual resource group.
 	//
@@ -85,13 +85,13 @@ func (s *CreateVirtualResourceRequest) Validate() error {
 type CreateVirtualResourceRequestResources struct {
 	// The instance type of the public resource group.
 	//
-	// >  You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.
+	// <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
 	//
 	// example:
 	//
 	// ecs.s6-c1m2.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The priority of resource scheduling. A greater number indicates a higher priority.
+	// The resource scheduling priority. A larger value indicates a higher scheduling priority.
 	//
 	// example:
 	//
@@ -99,29 +99,29 @@ type CreateVirtualResourceRequestResources struct {
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// The ID of the Lingjun resource quota.
 	//
-	// >  You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.
+	// <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
 	//
 	// example:
 	//
 	// quota185lqxxxxxx
 	QuotaId *string `json:"QuotaId,omitempty" xml:"QuotaId,omitempty"`
-	// The region in which the resource resides.
+	// The region where the resource resides.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The ID of the dedicated resource group. For information about how to obtain the ID of a dedicated resource group, see [ListResources](https://help.aliyun.com/document_detail/412133.html).
+	// The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see [ListResources](https://help.aliyun.com/document_detail/412133.html).
 	//
-	// >  You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.
+	// <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
 	//
 	// example:
 	//
 	// eas-r-g55ieatgg3buxxxxxx
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The maximum price of preemptible instances in a public resource group.
+	// The maximum price for spot instances in the public resource group.
 	//
-	// >  If you leave this parameter empty, preemptible instances are not used.
+	// <notice>If this parameter is not specified, spot instances are not used.</notice>
 	//
 	// example:
 	//

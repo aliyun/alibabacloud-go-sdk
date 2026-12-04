@@ -14,11 +14,7 @@ type iDevelopServiceRequest interface {
 }
 
 type DevelopServiceRequest struct {
-	// Specifies whether to exit development mode. Valid values:
-	//
-	// 	- true: exits development mode.
-	//
-	// 	- false (default): enters development mode.
+	// Specifies whether to exit development mode.
 	//
 	// example:
 	//

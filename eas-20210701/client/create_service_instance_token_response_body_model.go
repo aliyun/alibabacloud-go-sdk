@@ -28,11 +28,11 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	// 40325405-579C-4D82****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// This parameter is not used.
+	// The URL for real-time service logs.
 	//
 	// example:
 	//
-	// ***
+	// wss://websocket.cn-hangzhou.pai-eas.aliyuncs.com/ws/cn-hangzhou/xxxxx
 	StreamlogUrl *string `json:"StreamlogUrl,omitempty" xml:"StreamlogUrl,omitempty"`
 	// The authentication token.
 	//
@@ -44,15 +44,15 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	// example:
 	//
-	// wss://test.com
+	// wss://websocket.cn-hangzhou.pai-eas.aliyuncs.com/ws/cn-hangzhou/xxxxx
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The URL used to log on to the container through Workbench. After you log on to the service instance, the returned messages use the WebSocket text message format. The message content is Base64-encoded. Refer to the following script for processing.
+	// The URL used to log on to the container through Workbench. After you log on to the service instance, the returned messages use the WebSocket text message format, and the message content is Base64-encoded. Refer to the following script for processing.
 	//
 	// ```python
 	//
 	// #!/usr/bin/env python3
 	//
-	// """macOS/Linux: python webshell_minimal.py \\"wss://...\\"; Ctrl+] disconnects."""
+	// """macOS/Linux: python webshell_minimal.py \"wss://...\"; Ctrl+] disconnects."""
 	//
 	// import argparse
 	//
@@ -85,19 +85,19 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//     parser = argparse.ArgumentParser(description=__doc__)
 	//
-	//     parser.add_argument(\\"url\\", help=\\"Url from CreateServiceInstanceToken(ActionType=WebShell)\\")
+	//     parser.add_argument(\"url\", help=\"Url from CreateServiceInstanceToken(ActionType=WebShell)\")
 	//
 	//     args = parser.parse_args()
 	//
 	//     if not sys.stdin.isatty():
 	//
-	//         parser.error(\\"Run from an interactive macOS/Linux terminal\\")
+	//         parser.error(\"Run from an interactive macOS/Linux terminal\")
 	//
-	//     token = os.environ.get(\\"WEBSHELL_TOKEN\\") or getpass.getpass(\\"Token: \\")
+	//     token = os.environ.get(\"WEBSHELL_TOKEN\") or getpass.getpass(\"Token: \")
 	//
-	//     ws = websocket.create_connection(args.url, header={\\"Authorization\\": \\"Bearer \\" + token.strip()},
+	//     ws = websocket.create_connection(args.url, header={\"Authorization\": \"Bearer \" + token.strip()},
 	//
-	//                                      subprotocols=[\\"webtty\\"], timeout=10)
+	//                                      subprotocols=[\"webtty\"], timeout=10)
 	//
 	//     ws.settimeout(None)
 	//
@@ -115,13 +115,13 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//                     break
 	//
-	//                 if isinstance(message, str) and message[0] == \\"1\\":
+	//                 if isinstance(message, str) and message[0] == \"1\":
 	//
 	//                     sys.stdout.buffer.write(base64.b64decode(message[1:], validate=True))
 	//
 	//                     sys.stdout.buffer.flush()  # Preserve terminal escape sequences and UTF-8 bytes.
 	//
-	//                 # \\"2\\" is webtty Pong; other types need no handling in this terminal client.
+	//                 # \"2\" is webtty Pong; other types need no handling in this terminal client.
 	//
 	//         except (websocket.WebSocketException, OSError, ValueError):
 	//
@@ -135,9 +135,9 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//     previous = termios.tcgetattr(fd)
 	//
-	//     decoder = codecs.getincrementaldecoder(\\"utf-8\\")()
+	//     decoder = codecs.getincrementaldecoder(\"utf-8\")()
 	//
-	//     print(\\"Connected. Ctrl+] disconnects; Ctrl+C is sent to the remote shell.\\", flush=True)
+	//     print(\"Connected. Ctrl+] disconnects; Ctrl+C is sent to the remote shell.\", flush=True)
 	//
 	//     reader = threading.Thread(target=receive, daemon=True)
 	//
@@ -155,7 +155,7 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//             if current != size:
 	//
-	//                 ws.send(\\"3\\" + json.dumps({\\"columns\\": current.columns, \\"rows\\": current.lines}))
+	//                 ws.send(\"3\" + json.dumps({\"columns\": current.columns, \"rows\": current.lines}))
 	//
 	//                 size = current
 	//
@@ -163,7 +163,7 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//                 data = os.read(fd, 4096)
 	//
-	//                 if not data or b\\"\\x1d\\" in data:  # Ctrl+]
+	//                 if not data or b\"\x1d\" in data:  # Ctrl+]
 	//
 	//                     break
 	//
@@ -171,7 +171,7 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//                 if text:
 	//
-	//                     ws.send(\\"1\\" + text)  # Raw input, NOT base64 and NOT a JSON wrapper.
+	//                     ws.send(\"1\" + text)  # Raw input, NOT base64 and NOT a JSON wrapper.
 	//
 	//     finally:
 	//
@@ -193,12 +193,12 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//             reader.join(timeout=1)
 	//
-	//         print(\\"
+	//         print(\"
 	//
-	// Disconnected.\\", flush=True)
+	// Disconnected.\", flush=True)
 	//
 	//
-	// if __name__ == \\"__main__\\":
+	// if __name__ == \"__main__\":
 	//
 	//     try:
 	//
@@ -206,11 +206,11 @@ type CreateServiceInstanceTokenResponseBody struct {
 	//
 	//     except websocket.WebSocketBadStatusException as exc:
 	//
-	//         sys.exit(f\\"WebSocket handshake failed: HTTP {exc.status_code}\\")
+	//         sys.exit(f\"WebSocket handshake failed: HTTP {exc.status_code}\")
 	//
 	//     except (websocket.WebSocketException, OSError, UnicodeError, KeyboardInterrupt) as exc:
 	//
-	//         sys.exit(f\\"WebShell stopped: {type(exc).__name__}\\")
+	//         sys.exit(f\"WebShell stopped: {type(exc).__name__}\")
 	//
 	// ```
 	WorkbenchUrl *string `json:"WorkbenchUrl,omitempty" xml:"WorkbenchUrl,omitempty"`

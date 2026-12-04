@@ -16,7 +16,7 @@ type iDevelopServiceResponseBody interface {
 }
 
 type DevelopServiceResponseBody struct {
-	// The returned message.
+	// The response message.
 	//
 	// example:
 	//

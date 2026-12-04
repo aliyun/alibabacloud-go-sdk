@@ -16,13 +16,13 @@ type iUpdateServiceRolloutResponseBody interface {
 }
 
 type UpdateServiceRolloutResponseBody struct {
-	// The response message. Describes the request processing result. Valid values:
+	// The returned message. Describes the request processing result. Valid values:
 	//
-	// - "Rollout updated successfully": The policy is updated successfully.
+	// - "Rollout updated successfully": The policy is updated.
 	//
-	// - "Rollout paused successfully": The rollout is paused successfully.
+	// - "Rollout paused successfully": The rollout is paused.
 	//
-	// - "Rollout resumed successfully": The rollout is resumed successfully.
+	// - "Rollout resumed successfully": The rollout is resumed.
 	//
 	// example:
 	//

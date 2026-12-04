@@ -18,7 +18,7 @@ type iDescribeBenchmarkTaskReportResponseBody interface {
 }
 
 type DescribeBenchmarkTaskReportResponseBody struct {
-	// If the value of ReportType is set to RAW, the details about the stress testing report are returned.
+	// The detailed data of the stress testing report. This parameter is returned when ReportType is set to RAW.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type DescribeBenchmarkTaskReportResponseBody struct {
 	//
 	//   }
 	Data interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
-	// If the value of ReportType is set to Report, the URL of the stress testing report is returned.
+	// The download URL of the stress testing report. This parameter is returned when ReportType is set to Report.
 	//
 	// example:
 	//

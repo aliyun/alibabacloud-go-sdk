@@ -38,19 +38,19 @@ type iDescribeBenchmarkTaskResponseBody interface {
 }
 
 type DescribeBenchmarkTaskResponseBody struct {
-	// The number of instances that you can test.
+	// The number of available stress testing instances.
 	//
 	// example:
 	//
 	// 4
 	AvailableAgent *int64 `json:"AvailableAgent,omitempty" xml:"AvailableAgent,omitempty"`
-	// The ID of the operation caller.
+	// The ID of the current caller.
 	//
 	// example:
 	//
 	// 1640133467****
 	CallerUid *string `json:"CallerUid,omitempty" xml:"CallerUid,omitempty"`
-	// The number of instances that you want to test.
+	// The expected number of stress testing instances.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ type DescribeBenchmarkTaskResponseBody struct {
 	//
 	// 192342311234.pai-eas.cn-chengdu.aliyuncs.com
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The returned message.
+	// The summary of the execution status of the stress testing task.
 	//
 	// example:
 	//
 	// Benchmar task is Running
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the Alibaba Cloud account that is used to call the operation.
+	// The Alibaba Cloud account of the current caller.
 	//
 	// example:
 	//
 	// 1029728669****
 	ParentUid *string `json:"ParentUid,omitempty" xml:"ParentUid,omitempty"`
-	// The event or reason that causes the current state of the stress testing task.
+	// The event or reason for the current status of the stress testing task.
 	//
 	// example:
 	//
@@ -86,87 +86,13 @@ type DescribeBenchmarkTaskResponseBody struct {
 	//
 	// 40325405-579C-4D82****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The name of the service that you want to test.
+	// The service name for stress testing.
 	//
 	// example:
 	//
 	// foo
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The state of the stress testing task.
-	//
-	// Valid values:
-	//
-	// 	- Creating
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- Starting
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- DeleteFailed
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- Running
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- Stopping
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- Error
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- Updating
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- Deleting
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	// 	- CreateFailed
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
-	//
-	//     <!-- -->
+	// The execution status of the stress testing task.
 	//
 	// example:
 	//
@@ -184,7 +110,7 @@ type DescribeBenchmarkTaskResponseBody struct {
 	//
 	// benchmark-larec-test-ae70
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The token for authentication when a stress testing task is created.
+	// The authentication credential for creating the stress testing task.
 	//
 	// example:
 	//

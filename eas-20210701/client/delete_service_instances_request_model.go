@@ -20,7 +20,7 @@ type iDeleteServiceInstancesRequest interface {
 }
 
 type DeleteServiceInstancesRequest struct {
-	// The name of the container in which to restart the process. This parameter is valid only when \\`SoftRestart\\` is set to \\`true\\`.
+	// The name of the container in which to restart the process. This parameter is valid only when \`SoftRestart\` is set to \`true\`.
 	//
 	// example:
 	//

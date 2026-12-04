@@ -16,7 +16,7 @@ type iCloneServiceShrinkRequest interface {
 }
 
 type CloneServiceShrinkRequest struct {
-	// The labels for the copied service.
+	// The labels of the copied service.
 	//
 	// example:
 	//

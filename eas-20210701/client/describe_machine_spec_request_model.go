@@ -18,7 +18,7 @@ type iDescribeMachineSpecRequest interface {
 }
 
 type DescribeMachineSpecRequest struct {
-	// The billing method. The default value is \\`PostPaid\\`.
+	// The billing method. The default value is \`PostPaid\`.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeMachineSpecRequest struct {
 	//
 	// No input required
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
-	// The resource type. The default value is \\`Public\\`.
+	// The resource type. The default value is \`Public\`.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iUpdateServiceCronScalerRequest interface {
 }
 
 type UpdateServiceCronScalerRequest struct {
-	// The cron expressions for the dates to be excluded.
+	// The Cron expressions for the times to be excluded.
 	ExcludeDates []*string `json:"ExcludeDates,omitempty" xml:"ExcludeDates,omitempty" type:"Repeated"`
 	// The scheduled scaling jobs.
 	//
@@ -70,7 +70,7 @@ type UpdateServiceCronScalerRequestScaleJobs struct {
 	//
 	// scale-job-1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The cron expression for the scaling job. For more information about how to configure a cron expression, see **Supplementary description of request parameters**.
+	// The Cron expression for the scaling job. For more information about how to configure a Cron expression, see **Supplementary request parameter descriptions**.
 	//
 	// This parameter is required.
 	//
@@ -78,7 +78,7 @@ type UpdateServiceCronScalerRequestScaleJobs struct {
 	//
 	// 0 18 	- 	- 	- *
 	Schedule *string `json:"Schedule,omitempty" xml:"Schedule,omitempty"`
-	// The target number of instances for the scaling job.
+	// The number of target instances to execute the scaling job.
 	//
 	// This parameter is required.
 	//

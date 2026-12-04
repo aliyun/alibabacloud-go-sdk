@@ -26,13 +26,13 @@ type DescribeGroupEndpointsResponseBody struct {
 	//
 	// Nzc5N2FhNTM4OTQ0YzBmYTIy****ZTUxN2NkYjg4MTJmMWQxZmY1****
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
-	// The endpoints of the service group.
+	// The list of group endpoints.
 	Endpoints []*DescribeGroupEndpointsResponseBodyEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Repeated"`
-	// The response message.
+	// The response description.
 	//
 	// example:
 	//
-	// Execution succeeded.
+	// Execution succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -100,47 +100,47 @@ func (s *DescribeGroupEndpointsResponseBody) Validate() error {
 }
 
 type DescribeGroupEndpointsResponseBodyEndpoints struct {
-	// The backend access ID, which varies based on the value of the EndpointType parameter.
+	// The backend access ID, which depends on the EndpointType:
 	//
-	// - If you set EndpointType to DefaultGateway, the value of this parameter is default.
+	// - DefaultGateway: default
 	//
-	// - If you set EndpointType to PrivateGateway, the value of this parameter is the ID of the dedicated gateway.
+	// - PrivateGateway: the dedicated gateway ID
 	//
-	// - If you set EndpointType to Nlb, the value of this parameter is the ID of the NLB instance.
+	// - Nlb: the NLB instance ID
 	//
-	// - If you set EndpointType to Nacos, the value of this parameter is the ID of the Nacos instance.
+	// - Nacos: the Nacos instance ID
 	//
 	// example:
 	//
 	// gw-26340kjxjx8l3r****
 	BackendId *string `json:"BackendId,omitempty" xml:"BackendId,omitempty"`
-	// The service endpoint type. Valid values:
+	// The access method for the service endpoint. Valid values:
 	//
-	// - DefaultGateway: the shared gateway.
+	// - DefaultGateway: shared gateway
 	//
-	// - PrivateGateway: the dedicated gateway.
+	// - PrivateGateway: dedicated gateway
 	//
-	// - Nlb: Associate the service with the Network Load Balancer (NLB) instance.
+	// - Nlb: attached NLB
 	//
-	// - Nacos: Associate the service with the Nacos instance.
+	// - Nacos: attached Nacos
 	//
 	// example:
 	//
 	// PrivateGateway
 	EndpointType *string `json:"EndpointType,omitempty" xml:"EndpointType,omitempty"`
-	// The full endpoint.
+	// The complete access address.
 	InternetEndpoints []*string `json:"InternetEndpoints,omitempty" xml:"InternetEndpoints,omitempty" type:"Repeated"`
-	// The full endpoint.
+	// The complete access address.
 	IntranetEndpoints []*string `json:"IntranetEndpoints,omitempty" xml:"IntranetEndpoints,omitempty" type:"Repeated"`
-	// The path type. Valid values:
+	// The address type. Valid values:
 	//
-	// - Group: the path of the service group.
+	// - Group: service group address
 	//
 	// example:
 	//
 	// Group
 	PathType *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
-	// The port number. This parameter takes effect only when you associate the service with an NLB or Nacos instance.
+	// The port. This parameter has a value only when NLB or Nacos is attached.
 	//
 	// example:
 	//

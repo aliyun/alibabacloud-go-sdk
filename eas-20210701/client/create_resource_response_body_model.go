@@ -24,7 +24,7 @@ type iCreateResourceResponseBody interface {
 }
 
 type CreateResourceResponseBody struct {
-	// The ID of the cluster to which the resource group belongs.
+	// The ID of the cluster where the resource group resides.
 	//
 	// example:
 	//

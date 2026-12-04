@@ -28,7 +28,7 @@ type UpdateServiceInstanceRequest struct {
 	IsReplica *bool `json:"IsReplica,omitempty" xml:"IsReplica,omitempty"`
 	// Specifies whether to isolate the service instance. After an instance is isolated, it is no longer managed by the controller, and a new instance is created. The isolated instance is used to preserve the state or for debugging. Note: An isolated instance cannot be unisolated. Valid values:
 	//
-	// - true: The instance is isolated.
+	// - true: Isolates the instance.
 	//
 	// example:
 	//
@@ -38,13 +38,13 @@ type UpdateServiceInstanceRequest struct {
 	//
 	// example:
 	//
-	// 0
+	// false
 	Hibernate *bool `json:"Hibernate,omitempty" xml:"Hibernate,omitempty"`
-	// Specifies whether the instance receives traffic. Valid values:
+	// Specifies whether to receive traffic. Valid values:
 	//
-	// - true: The instance receives traffic.
+	// - true: Receives traffic.
 	//
-	// - false: The instance does not receive traffic.
+	// - false: Does not receive traffic.
 	//
 	// example:
 	//

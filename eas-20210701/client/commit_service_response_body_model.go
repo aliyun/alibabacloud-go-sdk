@@ -16,7 +16,7 @@ type iCommitServiceResponseBody interface {
 }
 
 type CommitServiceResponseBody struct {
-	// The returned result message.
+	// The returned message.
 	//
 	// example:
 	//

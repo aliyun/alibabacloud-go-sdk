@@ -26,7 +26,7 @@ type UpdateVirtualResourceRequest struct {
 	DisableSpotProtectionPeriod *bool `json:"DisableSpotProtectionPeriod,omitempty" xml:"DisableSpotProtectionPeriod,omitempty"`
 	// The list of resources contained in the virtual resource group.
 	//
-	// 	Notice: If specified, the previous data is overwritten.
+	// 	Notice: If specified, the previous data will be overwritten.</notice>
 	Resources []*UpdateVirtualResourceRequestResources `json:"Resources,omitempty" xml:"Resources,omitempty" type:"Repeated"`
 	// The new name of the virtual resource group.
 	//
@@ -87,13 +87,13 @@ func (s *UpdateVirtualResourceRequest) Validate() error {
 type UpdateVirtualResourceRequestResources struct {
 	// The instance type of the public resource group.
 	//
-	// 	Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+	// 	Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
 	//
 	// example:
 	//
 	// ecs.s6-c1m2.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The scheduling priority of the resource. A larger value indicates a higher scheduling priority.
+	// The resource scheduling priority. A larger value indicates a higher scheduling priority.
 	//
 	// example:
 	//
@@ -101,7 +101,7 @@ type UpdateVirtualResourceRequestResources struct {
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// The Lingjun resource quota ID.
 	//
-	// 	Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+	// 	Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
 	//
 	// example:
 	//
@@ -115,7 +115,7 @@ type UpdateVirtualResourceRequestResources struct {
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
 	// The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see [ListResources](https://help.aliyun.com/document_detail/412133.html).
 	//
-	// 	Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.
+	// 	Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice>
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type UpdateVirtualResourceRequestResources struct {
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	// The maximum price for spot instances in the public resource group.
 	//
-	// <notice>If not specified, spot instances are not used.
+	// <notice>If this parameter is not specified, spot instances are not used.</notice>
 	//
 	// example:
 	//

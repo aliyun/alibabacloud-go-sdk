@@ -11,6 +11,8 @@ type iUpdateResourceInstanceRequest interface {
 	GoString() string
 	SetAction(v string) *UpdateResourceInstanceRequest
 	GetAction() *string
+	SetNewDiskPerformanceLevel(v string) *UpdateResourceInstanceRequest
+	GetNewDiskPerformanceLevel() *string
 	SetNewDiskSize(v string) *UpdateResourceInstanceRequest
 	GetNewDiskSize() *string
 	SetReason(v string) *UpdateResourceInstanceRequest
@@ -18,7 +20,7 @@ type iUpdateResourceInstanceRequest interface {
 }
 
 type UpdateResourceInstanceRequest struct {
-	// Updates the schedulable behavior of the machine instance in the dedicated resource group. Valid values:
+	// Updates the scheduling behavior of machine instances in a dedicated resource group. Valid values:
 	//
 	// - Uncordon: Allows services to be scheduled to this instance.
 	//
@@ -26,19 +28,29 @@ type UpdateResourceInstanceRequest struct {
 	//
 	// - Drain: Evicts service instances that are already scheduled to this instance.
 	//
+	// - ResizeDisk: Expands the system cloud disk.
+	//
+	// - UpgradeDiskPerformanceLevel: Upgrades the performance level (PL) of the system cloud disk.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// Cordon
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The size of the system cloud disk after scaling, in GiB.
+	// The performance level (PL) of the system cloud disk after the upgrade. This parameter takes effect only when Action is set to UpgradeDiskPerformanceLevel.
+	//
+	// example:
+	//
+	// PL2
+	NewDiskPerformanceLevel *string `json:"NewDiskPerformanceLevel,omitempty" xml:"NewDiskPerformanceLevel,omitempty"`
+	// The size of the system cloud disk after expansion. Unit: GiB. This parameter takes effect only when Action is set to ResizeDisk.
 	//
 	// example:
 	//
 	// 500
 	NewDiskSize *string `json:"NewDiskSize,omitempty" xml:"NewDiskSize,omitempty"`
-	// Takes effect when Action is set to Cordon or Drain. Records the reason for the operation.
+	// The reason for the operation. This parameter takes effect only when Action is set to Cordon or Drain.
 	//
 	// example:
 	//
@@ -58,6 +70,10 @@ func (s *UpdateResourceInstanceRequest) GetAction() *string {
 	return s.Action
 }
 
+func (s *UpdateResourceInstanceRequest) GetNewDiskPerformanceLevel() *string {
+	return s.NewDiskPerformanceLevel
+}
+
 func (s *UpdateResourceInstanceRequest) GetNewDiskSize() *string {
 	return s.NewDiskSize
 }
@@ -68,6 +84,11 @@ func (s *UpdateResourceInstanceRequest) GetReason() *string {
 
 func (s *UpdateResourceInstanceRequest) SetAction(v string) *UpdateResourceInstanceRequest {
 	s.Action = &v
+	return s
+}
+
+func (s *UpdateResourceInstanceRequest) SetNewDiskPerformanceLevel(v string) *UpdateResourceInstanceRequest {
+	s.NewDiskPerformanceLevel = &v
 	return s
 }
 

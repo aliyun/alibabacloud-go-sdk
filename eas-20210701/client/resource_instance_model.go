@@ -37,6 +37,8 @@ type iResourceInstance interface {
 	GetInstancePhase() *string
 	SetInstanceStatus(v string) *ResourceInstance
 	GetInstanceStatus() *string
+	SetInstanceSystemDiskPerformanceLevel(v string) *ResourceInstance
+	GetInstanceSystemDiskPerformanceLevel() *string
 	SetInstanceSystemDiskSize(v int32) *ResourceInstance
 	GetInstanceSystemDiskSize() *int32
 	SetInstanceTenantIp(v string) *ResourceInstance
@@ -78,19 +80,19 @@ type ResourceInstance struct {
 	//
 	// false
 	AutoRenewal *bool `json:"AutoRenewal,omitempty" xml:"AutoRenewal,omitempty"`
-	// The billing method for the instance.
+	// The billing method of the instance.
 	//
 	// example:
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The time when the instance was created.
+	// The creation time of the instance.
 	//
 	// example:
 	//
 	// 2020-07-05T22:51:32Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the instance expires.
+	// The expiration time of the instance.
 	//
 	// example:
 	//
@@ -108,7 +110,7 @@ type ResourceInstance struct {
 	//
 	// 0
 	InstanceGpuCount *int32 `json:"InstanceGpuCount,omitempty" xml:"InstanceGpuCount,omitempty"`
-	// The VRAM size of the instance.
+	// The GPU memory size of the instance.
 	//
 	// example:
 	//
@@ -120,7 +122,7 @@ type ResourceInstance struct {
 	//
 	// eas-i-1800z74n30kao****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The IP address of the instance.
+	// The instance IP address.
 	//
 	// example:
 	//
@@ -138,29 +140,35 @@ type ResourceInstance struct {
 	//
 	// eas01122713204*****
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The lifecycle phase of the instance.
+	// The instance phase status.
 	//
 	// example:
 	//
 	// succeeded
 	InstancePhase *string `json:"InstancePhase,omitempty" xml:"InstancePhase,omitempty"`
-	// The status of the instance.
+	// The instance status.
 	//
 	// example:
 	//
 	// Ready
 	InstanceStatus *string `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
-	// The system disk size of the instance.
+	// The performance level (PL) of the system cloud disk for the instance.
+	//
+	// example:
+	//
+	// PL1
+	InstanceSystemDiskPerformanceLevel *string `json:"InstanceSystemDiskPerformanceLevel,omitempty" xml:"InstanceSystemDiskPerformanceLevel,omitempty"`
+	// The system cloud disk size of the instance.
 	//
 	// example:
 	//
 	// 200
 	InstanceSystemDiskSize *int32 `json:"InstanceSystemDiskSize,omitempty" xml:"InstanceSystemDiskSize,omitempty"`
-	// The IP address of the instance in a dedicated network.
+	// The tenant network IP address of the instance.
 	//
 	// example:
 	//
-	// 192.168.xx.xx
+	// 192.168.XX.XX
 	InstanceTenantIp *string `json:"InstanceTenantIp,omitempty" xml:"InstanceTenantIp,omitempty"`
 	// The instance type.
 	//
@@ -168,45 +176,45 @@ type ResourceInstance struct {
 	//
 	// ecs.s6-c1m2.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The number of CPUs in use.
+	// The number of CPUs used by the instance.
 	//
 	// example:
 	//
 	// 2.4
 	InstanceUsedCpu *float32 `json:"InstanceUsedCpu,omitempty" xml:"InstanceUsedCpu,omitempty"`
-	// The number of GPUs in use.
+	// The number of GPUs used by the instance.
 	//
 	// example:
 	//
 	// 0
 	InstanceUsedGpu *float32 `json:"InstanceUsedGpu,omitempty" xml:"InstanceUsedGpu,omitempty"`
-	// The amount of VRAM in use.
+	// The size of GPU memory used by the instance.
 	//
 	// example:
 	//
 	// 470M
 	InstanceUsedGpuMemory *string `json:"InstanceUsedGpuMemory,omitempty" xml:"InstanceUsedGpuMemory,omitempty"`
-	// The amount of memory in use.
+	// The size of memory used by the instance.
 	//
 	// example:
 	//
 	// 1000M
 	InstanceUsedMemory *string `json:"InstanceUsedMemory,omitempty" xml:"InstanceUsedMemory,omitempty"`
-	// The labels of the instance.
+	// The instance labels.
 	Labels []*ResourceInstanceLabels `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The operator who performed the last cordon.
+	// The operator who last cordoned the instance.
 	//
 	// example:
 	//
 	// 24340xxxxxxxx
 	LastCordonOperator *string `json:"LastCordonOperator,omitempty" xml:"LastCordonOperator,omitempty"`
-	// The reason for the last cordon.
+	// The reason why the instance was last cordoned.
 	//
 	// example:
 	//
 	// operating
 	LastCordonReason *string `json:"LastCordonReason,omitempty" xml:"LastCordonReason,omitempty"`
-	// The region of the instance.
+	// The region to which the instance belongs.
 	//
 	// example:
 	//
@@ -218,7 +226,7 @@ type ResourceInstance struct {
 	//
 	// eas-r-xxxxx
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The zone of the instance.
+	// The zone to which the instance belongs.
 	//
 	// example:
 	//
@@ -288,6 +296,10 @@ func (s *ResourceInstance) GetInstancePhase() *string {
 
 func (s *ResourceInstance) GetInstanceStatus() *string {
 	return s.InstanceStatus
+}
+
+func (s *ResourceInstance) GetInstanceSystemDiskPerformanceLevel() *string {
+	return s.InstanceSystemDiskPerformanceLevel
 }
 
 func (s *ResourceInstance) GetInstanceSystemDiskSize() *int32 {
@@ -412,6 +424,11 @@ func (s *ResourceInstance) SetInstanceStatus(v string) *ResourceInstance {
 	return s
 }
 
+func (s *ResourceInstance) SetInstanceSystemDiskPerformanceLevel(v string) *ResourceInstance {
+	s.InstanceSystemDiskPerformanceLevel = &v
+	return s
+}
+
 func (s *ResourceInstance) SetInstanceSystemDiskSize(v int32) *ResourceInstance {
 	s.InstanceSystemDiskSize = &v
 	return s
@@ -491,13 +508,13 @@ func (s *ResourceInstance) Validate() error {
 }
 
 type ResourceInstanceLabels struct {
-	// The label key.
+	// The key of the instance label.
 	//
 	// example:
 	//
 	// key
 	LabelKey *string `json:"LabelKey,omitempty" xml:"LabelKey,omitempty"`
-	// The label value.
+	// The value of the instance label.
 	//
 	// example:
 	//

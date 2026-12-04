@@ -16,7 +16,7 @@ type iCreateFaultInjectionResponseBody interface {
 }
 
 type CreateFaultInjectionResponseBody struct {
-	// The response message.
+	// The message returned in the response.
 	//
 	// example:
 	//

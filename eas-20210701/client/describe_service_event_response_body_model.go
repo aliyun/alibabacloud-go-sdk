@@ -121,7 +121,7 @@ type DescribeServiceEventResponseBodyEvents struct {
 	//
 	// example:
 	//
-	// {\\"versionId\\":1,\\"message\\":\\"Stage scale complete\\",\\"availableInstance\\":1,\\"unavailableInstance\\":0}
+	// {\"versionId\":1,\"message\":\"Stage scale complete\",\"availableInstance\":1,\"unavailableInstance\":0}
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The reason for the event (information about service status changes).
 	//

@@ -25,6 +25,8 @@ type iCreateResourceRequest interface {
 	GetResourceType() *string
 	SetSelfManagedResourceOptions(v *CreateResourceRequestSelfManagedResourceOptions) *CreateResourceRequest
 	GetSelfManagedResourceOptions() *CreateResourceRequestSelfManagedResourceOptions
+	SetSystemDiskPerformanceLevel(v string) *CreateResourceRequest
+	GetSystemDiskPerformanceLevel() *string
 	SetSystemDiskSize(v int32) *CreateResourceRequest
 	GetSystemDiskSize() *int32
 	SetUsageMode(v string) *CreateResourceRequest
@@ -50,29 +52,25 @@ type CreateResourceRequest struct {
 	//
 	// - PostPaid: pay-as-you-go.
 	//
-	// > This parameter is required when ResourceType is set to Dedicated.
+	// This parameter is required when ResourceType is set to Dedicated.
 	//
 	// example:
 	//
 	// PostPaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The number of instances.
-	//
-	// > This parameter is required when ResourceType is set to Dedicated.
+	// The number of instances. This parameter is required when ResourceType is set to Dedicated.
 	//
 	// example:
 	//
 	// 5
 	EcsInstanceCount *int32 `json:"EcsInstanceCount,omitempty" xml:"EcsInstanceCount,omitempty"`
-	// The ECS instance type.
-	//
-	// > This parameter is required when ResourceType is set to Dedicated.
+	// The instance type, which corresponds to an ECS instance type. This parameter is required when ResourceType is set to Dedicated.
 	//
 	// example:
 	//
 	// ecs.c6.8xlarge
 	EcsInstanceType *string `json:"EcsInstanceType,omitempty" xml:"EcsInstanceType,omitempty"`
-	// The user-defined labels.
+	// The custom labels.
 	//
 	// example:
 	//
@@ -90,7 +88,7 @@ type CreateResourceRequest struct {
 	//
 	// - SelfManaged: self-managed resource group.
 	//
-	// > To use a self-managed resource group, you must apply to be added to the whitelist.
+	// To use a self-managed resource group, you must apply to be added to the whitelist.
 	//
 	// example:
 	//
@@ -98,6 +96,12 @@ type CreateResourceRequest struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The configuration options for the self-managed resource group.
 	SelfManagedResourceOptions *CreateResourceRequestSelfManagedResourceOptions `json:"SelfManagedResourceOptions,omitempty" xml:"SelfManagedResourceOptions,omitempty" type:"Struct"`
+	// The performance level (PL) of the system cloud disk for the instance.
+	//
+	// example:
+	//
+	// PL1
+	SystemDiskPerformanceLevel *string `json:"SystemDiskPerformanceLevel,omitempty" xml:"SystemDiskPerformanceLevel,omitempty"`
 	// The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.
 	//
 	// example:
@@ -110,7 +114,7 @@ type CreateResourceRequest struct {
 	//
 	// inference
 	UsageMode *string `json:"UsageMode,omitempty" xml:"UsageMode,omitempty"`
-	// The zone to which the instance belongs.
+	// The zone where the instance resides.
 	//
 	// example:
 	//
@@ -156,6 +160,10 @@ func (s *CreateResourceRequest) GetResourceType() *string {
 
 func (s *CreateResourceRequest) GetSelfManagedResourceOptions() *CreateResourceRequestSelfManagedResourceOptions {
 	return s.SelfManagedResourceOptions
+}
+
+func (s *CreateResourceRequest) GetSystemDiskPerformanceLevel() *string {
+	return s.SystemDiskPerformanceLevel
 }
 
 func (s *CreateResourceRequest) GetSystemDiskSize() *int32 {
@@ -210,6 +218,11 @@ func (s *CreateResourceRequest) SetSelfManagedResourceOptions(v *CreateResourceR
 	return s
 }
 
+func (s *CreateResourceRequest) SetSystemDiskPerformanceLevel(v string) *CreateResourceRequest {
+	s.SystemDiskPerformanceLevel = &v
+	return s
+}
+
 func (s *CreateResourceRequest) SetSystemDiskSize(v int32) *CreateResourceRequest {
 	s.SystemDiskSize = &v
 	return s
@@ -241,15 +254,11 @@ type CreateResourceRequestSelfManagedResourceOptions struct {
 	//
 	// cf0386f250f2545689ca7fdd1cd******
 	ExternalClusterId *string `json:"ExternalClusterId,omitempty" xml:"ExternalClusterId,omitempty"`
-	// The label key-value pairs for nodes.
-	//
-	// example:
-	//
-	// "key1": "value1"
+	// The collection of label key-value pairs for nodes.
 	NodeMatchLabels map[string]*string `json:"NodeMatchLabels,omitempty" xml:"NodeMatchLabels,omitempty"`
 	// The list of tolerations for node taints.
 	NodeTolerations []*CreateResourceRequestSelfManagedResourceOptionsNodeTolerations `json:"NodeTolerations,omitempty" xml:"NodeTolerations,omitempty" type:"Repeated"`
-	// The name of the RAM role to which PAI-EAS-related permissions are granted.
+	// The name of the RAM role that is granted permissions related to PAI-EAS.
 	//
 	// example:
 	//
@@ -327,7 +336,7 @@ type CreateResourceRequestSelfManagedResourceOptionsNodeTolerations struct {
 	//
 	// key1
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The operator that defines the relationship between the key and the value.
+	// The operator that specifies the relationship between the key and the value.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iDescribeMachineSpecShrinkRequest interface {
 }
 
 type DescribeMachineSpecShrinkRequest struct {
-	// The billing method. The default value is \\`PostPaid\\`.
+	// The billing method. The default value is \`PostPaid\`.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeMachineSpecShrinkRequest struct {
 	//
 	// No input required
 	InstanceTypesShrink *string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty"`
-	// The resource type. The default value is \\`Public\\`.
+	// The resource type. The default value is \`Public\`.
 	//
 	// example:
 	//

@@ -18,13 +18,13 @@ type iCreateVirtualResourceResponseBody interface {
 }
 
 type CreateVirtualResourceResponseBody struct {
-	// The returned message.
+	// The response message.
 	//
 	// example:
 	//
 	// Successfully created virtual resource eas-vr-npovr28onap1xxxxxx
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
