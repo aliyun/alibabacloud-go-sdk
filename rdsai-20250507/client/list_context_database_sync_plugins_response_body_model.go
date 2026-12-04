@@ -158,18 +158,22 @@ type ListContextDatabaseSyncPluginsResponseBodyData struct {
 	//
 	// dingtalk
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The plugin type. This operation returns only plugins of the source type.
+	// The plugin type. This operation returns only source plugins.
 	//
 	// example:
 	//
 	// source
 	Kind *string `json:"Kind,omitempty" xml:"Kind,omitempty"`
-	// The datasource config template (JSON character string, structure varies depending on the plugin).
+	// The datasource config template. It is a JSON string and its structure varies depending on the plugin.
 	//
 	// example:
 	//
-	// {"hint":"Select import scope","fields":[{"key":"folderIds","type":"string-list","label":"Folder / document scope"}]}
+	// {"hint":"Select the import scope","fields":[{"key":"folderIds","type":"string-list","label":"Folder / Document scope"}]}
 	SourceConfig *string `json:"SourceConfig,omitempty" xml:"SourceConfig,omitempty"`
+	// Specifies whether the plugin allows users to append an egress allowlist (EgressAllowlist) for the connection. If this parameter is set to true, you can submit this field when creating or updating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 egress_allowlist_not_supported error.
+	UserEgressAllowlist *bool `json:"UserEgressAllowlist,omitempty" xml:"UserEgressAllowlist,omitempty"`
+	// Specifies whether the plugin requires users to specify an instance address (SourceDomain) for the connection. If this parameter is set to true, you must provide SourceDomain when creating a connection. If this parameter is set to false or not returned, submitting this field returns a 400 source_domain_not_supported error.
+	UserSourceDomain *bool `json:"UserSourceDomain,omitempty" xml:"UserSourceDomain,omitempty"`
 	// The version.
 	//
 	// example:
@@ -210,6 +214,14 @@ func (s *ListContextDatabaseSyncPluginsResponseBodyData) GetSourceConfig() *stri
 	return s.SourceConfig
 }
 
+func (s *ListContextDatabaseSyncPluginsResponseBodyData) GetUserEgressAllowlist() *bool {
+	return s.UserEgressAllowlist
+}
+
+func (s *ListContextDatabaseSyncPluginsResponseBodyData) GetUserSourceDomain() *bool {
+	return s.UserSourceDomain
+}
+
 func (s *ListContextDatabaseSyncPluginsResponseBodyData) GetVersion() *string {
 	return s.Version
 }
@@ -241,6 +253,16 @@ func (s *ListContextDatabaseSyncPluginsResponseBodyData) SetKind(v string) *List
 
 func (s *ListContextDatabaseSyncPluginsResponseBodyData) SetSourceConfig(v string) *ListContextDatabaseSyncPluginsResponseBodyData {
 	s.SourceConfig = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncPluginsResponseBodyData) SetUserEgressAllowlist(v bool) *ListContextDatabaseSyncPluginsResponseBodyData {
+	s.UserEgressAllowlist = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncPluginsResponseBodyData) SetUserSourceDomain(v bool) *ListContextDatabaseSyncPluginsResponseBodyData {
+	s.UserSourceDomain = &v
 	return s
 }
 

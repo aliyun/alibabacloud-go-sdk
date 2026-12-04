@@ -46,15 +46,15 @@ type ChatMessagesResponseBody struct {
 	//
 	// example:
 	//
-	// The disk usage of the instance rm-bp14as9914vd3***	- you asked about is 23%, and it does not need to be scaled up at the moment. If you need to further view the detailed configuration, performance monitoring, or perform other operations for a specific instance, please let me know your specific requirements!
+	// The disk usage of instance rm-bp14as9914vd3***	- that you asked about is 23%, so capacity expansion is not required at this time. If you need to view the detailed configuration or performance monitoring of a specific instance, or perform other operations, let me know your specific requirements
 	Answer *string `json:"Answer,omitempty" xml:"Answer,omitempty"`
-	// The tool invoke approval status.
+	// The tool invocation approval status.
 	//
 	// example:
 	//
 	// pending
 	ApprovalStatus *string `json:"ApprovalStatus,omitempty" xml:"ApprovalStatus,omitempty"`
-	// The tool invoke ID.
+	// The tool invocation ID.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ChatMessagesResponseBody struct {
 	//
 	// 1763986004
 	CreatedAt *int64 `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	// The tool invoke description.
+	// The tool invocation description.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type ChatMessagesResponseBody struct {
 	//
 	// 01c3d43d-9466-4bd5-8196-4cbbce08****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The tool invoke parameters.
+	// The tool invocation parameters.
 	ToolArguments map[string]interface{} `json:"ToolArguments,omitempty" xml:"ToolArguments,omitempty"`
 	// The tool name.
 	//

@@ -15,8 +15,12 @@ type iCreateContextDatabaseSyncConnectionRequest interface {
 	GetClientToken() *string
 	SetDisplayName(v string) *CreateContextDatabaseSyncConnectionRequest
 	GetDisplayName() *string
+	SetEgressAllowlist(v []*string) *CreateContextDatabaseSyncConnectionRequest
+	GetEgressAllowlist() []*string
 	SetPluginId(v string) *CreateContextDatabaseSyncConnectionRequest
 	GetPluginId() *string
+	SetSourceDomain(v string) *CreateContextDatabaseSyncConnectionRequest
+	GetSourceDomain() *string
 	SetWorkspaceId(v string) *CreateContextDatabaseSyncConnectionRequest
 	GetWorkspaceId() *string
 }
@@ -30,7 +34,7 @@ type CreateContextDatabaseSyncConnectionRequest struct {
 	//
 	// app
 	AuthKind *string `json:"AuthKind,omitempty" xml:"AuthKind,omitempty"`
-	// The idempotency token.
+	// The idempotence token.
 	//
 	// example:
 	//
@@ -42,8 +46,10 @@ type CreateContextDatabaseSyncConnectionRequest struct {
 	//
 	// example:
 	//
-	// R&D team DingTalk data source
+	// R&D Team DingTalk Data Source
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The connection-level additional outbound whitelist used to allow other HTTPS origins required for the plugin to access the instance. Elements must be HTTPS origins without paths, query parameters, or fragments, with a maximum of 20 entries. The host must resolve to a public IP address. Passing an empty array indicates no additions. This parameter can only be submitted when the plugin returns UserEgressAllowlist=true.
+	EgressAllowlist []*string `json:"EgressAllowlist,omitempty" xml:"EgressAllowlist,omitempty" type:"Repeated"`
 	// The plugin ID.
 	//
 	// This parameter is required.
@@ -52,6 +58,12 @@ type CreateContextDatabaseSyncConnectionRequest struct {
 	//
 	// dingtalk
 	PluginId *string `json:"PluginId,omitempty" xml:"PluginId,omitempty"`
+	// The base URL of the private deployment instance, which can include a subpath such as https://kb.example.com/wiki. This parameter is required when the plugin returns UserSourceDomain=true. Only HTTPS absolute addresses are supported. The host must be a publicly accessible domain name, not an IP address or a wildcard. The URL cannot contain user information, query parameters, or fragments. This parameter cannot be modified after creation.
+	//
+	// example:
+	//
+	// https://kb.example.com/wiki
+	SourceDomain *string `json:"SourceDomain,omitempty" xml:"SourceDomain,omitempty"`
 	// The workspace ID.
 	//
 	// This parameter is required.
@@ -82,8 +94,16 @@ func (s *CreateContextDatabaseSyncConnectionRequest) GetDisplayName() *string {
 	return s.DisplayName
 }
 
+func (s *CreateContextDatabaseSyncConnectionRequest) GetEgressAllowlist() []*string {
+	return s.EgressAllowlist
+}
+
 func (s *CreateContextDatabaseSyncConnectionRequest) GetPluginId() *string {
 	return s.PluginId
+}
+
+func (s *CreateContextDatabaseSyncConnectionRequest) GetSourceDomain() *string {
+	return s.SourceDomain
 }
 
 func (s *CreateContextDatabaseSyncConnectionRequest) GetWorkspaceId() *string {
@@ -105,8 +125,18 @@ func (s *CreateContextDatabaseSyncConnectionRequest) SetDisplayName(v string) *C
 	return s
 }
 
+func (s *CreateContextDatabaseSyncConnectionRequest) SetEgressAllowlist(v []*string) *CreateContextDatabaseSyncConnectionRequest {
+	s.EgressAllowlist = v
+	return s
+}
+
 func (s *CreateContextDatabaseSyncConnectionRequest) SetPluginId(v string) *CreateContextDatabaseSyncConnectionRequest {
 	s.PluginId = &v
+	return s
+}
+
+func (s *CreateContextDatabaseSyncConnectionRequest) SetSourceDomain(v string) *CreateContextDatabaseSyncConnectionRequest {
+	s.SourceDomain = &v
 	return s
 }
 

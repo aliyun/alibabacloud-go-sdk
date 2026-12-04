@@ -11,6 +11,8 @@ type iCreateSandboxTemplateShrinkRequest interface {
 	GoString() string
 	SetDefaultCpu(v string) *CreateSandboxTemplateShrinkRequest
 	GetDefaultCpu() *string
+	SetDefaultDisk(v string) *CreateSandboxTemplateShrinkRequest
+	GetDefaultDisk() *string
 	SetDefaultMemory(v string) *CreateSandboxTemplateShrinkRequest
 	GetDefaultMemory() *string
 	SetDescription(v string) *CreateSandboxTemplateShrinkRequest
@@ -30,19 +32,25 @@ type iCreateSandboxTemplateShrinkRequest interface {
 }
 
 type CreateSandboxTemplateShrinkRequest struct {
-	// The number of CPUs for sandboxes created by using this template. Valid values: 1 to 4.
+	// The number of vCPUs for sandboxes created by using this template. Valid values: 1 to 4.
 	//
 	// example:
 	//
 	// 1
 	DefaultCpu *string `json:"DefaultCpu,omitempty" xml:"DefaultCpu,omitempty"`
-	// The memory size of sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
+	// The default disk space size for sandboxes created by using this template.
+	//
+	// example:
+	//
+	// 30Gi
+	DefaultDisk *string `json:"DefaultDisk,omitempty" xml:"DefaultDisk,omitempty"`
+	// The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
 	//
 	// example:
 	//
 	// 1Gi
 	DefaultMemory *string `json:"DefaultMemory,omitempty" xml:"DefaultMemory,omitempty"`
-	// The description of the sandbox template. It must be unique within the VPC.
+	// The description of the sandbox template. The description must be unique within the VPC.
 	//
 	// example:
 	//
@@ -98,6 +106,10 @@ func (s *CreateSandboxTemplateShrinkRequest) GetDefaultCpu() *string {
 	return s.DefaultCpu
 }
 
+func (s *CreateSandboxTemplateShrinkRequest) GetDefaultDisk() *string {
+	return s.DefaultDisk
+}
+
 func (s *CreateSandboxTemplateShrinkRequest) GetDefaultMemory() *string {
 	return s.DefaultMemory
 }
@@ -132,6 +144,11 @@ func (s *CreateSandboxTemplateShrinkRequest) GetTemplateName() *string {
 
 func (s *CreateSandboxTemplateShrinkRequest) SetDefaultCpu(v string) *CreateSandboxTemplateShrinkRequest {
 	s.DefaultCpu = &v
+	return s
+}
+
+func (s *CreateSandboxTemplateShrinkRequest) SetDefaultDisk(v string) *CreateSandboxTemplateShrinkRequest {
+	s.DefaultDisk = &v
 	return s
 }
 

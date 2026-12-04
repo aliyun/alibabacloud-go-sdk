@@ -16,7 +16,7 @@ type iModifySandboxTemplateResponseBody interface {
 }
 
 type ModifySandboxTemplateResponseBody struct {
-	// The instance ID of the AI application.
+	// The ID of the AI application instance.
 	//
 	// example:
 	//

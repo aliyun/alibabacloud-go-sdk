@@ -25,16 +25,18 @@ type iModifyAppInstanceShrinkRequest interface {
 	GetMigrationMode() *string
 	SetRegionId(v string) *ModifyAppInstanceShrinkRequest
 	GetRegionId() *string
+	SetVSwitchId(v string) *ModifyAppInstanceShrinkRequest
+	GetVSwitchId() *string
 }
 
 type ModifyAppInstanceShrinkRequest struct {
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// Reserved parameter
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
-	// The client token used to ensure idempotence.
+	// The idempotency parameter.
 	//
 	// example:
 	//
@@ -62,7 +64,7 @@ type ModifyAppInstanceShrinkRequest struct {
 	//
 	// ra-8moov5lxba****
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -74,6 +76,12 @@ type ModifyAppInstanceShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The reserved parameter.
+	//
+	// example:
+	//
+	// Reserved parameter
+	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
 }
 
 func (s ModifyAppInstanceShrinkRequest) String() string {
@@ -116,6 +124,10 @@ func (s *ModifyAppInstanceShrinkRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ModifyAppInstanceShrinkRequest) GetVSwitchId() *string {
+	return s.VSwitchId
+}
+
 func (s *ModifyAppInstanceShrinkRequest) SetBranchName(v string) *ModifyAppInstanceShrinkRequest {
 	s.BranchName = &v
 	return s
@@ -153,6 +165,11 @@ func (s *ModifyAppInstanceShrinkRequest) SetMigrationMode(v string) *ModifyAppIn
 
 func (s *ModifyAppInstanceShrinkRequest) SetRegionId(v string) *ModifyAppInstanceShrinkRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ModifyAppInstanceShrinkRequest) SetVSwitchId(v string) *ModifyAppInstanceShrinkRequest {
+	s.VSwitchId = &v
 	return s
 }
 

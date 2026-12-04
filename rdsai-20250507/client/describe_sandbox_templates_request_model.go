@@ -42,7 +42,7 @@ type DescribeSandboxTemplatesRequest struct {
 	//
 	// example:
 	//
-	// None
+	// 5
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The pagination token.
 	//

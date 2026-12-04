@@ -30,13 +30,13 @@ type ChatMessagesRequest struct {
 	//
 	// fea7bdca-e848-44dd-b1ae-852472b8****
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The event output mode. Valid values: inline and separate. Default value: inline. When set to inline, tool invoke events, child node events, and document events are unified into the answer field of the event where event = message. When set to separate, tool invoke events, child node events, and document events have their own respective events.
+	// The event output type. Valid values: inline and separate. Default value: inline. When set to inline, tool invocation events, subtask events, and document events are unified into the answer field of event = message. When set to separate, tool invocation events, subtask events, and document events have their own respective events.
 	//
 	// example:
 	//
 	// inline
 	EventMode *string `json:"EventMode,omitempty" xml:"EventMode,omitempty"`
-	// The list of attachments included in the current conversation round. References uploaded files by using UploadFileId.
+	// The list of attachments carried in the current conversation round. References uploaded files by using UploadFileId.
 	Files []*ChatMessagesRequestFiles `json:"Files,omitempty" xml:"Files,omitempty" type:"Repeated"`
 	// The task input.
 	Inputs *ChatMessagesRequestInputs `json:"Inputs,omitempty" xml:"Inputs,omitempty" type:"Struct"`
@@ -50,7 +50,7 @@ type ChatMessagesRequest struct {
 	//
 	// example:
 	//
-	// Disk usage of instance rm-bp14as9914vd3****, and whether it needs to be scaled up
+	// Disk usage of instance rm-bp14as9914vd3***	- and whether capacity expansion is required
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 }
 
@@ -135,19 +135,19 @@ func (s *ChatMessagesRequest) Validate() error {
 }
 
 type ChatMessagesRequestFiles struct {
-	// The file transfer method. Set this parameter to local_file and provide the UploadFileId when referencing an uploaded file.
+	// The file transfer method. Set this parameter to local_file and provide UploadFileId when referencing an uploaded file.
 	//
 	// example:
 	//
 	// local_file
 	TransferMethod *string `json:"TransferMethod,omitempty" xml:"TransferMethod,omitempty"`
-	// The attachment type. A value of image indicates an image. The actual supported types are determined by the file upload configuration of the application.
+	// The attachment type. image indicates an image. The actual supported types are determined by the file upload configuration of the application.
 	//
 	// example:
 	//
 	// image
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the knowledge base of the current workspace.
+	// The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the current workspace knowledge base.
 	//
 	// example:
 	//
@@ -210,6 +210,12 @@ func (s *ChatMessagesRequestFiles) Validate() error {
 }
 
 type ChatMessagesRequestInputs struct {
+	// The connection flow execution ID. Passed by the connection flow during the initial trigger, and the original value is reused for retries of the same trigger.
+	//
+	// example:
+	//
+	// exec-20261202-081542-001
+	AppFlowExecutionId *string `json:"AppFlowExecutionId,omitempty" xml:"AppFlowExecutionId,omitempty"`
 	// The custom agent ID.
 	//
 	// example:
@@ -222,7 +228,7 @@ type ChatMessagesRequestInputs struct {
 	//
 	// true
 	EnableThinking *string `json:"EnableThinking,omitempty" xml:"EnableThinking,omitempty"`
-	// The IM flow ID. Used to bind messages to a registered IM channel when a conversation is initiated through an IM channel.
+	// The IM flow ID. When a conversation is initiated through an IM channel, this parameter is used to bind the message to a registered IM channel.
 	//
 	// example:
 	//
@@ -252,6 +258,12 @@ type ChatMessagesRequestInputs struct {
 	//
 	// call-example
 	ResumeCallId *string `json:"ResumeCallId,omitempty" xml:"ResumeCallId,omitempty"`
+	// The scheduled task UUID. Pass this parameter together with FlowId when a scheduled task is triggered or a conversation is resumed in the original running session.
+	//
+	// example:
+	//
+	// 68c91a09-59e0-4050-b477-5188653c82d4
+	ScheduledTaskId *string `json:"ScheduledTaskId,omitempty" xml:"ScheduledTaskId,omitempty"`
 	// The thinking depth.
 	//
 	// example:
@@ -264,7 +276,7 @@ type ChatMessagesRequestInputs struct {
 	//
 	// UTC
 	Timezone *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
-	// Specifies the tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). If specified, updates the approval mode of the current conversation.
+	// The tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). Passing this parameter updates the approval mode of the current conversation.
 	//
 	// example:
 	//
@@ -284,6 +296,10 @@ func (s ChatMessagesRequestInputs) String() string {
 
 func (s ChatMessagesRequestInputs) GoString() string {
 	return s.String()
+}
+
+func (s *ChatMessagesRequestInputs) GetAppFlowExecutionId() *string {
+	return s.AppFlowExecutionId
 }
 
 func (s *ChatMessagesRequestInputs) GetCustomAgentId() *string {
@@ -314,6 +330,10 @@ func (s *ChatMessagesRequestInputs) GetResumeCallId() *string {
 	return s.ResumeCallId
 }
 
+func (s *ChatMessagesRequestInputs) GetScheduledTaskId() *string {
+	return s.ScheduledTaskId
+}
+
 func (s *ChatMessagesRequestInputs) GetThinkEffort() *string {
 	return s.ThinkEffort
 }
@@ -328,6 +348,11 @@ func (s *ChatMessagesRequestInputs) GetToolApprovalMode() *string {
 
 func (s *ChatMessagesRequestInputs) GetWorkspaceId() *string {
 	return s.WorkspaceId
+}
+
+func (s *ChatMessagesRequestInputs) SetAppFlowExecutionId(v string) *ChatMessagesRequestInputs {
+	s.AppFlowExecutionId = &v
+	return s
 }
 
 func (s *ChatMessagesRequestInputs) SetCustomAgentId(v string) *ChatMessagesRequestInputs {
@@ -362,6 +387,11 @@ func (s *ChatMessagesRequestInputs) SetRegionId(v string) *ChatMessagesRequestIn
 
 func (s *ChatMessagesRequestInputs) SetResumeCallId(v string) *ChatMessagesRequestInputs {
 	s.ResumeCallId = &v
+	return s
+}
+
+func (s *ChatMessagesRequestInputs) SetScheduledTaskId(v string) *ChatMessagesRequestInputs {
+	s.ScheduledTaskId = &v
 	return s
 }
 

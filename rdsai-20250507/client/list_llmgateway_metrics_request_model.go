@@ -26,36 +26,58 @@ type iListLLMGatewayMetricsRequest interface {
 }
 
 type ListLLMGatewayMetricsRequest struct {
+	// The end time for the metric query in ISO 8601 format. The time must be later than StartTime and is aligned to the minute. The maximum query range is 7 days.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2026-05-26T20:55:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The time granularity. Default value: minute.
+	//
 	// example:
 	//
 	// minute
 	Granularity *string `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
+	// The name of the Supabase instance.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// ra-supabase-7kox9010itfcn1
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	// The metric type. The match is case-insensitive. Valid values:
+	//
+	// - tokenPerMinute: tokens per minute
+	//
+	// - requestPerMinute: requests per minute
+	//
+	// - errorRequestPerMinute: error requests per minute
+	//
+	// - timeToFirstToken: time to first token percentiles
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// tokenPerMinute
 	MetricType *string `json:"MetricType,omitempty" xml:"MetricType,omitempty"`
+	// The model filter condition. Separate multiple model names with commas. If this parameter is not specified, data for all models is returned.
+	//
 	// example:
 	//
 	// qwen-plus,deepseek-v4-pro
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The region ID.
+	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The start time for the metric query in ISO 8601 format. The time is aligned to the minute. The maximum query range between StartTime and EndTime is 7 days.
+	//
 	// This parameter is required.
 	//
 	// example:

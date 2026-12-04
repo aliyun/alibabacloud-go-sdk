@@ -30,13 +30,13 @@ type ChatMessagesShrinkRequest struct {
 	//
 	// fea7bdca-e848-44dd-b1ae-852472b8****
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The event output mode. Valid values: inline and separate. Default value: inline. When set to inline, tool invoke events, child node events, and document events are unified into the answer field of the event where event = message. When set to separate, tool invoke events, child node events, and document events have their own respective events.
+	// The event output type. Valid values: inline and separate. Default value: inline. When set to inline, tool invocation events, subtask events, and document events are unified into the answer field of event = message. When set to separate, tool invocation events, subtask events, and document events have their own respective events.
 	//
 	// example:
 	//
 	// inline
 	EventMode *string `json:"EventMode,omitempty" xml:"EventMode,omitempty"`
-	// The list of attachments included in the current conversation round. References uploaded files by using UploadFileId.
+	// The list of attachments carried in the current conversation round. References uploaded files by using UploadFileId.
 	FilesShrink *string `json:"Files,omitempty" xml:"Files,omitempty"`
 	// The task input.
 	InputsShrink *string `json:"Inputs,omitempty" xml:"Inputs,omitempty"`
@@ -50,7 +50,7 @@ type ChatMessagesShrinkRequest struct {
 	//
 	// example:
 	//
-	// Disk usage of instance rm-bp14as9914vd3****, and whether it needs to be scaled up
+	// Disk usage of instance rm-bp14as9914vd3***	- and whether capacity expansion is required
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 }
 

@@ -30,7 +30,7 @@ type GetInspectionReportResponseBody struct {
 	//
 	// example:
 	//
-	// # RDS Batch Inspection Summary Report\n\n> This batch inspection checked **1*	- instance; **1*	- instance was found with warnings (1 warning in total)..
+	// # RDS Batch Inspection Summary Report\n\n> This batch inspection checked a total of **1*	- instance and found **1*	- instance with warnings (1 warning in total)..
 	MarkdownText *string `json:"MarkdownText,omitempty" xml:"MarkdownText,omitempty"`
 	// The request ID.
 	//
@@ -43,8 +43,18 @@ type GetInspectionReportResponseBody struct {
 	// example:
 	//
 	// 9d246af2-a0cd-4f69-857d-3785048f****
-	TaskId       *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	TemplateId   *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
+	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The ID of the inspection template used to generate the inspection report.
+	//
+	// example:
+	//
+	// system-default-mysql-template
+	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
+	// The name of the inspection template used to generate the inspection report.
+	//
+	// example:
+	//
+	// MySQL default inspection template
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 }
 
@@ -126,7 +136,7 @@ func (s *GetInspectionReportResponseBody) Validate() error {
 type GetInspectionReportResponseBodyData struct {
 	// The request result.
 	Data []*GetInspectionReportResponseBodyDataData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The inspection end time in the format of YYYY-MM-DDTHH:mm:ssZ.
+	// The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -154,13 +164,13 @@ type GetInspectionReportResponseBodyData struct {
 	LevelSummary *GetInspectionReportResponseBodyDataLevelSummary `json:"LevelSummary,omitempty" xml:"LevelSummary,omitempty" type:"Struct"`
 	// The Markdown text.
 	//
-	// 	- If the InstanceId parameter is not specified, the reports for all instances in the inspection report are returned, but the MarkdownText field is empty ("").
+	// 	- If the InstanceId request parameter is not specified: the reports for all instances in this inspection report are returned, but the MarkdownText field is empty ("").
 	//
-	// 	- If the InstanceId parameter is specified, the report for the specified instance is returned, and the MarkdownText field contains the detailed content.
+	// 	- If the InstanceId request parameter is specified: the report for the specified instance is returned, and the MarkdownText field contains the specific content.
 	//
 	// example:
 	//
-	// # RDS Instance Inspection Report\n\n**Instance ID**: `rm-2zep6e5u6l2yu****`\n\n**Engine Type**: MySQL\n\n**Region**: cn-beijing\n\n**Time Range (UTC)**: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n> This inspection includes **60*	- checks, of which 1 warning, 57 normal, and 2 failed to retrieve data..
+	// # RDS Instance Inspection Report\n\n**Instance ID**: `rm-2zep6e5u6l2yu****`\n\n**Engine Type**: MySQL\n\n**Region**: cn-beijing\n\n**Time Range (UTC)**: 2026-02-04T03:31:00Z ~ 2026-02-05T03:31:00Z\n\n> This inspection includes a total of **60*	- checks, including 1 warning, 57 normal items, and 2 data retrieval failures..
 	MarkdownText *string `json:"MarkdownText,omitempty" xml:"MarkdownText,omitempty"`
 	// The region information.
 	//
@@ -168,7 +178,7 @@ type GetInspectionReportResponseBodyData struct {
 	//
 	// cn-beijing
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The inspection start time in the format of YYYY-MM-DDTHH:mm:ssZ.
+	// The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//
@@ -290,7 +300,7 @@ type GetInspectionReportResponseBodyDataData struct {
 	//
 	// instance_info
 	Group *string `json:"Group,omitempty" xml:"Group,omitempty"`
-	// The attached resource names.
+	// The name of the attached resource.
 	Items []*GetInspectionReportResponseBodyDataDataItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 }
 
@@ -348,7 +358,7 @@ type GetInspectionReportResponseBodyDataDataItems struct {
 	//
 	// The instance is running normally
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The category name.
+	// The name of the category.
 	//
 	// example:
 	//
@@ -459,25 +469,25 @@ func (s *GetInspectionReportResponseBodyDataDataItemsData) Validate() error {
 }
 
 type GetInspectionReportResponseBodyDataLevelSummary struct {
-	// The number of error items.
+	// Error.
 	//
 	// example:
 	//
 	// 2
 	Error *int64 `json:"Error,omitempty" xml:"Error,omitempty"`
-	// The number of failed items.
+	// Failed.
 	//
 	// example:
 	//
 	// 3
 	Failed *int64 `json:"Failed,omitempty" xml:"Failed,omitempty"`
-	// The number of normal items.
+	// Normal.
 	//
 	// example:
 	//
 	// 10
 	Normal *int64 `json:"Normal,omitempty" xml:"Normal,omitempty"`
-	// The number of warning items.
+	// Warning.
 	//
 	// example:
 	//

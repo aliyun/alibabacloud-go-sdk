@@ -32,7 +32,7 @@ type DescribeSandboxTemplatesResponseBody struct {
 	//
 	// None
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The position from which the read operation starts. An empty value indicates that the read operation starts from the beginning.
+	// The position from which the current read starts. An empty value indicates that the read starts from the beginning.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeSandboxTemplatesResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of sandbox templates.
 	SandboxTemplates []*DescribeSandboxTemplatesResponseBodySandboxTemplates `json:"SandboxTemplates,omitempty" xml:"SandboxTemplates,omitempty" type:"Repeated"`
-	// The total number of entries that meet the request conditions.
+	// The total count of data under the current request conditions.
 	//
 	// example:
 	//
@@ -151,18 +151,28 @@ func (s *DescribeSandboxTemplatesResponseBody) Validate() error {
 }
 
 type DescribeSandboxTemplatesResponseBodySandboxTemplates struct {
-	// The source that created the sandbox template. Valid values: user (created by a user) and system (created by the system).
+	// The creation source of the sandbox template. Valid values:
+	//
+	// - user: Created by a user.
+	//
+	// - system: Created by the system.
 	//
 	// example:
 	//
 	// user
 	CreatedBy *string `json:"CreatedBy,omitempty" xml:"CreatedBy,omitempty"`
-	// The number of CPUs allocated to the sandbox created by using this template.
+	// The number of CPUs for the sandbox created by using this template.
 	//
 	// example:
 	//
 	// 2
 	DefaultCpu *string `json:"DefaultCpu,omitempty" xml:"DefaultCpu,omitempty"`
+	// The default disk space size of the sandbox created by using this template.
+	//
+	// example:
+	//
+	// 30Gi
+	DefaultDisk *string `json:"DefaultDisk,omitempty" xml:"DefaultDisk,omitempty"`
 	// The memory size of the sandbox created by using this template.
 	//
 	// example:
@@ -175,7 +185,7 @@ type DescribeSandboxTemplatesResponseBodySandboxTemplates struct {
 	//
 	// code-interpreter-vpc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the sandbox created by using this template can access resources in the VPC where Supabase resides.
+	// Specifies whether the sandbox created by using this template can access resources in the VPC where Supabase resides.
 	//
 	// example:
 	//
@@ -199,9 +209,9 @@ type DescribeSandboxTemplatesResponseBodySandboxTemplates struct {
 	//
 	// 1
 	Replicas *int64 `json:"Replicas,omitempty" xml:"Replicas,omitempty"`
-	// The custom tags of the sandbox template. A key represents a tag name, and a value represents a tag value.
+	// The custom tags of the sandbox template. The key is the tag name, and the value is the tag value.
 	Tags map[string]*string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The ID of the sandbox template. Specify this ID when creating a sandbox by using this template.
+	// The ID of the sandbox template. Specify this ID when you use the template to create a sandbox.
 	//
 	// example:
 	//
@@ -223,6 +233,10 @@ func (s *DescribeSandboxTemplatesResponseBodySandboxTemplates) GetCreatedBy() *s
 
 func (s *DescribeSandboxTemplatesResponseBodySandboxTemplates) GetDefaultCpu() *string {
 	return s.DefaultCpu
+}
+
+func (s *DescribeSandboxTemplatesResponseBodySandboxTemplates) GetDefaultDisk() *string {
+	return s.DefaultDisk
 }
 
 func (s *DescribeSandboxTemplatesResponseBodySandboxTemplates) GetDefaultMemory() *string {
@@ -264,6 +278,11 @@ func (s *DescribeSandboxTemplatesResponseBodySandboxTemplates) SetCreatedBy(v st
 
 func (s *DescribeSandboxTemplatesResponseBodySandboxTemplates) SetDefaultCpu(v string) *DescribeSandboxTemplatesResponseBodySandboxTemplates {
 	s.DefaultCpu = &v
+	return s
+}
+
+func (s *DescribeSandboxTemplatesResponseBodySandboxTemplates) SetDefaultDisk(v string) *DescribeSandboxTemplatesResponseBodySandboxTemplates {
+	s.DefaultDisk = &v
 	return s
 }
 

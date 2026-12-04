@@ -18,13 +18,13 @@ type iDescribeCommonSandboxTemplatesRequest interface {
 }
 
 type DescribeCommonSandboxTemplatesRequest struct {
-	// A reserved parameter. You do not need to specify this parameter.
+	// A reserved parameter. You can ignore this parameter.
 	//
 	// example:
 	//
-	// None
+	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.
+	// The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
 	//
 	// example:
 	//

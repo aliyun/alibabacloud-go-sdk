@@ -104,7 +104,7 @@ type GetMessagesResponseBodyData struct {
 	//
 	// example:
 	//
-	// The instance rm-bp14as9914vd3***	- you inquired about has a disk usage of 23%, so no storage expansion is needed at the moment. If you need to view detailed configurations, check performance monitoring, or perform other operations on a specific instance, please let me know your specific requirements.
+	// The disk usage of instance rm-bp14as9914vd3***	- is 23%, so no expansion is required at this time. If you need to view the detailed configuration or performance monitoring of a specific instance, or perform other operations, let me know
 	Answer *string `json:"Answer,omitempty" xml:"Answer,omitempty"`
 	// The conversation ID.
 	//
@@ -125,27 +125,53 @@ type GetMessagesResponseBodyData struct {
 	// example:
 	//
 	// like
-	Feedback             *string `json:"Feedback,omitempty" xml:"Feedback,omitempty"`
+	Feedback *string `json:"Feedback,omitempty" xml:"Feedback,omitempty"`
+	// The time when the message generation was completed. The value is a UNIX timestamp in seconds. This field is empty if the generation is not complete.
+	//
+	// example:
+	//
+	// 1767323076
 	GenerationFinishedAt *string `json:"GenerationFinishedAt,omitempty" xml:"GenerationFinishedAt,omitempty"`
-	GenerationStartedAt  *string `json:"GenerationStartedAt,omitempty" xml:"GenerationStartedAt,omitempty"`
-	GenerationStatus     *string `json:"GenerationStatus,omitempty" xml:"GenerationStatus,omitempty"`
+	// The time when the message started to be generated. The value is a UNIX timestamp in seconds.
+	//
+	// example:
+	//
+	// 1767323045
+	GenerationStartedAt *string `json:"GenerationStartedAt,omitempty" xml:"GenerationStartedAt,omitempty"`
+	// The message generation status. For example, completed indicates that the generation is complete.
+	//
+	// example:
+	//
+	// completed
+	GenerationStatus *string `json:"GenerationStatus,omitempty" xml:"GenerationStatus,omitempty"`
 	// The message ID.
 	//
 	// example:
 	//
 	// 84dc9f9b-424a-404d-9c36-35e9d000****
-	Id              *string                                    `json:"Id,omitempty" xml:"Id,omitempty"`
-	LastSentEntryId *string                                    `json:"LastSentEntryId,omitempty" xml:"LastSentEntryId,omitempty"`
-	MessageFiles    []*GetMessagesResponseBodyDataMessageFiles `json:"MessageFiles,omitempty" xml:"MessageFiles,omitempty" type:"Repeated"`
+	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The ID of the last sent streaming event. You can use this ID to identify the output progress.
+	//
+	// example:
+	//
+	// 5561345587003-4
+	LastSentEntryId *string `json:"LastSentEntryId,omitempty" xml:"LastSentEntryId,omitempty"`
+	// The list of attachments associated with this message.
+	MessageFiles []*GetMessagesResponseBodyDataMessageFiles `json:"MessageFiles,omitempty" xml:"MessageFiles,omitempty" type:"Repeated"`
 	// The query statement.
 	//
 	// example:
 	//
-	// Disk usage of instance rm-bp14as9914vd3***	- and whether capacity expansion is required
+	// What is the disk usage of instance rm-bp14as9914vd3****, and does it need to be expanded?
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The retrieved resources.
 	RetrieverResources []interface{} `json:"RetrieverResources,omitempty" xml:"RetrieverResources,omitempty" type:"Repeated"`
-	StreamKey          *string       `json:"StreamKey,omitempty" xml:"StreamKey,omitempty"`
+	// The streaming output ID used during message generation. This field can be empty.
+	//
+	// example:
+	//
+	// xa:stream:msg:7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2
+	StreamKey *string `json:"StreamKey,omitempty" xml:"StreamKey,omitempty"`
 }
 
 func (s GetMessagesResponseBodyData) String() string {
@@ -349,8 +375,20 @@ type GetMessagesResponseBodyDataEvents struct {
 	//
 	// contextdb.search
 	ToolName *string `json:"ToolName,omitempty" xml:"ToolName,omitempty"`
-	Answer   *string `json:"answer,omitempty" xml:"answer,omitempty"`
-	Event    *string `json:"event,omitempty" xml:"event,omitempty"`
+	// The content carried by the event. The content varies based on the event type.
+	//
+	// example:
+	//
+	// The user asks about the storage expansion method for instance pgm-example12345678 (PostgreSQL, cn-hangzhou). First retrieve relevant documents, then query the instance configuration.
+	//
+	// The current session is in read-only mode, providing only operation instructions without executing changes
+	Answer *string `json:"answer,omitempty" xml:"answer,omitempty"`
+	// The event type. For example, thinking indicates a thinking event.
+	//
+	// example:
+	//
+	// thinking
+	Event *string `json:"event,omitempty" xml:"event,omitempty"`
 }
 
 func (s GetMessagesResponseBodyDataEvents) String() string {
@@ -456,9 +494,24 @@ func (s *GetMessagesResponseBodyDataEvents) Validate() error {
 }
 
 type GetMessagesResponseBodyDataMessageFiles struct {
-	Id         *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The ID of the message attachment record.
+	//
+	// example:
+	//
+	// ac6bff58-75b7-43b2-8149-7dcc1c57cf11
+	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The link used to preview the attachment.
+	//
+	// example:
+	//
+	// https://example.com/3493759g.png?x-oss-date=20260102T030405Z&x-oss-expires=723&x-oss-signature-version=OSS4********A256&x-oss-credential=PC******zb&x-oss-signature=
 	PreviewUrl *string `json:"PreviewUrl,omitempty" xml:"PreviewUrl,omitempty"`
-	Type       *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The attachment type. For example, image indicates an image.
+	//
+	// example:
+	//
+	// image
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The uploaded file ID.
 	//
 	// example:

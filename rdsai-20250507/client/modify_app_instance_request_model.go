@@ -25,16 +25,18 @@ type iModifyAppInstanceRequest interface {
 	GetMigrationMode() *string
 	SetRegionId(v string) *ModifyAppInstanceRequest
 	GetRegionId() *string
+	SetVSwitchId(v string) *ModifyAppInstanceRequest
+	GetVSwitchId() *string
 }
 
 type ModifyAppInstanceRequest struct {
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// Reserved parameter
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
-	// The client token used to ensure idempotence.
+	// The idempotency parameter.
 	//
 	// example:
 	//
@@ -62,7 +64,7 @@ type ModifyAppInstanceRequest struct {
 	//
 	// ra-8moov5lxba****
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -74,6 +76,12 @@ type ModifyAppInstanceRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The reserved parameter.
+	//
+	// example:
+	//
+	// Reserved parameter
+	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
 }
 
 func (s ModifyAppInstanceRequest) String() string {
@@ -116,6 +124,10 @@ func (s *ModifyAppInstanceRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ModifyAppInstanceRequest) GetVSwitchId() *string {
+	return s.VSwitchId
+}
+
 func (s *ModifyAppInstanceRequest) SetBranchName(v string) *ModifyAppInstanceRequest {
 	s.BranchName = &v
 	return s
@@ -153,6 +165,11 @@ func (s *ModifyAppInstanceRequest) SetMigrationMode(v string) *ModifyAppInstance
 
 func (s *ModifyAppInstanceRequest) SetRegionId(v string) *ModifyAppInstanceRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ModifyAppInstanceRequest) SetVSwitchId(v string) *ModifyAppInstanceRequest {
+	s.VSwitchId = &v
 	return s
 }
 

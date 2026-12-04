@@ -17,6 +17,8 @@ type iGetConversationsRequest interface {
 	GetLimit() *string
 	SetPinned(v string) *GetConversationsRequest
 	GetPinned() *string
+	SetScheduleId(v string) *GetConversationsRequest
+	GetScheduleId() *string
 	SetSortBy(v string) *GetConversationsRequest
 	GetSortBy() *string
 	SetWorkspaceId(v string) *GetConversationsRequest
@@ -36,18 +38,24 @@ type GetConversationsRequest struct {
 	//
 	// 77be60cd-237b-4ca9-9c46-48b663cb****
 	LastId *string `json:"LastId,omitempty" xml:"LastId,omitempty"`
-	// The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.
+	// The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 10
 	Limit *string `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The pin mark for application favorites.
+	// The pinning mark for favorite applications.
 	//
 	// example:
 	//
 	// true
 	Pinned *string `json:"Pinned,omitempty" xml:"Pinned,omitempty"`
+	// The UUID of the scheduled task.
+	//
+	// example:
+	//
+	// 68c91a09-59e0-4050-b477-5188653c82d4
+	ScheduleId *string `json:"ScheduleId,omitempty" xml:"ScheduleId,omitempty"`
 	// The sorting criterion.
 	//
 	// example:
@@ -86,6 +94,10 @@ func (s *GetConversationsRequest) GetPinned() *string {
 	return s.Pinned
 }
 
+func (s *GetConversationsRequest) GetScheduleId() *string {
+	return s.ScheduleId
+}
+
 func (s *GetConversationsRequest) GetSortBy() *string {
 	return s.SortBy
 }
@@ -111,6 +123,11 @@ func (s *GetConversationsRequest) SetLimit(v string) *GetConversationsRequest {
 
 func (s *GetConversationsRequest) SetPinned(v string) *GetConversationsRequest {
 	s.Pinned = &v
+	return s
+}
+
+func (s *GetConversationsRequest) SetScheduleId(v string) *GetConversationsRequest {
+	s.ScheduleId = &v
 	return s
 }
 

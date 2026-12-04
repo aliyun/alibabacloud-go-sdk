@@ -52,7 +52,7 @@ type GetScheduledReportsResponseBody struct {
 	//
 	// FE9C65D7-930F-57A5-A207-8C396329****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//
@@ -157,22 +157,37 @@ type GetScheduledReportsResponseBodyReports struct {
 	//
 	// 2025-01-01T22:59:59Z
 	CreatedTime *string `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The end time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+	// The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2025-01-01T23:59:59Z
-	EndTime         *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The list of legacy inspection items. Separate multiple values with commas. This field is maintained for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
+	//
+	// example:
+	//
+	// instance_info,resource_usage
 	InspectionItems *string `json:"InspectionItems,omitempty" xml:"InspectionItems,omitempty"`
 	// The region ID.
 	//
 	// example:
 	//
 	// cn-beijing
-	RegionId       *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The language of the report. Valid values: zh-CN for Simplified Chinese, zh-TW for Traditional Chinese, en-US for English, and ja-JP for Japanese.
+	//
+	// example:
+	//
+	// zh-CN
 	ReportLanguage *string `json:"ReportLanguage,omitempty" xml:"ReportLanguage,omitempty"`
-	ReportType     *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
-	// The start time of the inspection. Format: YYYY-MM-DDTHH:mm:ssZ.
+	// The report type. Valid values: mysql for the standard inspection compatibility type and rds_custom_report for the extended report type.
+	//
+	// example:
+	//
+	// mysql
+	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
+	// The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//

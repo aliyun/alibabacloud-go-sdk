@@ -286,6 +286,14 @@ func (client *Client) ChatMessagesTaskStopWithContext(ctx context.Context, reque
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.FlowId) {
+		query["FlowId"] = request.FlowId
+	}
+
+	if !dara.IsNil(request.ScheduleId) {
+		query["ScheduleId"] = request.ScheduleId
+	}
+
 	if !dara.IsNil(request.TaskId) {
 		query["TaskId"] = request.TaskId
 	}
@@ -655,20 +663,28 @@ func (client *Client) CreateContextDatabaseMemberWithContext(ctx context.Context
 //
 // Description:
 //
-// For write operations, you can specify a ClientToken to ensure idempotency. If no ClientToken is provided, the backend automatically generates one. Upon successful creation, the complete information of the created object is returned, including the ID that can be used for subsequent queries or updates.
+// You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one.
 //
-// @param request - CreateContextDatabaseSyncConnectionRequest
+// Upon successful creation, the complete information of the created object is returned. The returned Id can be used for subsequent queries or updates.
+//
+// @param tmpReq - CreateContextDatabaseSyncConnectionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateContextDatabaseSyncConnectionResponse
-func (client *Client) CreateContextDatabaseSyncConnectionWithContext(ctx context.Context, request *CreateContextDatabaseSyncConnectionRequest, runtime *dara.RuntimeOptions) (_result *CreateContextDatabaseSyncConnectionResponse, _err error) {
+func (client *Client) CreateContextDatabaseSyncConnectionWithContext(ctx context.Context, tmpReq *CreateContextDatabaseSyncConnectionRequest, runtime *dara.RuntimeOptions) (_result *CreateContextDatabaseSyncConnectionResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateContextDatabaseSyncConnectionShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.EgressAllowlist) {
+		request.EgressAllowlistShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.EgressAllowlist, dara.String("EgressAllowlist"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AuthKind) {
 		query["AuthKind"] = request.AuthKind
@@ -682,8 +698,16 @@ func (client *Client) CreateContextDatabaseSyncConnectionWithContext(ctx context
 		query["DisplayName"] = request.DisplayName
 	}
 
+	if !dara.IsNil(request.EgressAllowlistShrink) {
+		query["EgressAllowlist"] = request.EgressAllowlistShrink
+	}
+
 	if !dara.IsNil(request.PluginId) {
 		query["PluginId"] = request.PluginId
+	}
+
+	if !dara.IsNil(request.SourceDomain) {
+		query["SourceDomain"] = request.SourceDomain
 	}
 
 	if !dara.IsNil(request.WorkspaceId) {
@@ -1196,6 +1220,10 @@ func (client *Client) CreateSandboxTemplateWithContext(ctx context.Context, tmpR
 		query["DefaultCpu"] = request.DefaultCpu
 	}
 
+	if !dara.IsNil(request.DefaultDisk) {
+		query["DefaultDisk"] = request.DefaultDisk
+	}
+
 	if !dara.IsNil(request.DefaultMemory) {
 		query["DefaultMemory"] = request.DefaultMemory
 	}
@@ -1489,21 +1517,21 @@ func (client *Client) DeleteApiKeyWithContext(ctx context.Context, request *Dele
 
 // Summary:
 //
-// Deletes an RDS AI application instance.
+// Deletes an ApsaraDB RDS AI application instance.
 //
 // Description:
 //
-// ### Applicable DPI engine
+// ### Supported DPI engines
 //
-// # RDS PostgreSQL
+// # ApsaraDB RDS for PostgreSQL
 //
 // ### Related feature documentation
 //
-//	Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+//	Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
 //
 // [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
 //
-//	Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must [manual release the instance](https://help.aliyun.com/document_detail/96749.html) and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and [EIP](https://help.aliyun.com/document_detail/121527.html).
+//	Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a [manual release](https://help.aliyun.com/document_detail/96749.html) of the instance and delete the [Internet NAT gateway](https://help.aliyun.com/document_detail/121139.html) and the [EIP](https://help.aliyun.com/document_detail/121527.html).
 //
 // @param request - DeleteAppInstanceRequest
 //
@@ -1518,6 +1546,10 @@ func (client *Client) DeleteAppInstanceWithContext(ctx context.Context, request 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ArchiveToOss) {
+		query["ArchiveToOss"] = request.ArchiveToOss
+	}
+
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
 	}
@@ -2161,11 +2193,11 @@ func (client *Client) DescribeAppInstancesWithContext(ctx context.Context, reque
 //
 // Description:
 //
-// ### Applicable engine
+// ### Supported engines
 //
 // # RDS Supabase
 //
-// ### Related documentation
+// ### Related feature documentation
 //
 // [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
 //
@@ -2991,7 +3023,7 @@ func (client *Client) DescribeMonitorDataWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Queries a list of sandbox templates used to create Supabase sandboxes.
+// Queries a list of sandbox templates for creating Supabase sandboxes.
 //
 // Description:
 //
@@ -2999,7 +3031,7 @@ func (client *Client) DescribeMonitorDataWithContext(ctx context.Context, tmpReq
 //
 // # RDS Supabase
 //
-// ### Related feature documentation
+// ### Related documentation
 //
 // [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
 //
@@ -3257,6 +3289,91 @@ func (client *Client) EnableAgentRuntimeWithContext(ctx context.Context, request
 
 // Summary:
 //
+// Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.
+//
+// @param request - GetAgentUsageEntitlementRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAgentUsageEntitlementResponse
+func (client *Client) GetAgentUsageEntitlementWithContext(ctx context.Context, request *GetAgentUsageEntitlementRequest, runtime *dara.RuntimeOptions) (_result *GetAgentUsageEntitlementResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgentUsageEntitlement"),
+		Version:     dara.String("2025-05-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentUsageEntitlementResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the total settled Credit usage, usage by category, and daily trends for a specified month.
+//
+// @param request - GetAgentUsageOverviewRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAgentUsageOverviewResponse
+func (client *Client) GetAgentUsageOverviewWithContext(ctx context.Context, request *GetAgentUsageOverviewRequest, runtime *dara.RuntimeOptions) (_result *GetAgentUsageOverviewResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GroupBy) {
+		query["GroupBy"] = request.GroupBy
+	}
+
+	if !dara.IsNil(request.Month) {
+		query["Month"] = request.Month
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgentUsageOverview"),
+		Version:     dara.String("2025-05-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentUsageOverviewResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the list of large language models supported by the current RDS Supabase AI gateway.
 //
 // Description:
@@ -3352,11 +3469,11 @@ func (client *Client) GetChatModelWithContext(ctx context.Context, request *GetC
 
 // Summary:
 //
-// Queries the credit consumption trends and totals for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. The results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
+// Queries the credit consumption trends and total amount for the caller account within a specified time range. When WorkspaceId is specified, the statistics apply to a single workspace. When omitted, the statistics aggregate all workspaces under the account. Results are bucketed by hour or day, billing item, and applicable context evolution sub-item. MemberId only filters records and does not split buckets by member. To obtain only the total amount for the range, you can omit Interval and read TotalCredits. To rank by member, call GetContextDatabaseCreditUsageSummaryByMember.
 //
 // Description:
 //
-// Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, it aggregates all workspaces under the account dimension (primary account UID). Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
+// Queries the credit consumption of the caller account within a specified UTC time range, bucketed by hour or day and by billing item. When WorkspaceId is provided, the query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. When omitted, the query aggregates all workspaces at the account dimension, identified by the primary account UID. Buckets are sorted strictly by BucketStart, Item, and SubItem. Unpriced records are not included in Credits. Note that member filtering does not split buckets. To view details by member, use ListContextDatabaseCreditUsageRecords or GetContextDatabaseCreditUsageSummaryByMember. Credit is represented as a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places.
 //
 // @param request - GetContextDatabaseCreditUsageSummaryRequest
 //
@@ -3424,11 +3541,11 @@ func (client *Client) GetContextDatabaseCreditUsageSummaryWithContext(ctx contex
 
 // Summary:
 //
-// Queries the member credit consumption ranking for a single workspace under the caller\\"s account within a specified time range. Returns one aggregated record per member covering the entire range, paginated and sorted by total credits in descending order, without bucketing by hour or day. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call `ListContextDatabaseCreditUsageRecords`.
+// Queries the ranking of member credit consumption for a single workspace within the caller\\"s account over a specified time range. Returns one aggregated record per member covering the entire range, paginated in descending order of total credits, without hourly or daily bucketing. The total count for pagination is the number of members matching the filter criteria, not the number of metering records. To view individual records, call ListContextDatabaseCreditUsageRecords.
 //
 // Description:
 //
-// Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as a decimal string (1 credit = 1 CNY, up to 6 decimal places), and the value is null if a member has no priced records.
+// Aggregates and ranks the credit consumption of a single workspace by member within a specified UTC time range, with one row per member. This operation uses a fixed workspace dimension: WorkspaceId is required and its ownership is verified (locked workspaces can still be queried), and there are no Dimension, Interval, or sorting input parameters. Members are returned in descending order of aggregated credits. Pagination and ranking are handled by the upstream service. This layer does not re-sort, re-price, or drop rows, so Total represents the number of filtered members rather than the number of records. Credits are returned as decimal strings (1 credit = 1 CNY, up to 6 decimal places), and the value is null for members without priced records.
 //
 // @param request - GetContextDatabaseCreditUsageSummaryByMemberRequest
 //
@@ -3496,7 +3613,7 @@ func (client *Client) GetContextDatabaseCreditUsageSummaryByMemberWithContext(ct
 
 // Summary:
 //
-// Retrieves the details of a datasource configuration.
+// Retrieves the details of a data source.
 //
 // Description:
 //
@@ -3964,7 +4081,7 @@ func (client *Client) GetContextDatabaseSyncSourceSelectionWithContext(ctx conte
 
 // Summary:
 //
-// Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries a single workspace. If omitted, aggregates the data of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query amounts, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
+// Queries the context database usage of the caller account within a specified time range. If `WorkspaceId` is specified, queries the usage of a single workspace. If omitted, aggregates the usage of all workspaces under the account. Returns fixed metering items with their units and quantities, and fills in zeros for items with no data. This operation does not return a separate credit amount field. To query the amount, call `ListContextDatabaseCreditUsageRecords` or `GetContextDatabaseCreditUsageSummary`.
 //
 // Description:
 //
@@ -4049,6 +4166,10 @@ func (client *Client) GetConversationsWithContext(ctx context.Context, request *
 
 	if !dara.IsNil(request.Pinned) {
 		query["Pinned"] = request.Pinned
+	}
+
+	if !dara.IsNil(request.ScheduleId) {
+		query["ScheduleId"] = request.ScheduleId
 	}
 
 	if !dara.IsNil(request.SortBy) {
@@ -4215,6 +4336,10 @@ func (client *Client) GetMessagesWithContext(ctx context.Context, request *GetMe
 		query["Limit"] = request.Limit
 	}
 
+	if !dara.IsNil(request.ScheduleId) {
+		query["ScheduleId"] = request.ScheduleId
+	}
+
 	if !dara.IsNil(request.WorkspaceId) {
 		query["WorkspaceId"] = request.WorkspaceId
 	}
@@ -4346,7 +4471,7 @@ func (client *Client) GetScheduledInstancesWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries all inspection reports for a specified scheduled task. Supports filtering by time range and pagination.
+// Queries all inspection reports for a specified scheduled task, and supports filtering by time range and pagination.
 //
 // @param request - GetScheduledReportsRequest
 //
@@ -4470,7 +4595,7 @@ func (client *Client) GetSkillWithContext(ctx context.Context, request *GetSkill
 
 // Summary:
 //
-// Queries the list of individual inspection reports for all non-scheduled tasks under a specified user, with pagination support.
+// Queries a paginated list of individual inspection reports for all non-scheduled tasks under a specified user.
 //
 // @param request - GetStandAloneReportsRequest
 //
@@ -4520,6 +4645,130 @@ func (client *Client) GetStandAloneReportsWithContext(ctx context.Context, reque
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetStandAloneReportsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.
+//
+// @param request - ListAgentUsageConversationsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentUsageConversationsResponse
+func (client *Client) ListAgentUsageConversationsWithContext(ctx context.Context, request *ListAgentUsageConversationsRequest, runtime *dara.RuntimeOptions) (_result *ListAgentUsageConversationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ChannelIds) {
+		query["ChannelIds"] = request.ChannelIds
+	}
+
+	if !dara.IsNil(request.Cursor) {
+		query["Cursor"] = request.Cursor
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["Limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.ModelIds) {
+		query["ModelIds"] = request.ModelIds
+	}
+
+	if !dara.IsNil(request.Month) {
+		query["Month"] = request.Month
+	}
+
+	if !dara.IsNil(request.Sources) {
+		query["Sources"] = request.Sources
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentUsageConversations"),
+		Version:     dara.String("2025-05-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentUsageConversationsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the settled credit usage aggregated by message for a specified session by using paging.
+//
+// @param request - ListAgentUsageMessagesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentUsageMessagesResponse
+func (client *Client) ListAgentUsageMessagesWithContext(ctx context.Context, request *ListAgentUsageMessagesRequest, runtime *dara.RuntimeOptions) (_result *ListAgentUsageMessagesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConversationId) {
+		query["ConversationId"] = request.ConversationId
+	}
+
+	if !dara.IsNil(request.Cursor) {
+		query["Cursor"] = request.Cursor
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["Limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.ModelIds) {
+		query["ModelIds"] = request.ModelIds
+	}
+
+	if !dara.IsNil(request.Month) {
+		query["Month"] = request.Month
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentUsageMessages"),
+		Version:     dara.String("2025-05-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentUsageMessagesResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -4588,11 +4837,11 @@ func (client *Client) ListApiKeysWithContext(ctx context.Context, request *ListA
 
 // Summary:
 //
-// Lists the API keys for a context database.
+// Lists ContextDB API keys.
 //
 // Description:
 //
-// Lists the API keys under a specified member. The plaintext key values are not returned.
+// Lists the API keys under a specified member without returning the plaintext.
 //
 // @param request - ListContextDatabaseApiKeysRequest
 //
@@ -4648,11 +4897,11 @@ func (client *Client) ListContextDatabaseApiKeysWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the credit consumption of the caller account within a specified time range by using paging, where each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are in descending order of request time, but sorting by credits is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, call GetContextDatabaseCreditUsageSummary.
+// Queries the credit consumption of the caller account within a specified time range by using paging. Each result corresponds to a metering record. You can query a single workspace or all workspaces under the account, excluding storage items that do not consume credits. By default, results are sorted in descending order of request time, but sorting by credit is supported. Metering records are written asynchronously, so recent usage may not be displayed. To view time trends, invoke GetContextDatabaseCreditUsageSummary.
 //
 // Description:
 //
-// Queries the paginated credit consumption details of the caller account within a specified UTC time range. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credits. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension (primary account UID). Storage billing items do not consume credits and do not appear in the details. Credits are represented as decimal strings (1 credit = 1 CNY, up to 6 decimal places). Records that cannot be priced are null and are not included in the aggregated amount.
+// Queries the credit consumption details of the caller account within a specified UTC time range in a paginated manner. Each record corresponds to a metered read or write request for a knowledge base or memory base, or a write request for a knowledge base. The credit amount is frozen at the time of metering and does not change afterward. By default, results are sorted in descending order of request time, but can be sorted by credit. Sorting only changes the order within a page and does not change the total count or the record set. If WorkspaceId is specified, paged query is at the workspace dimension, verifying ownership, and locked workspaces can still be queried. If omitted, paged query aggregates all workspaces under the account dimension, which is the primary account UID. Storage billing items do not consume credits and do not appear in the details. The credit is a decimal string, where 1 credit equals 1 CNY, with up to 6 decimal places. Records that cannot be priced are null and are not included in the total amount.
 //
 // @param request - ListContextDatabaseCreditUsageRecordsRequest
 //
@@ -4732,11 +4981,11 @@ func (client *Client) ListContextDatabaseCreditUsageRecordsWithContext(ctx conte
 
 // Summary:
 //
-// Lists ContextDB members.
+// Lists the members of a ContextDB.
 //
 // Description:
 //
-// Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.
+// Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.
 //
 // @param request - ListContextDatabaseMembersRequest
 //
@@ -4792,9 +5041,9 @@ func (client *Client) ListContextDatabaseMembersWithContext(ctx context.Context,
 //
 // Description:
 //
-// By default, the list operation returns paginated results. The Page and PageSize parameters are optional.
+// By default, this list operation returns paginated results. The Page and PageSize parameters are optional.
 //
-// The Data field in the response is returned as an array, and Total indicates the total number of matching entries.
+// The Data list field in the response is returned as an array. The Total field indicates the total number of entries that meet the specified conditions.
 //
 // @param request - ListContextDatabaseSyncConnectionsRequest
 //
@@ -5030,9 +5279,7 @@ func (client *Client) ListContextDatabaseSyncJobsWithContext(ctx context.Context
 //
 // Description:
 //
-// This operation returns a fixed-length array of available plugins in the workspace and does not support pagination.
-//
-// The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
+// This operation returns a fixed-length array of available plugins in the workspace. Pagination is not supported. The Data list field in the response is returned as an array, and Total indicates the total number of items that meet the conditions.
 //
 // @param request - ListContextDatabaseSyncPluginsRequest
 //
@@ -5478,7 +5725,7 @@ func (client *Client) ListCustomAgentWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// 获取 RDS PG AI 网关指标
+// Retrieves ApsaraDB RDS for PostgreSQL AI gateway metrics.
 //
 // @param request - ListLLMGatewayMetricsRequest
 //
@@ -5612,7 +5859,7 @@ func (client *Client) ListLLMTokenUsageWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the list of basic information about all inspection configurations under a specified user UID.
+// Queries a list of basic information about all inspection configurations for a specified user ID.
 //
 // @param request - ListScheduledTasksRequest
 //
@@ -5740,7 +5987,7 @@ func (client *Client) ListSkillWithContext(ctx context.Context, request *ListSki
 //
 // Description:
 //
-// ### Supported engines
+// ### Supported engine
 //
 // # ApsaraDB RDS for PostgreSQL
 //
@@ -5797,6 +6044,10 @@ func (client *Client) ModifyAppInstanceWithContext(ctx context.Context, tmpReq *
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.VSwitchId) {
+		query["VSwitchId"] = request.VSwitchId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -6404,11 +6655,11 @@ func (client *Client) ModifyMessagesFeedbacksWithContext(ctx context.Context, re
 //
 // Description:
 //
-// ### Supported engines
+// ### Applicable engines
 //
 // # RDS Supabase
 //
-// ### Related documentation
+// ### Related feature documentation
 //
 // [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
 //
@@ -6433,6 +6684,10 @@ func (client *Client) ModifySandboxTemplateWithContext(ctx context.Context, tmpR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.DefaultCpu) {
 		query["DefaultCpu"] = request.DefaultCpu
+	}
+
+	if !dara.IsNil(request.DefaultDisk) {
+		query["DefaultDisk"] = request.DefaultDisk
 	}
 
 	if !dara.IsNil(request.DefaultMemory) {
@@ -7534,24 +7789,30 @@ func (client *Client) UpdateContextDatabaseMemberWithContext(ctx context.Context
 
 // Summary:
 //
-// Updates the metadata of a data source.
+// Updates datasource metadata.
 //
 // Description:
 //
-// For write operations, you can specify a ClientToken to ensure idempotence. If you do not specify it, the backend automatically generates one.
+// For write operations, you can pass ClientToken to ensure idempotency. If not provided, the backend automatically generates one.
 //
-// @param request - UpdateContextDatabaseSyncConnectionRequest
+// @param tmpReq - UpdateContextDatabaseSyncConnectionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return UpdateContextDatabaseSyncConnectionResponse
-func (client *Client) UpdateContextDatabaseSyncConnectionWithContext(ctx context.Context, request *UpdateContextDatabaseSyncConnectionRequest, runtime *dara.RuntimeOptions) (_result *UpdateContextDatabaseSyncConnectionResponse, _err error) {
+func (client *Client) UpdateContextDatabaseSyncConnectionWithContext(ctx context.Context, tmpReq *UpdateContextDatabaseSyncConnectionRequest, runtime *dara.RuntimeOptions) (_result *UpdateContextDatabaseSyncConnectionResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &UpdateContextDatabaseSyncConnectionShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.EgressAllowlist) {
+		request.EgressAllowlistShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.EgressAllowlist, dara.String("EgressAllowlist"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
@@ -7563,6 +7824,10 @@ func (client *Client) UpdateContextDatabaseSyncConnectionWithContext(ctx context
 
 	if !dara.IsNil(request.DisplayName) {
 		query["DisplayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.EgressAllowlistShrink) {
+		query["EgressAllowlist"] = request.EgressAllowlistShrink
 	}
 
 	if !dara.IsNil(request.WorkspaceId) {

@@ -26,7 +26,7 @@ type iListScheduledTasksResponseBody interface {
 }
 
 type ListScheduledTasksResponseBody struct {
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListScheduledTasksResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -157,11 +157,11 @@ type ListScheduledTasksResponseBodySchedules struct {
 	//
 	// 2026-02-04T06:51:24Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The inspection description.
+	// The description of the inspection.
 	//
 	// example:
 	//
-	// Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day
+	// Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
 	//
@@ -181,12 +181,17 @@ type ListScheduledTasksResponseBodySchedules struct {
 	//
 	// 	- Sunday: Sunday
 	//
-	// ### Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+	// ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
 	//
 	// example:
 	//
 	// Monday
-	Frequency       *string `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
+	Frequency *string `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
+	// The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. The complete execution scope of a custom template is subject to the template content.
+	//
+	// example:
+	//
+	// instance_info,resource_usage
 	InspectionItems *string `json:"InspectionItems,omitempty" xml:"InspectionItems,omitempty"`
 	// The number of task instances.
 	//
@@ -194,15 +199,30 @@ type ListScheduledTasksResponseBodySchedules struct {
 	//
 	// 1
 	InstanceCount *int64 `json:"InstanceCount,omitempty" xml:"InstanceCount,omitempty"`
-	// The task name.
+	// The name of the task.
 	//
 	// example:
 	//
 	// Inspection test
-	Name           *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	RegionId       *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The region ID.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
+	//
+	// example:
+	//
+	// zh-CN
 	ReportLanguage *string `json:"ReportLanguage,omitempty" xml:"ReportLanguage,omitempty"`
-	ReportType     *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
+	// The report type. mysql indicates the standard inspection compatibility type, and rds_custom_report indicates the extended report type.
+	//
+	// example:
+	//
+	// mysql
+	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
 	// The ID of the scheduled inspection configuration.
 	//
 	// example:
@@ -215,8 +235,18 @@ type ListScheduledTasksResponseBodySchedules struct {
 	//
 	// 18:00:00Z
 	TaskStartTime *string `json:"TaskStartTime,omitempty" xml:"TaskStartTime,omitempty"`
-	TemplateId    *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	TemplateName  *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
+	// The ID of the inspection template associated with the scheduled inspection task.
+	//
+	// example:
+	//
+	// system-default-mysql-template
+	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
+	// The name of the inspection template associated with the scheduled inspection task.
+	//
+	// example:
+	//
+	// MySQL default inspection template
+	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 	// The inspection time range. Default value: the last 24 hours. Valid values: 1 to 168 (up to 7 days).
 	//
 	// example:

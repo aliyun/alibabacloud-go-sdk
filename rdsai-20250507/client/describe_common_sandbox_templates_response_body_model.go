@@ -20,13 +20,13 @@ type iDescribeCommonSandboxTemplatesResponseBody interface {
 }
 
 type DescribeCommonSandboxTemplatesResponseBody struct {
-	// A reserved parameter. You do not need to specify this parameter.
+	// A reserved parameter. You can ignore this parameter.
 	//
 	// example:
 	//
 	// None
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that determines the start point of the query. Set this parameter to empty to start the query from the beginning.
+	// The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
 	//
 	// example:
 	//
@@ -100,31 +100,37 @@ func (s *DescribeCommonSandboxTemplatesResponseBody) Validate() error {
 }
 
 type DescribeCommonSandboxTemplatesResponseBodyTemplates struct {
-	// The default number of CPUs for a sandbox created by using this template.
+	// The default number of CPUs for sandboxes created by using this template.
 	//
 	// example:
 	//
 	// 1
 	DefaultCpu *string `json:"DefaultCpu,omitempty" xml:"DefaultCpu,omitempty"`
-	// The default memory size for a sandbox created by using this template. The unit ends with Gi.
+	// The default disk space for sandboxes created by using this template.
+	//
+	// example:
+	//
+	// 30Gi
+	DefaultDisk *string `json:"DefaultDisk,omitempty" xml:"DefaultDisk,omitempty"`
+	// The default memory size for sandboxes created by using this template, in Gi.
 	//
 	// example:
 	//
 	// 1Gi
 	DefaultMemory *string `json:"DefaultMemory,omitempty" xml:"DefaultMemory,omitempty"`
-	// The default number of prewarmed sandboxes.
+	// The default number of pre-warmed sandboxes.
 	//
 	// example:
 	//
 	// 1
 	DefaultReplicas *int64 `json:"DefaultReplicas,omitempty" xml:"DefaultReplicas,omitempty"`
-	// The sandbox template description.
+	// The description of the sandbox template.
 	//
 	// example:
 	//
 	// Execute user-provided Python code in the sandbox environment. Runs any Python script the user provides and returns the output.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The sandbox template name.
+	// The name of the sandbox template.
 	//
 	// example:
 	//
@@ -142,6 +148,10 @@ func (s DescribeCommonSandboxTemplatesResponseBodyTemplates) GoString() string {
 
 func (s *DescribeCommonSandboxTemplatesResponseBodyTemplates) GetDefaultCpu() *string {
 	return s.DefaultCpu
+}
+
+func (s *DescribeCommonSandboxTemplatesResponseBodyTemplates) GetDefaultDisk() *string {
+	return s.DefaultDisk
 }
 
 func (s *DescribeCommonSandboxTemplatesResponseBodyTemplates) GetDefaultMemory() *string {
@@ -162,6 +172,11 @@ func (s *DescribeCommonSandboxTemplatesResponseBodyTemplates) GetName() *string 
 
 func (s *DescribeCommonSandboxTemplatesResponseBodyTemplates) SetDefaultCpu(v string) *DescribeCommonSandboxTemplatesResponseBodyTemplates {
 	s.DefaultCpu = &v
+	return s
+}
+
+func (s *DescribeCommonSandboxTemplatesResponseBodyTemplates) SetDefaultDisk(v string) *DescribeCommonSandboxTemplatesResponseBodyTemplates {
+	s.DefaultDisk = &v
 	return s
 }
 

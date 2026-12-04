@@ -50,7 +50,7 @@ type CreateContextDatabaseSyncConnectionResponseBody struct {
 	//
 	// id-001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

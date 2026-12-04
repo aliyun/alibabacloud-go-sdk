@@ -22,7 +22,7 @@ type iCreateInspectionTaskResponseBody interface {
 type CreateInspectionTaskResponseBody struct {
 	// The result.
 	Data *CreateInspectionTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateInspectionTaskResponseBody struct {
 	//
 	// FE9C65D7-930F-57A5-A207-8C396329****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The request result.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *CreateInspectionTaskResponseBody) Validate() error {
 }
 
 type CreateInspectionTaskResponseBodyData struct {
-	// The inspection task ID.
+	// The ID of the inspection task.
 	//
 	// example:
 	//

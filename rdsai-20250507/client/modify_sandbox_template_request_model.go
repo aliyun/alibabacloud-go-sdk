@@ -11,6 +11,8 @@ type iModifySandboxTemplateRequest interface {
 	GoString() string
 	SetDefaultCpu(v string) *ModifySandboxTemplateRequest
 	GetDefaultCpu() *string
+	SetDefaultDisk(v string) *ModifySandboxTemplateRequest
+	GetDefaultDisk() *string
 	SetDefaultMemory(v string) *ModifySandboxTemplateRequest
 	GetDefaultMemory() *string
 	SetImage(v string) *ModifySandboxTemplateRequest
@@ -34,19 +36,25 @@ type ModifySandboxTemplateRequest struct {
 	//
 	// 1
 	DefaultCpu *string `json:"DefaultCpu,omitempty" xml:"DefaultCpu,omitempty"`
+	// The default disk space for sandboxes created by using this template.
+	//
+	// example:
+	//
+	// 30Gi
+	DefaultDisk *string `json:"DefaultDisk,omitempty" xml:"DefaultDisk,omitempty"`
 	// The memory size for sandboxes created by using this template. Unit: GiB. Valid values: 1 to 8.
 	//
 	// example:
 	//
 	// 1Gi
 	DefaultMemory *string `json:"DefaultMemory,omitempty" xml:"DefaultMemory,omitempty"`
-	// The container image used for the sandbox template. Format: `[registry/]<repo>[:tag][@sha256:digest]`.
+	// The container image used by the sandbox template. Format: `[registry/]<repo>[:tag][@sha256:digest]`.
 	//
 	// example:
 	//
 	// registry.example.com/example/sandbox:1.0
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The instance ID of the AI application.
+	// The ID of the AI application instance.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +74,7 @@ type ModifySandboxTemplateRequest struct {
 	//
 	// 2
 	Replicas *int64 `json:"Replicas,omitempty" xml:"Replicas,omitempty"`
-	// The custom tags of the sandbox template. The key is the tag name, and the value is the tag value. You cannot use the system-reserved tag createdBy or the system-reserved tag hidden.
+	// The custom tags of the sandbox template. The key is the tag name, and the value is the tag value. You cannot use the system-reserved tags createdBy and hidden.
 	Tags map[string]*string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The ID of the sandbox template.
 	//
@@ -88,6 +96,10 @@ func (s ModifySandboxTemplateRequest) GoString() string {
 
 func (s *ModifySandboxTemplateRequest) GetDefaultCpu() *string {
 	return s.DefaultCpu
+}
+
+func (s *ModifySandboxTemplateRequest) GetDefaultDisk() *string {
+	return s.DefaultDisk
 }
 
 func (s *ModifySandboxTemplateRequest) GetDefaultMemory() *string {
@@ -120,6 +132,11 @@ func (s *ModifySandboxTemplateRequest) GetTemplateId() *string {
 
 func (s *ModifySandboxTemplateRequest) SetDefaultCpu(v string) *ModifySandboxTemplateRequest {
 	s.DefaultCpu = &v
+	return s
+}
+
+func (s *ModifySandboxTemplateRequest) SetDefaultDisk(v string) *ModifySandboxTemplateRequest {
+	s.DefaultDisk = &v
 	return s
 }
 

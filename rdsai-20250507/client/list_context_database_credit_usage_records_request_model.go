@@ -32,7 +32,7 @@ type iListContextDatabaseCreditUsageRecordsRequest interface {
 }
 
 type ListContextDatabaseCreditUsageRecordsRequest struct {
-	// The end time of the query range, exclusive. It must be later than StartTime. Use the ISO 8601 time format, such as `2026-10-15T00:00:00Z` (UTC). The maximum length of the query range is 31 days. If the limit is exceeded, InvalidParameter is returned.
+	// The end time of the query range, exclusive of this moment. It must be later than StartTime. Use the ISO 8601 time format, such as 2026-10-15T00:00:00Z (UTC). The maximum length of the query range is 31 days. If the limit is exceeded, InvalidParameter is returned.
 	//
 	// This parameter is required.
 	//
@@ -40,43 +40,43 @@ type ListContextDatabaseCreditUsageRecordsRequest struct {
 	//
 	// 2026-10-15T00:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The billing item used to filter records. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth). If omitted, all billing items that consume credits are included. Storage items or unlisted values return InvalidParameter.
+	// The billing item used to filter records. Supported values include KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution). If omitted, all billing items that consume credits are included. Storage items or unlisted values return InvalidParameter.
 	//
 	// example:
 	//
 	// ContextGrowth
 	Item *string `json:"Item,omitempty" xml:"Item,omitempty"`
-	// The member ID used to filter records. If specified, WorkspaceId must also be provided. Otherwise, InvalidParameter is returned. A member ID is unique only within its workspace. This parameter only filters data and does not change the caller identity. Records without a member ID are not matched.
+	// The member ID used to filter records. If specified, WorkspaceId must also be provided; otherwise, InvalidParameter is returned. A member ID is unique only within its workspace. This parameter only filters data and does not change the caller identity. Records without a member ID are not matched.
 	//
 	// example:
 	//
 	// mb-abcdefghijklmno
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The page number, starting from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The maximum number of records to return per page. Valid values: 1 to 200. Default value: 50. The pagination offset (Page - 1) × PageSize must not exceed 10,000.
+	// The maximum number of records returned per page. Valid values: 1 to 200. Default value: 50. The pagination offset, calculated as (Page - 1) × PageSize, must not exceed 10,000.
 	//
 	// example:
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The field by which to sort. Only credits is supported. If omitted, results are sorted in descending order of request time. Specifying a sort field does not change the total number of filtered records.
+	// The field used for sorting. Only credits is supported. If omitted, the results are sorted in descending order of request time. Specifying a sort field does not change the total number of filtered records.
 	//
 	// example:
 	//
 	// credits
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The sort order. Valid values: asc for ascending order and desc for descending order. The values are case-insensitive. The default value is desc when SortBy is specified. If only SortOrder is provided, InvalidParameter is returned. When sorting by credits, unpriced records are always placed at the end, and records with the same amount are sorted in descending order of request time.
+	// The sort order. Valid values: asc for ascending order and desc for descending order. The values are case-insensitive. If SortBy is specified, the default value is desc. If only SortOrder is provided, InvalidParameter is returned. When sorting by credit, unpriced records are always placed at the end, and records with the same amount are sorted in descending order of request time.
 	//
 	// example:
 	//
 	// desc
 	SortOrder *string `json:"SortOrder,omitempty" xml:"SortOrder,omitempty"`
-	// The start time of the query range, inclusive. Use the ISO 8601 time format, such as `2026-09-15T00:00:00Z` (UTC).
+	// The start time of the query range, inclusive of this moment. Use the ISO 8601 time format, such as 2026-09-15T00:00:00Z (UTC).
 	//
 	// This parameter is required.
 	//
@@ -84,7 +84,7 @@ type ListContextDatabaseCreditUsageRecordsRequest struct {
 	//
 	// 2026-09-15T00:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The context growth sub-item used to filter records. Valid values: KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). The values are case-sensitive. If only SubItem is provided, the billing item is automatically restricted to ContextGrowth. If other Item values are provided simultaneously or the sub-item is not in the list, InvalidParameter is returned.
+	// The context evolution sub-item used to filter records. Supported values include KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). These values are case-sensitive. If only SubItem is provided, the billing item is automatically restricted to ContextGrowth. If other Item values are provided simultaneously or the sub-item is not in the list, InvalidParameter is returned.
 	//
 	// example:
 	//

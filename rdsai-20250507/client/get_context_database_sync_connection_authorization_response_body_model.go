@@ -132,7 +132,7 @@ type GetContextDatabaseSyncConnectionAuthorizationResponseBodyData struct {
 	//
 	// app
 	AuthKind *string `json:"AuthKind,omitempty" xml:"AuthKind,omitempty"`
-	// The authorization status.
+	// The authorization state.
 	//
 	// example:
 	//
@@ -150,6 +150,8 @@ type GetContextDatabaseSyncConnectionAuthorizationResponseBodyData struct {
 	//
 	// R&D team DingTalk data source
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The egress allowlist that takes effect for the connection, which includes the origin of SourceDomain. This value is null if it is not configured.
+	EgressAllowlist []*string `json:"EgressAllowlist,omitempty" xml:"EgressAllowlist,omitempty" type:"Repeated"`
 	// The connection ID, which is a system-generated UUID.
 	//
 	// example:
@@ -186,6 +188,12 @@ type GetContextDatabaseSyncConnectionAuthorizationResponseBodyData struct {
 	//
 	// 2026-09-23T10:00:00+08:00
 	SecretUpdatedAt *string `json:"SecretUpdatedAt,omitempty" xml:"SecretUpdatedAt,omitempty"`
+	// The base URL of the privately deployed instance. This value is null for cloud plugins or when it is not configured.
+	//
+	// example:
+	//
+	// https://kb.example.com/wiki
+	SourceDomain *string `json:"SourceDomain,omitempty" xml:"SourceDomain,omitempty"`
 	// The update time.
 	//
 	// example:
@@ -224,6 +232,10 @@ func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) GetDispl
 	return s.DisplayName
 }
 
+func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) GetEgressAllowlist() []*string {
+	return s.EgressAllowlist
+}
+
 func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) GetId() *string {
 	return s.Id
 }
@@ -246,6 +258,10 @@ func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) GetSecre
 
 func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) GetSecretUpdatedAt() *string {
 	return s.SecretUpdatedAt
+}
+
+func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) GetSourceDomain() *string {
+	return s.SourceDomain
 }
 
 func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) GetUpdatedAt() *string {
@@ -276,6 +292,11 @@ func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) SetDispl
 	return s
 }
 
+func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) SetEgressAllowlist(v []*string) *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData {
+	s.EgressAllowlist = v
+	return s
+}
+
 func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) SetId(v string) *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData {
 	s.Id = &v
 	return s
@@ -303,6 +324,11 @@ func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) SetSecre
 
 func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) SetSecretUpdatedAt(v string) *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData {
 	s.SecretUpdatedAt = &v
+	return s
+}
+
+func (s *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData) SetSourceDomain(v string) *GetContextDatabaseSyncConnectionAuthorizationResponseBodyData {
+	s.SourceDomain = &v
 	return s
 }
 

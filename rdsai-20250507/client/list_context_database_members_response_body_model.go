@@ -24,7 +24,7 @@ type ListContextDatabaseMembersResponseBody struct {
 	//
 	// example:
 	//
-	// (null)
+	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The list of members.
 	Members []*ListContextDatabaseMembersResponseBodyMembers `json:"Members,omitempty" xml:"Members,omitempty" type:"Repeated"`

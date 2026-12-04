@@ -22,13 +22,13 @@ type iGetConversationsResponseBody interface {
 type GetConversationsResponseBody struct {
 	// The request result.
 	Data []*GetConversationsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Indicates whether more pages are available.
+	// Indicates whether more pages exist.
 	//
 	// example:
 	//
 	// true
 	HasMore *string `json:"HasMore,omitempty" xml:"HasMore,omitempty"`
-	// The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100. Default value: 100.
+	// The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100. Default value: 100.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type GetConversationsResponseBodyData struct {
 	//
 	// Test searching for RDS resources
 	Introduction *string `json:"Introduction,omitempty" xml:"Introduction,omitempty"`
-	// Indicates whether the session is running.
+	// The running status of the session.
 	//
 	// example:
 	//
@@ -130,6 +130,18 @@ type GetConversationsResponseBodyData struct {
 	//
 	// Search for RDS resources
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ID of the message that first triggered the scheduled task. This parameter is returned only when a scheduled task is specified.
+	//
+	// example:
+	//
+	// 7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2
+	ScheduledMessageId *string `json:"ScheduledMessageId,omitempty" xml:"ScheduledMessageId,omitempty"`
+	// The trigger type of the first run of the scheduled task. This parameter is returned only when the task run record provides a trigger type.
+	//
+	// example:
+	//
+	// scheduled
+	ScheduledTriggerType *string `json:"ScheduledTriggerType,omitempty" xml:"ScheduledTriggerType,omitempty"`
 	// The session status.
 	//
 	// example:
@@ -172,6 +184,14 @@ func (s *GetConversationsResponseBodyData) GetName() *string {
 	return s.Name
 }
 
+func (s *GetConversationsResponseBodyData) GetScheduledMessageId() *string {
+	return s.ScheduledMessageId
+}
+
+func (s *GetConversationsResponseBodyData) GetScheduledTriggerType() *string {
+	return s.ScheduledTriggerType
+}
+
 func (s *GetConversationsResponseBodyData) GetStatus() *string {
 	return s.Status
 }
@@ -202,6 +222,16 @@ func (s *GetConversationsResponseBodyData) SetIsRunning(v bool) *GetConversation
 
 func (s *GetConversationsResponseBodyData) SetName(v string) *GetConversationsResponseBodyData {
 	s.Name = &v
+	return s
+}
+
+func (s *GetConversationsResponseBodyData) SetScheduledMessageId(v string) *GetConversationsResponseBodyData {
+	s.ScheduledMessageId = &v
+	return s
+}
+
+func (s *GetConversationsResponseBodyData) SetScheduledTriggerType(v string) *GetConversationsResponseBodyData {
+	s.ScheduledTriggerType = &v
 	return s
 }
 

@@ -22,7 +22,7 @@ type iGetStandAloneReportsRequest interface {
 }
 
 type GetStandAloneReportsRequest struct {
-	// The end time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the end time.
+	// The end time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.
 	//
 	// example:
 	//
@@ -39,9 +39,14 @@ type GetStandAloneReportsRequest struct {
 	// example:
 	//
 	// 10
-	PageSize   *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type. If not specified, no filtering by report type is applied.
+	//
+	// example:
+	//
+	// mysql
 	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
-	// The start time filter in the YYYY-MM-DDTHH:mm:ssZ format. If this parameter is not specified, no filtering is applied based on the start time.
+	// The start time for filtering in the YYYY-MM-DDTHH:mm:ssZ format. If not specified, no filtering is applied.
 	//
 	// example:
 	//

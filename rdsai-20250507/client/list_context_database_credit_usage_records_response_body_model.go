@@ -36,7 +36,7 @@ type ListContextDatabaseCreditUsageRecordsResponseBody struct {
 	//
 	// Workspace
 	Dimension *string `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
-	// The end time of the query range passed in the request, exclusive.
+	// The end time of the query range passed in the request, exclusive of this moment.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type ListContextDatabaseCreditUsageRecordsResponseBody struct {
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the query range passed in the request, inclusive.
+	// The start time of the query range passed in the request, inclusive of this moment.
 	//
 	// example:
 	//
 	// 2026-09-15T00:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The total number of metering records that match the filter conditions, which is not affected by pagination.
+	// The total number of metering records that meet the filter conditions, which is not affected by pagination.
 	//
 	// example:
 	//
@@ -185,37 +185,37 @@ func (s *ListContextDatabaseCreditUsageRecordsResponseBody) Validate() error {
 }
 
 type ListContextDatabaseCreditUsageRecordsResponseBodyRecords struct {
-	// The credit consumption of this record. It is returned as a decimal string with up to 6 decimal places. 1 credit = 1 CNY. The amount is recorded at the time of metering and does not change with subsequent price adjustments. It is null when unpriced, which does not indicate zero consumption.
+	// The credit consumption of this record. It is returned as a decimal string with up to 6 decimal places, where 1 credit equals 1 CNY. The amount is recorded at the time of metering and does not change with subsequent price adjustments. If unpriced, the value is null, which does not indicate zero consumption.
 	//
 	// example:
 	//
 	// 0.0742
 	Credits *string `json:"Credits,omitempty" xml:"Credits,omitempty"`
-	// The billing item of this record. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context growth).
+	// The billing item of this record. Valid values: KnowledgeBaseRead (knowledge base read), MemoryRead (memory base read), MemoryWrite (memory base write), KnowledgeBaseWriteToken (knowledge base write token), and ContextGrowth (context evolution).
 	//
 	// example:
 	//
 	// ContextGrowth
 	Item *string `json:"Item,omitempty" xml:"Item,omitempty"`
-	// The ID of the member that generated this record. Historical or system records may not have a member ID, in which case null is returned.
+	// The member ID that generated this record. Historical or system records may not have a member ID, in which case null is returned.
 	//
 	// example:
 	//
 	// mb-abcdefghijklmno
 	MemberId *string `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The usage of this record. The unit is specified by Unit in the same record.
+	// The usage of this record. The unit is specified by the Unit field in the same record.
 	//
 	// example:
 	//
 	// 74200
 	Quantity *int64 `json:"Quantity,omitempty" xml:"Quantity,omitempty"`
-	// The request time when this metering record was generated, in ISO 8601 UTC time format ending with Z.
+	// The request time that generated this metering record, in ISO 8601 UTC time format ending with Z.
 	//
 	// example:
 	//
 	// 2026-10-14T08:30:12Z
 	RequestTime *string `json:"RequestTime,omitempty" xml:"RequestTime,omitempty"`
-	// The context growth sub-item. Recognized values include KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). null is returned for other billing items, missing sub-items, or unrecognized sub-items.
+	// The context evolution sub-item. Recognized values include KnowledgeOrganization (knowledge organization), MemoryPromotion (memory promotion), KnowledgeReview (knowledge review), KnowledgeEvolution (knowledge evolution), and MemoryEvolution (memory evolution). For other billing items, missing sub-items, or unrecognized sub-items, null is returned.
 	//
 	// example:
 	//

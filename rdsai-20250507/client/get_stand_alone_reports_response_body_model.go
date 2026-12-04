@@ -26,11 +26,11 @@ type iGetStandAloneReportsResponseBody interface {
 }
 
 type GetStandAloneReportsResponseBody struct {
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
-	// Successfully retrieved the inspection report list
+	// The inspection report list was retrieved successfully
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The page number. Default value: 1.
 	//
@@ -52,7 +52,7 @@ type GetStandAloneReportsResponseBody struct {
 	//
 	// FE9C65D7-930F-57A5-A207-8C396329****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The request result.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -157,17 +157,37 @@ type GetStandAloneReportsResponseBodyReports struct {
 	//
 	// 2026-01-22T08:20:31Z
 	CreatedTime *string `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The inspection end time in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The end time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2026-01-23T08:20:31Z
-	EndTime         *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The list of legacy inspection items. Separate multiple values with commas (,). This field is used for compatibility with existing clients. For custom templates, the complete execution scope is subject to the template content.
+	//
+	// example:
+	//
+	// instance_info,resource_usage
 	InspectionItems *string `json:"InspectionItems,omitempty" xml:"InspectionItems,omitempty"`
-	RegionId        *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	ReportLanguage  *string `json:"ReportLanguage,omitempty" xml:"ReportLanguage,omitempty"`
-	ReportType      *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
-	// The inspection start time in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The region ID.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The language used in the report. Valid values: zh-CN: Simplified Chinese. zh-TW: Traditional Chinese. en-US: English. ja-JP: Japanese.
+	//
+	// example:
+	//
+	// zh-CN
+	ReportLanguage *string `json:"ReportLanguage,omitempty" xml:"ReportLanguage,omitempty"`
+	// The report type. Valid values: mysql: standard inspection compatible type. rds_custom_report: extended report type.
+	//
+	// example:
+	//
+	// mysql
+	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
+	// The start time of the inspection in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -179,13 +199,23 @@ type GetStandAloneReportsResponseBodyReports struct {
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The inspection report ID.
+	// The ID of the inspection report.
 	//
 	// example:
 	//
 	// 0f19210c-7bb8-4e38-a099-f94152df****
-	TaskId       *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	TemplateId   *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
+	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The ID of the inspection template used to generate the inspection report.
+	//
+	// example:
+	//
+	// system-default-mysql-template
+	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
+	// The name of the inspection template used to generate the inspection report.
+	//
+	// example:
+	//
+	// MySQL default inspection template
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 }
 

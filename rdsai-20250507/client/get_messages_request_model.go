@@ -19,6 +19,8 @@ type iGetMessagesRequest interface {
 	GetFlowId() *string
 	SetLimit(v int64) *GetMessagesRequest
 	GetLimit() *int64
+	SetScheduleId(v string) *GetMessagesRequest
+	GetScheduleId() *string
 	SetWorkspaceId(v string) *GetMessagesRequest
 	GetWorkspaceId() *string
 }
@@ -30,7 +32,7 @@ type GetMessagesRequest struct {
 	//
 	// 941c6f59-acf5-4e11-9adc-31e52e1f****
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The event output type. Valid values: inline and separate. Default value: inline. In inline mode, tool invocation events, child node events, and document events are unified into the answer field of the event where event = message. In separate mode, tool invocation events, child node events, and document events have their own respective events.
+	// The event output type. Valid values: inline and separate. Default value: inline. When this parameter is set to inline, tool invocation events, subtask events, and document events are unified into the answer field of the message event. When this parameter is set to separate, tool invocation events, subtask events, and document events have their own event fields.
 	//
 	// example:
 	//
@@ -48,12 +50,18 @@ type GetMessagesRequest struct {
 	//
 	// flow-90ea18a8254645968325
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The number of rows per page for paging. Valid values: 1 to 100. Default value: 100.
+	// The number of rows per page in a paged query. Valid values: 1 to 100. Default value: 100.
 	//
 	// example:
 	//
 	// 10
 	Limit *int64 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The scheduled task UUID.
+	//
+	// example:
+	//
+	// 68c91a09-59e0-4050-b477-5188653c82d4
+	ScheduleId *string `json:"ScheduleId,omitempty" xml:"ScheduleId,omitempty"`
 	// The ContextDB workspace ID.
 	//
 	// example:
@@ -90,6 +98,10 @@ func (s *GetMessagesRequest) GetLimit() *int64 {
 	return s.Limit
 }
 
+func (s *GetMessagesRequest) GetScheduleId() *string {
+	return s.ScheduleId
+}
+
 func (s *GetMessagesRequest) GetWorkspaceId() *string {
 	return s.WorkspaceId
 }
@@ -116,6 +128,11 @@ func (s *GetMessagesRequest) SetFlowId(v string) *GetMessagesRequest {
 
 func (s *GetMessagesRequest) SetLimit(v int64) *GetMessagesRequest {
 	s.Limit = &v
+	return s
+}
+
+func (s *GetMessagesRequest) SetScheduleId(v string) *GetMessagesRequest {
+	s.ScheduleId = &v
 	return s
 }
 

@@ -26,7 +26,7 @@ type ListContextDatabaseApiKeysResponseBody struct {
 	//
 	// example:
 	//
-	// (null)
+	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// This field is empty.
 	//
@@ -100,13 +100,13 @@ func (s *ListContextDatabaseApiKeysResponseBody) Validate() error {
 }
 
 type ListContextDatabaseApiKeysResponseBodyKeys struct {
-	// The time when the API key was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2026-05-28T17:59:55Z
 	CreatedAt *string `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	// The API key description.
+	// The description of the API key.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type ListContextDatabaseApiKeysResponseBodyKeys struct {
 	//
 	// (null)
 	ExpiresAt *string `json:"ExpiresAt,omitempty" xml:"ExpiresAt,omitempty"`
-	// The suffix of the API key.
+	// The display suffix of the API key.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ type ListContextDatabaseApiKeysResponseBodyKeys struct {
 	//
 	// ctxdb-
 	KeyPrefix *string `json:"KeyPrefix,omitempty" xml:"KeyPrefix,omitempty"`
-	// The time when the API key was last used.
+	// The last used time.
 	//
 	// example:
 	//
 	// 2026-06-01T08:30:12Z
 	LastUsedAt *string `json:"LastUsedAt,omitempty" xml:"LastUsedAt,omitempty"`
-	// The API key name.
+	// The name of the API key.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type ListContextDatabaseApiKeysResponseBodyKeys struct {
 	//
 	// (null)
 	RevokedAt *string `json:"RevokedAt,omitempty" xml:"RevokedAt,omitempty"`
-	// The API key status.
+	// The status of the API key.
 	//
 	// example:
 	//

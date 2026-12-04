@@ -26,35 +26,35 @@ type iGetContextDatabaseUsageResponseBody interface {
 type GetContextDatabaseUsageResponseBody struct {
 	// The query dimension. Valid values:
 	//
-	// - `Workspace`: A single workspace.
+	// - Workspace: A single workspace.
 	//
-	// - `Account`: All workspaces under the caller account.
+	// - Account: All workspaces under the caller account.
 	//
 	// example:
 	//
 	// Workspace
 	Dimension *string `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
-	// The end time of the query range passed in the request, exclusive.
+	// The end time of the query range passed in the request, exclusive of this moment.
 	//
 	// example:
 	//
 	// 2026-08-01T00:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The usage list. It returns all seven metering items in a fixed order. If an item has no data within the query range, its usage is 0.
+	// The usage list. Returns all 7 metering items in a fixed order. If an item has no data within the query range, its usage is 0.
 	Items []*GetContextDatabaseUsageResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The ID of the API request. You can use the ID to troubleshoot issues.
+	// The ID of the API request, used to troubleshoot call issues.
 	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the query range passed in the request, inclusive.
+	// The start time of the query range passed in the request, inclusive of this moment.
 	//
 	// example:
 	//
 	// 2026-07-01T00:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The ID of the queried workspace. This field has a value only when `Dimension` is set to `Workspace`. It is empty for the account dimension.
+	// The ID of the queried workspace. This parameter has a value only when `Dimension` is `Workspace`. It is empty at the account dimension.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type GetContextDatabaseUsageResponseBodyItems struct {
 	//
 	// KnowledgeBaseRead
 	Item *string `json:"Item,omitempty" xml:"Item,omitempty"`
-	// The usage of the item within the query range. The unit is specified by `Unit`. The number of calls, tokens, and context evolutions are accumulated over the range. Storage is calculated by averaging the occupancy snapshots of each workspace within the range and rounding to the nearest integer byte. For the account dimension, the average values of all workspaces are summed.
+	// The usage of the item within the query range, in the unit specified by `Unit`. The number of calls, tokens, and context evolution are accumulated over the range. Storage is calculated by averaging the usage snapshots of each workspace within the range and rounding to the nearest whole byte. At the account dimension, the average values of all workspaces are summed.
 	//
 	// example:
 	//
@@ -152,13 +152,13 @@ type GetContextDatabaseUsageResponseBodyItems struct {
 	Quantity *int64 `json:"Quantity,omitempty" xml:"Quantity,omitempty"`
 	// The metering unit. Valid values:
 	//
-	// - `Count`: The number of calls.
+	// - Count: The number of calls.
 	//
-	// - `Token`: The number of tokens.
+	// - Token: The number of tokens.
 	//
-	// - `MicroCredit`: One millionth of a credit.
+	// - MicroCredit: One millionth of a credit.
 	//
-	// - `Byte`: Bytes.
+	// - Byte: Bytes.
 	//
 	// example:
 	//

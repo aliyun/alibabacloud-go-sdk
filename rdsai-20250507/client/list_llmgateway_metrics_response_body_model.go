@@ -20,15 +20,22 @@ type iListLLMGatewayMetricsResponseBody interface {
 }
 
 type ListLLMGatewayMetricsResponseBody struct {
+	// The time granularity of the returned metric data.
+	//
 	// example:
 	//
 	// minute
-	Granularity *string                                         `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
+	Granularity *string `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
+	// The list of metric series. Each element contains the metric key, model name, unit, and list of data points.
 	MetricItems []*ListLLMGatewayMetricsResponseBodyMetricItems `json:"MetricItems,omitempty" xml:"MetricItems,omitempty" type:"Repeated"`
+	// The metric type for the current request. Valid values: tokenPerMinute, requestPerMinute, errorRequestPerMinute, and timeToFirstToken.
+	//
 	// example:
 	//
 	// tokenPerMinute
 	MetricType *string `json:"MetricType,omitempty" xml:"MetricType,omitempty"`
+	// Id of the request
+	//
 	// example:
 	//
 	// ABCDEF77-41B5-5F9E-81E8-93DFDD379024
@@ -93,15 +100,22 @@ func (s *ListLLMGatewayMetricsResponseBody) Validate() error {
 }
 
 type ListLLMGatewayMetricsResponseBodyMetricItems struct {
+	// The list of minute-level data points for the metric series.
 	DataPoints []*ListLLMGatewayMetricsResponseBodyMetricItemsDataPoints `json:"DataPoints,omitempty" xml:"DataPoints,omitempty" type:"Repeated"`
+	// The metric key. For tokenPerMinute, the returned values can be inputTokens, outputTokens, implicitCachedTokens, explicitCachedTokens, and totalTokens. For requestPerMinute, the returned value is requestPerMinute. For errorRequestPerMinute, the returned value is the HTTP status code. For timeToFirstToken, the returned values can be averageTimeToFirstTokenMs, p50TimeToFirstTokenMs, p90TimeToFirstTokenMs, p95TimeToFirstTokenMs, and p99TimeToFirstTokenMs.
+	//
 	// example:
 	//
 	// inputTokens
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The name of the model corresponding to the metric series.
+	//
 	// example:
 	//
 	// qwen-plus
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The unit of the metric value. The unit is tokens for token usage metrics, count for request and error request metrics, and ms for time to first token metrics.
+	//
 	// example:
 	//
 	// tokens
@@ -166,10 +180,14 @@ func (s *ListLLMGatewayMetricsResponseBodyMetricItems) Validate() error {
 }
 
 type ListLLMGatewayMetricsResponseBodyMetricItemsDataPoints struct {
+	// The UNIX timestamp of the minute for the data point, in milliseconds.
+	//
 	// example:
 	//
 	// 1779799200000
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
+	// The metric value, returned as a string.
+	//
 	// example:
 	//
 	// 16022
