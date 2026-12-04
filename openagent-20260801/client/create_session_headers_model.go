@@ -17,7 +17,7 @@ type iCreateSessionHeaders interface {
 
 type CreateSessionHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The idempotency key of the request. Use the same value and the same business parameters when you retry the request.
+	// The request idempotency key. Use the same value and business parameters when you retry the same request.
 	//
 	// example:
 	//

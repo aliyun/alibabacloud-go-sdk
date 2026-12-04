@@ -156,12 +156,21 @@ type ListSessionsResponseBodyDataSessions struct {
 	//
 	// run_example_001
 	LastRunId *string `json:"lastRunId,omitempty" xml:"lastRunId,omitempty"`
-	// The status of the most recent run. Valid values: `PENDING` (pending), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
+	// The status of the most recent run. Valid values: `PENDING` (pending), `RUNNING` (running), `WAITING_USER` (waiting for interruption handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
 	//
 	// example:
 	//
 	// COMPLETED
 	LastRunStatus *string `json:"lastRunStatus,omitempty" xml:"lastRunStatus,omitempty"`
+	// The ID of the model most recently selected for the session. This field is not returned if no model has been selected.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// qwen4-max
+	ModelId *string `json:"modelId,omitempty" xml:"modelId,omitempty"`
 	// Indicates whether the session is pinned.
 	//
 	// example:
@@ -174,7 +183,7 @@ type ListSessionsResponseBodyDataSessions struct {
 	//
 	// session_example_001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user approval), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
+	// The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
 	//
 	// example:
 	//
@@ -186,12 +195,6 @@ type ListSessionsResponseBodyDataSessions struct {
 	//
 	// Cloud resource inspection example
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for regular sessions. If this field is not returned, the feature is considered disabled.
-	//
-	// example:
-	//
-	// true
-	UiEnabled *bool `json:"uiEnabled,omitempty" xml:"uiEnabled,omitempty"`
 	// The time when the session was last updated, in RFC 3339 format.
 	//
 	// example:
@@ -220,6 +223,10 @@ func (s *ListSessionsResponseBodyDataSessions) GetLastRunStatus() *string {
 	return s.LastRunStatus
 }
 
+func (s *ListSessionsResponseBodyDataSessions) GetModelId() *string {
+	return s.ModelId
+}
+
 func (s *ListSessionsResponseBodyDataSessions) GetPinned() *bool {
 	return s.Pinned
 }
@@ -234,10 +241,6 @@ func (s *ListSessionsResponseBodyDataSessions) GetStatus() *string {
 
 func (s *ListSessionsResponseBodyDataSessions) GetTitle() *string {
 	return s.Title
-}
-
-func (s *ListSessionsResponseBodyDataSessions) GetUiEnabled() *bool {
-	return s.UiEnabled
 }
 
 func (s *ListSessionsResponseBodyDataSessions) GetUpdatedAt() *string {
@@ -259,6 +262,11 @@ func (s *ListSessionsResponseBodyDataSessions) SetLastRunStatus(v string) *ListS
 	return s
 }
 
+func (s *ListSessionsResponseBodyDataSessions) SetModelId(v string) *ListSessionsResponseBodyDataSessions {
+	s.ModelId = &v
+	return s
+}
+
 func (s *ListSessionsResponseBodyDataSessions) SetPinned(v bool) *ListSessionsResponseBodyDataSessions {
 	s.Pinned = &v
 	return s
@@ -276,11 +284,6 @@ func (s *ListSessionsResponseBodyDataSessions) SetStatus(v string) *ListSessions
 
 func (s *ListSessionsResponseBodyDataSessions) SetTitle(v string) *ListSessionsResponseBodyDataSessions {
 	s.Title = &v
-	return s
-}
-
-func (s *ListSessionsResponseBodyDataSessions) SetUiEnabled(v bool) *ListSessionsResponseBodyDataSessions {
-	s.UiEnabled = &v
 	return s
 }
 

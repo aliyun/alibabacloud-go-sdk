@@ -79,7 +79,7 @@ func (s *GetRunResponseBody) Validate() error {
 }
 
 type GetRunResponseBodyData struct {
-	// The creation time of the run, in ISO 8601 format.
+	// The time when the run was created, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -99,27 +99,13 @@ type GetRunResponseBodyData struct {
 	//
 	// session_example_001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The run status. Valid values:
-	//
-	// - `PENDING`: Pending execution.
-	//
-	// - `RUNNING`: Running.
-	//
-	// - `WAITING_USER`: Waiting for interrupt handling.
-	//
-	// - `COMPLETED`: Completed.
-	//
-	// - `FAILED`: Failed.
-	//
-	// - `CANCELLED`: Canceled.
-	//
-	// - `REJECTED`: Rejected.
+	// The run status. Valid values: `PENDING` (pending execution), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
 	//
 	// example:
 	//
 	// COMPLETED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last update time of the run, in ISO 8601 format.
+	// The time when the run was last updated, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -201,11 +187,7 @@ func (s *GetRunResponseBodyData) Validate() error {
 type GetRunResponseBodyDataOutcome struct {
 	// The list of interrupts.
 	Interrupts []*GetRunResponseBodyDataOutcomeInterrupts `json:"interrupts,omitempty" xml:"interrupts,omitempty" type:"Repeated"`
-	// The outcome type. Valid values:
-	//
-	// - `success`: Successfully completed.
-	//
-	// - `interrupt`: Waiting for interrupt handling.
+	// The outcome type. Valid values: `success` (successfully completed) and `interrupt` (waiting for interrupt handling).
 	//
 	// example:
 	//
@@ -279,21 +261,13 @@ type GetRunResponseBodyDataOutcomeInterrupts struct {
 	//
 	// {}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The interrupt reason. Valid values:
-	//
-	// - `tool_call`: Tool invocation requires handling.
-	//
-	// - `input_required`: User input is required.
-	//
-	// - `confirmation`: Confirmation is required.
-	//
-	// - `out_of_band_approval`: Waiting for out-of-band approval.
+	// The interrupt reason. Valid values: `tool_call` (tool invocation requires handling), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
 	//
 	// example:
 	//
 	// input_required
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The JSON schema that the payload must conform to when resuming this interrupt.
+	// The JSON schema that the payload must conform to when resuming the interrupt.
 	//
 	// example:
 	//
@@ -411,7 +385,7 @@ type GetRunResponseBodyDataOutcomeInterruptsData struct {
 	//
 	// https://example.com/approvals/approval_example_001
 	ApprovalUrl *string `json:"approvalUrl,omitempty" xml:"approvalUrl,omitempty"`
-	// Indicates whether it can be canceled.
+	// Indicates whether it can be cancelled.
 	//
 	// example:
 	//
@@ -513,11 +487,17 @@ type GetRunResponseBodyDataOutcomeInterruptsDataApiCalls struct {
 	//
 	// ExampleAction
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
+	// The original command pending approval.
+	//
+	// example:
+	//
+	// aliyun ecs DescribeInstances
+	Command *string `json:"command,omitempty" xml:"command,omitempty"`
 	// The operation description.
 	//
 	// example:
 	//
-	// Apply changes to the sample resource
+	// Modify the sample resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 }
 
@@ -533,12 +513,21 @@ func (s *GetRunResponseBodyDataOutcomeInterruptsDataApiCalls) GetAction() *strin
 	return s.Action
 }
 
+func (s *GetRunResponseBodyDataOutcomeInterruptsDataApiCalls) GetCommand() *string {
+	return s.Command
+}
+
 func (s *GetRunResponseBodyDataOutcomeInterruptsDataApiCalls) GetDescription() *string {
 	return s.Description
 }
 
 func (s *GetRunResponseBodyDataOutcomeInterruptsDataApiCalls) SetAction(v string) *GetRunResponseBodyDataOutcomeInterruptsDataApiCalls {
 	s.Action = &v
+	return s
+}
+
+func (s *GetRunResponseBodyDataOutcomeInterruptsDataApiCalls) SetCommand(v string) *GetRunResponseBodyDataOutcomeInterruptsDataApiCalls {
+	s.Command = &v
 	return s
 }
 

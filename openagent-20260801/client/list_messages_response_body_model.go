@@ -20,7 +20,7 @@ type iListMessagesResponseBody interface {
 type ListMessagesResponseBody struct {
 	// The message history and pagination information.
 	Data *ListMessagesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The ID of the request. You can use the ID to locate and troubleshoot issues.
+	// The request ID, which is used to locate and troubleshoot issues.
 	//
 	// example:
 	//
@@ -79,6 +79,11 @@ func (s *ListMessagesResponseBody) Validate() error {
 }
 
 type ListMessagesResponseBodyData struct {
+	// The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+	//
+	// if can be null:
+	// true
+	ContextUsage *ListMessagesResponseBodyDataContextUsage `json:"contextUsage,omitempty" xml:"contextUsage,omitempty" type:"Struct"`
 	// The pagination token for the next page. A value of null indicates that no more data is available.
 	//
 	// example:
@@ -109,6 +114,10 @@ func (s ListMessagesResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *ListMessagesResponseBodyData) GetContextUsage() *ListMessagesResponseBodyDataContextUsage {
+	return s.ContextUsage
+}
+
 func (s *ListMessagesResponseBodyData) GetNextToken() *string {
 	return s.NextToken
 }
@@ -123,6 +132,11 @@ func (s *ListMessagesResponseBodyData) GetTimeline() []*ListMessagesResponseBody
 
 func (s *ListMessagesResponseBodyData) GetTotal() *int32 {
 	return s.Total
+}
+
+func (s *ListMessagesResponseBodyData) SetContextUsage(v *ListMessagesResponseBodyDataContextUsage) *ListMessagesResponseBodyData {
+	s.ContextUsage = v
+	return s
 }
 
 func (s *ListMessagesResponseBodyData) SetNextToken(v string) *ListMessagesResponseBodyData {
@@ -146,6 +160,11 @@ func (s *ListMessagesResponseBodyData) SetTotal(v int32) *ListMessagesResponseBo
 }
 
 func (s *ListMessagesResponseBodyData) Validate() error {
+	if s.ContextUsage != nil {
+		if err := s.ContextUsage.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Timeline != nil {
 		for _, item := range s.Timeline {
 			if item != nil {
@@ -156,6 +175,166 @@ func (s *ListMessagesResponseBodyData) Validate() error {
 		}
 	}
 	return nil
+}
+
+type ListMessagesResponseBodyDataContextUsage struct {
+	// The maximum context capacity available for the current run, in tokens. When the capacity is unknown, this value is null along with used and usedPercentage.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// 100000
+	Limit *int64 `json:"limit,omitempty" xml:"limit,omitempty"`
+	// The ID of the run to which the context capacity snapshot belongs.
+	//
+	// example:
+	//
+	// run_example_001
+	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
+	// The unit. The value is fixed as token.
+	//
+	// example:
+	//
+	// token
+	Unit *string `json:"unit,omitempty" xml:"unit,omitempty"`
+	// The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// 31000
+	Used *int64 `json:"used,omitempty" xml:"used,omitempty"`
+	// The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// 0.31
+	UsedPercentage *float64 `json:"usedPercentage,omitempty" xml:"usedPercentage,omitempty"`
+	// The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+	Version *ListMessagesResponseBodyDataContextUsageVersion `json:"version,omitempty" xml:"version,omitempty" type:"Struct"`
+}
+
+func (s ListMessagesResponseBodyDataContextUsage) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMessagesResponseBodyDataContextUsage) GoString() string {
+	return s.String()
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) GetLimit() *int64 {
+	return s.Limit
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) GetRunId() *string {
+	return s.RunId
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) GetUnit() *string {
+	return s.Unit
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) GetUsed() *int64 {
+	return s.Used
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) GetUsedPercentage() *float64 {
+	return s.UsedPercentage
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) GetVersion() *ListMessagesResponseBodyDataContextUsageVersion {
+	return s.Version
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) SetLimit(v int64) *ListMessagesResponseBodyDataContextUsage {
+	s.Limit = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) SetRunId(v string) *ListMessagesResponseBodyDataContextUsage {
+	s.RunId = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) SetUnit(v string) *ListMessagesResponseBodyDataContextUsage {
+	s.Unit = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) SetUsed(v int64) *ListMessagesResponseBodyDataContextUsage {
+	s.Used = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) SetUsedPercentage(v float64) *ListMessagesResponseBodyDataContextUsage {
+	s.UsedPercentage = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) SetVersion(v *ListMessagesResponseBodyDataContextUsageVersion) *ListMessagesResponseBodyDataContextUsage {
+	s.Version = v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsage) Validate() error {
+	if s.Version != nil {
+		if err := s.Version.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListMessagesResponseBodyDataContextUsageVersion struct {
+	// The capacity observation version sequence number within the same run. Observations with unknown capacity also carry a version.
+	//
+	// example:
+	//
+	// 3
+	Observation *int64 `json:"observation,omitempty" xml:"observation,omitempty"`
+	// The run version sequence number, which is used to compare the order of capacity snapshots across different runs.
+	//
+	// example:
+	//
+	// 42
+	Run *int64 `json:"run,omitempty" xml:"run,omitempty"`
+}
+
+func (s ListMessagesResponseBodyDataContextUsageVersion) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMessagesResponseBodyDataContextUsageVersion) GoString() string {
+	return s.String()
+}
+
+func (s *ListMessagesResponseBodyDataContextUsageVersion) GetObservation() *int64 {
+	return s.Observation
+}
+
+func (s *ListMessagesResponseBodyDataContextUsageVersion) GetRun() *int64 {
+	return s.Run
+}
+
+func (s *ListMessagesResponseBodyDataContextUsageVersion) SetObservation(v int64) *ListMessagesResponseBodyDataContextUsageVersion {
+	s.Observation = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsageVersion) SetRun(v int64) *ListMessagesResponseBodyDataContextUsageVersion {
+	s.Run = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataContextUsageVersion) Validate() error {
+	return dara.Validate(s)
 }
 
 type ListMessagesResponseBodyDataTimeline struct {
@@ -229,7 +408,7 @@ type ListMessagesResponseBodyDataTimelineMessage struct {
 	//
 	// Sample tool execution failure
 	Error *string `json:"error,omitempty" xml:"error,omitempty"`
-	// The ID of the message.
+	// The message ID.
 	//
 	// example:
 	//
@@ -409,7 +588,7 @@ func (s *ListMessagesResponseBodyDataTimelineMessage) Validate() error {
 type ListMessagesResponseBodyDataTimelineMessageInterruptOutcome struct {
 	// The list of historical interrupts.
 	Interrupts []*ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts `json:"interrupts,omitempty" xml:"interrupts,omitempty" type:"Repeated"`
-	// The type of the interrupt result. The value is fixed to `interrupt`.
+	// The type of the interrupt result. The value is fixed as `interrupt`.
 	//
 	// example:
 	//
@@ -465,7 +644,7 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts struc
 	//
 	// 2026-01-02T00:00:00Z
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The ID of the interrupt.
+	// The interrupt ID.
 	//
 	// example:
 	//
@@ -475,7 +654,7 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts struc
 	//
 	// example:
 	//
-	// Provide the target region
+	// Specify the target region
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The extended metadata of the interrupt.
 	//
@@ -483,7 +662,7 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts struc
 	//
 	// {}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+	// The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
 	//
 	// example:
 	//
@@ -595,7 +774,7 @@ func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts) 
 type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsData struct {
 	// The list of API operations that require approval.
 	ApiCalls []*ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls `json:"apiCalls,omitempty" xml:"apiCalls,omitempty" type:"Repeated"`
-	// The ID of the associated approval ticket.
+	// The ID of the associated approval request.
 	//
 	// example:
 	//
@@ -607,7 +786,7 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsData s
 	//
 	// https://example.com/approvals/approval_example_001
 	ApprovalUrl *string `json:"approvalUrl,omitempty" xml:"approvalUrl,omitempty"`
-	// Indicates whether the approval can be canceled.
+	// Specifies whether the approval can be canceled.
 	//
 	// example:
 	//
@@ -709,6 +888,12 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataAp
 	//
 	// ExampleAction
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
+	// 待审批的命令原文
+	//
+	// example:
+	//
+	// aliyun ecs DescribeInstances
+	Command *string `json:"command,omitempty" xml:"command,omitempty"`
 	// The description of the operation pending approval.
 	//
 	// example:
@@ -729,12 +914,21 @@ func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDa
 	return s.Action
 }
 
+func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls) GetCommand() *string {
+	return s.Command
+}
+
 func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls) GetDescription() *string {
 	return s.Description
 }
 
 func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls) SetAction(v string) *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls {
 	s.Action = &v
+	return s
+}
+
+func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls) SetCommand(v string) *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls {
+	s.Command = &v
 	return s
 }
 
@@ -834,7 +1028,7 @@ type ListMessagesResponseBodyDataTimelineMessageResumeInputResume struct {
 	//
 	// interrupt_example_001
 	InterruptId *string `json:"interruptId,omitempty" xml:"interruptId,omitempty"`
-	// The processing result for the corresponding interrupt. The result must comply with the responseSchema of the interrupt.
+	// The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.
 	//
 	// example:
 	//
@@ -896,7 +1090,7 @@ type ListMessagesResponseBodyDataTimelineMessageToolCalls struct {
 	EncryptedValue *string `json:"encryptedValue,omitempty" xml:"encryptedValue,omitempty"`
 	// The information about the function to be executed.
 	Function *ListMessagesResponseBodyDataTimelineMessageToolCallsFunction `json:"function,omitempty" xml:"function,omitempty" type:"Struct"`
-	// The ID of the tool invocation.
+	// The tool invocation ID.
 	//
 	// example:
 	//
@@ -908,7 +1102,7 @@ type ListMessagesResponseBodyDataTimelineMessageToolCalls struct {
 	//
 	// {}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The type of the tool invocation. The value is fixed to `function`.
+	// The type of the tool invocation. The value is fixed as `function`.
 	//
 	// example:
 	//

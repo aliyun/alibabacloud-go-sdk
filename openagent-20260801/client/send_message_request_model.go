@@ -15,6 +15,8 @@ type iSendMessageRequest interface {
 	GetCommands() []*SendMessageRequestCommands
 	SetContent(v string) *SendMessageRequest
 	GetContent() *string
+	SetModelId(v string) *SendMessageRequest
+	GetModelId() *string
 	SetResume(v []*SendMessageRequestResume) *SendMessageRequest
 	GetResume() []*SendMessageRequestResume
 	SetRunId(v string) *SendMessageRequest
@@ -26,7 +28,7 @@ type iSendMessageRequest interface {
 type SendMessageRequest struct {
 	// The list of attachments.
 	Attachments []*SendMessageRequestAttachments `json:"attachments,omitempty" xml:"attachments,omitempty" type:"Repeated"`
-	// The MESSAGE commands. A skill command must include `payload.skillId`. A compact command must be sent separately without a body or attachments.
+	// The MESSAGE commands. A skill command must include payload.skillId. A compact command must be sent separately without a body or attachments.
 	Commands []*SendMessageRequestCommands `json:"commands,omitempty" xml:"commands,omitempty" type:"Repeated"`
 	// The message text in MESSAGE mode. This parameter cannot be empty. The type parameter can be omitted in this mode.
 	//
@@ -34,7 +36,16 @@ type SendMessageRequest struct {
 	//
 	// Query the status of the sample resource without making changes
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The list of interrupt replies. This parameter is required when `type` is set to `RESUME`. You must reply to all pending interrupts at once. Each `interruptId` can appear only once.
+	// The fixed model ID used for the message. If omitted when sending a new message, the session model is inherited. If omitted when resuming, the model of the original run is used first. The model specified during reconnection is used for subsequent messages.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// qwen4-max
+	ModelId *string `json:"modelId,omitempty" xml:"modelId,omitempty"`
+	// The list of interrupt replies. This parameter is required when type is RESUME. You must reply to all pending interrupts at once. Each interruptId can appear only once.
 	Resume []*SendMessageRequestResume `json:"resume,omitempty" xml:"resume,omitempty" type:"Repeated"`
 	// The ID of the active run to resubscribe to. This parameter is required in RECONNECT mode.
 	//
@@ -42,7 +53,7 @@ type SendMessageRequest struct {
 	//
 	// run_example_001
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The request type. Valid values: `MESSAGE` (sends a message), `RESUME` (resumes a run), and `RECONNECT` (reconnects to a run). Default value: `MESSAGE`.
+	// The request type. Valid values: MESSAGE (sends a message), RESUME (resumes a run), and RECONNECT (reconnects to a run). Default value: MESSAGE.
 	//
 	// example:
 	//
@@ -70,6 +81,10 @@ func (s *SendMessageRequest) GetContent() *string {
 	return s.Content
 }
 
+func (s *SendMessageRequest) GetModelId() *string {
+	return s.ModelId
+}
+
 func (s *SendMessageRequest) GetResume() []*SendMessageRequestResume {
 	return s.Resume
 }
@@ -94,6 +109,11 @@ func (s *SendMessageRequest) SetCommands(v []*SendMessageRequestCommands) *SendM
 
 func (s *SendMessageRequest) SetContent(v string) *SendMessageRequest {
 	s.Content = &v
+	return s
+}
+
+func (s *SendMessageRequest) SetModelId(v string) *SendMessageRequest {
+	s.ModelId = &v
 	return s
 }
 
@@ -219,7 +239,7 @@ func (s *SendMessageRequestAttachments) Validate() error {
 }
 
 type SendMessageRequestCommands struct {
-	// The parameter object corresponding to the command type. For a skill command, you must specify the skill to be executed by using `skillId`. The `name` parameter is optional and is used only to save a snapshot of the display name. It is not used for execution or authorization checks. For a compact command, omit this object.
+	// The parameter object corresponding to the command type. A skill command must specify the skill to execute through skillId. The name parameter is optional and only saves a snapshot of the display name. It does not participate in execution or authorization checks. Omit this object for a compact command.
 	Payload *SendMessageRequestCommandsPayload `json:"payload,omitempty" xml:"payload,omitempty" type:"Struct"`
 	// The command type.
 	//
@@ -310,19 +330,19 @@ func (s *SendMessageRequestCommandsPayload) Validate() error {
 }
 
 type SendMessageRequestResume struct {
-	// The ID of the interrupt to be replied to. Obtain this value from `data.outcome.interrupts[].id` in the SSE `RUN_FINISHED` event or `data.outcome.interrupts[].id` in the `GetRun` response.
+	// The ID of the interrupt to be replied to. Obtain this value from data.outcome.interrupts[].id in the SSE RUN_FINISHED event or the GetRun response.
 	//
 	// example:
 	//
 	// interrupt_example_001
 	InterruptId *string `json:"interruptId,omitempty" xml:"interruptId,omitempty"`
-	// The interrupt processing result. This parameter is required when `status` is set to `resolved` and must conform to the `responseSchema` of the corresponding interrupt. Do not provide this parameter when `status` is set to `cancelled`.
+	// The interrupt handling result. This parameter is required when status is resolved and must conform to the responseSchema of the corresponding interrupt. Do not pass this parameter when status is cancelled.
 	//
 	// example:
 	//
 	// {"region":"cn-hangzhou"}
 	Payload interface{} `json:"payload,omitempty" xml:"payload,omitempty"`
-	// The reply method for the current interrupt. A value of `resolved` indicates that the answer, confirmation, or tool result required by the interrupt is submitted, and `payload` must be provided. A value of `cancelled` indicates that the interrupt is canceled, and `payload` is not provided.
+	// The reply method for the interrupt. Valid values: resolved (submits the answer, confirmation, or tool result required by the interrupt, and must include payload) and cancelled (cancels the interrupt without passing payload).
 	//
 	// example:
 	//

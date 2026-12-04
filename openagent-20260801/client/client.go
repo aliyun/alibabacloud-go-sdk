@@ -153,7 +153,7 @@ func (client *Client) CancelRun(sessionId *string, runId *string, request *Cance
 //
 // Description:
 //
-// Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+// Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
 //
 // @param request - CreateSessionRequest
 //
@@ -172,10 +172,6 @@ func (client *Client) CreateSessionWithOptions(request *CreateSessionRequest, he
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Title) {
 		body["title"] = request.Title
-	}
-
-	if !dara.IsNil(request.UiEnabled) {
-		body["uiEnabled"] = request.UiEnabled
 	}
 
 	realHeaders := make(map[string]*string)
@@ -217,7 +213,7 @@ func (client *Client) CreateSessionWithOptions(request *CreateSessionRequest, he
 //
 // Description:
 //
-// Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
+// Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
 //
 // @param request - CreateSessionRequest
 //
@@ -453,7 +449,7 @@ func (client *Client) GetRun(sessionId *string, runId *string, request *GetRunRe
 //
 // Description:
 //
-// Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.
+// Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
 //
 // @param request - GetSessionRequest
 //
@@ -498,7 +494,7 @@ func (client *Client) GetSessionWithOptions(sessionId *string, request *GetSessi
 //
 // Description:
 //
-// Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.
+// Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
 //
 // @param request - GetSessionRequest
 //
@@ -521,7 +517,7 @@ func (client *Client) GetSession(sessionId *string, request *GetSessionRequest) 
 //
 // Description:
 //
-// Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+// Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
 //
 // @param request - ListMessagesRequest
 //
@@ -580,7 +576,7 @@ func (client *Client) ListMessagesWithOptions(sessionId *string, request *ListMe
 //
 // Description:
 //
-// Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.
+// Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.
 //
 // @param request - ListMessagesRequest
 //
@@ -599,11 +595,11 @@ func (client *Client) ListMessages(sessionId *string, request *ListMessagesReque
 
 // Summary:
 //
-// Lists sessions.
+// Lists the sessions.
 //
 // Description:
 //
-// Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.
+// Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
 //
 // @param request - ListSessionsRequest
 //
@@ -654,11 +650,11 @@ func (client *Client) ListSessionsWithOptions(request *ListSessionsRequest, head
 
 // Summary:
 //
-// Lists sessions.
+// Lists the sessions.
 //
 // Description:
 //
-// Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.
+// Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.
 //
 // @param request - ListSessionsRequest
 //
@@ -681,7 +677,7 @@ func (client *Client) ListSessions(request *ListSessionsRequest) (_result *ListS
 //
 // Description:
 //
-// Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+// Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
 //
 // @param request - SendMessageRequest
 //
@@ -702,7 +698,7 @@ func (client *Client) SendMessageWithSSE(sessionId *string, request *SendMessage
 //
 // Description:
 //
-// Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+// Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
 //
 // @param request - SendMessageRequest
 //
@@ -729,6 +725,10 @@ func (client *Client) SendMessageWithOptions(sessionId *string, request *SendMes
 
 	if !dara.IsNil(request.Content) {
 		body["content"] = request.Content
+	}
+
+	if !dara.IsNil(request.ModelId) {
+		body["modelId"] = request.ModelId
 	}
 
 	if !dara.IsNil(request.Resume) {
@@ -782,7 +782,7 @@ func (client *Client) SendMessageWithOptions(sessionId *string, request *SendMes
 //
 // Description:
 //
-// Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.
+// Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.
 //
 // @param request - SendMessageRequest
 //
@@ -879,7 +879,7 @@ func (client *Client) UpdateReadonlyMode(request *UpdateReadonlyModeRequest) (_r
 //
 // Description:
 //
-// Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.
+// Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
 //
 // @param request - UpdateSessionRequest
 //
@@ -902,10 +902,6 @@ func (client *Client) UpdateSessionWithOptions(sessionId *string, request *Updat
 
 	if !dara.IsNil(request.Title) {
 		body["title"] = request.Title
-	}
-
-	if !dara.IsNil(request.UiEnabled) {
-		body["uiEnabled"] = request.UiEnabled
 	}
 
 	realHeaders := make(map[string]*string)
@@ -947,7 +943,7 @@ func (client *Client) UpdateSessionWithOptions(sessionId *string, request *Updat
 //
 // Description:
 //
-// Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.
+// Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.
 //
 // @param request - UpdateSessionRequest
 //
@@ -983,6 +979,10 @@ func (client *Client) sendMessageWithSSE_opYieldFunc(_yield chan *SendMessageRes
 
 	if !dara.IsNil(request.Content) {
 		body["content"] = request.Content
+	}
+
+	if !dara.IsNil(request.ModelId) {
+		body["modelId"] = request.ModelId
 	}
 
 	if !dara.IsNil(request.Resume) {

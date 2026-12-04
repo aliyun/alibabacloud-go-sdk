@@ -20,7 +20,7 @@ type iUpdateSessionResponseBody interface {
 type UpdateSessionResponseBody struct {
 	// The session information.
 	Data *UpdateSessionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request ID, which is used to locate and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate and troubleshoot issues.
 	//
 	// example:
 	//
@@ -103,30 +103,24 @@ type UpdateSessionResponseBodyData struct {
 	//
 	// false
 	Pinned *bool `json:"pinned,omitempty" xml:"pinned,omitempty"`
-	// The session ID.
+	// The ID of the session.
 	//
 	// example:
 	//
 	// session_example_001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The session status. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
+	// The status of the session. Valid values: `IDLE` (idle), `ACTIVE` (running), `WAITING_USER_INPUT` (waiting for user input), `WAITING_APPROVAL` (waiting for user confirmation), `WAITING_OUT_OF_BAND_APPROVAL` (waiting for out-of-band approval), and `CLOSED` (closed).
 	//
 	// example:
 	//
 	// IDLE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The session title.
+	// The title of the session.
 	//
 	// example:
 	//
 	// Cloud resource inspection example
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.
-	//
-	// example:
-	//
-	// true
-	UiEnabled *bool `json:"uiEnabled,omitempty" xml:"uiEnabled,omitempty"`
 	// The time when the session was last updated. The time is in RFC 3339 format.
 	//
 	// example:
@@ -171,10 +165,6 @@ func (s *UpdateSessionResponseBodyData) GetTitle() *string {
 	return s.Title
 }
 
-func (s *UpdateSessionResponseBodyData) GetUiEnabled() *bool {
-	return s.UiEnabled
-}
-
 func (s *UpdateSessionResponseBodyData) GetUpdatedAt() *string {
 	return s.UpdatedAt
 }
@@ -211,11 +201,6 @@ func (s *UpdateSessionResponseBodyData) SetStatus(v string) *UpdateSessionRespon
 
 func (s *UpdateSessionResponseBodyData) SetTitle(v string) *UpdateSessionResponseBodyData {
 	s.Title = &v
-	return s
-}
-
-func (s *UpdateSessionResponseBodyData) SetUiEnabled(v bool) *UpdateSessionResponseBodyData {
-	s.UiEnabled = &v
 	return s
 }
 

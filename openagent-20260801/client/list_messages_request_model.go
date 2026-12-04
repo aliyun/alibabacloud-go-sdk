@@ -24,7 +24,7 @@ type ListMessagesRequest struct {
 	//
 	// 20
 	MaxResults *string `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. Do not pass this parameter in the first request. For subsequent requests, use the value returned from the previous page.
+	// The pagination token. Do not specify this parameter for the first request. For subsequent requests, use the value returned from the previous page.
 	//
 	// example:
 	//
