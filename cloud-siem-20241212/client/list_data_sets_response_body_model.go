@@ -26,15 +26,15 @@ type iListDataSetsResponseBody interface {
 }
 
 type ListDataSetsResponseBody struct {
-	// The list of datasets.
+	// The list of data sets.
 	DataSets []*ListDataSetsResponseBodyDataSets `json:"DataSets,omitempty" xml:"DataSets,omitempty" type:"Repeated"`
-	// The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.
+	// The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query.
+	// The token to start the next query.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListDataSetsResponseBody struct {
 	//
 	// 157CFBB5-B56F-566F-8991-B3C51799****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -151,65 +151,65 @@ func (s *ListDataSetsResponseBody) Validate() error {
 }
 
 type ListDataSetsResponseBodyDataSets struct {
-	// The creation time. This value is a UNIX timestamp in milliseconds.
+	// The time when the data set was created. The value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1713787368000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The dataset description.
+	// The description of the data set.
 	//
 	// example:
 	//
 	// lmftest desc
 	DataSetDescription *string `json:"DataSetDescription,omitempty" xml:"DataSetDescription,omitempty"`
-	// The unique key name of the dataset.
+	// The unique key name of the data set.
 	//
 	// example:
 	//
 	// ip
 	DataSetFieldKeyName *string `json:"DataSetFieldKeyName,omitempty" xml:"DataSetFieldKeyName,omitempty"`
-	// The field names of the dataset.
+	// The field names of the data set.
 	//
 	// example:
 	//
 	// ["ip","region"]
 	DataSetFieldNames *string `json:"DataSetFieldNames,omitempty" xml:"DataSetFieldNames,omitempty"`
-	// The name of the uploaded dataset file.
+	// The name of the uploaded data set file.
 	//
 	// example:
 	//
 	// cloudsiem-dataset/1358117679873357_174338773****.csv
 	DataSetFileName *string `json:"DataSetFileName,omitempty" xml:"DataSetFileName,omitempty"`
-	// The dataset ID.
+	// The data set ID.
 	//
 	// example:
 	//
 	// dataset-t8ha6p7k61rmniqw****
 	DataSetId *string `json:"DataSetId,omitempty" xml:"DataSetId,omitempty"`
-	// The dataset name.
+	// The data set name.
 	//
 	// example:
 	//
 	// lmftest
 	DataSetName *string `json:"DataSetName,omitempty" xml:"DataSetName,omitempty"`
-	// The dataset reference data.
+	// The references of the data set.
 	DataSetReferences []*ListDataSetsResponseBodyDataSetsDataSetReferences `json:"DataSetReferences,omitempty" xml:"DataSetReferences,omitempty" type:"Repeated"`
-	// The dataset status. Valid values:
+	// The status of the data set. Valid values:
 	//
-	// - 0: deleted.
+	// - 0: Deleted.
 	//
-	// - 1: enabled.
+	// - 1: Enabled.
 	//
 	// example:
 	//
 	// 1
 	DataSetStatus *int32 `json:"DataSetStatus,omitempty" xml:"DataSetStatus,omitempty"`
-	// The dataset type. Valid values:
+	// The type of the data set. Valid values:
 	//
-	// - custom: custom dataset.
+	// - custom: Custom.
 	//
-	// - preset: predefined dataset.
+	// - preset: Preset.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type ListDataSetsResponseBodyDataSets struct {
 	DataSetType *string `json:"DataSetType,omitempty" xml:"DataSetType,omitempty"`
 	// The list of recognizers.
 	IpWhitelistRecognizers []*ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers `json:"IpWhitelistRecognizers,omitempty" xml:"IpWhitelistRecognizers,omitempty" type:"Repeated"`
-	// The update time. This value is a UNIX timestamp in milliseconds.
+	// The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -364,29 +364,29 @@ func (s *ListDataSetsResponseBodyDataSets) Validate() error {
 }
 
 type ListDataSetsResponseBodyDataSetsDataSetReferences struct {
-	// The dataset ID.
+	// The data set ID.
 	//
 	// example:
 	//
 	// dataset-nhcrmjpx1zsorlaq****
 	DataSetId *string `json:"DataSetId,omitempty" xml:"DataSetId,omitempty"`
-	// The ID of the rule or playbook associated with the dataset.
+	// The ID of the rule or playbook associated with the data set.
 	//
 	// example:
 	//
 	// 456232
 	DataSetReferenceId *string `json:"DataSetReferenceId,omitempty" xml:"DataSetReferenceId,omitempty"`
-	// The name of the rule or playbook associated with the dataset.
+	// The name of the rule or playbook associated with the data set.
 	//
 	// example:
 	//
 	// playbook_name
 	DataSetReferenceName *string `json:"DataSetReferenceName,omitempty" xml:"DataSetReferenceName,omitempty"`
-	// The type of service associated with the dataset. Valid values:
+	// The type of the service associated with the data set. Valid values:
 	//
-	// - custom_rule: custom rule.
+	// - custom_rule: Custom rule.
 	//
-	// - playbook: playbook.
+	// - playbook: Playbook.
 	//
 	// example:
 	//
@@ -445,33 +445,33 @@ func (s *ListDataSetsResponseBodyDataSetsDataSetReferences) Validate() error {
 type ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers struct {
 	// The automatic recognition status. Valid values:
 	//
-	// - enabled: enabled.
+	// - enabled: Enabled.
 	//
-	// - disabled: disabled.
+	// - disabled: Disabled.
 	//
 	// example:
 	//
 	// enabled
 	AutoRecognizeStatus *string `json:"AutoRecognizeStatus,omitempty" xml:"AutoRecognizeStatus,omitempty"`
-	// The IP type identified by the recognizer. Valid values:
+	// The type of IP address recognized by the recognizer. Valid values:
 	//
-	// - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
+	// - sas_vulnerability_scanner_ip: The IP addresses of the web vulnerability scanner in Security Center.
 	//
-	// - waf_back_source_ip: back-to-origin IP addresses of Web Application Firewall (WAF).
+	// - waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).
 	//
-	// - ddos_back_source_ip: back-to-origin IP addresses of Anti-DDoS.
+	// - ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.
 	//
-	// - esa_back_source_ip: back-to-origin node IP addresses of Edge Security Acceleration (ESA).
+	// - esa_back_source_ip: The back-to-origin node IP addresses of Edge secure acceleration (ESA).
 	//
-	// - ecs_public_ip: public IP addresses of Elastic Compute Service (ECS) instances.
+	// - ecs_public_ip: The public IP addresses of Elastic Computing Service (ECS) servers.
 	//
-	// - slb_public_ip: public IP addresses of Server Load Balancer (SLB) instances.
+	// - slb_public_ip: The public IP addresses of load balancing SLB instances.
 	//
-	// - vpc_eip: elastic IP addresses (EIPs).
+	// - vpc_eip: The elastic IP addresses (EIPs).
 	//
-	// - cdn_back_source_ip: back-to-origin IP addresses of Content Delivery Network (CDN).
+	// - cdn_back_source_ip: The back-to-origin IP addresses of Content Delivery Network (CDN).
 	//
-	// - ga_back_source_ip: back-to-origin IP addresses of Global Accelerator (GA).
+	// - ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).
 	//
 	// example:
 	//
@@ -479,15 +479,15 @@ type ListDataSetsResponseBodyDataSetsIpWhitelistRecognizers struct {
 	IpWhitelistRecognizerType *string `json:"IpWhitelistRecognizerType,omitempty" xml:"IpWhitelistRecognizerType,omitempty"`
 	// The recognition scope. Valid values:
 	//
-	// - current_account: current account only.
+	// - current_account: Current account only.
 	//
-	// - rd_accounts: multi-account enabled.
+	// - rd_accounts: Multi-account enabled.
 	//
 	// example:
 	//
 	// current_account
 	RecognizeScope *string `json:"RecognizeScope,omitempty" xml:"RecognizeScope,omitempty"`
-	// The update time. This value is a UNIX timestamp in milliseconds.
+	// The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//

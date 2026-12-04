@@ -106,7 +106,7 @@ type CreateDataSetRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user whose perspective the administrator assumes.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ func (s *CreateDataSetRequest) Validate() error {
 }
 
 type CreateDataSetRequestIpWhitelistRecognizers struct {
-	// The status of automatic recognition. Valid values:
+	// The automatic recognition status. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -238,7 +238,7 @@ type CreateDataSetRequestIpWhitelistRecognizers struct {
 	AutoRecognizeStatus *string `json:"AutoRecognizeStatus,omitempty" xml:"AutoRecognizeStatus,omitempty"`
 	// The type of IP address recognized by the recognizer. Valid values:
 	//
-	// - sas_vulnerability_scanner_ip: IP addresses of the Security Center web vulnerability scanner.
+	// - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
 	//
 	// - waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).
 	//
@@ -246,13 +246,13 @@ type CreateDataSetRequestIpWhitelistRecognizers struct {
 	//
 	// - esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).
 	//
-	// - ecs_public_ip: Public IP addresses of Elastic Compute Service (ECS) instances (cloud servers).
+	// - ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.
 	//
-	// - slb_public_ip: Public IP addresses of load balancing SLB instances.
+	// - slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.
 	//
 	// - vpc_eip: Elastic IP addresses (EIPs).
 	//
-	// - cdn_back_source_ip: Back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).
+	// - cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).
 	//
 	// - ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).
 	//
@@ -260,9 +260,9 @@ type CreateDataSetRequestIpWhitelistRecognizers struct {
 	//
 	// waf_back_source_ip
 	IpWhitelistRecognizerType *string `json:"IpWhitelistRecognizerType,omitempty" xml:"IpWhitelistRecognizerType,omitempty"`
-	// The scope of recognition. Valid values:
+	// The recognition scope. Valid values:
 	//
-	// - current_account: Only the current account.
+	// - current_account: Current account only.
 	//
 	// - rd_accounts: Multiple accounts.
 	//

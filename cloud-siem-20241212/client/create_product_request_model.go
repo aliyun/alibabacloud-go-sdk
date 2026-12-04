@@ -28,7 +28,7 @@ type CreateProductRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is required. If you do not specify this parameter, the service returns a 400 error with the message "The specified Lang can not be empty."
+	// Note: This parameter is required. If it is not provided, the service returns a 400 error: "The specified Lang can not be empty."
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type CreateProductRequest struct {
 	//
 	// alibaba_cloud_sas
 	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
-	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
+	// The region where the data management center of Threat Detection and Response is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iUpdateDataIngestionResponseBody interface {
 }
 
 type UpdateDataIngestionResponseBody struct {
-	// The request ID.
+	// The request message ID.
 	//
 	// example:
 	//

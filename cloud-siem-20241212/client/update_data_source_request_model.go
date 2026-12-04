@@ -38,7 +38,7 @@ type iUpdateDataSourceRequest interface {
 }
 
 type UpdateDataSourceRequest struct {
-	// The data source. Valid values:
+	// The source of the data. Valid values:
 	//
 	// - center
 	//
@@ -48,13 +48,13 @@ type UpdateDataSourceRequest struct {
 	//
 	// custom
 	DataSourceFrom *string `json:"DataSourceFrom,omitempty" xml:"DataSourceFrom,omitempty"`
-	// The data source ID. This parameter is required and specifies the ID of the data source to update. If it is not provided, the API returns a 400 error.
+	// The ID of the data source. Note: This parameter is actually required and is used to specify the ID of the data source to be updated. If you do not specify this parameter, the API returns a 400 error.
 	//
 	// example:
 	//
 	// ds-014frtpy28m5ct2eoyo1
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The data source name.
+	// The name of the data source.
 	//
 	// example:
 	//
@@ -68,35 +68,35 @@ type UpdateDataSourceRequest struct {
 	DataSourceRecognizeEnabled *bool `json:"DataSourceRecognizeEnabled,omitempty" xml:"DataSourceRecognizeEnabled,omitempty"`
 	// The list of Simple Log Service Logstores.
 	DataSourceStores []*UpdateDataSourceRequestDataSourceStores `json:"DataSourceStores,omitempty" xml:"DataSourceStores,omitempty" type:"Repeated"`
-	// The language of the response messages. Valid values:
+	// The language of the response message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
-	// - **en**: English. This parameter is required. If it is not provided, the service returns a 400 error.
+	// - **en**: English. This parameter is actually required. If you do not specify this parameter, the service returns a 400 error.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The Simple Log Service project name.
+	// The name of the Simple Log Service project.
 	//
 	// example:
 	//
 	// aliyun-cloudsiem-data-173326*******-cn-hangzhou
 	LogProjectName *string `json:"LogProjectName,omitempty" xml:"LogProjectName,omitempty"`
-	// The ID of the log storage region.
+	// The log storage region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	LogRegionId *string `json:"LogRegionId,omitempty" xml:"LogRegionId,omitempty"`
-	// The Simple Log Service Logstore name.
+	// The name of the Simple Log Service Logstore.
 	//
 	// example:
 	//
 	// cn-rds-sqlaudit
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// The user ID for data ingestion.
+	// The ID of the user for data ingestion.
 	//
 	// example:
 	//
@@ -104,25 +104,25 @@ type UpdateDataSourceRequest struct {
 	LogUserId *int64 `json:"LogUserId,omitempty" xml:"LogUserId,omitempty"`
 	// The field used to sort the rule list. Valid values:
 	//
-	// - GmtModified: Sort by modification time.
+	// - GmtModified: Sorts by modification time.
 	//
-	// - Id: Sort by rule ID (default).
+	// - Id: Sorts by rule ID (default).
 	//
 	// example:
 	//
 	// Id
 	OrderField *string `json:"OrderField,omitempty" xml:"OrderField,omitempty"`
-	// The region where the data management center of the threat analysis service is located. Select the management center region based on the region where your assets reside. Valid values:
+	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside China.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of the member account that the administrator switches to.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
@@ -269,7 +269,7 @@ func (s *UpdateDataSourceRequest) Validate() error {
 }
 
 type UpdateDataSourceRequestDataSourceStores struct {
-	// The data source. Valid values:
+	// The source of the data. Valid values:
 	//
 	// - center
 	//
@@ -279,25 +279,25 @@ type UpdateDataSourceRequestDataSourceStores struct {
 	//
 	// custom
 	DataSourceStoreFrom *string `json:"DataSourceStoreFrom,omitempty" xml:"DataSourceStoreFrom,omitempty"`
-	// The log storage ID.
+	// The ID of the log storage.
 	//
 	// example:
 	//
 	// 1
 	DataSourceStoreId *string `json:"DataSourceStoreId,omitempty" xml:"DataSourceStoreId,omitempty"`
-	// The Simple Log Service project name.
+	// The name of the Simple Log Service project.
 	//
 	// example:
 	//
 	// aliyun-cloudsiem-data-173326*******-cn-hangzhou
 	LogProjectName *string `json:"LogProjectName,omitempty" xml:"LogProjectName,omitempty"`
-	// The ID of the log storage region.
+	// The log storage region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	LogRegionId *string `json:"LogRegionId,omitempty" xml:"LogRegionId,omitempty"`
-	// The Simple Log Service Logstore name.
+	// The name of the Simple Log Service Logstore.
 	//
 	// example:
 	//

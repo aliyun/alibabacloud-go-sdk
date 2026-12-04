@@ -14,7 +14,7 @@ type iDisableDataIngestionResponseBody interface {
 }
 
 type DisableDataIngestionResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

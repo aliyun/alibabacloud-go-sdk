@@ -30,9 +30,9 @@ type DeleteDataSetRequest struct {
 	DataSetId *string `json:"DataSetId,omitempty" xml:"DataSetId,omitempty"`
 	// The language of the response message. Valid values:
 	//
-	// - **zh*	- (default): Chinese
+	// - **zh*	- (default): Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//

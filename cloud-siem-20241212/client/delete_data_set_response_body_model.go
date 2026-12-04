@@ -14,7 +14,7 @@ type iDeleteDataSetResponseBody interface {
 }
 
 type DeleteDataSetResponseBody struct {
-	// The request message ID.
+	// The request ID.
 	//
 	// example:
 	//

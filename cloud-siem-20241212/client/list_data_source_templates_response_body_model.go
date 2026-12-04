@@ -20,9 +20,9 @@ type iListDataSourceTemplatesResponseBody interface {
 }
 
 type ListDataSourceTemplatesResponseBody struct {
-	// The list of data source templates.
+	// The list of datasource templates.
 	DataSourceTemplates []*ListDataSourceTemplatesResponseBodyDataSourceTemplates `json:"DataSourceTemplates,omitempty" xml:"DataSourceTemplates,omitempty" type:"Repeated"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *ListDataSourceTemplatesResponseBody) Validate() error {
 }
 
 type ListDataSourceTemplatesResponseBodyDataSourceTemplates struct {
-	// Indicates whether automatic discovery of new users is enabled. Valid values:
+	// Specifies whether to automatically discover new users. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -110,13 +110,13 @@ type ListDataSourceTemplatesResponseBodyDataSourceTemplates struct {
 	//
 	// enabled
 	AutoScanNew *string `json:"AutoScanNew,omitempty" xml:"AutoScanNew,omitempty"`
-	// The creation time. This value is a UNIX timestamp in milliseconds.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1733269771123
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The data source origin. Valid values:
+	// The data source. Valid values:
 	//
 	// - center
 	//
@@ -126,25 +126,25 @@ type ListDataSourceTemplatesResponseBodyDataSourceTemplates struct {
 	//
 	// custom
 	DataSourceFrom *string `json:"DataSourceFrom,omitempty" xml:"DataSourceFrom,omitempty"`
-	// Indicates whether automatic discovery of new data sources is enabled.
+	// Specifies whether to automatically discover new datasources.
 	//
 	// example:
 	//
 	// true
 	DataSourceRecognizeEnabled *bool `json:"DataSourceRecognizeEnabled,omitempty" xml:"DataSourceRecognizeEnabled,omitempty"`
-	// The data source recognizer.
+	// The datasource recognizer.
 	//
 	// example:
 	//
 	// alibaba_cloud_actiontrail_event_ingestion
 	DataSourceRecognizer *string `json:"DataSourceRecognizer,omitempty" xml:"DataSourceRecognizer,omitempty"`
-	// The data source template ID.
+	// The datasource template ID.
 	//
 	// example:
 	//
 	// alibaba_cloud_actiontrail_event_ingestion
 	DataSourceTemplateId *string `json:"DataSourceTemplateId,omitempty" xml:"DataSourceTemplateId,omitempty"`
-	// The data source template name.
+	// The datasource template name.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type ListDataSourceTemplatesResponseBodyDataSourceTemplates struct {
 	LogStorePattern *string `json:"LogStorePattern,omitempty" xml:"LogStorePattern,omitempty"`
 	// The list of user IDs for batch data ingestion.
 	LogUserIds []*string `json:"LogUserIds,omitempty" xml:"LogUserIds,omitempty" type:"Repeated"`
-	// The update time. This value is a UNIX timestamp in milliseconds.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iDeleteVendorResponseBody interface {
 }
 
 type DeleteVendorResponseBody struct {
-	// The request message ID.
+	// The request ID.
 	//
 	// example:
 	//

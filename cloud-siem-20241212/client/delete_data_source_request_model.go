@@ -28,23 +28,23 @@ type DeleteDataSourceRequest struct {
 	//
 	// ds-txejfbrh94k5cx58a4qh
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The language of the response message. Valid values:
+	// The language of the returned message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: "The specified Lang can not be empty.".
+	// Note: This parameter is actually required. If it is not provided, the API returns a parameter validation error: "The specified Lang can not be empty."
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside China.
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// - cn-shanghai: The actual data storage region.
 	//

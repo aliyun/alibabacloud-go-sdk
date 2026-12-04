@@ -16,7 +16,7 @@ type iGetNormalizationRuleVersionResponseBody interface {
 }
 
 type GetNormalizationRuleVersionResponseBody struct {
-	// The version of the normalization rule.
+	// The version of the standardization rule.
 	NormalizationRuleVersion *GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion `json:"NormalizationRuleVersion,omitempty" xml:"NormalizationRuleVersion,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -68,71 +68,71 @@ type GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion struct {
 	//
 	// 1733269771123
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID of the normalization rule category.
+	// The category ID of the standardization rule.
 	//
 	// example:
 	//
 	// NETWORK_CATEGORY
 	NormalizationCategoryId *string `json:"NormalizationCategoryId,omitempty" xml:"NormalizationCategoryId,omitempty"`
-	// The description of the normalization rule.
+	// The description of the standardization rule.
 	//
 	// example:
 	//
 	// normalization_rule_Z57np
 	NormalizationRuleDescription *string `json:"NormalizationRuleDescription,omitempty" xml:"NormalizationRuleDescription,omitempty"`
-	// The expression of the normalization rule.
+	// The expression of the standardization rule.
 	//
 	// example:
 	//
 	// 	- | pack-fields -include=\"[\s\S]+\" as extend_content
 	NormalizationRuleExpression *string `json:"NormalizationRuleExpression,omitempty" xml:"NormalizationRuleExpression,omitempty"`
-	// The format of the normalization rule.
+	// The format of the standardization rule.
 	//
 	// example:
 	//
 	// SPL
 	NormalizationRuleFormat *string `json:"NormalizationRuleFormat,omitempty" xml:"NormalizationRuleFormat,omitempty"`
-	// The ID of the normalization rule.
+	// The ID of the standardization rule.
 	//
 	// example:
 	//
 	// nr-z0b2ssjteut85uoh9nzp
 	NormalizationRuleId *string `json:"NormalizationRuleId,omitempty" xml:"NormalizationRuleId,omitempty"`
-	// The name of the normalization rule.
+	// The name of the standardization rule.
 	//
 	// example:
 	//
 	// normalization_rule_Z57np
 	NormalizationRuleName *string `json:"NormalizationRuleName,omitempty" xml:"NormalizationRuleName,omitempty"`
-	// The status of the normalization rule.
+	// The status of the standardization rule.
 	//
 	// example:
 	//
 	// started
 	NormalizationRuleStatus *string `json:"NormalizationRuleStatus,omitempty" xml:"NormalizationRuleStatus,omitempty"`
-	// The type of the normalization rule. Valid values:
+	// The type of the standardization rule. Valid values:
 	//
-	// - predefined: Predefined normalization rule.
+	// - predefined: predefined standardization rule
 	//
-	// - custom: Custom normalization rule.
+	// - custom: custom standardization rule
 	//
 	// example:
 	//
 	// predefined
 	NormalizationRuleType *string `json:"NormalizationRuleType,omitempty" xml:"NormalizationRuleType,omitempty"`
-	// The version of the normalization rule.
+	// The version of the standardization rule.
 	//
 	// example:
 	//
 	// V1
 	NormalizationRuleVersion *int32 `json:"NormalizationRuleVersion,omitempty" xml:"NormalizationRuleVersion,omitempty"`
-	// The version name of the normalization rule.
+	// The version name of the standardization rule.
 	//
 	// example:
 	//
 	// v1
 	NormalizationRuleVersionName *string `json:"NormalizationRuleVersionName,omitempty" xml:"NormalizationRuleVersionName,omitempty"`
-	// The ID of the normalization schema.
+	// The ID of the standardization schema.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion struct {
 	//
 	// alibaba_cloud_sas
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
@@ -160,7 +160,7 @@ type GetNormalizationRuleVersionResponseBodyNormalizationRuleVersion struct {
 	//
 	// 1733269771123
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The ID of the vendor corresponding to the normalization rule.
+	// The ID of the vendor corresponding to the standardization rule.
 	//
 	// example:
 	//

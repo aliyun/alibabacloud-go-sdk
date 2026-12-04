@@ -34,7 +34,7 @@ type iUpdateDataSourceTemplateShrinkRequest interface {
 }
 
 type UpdateDataSourceTemplateShrinkRequest struct {
-	// Specifies whether to automatically discover new users.
+	// Specifies whether to automatically discover new users. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -72,37 +72,37 @@ type UpdateDataSourceTemplateShrinkRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The matching rule for the names of Simple Log Service projects.
+	// The matching rule for Simple Log Service project names.
 	//
 	// example:
 	//
 	// aliyun-cloudsiem-data-173326*******
 	LogProjectPattern *string `json:"LogProjectPattern,omitempty" xml:"LogProjectPattern,omitempty"`
-	// The list of IDs of log storage regions.
+	// The list of log storage region IDs.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	LogRegionIds *string `json:"LogRegionIds,omitempty" xml:"LogRegionIds,omitempty"`
-	// The matching rule for the names of Simple Log Service Logstores.
+	// The matching rule for Simple Log Service Logstore names.
 	//
 	// example:
 	//
 	// audit-activity
 	LogStorePattern *string `json:"LogStorePattern,omitempty" xml:"LogStorePattern,omitempty"`
-	// The list of user IDs for batch data access.
+	// The list of user IDs for batch data ingestion.
 	LogUserIdsShrink *string `json:"LogUserIds,omitempty" xml:"LogUserIds,omitempty"`
-	// The region where the Management Hub of threat analysis is located. Select a region based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Assets are in the Chinese mainland.
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are outside the Chinese mainland.
+	// - ap-southeast-1: Assets are located in regions outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of the member. This parameter lets an administrator switch to the perspective of the member.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//

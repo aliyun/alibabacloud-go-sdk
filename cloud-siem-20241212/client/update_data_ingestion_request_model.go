@@ -48,7 +48,7 @@ type UpdateDataIngestionRequest struct {
 	//
 	// alibaba_cloud_actiontrail_event_log_173326*******
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The language of the response messages. Valid values:
+	// The language of the response message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
@@ -64,17 +64,17 @@ type UpdateDataIngestionRequest struct {
 	//
 	// alibaba_cloud_actiontrail_event_rule
 	NormalizationRuleId *string `json:"NormalizationRuleId,omitempty" xml:"NormalizationRuleId,omitempty"`
-	// The region of the Data Management center for threat analysis. Select the region where your assets are located. Valid values:
+	// The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: The assets are in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: The assets are in a region outside China.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of a member. An administrator can perform operations on behalf of this member.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//

@@ -20,9 +20,9 @@ type iListDataIngestionTemplatesResponseBody interface {
 }
 
 type ListDataIngestionTemplatesResponseBody struct {
-	// The list of data ingestion templates.
+	// The data ingestion templates.
 	DataIngestionTemplates []*ListDataIngestionTemplatesResponseBodyDataIngestionTemplates `json:"DataIngestionTemplates,omitempty" xml:"DataIngestionTemplates,omitempty" type:"Repeated"`
-	// The current page number.
+	// The page number.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListDataIngestionTemplatesResponseBody struct {
 	//
 	// 10
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type ListDataIngestionTemplatesResponseBodyDataIngestionTemplates struct {
 	//
 	// realtime
 	DataIngestionMode *string `json:"DataIngestionMode,omitempty" xml:"DataIngestionMode,omitempty"`
-	// The data accessed state. Valid values:
+	// The accessed state of data ingestion. Valid values:
 	//
 	// - enabled: Enabled.
 	//

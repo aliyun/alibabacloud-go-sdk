@@ -22,13 +22,13 @@ type iListProductsResponseBody interface {
 }
 
 type ListProductsResponseBody struct {
-	// The maximum number of entries to return in this request.
+	// The maximum number of entries to return in the current request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.
+	// The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListProductsResponseBody struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The list of products.
 	Products []*ListProductsResponseBodyProducts `json:"Products,omitempty" xml:"Products,omitempty" type:"Repeated"`
-	// The request ID.
+	// The request message ID.
 	//
 	// example:
 	//
@@ -123,29 +123,29 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// 2
 	AbnormalDataIngestionCount *int32 `json:"AbnormalDataIngestionCount,omitempty" xml:"AbnormalDataIngestionCount,omitempty"`
-	// The activation time.
+	// The activation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1733269771123
 	ActiveTime *int64 `json:"ActiveTime,omitempty" xml:"ActiveTime,omitempty"`
-	// Indicates whether data collection can be added.
+	// Indicates whether data ingestion can be added.
 	//
 	// example:
 	//
 	// true
 	AllowAddDataIngestion *bool `json:"AllowAddDataIngestion,omitempty" xml:"AllowAddDataIngestion,omitempty"`
-	// The creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1733269771123
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The accessed state of data ingestion. Valid values:
+	// The data ingestion status. Valid values:
 	//
-	// - enabled: Enabled.
+	// - enabled: enabled.
 	//
-	// - disabled: Disabled.
+	// - disabled: disabled.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// alibaba_cloud_sas
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// **[Deprecated]*	- This parameter is deprecated and does not need to be specified.
+	// This parameter is deprecated. You can ignore this parameter.
 	//
 	// example:
 	//
@@ -191,7 +191,7 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// 10
 	TotalDataIngestionCount *int32 `json:"TotalDataIngestionCount,omitempty" xml:"TotalDataIngestionCount,omitempty"`
-	// The update time.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

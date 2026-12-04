@@ -14,7 +14,7 @@ type iUpdateDataSetResponseBody interface {
 }
 
 type UpdateDataSetResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

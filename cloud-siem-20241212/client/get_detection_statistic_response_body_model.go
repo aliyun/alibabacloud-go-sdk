@@ -16,7 +16,7 @@ type iGetDetectionStatisticResponseBody interface {
 }
 
 type GetDetectionStatisticResponseBody struct {
-	// The detection rule counts.
+	// The counts of detection rules.
 	DetectionStatistic *GetDetectionStatisticResponseBodyDetectionStatistic `json:"DetectionStatistic,omitempty" xml:"DetectionStatistic,omitempty" type:"Struct"`
 	// The ID of the request.
 	//
@@ -86,6 +86,12 @@ type GetDetectionStatisticResponseBodyDetectionStatistic struct {
 	//
 	// 5
 	DetectionRuleTestCount *int32 `json:"DetectionRuleTestCount,omitempty" xml:"DetectionRuleTestCount,omitempty"`
+	// The number of entity aggregation rules.
+	//
+	// example:
+	//
+	// 2
+	EntityAggregationRuleCount *int32 `json:"EntityAggregationRuleCount,omitempty" xml:"EntityAggregationRuleCount,omitempty"`
 	// The number of graph computing rules.
 	//
 	// example:
@@ -98,6 +104,12 @@ type GetDetectionStatisticResponseBodyDetectionStatistic struct {
 	//
 	// 2
 	PassthroughRuleCount *int32 `json:"PassthroughRuleCount,omitempty" xml:"PassthroughRuleCount,omitempty"`
+	// The number of scheduled aggregation rules.
+	//
+	// example:
+	//
+	// 2
+	ScheduleRuleCount *int32 `json:"ScheduleRuleCount,omitempty" xml:"ScheduleRuleCount,omitempty"`
 	// The number of same-type aggregation rules.
 	//
 	// example:
@@ -130,12 +142,20 @@ func (s *GetDetectionStatisticResponseBodyDetectionStatistic) GetDetectionRuleTe
 	return s.DetectionRuleTestCount
 }
 
+func (s *GetDetectionStatisticResponseBodyDetectionStatistic) GetEntityAggregationRuleCount() *int32 {
+	return s.EntityAggregationRuleCount
+}
+
 func (s *GetDetectionStatisticResponseBodyDetectionStatistic) GetGraphComputeRuleCount() *int32 {
 	return s.GraphComputeRuleCount
 }
 
 func (s *GetDetectionStatisticResponseBodyDetectionStatistic) GetPassthroughRuleCount() *int32 {
 	return s.PassthroughRuleCount
+}
+
+func (s *GetDetectionStatisticResponseBodyDetectionStatistic) GetScheduleRuleCount() *int32 {
+	return s.ScheduleRuleCount
 }
 
 func (s *GetDetectionStatisticResponseBodyDetectionStatistic) GetWindowRuleCount() *int32 {
@@ -162,6 +182,11 @@ func (s *GetDetectionStatisticResponseBodyDetectionStatistic) SetDetectionRuleTe
 	return s
 }
 
+func (s *GetDetectionStatisticResponseBodyDetectionStatistic) SetEntityAggregationRuleCount(v int32) *GetDetectionStatisticResponseBodyDetectionStatistic {
+	s.EntityAggregationRuleCount = &v
+	return s
+}
+
 func (s *GetDetectionStatisticResponseBodyDetectionStatistic) SetGraphComputeRuleCount(v int32) *GetDetectionStatisticResponseBodyDetectionStatistic {
 	s.GraphComputeRuleCount = &v
 	return s
@@ -169,6 +194,11 @@ func (s *GetDetectionStatisticResponseBodyDetectionStatistic) SetGraphComputeRul
 
 func (s *GetDetectionStatisticResponseBodyDetectionStatistic) SetPassthroughRuleCount(v int32) *GetDetectionStatisticResponseBodyDetectionStatistic {
 	s.PassthroughRuleCount = &v
+	return s
+}
+
+func (s *GetDetectionStatisticResponseBodyDetectionStatistic) SetScheduleRuleCount(v int32) *GetDetectionStatisticResponseBodyDetectionStatistic {
+	s.ScheduleRuleCount = &v
 	return s
 }
 
