@@ -18,11 +18,7 @@ type iSetIdentitySkillSecurityRequest interface {
 }
 
 type SetIdentitySkillSecurityRequest struct {
-	// Specifies whether to enable the skill installation permission. Valid values:
-	//
-	// - true: enabled.
-	//
-	// - false: disabled.
+	// Specifies whether to enable skill installation permissions.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +30,7 @@ type SetIdentitySkillSecurityRequest struct {
 	//
 	// This parameter is required.
 	IdentityIds []*SetIdentitySkillSecurityRequestIdentityIds `json:"IdentityIds,omitempty" xml:"IdentityIds,omitempty" type:"Repeated"`
-	// The skill channel. Valid values:
-	//
-	// - ENTERPRISE: enterprise edition.
-	//
-	// - BUSINESS: business edition.
+	// The skill channel.
 	//
 	// This parameter is required.
 	//

@@ -16,11 +16,7 @@ type iDeleteTenantSkillsRequest interface {
 }
 
 type DeleteTenantSkillsRequest struct {
-	// The skill channel. Valid values:
-	//
-	// - ENTERPRISE: Enterprise edition.
-	//
-	// - BUSINESS: Business edition.
+	// The skill channel.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type ListSkillAuthedIdentitiesResponseBody struct {
 	//
 	// 5CC5E450-FC43-4F5B-B540-9964BD*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -83,11 +83,7 @@ func (s *ListSkillAuthedIdentitiesResponseBody) Validate() error {
 }
 
 type ListSkillAuthedIdentitiesResponseBodyIdentities struct {
-	// Indicates whether automatic installation is enabled. Valid values:
-	//
-	// - true: Automatic installation is enabled.
-	//
-	// - false: Automatic installation is disabled.
+	// Indicates whether automatic installation is enabled.
 	//
 	// example:
 	//

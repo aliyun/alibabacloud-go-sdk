@@ -14,7 +14,7 @@ type iGetParseProgressRequest interface {
 }
 
 type GetParseProgressRequest struct {
-	// The task key for parsing the skill package.
+	// The task key of the skill package parsing task.
 	//
 	// This parameter is required.
 	//

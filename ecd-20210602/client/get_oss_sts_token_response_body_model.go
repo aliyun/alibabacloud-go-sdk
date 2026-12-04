@@ -32,13 +32,13 @@ type GetOssStsTokenResponseBody struct {
 	//
 	// STS.NZeNA1kdCm4QPuAJ9kN******
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
-	// The STS temporary AccessKey secret.
+	// The temporary STS AccessKey Secret.
 	//
 	// example:
 	//
 	// 9EStV7fgkSQsPuBi576EmNQXLxJGddL2EGyX********
 	AccessKeySecret *string `json:"AccessKeySecret,omitempty" xml:"AccessKeySecret,omitempty"`
-	// The logical OSS bucket name.
+	// The name of the logical OSS bucket.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type GetOssStsTokenResponseBody struct {
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
 	// The project storage path.
 	ObjectKeyPrefix *string `json:"ObjectKeyPrefix,omitempty" xml:"ObjectKeyPrefix,omitempty"`
-	// The region to which the current OSS bucket belongs.
+	// The region of the current OSS bucket.
 	//
 	// example:
 	//

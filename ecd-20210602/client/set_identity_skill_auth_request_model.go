@@ -22,11 +22,7 @@ type iSetIdentitySkillAuthRequest interface {
 }
 
 type SetIdentitySkillAuthRequest struct {
-	// Specifies whether to automatically install. Valid values:
-	//
-	// - true: yes
-	//
-	// - false: no
+	// Specifies whether to enable automatic installation.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +30,7 @@ type SetIdentitySkillAuthRequest struct {
 	//
 	// true
 	AutoInstall *bool `json:"AutoInstall,omitempty" xml:"AutoInstall,omitempty"`
-	// The list of authorized objects.
+	// The list of authorization objects.
 	//
 	// This parameter is required.
 	Identities []*SetIdentitySkillAuthRequestIdentities `json:"Identities,omitempty" xml:"Identities,omitempty" type:"Repeated"`
@@ -46,11 +42,7 @@ type SetIdentitySkillAuthRequest struct {
 	//
 	// SET_AUTH
 	OperationType *string `json:"OperationType,omitempty" xml:"OperationType,omitempty"`
-	// The skill channel. Valid values:
-	//
-	// - ENTERPRISE: enterprise edition
-	//
-	// - BUSINESS: business edition
+	// The skill channel.
 	//
 	// This parameter is required.
 	//
@@ -131,7 +123,7 @@ func (s *SetIdentitySkillAuthRequest) Validate() error {
 }
 
 type SetIdentitySkillAuthRequestIdentities struct {
-	// The ID of the authorized object.
+	// The ID of the authorization object.
 	//
 	// This parameter is required.
 	//

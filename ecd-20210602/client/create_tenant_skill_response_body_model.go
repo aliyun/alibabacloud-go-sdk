@@ -22,7 +22,7 @@ type CreateTenantSkillResponseBody struct {
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The unique ID of the skill.
+	// The unique identifier of the skill.
 	//
 	// example:
 	//

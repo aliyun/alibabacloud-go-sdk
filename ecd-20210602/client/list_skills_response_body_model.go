@@ -26,7 +26,7 @@ type ListSkillsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of skill details.
 	Skills []*ListSkillsResponseBodySkills `json:"Skills,omitempty" xml:"Skills,omitempty" type:"Repeated"`
-	// The total number of query results.
+	// The total number of results.
 	//
 	// example:
 	//
@@ -95,13 +95,13 @@ type ListSkillsResponseBodySkills struct {
 	//
 	// Li***
 	Author *string `json:"Author,omitempty" xml:"Author,omitempty"`
-	// The currently effective version number. If no version is effective, an empty value is returned.
+	// The current effective version number. If no effective version is available, an empty value is returned.
 	//
 	// example:
 	//
 	// 1.0.0
 	DefaultVersion *string `json:"DefaultVersion,omitempty" xml:"DefaultVersion,omitempty"`
-	// The skill description.
+	// The detailed description of the skill.
 	//
 	// example:
 	//
@@ -144,32 +144,34 @@ type ListSkillsResponseBodySkills struct {
 	// example:
 	//
 	// name****
-	SkillName     *string                                      `json:"SkillName,omitempty" xml:"SkillName,omitempty"`
+	SkillName *string `json:"SkillName,omitempty" xml:"SkillName,omitempty"`
+	// The list of skill versions.
 	SkillVersions []*ListSkillsResponseBodySkillsSkillVersions `json:"SkillVersions,omitempty" xml:"SkillVersions,omitempty" type:"Repeated"`
-	// The skill slug identifier, which is user-defined and unique within the tenant dimension.
+	// The slug identifier of the skill, which is user-defined and unique within a tenant.
 	//
 	// example:
 	//
 	// find-skills****
 	Slug *string `json:"Slug,omitempty" xml:"Slug,omitempty"`
-	// The source marketplace code.
+	// The code of the source market.
 	//
 	// example:
 	//
 	// CLAWHUB
 	SourceMarket *string `json:"SourceMarket,omitempty" xml:"SourceMarket,omitempty"`
-	// The source marketplace name.
+	// The name of the source market.
 	//
 	// example:
 	//
 	// ClawHub
 	SourceMarketName *string `json:"SourceMarketName,omitempty" xml:"SourceMarketName,omitempty"`
-	// The supply type.
+	// The supplier type.
 	//
 	// example:
 	//
 	// TENANT
-	SupplierType     *string                                         `json:"SupplierType,omitempty" xml:"SupplierType,omitempty"`
+	SupplierType *string `json:"SupplierType,omitempty" xml:"SupplierType,omitempty"`
+	// The list of agent tags that support this skill.
 	SupportAgentList []*ListSkillsResponseBodySkillsSupportAgentList `json:"SupportAgentList,omitempty" xml:"SupportAgentList,omitempty" type:"Repeated"`
 }
 
@@ -357,13 +359,40 @@ func (s *ListSkillsResponseBodySkills) Validate() error {
 }
 
 type ListSkillsResponseBodySkillsSkillVersions struct {
-	ChangeLog              *string `json:"ChangeLog,omitempty" xml:"ChangeLog,omitempty"`
-	CreatedAt              *int64  `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
-	PublishStatus          *string `json:"PublishStatus,omitempty" xml:"PublishStatus,omitempty"`
+	// The changelog of the skill version.
+	//
+	// example:
+	//
+	// 修复已知问题。
+	ChangeLog *string `json:"ChangeLog,omitempty" xml:"ChangeLog,omitempty"`
+	// The creation time of the skill version.
+	//
+	// example:
+	//
+	// 0
+	CreatedAt *int64 `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
+	// The publish status of the skill version.
+	PublishStatus *string `json:"PublishStatus,omitempty" xml:"PublishStatus,omitempty"`
+	// The reason for the security scan failure of the skill version.
+	//
+	// example:
+	//
+	// 安全扫描未通过。
 	SecurityScanFailReason *string `json:"SecurityScanFailReason,omitempty" xml:"SecurityScanFailReason,omitempty"`
-	SecurityScanScore      *int32  `json:"SecurityScanScore,omitempty" xml:"SecurityScanScore,omitempty"`
-	SecurityScanStatus     *string `json:"SecurityScanStatus,omitempty" xml:"SecurityScanStatus,omitempty"`
-	Version                *string `json:"Version,omitempty" xml:"Version,omitempty"`
+	// The security scan score of the skill version.
+	//
+	// example:
+	//
+	// 0
+	SecurityScanScore *int32 `json:"SecurityScanScore,omitempty" xml:"SecurityScanScore,omitempty"`
+	// The security scan status of the skill version.
+	SecurityScanStatus *string `json:"SecurityScanStatus,omitempty" xml:"SecurityScanStatus,omitempty"`
+	// The skill version number.
+	//
+	// example:
+	//
+	// 1.0.0
+	Version *string `json:"Version,omitempty" xml:"Version,omitempty"`
 }
 
 func (s ListSkillsResponseBodySkillsSkillVersions) String() string {
@@ -442,7 +471,13 @@ func (s *ListSkillsResponseBodySkillsSkillVersions) Validate() error {
 }
 
 type ListSkillsResponseBodySkillsSupportAgentList struct {
-	TagId    *string `json:"TagId,omitempty" xml:"TagId,omitempty"`
+	// The agent tag ID.
+	TagId *string `json:"TagId,omitempty" xml:"TagId,omitempty"`
+	// The agent tag value.
+	//
+	// example:
+	//
+	// JVSClaw
 	TagValue *string `json:"TagValue,omitempty" xml:"TagValue,omitempty"`
 }
 

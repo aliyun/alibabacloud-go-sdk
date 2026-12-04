@@ -16,7 +16,7 @@ type iGetParseProgressResponseBody interface {
 }
 
 type GetParseProgressResponseBody struct {
-	// The response data object for parsing the skill package.
+	// The response data object of the skill package parsing task.
 	Data *GetParseProgressResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,46 +62,51 @@ func (s *GetParseProgressResponseBody) Validate() error {
 }
 
 type GetParseProgressResponseBodyData struct {
+	// The skill description.
+	//
+	// example:
+	//
+	// This skill is used for****
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The error code returned when an execution exception occurs.
+	// The error code returned when an exception occurs during execution.
 	//
 	// example:
 	//
 	// Package.ReadFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned when an execution exception occurs.
+	// The error message returned when an exception occurs during execution.
 	//
 	// example:
 	//
 	// Failed to read skill package
-	ErrorMessage    *string   `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The list of environment variable names required by the skill.
 	RequiredEnvVars []*string `json:"RequiredEnvVars,omitempty" xml:"RequiredEnvVars,omitempty" type:"Repeated"`
-	RequiresApiKey  *bool     `json:"RequiresApiKey,omitempty" xml:"RequiresApiKey,omitempty"`
+	// Specifies whether the skill requires an API key.
+	//
+	// example:
+	//
+	// true
+	RequiresApiKey *bool `json:"RequiresApiKey,omitempty" xml:"RequiresApiKey,omitempty"`
 	// The name in the SKILL.md file.
 	//
 	// example:
 	//
 	// name****
 	SkillName *string `json:"SkillName,omitempty" xml:"SkillName,omitempty"`
-	// The skill slug identifier. This is user-defined and unique within the tenant dimension.
+	// The slug identifier of the skill. It is user-defined and unique within a tenant.
 	//
 	// example:
 	//
 	// admapix******
 	Slug *string `json:"Slug,omitempty" xml:"Slug,omitempty"`
-	// The task status. Valid values:
-	//
-	// - PARSING_METADATA: parsing in progress.
-	//
-	// - COMPLETED: completed.
-	//
-	// - FAILED: failed.
+	// The task status.
 	//
 	// example:
 	//
 	// COMPLETED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task key for parsing the skill package.
+	// The task key of the skill package parsing task.
 	//
 	// example:
 	//

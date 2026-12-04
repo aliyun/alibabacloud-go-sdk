@@ -18,7 +18,7 @@ type iSetTenantSkillEnabledRequest interface {
 }
 
 type SetTenantSkillEnabledRequest struct {
-	// Specifies whether to enable the skill.
+	// Specifies whether to enable the skills.
 	//
 	// example:
 	//

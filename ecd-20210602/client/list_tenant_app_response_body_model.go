@@ -50,7 +50,7 @@ type ListTenantAppResponseBody struct {
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The actual page number of the query.
+	// The actual query page number.
 	//
 	// example:
 	//
@@ -68,13 +68,15 @@ type ListTenantAppResponseBody struct {
 	//
 	// 11111111-2222-4333-8444-555555555555
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was processed successfully. Valid values:
+	// Indicates whether the request was processed successfully. A value of true indicates success. A value of false indicates failure.
 	//
-	// - true: Succeeded.
+	// Valid values:
 	//
-	// - false: Failed.
+	// - true
 	//
-	// Refer to the corresponding field descriptions for specific business meanings.
+	// - false
+	//
+	// For specific business meanings, refer to the corresponding field descriptions.
 	//
 	// example:
 	//
@@ -235,13 +237,13 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// SILENCE_INSTALL
 	AutoInstallType *string `json:"AutoInstallType,omitempty" xml:"AutoInstallType,omitempty"`
-	// The new automatic installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
+	// The new auto-installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:
 	//
 	// - 0: Automatically install for all visible users or resource groups.
 	//
 	// - 1: Automatically install for some visible users or resource groups.
 	//
-	// - 2: Disable automatic installation.
+	// - 2: Disable auto-installation.
 	//
 	// - 99: Unknown policy.
 	//
@@ -375,13 +377,13 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// 0
 	InstallMode *int32 `json:"InstallMode,omitempty" xml:"InstallMode,omitempty"`
-	// Specifies whether elevated privilege installation is configured. This does not indicate the administrator identity of the caller.
+	// Specifies whether privileged installation is configured. This does not indicate the administrator identity of the caller.
 	//
 	// Valid values:
 	//
-	// - true: Elevated privilege installation is configured.
+	// - true: Privileged installation is configured.
 	//
-	// - false: Elevated privilege installation is not configured.
+	// - false: Privileged installation is not configured.
 	//
 	// example:
 	//
@@ -461,6 +463,8 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// 0
 	OriginalPrice *float64 `json:"OriginalPrice,omitempty" xml:"OriginalPrice,omitempty"`
+	// The distribution.
+	OsDistributions []*string `json:"OsDistributions,omitempty" xml:"OsDistributions,omitempty" type:"Repeated"`
 	// The operating system type of the application.
 	//
 	// Valid values:
@@ -507,7 +511,7 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// 2026-09-07T09:04:39.000+0000
 	PublishDate *string `json:"PublishDate,omitempty" xml:"PublishDate,omitempty"`
-	// The customer scope of the application.
+	// The target customer scope of the application.
 	//
 	// Valid values:
 	//
@@ -545,19 +549,13 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// /uninstall /quiet
 	SilenceDeleteParam *string `json:"SilenceDeleteParam,omitempty" xml:"SilenceDeleteParam,omitempty"`
-	// Indicates whether silent installtion is supported. Valid values:
-	//
-	// - 0: Not supported.
-	//
-	// - 1: Supported.
-	//
-	// This field indicates the application capability and does not represent the actual installation execute result.
+	// Indicates whether silent installtion is supported. A value of 0 indicates that silent installtion is not supported. A value of 1 indicates that silent installtion is supported. This field indicates the application capability and does not represent the actual installation execute result.
 	//
 	// example:
 	//
 	// 1
 	SilenceFlag *int32 `json:"SilenceFlag,omitempty" xml:"SilenceFlag,omitempty"`
-	// The silent installtion parameters, used by the corresponding installation flow.
+	// The silent installtion parameter, which is used in the corresponding installation flow.
 	//
 	// example:
 	//
@@ -569,25 +567,29 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// 10485760
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The application source. Valid values:
+	// The application source.
 	//
-	// - MARKET: Alibaba Cloud Marketplace application.
+	// Valid values:
 	//
-	// - TENANT: Tenant-uploaded application.
+	// - MARKET: marketplace application.
 	//
-	// - UNKNOWN: Unknown source.
+	// - TENANT: tenant-uploaded application.
+	//
+	// - UNKNOWN: unknown source.
 	//
 	// example:
 	//
 	// TENANT
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The start time of the application authorization. The value is returned as a string with time zone information, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
+	// The start time of the application authorization. The value is returned as a string with a time zone, which contains the date, the letter T, hours, minutes, seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.
 	//
 	// example:
 	//
 	// 2026-09-07T00:00:00.000+0000
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The application status. This field does not represent the installation status on the endpoint. Valid values:
+	// The application status. This field does not represent the installation status on the endpoint.
+	//
+	// Valid values:
 	//
 	// - NORMAL: Normal.
 	//
@@ -599,7 +601,7 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// - UNKNOWN: Unknown status.
 	//
-	// **The following historical statuses from the sandbox packaging and publishing process are deprecated. Do not use them: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
+	// **The following historical statuses from the sandbox packaging and publishing process are deprecated and must not be used: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).**
 	//
 	// example:
 	//
@@ -611,15 +613,17 @@ type ListTenantAppResponseBodyData struct {
 	//
 	// sandbox
 	SubAppType *string `json:"SubAppType,omitempty" xml:"SubAppType,omitempty"`
-	// The secondary source of the application. Valid values:
+	// The secondary source of the application.
+	//
+	// Valid values:
 	//
 	// - ALI_MARKET: Alibaba Cloud Marketplace.
 	//
-	// - ISV: Independent software vendor.
+	// - ISV: independent software vendor.
 	//
-	// - OPS: Operations channel.
+	// - OPS: operations channel.
 	//
-	// - UNKNOWN: Unknown source.
+	// - UNKNOWN: unknown source.
 	//
 	// example:
 	//
@@ -855,6 +859,10 @@ func (s *ListTenantAppResponseBodyData) GetOriginAppType() *string {
 
 func (s *ListTenantAppResponseBodyData) GetOriginalPrice() *float64 {
 	return s.OriginalPrice
+}
+
+func (s *ListTenantAppResponseBodyData) GetOsDistributions() []*string {
+	return s.OsDistributions
 }
 
 func (s *ListTenantAppResponseBodyData) GetOsType() *string {
@@ -1181,6 +1189,11 @@ func (s *ListTenantAppResponseBodyData) SetOriginAppType(v string) *ListTenantAp
 
 func (s *ListTenantAppResponseBodyData) SetOriginalPrice(v float64) *ListTenantAppResponseBodyData {
 	s.OriginalPrice = &v
+	return s
+}
+
+func (s *ListTenantAppResponseBodyData) SetOsDistributions(v []*string) *ListTenantAppResponseBodyData {
+	s.OsDistributions = v
 	return s
 }
 

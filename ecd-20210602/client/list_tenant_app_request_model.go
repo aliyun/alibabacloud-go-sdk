@@ -11,6 +11,8 @@ type iListTenantAppRequest interface {
 	GoString() string
 	SetKeyName(v string) *ListTenantAppRequest
 	GetKeyName() *string
+	SetOsType(v string) *ListTenantAppRequest
+	GetOsType() *string
 	SetPageNumber(v int32) *ListTenantAppRequest
 	GetPageNumber() *int32
 	SetPageSize(v int32) *ListTenantAppRequest
@@ -26,6 +28,12 @@ type ListTenantAppRequest struct {
 	//
 	// SampleEditor
 	KeyName *string `json:"KeyName,omitempty" xml:"KeyName,omitempty"`
+	// The operating system.
+	//
+	// example:
+	//
+	// Windows
+	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
 	// The page number, starting from 1. If this parameter is not specified or is set to a value less than or equal to 0, the value 1 is used.
 	//
 	// example:
@@ -38,13 +46,7 @@ type ListTenantAppRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The application source. Valid values:
-	//
-	// - MARKET: marketplace applications.
-	//
-	// - TENANT: applications uploaded by the current tenant.
-	//
-	// If this parameter is not specified, both types of visible applications are queried.
+	// The application source. MARKET indicates a marketplace application, and TENANT indicates an application uploaded by the current tenant. If this parameter is not specified, both types of visible applications are queried.
 	//
 	// example:
 	//
@@ -64,6 +66,10 @@ func (s *ListTenantAppRequest) GetKeyName() *string {
 	return s.KeyName
 }
 
+func (s *ListTenantAppRequest) GetOsType() *string {
+	return s.OsType
+}
+
 func (s *ListTenantAppRequest) GetPageNumber() *int32 {
 	return s.PageNumber
 }
@@ -78,6 +84,11 @@ func (s *ListTenantAppRequest) GetSourceType() *string {
 
 func (s *ListTenantAppRequest) SetKeyName(v string) *ListTenantAppRequest {
 	s.KeyName = &v
+	return s
+}
+
+func (s *ListTenantAppRequest) SetOsType(v string) *ListTenantAppRequest {
+	s.OsType = &v
 	return s
 }
 

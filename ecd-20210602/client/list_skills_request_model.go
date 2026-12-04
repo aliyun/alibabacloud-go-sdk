@@ -24,13 +24,13 @@ type iListSkillsRequest interface {
 }
 
 type ListSkillsRequest struct {
-	// The page number of the current page in a paged query.
+	// The page number for paging.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The maximum number of rows per page in a paged query. Default value: 20.
+	// The maximum number of rows per page for paging. Default value: 20.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListSkillsRequest struct {
 	SkillChannel *string `json:"SkillChannel,omitempty" xml:"SkillChannel,omitempty"`
 	// The list of skill IDs.
 	SkillIds []*string `json:"SkillIds,omitempty" xml:"SkillIds,omitempty" type:"Repeated"`
-	// The supply type.
+	// The supplier type.
 	//
 	// example:
 	//

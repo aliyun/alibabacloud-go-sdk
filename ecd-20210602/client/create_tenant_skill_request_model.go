@@ -38,7 +38,7 @@ type CreateTenantSkillRequest struct {
 	//
 	// akm-98f66829***
 	ApiKey *string `json:"ApiKey,omitempty" xml:"ApiKey,omitempty"`
-	// The description of the skill. Maximum length: 500 characters.
+	// The detailed description of the skill. A maximum of 500 characters are supported.
 	//
 	// example:
 	//
@@ -51,6 +51,10 @@ type CreateTenantSkillRequest struct {
 	// name****
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The environment variables.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	EnvVars map[string]*string `json:"EnvVars,omitempty" xml:"EnvVars,omitempty"`
 	// The icon parsing tag. This parameter is required when SkillIcon is specified.
 	//
@@ -58,11 +62,7 @@ type CreateTenantSkillRequest struct {
 	//
 	// 21E9A5B273CB8EC0675*********
 	IconETag *string `json:"IconETag,omitempty" xml:"IconETag,omitempty"`
-	// The skill channel. Valid values:
-	//
-	// - ENTERPRISE: Enterprise Edition.
-	//
-	// - BUSINESS: Business Edition.
+	// The skill channel.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type CreateTenantSkillRequest struct {
 	//
 	// 0.0.1
 	SkillVersion *string `json:"SkillVersion,omitempty" xml:"SkillVersion,omitempty"`
-	// The slug identifier of the skill. This parameter is user-defined and must be unique within the tenant.
+	// The skill slug identifier, which is user-defined and unique at the tenant level.
 	//
 	// example:
 	//
 	// find-skills****
 	Slug *string `json:"Slug,omitempty" xml:"Slug,omitempty"`
-	// The file parsing task key.
+	// The key of the file parsing task.
 	//
 	// example:
 	//

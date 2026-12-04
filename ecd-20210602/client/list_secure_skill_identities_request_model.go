@@ -18,7 +18,7 @@ type iListSecureSkillIdentitiesRequest interface {
 }
 
 type ListSecureSkillIdentitiesRequest struct {
-	// The current page number.
+	// The page number.
 	//
 	// example:
 	//
@@ -30,11 +30,7 @@ type ListSecureSkillIdentitiesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The skill channel. Valid values:
-	//
-	// - ENTERPRISE: Enterprise edition.
-	//
-	// - BUSINESS: Business edition.
+	// The skill channel.
 	//
 	// This parameter is required.
 	//

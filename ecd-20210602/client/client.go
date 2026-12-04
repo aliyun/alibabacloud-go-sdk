@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("ecd")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -162,7 +170,7 @@ func (client *Client) CreateTenantSkill(request *CreateTenantSkillRequest) (_res
 
 // Summary:
 //
-// Deletes skills in batches.
+// Deletes multiple skills.
 //
 // @param request - DeleteTenantSkillsRequest
 //
@@ -210,7 +218,7 @@ func (client *Client) DeleteTenantSkillsWithOptions(request *DeleteTenantSkillsR
 
 // Summary:
 //
-// Deletes skills in batches.
+// Deletes multiple skills.
 //
 // @param request - DeleteTenantSkillsRequest
 //
@@ -228,11 +236,11 @@ func (client *Client) DeleteTenantSkills(request *DeleteTenantSkillsRequest) (_r
 
 // Summary:
 //
-// Retrieves a temporary OSS token for authentication.
+// Retrieves temporary OSS token credentials.
 //
 // Description:
 //
-// The obtained SecurityToken is valid for 15 minutes.
+// The retrieved SecurityToken is valid for 15 minutes.
 //
 // @param request - GetOssStsTokenRequest
 //
@@ -276,11 +284,11 @@ func (client *Client) GetOssStsTokenWithOptions(request *GetOssStsTokenRequest, 
 
 // Summary:
 //
-// Retrieves a temporary OSS token for authentication.
+// Retrieves temporary OSS token credentials.
 //
 // Description:
 //
-// The obtained SecurityToken is valid for 15 minutes.
+// The retrieved SecurityToken is valid for 15 minutes.
 //
 // @param request - GetOssStsTokenRequest
 //
@@ -368,11 +376,109 @@ func (client *Client) GetParseProgress(request *GetParseProgressRequest) (_resul
 
 // Summary:
 //
-// Queries the list of identities for which security policies are enabled.
+// Queries a list of cloud desktops based on application control rules.
+//
+// @param request - ListGlobalDesktopRuleRelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGlobalDesktopRuleRelResponse
+func (client *Client) ListGlobalDesktopRuleRelWithOptions(request *ListGlobalDesktopRuleRelRequest, runtime *dara.RuntimeOptions) (_result *ListGlobalDesktopRuleRelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BizRegionId) {
+		body["BizRegionId"] = request.BizRegionId
+	}
+
+	if !dara.IsNil(request.Bound) {
+		body["Bound"] = request.Bound
+	}
+
+	if !dara.IsNil(request.BusinessChannel) {
+		body["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.DesktopId) {
+		body["DesktopId"] = request.DesktopId
+	}
+
+	if !dara.IsNil(request.DesktopName) {
+		body["DesktopName"] = request.DesktopName
+	}
+
+	if !dara.IsNil(request.DesktopStatus) {
+		body["DesktopStatus"] = request.DesktopStatus
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		body["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RuleId) {
+		body["RuleId"] = request.RuleId
+	}
+
+	if !dara.IsNil(request.RuleType) {
+		body["RuleType"] = request.RuleType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGlobalDesktopRuleRel"),
+		Version:     dara.String("2021-06-02"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGlobalDesktopRuleRelResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of cloud desktops based on application control rules.
+//
+// @param request - ListGlobalDesktopRuleRelRequest
+//
+// @return ListGlobalDesktopRuleRelResponse
+func (client *Client) ListGlobalDesktopRuleRel(request *ListGlobalDesktopRuleRelRequest) (_result *ListGlobalDesktopRuleRelResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListGlobalDesktopRuleRelResponse{}
+	_body, _err := client.ListGlobalDesktopRuleRelWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the identities for which security policies are enabled.
 //
 // Description:
 //
-// The resource type supports only cloud computers.
+// Only cloud desktops are supported as the resource type.
 //
 // @param request - ListSecureSkillIdentitiesRequest
 //
@@ -424,11 +530,11 @@ func (client *Client) ListSecureSkillIdentitiesWithOptions(request *ListSecureSk
 
 // Summary:
 //
-// Queries the list of identities for which security policies are enabled.
+// Queries the identities for which security policies are enabled.
 //
 // Description:
 //
-// The resource type supports only cloud computers.
+// Only cloud desktops are supported as the resource type.
 //
 // @param request - ListSecureSkillIdentitiesRequest
 //
@@ -450,7 +556,7 @@ func (client *Client) ListSecureSkillIdentities(request *ListSecureSkillIdentiti
 //
 // Description:
 //
-// Authorized objects support only cloud computers.
+// Only cloud computers are supported as authorized objects.
 //
 // @param request - ListSkillAuthedIdentitiesRequest
 //
@@ -510,7 +616,7 @@ func (client *Client) ListSkillAuthedIdentitiesWithOptions(request *ListSkillAut
 //
 // Description:
 //
-// Authorized objects support only cloud computers.
+// Only cloud computers are supported as authorized objects.
 //
 // @param request - ListSkillAuthedIdentitiesRequest
 //
@@ -528,7 +634,7 @@ func (client *Client) ListSkillAuthedIdentities(request *ListSkillAuthedIdentiti
 
 // Summary:
 //
-// Queries the list of skills.
+// Queries a list of skills.
 //
 // @param request - ListSkillsRequest
 //
@@ -592,7 +698,7 @@ func (client *Client) ListSkillsWithOptions(request *ListSkillsRequest, runtime 
 
 // Summary:
 //
-// Queries the list of skills.
+// Queries a list of skills.
 //
 // @param request - ListSkillsRequest
 //
@@ -614,9 +720,9 @@ func (client *Client) ListSkills(request *ListSkillsRequest) (_result *ListSkill
 //
 // Description:
 //
-// The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
+// The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
 //
-// - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+// - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
 //
 // - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
 //
@@ -624,7 +730,7 @@ func (client *Client) ListSkills(request *ListSkillsRequest) (_result *ListSkill
 //
 // - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
 //
-// - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+// - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
 //
 // - **Optional information**: Information such as timestamps may be empty.
 //
@@ -645,6 +751,10 @@ func (client *Client) ListTenantAppWithOptions(request *ListTenantAppRequest, ru
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.KeyName) {
 		query["KeyName"] = request.KeyName
+	}
+
+	if !dara.IsNil(request.OsType) {
+		query["OsType"] = request.OsType
 	}
 
 	if !dara.IsNil(request.PageNumber) {
@@ -688,9 +798,9 @@ func (client *Client) ListTenantAppWithOptions(request *ListTenantAppRequest, ru
 //
 // Description:
 //
-// The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.
+// The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.
 //
-// - **Application identity**: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.
+// - **Application identity**: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.
 //
 // - **Authorization scope**: DistributeType is used together with AuthType. For example, `AuthType=auth_type_user` and `DistributeType=ALL` indicate that the application is allocated to all users on a per-user dimension.
 //
@@ -698,7 +808,7 @@ func (client *Client) ListTenantAppWithOptions(request *ListTenantAppRequest, ru
 //
 // - **Partial auto-installation**: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.
 //
-// - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.
+// - **Capabilities and execution results**: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.
 //
 // - **Optional information**: Information such as timestamps may be empty.
 //
@@ -786,11 +896,11 @@ func (client *Client) ParseSkillPackage(request *ParseSkillPackageRequest) (_res
 
 // Summary:
 //
-// Sets skill permissions for an identity.
+// Configures skill authorization for identities.
 //
 // Description:
 //
-// The authorized object supports only cloud computers.
+// Only cloud computers are supported as authorization objects.
 //
 // @param request - SetIdentitySkillAuthRequest
 //
@@ -850,11 +960,11 @@ func (client *Client) SetIdentitySkillAuthWithOptions(request *SetIdentitySkillA
 
 // Summary:
 //
-// Sets skill permissions for an identity.
+// Configures skill authorization for identities.
 //
 // Description:
 //
-// The authorized object supports only cloud computers.
+// Only cloud computers are supported as authorization objects.
 //
 // @param request - SetIdentitySkillAuthRequest
 //
@@ -872,7 +982,7 @@ func (client *Client) SetIdentitySkillAuth(request *SetIdentitySkillAuthRequest)
 
 // Summary:
 //
-// Sets the security policy for identity skills.
+// Configures the identity skill security policy.
 //
 // Description:
 //
@@ -928,7 +1038,7 @@ func (client *Client) SetIdentitySkillSecurityWithOptions(request *SetIdentitySk
 
 // Summary:
 //
-// Sets the security policy for identity skills.
+// Configures the identity skill security policy.
 //
 // Description:
 //
@@ -950,7 +1060,7 @@ func (client *Client) SetIdentitySkillSecurity(request *SetIdentitySkillSecurity
 
 // Summary:
 //
-// Sets the enabling status of skills at the tenant level.
+// Sets the enablement status of skills for a tenant.
 //
 // @param request - SetTenantSkillEnabledRequest
 //
@@ -1002,7 +1112,7 @@ func (client *Client) SetTenantSkillEnabledWithOptions(request *SetTenantSkillEn
 
 // Summary:
 //
-// Sets the enabling status of skills at the tenant level.
+// Sets the enablement status of skills for a tenant.
 //
 // @param request - SetTenantSkillEnabledRequest
 //
