@@ -26,7 +26,7 @@ type iDescribeScheduledTaskExecutionsRequest interface {
 }
 
 type DescribeScheduledTaskExecutionsRequest struct {
-	// The end time of the time range in ISO 8601 format.
+	// The end time of the time range in ISO-8601 format.
 	//
 	// example:
 	//
@@ -38,13 +38,13 @@ type DescribeScheduledTaskExecutionsRequest struct {
 	//
 	// acp-axxkuuxahbu1*****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum number of results to return per request. Default value: 20. Maximum value: 100.
+	// The maximum number of entries to return per request. Default value: 20. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Leave this parameter empty for the first request.
+	// The pagination token. Do not specify this parameter for the first request.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeScheduledTaskExecutionsRequest struct {
 	//
 	// sch-260705-agb*****
 	ScheduledId *string `json:"ScheduledId,omitempty" xml:"ScheduledId,omitempty"`
-	// The start time of the time range in ISO 8601 format.
+	// The start time of the time range in ISO-8601 format.
 	//
 	// example:
 	//

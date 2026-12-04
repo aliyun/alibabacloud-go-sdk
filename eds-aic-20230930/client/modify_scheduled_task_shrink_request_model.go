@@ -54,7 +54,7 @@ type ModifyScheduledTaskShrinkRequest struct {
 	//
 	// sch-260705-agb*****
 	ScheduledId *string `json:"ScheduledId,omitempty" xml:"ScheduledId,omitempty"`
-	// The status toggle. Valid values: ACTIVE and DISABLED.
+	// The status switch. Valid values: ACTIVE, DISABLED.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ModifyScheduledTaskShrinkRequest struct {
 	//
 	// example:
 	//
-	// Execute daily data synchronization task
+	// Execute the daily data synchronization task
 	UserPrompt *string `json:"UserPrompt,omitempty" xml:"UserPrompt,omitempty"`
 }
 

@@ -22,13 +22,13 @@ type iCreateScheduledTaskResponseBody interface {
 }
 
 type CreateScheduledTaskResponseBody struct {
-	// The status code of the API operation.
+	// The API status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message returned by the API operation.
+	// The message returned by the API.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *CreateScheduledTaskResponseBody) Validate() error {
 }
 
 type CreateScheduledTaskResponseBodyTasks struct {
-	// The list of batch delivery results for the scheduled tasks of instances.
+	// The list of batch delivery results for the scheduled task across instances.
 	InstanceResults []*CreateScheduledTaskResponseBodyTasksInstanceResults `json:"InstanceResults,omitempty" xml:"InstanceResults,omitempty" type:"Repeated"`
 	// The ID of the scheduled task.
 	//

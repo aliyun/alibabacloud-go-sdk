@@ -38,7 +38,7 @@ type iDescribeCloudPhoneNodesRequest interface {
 }
 
 type DescribeCloudPhoneNodesRequest struct {
-	// The instance ID of the bandwidth plan.
+	// The bandwidth plan instance ID.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeCloudPhoneNodesRequest struct {
 	//
 	// cn-hangzhou
 	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
-	// The billing method. Only the subscription billing method is supported.
+	// The billing method. Currently, only subscription is supported.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type DescribeCloudPhoneNodesRequest struct {
 	//
 	// 20
 	MaxResults *string `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to obtain more results.
+	// The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to retrieve more results.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type DescribeCloudPhoneNodesRequest struct {
 	//
 	// cpm.gx7.10xlarge
 	ServerType *string `json:"ServerType,omitempty" xml:"ServerType,omitempty"`
-	// The field used for sorting. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
+	// The sort field. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type DescribeCloudPhoneNodesRequest struct {
 	//
 	// CREATING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags of the node.
+	// The node tags.
 	Tags []*DescribeCloudPhoneNodesRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

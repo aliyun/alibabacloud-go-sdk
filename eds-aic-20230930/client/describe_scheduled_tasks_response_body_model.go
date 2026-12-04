@@ -32,7 +32,7 @@ type DescribeScheduledTasksResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DescribeScheduledTasksResponseBody struct {
 	//
 	// Success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+	// The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
 	//
 	// example:
 	//
@@ -151,6 +151,12 @@ func (s *DescribeScheduledTasksResponseBody) Validate() error {
 }
 
 type DescribeScheduledTasksResponseBodyTasks struct {
+	// The agent ID configured for the scheduled task. An empty string is returned if no agent ID is configured for existing tasks.
+	//
+	// example:
+	//
+	// agt-custom-001
+	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The cron expression.
 	//
 	// example:
@@ -169,7 +175,7 @@ type DescribeScheduledTasksResponseBodyTasks struct {
 	//
 	// 2026-06-12T10:00:00
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The list of bound instance IDs.
+	// The list of associated instance IDs.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The last execution time.
 	//
@@ -243,6 +249,10 @@ func (s DescribeScheduledTasksResponseBodyTasks) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeScheduledTasksResponseBodyTasks) GetAgentId() *string {
+	return s.AgentId
+}
+
 func (s *DescribeScheduledTasksResponseBodyTasks) GetCronExpression() *string {
 	return s.CronExpression
 }
@@ -301,6 +311,11 @@ func (s *DescribeScheduledTasksResponseBodyTasks) GetUserPrompt() *string {
 
 func (s *DescribeScheduledTasksResponseBodyTasks) GetVersion() *int32 {
 	return s.Version
+}
+
+func (s *DescribeScheduledTasksResponseBodyTasks) SetAgentId(v string) *DescribeScheduledTasksResponseBodyTasks {
+	s.AgentId = &v
+	return s
 }
 
 func (s *DescribeScheduledTasksResponseBodyTasks) SetCronExpression(v string) *DescribeScheduledTasksResponseBodyTasks {

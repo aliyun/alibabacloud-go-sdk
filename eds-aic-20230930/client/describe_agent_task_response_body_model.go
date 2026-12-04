@@ -117,6 +117,12 @@ func (s *DescribeAgentTaskResponseBody) Validate() error {
 }
 
 type DescribeAgentTaskResponseBodyTasks struct {
+	// The ID of the custom agent bound to the task. An empty string is returned if no binding record exists for existing tasks.
+	//
+	// example:
+	//
+	// agt-0hbe4n5gm9uc*****
+	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The number of task artifacts.
 	//
 	// example:
@@ -141,7 +147,13 @@ type DescribeAgentTaskResponseBodyTasks struct {
 	//
 	// COMPLETED
 	CurrentStatus *string `json:"CurrentStatus,omitempty" xml:"CurrentStatus,omitempty"`
-	// The source of the digest. Valid values: PROMPT_AUTO (automatically generated), RESULT_AUTO (refined from the result), and USER (edited by the user).
+	// The source of the digest. Valid values:
+	//
+	// - PROMPT_AUTO: Automatically generated.
+	//
+	// - RESULT_AUTO: Refined from the result.
+	//
+	// - USER: Edited by the user.
 	//
 	// example:
 	//
@@ -157,7 +169,7 @@ type DescribeAgentTaskResponseBodyTasks struct {
 	//
 	// example:
 	//
-	// 任务已完成。
+	// The task is completed
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The time when the task was created, in ISO 8601 format.
 	//
@@ -171,13 +183,13 @@ type DescribeAgentTaskResponseBodyTasks struct {
 	//
 	// 30
 	Steps *string `json:"Steps,omitempty" xml:"Steps,omitempty"`
-	// The task digest text, up to 25 characters in length.
+	// The digest text of the task, with a maximum of 25 characters.
 	//
 	// example:
 	//
 	// Download DingTalk
 	TaskDigest *string `json:"TaskDigest,omitempty" xml:"TaskDigest,omitempty"`
-	// The duration of the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.
+	// The time consumed by the task. This field is returned only when CurrentStatus is FAILED or COMPLETED.
 	//
 	// example:
 	//
@@ -195,7 +207,7 @@ type DescribeAgentTaskResponseBodyTasks struct {
 	//
 	// DingTalk downloaded successfully
 	TaskResult *string `json:"TaskResult,omitempty" xml:"TaskResult,omitempty"`
-	// The user prompt in natural language that instructs the agent to perform operations.
+	// The user instruction in natural language based on which the agent performs operations.
 	//
 	// example:
 	//
@@ -209,6 +221,10 @@ func (s DescribeAgentTaskResponseBodyTasks) String() string {
 
 func (s DescribeAgentTaskResponseBodyTasks) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeAgentTaskResponseBodyTasks) GetAgentId() *string {
+	return s.AgentId
 }
 
 func (s *DescribeAgentTaskResponseBodyTasks) GetArtifactCount() *int32 {
@@ -261,6 +277,11 @@ func (s *DescribeAgentTaskResponseBodyTasks) GetTaskResult() *string {
 
 func (s *DescribeAgentTaskResponseBodyTasks) GetUserPrompt() *string {
 	return s.UserPrompt
+}
+
+func (s *DescribeAgentTaskResponseBodyTasks) SetAgentId(v string) *DescribeAgentTaskResponseBodyTasks {
+	s.AgentId = &v
+	return s
 }
 
 func (s *DescribeAgentTaskResponseBodyTasks) SetArtifactCount(v int32) *DescribeAgentTaskResponseBodyTasks {
@@ -354,19 +375,19 @@ type DescribeAgentTaskResponseBodyTasksArtifacts struct {
 	//
 	// https://bucket.oss-cn-hangzhou.aliyuncs.com/...
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The file name.
+	// The name of the file.
 	//
 	// example:
 	//
 	// screenshot.png
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The file size in bytes.
+	// The size of the file, in bytes.
 	//
 	// example:
 	//
 	// 1024
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The upload time in ISO 8601 format.
+	// The time when the artifact was uploaded, in ISO 8601 format.
 	//
 	// example:
 	//

@@ -30,13 +30,13 @@ type iDescribeScheduledTasksRequest interface {
 type DescribeScheduledTasksRequest struct {
 	// The list of instance IDs.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
+	// The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
 	//
 	// example:
 	//

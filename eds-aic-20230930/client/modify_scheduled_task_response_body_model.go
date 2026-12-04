@@ -40,7 +40,7 @@ type ModifyScheduledTaskResponseBody struct {
 	//
 	// 9A51B1DF-96FF-3BCC-B08C-783161D3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of update results.
+	// The list of modification results.
 	Tasks []*ModifyScheduledTaskResponseBodyTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
 	// The total number of records.
 	//
@@ -117,7 +117,7 @@ func (s *ModifyScheduledTaskResponseBody) Validate() error {
 }
 
 type ModifyScheduledTaskResponseBodyTasks struct {
-	// The list of results for batch delivery of scheduled tasks to instances.
+	// The list of batch delivery results for instance scheduled tasks.
 	InstanceResults []*ModifyScheduledTaskResponseBodyTasksInstanceResults `json:"InstanceResults,omitempty" xml:"InstanceResults,omitempty" type:"Repeated"`
 	// The updated CAS version number.
 	//

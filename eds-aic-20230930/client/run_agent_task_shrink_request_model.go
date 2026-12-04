@@ -32,13 +32,13 @@ type iRunAgentTaskShrinkRequest interface {
 }
 
 type RunAgentTaskShrinkRequest struct {
-	// The region ID of the Mobile node.
+	// The region ID of the mobile node.
 	//
 	// example:
 	//
 	// cn-shanghai
 	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
-	// The list of Mobile node IDs. A single request supports up to 100 nodes.
+	// The list of mobile node IDs. A single request supports up to 100 nodes.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The maximum number of execution steps for the task to prevent infinite loops. Valid values: 50 to 1000. Default value: 50.
 	//
@@ -46,39 +46,39 @@ type RunAgentTaskShrinkRequest struct {
 	//
 	// 50
 	MaxSteps *int32 `json:"MaxSteps,omitempty" xml:"MaxSteps,omitempty"`
-	// The runtime configuration that carries the runtime parameters such as skills for the current task.
+	// The runtime configuration that contains the runtime parameters for the current task, such as skills.
 	//
 	// example:
 	//
 	// {"Skills":["sk-abc","sk-def"]}
 	RunConfigShrink *string `json:"RunConfig,omitempty" xml:"RunConfig,omitempty"`
-	// Specifies whether to write the task artifacts to the user\"s OSS.
+	// Specifies whether to write the task artifacts to your OSS.
 	//
 	// example:
 	//
 	// true
 	SaveArtifacts *bool `json:"SaveArtifacts,omitempty" xml:"SaveArtifacts,omitempty"`
-	// The scheduling plan ID. If specified, the execute record is associated with the corresponding scheduled node to facilitate aggregate query by scheduling dimension aggregation.
+	// The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.
 	//
 	// example:
 	//
 	// sch-260625-pbj2****
 	ScheduleId *string `json:"ScheduleId,omitempty" xml:"ScheduleId,omitempty"`
-	// The Targets array. Each element is an object that contains InstanceId and SessionId.
+	// The target array. Each element is an object that contains InstanceId and SessionId.
 	Targets []*RunAgentTaskShrinkRequestTargets `json:"Targets,omitempty" xml:"Targets,omitempty" type:"Repeated"`
-	// The task configuration ID used to trigger a task with the specified configuration.
+	// The task configuration ID. This ID is used to trigger a task with the specified configuration.
 	//
 	// example:
 	//
 	// tsk-260625-49be****
 	TaskConfigId *string `json:"TaskConfigId,omitempty" xml:"TaskConfigId,omitempty"`
-	// The timeout period for the task in seconds. Valid values: 300 to 3600. Default value: 3600.
+	// The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.
 	//
 	// example:
 	//
 	// 3600
 	TimeoutSeconds *int32 `json:"TimeoutSeconds,omitempty" xml:"TimeoutSeconds,omitempty"`
-	// The user prompt in natural language based on which the agent performs operations.
+	// The user prompt in natural language. The agent performs operations based on this prompt.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ func (s *RunAgentTaskShrinkRequest) Validate() error {
 }
 
 type RunAgentTaskShrinkRequestTargets struct {
-	// The Mobile node ID, such as acp-xxx.
+	// The mobile node ID, such as acp-xxx.
 	//
 	// example:
 	//

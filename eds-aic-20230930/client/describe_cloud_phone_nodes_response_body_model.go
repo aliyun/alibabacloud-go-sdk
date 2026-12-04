@@ -22,7 +22,7 @@ type iDescribeCloudPhoneNodesResponseBody interface {
 }
 
 type DescribeCloudPhoneNodesResponseBody struct {
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries per page for a paged query.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeCloudPhoneNodesResponseBody struct {
 	//
 	// F07A1DA1-E1EB-5CCA-8EED-12F85D32****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -129,11 +129,11 @@ type DescribeCloudPhoneNodesResponseBodyNodeModel struct {
 	BandwidthPackageId *string `json:"BandwidthPackageId,omitempty" xml:"BandwidthPackageId,omitempty"`
 	// The status of the bandwidth plan. Valid values:
 	//
-	// - 0: Initialized.
+	// - 0: initializing
 	//
-	// - 1: Normal.
+	// - 1: normal
 	//
-	// - 2: Deleted.
+	// - 2: deleted
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ type DescribeCloudPhoneNodesResponseBodyNodeModel struct {
 	BandwidthPackageType *string `json:"BandwidthPackageType,omitempty" xml:"BandwidthPackageType,omitempty"`
 	// The array of tag information.
 	BizTags []*DescribeCloudPhoneNodesResponseBodyNodeModelBizTags `json:"BizTags,omitempty" xml:"BizTags,omitempty" type:"Repeated"`
-	// The order source. A value of CLOUDPHONE indicates an AI cloud phone.
+	// The source of the order. A value of CLOUDPHONE indicates an AI cloud phone.
 	//
 	// example:
 	//
@@ -221,19 +221,19 @@ type DescribeCloudPhoneNodesResponseBodyNodeModel struct {
 	//
 	// node_name
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The ID of the package.
+	// The ID of the plan.
 	//
 	// example:
 	//
 	// cmag-bp19i1yxu60r7twy****
 	PackageId *string `json:"PackageId,omitempty" xml:"PackageId,omitempty"`
-	// The number of instances provisioned under the cloud phone matrix.
+	// The number of instances in the cloud phone matrix.
 	//
 	// example:
 	//
 	// 25
 	PhoneCount *int32 `json:"PhoneCount,omitempty" xml:"PhoneCount,omitempty"`
-	// The dedicated internal storage information.
+	// The independent device storage information.
 	PhoneDataInfo *DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo `json:"PhoneDataInfo,omitempty" xml:"PhoneDataInfo,omitempty" type:"Struct"`
 	// The region ID.
 	//
@@ -259,7 +259,7 @@ type DescribeCloudPhoneNodesResponseBodyNodeModel struct {
 	//
 	// cpm.gx7.10xlarge
 	ServerType *string `json:"ServerType,omitempty" xml:"ServerType,omitempty"`
-	// The size of the shared internal storage. Unit: GiB.
+	// The size of the shared device storage. Unit: GiB.
 	//
 	// example:
 	//
@@ -728,13 +728,13 @@ func (s *DescribeCloudPhoneNodesResponseBodyNodeModelNetworkInfos) Validate() er
 }
 
 type DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo struct {
-	// The ID of the dedicated internal storage.
+	// The ID of the independent device storage.
 	//
 	// example:
 	//
 	// pd-dhusabisshj****
 	PhoneDataId *string `json:"PhoneDataId,omitempty" xml:"PhoneDataId,omitempty"`
-	// The storage capacity of the dedicated internal storage. Unit: GiB.
+	// The storage capacity of the independent device storage. Unit: GiB.
 	//
 	// example:
 	//

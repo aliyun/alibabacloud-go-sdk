@@ -3263,7 +3263,7 @@ func (client *Client) DescribeCloudPhoneNodeRenewPriceWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.
+// Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.
 //
 // @param request - DescribeCloudPhoneNodesRequest
 //
@@ -4499,7 +4499,7 @@ func (client *Client) DescribeRegionsWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the execution records of an agent scheduled task.
+// Queries the execution records of scheduled tasks for an agent.
 //
 // @param request - DescribeScheduledTaskExecutionsRequest
 //
@@ -4567,7 +4567,7 @@ func (client *Client) DescribeScheduledTaskExecutionsWithContext(ctx context.Con
 
 // Summary:
 //
-// Queries a list of scheduled tasks for an agent.
+// Queries the list of scheduled tasks for an agent.
 //
 // @param request - DescribeScheduledTasksRequest
 //
@@ -6751,7 +6751,7 @@ func (client *Client) ModifyPolicyGroupWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Updates a scheduled task for an agent.
+// Modifies a scheduled task for an agent.
 //
 // @param tmpReq - ModifyScheduledTaskRequest
 //
@@ -7707,7 +7707,7 @@ func (client *Client) ResumeAgentTaskWithContext(ctx context.Context, request *R
 
 // Summary:
 //
-// Triggers an agent on a Mobile node to execute an AI automation task.
+// Triggers an agent on a mobile node to execute AI automation tasks.
 //
 // @param tmpReq - RunAgentTaskRequest
 //

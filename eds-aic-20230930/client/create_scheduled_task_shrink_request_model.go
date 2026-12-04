@@ -58,7 +58,7 @@ type CreateScheduledTaskShrinkRequest struct {
 	//
 	// example:
 	//
-	// Automatically reply to DingTalk messages
+	// Auto-reply to DingTalk messages
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 	// The user prompt.
 	//

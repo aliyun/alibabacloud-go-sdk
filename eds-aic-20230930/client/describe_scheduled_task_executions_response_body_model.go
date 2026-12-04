@@ -26,7 +26,7 @@ type iDescribeScheduledTaskExecutionsResponseBody interface {
 }
 
 type DescribeScheduledTaskExecutionsResponseBody struct {
-	// The status code of the operation.
+	// The status code of the API operation.
 	//
 	// example:
 	//
@@ -34,31 +34,31 @@ type DescribeScheduledTaskExecutionsResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The list of task execution records.
 	Executions []*DescribeScheduledTaskExecutionsResponseBodyExecutions `json:"Executions,omitempty" xml:"Executions,omitempty" type:"Repeated"`
-	// The maximum number of results returned in this request.
+	// The maximum number of entries read in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The response message.
+	// The message returned by the API operation.
 	//
 	// example:
 	//
 	// Success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The pagination token for the next page.
+	// The token for the next page.
 	//
 	// example:
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6kU****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9A51B1DF-96FF-3BCC-B08C-783161D3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of results returned.
+	// The number of entries returned in the current request.
 	//
 	// example:
 	//
@@ -151,6 +151,12 @@ func (s *DescribeScheduledTaskExecutionsResponseBody) Validate() error {
 }
 
 type DescribeScheduledTaskExecutionsResponseBodyExecutions struct {
+	// The ID of the agent pinned for the current execution. This value is an empty string for historical records.
+	//
+	// example:
+	//
+	// ag-260612-001
+	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The number of task artifacts.
 	//
 	// example:
@@ -207,6 +213,12 @@ type DescribeScheduledTaskExecutionsResponseBodyExecutions struct {
 	//
 	// sch-260705-agb*****
 	ScheduledId *string `json:"ScheduledId,omitempty" xml:"ScheduledId,omitempty"`
+	// The ID of the session. Multiple executions within the same session share the context.
+	//
+	// example:
+	//
+	// ses-260612-001
+	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
 	// The start time.
 	//
 	// example:
@@ -219,6 +231,12 @@ type DescribeScheduledTaskExecutionsResponseBodyExecutions struct {
 	//
 	// COMPLETED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The task digest.
+	//
+	// example:
+	//
+	// Open the album and delete two screenshots
+	TaskDigest *string `json:"TaskDigest,omitempty" xml:"TaskDigest,omitempty"`
 	// The ID of the scheduled task execution record.
 	//
 	// example:
@@ -233,6 +251,10 @@ func (s DescribeScheduledTaskExecutionsResponseBodyExecutions) String() string {
 
 func (s DescribeScheduledTaskExecutionsResponseBodyExecutions) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetAgentId() *string {
+	return s.AgentId
 }
 
 func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetArtifactCount() *int32 {
@@ -275,6 +297,10 @@ func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetScheduledId()
 	return s.ScheduledId
 }
 
+func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetSessionId() *string {
+	return s.SessionId
+}
+
 func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetStartedAt() *string {
 	return s.StartedAt
 }
@@ -283,8 +309,17 @@ func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetStatus() *str
 	return s.Status
 }
 
+func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetTaskDigest() *string {
+	return s.TaskDigest
+}
+
 func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) GetTaskId() *string {
 	return s.TaskId
+}
+
+func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetAgentId(v string) *DescribeScheduledTaskExecutionsResponseBodyExecutions {
+	s.AgentId = &v
+	return s
 }
 
 func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetArtifactCount(v int32) *DescribeScheduledTaskExecutionsResponseBodyExecutions {
@@ -337,6 +372,11 @@ func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetScheduledId(v
 	return s
 }
 
+func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetSessionId(v string) *DescribeScheduledTaskExecutionsResponseBodyExecutions {
+	s.SessionId = &v
+	return s
+}
+
 func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetStartedAt(v string) *DescribeScheduledTaskExecutionsResponseBodyExecutions {
 	s.StartedAt = &v
 	return s
@@ -344,6 +384,11 @@ func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetStartedAt(v s
 
 func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetStatus(v string) *DescribeScheduledTaskExecutionsResponseBodyExecutions {
 	s.Status = &v
+	return s
+}
+
+func (s *DescribeScheduledTaskExecutionsResponseBodyExecutions) SetTaskDigest(v string) *DescribeScheduledTaskExecutionsResponseBodyExecutions {
+	s.TaskDigest = &v
 	return s
 }
 
@@ -372,25 +417,25 @@ type DescribeScheduledTaskExecutionsResponseBodyExecutionsArtifacts struct {
 	//
 	// image/png
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The OSS pre-signed download URL.
+	// The presigned OSS download URL.
 	//
 	// example:
 	//
 	// https://bucket.oss-cn-hangzhou.aliyuncs.com/...
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The file name.
+	// The name of the file.
 	//
 	// example:
 	//
 	// screenshot.png
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The file size in bytes.
+	// The size of the file in bytes.
 	//
 	// example:
 	//
 	// 1024
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The upload time in ISO 8601 format.
+	// The upload time in ISO-8601 format.
 	//
 	// example:
 	//

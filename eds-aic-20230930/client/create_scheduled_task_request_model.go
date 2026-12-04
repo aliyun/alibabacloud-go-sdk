@@ -58,7 +58,7 @@ type CreateScheduledTaskRequest struct {
 	//
 	// example:
 	//
-	// Automatically reply to DingTalk messages
+	// Auto-reply to DingTalk messages
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 	// The user prompt.
 	//
@@ -142,6 +142,12 @@ func (s *CreateScheduledTaskRequest) Validate() error {
 }
 
 type CreateScheduledTaskRequestRunConfig struct {
+	// The custom agent ID. This parameter specifies the agent to use for each trigger. If you do not specify this parameter, the official mobile_use_agent is used by default.
+	//
+	// example:
+	//
+	// agt-0muk99r30hc7*****
+	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The JSON string of extended parameters.
 	//
 	// example:
@@ -176,6 +182,10 @@ func (s CreateScheduledTaskRequestRunConfig) GoString() string {
 	return s.String()
 }
 
+func (s *CreateScheduledTaskRequestRunConfig) GetAgentId() *string {
+	return s.AgentId
+}
+
 func (s *CreateScheduledTaskRequestRunConfig) GetExtraParams() *string {
 	return s.ExtraParams
 }
@@ -190,6 +200,11 @@ func (s *CreateScheduledTaskRequestRunConfig) GetSkills() []*string {
 
 func (s *CreateScheduledTaskRequestRunConfig) GetTimeoutSeconds() *int32 {
 	return s.TimeoutSeconds
+}
+
+func (s *CreateScheduledTaskRequestRunConfig) SetAgentId(v string) *CreateScheduledTaskRequestRunConfig {
+	s.AgentId = &v
+	return s
 }
 
 func (s *CreateScheduledTaskRequestRunConfig) SetExtraParams(v string) *CreateScheduledTaskRequestRunConfig {

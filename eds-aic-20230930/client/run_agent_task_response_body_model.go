@@ -34,7 +34,7 @@ type RunAgentTaskResponseBody struct {
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The message returned by the API operation.
+	// The message returned by the API.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type RunAgentTaskResponseBodyTasks struct {
 	//
 	// - TIMEOUT: The task execution timed out.
 	//
-	// - CALL_FOR_USER: The task is waiting for user action.
+	// - CALL_FOR_USER: Waiting for user operations.
 	//
 	// - PAUSING: The task is being paused.
 	//
@@ -147,7 +147,7 @@ type RunAgentTaskResponseBodyTasks struct {
 	//
 	// COMPLETED
 	CurrentStatus *string `json:"CurrentStatus,omitempty" xml:"CurrentStatus,omitempty"`
-	// The Mobile node ID.
+	// The mobile node ID.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type RunAgentTaskResponseBodyTasks struct {
 	//
 	// t-imr0fufqd7cle****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The user prompt in natural language based on which the agent performs operations.
+	// The user prompt in natural language. The agent performs operations based on this prompt.
 	//
 	// example:
 	//

@@ -54,7 +54,7 @@ type ModifyScheduledTaskRequest struct {
 	//
 	// sch-260705-agb*****
 	ScheduledId *string `json:"ScheduledId,omitempty" xml:"ScheduledId,omitempty"`
-	// The status toggle. Valid values: ACTIVE and DISABLED.
+	// The status switch. Valid values: ACTIVE, DISABLED.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ModifyScheduledTaskRequest struct {
 	//
 	// example:
 	//
-	// Execute daily data synchronization task
+	// Execute the daily data synchronization task
 	UserPrompt *string `json:"UserPrompt,omitempty" xml:"UserPrompt,omitempty"`
 }
 
@@ -172,6 +172,12 @@ func (s *ModifyScheduledTaskRequest) Validate() error {
 }
 
 type ModifyScheduledTaskRequestRunConfig struct {
+	// The custom agent ID. After modification, the value overwrites run_config and changes the agent that executes the scheduled task.
+	//
+	// example:
+	//
+	// agt-0hbe4n5gm9uc*****
+	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The JSON string of extended parameters.
 	//
 	// example:
@@ -184,7 +190,7 @@ type ModifyScheduledTaskRequestRunConfig struct {
 	//
 	// 10
 	MaxSteps *int32 `json:"MaxSteps,omitempty" xml:"MaxSteps,omitempty"`
-	// The list of skill IDs. You can specify up to one skill ID. The value overwrites aim_task_config.run_config after the modification.
+	// The list of skill IDs. A maximum of one skill ID is supported. After modification, the value overwrites aim_task_config.run_config.
 	//
 	// if can be null:
 	// false
@@ -209,6 +215,10 @@ func (s ModifyScheduledTaskRequestRunConfig) GoString() string {
 	return s.String()
 }
 
+func (s *ModifyScheduledTaskRequestRunConfig) GetAgentId() *string {
+	return s.AgentId
+}
+
 func (s *ModifyScheduledTaskRequestRunConfig) GetExtraParams() *string {
 	return s.ExtraParams
 }
@@ -223,6 +233,11 @@ func (s *ModifyScheduledTaskRequestRunConfig) GetSkills() []*string {
 
 func (s *ModifyScheduledTaskRequestRunConfig) GetTimeoutSeconds() *int32 {
 	return s.TimeoutSeconds
+}
+
+func (s *ModifyScheduledTaskRequestRunConfig) SetAgentId(v string) *ModifyScheduledTaskRequestRunConfig {
+	s.AgentId = &v
+	return s
 }
 
 func (s *ModifyScheduledTaskRequestRunConfig) SetExtraParams(v string) *ModifyScheduledTaskRequestRunConfig {
