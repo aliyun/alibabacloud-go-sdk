@@ -9,6 +9,8 @@ type iListCasCertificatesRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDomainName(v string) *ListCasCertificatesRequest
+	GetDomainName() *string
 	SetPageNumber(v int64) *ListCasCertificatesRequest
 	GetPageNumber() *int64
 	SetPageSize(v int64) *ListCasCertificatesRequest
@@ -20,19 +22,25 @@ type iListCasCertificatesRequest interface {
 }
 
 type ListCasCertificatesRequest struct {
-	// The current page number. Default value: **1**.
+	// The domain name.
+	//
+	// example:
+	//
+	// www.example.com
+	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: an integer from 1 to 1000.
+	// The number of entries per page. Valid values: any integer from 1 to 1000.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The keyword used to perform a fuzzy match on certificate names.
+	// The keyword used for a fuzzy match on certificate names.
 	//
 	// example:
 	//
@@ -49,6 +57,10 @@ func (s ListCasCertificatesRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ListCasCertificatesRequest) GetDomainName() *string {
+	return s.DomainName
+}
+
 func (s *ListCasCertificatesRequest) GetPageNumber() *int64 {
 	return s.PageNumber
 }
@@ -63,6 +75,11 @@ func (s *ListCasCertificatesRequest) GetSearchKeyword() *string {
 
 func (s *ListCasCertificatesRequest) GetSecurityToken() *string {
 	return s.SecurityToken
+}
+
+func (s *ListCasCertificatesRequest) SetDomainName(v string) *ListCasCertificatesRequest {
+	s.DomainName = &v
+	return s
 }
 
 func (s *ListCasCertificatesRequest) SetPageNumber(v int64) *ListCasCertificatesRequest {

@@ -1,3 +1,7 @@
+2026-12-04 Version: v3.14.4
+- Update API ListCasCertificates: add request parameters DomainName.
+
+
 2026-12-03 Version: v3.14.3
 - Generated golang 2024-09-10 for ESA.
 

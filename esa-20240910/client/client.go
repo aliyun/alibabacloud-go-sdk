@@ -21872,7 +21872,7 @@ func (client *Client) ListCacheRules(request *ListCacheRulesRequest) (_result *L
 
 // Summary:
 //
-// Queries the list of SSL certificates.
+// Queries the list of certificates in SSL Certificates Service.
 //
 // @param request - ListCasCertificatesRequest
 //
@@ -21887,6 +21887,10 @@ func (client *Client) ListCasCertificatesWithOptions(request *ListCasCertificate
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DomainName) {
+		query["DomainName"] = request.DomainName
+	}
+
 	if !dara.IsNil(request.PageNumber) {
 		query["PageNumber"] = request.PageNumber
 	}
@@ -21928,7 +21932,7 @@ func (client *Client) ListCasCertificatesWithOptions(request *ListCasCertificate
 
 // Summary:
 //
-// Queries the list of SSL certificates.
+// Queries the list of certificates in SSL Certificates Service.
 //
 // @param request - ListCasCertificatesRequest
 //

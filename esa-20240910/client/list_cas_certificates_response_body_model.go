@@ -153,7 +153,7 @@ type ListCasCertificatesResponseBodyCertificates struct {
 	//
 	// 1708423200000
 	NotAfter *string `json:"NotAfter,omitempty" xml:"NotAfter,omitempty"`
-	// The region where the certificate is located. Valid values: **cn-hangzhou*	- and **ap-southeast-1**.
+	// The region where the certificate resides. Valid values: **cn-hangzhou*	- and **ap-southeast-1**.
 	//
 	// example:
 	//
