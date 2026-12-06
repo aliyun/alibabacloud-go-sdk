@@ -52,7 +52,11 @@ type SetAppDomainCertificateRequest struct {
 	//
 	// example:
 	//
-	// ***
+	// -----BEGIN PRIVATE KEY-----
+	//
+	// MIIE...
+	//
+	// -----END PRIVATE KEY-----
 	PrivateKey *string `json:"PrivateKey,omitempty" xml:"PrivateKey,omitempty"`
 	// The public key.
 	//

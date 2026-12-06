@@ -21,6 +21,8 @@ type iAppInstanceAggregate interface {
 	GetAppType() *string
 	SetBizId(v string) *AppInstanceAggregate
 	GetBizId() *string
+	SetBrandKnowledgeDomainType(v string) *AppInstanceAggregate
+	GetBrandKnowledgeDomainType() *string
 	SetBuildType(v string) *AppInstanceAggregate
 	GetBuildType() *string
 	SetConversationInfo(v *AppInstanceAggregateConversationInfo) *AppInstanceAggregate
@@ -108,13 +110,19 @@ type AppInstanceAggregate struct {
 	//
 	// WS20250915163734000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
+	// The domain name type of the Domain field, returned only in the BRAND_KNOWLEDGE query mode. Valid values: CUSTOM and PLATFORM_PREFIX.
+	//
+	// example:
+	//
+	// CUSTOM
+	BrandKnowledgeDomainType *string `json:"BrandKnowledgeDomainType,omitempty" xml:"BrandKnowledgeDomainType,omitempty"`
 	// The build type.
 	//
 	// example:
 	//
 	// CLOUD_DREAM_SAAS
 	BuildType *string `json:"BuildType,omitempty" xml:"BuildType,omitempty"`
-	// The associated conversation information. This field is null if no associated conversation exists.
+	// The associated session information. The value is null if no session is associated.
 	ConversationInfo *AppInstanceAggregateConversationInfo `json:"ConversationInfo,omitempty" xml:"ConversationInfo,omitempty" type:"Struct"`
 	// The creation time.
 	//
@@ -122,7 +130,7 @@ type AppInstanceAggregate struct {
 	//
 	// 2025-01-01 00:00:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether the instance is deleted.
+	// Specifies whether the instance is deleted.
 	//
 	// example:
 	//
@@ -140,7 +148,7 @@ type AppInstanceAggregate struct {
 	//
 	// WS20250801151731000007
 	DesignSpecBizId *string `json:"DesignSpecBizId,omitempty" xml:"DesignSpecBizId,omitempty"`
-	// The ID of the design configuration sheet.
+	// The design specification ID.
 	DesignSpecId *string `json:"DesignSpecId,omitempty" xml:"DesignSpecId,omitempty"`
 	// The primary domain name.
 	//
@@ -166,19 +174,19 @@ type AppInstanceAggregate struct {
 	//
 	// 2025-01-01 00:00:00
 	GmtDelete *string `json:"GmtDelete,omitempty" xml:"GmtDelete,omitempty"`
-	// The modification time.
+	// The update time.
 	//
 	// example:
 	//
 	// 2025-08-28T02:25:41Z
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The publication time.
+	// The publish time.
 	//
 	// example:
 	//
 	// 2025-01-01 00:00:00
 	GmtPublish *string `json:"GmtPublish,omitempty" xml:"GmtPublish,omitempty"`
-	// The URL of the application icon.
+	// The application icon.
 	//
 	// example:
 	//
@@ -190,9 +198,9 @@ type AppInstanceAggregate struct {
 	//
 	// docs
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The current offline status. A value of true explicitly indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default the unknown status to online.
+	// The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
 	Offline *bool `json:"Offline,omitempty" xml:"Offline,omitempty"`
-	// The details.
+	// The partner details.
 	PartnerDetail *AppInstanceAggregatePartnerDetail `json:"PartnerDetail,omitempty" xml:"PartnerDetail,omitempty" type:"Struct"`
 	// The configuration and runtime information of the application instance.
 	Profile *AppInstanceProfile `json:"Profile,omitempty" xml:"Profile,omitempty"`
@@ -242,7 +250,7 @@ type AppInstanceAggregate struct {
 	Tags []*AppInstanceAggregateTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The application template record information.
 	TemplateRecord *TemplateRecord `json:"TemplateRecord,omitempty" xml:"TemplateRecord,omitempty"`
-	// The URL of the application thumbnail.
+	// The application thumbnail.
 	//
 	// example:
 	//
@@ -292,6 +300,10 @@ func (s *AppInstanceAggregate) GetAppType() *string {
 
 func (s *AppInstanceAggregate) GetBizId() *string {
 	return s.BizId
+}
+
+func (s *AppInstanceAggregate) GetBrandKnowledgeDomainType() *string {
+	return s.BrandKnowledgeDomainType
 }
 
 func (s *AppInstanceAggregate) GetBuildType() *string {
@@ -441,6 +453,11 @@ func (s *AppInstanceAggregate) SetAppType(v string) *AppInstanceAggregate {
 
 func (s *AppInstanceAggregate) SetBizId(v string) *AppInstanceAggregate {
 	s.BizId = &v
+	return s
+}
+
+func (s *AppInstanceAggregate) SetBrandKnowledgeDomainType(v string) *AppInstanceAggregate {
+	s.BrandKnowledgeDomainType = &v
 	return s
 }
 
@@ -651,7 +668,7 @@ func (s *AppInstanceAggregate) Validate() error {
 }
 
 type AppInstanceAggregateConversationInfo struct {
-	// The number of user conversation turns. A value of 0 indicates an empty conversation.
+	// 0 indicates that an empty session exists.
 	//
 	// example:
 	//
@@ -689,7 +706,7 @@ type AppInstanceAggregatePartnerDetail struct {
 	//
 	// 10001
 	PartnerId *string `json:"PartnerId,omitempty" xml:"PartnerId,omitempty"`
-	// The partner binding status. Valid values: BOUND (bound) and UNBOUND (to be bound).
+	// The partner binding status. Valid values: BOUND (bound) and UNBOUND (pending binding).
 	//
 	// example:
 	//
@@ -754,7 +771,7 @@ type AppInstanceAggregatePartnerDetailBindData struct {
 	//
 	// 1672123722000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The modification time.
+	// The update time.
 	//
 	// example:
 	//
@@ -873,17 +890,17 @@ func (s *AppInstanceAggregatePartnerDetailBindData) Validate() error {
 }
 
 type AppInstanceAggregateTags struct {
-	// The tag key of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it cannot be an empty string.
+	// The tag key of the instance. Valid values of N: **1*	- to **20**. The value cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// Group
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The tag value of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it can be an empty string.
+	// The tag value of the instance. Valid values of N: **1*	- to **20**. The value can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

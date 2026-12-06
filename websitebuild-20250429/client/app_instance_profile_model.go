@@ -45,10 +45,18 @@ type iAppInstanceProfile interface {
 	GetPayTime() *string
 	SetPreviewUrl(v string) *AppInstanceProfile
 	GetPreviewUrl() *string
+	SetProductEdition(v string) *AppInstanceProfile
+	GetProductEdition() *string
+	SetProductEditionRevision(v int64) *AppInstanceProfile
+	GetProductEditionRevision() *int64
 	SetSeoSite(v string) *AppInstanceProfile
 	GetSeoSite() *string
 	SetShareRenderWatermark(v string) *AppInstanceProfile
 	GetShareRenderWatermark() *string
+	SetSiteAccessUrl(v string) *AppInstanceProfile
+	GetSiteAccessUrl() *string
+	SetSiteBrand(v *AppInstanceProfileSiteBrand) *AppInstanceProfile
+	GetSiteBrand() *AppInstanceProfileSiteBrand
 	SetSiteVersion(v string) *AppInstanceProfile
 	GetSiteVersion() *string
 	SetSiteVersionText(v string) *AppInstanceProfile
@@ -112,27 +120,27 @@ type AppInstanceProfile struct {
 	//
 	// domain_website_public_cn
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	// The contact information or instructions for customer service.
+	// The customer service contact information or instructions.
 	//
 	// example:
 	//
 	// support@example.com
 	CustomerService *string `json:"CustomerService,omitempty" xml:"CustomerService,omitempty"`
-	// The code of the application deployment area.
+	// The deployment area code of the application.
 	//
 	// example:
 	//
 	// HongKong
 	DeployArea *string `json:"DeployArea,omitempty" xml:"DeployArea,omitempty"`
-	// The ICP filing number of the bound custom domain name. Separate multiple ICP filing numbers with commas (,).
+	// The ICP filing number of the bound custom domain name. Multiple ICP filing numbers are separated by commas.
 	//
 	// example:
 	//
 	// 京ICP备12345678号-1
 	IcpbaNo *string `json:"IcpbaNo,omitempty" xml:"IcpbaNo,omitempty"`
-	// The independent server information. This information is computed in real time by DescribeAppInstance and is not populated in list operations.
+	// The independent server information. This information is calculated in real time by DescribeAppInstance and ListAppInstances in default mode, and is not populated in the lightweight list for content creation.
 	IndependentDeployment *AppInstanceProfileIndependentDeployment `json:"IndependentDeployment,omitempty" xml:"IndependentDeployment,omitempty" type:"Struct"`
-	// The associated Lingxiao instance ID.
+	// The ID of the associated Lingxiao instance.
 	//
 	// example:
 	//
@@ -140,7 +148,7 @@ type AppInstanceProfile struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// Specifies whether the current user is included in the canary release whitelist for the ChatBI feature.
 	OpenChatBi *bool `json:"OpenChatBi,omitempty" xml:"OpenChatBi,omitempty"`
-	// The time when the order was placed. The format is yyyy-MM-dd HH:mm:ss.
+	// The order time in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -152,7 +160,7 @@ type AppInstanceProfile struct {
 	//
 	// order-1
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The time when the payment was made. The format is yyyy-MM-dd HH:mm:ss.
+	// The payment time in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -164,31 +172,51 @@ type AppInstanceProfile struct {
 	//
 	// https://example.com/preview
 	PreviewUrl *string `json:"PreviewUrl,omitempty" xml:"PreviewUrl,omitempty"`
-	// The configuration identifier of the SEO site.
+	// The current product edition of the instance. This field is optional. Valid values: YUNQI_NATIVE and WXZ_1_0. This field is different from the SiteVersion field of the subscription plan.
+	//
+	// example:
+	//
+	// YUNQI_NATIVE
+	ProductEdition *string `json:"ProductEdition,omitempty" xml:"ProductEdition,omitempty"`
+	// The revision number used for concurrent updates of the product edition. This field is optional. The partner details return 0 for null values.
+	//
+	// example:
+	//
+	// 3
+	ProductEditionRevision *int64 `json:"ProductEditionRevision,omitempty" xml:"ProductEditionRevision,omitempty"`
+	// The SEO site configuration identifier.
 	//
 	// example:
 	//
 	// seo-site-1
 	SeoSite *string `json:"SeoSite,omitempty" xml:"SeoSite,omitempty"`
-	// Specifies whether to enable the share rendering watermark. Valid values: 1 (enabled) and 0 (disabled). If not configured, this parameter is empty.
+	// The switch for the share rendering watermark. Valid values: 1: Enabled. 0: Disabled. This field is empty if not configured.
 	//
 	// example:
 	//
 	// 1
 	ShareRenderWatermark *string `json:"ShareRenderWatermark,omitempty" xml:"ShareRenderWatermark,omitempty"`
+	// The direct logon URL of the native site. This field is optional when the site is not deployed, not bound, or unavailable for external queries.
+	//
+	// example:
+	//
+	// https://site.example.com/login
+	SiteAccessUrl *string `json:"SiteAccessUrl,omitempty" xml:"SiteAccessUrl,omitempty"`
+	// The brand configuration of the bound native site. This field is optional when the site is not deployed or unavailable for external queries.
+	SiteBrand *AppInstanceProfileSiteBrand `json:"SiteBrand,omitempty" xml:"SiteBrand,omitempty" type:"Struct"`
 	// The site version code.
 	//
 	// example:
 	//
 	// Max_Edition
 	SiteVersion *string `json:"SiteVersion,omitempty" xml:"SiteVersion,omitempty"`
-	// The display name of the site version, which includes the deployment area.
+	// The display name of the site version, including the deployment area.
 	//
 	// example:
 	//
-	// Ultimate Edition [Hong Kong]
+	// Flagship Edition [Hong Kong]
 	SiteVersionText *string `json:"SiteVersionText,omitempty" xml:"SiteVersionText,omitempty"`
-	// The identifier of the creation or synchronization source.
+	// The creation or synchronization source identifier.
 	//
 	// example:
 	//
@@ -206,7 +234,7 @@ type AppInstanceProfile struct {
 	//
 	// tpl-1
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The upgrade status of the instance. Valid values: DOING (upgrading), SUCC (upgraded successfully), and FAIL (upgrade failed).
+	// The upgrade status of the instance. Valid values: DOING: Upgrading. SUCC: Upgrade succeeded. FAIL: Upgrade failed.
 	//
 	// example:
 	//
@@ -294,12 +322,28 @@ func (s *AppInstanceProfile) GetPreviewUrl() *string {
 	return s.PreviewUrl
 }
 
+func (s *AppInstanceProfile) GetProductEdition() *string {
+	return s.ProductEdition
+}
+
+func (s *AppInstanceProfile) GetProductEditionRevision() *int64 {
+	return s.ProductEditionRevision
+}
+
 func (s *AppInstanceProfile) GetSeoSite() *string {
 	return s.SeoSite
 }
 
 func (s *AppInstanceProfile) GetShareRenderWatermark() *string {
 	return s.ShareRenderWatermark
+}
+
+func (s *AppInstanceProfile) GetSiteAccessUrl() *string {
+	return s.SiteAccessUrl
+}
+
+func (s *AppInstanceProfile) GetSiteBrand() *AppInstanceProfileSiteBrand {
+	return s.SiteBrand
 }
 
 func (s *AppInstanceProfile) GetSiteVersion() *string {
@@ -416,6 +460,16 @@ func (s *AppInstanceProfile) SetPreviewUrl(v string) *AppInstanceProfile {
 	return s
 }
 
+func (s *AppInstanceProfile) SetProductEdition(v string) *AppInstanceProfile {
+	s.ProductEdition = &v
+	return s
+}
+
+func (s *AppInstanceProfile) SetProductEditionRevision(v int64) *AppInstanceProfile {
+	s.ProductEditionRevision = &v
+	return s
+}
+
 func (s *AppInstanceProfile) SetSeoSite(v string) *AppInstanceProfile {
 	s.SeoSite = &v
 	return s
@@ -423,6 +477,16 @@ func (s *AppInstanceProfile) SetSeoSite(v string) *AppInstanceProfile {
 
 func (s *AppInstanceProfile) SetShareRenderWatermark(v string) *AppInstanceProfile {
 	s.ShareRenderWatermark = &v
+	return s
+}
+
+func (s *AppInstanceProfile) SetSiteAccessUrl(v string) *AppInstanceProfile {
+	s.SiteAccessUrl = &v
+	return s
+}
+
+func (s *AppInstanceProfile) SetSiteBrand(v *AppInstanceProfileSiteBrand) *AppInstanceProfile {
+	s.SiteBrand = v
 	return s
 }
 
@@ -462,31 +526,36 @@ func (s *AppInstanceProfile) Validate() error {
 			return err
 		}
 	}
+	if s.SiteBrand != nil {
+		if err := s.SiteBrand.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type AppInstanceProfileIndependentDeployment struct {
-	// Specifies whether retries are allowed after the independent server fails to start.
+	// Specifies whether a retry is allowed after the independent server fails to be enabled.
 	CanRetry *bool `json:"CanRetry,omitempty" xml:"CanRetry,omitempty"`
-	// The code of the deployment area for the independent server.
+	// The deployment area code of the independent server.
 	//
 	// example:
 	//
 	// HongKong
 	DeployArea *string `json:"DeployArea,omitempty" xml:"DeployArea,omitempty"`
-	// The DNS record type used when binding a domain name to an independent IP address.
+	// The DNS record type used when binding a domain name to the independent IP address.
 	//
 	// example:
 	//
 	// A
 	DnsRecordType *string `json:"DnsRecordType,omitempty" xml:"DnsRecordType,omitempty"`
-	// The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED (an upgrade is required), AVAILABLE (the feature can be enabled), and UNAVAILABLE (the feature is currently unavailable).
+	// The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED: A version upgrade is required. AVAILABLE: The feature can be enabled. UNAVAILABLE: The feature is currently unavailable.
 	//
 	// example:
 	//
 	// AVAILABLE
 	Eligibility *string `json:"Eligibility,omitempty" xml:"Eligibility,omitempty"`
-	// The status of the independent server. Valid values: NOT_ENABLED (not enabled), ENABLING (enabling), ACTIVE (enabled), and FAILED (failed to enable).
+	// The status of the independent server. Valid values: NOT_ENABLED: Not enabled. ENABLING: Enabling. ACTIVE: Enabled. FAILED: Enabling failed.
 	//
 	// example:
 	//
@@ -502,7 +571,7 @@ type AppInstanceProfileIndependentDeployment struct {
 	//
 	// example:
 	//
-	// 2 vCPUs and 2 GB
+	// 2 vCPUs and 2 GB memory
 	ServerSpec *string `json:"ServerSpec,omitempty" xml:"ServerSpec,omitempty"`
 	// The ID of the task to enable the independent server.
 	//
@@ -593,5 +662,80 @@ func (s *AppInstanceProfileIndependentDeployment) SetTaskId(v int64) *AppInstanc
 }
 
 func (s *AppInstanceProfileIndependentDeployment) Validate() error {
+	return dara.Validate(s)
+}
+
+type AppInstanceProfileSiteBrand struct {
+	// The object key of the logo saved for the current site. This field is optional.
+	//
+	// example:
+	//
+	// native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png
+	LogoRef *string `json:"LogoRef,omitempty" xml:"LogoRef,omitempty"`
+	// The short-lived logo preview URL for console display. Use LogoRef for persistent configuration. This field is optional.
+	//
+	// example:
+	//
+	// https://assets.example.com/native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png?Expires=1796546700&Signature=example-signature
+	LogoUrl *string `json:"LogoUrl,omitempty" xml:"LogoUrl,omitempty"`
+	// The brand name.
+	//
+	// example:
+	//
+	// Sample brand
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The revision number of the brand configuration.
+	//
+	// example:
+	//
+	// 2
+	Revision *int64 `json:"Revision,omitempty" xml:"Revision,omitempty"`
+}
+
+func (s AppInstanceProfileSiteBrand) String() string {
+	return dara.Prettify(s)
+}
+
+func (s AppInstanceProfileSiteBrand) GoString() string {
+	return s.String()
+}
+
+func (s *AppInstanceProfileSiteBrand) GetLogoRef() *string {
+	return s.LogoRef
+}
+
+func (s *AppInstanceProfileSiteBrand) GetLogoUrl() *string {
+	return s.LogoUrl
+}
+
+func (s *AppInstanceProfileSiteBrand) GetName() *string {
+	return s.Name
+}
+
+func (s *AppInstanceProfileSiteBrand) GetRevision() *int64 {
+	return s.Revision
+}
+
+func (s *AppInstanceProfileSiteBrand) SetLogoRef(v string) *AppInstanceProfileSiteBrand {
+	s.LogoRef = &v
+	return s
+}
+
+func (s *AppInstanceProfileSiteBrand) SetLogoUrl(v string) *AppInstanceProfileSiteBrand {
+	s.LogoUrl = &v
+	return s
+}
+
+func (s *AppInstanceProfileSiteBrand) SetName(v string) *AppInstanceProfileSiteBrand {
+	s.Name = &v
+	return s
+}
+
+func (s *AppInstanceProfileSiteBrand) SetRevision(v int64) *AppInstanceProfileSiteBrand {
+	s.Revision = &v
+	return s
+}
+
+func (s *AppInstanceProfileSiteBrand) Validate() error {
 	return dara.Validate(s)
 }

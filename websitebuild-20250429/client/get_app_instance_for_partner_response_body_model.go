@@ -34,13 +34,13 @@ type iGetAppInstanceForPartnerResponseBody interface {
 }
 
 type GetAppInstanceForPartnerResponseBody struct {
-	// The detailed reasons for access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Indicates whether retries are allowed.
+	// Specifies whether retries are allowed.
 	//
 	// example:
 	//
@@ -58,19 +58,19 @@ type GetAppInstanceForPartnerResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message used to replace the `%s` placeholder in the error message of the **ErrMessage*	- response parameter.
+	// The dynamic error message, which is used to replace `%s` in the **ErrMessage*	- response parameter.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, it indicates that the **DtsJobId*	- request parameter is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
 	// https://check-result-file-sh.oss-cn-shanghai.aliyuncs.com/gl3d6l3817id8p1/gl3d6l3817id8p1.diff.zip?Expires=1750392068&OSSAccessKeyId=LTAI5tKUEr****M4ev9SELNb&Signature=Bcj3eohy8nmlS****Gdq7JZoLjM%3D
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The returned error arguments.
+	// The returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
 	// The response data.
 	Module *GetAppInstanceForPartnerResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// Id of the request
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -215,7 +215,7 @@ func (s *GetAppInstanceForPartnerResponseBody) Validate() error {
 type GetAppInstanceForPartnerResponseBodyModule struct {
 	// The list of AI staff associated with the application.
 	AiStaffList []*GetAppInstanceForPartnerResponseBodyModuleAiStaffList `json:"AiStaffList,omitempty" xml:"AiStaffList,omitempty" type:"Repeated"`
-	// The design order associated with the application.
+	// The design specification associated with the application.
 	AppDesignSpec *GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec `json:"AppDesignSpec,omitempty" xml:"AppDesignSpec,omitempty" type:"Struct"`
 	// The application operation URL.
 	AppOperationAddress *GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress `json:"AppOperationAddress,omitempty" xml:"AppOperationAddress,omitempty" type:"Struct"`
@@ -245,7 +245,7 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// placeHolder
 	BuildType *string `json:"BuildType,omitempty" xml:"BuildType,omitempty"`
-	// Indicates whether the application is deleted.
+	// Indicates whether the instance is deleted.
 	//
 	// example:
 	//
@@ -257,7 +257,7 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// /bak->serverless.handler(2020091300200279)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// placeHolder
+	// The design specification business ID of the instance.
 	//
 	// example:
 	//
@@ -275,7 +275,7 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// stxycw.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+	// The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
 	//
 	// example:
 	//
@@ -287,7 +287,7 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// pre
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
-	// The associated delivery order ID.
+	// The ID of the associated delivery order.
 	//
 	// example:
 	//
@@ -321,7 +321,7 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// example:
 	//
-	// https://yzm.zshud.com:34901/cloud-phone/%E5%85%BB%E7%94%9F_1763631730804.png
+	// https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png
 	IconUrl *string `json:"IconUrl,omitempty" xml:"IconUrl,omitempty"`
 	// The application name.
 	//
@@ -353,13 +353,13 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// placeHolder
 	Slug *string `json:"Slug,omitempty" xml:"Slug,omitempty"`
-	// The source. Valid value: MARKET_CLOUD_DREAM.
+	// The source type. Valid value: MARKET_CLOUD_DREAM.
 	//
 	// example:
 	//
 	// MARKET_CLOUD_DREAM
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The start time in ISO 8601 format in the UTC (Z) time zone.
+	// The start time in ISO 8601 format in the UTC time zone (Z).
 	//
 	// example:
 	//
@@ -371,7 +371,7 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// NORMAL
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task status text.
+	// The text of the task status.
 	//
 	// example:
 	//
@@ -790,7 +790,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAiStaffList struct {
 	//
 	// StaffType
 	StaffType *string `json:"StaffType,omitempty" xml:"StaffType,omitempty"`
-	// The status of the staff.
+	// The staff status.
 	//
 	// example:
 	//
@@ -847,7 +847,7 @@ func (s *GetAppInstanceForPartnerResponseBodyModuleAiStaffList) Validate() error
 }
 
 type GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec struct {
-	// bill
+	// Specifies whether bilingual support is enabled.
 	//
 	// example:
 	//
@@ -859,27 +859,19 @@ type GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec struct {
 	//
 	// WS20250801151731000007
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// busincessScope
+	// The business scope of the enterprise to which the website belongs.
 	//
 	// example:
 	//
 	// scopre
 	BusinessScope *string `json:"BusinessScope,omitempty" xml:"BusinessScope,omitempty"`
-	// The specified color. Valid values:
-	//
-	// - **black**: Black.
-	//
-	// - **white**: White.
-	//
-	// - **red**: Red.
-	//
-	// - **blue**: Blue.
+	// The specified color. Valid values: - **black**: black - **white**: white - **red**: red - **blue**: blue.
 	//
 	// example:
 	//
 	// style
 	ColorStyle *string `json:"ColorStyle,omitempty" xml:"ColorStyle,omitempty"`
-	// The company name.
+	// The enterprise name.
 	//
 	// example:
 	//
@@ -909,61 +901,61 @@ type GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec struct {
 	//
 	// 1001
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// business
+	// The main business corresponding to the website.
 	//
 	// example:
 	//
 	// business
 	MainBusiness *string `json:"MainBusiness,omitempty" xml:"MainBusiness,omitempty"`
-	// website
+	// The reference website for the design.
 	//
 	// example:
 	//
 	// website
 	ReferenceWebsite *string `json:"ReferenceWebsite,omitempty" xml:"ReferenceWebsite,omitempty"`
-	// sitegolas
+	// The website building goals.
 	//
 	// example:
 	//
 	// goals
 	SiteGoals *string `json:"SiteGoals,omitempty" xml:"SiteGoals,omitempty"`
-	// language
+	// The website language.
 	//
 	// example:
 	//
 	// sitelanguage
 	SiteLanguage *string `json:"SiteLanguage,omitempty" xml:"SiteLanguage,omitempty"`
-	// sitelogo
+	// The website logo.
 	//
 	// example:
 	//
 	// logo
 	SiteLogo *string `json:"SiteLogo,omitempty" xml:"SiteLogo,omitempty"`
-	// siteslogan
+	// The website slogan.
 	//
 	// example:
 	//
 	// slogan
 	SiteSlogan *string `json:"SiteSlogan,omitempty" xml:"SiteSlogan,omitempty"`
-	// sitestyle
+	// The website design style.
 	//
 	// example:
 	//
 	// style
 	SiteStyle *string `json:"SiteStyle,omitempty" xml:"SiteStyle,omitempty"`
-	// sitetitle
+	// The website title.
 	//
 	// example:
 	//
 	// title
 	SiteTitle *string `json:"SiteTitle,omitempty" xml:"SiteTitle,omitempty"`
-	// The application type. Valid values: web (Web and H5), miniapp (mini program), ios (iOS), and android (Android).
+	// The application type. Valid values: **web*	- (Web and H5), **miniapp*	- (mini program), **ios*	- (iOS), and **android*	- (Android).
 	//
 	// example:
 	//
 	// web
 	SiteType *string `json:"SiteType,omitempty" xml:"SiteType,omitempty"`
-	// userid
+	// The ID of the user to whom the design specification belongs.
 	//
 	// example:
 	//
@@ -1175,7 +1167,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress struct {
 	//
 	// placeHolder
 	AppPublishUrl *string `json:"AppPublishUrl,omitempty" xml:"AppPublishUrl,omitempty"`
-	// The list of action buttons on the overview page.
+	// The list of action buttons on the dashboard.
 	DashboardActions []*GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashboardActions `json:"DashboardActions,omitempty" xml:"DashboardActions,omitempty" type:"Repeated"`
 	// The professional design URL.
 	//
@@ -1183,13 +1175,13 @@ type GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress struct {
 	//
 	// placeHolder
 	DesignUrl *string `json:"DesignUrl,omitempty" xml:"DesignUrl,omitempty"`
-	// The logon URL for the application instance.
+	// The application instance logon URL.
 	//
 	// example:
 	//
 	// placeHolder
 	InstanceLoginUrl *string `json:"InstanceLoginUrl,omitempty" xml:"InstanceLoginUrl,omitempty"`
-	// The renewal URL.
+	// The renewal purchase URL.
 	//
 	// example:
 	//
@@ -1201,7 +1193,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress struct {
 	//
 	// placeHolder
 	ServerDeliveryUrl *string `json:"ServerDeliveryUrl,omitempty" xml:"ServerDeliveryUrl,omitempty"`
-	// The upgrade URL.
+	// The upgrade purchase URL.
 	//
 	// example:
 	//
@@ -1336,7 +1328,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressActions struct
 	//
 	// BeginDialogue
 	ActionKey *string `json:"ActionKey,omitempty" xml:"ActionKey,omitempty"`
-	// The display text for the action, which is used to show the action name in the interface.
+	// The action display text used to show the action name in the user interface.
 	//
 	// example:
 	//
@@ -1348,7 +1340,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressActions struct
 	//
 	// false
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The link URL to which you are redirected when you click the action.
+	// The URL to which the user is redirected when the action is clicked.
 	//
 	// example:
 	//
@@ -1411,7 +1403,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashboardActio
 	//
 	// CollectedNumber
 	ActionKey *string `json:"ActionKey,omitempty" xml:"ActionKey,omitempty"`
-	// The display text for the action, which is used to show the action name in the interface.
+	// The action display text used to show the action name in the user interface.
 	//
 	// example:
 	//
@@ -1423,7 +1415,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashboardActio
 	//
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The link URL to which you are redirected when you click the action.
+	// The URL to which the user is redirected when the action is clicked.
 	//
 	// example:
 	//
@@ -1492,13 +1484,13 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceList struct {
 	//
 	// 0
 	Deleted *int32 `json:"Deleted,omitempty" xml:"Deleted,omitempty"`
-	// The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+	// The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
 	//
 	// example:
 	//
 	// 2025-07-18T02:23:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// esp bizId
+	// The business ID of the associated delivery order.
 	//
 	// example:
 	//
@@ -1532,7 +1524,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceList struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The delivery process.
 	NodeList []*GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList `json:"NodeList,omitempty" xml:"NodeList,omitempty" type:"Repeated"`
-	// The unique identifier for an operation.
+	// Uniquely identifies an operation.
 	OperationAddress *GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddress `json:"OperationAddress,omitempty" xml:"OperationAddress,omitempty" type:"Struct"`
 	// The order ID.
 	//
@@ -1800,13 +1792,13 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListGroup struct {
 	//
 	// mda-sb037wmidshg3w9v.mp4
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// QrCode
+	// The QR code of the delivery service group.
 	//
 	// example:
 	//
 	// qrcode
 	QrCode *string `json:"QrCode,omitempty" xml:"QrCode,omitempty"`
-	// dingtalk wx...
+	// The delivery service group type, such as DingTalk `dingtalk` or WeChat `wx`.
 	//
 	// example:
 	//
@@ -1886,19 +1878,19 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList struct {
 	//
 	// 3
 	FinalStepNo *int32 `json:"FinalStepNo,omitempty" xml:"FinalStepNo,omitempty"`
-	// The completion timestamp of the baseline instance. This value is returned when FinishStatus (the completion status of the baseline instance) is FINISH (completed).
+	// The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2023-01-13T07:58:12Z
+	// 1767323045000
 	FinishTime *int64 `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// IsContainerNode
+	// Indicates whether the node is a container node.
 	//
 	// example:
 	//
 	// true
 	IsContainerNode *bool `json:"IsContainerNode,omitempty" xml:"IsContainerNode,omitempty"`
-	// The ID of the OBServer node where the resource node resides.
+	// The ID of the OBServer node where the resource node is located.
 	//
 	// example:
 	//
@@ -1906,7 +1898,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList struct {
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
 	// <props="china">The name of the matrix.
 	//
-	// <props="intl">This parameter is not available for public use.
+	// <props="intl">This parameter is not publicly available.
 	//
 	// example:
 	//
@@ -1922,7 +1914,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListNodeList struct {
 	//
 	// NodeStatus
 	NodeStatus *string `json:"NodeStatus,omitempty" xml:"NodeStatus,omitempty"`
-	// The role of the operator.
+	// The operator role.
 	//
 	// example:
 	//
@@ -2065,7 +2057,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddress st
 	//
 	// AppPublishUrl
 	AppPublishUrl *string `json:"AppPublishUrl,omitempty" xml:"AppPublishUrl,omitempty"`
-	// The list of action buttons on the overview page.
+	// The list of action buttons on the dashboard.
 	DashboardActions []*GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressDashboardActions `json:"DashboardActions,omitempty" xml:"DashboardActions,omitempty" type:"Repeated"`
 	// The professional design URL.
 	//
@@ -2073,13 +2065,13 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddress st
 	//
 	// DesignUrl
 	DesignUrl *string `json:"DesignUrl,omitempty" xml:"DesignUrl,omitempty"`
-	// The logon URL for the application instance.
+	// The application instance logon URL.
 	//
 	// example:
 	//
 	// InstanceLoginUrl
 	InstanceLoginUrl *string `json:"InstanceLoginUrl,omitempty" xml:"InstanceLoginUrl,omitempty"`
-	// The renewal URL.
+	// The renewal purchase URL.
 	//
 	// example:
 	//
@@ -2091,7 +2083,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddress st
 	//
 	// ServerDeliveryUrl
 	ServerDeliveryUrl *string `json:"ServerDeliveryUrl,omitempty" xml:"ServerDeliveryUrl,omitempty"`
-	// The upgrade URL.
+	// The upgrade purchase URL.
 	//
 	// example:
 	//
@@ -2226,7 +2218,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressAct
 	//
 	// CollectedNumber
 	ActionKey *string `json:"ActionKey,omitempty" xml:"ActionKey,omitempty"`
-	// The display text for the action, which is used to show the action name in the interface.
+	// The action display text used to show the action name in the user interface.
 	//
 	// example:
 	//
@@ -2238,7 +2230,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressAct
 	//
 	// false
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The link URL to which you are redirected when you click the action.
+	// The URL to which the user is redirected when the action is clicked.
 	//
 	// example:
 	//
@@ -2301,7 +2293,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressDas
 	//
 	// AbortDialogue
 	ActionKey *string `json:"ActionKey,omitempty" xml:"ActionKey,omitempty"`
-	// The display text for the action, which is used to show the action name in the interface.
+	// The action display text used to show the action name in the user interface.
 	//
 	// example:
 	//
@@ -2313,7 +2305,7 @@ type GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressDas
 	//
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The link URL to which you are redirected when you click the action.
+	// The URL to which the user is redirected when the action is clicked.
 	//
 	// example:
 	//
@@ -2550,15 +2542,15 @@ func (s *GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile) Valida
 }
 
 type GetAppInstanceForPartnerResponseBodyModulePartnerDetail struct {
-	// data
+	// The binding information between the channel partner and the customer.
 	BindData *GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData `json:"BindData,omitempty" xml:"BindData,omitempty" type:"Struct"`
-	// The partner ID. This is an extended parameter.
+	// The partner ID, which is an extended parameter.
 	//
 	// example:
 	//
 	// 10001
 	PartnerId *string `json:"PartnerId,omitempty" xml:"PartnerId,omitempty"`
-	// The status. Valid values: unknown, init, testing, and online.
+	// Valid values: unknown, init, testing, and online.
 	//
 	// example:
 	//
@@ -2611,13 +2603,13 @@ func (s *GetAppInstanceForPartnerResponseBodyModulePartnerDetail) Validate() err
 }
 
 type GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData struct {
-	// aliyun_pk
+	// The Alibaba Cloud account ID of the bound customer.
 	//
 	// example:
 	//
 	// 8642****975310
 	AliyunPk *string `json:"AliyunPk,omitempty" xml:"AliyunPk,omitempty"`
-	// The external business ID.
+	// The external bizId.
 	//
 	// example:
 	//
@@ -2635,7 +2627,7 @@ type GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData struct {
 	//
 	// Wed Nov 26 10:15:28 CST 2025
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The owner of the ICP filing service code.
+	// The user to whom the ICP filing service code belongs.
 	//
 	// example:
 	//
@@ -2647,7 +2639,7 @@ type GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData struct {
 	//
 	// 138****8000
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
-	// parent_pk
+	// The parent account ID in the binding record.
 	//
 	// example:
 	//
@@ -2845,13 +2837,13 @@ type GetAppInstanceForPartnerResponseBodyModuleProfile struct {
 	//
 	// {\"Image\": []}
 	ImageList *string `json:"ImageList,omitempty" xml:"ImageList,omitempty"`
-	// The linked instance ID.
+	// The Lx instance ID.
 	//
 	// example:
 	//
 	// placeHolder
 	LxInstanceId *string `json:"LxInstanceId,omitempty" xml:"LxInstanceId,omitempty"`
-	// The order placement time. The format is yyyy-MM-dd HH:mm:ss.
+	// The order placement time in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -2887,6 +2879,18 @@ type GetAppInstanceForPartnerResponseBodyModuleProfile struct {
 	//
 	// https://preview-lyj.aliyuncs.com/preview/1daacb3ebbb8435d9091fb950c528d0f?subSceneIds=682185
 	PreviewUrl *string `json:"PreviewUrl,omitempty" xml:"PreviewUrl,omitempty"`
+	// The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.
+	//
+	// example:
+	//
+	// YUNQI_NATIVE
+	ProductEdition *string `json:"ProductEdition,omitempty" xml:"ProductEdition,omitempty"`
+	// The concurrent revision number of the current product edition. The default value for existing instances is 0, which is used for edition switching.
+	//
+	// example:
+	//
+	// 0
+	ProductEditionRevision *int64 `json:"ProductEditionRevision,omitempty" xml:"ProductEditionRevision,omitempty"`
 	// The SEO site information.
 	//
 	// example:
@@ -3041,6 +3045,14 @@ func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) GetPreviewUrl() *str
 	return s.PreviewUrl
 }
 
+func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) GetProductEdition() *string {
+	return s.ProductEdition
+}
+
+func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) GetProductEditionRevision() *int64 {
+	return s.ProductEditionRevision
+}
+
 func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) GetSeoSite() *string {
 	return s.SeoSite
 }
@@ -3186,6 +3198,16 @@ func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) SetPreviewUrl(v stri
 	return s
 }
 
+func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) SetProductEdition(v string) *GetAppInstanceForPartnerResponseBodyModuleProfile {
+	s.ProductEdition = &v
+	return s
+}
+
+func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) SetProductEditionRevision(v int64) *GetAppInstanceForPartnerResponseBodyModuleProfile {
+	s.ProductEditionRevision = &v
+	return s
+}
+
 func (s *GetAppInstanceForPartnerResponseBodyModuleProfile) SetSeoSite(v string) *GetAppInstanceForPartnerResponseBodyModuleProfile {
 	s.SeoSite = &v
 	return s
@@ -3265,7 +3287,7 @@ type GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList struct {
 	//
 	// placeHolder
 	BuildType *string `json:"BuildType,omitempty" xml:"BuildType,omitempty"`
-	// Indicates whether the application is deleted.
+	// Indicates whether the instance is deleted.
 	//
 	// example:
 	//
@@ -3277,7 +3299,7 @@ type GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList struct {
 	//
 	// base
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// placeHolder
+	// The business ID of the design specification for the associated instance.
 	//
 	// example:
 	//
@@ -3295,7 +3317,7 @@ type GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList struct {
 	//
 	// shikuntech.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The end time. The value is in ISO 8601 format and the time zone is UTC (Z).
+	// The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).
 	//
 	// example:
 	//
@@ -3307,7 +3329,7 @@ type GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList struct {
 	//
 	// pre
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
-	// The associated delivery order ID.
+	// The ID of the associated delivery order.
 	//
 	// example:
 	//
@@ -3369,13 +3391,13 @@ type GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList struct {
 	//
 	// placeHolder
 	Slug *string `json:"Slug,omitempty" xml:"Slug,omitempty"`
-	// The source. Valid value: MARKET_CLOUD_DREAM.
+	// The source type. Valid value: MARKET_CLOUD_DREAM.
 	//
 	// example:
 	//
 	// MARKET_CLOUD_DREAM
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The start time in ISO 8601 format in the UTC (Z) time zone.
+	// The start time in ISO 8601 format in the UTC time zone (Z).
 	//
 	// example:
 	//
@@ -3387,7 +3409,7 @@ type GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceList struct {
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task status text.
+	// The text of the task status.
 	//
 	// example:
 	//
@@ -3776,13 +3798,13 @@ type GetAppInstanceForPartnerResponseBodyModuleRelatedInstanceListProfile struct
 	//
 	// {\"Image\": []}
 	ImageList *string `json:"ImageList,omitempty" xml:"ImageList,omitempty"`
-	// The linked instance ID.
+	// The Lx instance ID.
 	//
 	// example:
 	//
 	// placeHolder
 	LxInstanceId *string `json:"LxInstanceId,omitempty" xml:"LxInstanceId,omitempty"`
-	// The order placement time. The format is yyyy-MM-dd HH:mm:ss.
+	// The order placement time in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//

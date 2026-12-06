@@ -20,7 +20,7 @@ type OperateAppInstanceForPartnerRequest struct {
 	//
 	// example:
 	//
-	// {"deliveryNodeName":"Delivery inspection","deliveryNodeStatus":"Finish","deliveryOperatorRole":"Provider"}
+	// {\"deliveryNodeName\":\"Delivery quality inspection\",\"deliveryNodeStatus\":\"Finish\",\"deliveryOperatorRole\":\"Provider\"}
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
 	// The operation event type.
 	//

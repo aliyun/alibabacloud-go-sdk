@@ -15,6 +15,8 @@ type iContentPlan interface {
 	GetAnalysisTaskId() *string
 	SetConfigRevision(v int64) *ContentPlan
 	GetConfigRevision() *int64
+	SetDeliveryMode(v string) *ContentPlan
+	GetDeliveryMode() *string
 	SetDiagnosisCompletedAt(v int64) *ContentPlan
 	GetDiagnosisCompletedAt() *int64
 	SetDiagnosisTaskId(v string) *ContentPlan
@@ -43,12 +45,14 @@ type iContentPlan interface {
 	GetSupersededBy() *string
 	SetTimezone(v string) *ContentPlan
 	GetTimezone() *string
+	SetWebsiteId(v string) *ContentPlan
+	GetWebsiteId() *string
 	SetWeekdays(v []*int32) *ContentPlan
 	GetWeekdays() []*int32
 }
 
 type ContentPlan struct {
-	// The additional user comments.
+	// The additional requirements provided by the user.
 	//
 	// example:
 	//
@@ -60,67 +64,73 @@ type ContentPlan struct {
 	//
 	// cpt_1a2b3c4d5e6f708192a3b4c5d6e7f809
 	AnalysisTaskId *string `json:"AnalysisTaskId,omitempty" xml:"AnalysisTaskId,omitempty"`
-	// The current configuration version of the workspace when the analysis is initiated.
+	// The current configuration version of the business workspace when the analysis is initiated.
 	//
 	// example:
 	//
 	// 12
 	ConfigRevision *int64 `json:"ConfigRevision,omitempty" xml:"ConfigRevision,omitempty"`
+	// The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.
+	//
+	// example:
+	//
+	// BOTH
+	DeliveryMode *string `json:"DeliveryMode,omitempty" xml:"DeliveryMode,omitempty"`
 	// The completion time of the GEO diagnosis, in milliseconds.
 	//
 	// example:
 	//
 	// 1735660800000
 	DiagnosisCompletedAt *int64 `json:"DiagnosisCompletedAt,omitempty" xml:"DiagnosisCompletedAt,omitempty"`
-	// The ID of the GEO diagnostic node.
+	// The GEO diagnosis node ID.
 	//
 	// example:
 	//
 	// 1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5
 	DiagnosisTaskId *string `json:"DiagnosisTaskId,omitempty" xml:"DiagnosisTaskId,omitempty"`
-	// The type of the GEO diagnosis.
+	// The GEO diagnosis type.
 	//
 	// example:
 	//
 	// GEO_BRAND
 	DiagnosisType *string `json:"DiagnosisType,omitempty" xml:"DiagnosisType,omitempty"`
-	// The end date of the plan in the yyyy-MM-dd format.
+	// The end date of the plan in yyyy-MM-dd format.
 	//
 	// example:
 	//
 	// 2026-10-18
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The ID of the generation task.
+	// The generation task ID.
 	//
 	// example:
 	//
 	// cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e
 	GenerationTaskId *string `json:"GenerationTaskId,omitempty" xml:"GenerationTaskId,omitempty"`
-	// The ID of the content plan.
+	// The content plan ID.
 	//
 	// example:
 	//
 	// plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The ID of the workspace, which is the GEO workspace for brand marketing and corresponds to the appWorkspaceId.
+	// The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.
 	//
 	// example:
 	//
 	// d4e5f60718293a4b5c6d7e8f90a1b2c3
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The number of scheduled articles, which equals the number of matched generation days.
+	// The number of scheduled articles, which corresponds to the number of matched generation days.
 	//
 	// example:
 	//
 	// 3
 	PublishFrequency *int32 `json:"PublishFrequency,omitempty" xml:"PublishFrequency,omitempty"`
-	// The workspace configuration version used for the diagnostic report, which is strictly read during article generation.
+	// The business workspace configuration version used for the diagnostic report. Article generation always reads this version.
 	//
 	// example:
 	//
 	// 12
 	ReportConfigRevision *int64 `json:"ReportConfigRevision,omitempty" xml:"ReportConfigRevision,omitempty"`
-	// The start date of the plan in the yyyy-MM-dd format.
+	// The start date of the plan in yyyy-MM-dd format.
 	//
 	// example:
 	//
@@ -132,11 +142,11 @@ type ContentPlan struct {
 	//
 	// ACTIVE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The summary of the overall strategy for the plan.
+	// The overall strategy summary of the plan.
 	//
 	// example:
 	//
-	// This week focuses on two themes: brand awareness and product capabilities, with a total of three articles
+	// This week focuses on two themes: brand awareness and product capabilities, with a total of 3 articles
 	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
 	// The ID of the new plan that supersedes the current plan.
 	//
@@ -150,6 +160,12 @@ type ContentPlan struct {
 	//
 	// Asia/Shanghai
 	Timezone *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
+	// The ID of the website where the entire plan is published.
+	//
+	// example:
+	//
+	// WS20261126000000000001
+	WebsiteId *string `json:"WebsiteId,omitempty" xml:"WebsiteId,omitempty"`
 	// The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.
 	Weekdays []*int32 `json:"Weekdays,omitempty" xml:"Weekdays,omitempty" type:"Repeated"`
 }
@@ -172,6 +188,10 @@ func (s *ContentPlan) GetAnalysisTaskId() *string {
 
 func (s *ContentPlan) GetConfigRevision() *int64 {
 	return s.ConfigRevision
+}
+
+func (s *ContentPlan) GetDeliveryMode() *string {
+	return s.DeliveryMode
 }
 
 func (s *ContentPlan) GetDiagnosisCompletedAt() *int64 {
@@ -230,6 +250,10 @@ func (s *ContentPlan) GetTimezone() *string {
 	return s.Timezone
 }
 
+func (s *ContentPlan) GetWebsiteId() *string {
+	return s.WebsiteId
+}
+
 func (s *ContentPlan) GetWeekdays() []*int32 {
 	return s.Weekdays
 }
@@ -246,6 +270,11 @@ func (s *ContentPlan) SetAnalysisTaskId(v string) *ContentPlan {
 
 func (s *ContentPlan) SetConfigRevision(v int64) *ContentPlan {
 	s.ConfigRevision = &v
+	return s
+}
+
+func (s *ContentPlan) SetDeliveryMode(v string) *ContentPlan {
+	s.DeliveryMode = &v
 	return s
 }
 
@@ -316,6 +345,11 @@ func (s *ContentPlan) SetSupersededBy(v string) *ContentPlan {
 
 func (s *ContentPlan) SetTimezone(v string) *ContentPlan {
 	s.Timezone = &v
+	return s
+}
+
+func (s *ContentPlan) SetWebsiteId(v string) *ContentPlan {
+	s.WebsiteId = &v
 	return s
 }
 

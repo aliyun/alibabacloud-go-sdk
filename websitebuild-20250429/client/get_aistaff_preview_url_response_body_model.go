@@ -64,7 +64,7 @@ type GetAIStaffPreviewUrlResponseBody struct {
 	//
 	// example:
 	//
-	// DtsJobId
+	// xxx
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The error parameters returned.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
@@ -86,7 +86,7 @@ type GetAIStaffPreviewUrlResponseBody struct {
 	//
 	// example:
 	//
-	// 系统异常
+	// System exception
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
 	// A reserved parameter.
 	//
@@ -214,10 +214,6 @@ func (s *GetAIStaffPreviewUrlResponseBody) Validate() error {
 
 type GetAIStaffPreviewUrlResponseBodyModule struct {
 	// The preview URL information, including fields such as previewUrl and sessionId.
-	//
-	// example:
-	//
-	// {}
 	UrlMap map[string]*string `json:"UrlMap,omitempty" xml:"UrlMap,omitempty"`
 }
 

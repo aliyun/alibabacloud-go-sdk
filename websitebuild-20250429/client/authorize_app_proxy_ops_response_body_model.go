@@ -62,7 +62,7 @@ type AuthorizeAppProxyOpsResponseBody struct {
 	//
 	// example:
 	//
-	// 请求参数不合法。
+	// xxx
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
@@ -84,7 +84,7 @@ type AuthorizeAppProxyOpsResponseBody struct {
 	//
 	// example:
 	//
-	// 系统异常
+	// System exception
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
 	// Indicates whether the request is synchronously processed.
 	//
@@ -215,7 +215,7 @@ type AuthorizeAppProxyOpsResponseBodyModule struct {
 	//
 	// example:
 	//
-	// true
+	// Y
 	Authorized *bool `json:"Authorized,omitempty" xml:"Authorized,omitempty"`
 	// The RAM service role authorization link returned when the service-linked role is not authorized.
 	//

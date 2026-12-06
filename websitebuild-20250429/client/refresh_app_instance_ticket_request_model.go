@@ -28,7 +28,7 @@ type RefreshAppInstanceTicketRequest struct {
 	//
 	// example:
 	//
-	// ***
+	// AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS****EyMzQ1Njc4OTo7PD0-P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5f
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
 	// The UUID of the server.
 	//

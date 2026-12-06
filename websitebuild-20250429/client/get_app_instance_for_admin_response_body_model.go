@@ -34,7 +34,7 @@ type iGetAppInstanceForAdminResponseBody interface {
 }
 
 type GetAppInstanceForAdminResponseBody struct {
-	// The details of the access denial.
+	// The details of the failed permission check.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type GetAppInstanceForAdminResponseBody struct {
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The name of the application.
+	// The name of the application to query.
 	//
 	// example:
 	//

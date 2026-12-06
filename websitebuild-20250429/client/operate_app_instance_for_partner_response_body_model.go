@@ -20,7 +20,7 @@ type iOperateAppInstanceForPartnerResponseBody interface {
 }
 
 type OperateAppInstanceForPartnerResponseBody struct {
-	// The error code. If the request is successful, this field is not returned. If the request fails, an error code is returned. For more information, see the error codes in this topic.
+	// The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error codes section in this topic.
 	//
 	// example:
 	//

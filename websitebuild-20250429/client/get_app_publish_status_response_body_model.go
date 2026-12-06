@@ -34,7 +34,7 @@ type iGetAppPublishStatusResponseBody interface {
 }
 
 type GetAppPublishStatusResponseBody struct {
-	// The details of the access denial.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -211,25 +211,55 @@ func (s *GetAppPublishStatusResponseBody) Validate() error {
 }
 
 type GetAppPublishStatusResponseBodyModule struct {
+	// The SHA-256 digest of the build artifact for this build. The value starts with sha256:.
+	//
+	// example:
+	//
+	// sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	ArtifactDigest *string `json:"ArtifactDigest,omitempty" xml:"ArtifactDigest,omitempty"`
-	AuditId        *string `json:"AuditId,omitempty" xml:"AuditId,omitempty"`
-	BindingId      *string `json:"BindingId,omitempty" xml:"BindingId,omitempty"`
-	// Indicates whether quick rollback is supported.
+	// The review order number returned after WeChat accepts the review submission for this candidate. This field is returned as a string.
+	//
+	// example:
+	//
+	// 123456789
+	AuditId *string `json:"AuditId,omitempty" xml:"AuditId,omitempty"`
+	// The ID of the binding record generated after the server associates the upload ticket with the artifact.
+	//
+	// example:
+	//
+	// bind-123e4567-e89b-42d3-a456-426614174000
+	BindingId *string `json:"BindingId,omitempty" xml:"BindingId,omitempty"`
+	// Specifies whether quick rollback is supported.
 	//
 	// example:
 	//
 	// true
-	CanQuickRevert  *string `json:"CanQuickRevert,omitempty" xml:"CanQuickRevert,omitempty"`
-	CandidateId     *string `json:"CandidateId,omitempty" xml:"CandidateId,omitempty"`
+	CanQuickRevert *string `json:"CanQuickRevert,omitempty" xml:"CanQuickRevert,omitempty"`
+	// The candidate version ID of the WeChat mini program bound to the publishing order.
+	//
+	// example:
+	//
+	// cand-123e4567-e89b-42d3-a456-426614174000
+	CandidateId *string `json:"CandidateId,omitempty" xml:"CandidateId,omitempty"`
+	// The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is ready and pending user confirmation.
+	//
+	// example:
+	//
+	// PENDING_CONFIRMATION
 	CandidateStatus *string `json:"CandidateStatus,omitempty" xml:"CandidateStatus,omitempty"`
-	CommitHash      *string `json:"CommitHash,omitempty" xml:"CommitHash,omitempty"`
+	// The Git commit hash used for this build.
+	//
+	// example:
+	//
+	// 0123456789abcdef0123456789abcdef01234567
+	CommitHash *string `json:"CommitHash,omitempty" xml:"CommitHash,omitempty"`
 	// The current step number of the task.
 	//
 	// example:
 	//
 	// PRE_CHECK
 	CurrentStep *string `json:"CurrentStep,omitempty" xml:"CurrentStep,omitempty"`
-	// The code of the current publish step.
+	// The code of the current publishing step.
 	//
 	// example:
 	//
@@ -247,13 +277,13 @@ type GetAppPublishStatusResponseBodyModule struct {
 	//
 	// /bak->serverless.handler(2020091300200279)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The publish process.
+	// The publishing process.
 	//
 	// example:
 	//
 	// abc
 	ErrorStep *string `json:"ErrorStep,omitempty" xml:"ErrorStep,omitempty"`
-	// The code of the publish step where the error occurred.
+	// The code of the publishing step where the error occurred.
 	//
 	// example:
 	//
@@ -265,7 +295,7 @@ type GetAppPublishStatusResponseBodyModule struct {
 	//
 	// - `true`: The call is successful.
 	//
-	// - `false`: The call fails.
+	// - `false`: The call failed.
 	//
 	// example:
 	//
@@ -277,51 +307,91 @@ type GetAppPublishStatusResponseBodyModule struct {
 	//
 	// common notify successfully.
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The sort order. Valid values: ASC and DESC.
+	// The sort order.
 	//
 	// example:
 	//
 	// DESC
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	// The code of the publish order type.
+	// The code of the publishing order type.
 	//
 	// example:
 	//
 	// DEPLOY
 	OrderTypeCode *string `json:"OrderTypeCode,omitempty" xml:"OrderTypeCode,omitempty"`
-	// The completion percentage of the task.
+	// The task completion percentage.
 	//
 	// example:
 	//
 	// 20
-	Percent               *int32  `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	PlatformAppid         *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The AppID of the WeChat mini program bound to this release.
+	//
+	// example:
+	//
+	// wx0000000000000000
+	PlatformAppid *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	// The plugin declaration fingerprint of this candidate, used to verify whether the declaration remains consistent upon confirmation.
+	//
+	// example:
+	//
+	// sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 	PluginDeclarationHash *string `json:"PluginDeclarationHash,omitempty" xml:"PluginDeclarationHash,omitempty"`
-	PluginState           *string `json:"PluginState,omitempty" xml:"PluginState,omitempty"`
-	PrivacyDraftId        *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
-	PrivacyRevision       *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
-	PublishDiagnostics    *string `json:"PublishDiagnostics,omitempty" xml:"PublishDiagnostics,omitempty"`
-	PublishEnv            *string `json:"PublishEnv,omitempty" xml:"PublishEnv,omitempty"`
-	// The publish number.
+	// The plugin declaration detection state of this artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.
+	//
+	// example:
+	//
+	// NO_PLUGINS_CONFIRMED
+	PluginState *string `json:"PluginState,omitempty" xml:"PluginState,omitempty"`
+	// The ID of the privacy statement draft associated with the current candidate.
+	//
+	// example:
+	//
+	// draft-123e4567-e89b-42d3-a456-426614174000
+	PrivacyDraftId *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
+	// The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.
+	//
+	// example:
+	//
+	// sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+	PrivacyRevision *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
+	// The structured diagnostics of the publishing process. This field is a JSON string and can be used to display categorized faults and corresponding actions.
+	//
+	// example:
+	//
+	// {"schema":"wxz.weapp-diagnostic/v1","stage":"WECHAT_UPLOAD","reason":"UPLOAD_UNKNOWN","action":"CHECK_STATUS","title":"Upload result pending verification","summary":"Query the status of the original publishing order first."}
+	PublishDiagnostics *string `json:"PublishDiagnostics,omitempty" xml:"PublishDiagnostics,omitempty"`
+	// The publishing purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
+	//
+	// example:
+	//
+	// PROD
+	PublishEnv *string `json:"PublishEnv,omitempty" xml:"PublishEnv,omitempty"`
+	// The publishing number.
 	//
 	// example:
 	//
 	// 123
 	PublishNumber *string `json:"PublishNumber,omitempty" xml:"PublishNumber,omitempty"`
-	// The publish order ID.
+	// The publishing order number.
 	//
 	// example:
 	//
 	// 123
 	PublishOrderId *int64 `json:"PublishOrderId,omitempty" xml:"PublishOrderId,omitempty"`
-	// The scheduled publish time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
+	// The scheduled publishing time in UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
 	//
 	// example:
 	//
 	// 123123
-	PublishTime    *string `json:"PublishTime,omitempty" xml:"PublishTime,omitempty"`
+	PublishTime *string `json:"PublishTime,omitempty" xml:"PublishTime,omitempty"`
+	// The readback state of the WeChat privacy statement. A value of READY indicates that the readback is ready.
+	//
+	// example:
+	//
+	// READY
 	ReadbackStatus *string `json:"ReadbackStatus,omitempty" xml:"ReadbackStatus,omitempty"`
 	// The site ID.
 	//
@@ -329,22 +399,52 @@ type GetAppPublishStatusResponseBodyModule struct {
 	//
 	// 865181640657408
 	SiteId *string `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
-	// The list of publish step codes.
+	// The list of publishing step codes.
 	StepCodes []*string `json:"StepCodes,omitempty" xml:"StepCodes,omitempty" type:"Repeated"`
 	// The error level. Valid values: FATAL, ERROR, WARNING, and CRITICAL.
 	Steps []*string `json:"Steps,omitempty" xml:"Steps,omitempty" type:"Repeated"`
-	// The publish subchannel.
+	// The publishing subchannel.
 	//
 	// example:
 	//
 	// wx0123456789abcdef
-	Subchannel         *string `json:"Subchannel,omitempty" xml:"Subchannel,omitempty"`
+	Subchannel *string `json:"Subchannel,omitempty" xml:"Subchannel,omitempty"`
+	// The processing state of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.
+	//
+	// example:
+	//
+	// SUBMITTED
 	SubmitIntentStatus *string `json:"SubmitIntentStatus,omitempty" xml:"SubmitIntentStatus,omitempty"`
-	UpdatedAt          *int64  `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
-	UploadAttemptId    *string `json:"UploadAttemptId,omitempty" xml:"UploadAttemptId,omitempty"`
-	UploadLeaseState   *string `json:"UploadLeaseState,omitempty" xml:"UploadLeaseState,omitempty"`
-	UploadSequence     *int64  `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
-	UploadTicketState  *string `json:"UploadTicketState,omitempty" xml:"UploadTicketState,omitempty"`
+	// The last update time of the publishing status, in Unix timestamp format and measured in milliseconds.
+	//
+	// example:
+	//
+	// 1795363200000
+	UpdatedAt *int64 `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
+	// The ID of the attempt record used to distinguish different upload executions under the same candidate.
+	//
+	// example:
+	//
+	// attempt-123e4567-e89b-42d3-a456-426614174000
+	UploadAttemptId *string `json:"UploadAttemptId,omitempty" xml:"UploadAttemptId,omitempty"`
+	// The upload lease state for this upload. A value of RELEASED indicates that the lease is released.
+	//
+	// example:
+	//
+	// RELEASED
+	UploadLeaseState *string `json:"UploadLeaseState,omitempty" xml:"UploadLeaseState,omitempty"`
+	// The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to this candidate.
+	//
+	// example:
+	//
+	// 1
+	UploadSequence *int64 `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
+	// The processing state of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to this ticket is confirmed as completed.
+	//
+	// example:
+	//
+	// UPLOADED
+	UploadTicketState *string `json:"UploadTicketState,omitempty" xml:"UploadTicketState,omitempty"`
 }
 
 func (s GetAppPublishStatusResponseBodyModule) String() string {

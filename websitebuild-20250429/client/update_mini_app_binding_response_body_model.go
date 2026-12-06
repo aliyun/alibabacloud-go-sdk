@@ -62,11 +62,36 @@ func (s *UpdateMiniAppBindingResponseBody) Validate() error {
 }
 
 type UpdateMiniAppBindingResponseBodyData struct {
-	PrivacyDraftId  *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
+	// The ID of the privacy statement draft associated with the current candidate.
+	//
+	// example:
+	//
+	// draft-123e4567-e89b-42d3-a456-426614174000
+	PrivacyDraftId *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
+	// The version check value of the current privacy statement, which is used to check whether the corresponding privacy statement has changed upon confirmation.
+	//
+	// example:
+	//
+	// sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 	PrivacyRevision *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
-	ReadbackStatus  *string `json:"ReadbackStatus,omitempty" xml:"ReadbackStatus,omitempty"`
-	Revision        *int64  `json:"Revision,omitempty" xml:"Revision,omitempty"`
-	Status          *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.
+	//
+	// example:
+	//
+	// READY
+	ReadbackStatus *string `json:"ReadbackStatus,omitempty" xml:"ReadbackStatus,omitempty"`
+	// The incrementing revision number of the privacy statement draft.
+	//
+	// example:
+	//
+	// 2
+	Revision *int64 `json:"Revision,omitempty" xml:"Revision,omitempty"`
+	// The processing status of the privacy statement draft. A value of CONFIRMED indicates that the draft is confirmed.
+	//
+	// example:
+	//
+	// CONFIRMED
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// Indicates whether the request is successful.
 	//
 	// example:

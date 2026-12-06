@@ -70,6 +70,94 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+//
+// Description:
+//
+// Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+//
+// @param tmpReq - AddAppLoginMethodRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddAppLoginMethodResponse
+func (client *Client) AddAppLoginMethodWithOptions(tmpReq *AddAppLoginMethodRequest, runtime *dara.RuntimeOptions) (_result *AddAppLoginMethodResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &AddAppLoginMethodShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Config) {
+		request.ConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Config, dara.String("Config"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ConfigShrink) {
+		query["Config"] = request.ConfigShrink
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddAppLoginMethod"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddAppLoginMethodResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+//
+// Description:
+//
+// Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+//
+// @param request - AddAppLoginMethodRequest
+//
+// @return AddAppLoginMethodResponse
+func (client *Client) AddAppLoginMethod(request *AddAppLoginMethodRequest) (_result *AddAppLoginMethodResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &AddAppLoginMethodResponse{}
+	_body, _err := client.AddAppLoginMethodWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs resource allocation of a Supabase instance.
 //
 // Description:
@@ -942,7 +1030,7 @@ func (client *Client) CopyAppPluginConfig(request *CopyAppPluginConfigRequest) (
 //
 // Description:
 //
-// Initiates a Wanxiaozhi 2.0 AI conversation.
+// The Wanxiaozhi 2.0 AI conversation.
 //
 // @param request - CreateAIStaffChatRequest
 //
@@ -963,6 +1051,10 @@ func (client *Client) CreateAIStaffChatWithOptions(request *CreateAIStaffChatReq
 
 	if !dara.IsNil(request.ChatId) {
 		body["ChatId"] = request.ChatId
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		body["ClientToken"] = request.ClientToken
 	}
 
 	if !dara.IsNil(request.ConversationId) {
@@ -1009,7 +1101,7 @@ func (client *Client) CreateAIStaffChatWithOptions(request *CreateAIStaffChatReq
 //
 // Description:
 //
-// Initiates a Wanxiaozhi 2.0 AI conversation.
+// The Wanxiaozhi 2.0 AI conversation.
 //
 // @param request - CreateAIStaffChatRequest
 //
@@ -3832,6 +3924,84 @@ func (client *Client) GetAIStaffPreviewUrl(request *GetAIStaffPreviewUrlRequest)
 
 // Summary:
 //
+// Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.
+//
+// Description:
+//
+// Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+//
+// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.
+//
+// @param request - GetAklessTmpIdentityForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAklessTmpIdentityForPartnerResponse
+func (client *Client) GetAklessTmpIdentityForPartnerWithOptions(request *GetAklessTmpIdentityForPartnerRequest, runtime *dara.RuntimeOptions) (_result *GetAklessTmpIdentityForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppCode) {
+		query["AppCode"] = request.AppCode
+	}
+
+	if !dara.IsNil(request.RoleCode) {
+		query["RoleCode"] = request.RoleCode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAklessTmpIdentityForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAklessTmpIdentityForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.
+//
+// Description:
+//
+// Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
+//
+// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.
+//
+// @param request - GetAklessTmpIdentityForPartnerRequest
+//
+// @return GetAklessTmpIdentityForPartnerResponse
+func (client *Client) GetAklessTmpIdentityForPartner(request *GetAklessTmpIdentityForPartnerRequest) (_result *GetAklessTmpIdentityForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetAklessTmpIdentityForPartnerResponse{}
+	_body, _err := client.GetAklessTmpIdentityForPartnerWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details of a code workspace.
 //
 // Description:
@@ -4217,6 +4387,10 @@ func (client *Client) GetAppInstanceWithOptions(request *GetAppInstanceRequest, 
 		query["BizId"] = request.BizId
 	}
 
+	if !dara.IsNil(request.IncludeInstanceLoginUrl) {
+		query["IncludeInstanceLoginUrl"] = request.IncludeInstanceLoginUrl
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -4412,7 +4586,7 @@ func (client *Client) GetAppInstanceForAdmin(request *GetAppInstanceForAdminRequ
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - GetAppInstanceForPartnerRequest
 //
@@ -4460,7 +4634,7 @@ func (client *Client) GetAppInstanceForPartnerWithOptions(request *GetAppInstanc
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - GetAppInstanceForPartnerRequest
 //
@@ -4618,11 +4792,11 @@ func (client *Client) GetAppPlugin(request *GetAppPluginRequest) (_result *GetAp
 
 // Summary:
 //
-// Retrieves the plugin configuration information.
+// Retrieves the plug-in configuration information.
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - GetAppPluginConfigRequest
 //
@@ -4670,11 +4844,11 @@ func (client *Client) GetAppPluginConfigWithOptions(request *GetAppPluginConfigR
 
 // Summary:
 //
-// Retrieves the plugin configuration information.
+// Retrieves the plug-in configuration information.
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - GetAppPluginConfigRequest
 //
@@ -4794,11 +4968,11 @@ func (client *Client) GetAppPluginConfigForAdmin(request *GetAppPluginConfigForA
 
 // Summary:
 //
-// Queries the publish status.
+// Queries the publishing status.
 //
 // Description:
 //
-// Retrieves the configuration information for the code generation plugin.
+// Retrieves the configuration information of the code generation plugin.
 //
 // @param request - GetAppPublishStatusRequest
 //
@@ -4854,11 +5028,11 @@ func (client *Client) GetAppPublishStatusWithOptions(request *GetAppPublishStatu
 
 // Summary:
 //
-// Queries the publish status.
+// Queries the publishing status.
 //
 // Description:
 //
-// Retrieves the configuration information for the code generation plugin.
+// Retrieves the configuration information of the code generation plugin.
 //
 // @param request - GetAppPublishStatusRequest
 //
@@ -6101,7 +6275,7 @@ func (client *Client) GetMiniAppAuthUrl(request *GetMiniAppAuthUrlRequest) (_res
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param tmpReq - GetMiniAppBindingRequest
 //
@@ -6163,7 +6337,7 @@ func (client *Client) GetMiniAppBindingWithOptions(tmpReq *GetMiniAppBindingRequ
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - GetMiniAppBindingRequest
 //
@@ -7720,6 +7894,84 @@ func (client *Client) ListAppInstances(request *ListAppInstancesRequest) (_resul
 
 // Summary:
 //
+// Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+//
+// Description:
+//
+// Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+//
+// @param request - ListAppLoginMethodsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAppLoginMethodsResponse
+func (client *Client) ListAppLoginMethodsWithOptions(request *ListAppLoginMethodsRequest, runtime *dara.RuntimeOptions) (_result *ListAppLoginMethodsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAppLoginMethods"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAppLoginMethodsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+//
+// Description:
+//
+// Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+//
+// @param request - ListAppLoginMethodsRequest
+//
+// @return ListAppLoginMethodsResponse
+func (client *Client) ListAppLoginMethods(request *ListAppLoginMethodsRequest) (_result *ListAppLoginMethodsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListAppLoginMethodsResponse{}
+	_body, _err := client.ListAppLoginMethodsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the list of code generation plug-in configurations.
 //
 // Description:
@@ -8036,11 +8288,11 @@ func (client *Client) ListAppPlugins(request *ListAppPluginsRequest) (_result *L
 
 // Summary:
 //
-// Queries the release history.
+// Queries the publish history.
 //
 // Description:
 //
-// Queries the information about application instances.
+// Queries the application instance information.
 //
 // @param request - ListAppPublishHistoryRequest
 //
@@ -8128,11 +8380,11 @@ func (client *Client) ListAppPublishHistoryWithOptions(request *ListAppPublishHi
 
 // Summary:
 //
-// Queries the release history.
+// Queries the publish history.
 //
 // Description:
 //
-// Queries the information about application instances.
+// Queries the application instance information.
 //
 // @param request - ListAppPublishHistoryRequest
 //
@@ -10228,7 +10480,7 @@ func (client *Client) OperateSupabaseForAdmin(request *OperateSupabaseForAdminRe
 //
 // Description:
 //
-// Queries the application instance information.
+// Queries application instance information.
 //
 // @param request - PublishAppInstanceRequest
 //
@@ -10336,7 +10588,7 @@ func (client *Client) PublishAppInstanceWithOptions(request *PublishAppInstanceR
 //
 // Description:
 //
-// Queries the application instance information.
+// Queries application instance information.
 //
 // @param request - PublishAppInstanceRequest
 //
@@ -12090,6 +12342,84 @@ func (client *Client) RefundAppInstanceForPartner(request *RefundAppInstanceForP
 
 // Summary:
 //
+// Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+//
+// Description:
+//
+// Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+//
+// @param request - RemoveAppLoginMethodRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveAppLoginMethodResponse
+func (client *Client) RemoveAppLoginMethodWithOptions(request *RemoveAppLoginMethodRequest, runtime *dara.RuntimeOptions) (_result *RemoveAppLoginMethodResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.LoginMethodId) {
+		query["LoginMethodId"] = request.LoginMethodId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveAppLoginMethod"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveAppLoginMethodResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+//
+// Description:
+//
+// Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+//
+// @param request - RemoveAppLoginMethodRequest
+//
+// @return RemoveAppLoginMethodResponse
+func (client *Client) RemoveAppLoginMethod(request *RemoveAppLoginMethodRequest) (_result *RemoveAppLoginMethodResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &RemoveAppLoginMethodResponse{}
+	_body, _err := client.RemoveAppLoginMethodWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Removes the RBAC role hierarchy.
 //
 // Description:
@@ -12401,6 +12731,92 @@ func (client *Client) ReportChannelPublishResult(request *ReportChannelPublishRe
 	runtime := &dara.RuntimeOptions{}
 	_result = &ReportChannelPublishResultResponse{}
 	_body, _err := client.ReportChannelPublishResultWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+//
+// Description:
+//
+// Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+//
+// @param request - ReportGenerationTargetRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ReportGenerationTargetResponse
+func (client *Client) ReportGenerationTargetWithOptions(request *ReportGenerationTargetRequest, runtime *dara.RuntimeOptions) (_result *ReportGenerationTargetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.EventId) {
+		query["EventId"] = request.EventId
+	}
+
+	if !dara.IsNil(request.GenerationTarget) {
+		query["GenerationTarget"] = request.GenerationTarget
+	}
+
+	if !dara.IsNil(request.ProviderAppId) {
+		query["ProviderAppId"] = request.ProviderAppId
+	}
+
+	if !dara.IsNil(request.ProviderTaskId) {
+		query["ProviderTaskId"] = request.ProviderTaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ReportGenerationTarget"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ReportGenerationTargetResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+//
+// Description:
+//
+// Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+//
+// @param request - ReportGenerationTargetRequest
+//
+// @return ReportGenerationTargetResponse
+func (client *Client) ReportGenerationTarget(request *ReportGenerationTargetRequest) (_result *ReportGenerationTargetResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ReportGenerationTargetResponse{}
+	_body, _err := client.ReportGenerationTargetWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13388,6 +13804,110 @@ func (client *Client) SetRbacRoleHierarchy(request *SetRbacRoleHierarchyRequest)
 
 // Summary:
 //
+// Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+//
+// Description:
+//
+// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+//
+// @param tmpReq - StartAppInstanceLoginForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return StartAppInstanceLoginForPartnerResponse
+func (client *Client) StartAppInstanceLoginForPartnerWithOptions(tmpReq *StartAppInstanceLoginForPartnerRequest, runtime *dara.RuntimeOptions) (_result *StartAppInstanceLoginForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &StartAppInstanceLoginForPartnerShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Identifier) {
+		request.IdentifierShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Identifier, dara.String("Identifier"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.BrowserBinding) {
+		query["BrowserBinding"] = request.BrowserBinding
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ContractVersion) {
+		query["ContractVersion"] = request.ContractVersion
+	}
+
+	if !dara.IsNil(request.IdentifierShrink) {
+		query["Identifier"] = request.IdentifierShrink
+	}
+
+	if !dara.IsNil(request.LoginAttemptId) {
+		query["LoginAttemptId"] = request.LoginAttemptId
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("StartAppInstanceLoginForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &StartAppInstanceLoginForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+//
+// Description:
+//
+// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+//
+// @param request - StartAppInstanceLoginForPartnerRequest
+//
+// @return StartAppInstanceLoginForPartnerResponse
+func (client *Client) StartAppInstanceLoginForPartner(request *StartAppInstanceLoginForPartnerRequest) (_result *StartAppInstanceLoginForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &StartAppInstanceLoginForPartnerResponse{}
+	_body, _err := client.StartAppInstanceLoginForPartnerWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Submits an SEO index.
 //
 // Description:
@@ -14154,7 +14674,7 @@ func (client *Client) UpdateAppFile(request *UpdateAppFileRequest) (_result *Upd
 //
 // Description:
 //
-// Queries the information of an application instance.
+// Queries the application instance information.
 //
 // @param tmpReq - UpdateAppInstanceRequest
 //
@@ -14258,7 +14778,7 @@ func (client *Client) UpdateAppInstanceWithOptions(tmpReq *UpdateAppInstanceRequ
 //
 // Description:
 //
-// Queries the information of an application instance.
+// Queries the application instance information.
 //
 // @param request - UpdateAppInstanceRequest
 //
@@ -14636,7 +15156,7 @@ func (client *Client) UpdateAppSupabaseSecret(request *UpdateAppSupabaseSecretRe
 
 // Summary:
 //
-// Updates the binding information for a mini program.
+// Updates the binding information of a mini program.
 //
 // @param request - UpdateMiniAppBindingRequest
 //
@@ -14692,7 +15212,7 @@ func (client *Client) UpdateMiniAppBindingWithOptions(request *UpdateMiniAppBind
 
 // Summary:
 //
-// Updates the binding information for a mini program.
+// Updates the binding information of a mini program.
 //
 // @param request - UpdateMiniAppBindingRequest
 //
@@ -15209,6 +15729,138 @@ func (client *Client) UploadMaterialFileForAdmin(request *UploadMaterialFileForA
 	runtime := &dara.RuntimeOptions{}
 	_result = &UploadMaterialFileForAdminResponse{}
 	_body, _err := client.UploadMaterialFileForAdminWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+//
+// Description:
+//
+// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+//
+// @param tmpReq - VerifyAppInstanceLoginForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return VerifyAppInstanceLoginForPartnerResponse
+func (client *Client) VerifyAppInstanceLoginForPartnerWithOptions(tmpReq *VerifyAppInstanceLoginForPartnerRequest, runtime *dara.RuntimeOptions) (_result *VerifyAppInstanceLoginForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &VerifyAppInstanceLoginForPartnerShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Input) {
+		request.InputShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Input, dara.String("Input"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Proof) {
+		request.ProofShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Proof, dara.String("Proof"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.BrowserBinding) {
+		query["BrowserBinding"] = request.BrowserBinding
+	}
+
+	if !dara.IsNil(request.ChallengeId) {
+		query["ChallengeId"] = request.ChallengeId
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ContractVersion) {
+		query["ContractVersion"] = request.ContractVersion
+	}
+
+	if !dara.IsNil(request.ExpectedGeneration) {
+		query["ExpectedGeneration"] = request.ExpectedGeneration
+	}
+
+	if !dara.IsNil(request.FlowId) {
+		query["FlowId"] = request.FlowId
+	}
+
+	if !dara.IsNil(request.InputShrink) {
+		query["Input"] = request.InputShrink
+	}
+
+	if !dara.IsNil(request.LoginAttemptId) {
+		query["LoginAttemptId"] = request.LoginAttemptId
+	}
+
+	if !dara.IsNil(request.Method) {
+		query["Method"] = request.Method
+	}
+
+	if !dara.IsNil(request.ProofShrink) {
+		query["Proof"] = request.ProofShrink
+	}
+
+	if !dara.IsNil(request.Remember) {
+		query["Remember"] = request.Remember
+	}
+
+	if !dara.IsNil(request.Step) {
+		query["Step"] = request.Step
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("VerifyAppInstanceLoginForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &VerifyAppInstanceLoginForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+//
+// Description:
+//
+// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+//
+// @param request - VerifyAppInstanceLoginForPartnerRequest
+//
+// @return VerifyAppInstanceLoginForPartnerResponse
+func (client *Client) VerifyAppInstanceLoginForPartner(request *VerifyAppInstanceLoginForPartnerRequest) (_result *VerifyAppInstanceLoginForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &VerifyAppInstanceLoginForPartnerResponse{}
+	_body, _err := client.VerifyAppInstanceLoginForPartnerWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

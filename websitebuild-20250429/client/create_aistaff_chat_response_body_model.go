@@ -34,19 +34,19 @@ type iCreateAIStaffChatResponseBody interface {
 }
 
 type CreateAIStaffChatResponseBody struct {
-	// The details of the access denial.
+	// The detailed cause of the access denied error.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Indicates whether a retry is allowed.
+	// Indicates whether retries are allowed.
 	//
 	// example:
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The application name.
+	// The app name.
 	//
 	// example:
 	//

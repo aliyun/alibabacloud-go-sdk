@@ -34,13 +34,13 @@ type iRefreshAppInstanceTicketResponseBody interface {
 }
 
 type RefreshAppInstanceTicketResponseBody struct {
-	// The details about the access denial.
+	// The detailed cause of the access denial.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Specifies whether retries are allowed.
+	// Indicates whether retries are allowed.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type RefreshAppInstanceTicketResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage*	- response parameter.
+	// The dynamic error message, which is used to replace the `%s` placeholder in the error message of the **ErrMessage*	- response parameter.
 	//
 	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
 	//
@@ -225,7 +225,7 @@ type RefreshAppInstanceTicketResponseBodyModule struct {
 	//
 	// 2025-12-18T22:30:00+08:00
 	AccessTokenIssuedAt *string `json:"AccessTokenIssuedAt,omitempty" xml:"AccessTokenIssuedAt,omitempty"`
-	// The value of the access token.
+	// The access token value.
 	//
 	// example:
 	//
@@ -273,13 +273,13 @@ type RefreshAppInstanceTicketResponseBodyModule struct {
 	//
 	// 2025-12-18T22:30:00+08:00
 	RefreshTokenIssuedAt *string `json:"RefreshTokenIssuedAt,omitempty" xml:"RefreshTokenIssuedAt,omitempty"`
-	// The value of the refresh token.
+	// The refresh token value.
 	//
 	// example:
 	//
 	// 2108341e17661121129745384e79f9
 	RefreshTokenValue *string `json:"RefreshTokenValue,omitempty" xml:"RefreshTokenValue,omitempty"`
-	// The externally unique identifier.
+	// The external unique ID.
 	//
 	// example:
 	//

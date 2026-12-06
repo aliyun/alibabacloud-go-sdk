@@ -44,13 +44,7 @@ type iListAppInstancesShrinkRequest interface {
 }
 
 type ListAppInstancesShrinkRequest struct {
-	// The application type. Valid values:
-	//
-	// - PC_WebSite: web application.
-	//
-	// - Mini_Program: mini program.
-	//
-	// If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
+	// The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
 	//
 	// example:
 	//
@@ -62,9 +56,9 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// WS20250731233102000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The list of business IDs for the application instances.
+	// The list of business IDs for application instances.
 	BizIdsShrink *string `json:"BizIds,omitempty" xml:"BizIds,omitempty"`
-	// Used only in the CONTENT_CREATION pattern: exact match for the fully attached domain name, mutually exclusive with Query. It does not include the protocol, port, or path.
+	// Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.
 	//
 	// example:
 	//
@@ -96,7 +90,7 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. It is empty when there is no next query.
+	// The token for the next query. This parameter is empty if no next query exists.
 	//
 	// example:
 	//
@@ -108,7 +102,7 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// gmtCreated
 	OrderColumn *string `json:"OrderColumn,omitempty" xml:"OrderColumn,omitempty"`
-	// The sort order. Valid values: ASC and DESC.
+	// The sort order. Valid values: ASC, DESC.
 	//
 	// example:
 	//
@@ -132,7 +126,7 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// {\"RequestId\":\"\"}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
-	// The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregate information such as Profile, services, or AI Staff.
+	// The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
 	//
 	// example:
 	//

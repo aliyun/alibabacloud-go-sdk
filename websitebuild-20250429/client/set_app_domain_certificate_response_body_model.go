@@ -34,7 +34,7 @@ type iSetAppDomainCertificateResponseBody interface {
 }
 
 type SetAppDomainCertificateResponseBody struct {
-	// The access denial details.
+	// The details of the access denied error.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type SetAppDomainCertificateResponseBody struct {
 	//
 	// https://check-result-file-sh.oss-cn-shanghai.aliyuncs.com/uoa11auyf2565k6/uoa11auyf2565k6.sql.zip?Expires=1730520371&OSSAccessKeyId=LTAI5tKUEr****M4ev9SELNb&Signature=WIutxAQYbbwxX****mdObduLnDg%3D
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The error parameters.
+	// The returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
 	// The response data.
 	Module *SetAppDomainCertificateResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// Id of the request
+	// The unique identifier of the request.
 	//
 	// example:
 	//

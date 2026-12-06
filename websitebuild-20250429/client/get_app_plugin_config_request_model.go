@@ -24,7 +24,7 @@ type GetAppPluginConfigRequest struct {
 	//
 	// WS20250801154628000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The gateway plugin ID.
+	// The gateway plug-in ID.
 	//
 	// This parameter is required.
 	//

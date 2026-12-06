@@ -240,10 +240,6 @@ type ListAppAssistantAgentsResponseBodyModule struct {
 	// The embedding configuration.
 	EmbedConfig *ListAppAssistantAgentsResponseBodyModuleEmbedConfig `json:"EmbedConfig,omitempty" xml:"EmbedConfig,omitempty" type:"Struct"`
 	// The extra parameters.
-	//
-	// example:
-	//
-	// {}
 	ExtraParams map[string]*string `json:"ExtraParams,omitempty" xml:"ExtraParams,omitempty"`
 	// The creation time.
 	//
@@ -427,10 +423,6 @@ type ListAppAssistantAgentsResponseBodyModuleCredential struct {
 	// sk-xxxxxx
 	ApiSecret *string `json:"ApiSecret,omitempty" xml:"ApiSecret,omitempty"`
 	// The extension fields.
-	//
-	// example:
-	//
-	// {}
 	Extra map[string]*string `json:"Extra,omitempty" xml:"Extra,omitempty"`
 	// The password.
 	//
@@ -505,10 +497,6 @@ func (s *ListAppAssistantAgentsResponseBodyModuleCredential) Validate() error {
 
 type ListAppAssistantAgentsResponseBodyModuleEmbedConfig struct {
 	// The extension fields.
-	//
-	// example:
-	//
-	// {}
 	Extra map[string]*string `json:"Extra,omitempty" xml:"Extra,omitempty"`
 	// The raw embedding script.
 	RawScript *string `json:"RawScript,omitempty" xml:"RawScript,omitempty"`

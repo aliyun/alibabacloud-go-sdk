@@ -54,13 +54,13 @@ type ListAppPublishHistoryRequest struct {
 	//
 	// 1_Operations Support Department_Sales Operations
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.
+	// The number of results to return per query. Valid values: 10 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to start the next query. If no next query exists, this parameter is empty.
+	// The token used to start the next query. This parameter is empty if no more results are available.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListAppPublishHistoryRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The release environment.
+	// The publish environment.
 	//
 	// example:
 	//
@@ -90,13 +90,13 @@ type ListAppPublishHistoryRequest struct {
 	//
 	// EndTime
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
-	// The release status.
+	// The publish status.
 	//
 	// example:
 	//
 	// NORMAL
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The release sub-channel.
+	// The publish subchannel.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type iPublishAppInstanceResponseBody interface {
 }
 
 type PublishAppInstanceResponseBody struct {
-	// The access denial information.
+	// The access denied details.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type PublishAppInstanceResponseBody struct {
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The app name.
+	// The application name.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type PublishAppInstanceResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic message. This parameter is currently unused and can be ignored.
+	// The dynamic message. This parameter is not used and can be ignored.
 	//
 	// example:
 	//
@@ -211,28 +211,108 @@ func (s *PublishAppInstanceResponseBody) Validate() error {
 }
 
 type PublishAppInstanceResponseBodyModule struct {
-	ArtifactDigest        *string `json:"ArtifactDigest,omitempty" xml:"ArtifactDigest,omitempty"`
-	AuditId               *string `json:"AuditId,omitempty" xml:"AuditId,omitempty"`
-	CandidateId           *string `json:"CandidateId,omitempty" xml:"CandidateId,omitempty"`
-	CandidateStatus       *string `json:"CandidateStatus,omitempty" xml:"CandidateStatus,omitempty"`
-	CommitHash            *string `json:"CommitHash,omitempty" xml:"CommitHash,omitempty"`
-	PlatformAppid         *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	// The SHA-256 digest of the build artifact for this release. The value starts with sha256:.
+	//
+	// example:
+	//
+	// sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+	ArtifactDigest *string `json:"ArtifactDigest,omitempty" xml:"ArtifactDigest,omitempty"`
+	// The audit order ID returned after WeChat accepts the submission for this candidate. This field is returned as a string.
+	//
+	// example:
+	//
+	// 123456789
+	AuditId *string `json:"AuditId,omitempty" xml:"AuditId,omitempty"`
+	// The ID of the WeChat mini program candidate version bound to the publish order.
+	//
+	// example:
+	//
+	// cand-123e4567-e89b-42d3-a456-426614174000
+	CandidateId *string `json:"CandidateId,omitempty" xml:"CandidateId,omitempty"`
+	// The current status of the candidate version. PENDING_CONFIRMATION indicates that the version is prepared and pending user confirmation.
+	//
+	// example:
+	//
+	// PENDING_CONFIRMATION
+	CandidateStatus *string `json:"CandidateStatus,omitempty" xml:"CandidateStatus,omitempty"`
+	// The Git commit hash used for this build.
+	//
+	// example:
+	//
+	// 0123456789abcdef0123456789abcdef01234567
+	CommitHash *string `json:"CommitHash,omitempty" xml:"CommitHash,omitempty"`
+	// The WeChat mini program AppID bound to this release.
+	//
+	// example:
+	//
+	// wx0000000000000000
+	PlatformAppid *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	// The plugin declaration fingerprint of this candidate, used to verify whether the declarations remain consistent upon confirmation.
+	//
+	// example:
+	//
+	// sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 	PluginDeclarationHash *string `json:"PluginDeclarationHash,omitempty" xml:"PluginDeclarationHash,omitempty"`
-	PluginState           *string `json:"PluginState,omitempty" xml:"PluginState,omitempty"`
-	PrivacyDraftId        *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
-	PrivacyRevision       *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
-	PublishEnv            *string `json:"PublishEnv,omitempty" xml:"PublishEnv,omitempty"`
-	PublishNumber         *string `json:"PublishNumber,omitempty" xml:"PublishNumber,omitempty"`
+	// The plugin declaration detection status of this artifact. NO_PLUGINS_CONFIRMED indicates that the detection is complete and no plugin declarations are found.
+	//
+	// example:
+	//
+	// NO_PLUGINS_CONFIRMED
+	PluginState *string `json:"PluginState,omitempty" xml:"PluginState,omitempty"`
+	// The ID of the privacy statement draft associated with the current candidate.
+	//
+	// example:
+	//
+	// draft-123e4567-e89b-42d3-a456-426614174000
+	PrivacyDraftId *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
+	// The version check value of the current privacy statement, used to verify whether the corresponding privacy statement has changed upon confirmation.
+	//
+	// example:
+	//
+	// sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+	PrivacyRevision *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
+	// The publish environment. PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
+	//
+	// example:
+	//
+	// PROD
+	PublishEnv *string `json:"PublishEnv,omitempty" xml:"PublishEnv,omitempty"`
+	// The version number used for this publish task.
+	//
+	// example:
+	//
+	// v1.0.0
+	PublishNumber *string `json:"PublishNumber,omitempty" xml:"PublishNumber,omitempty"`
 	// The publish order ID.
 	//
 	// example:
 	//
 	// 231
-	PublishOrderId     *int64  `json:"PublishOrderId,omitempty" xml:"PublishOrderId,omitempty"`
-	ReadbackStatus     *string `json:"ReadbackStatus,omitempty" xml:"ReadbackStatus,omitempty"`
+	PublishOrderId *int64 `json:"PublishOrderId,omitempty" xml:"PublishOrderId,omitempty"`
+	// The readback status of the WeChat privacy statement. READY indicates that the readback is ready.
+	//
+	// example:
+	//
+	// READY
+	ReadbackStatus *string `json:"ReadbackStatus,omitempty" xml:"ReadbackStatus,omitempty"`
+	// The processing status of the submission intent. SUBMITTED indicates that WeChat has accepted the submission for review.
+	//
+	// example:
+	//
+	// SUBMITTED
 	SubmitIntentStatus *string `json:"SubmitIntentStatus,omitempty" xml:"SubmitIntentStatus,omitempty"`
-	UpdatedAt          *int64  `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
-	UploadSequence     *int64  `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
+	// The last update time of the publish status, in UNIX timestamp format and measured in milliseconds.
+	//
+	// example:
+	//
+	// 1795363200000
+	UpdatedAt *int64 `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
+	// The sequence number of uploads for the same WeChat mini program, used to verify the upload corresponding to this candidate.
+	//
+	// example:
+	//
+	// 1
+	UploadSequence *int64 `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
 }
 
 func (s PublishAppInstanceResponseBodyModule) String() string {

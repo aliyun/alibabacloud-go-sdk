@@ -34,7 +34,7 @@ type iTreeNode interface {
 type TreeNode struct {
 	// The list of child nodes.
 	Children []*TreeNode `json:"Children,omitempty" xml:"Children,omitempty" type:"Repeated"`
-	// The final step number.
+	// The final step ordinal number.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type TreeNode struct {
 	//
 	// dpYLaezmVNRMGX56Cg4gLjrrVrMqPxX6
 	ParentNodeId *string `json:"ParentNodeId,omitempty" xml:"ParentNodeId,omitempty"`
-	// The step number.
+	// The step ordinal number.
 	//
 	// example:
 	//

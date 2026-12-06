@@ -13,6 +13,8 @@ type iCreateAIStaffChatRequest interface {
 	GetBizId() *string
 	SetChatId(v string) *CreateAIStaffChatRequest
 	GetChatId() *string
+	SetClientToken(v string) *CreateAIStaffChatRequest
+	GetClientToken() *string
 	SetConversationId(v string) *CreateAIStaffChatRequest
 	GetConversationId() *string
 	SetMessages(v []*CreateAIStaffChatRequestMessages) *CreateAIStaffChatRequest
@@ -34,6 +36,12 @@ type CreateAIStaffChatRequest struct {
 	//
 	// 3b465fe1-6f06-4899-af9f-d43d9338df25
 	ChatId *string `json:"ChatId,omitempty" xml:"ChatId,omitempty"`
+	// The optional business idempotency token. The same token under the same primary account must correspond to the same input.
+	//
+	// example:
+	//
+	// 27d4520e-90ab-49a2-a164-7d48e8a82115
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The conversation ID.
 	//
 	// example:
@@ -66,6 +74,10 @@ func (s *CreateAIStaffChatRequest) GetChatId() *string {
 	return s.ChatId
 }
 
+func (s *CreateAIStaffChatRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *CreateAIStaffChatRequest) GetConversationId() *string {
 	return s.ConversationId
 }
@@ -85,6 +97,11 @@ func (s *CreateAIStaffChatRequest) SetBizId(v string) *CreateAIStaffChatRequest 
 
 func (s *CreateAIStaffChatRequest) SetChatId(v string) *CreateAIStaffChatRequest {
 	s.ChatId = &v
+	return s
+}
+
+func (s *CreateAIStaffChatRequest) SetClientToken(v string) *CreateAIStaffChatRequest {
+	s.ClientToken = &v
 	return s
 }
 
@@ -129,7 +146,7 @@ type CreateAIStaffChatRequestMessages struct {
 	//
 	// application/octet-stream
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The business extension metadata in map format. The value must be a JSON string.
+	// The business extension metadata in map format. Must be a JSON string.
 	//
 	// example:
 	//

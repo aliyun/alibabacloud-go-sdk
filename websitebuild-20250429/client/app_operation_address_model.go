@@ -32,7 +32,7 @@ type iAppOperationAddress interface {
 }
 
 type AppOperationAddress struct {
-	// The action button list.
+	// The list of action buttons.
 	Actions []*AppOperateAction `json:"Actions,omitempty" xml:"Actions,omitempty" type:"Repeated"`
 	// The customer service design URL.
 	//
@@ -52,7 +52,7 @@ type AppOperationAddress struct {
 	//
 	// https://abcd.scd.wanwang.xin
 	AppPublishUrl *string `json:"AppPublishUrl,omitempty" xml:"AppPublishUrl,omitempty"`
-	// The overview page action button list.
+	// The list of action buttons on the overview page.
 	DashboardActions []*AppOperateAction `json:"DashboardActions,omitempty" xml:"DashboardActions,omitempty" type:"Repeated"`
 	// The professional design URL.
 	//

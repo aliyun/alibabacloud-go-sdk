@@ -86,7 +86,7 @@ type GetAppInstanceEntitlementResponseBody struct {
 	//
 	// example:
 	//
-	// 系统异常
+	// System exception
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
 	// The reserved parameter.
 	//
@@ -269,7 +269,7 @@ type GetAppInstanceEntitlementResponseBodyModuleItems struct {
 	//
 	// example:
 	//
-	// true
+	// on
 	Available *bool `json:"Available,omitempty" xml:"Available,omitempty"`
 	// The code of the entitlement item.
 	//
@@ -337,7 +337,7 @@ type GetAppInstanceEntitlementResponseBodyModuleItems struct {
 	//
 	// example:
 	//
-	// true
+	// 0
 	Running *bool `json:"Running,omitempty" xml:"Running,omitempty"`
 	// The entitlement type. Valid values: FEATURE, RESOURCE, and RUNTIME.
 	//

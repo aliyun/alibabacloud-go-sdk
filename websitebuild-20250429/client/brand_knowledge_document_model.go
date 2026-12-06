@@ -23,6 +23,8 @@ type iBrandKnowledgeDocument interface {
 	GetDocCategory() *string
 	SetDocumentId(v string) *BrandKnowledgeDocument
 	GetDocumentId() *string
+	SetEnabled(v bool) *BrandKnowledgeDocument
+	GetEnabled() *bool
 	SetErrorCode(v string) *BrandKnowledgeDocument
 	GetErrorCode() *string
 	SetErrorMessage(v string) *BrandKnowledgeDocument
@@ -31,6 +33,10 @@ type iBrandKnowledgeDocument interface {
 	GetFileSize() *int64
 	SetKeyTopics(v []*string) *BrandKnowledgeDocument
 	GetKeyTopics() []*string
+	SetKnowledgeBaseId(v string) *BrandKnowledgeDocument
+	GetKnowledgeBaseId() *string
+	SetMaterialId(v string) *BrandKnowledgeDocument
+	GetMaterialId() *string
 	SetOneLineSummary(v string) *BrandKnowledgeDocument
 	GetOneLineSummary() *string
 	SetOriginalName(v string) *BrandKnowledgeDocument
@@ -52,7 +58,7 @@ type iBrandKnowledgeDocument interface {
 }
 
 type BrandKnowledgeDocument struct {
-	// Specifies whether the content is sufficient to be considered for plan summary candidates.
+	// Specifies whether the content is sufficient to be included as a candidate for plan summaries.
 	ContentSufficient *bool `json:"ContentSufficient,omitempty" xml:"ContentSufficient,omitempty"`
 	// The MIME type of the file.
 	//
@@ -60,7 +66,7 @@ type BrandKnowledgeDocument struct {
 	//
 	// application/pdf
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The creation time in Unix milliseconds.
+	// The creation time in UNIX milliseconds.
 	//
 	// example:
 	//
@@ -72,7 +78,7 @@ type BrandKnowledgeDocument struct {
 	//
 	// example:
 	//
-	// Wanxiaozhi product introduction
+	// Wanxiaozhi Product Introduction
 	DisplayTitle *string `json:"DisplayTitle,omitempty" xml:"DisplayTitle,omitempty"`
 	// The document category.
 	//
@@ -80,12 +86,14 @@ type BrandKnowledgeDocument struct {
 	//
 	// PRODUCT
 	DocCategory *string `json:"DocCategory,omitempty" xml:"DocCategory,omitempty"`
-	// The ID of the brand knowledge document.
+	// The brand knowledge document ID.
 	//
 	// example:
 	//
 	// bkd_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e
 	DocumentId *string `json:"DocumentId,omitempty" xml:"DocumentId,omitempty"`
+	// Specifies whether the brand material corresponding to the document is enabled for retrieval.
+	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
 	// The stable error code for main processing failures.
 	//
 	// example:
@@ -106,25 +114,37 @@ type BrandKnowledgeDocument struct {
 	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
 	// The summary keywords.
 	KeyTopics []*string `json:"KeyTopics,omitempty" xml:"KeyTopics,omitempty" type:"Repeated"`
-	// The one-line summary, which is used only to construct search queries and cannot be used as factual evidence.
+	// The ID of the brand knowledge base to which the document belongs.
 	//
 	// example:
 	//
-	// Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform. It can be used as a reference for content topic selection
+	// bkb_example001
+	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
+	// The brand material ID.
+	//
+	// example:
+	//
+	// bkm_example001
+	MaterialId *string `json:"MaterialId,omitempty" xml:"MaterialId,omitempty"`
+	// The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.
+	//
+	// example:
+	//
+	// Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform, which can be used as a reference for content topic selection
 	OneLineSummary *string `json:"OneLineSummary,omitempty" xml:"OneLineSummary,omitempty"`
 	// The original file name.
 	//
 	// example:
 	//
-	// Wanxiaozhi product introduction.pdf
+	// Wanxiaozhi Product Introduction.pdf
 	OriginalName *string `json:"OriginalName,omitempty" xml:"OriginalName,omitempty"`
-	// The ID of the business workspace. For GEO business workspaces of the brand marketing type, this is the appWorkspaceId.
+	// The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.
 	//
 	// example:
 	//
 	// d4e5f60718293a4b5c6d7e8f90a1b2c3
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The time when the document is ready for reference, in Unix milliseconds.
+	// The time when the document is ready for citation, in UNIX milliseconds.
 	//
 	// example:
 	//
@@ -136,7 +156,7 @@ type BrandKnowledgeDocument struct {
 	//
 	// READY
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The message displayed on the status page.
+	// The text displayed on the status page.
 	//
 	// example:
 	//
@@ -154,7 +174,7 @@ type BrandKnowledgeDocument struct {
 	//
 	// SUCCEEDED
 	SummaryStatus *string `json:"SummaryStatus,omitempty" xml:"SummaryStatus,omitempty"`
-	// The last update time in Unix milliseconds.
+	// The last update time in UNIX milliseconds.
 	//
 	// example:
 	//
@@ -198,6 +218,10 @@ func (s *BrandKnowledgeDocument) GetDocumentId() *string {
 	return s.DocumentId
 }
 
+func (s *BrandKnowledgeDocument) GetEnabled() *bool {
+	return s.Enabled
+}
+
 func (s *BrandKnowledgeDocument) GetErrorCode() *string {
 	return s.ErrorCode
 }
@@ -212,6 +236,14 @@ func (s *BrandKnowledgeDocument) GetFileSize() *int64 {
 
 func (s *BrandKnowledgeDocument) GetKeyTopics() []*string {
 	return s.KeyTopics
+}
+
+func (s *BrandKnowledgeDocument) GetKnowledgeBaseId() *string {
+	return s.KnowledgeBaseId
+}
+
+func (s *BrandKnowledgeDocument) GetMaterialId() *string {
+	return s.MaterialId
 }
 
 func (s *BrandKnowledgeDocument) GetOneLineSummary() *string {
@@ -285,6 +317,11 @@ func (s *BrandKnowledgeDocument) SetDocumentId(v string) *BrandKnowledgeDocument
 	return s
 }
 
+func (s *BrandKnowledgeDocument) SetEnabled(v bool) *BrandKnowledgeDocument {
+	s.Enabled = &v
+	return s
+}
+
 func (s *BrandKnowledgeDocument) SetErrorCode(v string) *BrandKnowledgeDocument {
 	s.ErrorCode = &v
 	return s
@@ -302,6 +339,16 @@ func (s *BrandKnowledgeDocument) SetFileSize(v int64) *BrandKnowledgeDocument {
 
 func (s *BrandKnowledgeDocument) SetKeyTopics(v []*string) *BrandKnowledgeDocument {
 	s.KeyTopics = v
+	return s
+}
+
+func (s *BrandKnowledgeDocument) SetKnowledgeBaseId(v string) *BrandKnowledgeDocument {
+	s.KnowledgeBaseId = &v
+	return s
+}
+
+func (s *BrandKnowledgeDocument) SetMaterialId(v string) *BrandKnowledgeDocument {
+	s.MaterialId = &v
 	return s
 }
 

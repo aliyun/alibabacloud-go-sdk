@@ -38,13 +38,13 @@ type iListAppPublishHistoryResponseBody interface {
 }
 
 type ListAppPublishHistoryResponseBody struct {
-	// The details of the access denial.
+	// The detailed reason for the access denial.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Specifies whether retries are allowed.
+	// Indicates whether retries are allowed.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListAppPublishHistoryResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic message. This parameter is not used and can be ignored.
+	// The dynamic message. This parameter is currently unused and can be ignored.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type ListAppPublishHistoryResponseBody struct {
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
-	// The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.
+	// The number of results to return per query. Valid values: 10 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The data table module. Valid values:
+	// The data table module.
 	//
 	// - ABTest: experiment data table
 	//
@@ -84,13 +84,13 @@ type ListAppPublishHistoryResponseBody struct {
 	//
 	// - DataDiagnosis: data diagnostics
 	Module *ListAppPublishHistoryResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// The token that is used to start the next query. If no next query exists, this parameter is empty.
+	// The token used to start the next query. This parameter is empty if no more results are available.
 	//
 	// example:
 	//
 	// 0l45bkwM022Dt+rOvPi/oQ==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Id of the request
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -251,17 +251,17 @@ func (s *ListAppPublishHistoryResponseBody) Validate() error {
 }
 
 type ListAppPublishHistoryResponseBodyModule struct {
-	// The ID of the current release order.
+	// The ID of the current publish order.
 	//
 	// example:
 	//
 	// 123
 	CurrentPublishOrderId *int64 `json:"CurrentPublishOrderId,omitempty" xml:"CurrentPublishOrderId,omitempty"`
-	// Specifies whether to display the history of applying alert templates to application groups. Valid values:
+	// Indicates whether to display the history of applying alert templates to application groups. Valid values:
 	//
-	// - true: Displayed.
+	// - true: Display.
 	//
-	// - false: Not displayed. Default value: false.
+	// - false: Do not display. This is the default value.
 	History []*ListAppPublishHistoryResponseBodyModuleHistory `json:"History,omitempty" xml:"History,omitempty" type:"Repeated"`
 	// The page number. Default value: 1.
 	//
@@ -350,18 +350,43 @@ func (s *ListAppPublishHistoryResponseBodyModule) Validate() error {
 }
 
 type ListAppPublishHistoryResponseBodyModuleHistory struct {
+	// The SHA-256 digest of the build artifact, starting with sha256:.
+	//
+	// example:
+	//
+	// sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	ArtifactDigest *string `json:"ArtifactDigest,omitempty" xml:"ArtifactDigest,omitempty"`
-	AuditId        *string `json:"AuditId,omitempty" xml:"AuditId,omitempty"`
-	BindingId      *string `json:"BindingId,omitempty" xml:"BindingId,omitempty"`
-	// Specifies whether quick rollback is supported.
+	// The review order ID returned after WeChat accepts the review submission for the candidate. This field is returned as a string.
+	//
+	// example:
+	//
+	// 123456789
+	AuditId *string `json:"AuditId,omitempty" xml:"AuditId,omitempty"`
+	// The ID of the binding record generated after the server associates the upload ticket with the artifact.
+	//
+	// example:
+	//
+	// bind-123e4567-e89b-42d3-a456-426614174000
+	BindingId *string `json:"BindingId,omitempty" xml:"BindingId,omitempty"`
+	// Indicates whether quick rollback is supported.
 	//
 	// example:
 	//
 	// true
-	CanQuickRevert  *string `json:"CanQuickRevert,omitempty" xml:"CanQuickRevert,omitempty"`
-	CandidateId     *string `json:"CandidateId,omitempty" xml:"CandidateId,omitempty"`
+	CanQuickRevert *string `json:"CanQuickRevert,omitempty" xml:"CanQuickRevert,omitempty"`
+	// The ID of the WeChat mini program candidate version bound to the publish order.
+	//
+	// example:
+	//
+	// cand-123e4567-e89b-42d3-a456-426614174000
+	CandidateId *string `json:"CandidateId,omitempty" xml:"CandidateId,omitempty"`
+	// The current status of the candidate version. A value of PENDING_CONFIRMATION indicates that the version is prepared and pending user confirmation.
+	//
+	// example:
+	//
+	// PENDING_CONFIRMATION
 	CandidateStatus *string `json:"CandidateStatus,omitempty" xml:"CandidateStatus,omitempty"`
-	// The commit hash of the code.
+	// The hash value of the code commit.
 	//
 	// example:
 	//
@@ -373,7 +398,7 @@ type ListAppPublishHistoryResponseBodyModuleHistory struct {
 	//
 	// PRE_CHECK
 	CurrentStep *string `json:"CurrentStep,omitempty" xml:"CurrentStep,omitempty"`
-	// The code of the current release step.
+	// The code of the current publish step.
 	//
 	// example:
 	//
@@ -391,13 +416,13 @@ type ListAppPublishHistoryResponseBodyModuleHistory struct {
 	//
 	// PSKB
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The release process.
+	// The publish process.
 	//
 	// example:
 	//
 	// error
 	ErrorStep *string `json:"ErrorStep,omitempty" xml:"ErrorStep,omitempty"`
-	// The code of the release step where the error occurred.
+	// The code of the publish step where the error occurred.
 	//
 	// example:
 	//
@@ -421,13 +446,13 @@ type ListAppPublishHistoryResponseBodyModuleHistory struct {
 	//
 	// SUCCESS
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The sort order. Valid values: ASC and DESC.
+	// The sort type, such as ASC or DESC.
 	//
 	// example:
 	//
 	// DESC
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	// The code of the release order type.
+	// The code of the publish order type.
 	//
 	// example:
 	//
@@ -437,52 +462,122 @@ type ListAppPublishHistoryResponseBodyModuleHistory struct {
 	//
 	// example:
 	//
-	// true
-	Percent               *int32  `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	PlatformAppid         *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	// 20
+	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
+	// The AppID of the WeChat mini program bound to this release.
+	//
+	// example:
+	//
+	// wx0000000000000000
+	PlatformAppid *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	// The plugin declaration fingerprint of the candidate, used to verify whether the declaration remains consistent upon confirmation.
+	//
+	// example:
+	//
+	// sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 	PluginDeclarationHash *string `json:"PluginDeclarationHash,omitempty" xml:"PluginDeclarationHash,omitempty"`
-	PluginState           *string `json:"PluginState,omitempty" xml:"PluginState,omitempty"`
-	PrivacyDraftId        *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
-	PrivacyRevision       *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
-	PublishDiagnostics    *string `json:"PublishDiagnostics,omitempty" xml:"PublishDiagnostics,omitempty"`
-	PublishEnv            *string `json:"PublishEnv,omitempty" xml:"PublishEnv,omitempty"`
-	// The release number.
+	// The plugin declaration detection status of the artifact. A value of NO_PLUGINS_CONFIRMED indicates that the detection is completed and no plugin declarations are found.
+	//
+	// example:
+	//
+	// NO_PLUGINS_CONFIRMED
+	PluginState *string `json:"PluginState,omitempty" xml:"PluginState,omitempty"`
+	// The ID of the privacy statement draft associated with the current candidate.
+	//
+	// example:
+	//
+	// draft-123e4567-e89b-42d3-a456-426614174000
+	PrivacyDraftId *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
+	// The version check value of the current privacy statement, used to check whether the corresponding privacy statement has changed upon confirmation.
+	//
+	// example:
+	//
+	// sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+	PrivacyRevision *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
+	// The structured diagnostics of the publish process. This field is a JSON string and can be used to display categorized faults and corresponding actions.
+	//
+	// example:
+	//
+	// {"schema":"wxz.weapp-diagnostic/v1","stage":"WECHAT_UPLOAD","reason":"UPLOAD_UNKNOWN","action":"CHECK_STATUS","title":"Upload result pending verification","summary":"Query the status of the original publish order first."}
+	PublishDiagnostics *string `json:"PublishDiagnostics,omitempty" xml:"PublishDiagnostics,omitempty"`
+	// The publish purpose. A value of PREVIEW indicates the WeChat trial version, and PROD indicates the official release.
+	//
+	// example:
+	//
+	// PROD
+	PublishEnv *string `json:"PublishEnv,omitempty" xml:"PublishEnv,omitempty"`
+	// The publish number.
 	//
 	// example:
 	//
 	// 123
 	PublishNumber *string `json:"PublishNumber,omitempty" xml:"PublishNumber,omitempty"`
-	// The release order ID.
+	// The publish order ID.
 	//
 	// example:
 	//
 	// 123
 	PublishOrderId *int64 `json:"PublishOrderId,omitempty" xml:"PublishOrderId,omitempty"`
-	// The release time in the UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
+	// The publish time, in the UTC format yyyy-MM-dd\"T\"HH:mm:ss.SSS\"Z\".
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
 	//
 	// example:
 	//
 	// 2026
-	PublishTime    *string `json:"PublishTime,omitempty" xml:"PublishTime,omitempty"`
+	PublishTime *string `json:"PublishTime,omitempty" xml:"PublishTime,omitempty"`
+	// The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.
+	//
+	// example:
+	//
+	// READY
 	ReadbackStatus *string `json:"ReadbackStatus,omitempty" xml:"ReadbackStatus,omitempty"`
-	// The list of release step codes.
+	// The list of publish step codes.
 	StepCodes []*string `json:"StepCodes,omitempty" xml:"StepCodes,omitempty" type:"Repeated"`
 	// The specific configurations of the component.
 	Steps []*string `json:"Steps,omitempty" xml:"Steps,omitempty" type:"Repeated"`
-	// The release sub-channel.
+	// The publish subchannel.
 	//
 	// example:
 	//
 	// wx0123456789abcdef
-	Subchannel         *string `json:"Subchannel,omitempty" xml:"Subchannel,omitempty"`
+	Subchannel *string `json:"Subchannel,omitempty" xml:"Subchannel,omitempty"`
+	// The processing status of the review submission intent. A value of SUBMITTED indicates that WeChat has accepted the review submission.
+	//
+	// example:
+	//
+	// SUBMITTED
 	SubmitIntentStatus *string `json:"SubmitIntentStatus,omitempty" xml:"SubmitIntentStatus,omitempty"`
-	UpdatedAt          *int64  `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
-	UploadAttemptId    *string `json:"UploadAttemptId,omitempty" xml:"UploadAttemptId,omitempty"`
-	UploadLeaseState   *string `json:"UploadLeaseState,omitempty" xml:"UploadLeaseState,omitempty"`
-	UploadSequence     *int64  `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
-	UploadTicketState  *string `json:"UploadTicketState,omitempty" xml:"UploadTicketState,omitempty"`
+	// The latest update time of the publish status, in the Unix timestamp format in milliseconds.
+	//
+	// example:
+	//
+	// 1795363200000
+	UpdatedAt *int64 `json:"UpdatedAt,omitempty" xml:"UpdatedAt,omitempty"`
+	// The ID of the attempt record used to distinguish different upload executions under the same candidate.
+	//
+	// example:
+	//
+	// attempt-123e4567-e89b-42d3-a456-426614174000
+	UploadAttemptId *string `json:"UploadAttemptId,omitempty" xml:"UploadAttemptId,omitempty"`
+	// The upload lease state for this upload. A value of RELEASED indicates that the lease is released.
+	//
+	// example:
+	//
+	// RELEASED
+	UploadLeaseState *string `json:"UploadLeaseState,omitempty" xml:"UploadLeaseState,omitempty"`
+	// The sequence number of the upload for the same WeChat mini program, used to verify the upload corresponding to the candidate.
+	//
+	// example:
+	//
+	// 1
+	UploadSequence *int64 `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
+	// The processing status of the upload ticket for this upload. A value of UPLOADED indicates that the upload corresponding to the ticket is confirmed as completed.
+	//
+	// example:
+	//
+	// UPLOADED
+	UploadTicketState *string `json:"UploadTicketState,omitempty" xml:"UploadTicketState,omitempty"`
 }
 
 func (s ListAppPublishHistoryResponseBodyModuleHistory) String() string {

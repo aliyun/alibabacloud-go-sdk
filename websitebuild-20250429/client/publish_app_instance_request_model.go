@@ -44,13 +44,23 @@ type iPublishAppInstanceRequest interface {
 }
 
 type PublishAppInstanceRequest struct {
+	// The artifact digest confirmed by the customer.
+	//
+	// example:
+	//
+	// sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	ArtifactDigest *string `json:"ArtifactDigest,omitempty" xml:"ArtifactDigest,omitempty"`
 	// The business ID.
 	//
 	// example:
 	//
 	// WD20250821161210000001
-	BizId       *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
+	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
+	// The candidate ID confirmed by the customer.
+	//
+	// example:
+	//
+	// cand-123e4567-e89b-42d3-a456-426614174000
 	CandidateId *string `json:"CandidateId,omitempty" xml:"CandidateId,omitempty"`
 	// The deployment channel.
 	//
@@ -63,27 +73,67 @@ type PublishAppInstanceRequest struct {
 	// example:
 	//
 	// CREATE_BY_NLB.nlb-jcvs5sm9l8um84zbfa
-	Description    *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	Ext            *string `json:"Ext,omitempty" xml:"Ext,omitempty"`
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The extension parameters for audit material revision.
+	//
+	// example:
+	//
+	// {}
+	Ext *string `json:"Ext,omitempty" xml:"Ext,omitempty"`
+	// The idempotency key for confirmation.
+	//
+	// example:
+	//
+	// 123e4567-e89b-42d3-a456-426614174000
 	IdempotencyKey *string `json:"IdempotencyKey,omitempty" xml:"IdempotencyKey,omitempty"`
 	// The logical version number.
 	//
 	// example:
 	//
 	// 111
-	LogicalNumber         *int32  `json:"LogicalNumber,omitempty" xml:"LogicalNumber,omitempty"`
-	PlatformAppid         *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	LogicalNumber *int32 `json:"LogicalNumber,omitempty" xml:"LogicalNumber,omitempty"`
+	// The AppID of the target mini program.
+	//
+	// example:
+	//
+	// wx0000000000000000
+	PlatformAppid *string `json:"PlatformAppid,omitempty" xml:"PlatformAppid,omitempty"`
+	// The plugin declaration hash confirmed by the customer.
+	//
+	// example:
+	//
+	// sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
 	PluginDeclarationHash *string `json:"PluginDeclarationHash,omitempty" xml:"PluginDeclarationHash,omitempty"`
-	PrivacyDraftId        *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
-	PrivacyRevision       *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
+	// The privacy draft ID confirmed by the customer.
+	//
+	// example:
+	//
+	// draft-123e4567-e89b-42d3-a456-426614174000
+	PrivacyDraftId *string `json:"PrivacyDraftId,omitempty" xml:"PrivacyDraftId,omitempty"`
+	// The privacy statement revision confirmed by the customer.
+	//
+	// example:
+	//
+	// sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+	PrivacyRevision *string `json:"PrivacyRevision,omitempty" xml:"PrivacyRevision,omitempty"`
 	// The publish number.
 	//
 	// example:
 	//
 	// 123
-	PublishNumber  *string `json:"PublishNumber,omitempty" xml:"PublishNumber,omitempty"`
-	PublishOrderId *int64  `json:"PublishOrderId,omitempty" xml:"PublishOrderId,omitempty"`
-	UploadSequence *int64  `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
+	PublishNumber *string `json:"PublishNumber,omitempty" xml:"PublishNumber,omitempty"`
+	// The ID of the target publish order to confirm or cancel. It must be consistent when provided together with an action suffix.
+	//
+	// example:
+	//
+	// 10000001
+	PublishOrderId *int64 `json:"PublishOrderId,omitempty" xml:"PublishOrderId,omitempty"`
+	// The upload sequence confirmed by the customer.
+	//
+	// example:
+	//
+	// 1
+	UploadSequence *int64 `json:"UploadSequence,omitempty" xml:"UploadSequence,omitempty"`
 	// The action.
 	//
 	// example:

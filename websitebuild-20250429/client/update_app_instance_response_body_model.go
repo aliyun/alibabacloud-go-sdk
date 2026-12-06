@@ -34,7 +34,7 @@ type iUpdateAppInstanceResponseBody interface {
 }
 
 type UpdateAppInstanceResponseBody struct {
-	// The detailed reasons for access denial.
+	// The detailed reason for access denial.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type UpdateAppInstanceResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic message. This parameter is currently not in use and can be ignored.
+	// The dynamic message. This parameter is not used. Ignore it.
 	//
 	// example:
 	//

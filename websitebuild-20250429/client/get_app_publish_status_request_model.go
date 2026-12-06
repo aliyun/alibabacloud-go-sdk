@@ -31,7 +31,12 @@ type GetAppPublishStatusRequest struct {
 	// example:
 	//
 	// 4998717
-	DeployOrderId  *int64 `json:"DeployOrderId,omitempty" xml:"DeployOrderId,omitempty"`
+	DeployOrderId *int64 `json:"DeployOrderId,omitempty" xml:"DeployOrderId,omitempty"`
+	// The publishing order ID.
+	//
+	// example:
+	//
+	// 10000001
 	PublishOrderId *int64 `json:"PublishOrderId,omitempty" xml:"PublishOrderId,omitempty"`
 	// The website domain name.
 	//
