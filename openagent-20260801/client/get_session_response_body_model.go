@@ -91,27 +91,13 @@ type GetSessionResponseBodyData struct {
 	//
 	// run_example_001
 	LastRunId *string `json:"lastRunId,omitempty" xml:"lastRunId,omitempty"`
-	// The status of the most recent run. Valid values:
-	//
-	// - `PENDING`: Pending.
-	//
-	// - `RUNNING`: Running.
-	//
-	// - `WAITING_USER`: Waiting for interrupt handling.
-	//
-	// - `COMPLETED`: Completed.
-	//
-	// - `FAILED`: Failed.
-	//
-	// - `CANCELLED`: Cancelled.
-	//
-	// - `REJECTED`: Rejected.
+	// The status of the most recent run. Valid values: `PENDING` (Pending), `RUNNING` (Running), `WAITING_USER` (Waiting for interrupt handling), `COMPLETED` (Completed), `FAILED` (Failed), `CANCELLED` (Cancelled), and `REJECTED` (Rejected).
 	//
 	// example:
 	//
 	// COMPLETED
 	LastRunStatus *string `json:"lastRunStatus,omitempty" xml:"lastRunStatus,omitempty"`
-	// The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.
+	// The ID of the model most recently selected for the session. This parameter is not returned if no model is selected.
 	//
 	// if can be null:
 	// false
@@ -132,19 +118,7 @@ type GetSessionResponseBodyData struct {
 	//
 	// session_example_001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The session status. Valid values:
-	//
-	// - `IDLE`: Idle.
-	//
-	// - `ACTIVE`: Running.
-	//
-	// - `WAITING_USER_INPUT`: Waiting for user input.
-	//
-	// - `WAITING_APPROVAL`: Waiting for user confirmation.
-	//
-	// - `WAITING_OUT_OF_BAND_APPROVAL`: Waiting for out-of-band approval.
-	//
-	// - `CLOSED`: Closed.
+	// The session status. Valid values: `IDLE` (Idle), `ACTIVE` (Running), `WAITING_USER_INPUT` (Waiting for user input), `WAITING_APPROVAL` (Waiting for approval), `WAITING_OUT_OF_BAND_APPROVAL` (Waiting for out-of-band approval), and `CLOSED` (Closed).
 	//
 	// example:
 	//

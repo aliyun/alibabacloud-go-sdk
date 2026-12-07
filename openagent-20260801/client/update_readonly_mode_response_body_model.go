@@ -20,13 +20,13 @@ type iUpdateReadonlyModeResponseBody interface {
 type UpdateReadonlyModeResponseBody struct {
 	// The current effective configuration information.
 	Data *UpdateReadonlyModeResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request ID used to locate and troubleshoot issues.
+	// The request ID, which is used to locate and troubleshoot issues.
 	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request is successful. A value of true indicates success.
+	// Indicates whether the request was successful. A value of true indicates success.
 	//
 	// example:
 	//
@@ -79,13 +79,13 @@ func (s *UpdateReadonlyModeResponseBody) Validate() error {
 }
 
 type UpdateReadonlyModeResponseBodyData struct {
-	// The configuration name. The value is fixed as readonly.
+	// The configuration name. The value is fixed to readonly.
 	//
 	// example:
 	//
 	// readonly
 	ConfigName *string `json:"configName,omitempty" xml:"configName,omitempty"`
-	// Indicates whether a configuration record already exists.
+	// Indicates whether a configuration record exists.
 	//
 	// example:
 	//
@@ -97,13 +97,13 @@ type UpdateReadonlyModeResponseBodyData struct {
 	//
 	// 2026-01-01T00:00:00Z
 	GmtUpdate *string `json:"gmtUpdate,omitempty" xml:"gmtUpdate,omitempty"`
-	// The current effective configuration value. The value is returned as a string, either true or false.
+	// The current effective configuration value, returned as a string of true or false.
 	//
 	// example:
 	//
 	// true
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
-	// The type of the configuration value. For this operation, the value is BOOL.
+	// The type of the configuration value. The value is BOOL for this operation.
 	//
 	// example:
 	//

@@ -79,7 +79,7 @@ func (s *GetRunResponseBody) Validate() error {
 }
 
 type GetRunResponseBodyData struct {
-	// The time when the run was created, in ISO 8601 format.
+	// The creation time of the run, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -99,13 +99,27 @@ type GetRunResponseBodyData struct {
 	//
 	// session_example_001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The run status. Valid values: `PENDING` (pending execution), `RUNNING` (running), `WAITING_USER` (waiting for interrupt handling), `COMPLETED` (completed), `FAILED` (failed), `CANCELLED` (cancelled), and `REJECTED` (rejected).
+	// The run status. Valid values:
+	//
+	// - `PENDING`: pending execution
+	//
+	// - `RUNNING`: running
+	//
+	// - `WAITING_USER`: waiting for interrupt processing
+	//
+	// - `COMPLETED`: completed
+	//
+	// - `FAILED`: failed
+	//
+	// - `CANCELLED`: canceled
+	//
+	// - `REJECTED`: rejected
 	//
 	// example:
 	//
 	// COMPLETED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the run was last updated, in ISO 8601 format.
+	// The last update time of the run, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -187,7 +201,11 @@ func (s *GetRunResponseBodyData) Validate() error {
 type GetRunResponseBodyDataOutcome struct {
 	// The list of interrupts.
 	Interrupts []*GetRunResponseBodyDataOutcomeInterrupts `json:"interrupts,omitempty" xml:"interrupts,omitempty" type:"Repeated"`
-	// The outcome type. Valid values: `success` (successfully completed) and `interrupt` (waiting for interrupt handling).
+	// The outcome type. Valid values:
+	//
+	// - `success`: successfully completed
+	//
+	// - `interrupt`: waiting for interrupt processing
 	//
 	// example:
 	//
@@ -261,19 +279,27 @@ type GetRunResponseBodyDataOutcomeInterrupts struct {
 	//
 	// {}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The interrupt reason. Valid values: `tool_call` (tool invocation requires handling), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+	// The interrupt reason. Valid values:
+	//
+	// - `tool_call`: tool invoke processing required
+	//
+	// - `input_required`: user input required
+	//
+	// - `confirmation`: confirmation required
+	//
+	// - `out_of_band_approval`: out-of-band approval pending
 	//
 	// example:
 	//
 	// input_required
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The JSON schema that the payload must conform to when resuming the interrupt.
+	// The JSON Schema that the payload must conform to when resuming the interrupt.
 	//
 	// example:
 	//
 	// {"type":"object","properties":{"region":{"type":"string"}},"required":["region"]}
 	ResponseSchema map[string]interface{} `json:"responseSchema,omitempty" xml:"responseSchema,omitempty"`
-	// The tool invocation ID.
+	// The tool invoke ID.
 	//
 	// example:
 	//
@@ -385,7 +411,7 @@ type GetRunResponseBodyDataOutcomeInterruptsData struct {
 	//
 	// https://example.com/approvals/approval_example_001
 	ApprovalUrl *string `json:"approvalUrl,omitempty" xml:"approvalUrl,omitempty"`
-	// Indicates whether it can be cancelled.
+	// Indicates whether the interrupt can be canceled.
 	//
 	// example:
 	//

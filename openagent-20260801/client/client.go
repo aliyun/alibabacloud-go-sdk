@@ -149,11 +149,409 @@ func (client *Client) CancelRun(sessionId *string, runId *string, request *Cance
 
 // Summary:
 //
+// Creates a session attachment upload task.
+//
+// Description:
+//
+// Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.
+//
+// ### Attachment upload limits
+//
+// The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.
+//
+// - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
+//
+// - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
+//
+//   - Text documents (this topic): `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
+//
+//   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
+//
+//   - Demo presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
+//
+//   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
+//
+// - **Maximum size of a single file**: `100 MB` (`104,857,600` bytes).
+//
+// - **Maximum number of attachments per session message**: A single message can contain up to **5 images*	- and **3 documents or compressed archive files**.
+//
+// ### Orchestration process for session file upload and sending
+//
+// To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.
+//
+// 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
+//
+// 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.
+//
+// 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.
+//
+// 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+//
+// ```python
+//
+// from pathlib import Path
+//
+// import requests
+//
+// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
+//
+//	path = Path(local_file_path)
+//
+//	source_name = path.name                        # For example, "report.md"
+//
+//	file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+//
+//	# 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
+//
+//	create_resp = openapi_client.create_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	    },
+//
+//	)
+//
+//	upload_task = create_resp["data"]
+//
+//	file_id = upload_task["fileId"]
+//
+//	workspace_path = upload_task["workspacePath"]
+//
+//	# 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
+//
+//	# Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+//
+//	with path.open("rb") as file_obj:
+//
+//	    oss_resp = requests.post(
+//
+//	        upload_task["uploadUrl"],
+//
+//	        data=upload_task["formFields"],
+//
+//	        files={"file": (source_name, file_obj, "application/octet-stream")},
+//
+//	        timeout=60,
+//
+//	    )
+//
+//	if oss_resp.status_code not in (200, 204):
+//
+//	    raise RuntimeError(f"OSS form upload failed: HTTP {oss_resp.status_code}, {oss_resp.text}")
+//
+//	# 3. Confirm attachment upload completion and write to the session workspace (PUT /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks/{fileId}/finish)
+//
+//	openapi_client.finish_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    file_id=file_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	        "workspacePath": workspace_path,
+//
+//	    },
+//
+//	)
+//
+//	# 4. Send a message with attachments and consume the SSE event stream (POST /openapi/v1/agent/sessions/{sessionId}/messages)
+//
+//	sse_events = openapi_client.send_message(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "type": "MESSAGE",
+//
+//	        "content": prompt,
+//
+//	        "attachments": [
+//
+//	            {
+//
+//	                "fileId": file_id,
+//
+//	                "sourceName": source_name,
+//
+//	                "fileExtension": file_ext,
+//
+//	                "workspacePath": workspace_path,
+//
+//	            }
+//
+//	        ],
+//
+//	    },
+//
+//	)
+//
+//	for event in sse_events:
+//
+//	    if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
+//
+//	        print(event.get("delta", ""), end="", flush=True)
+//
+//	    elif event["type"] == "RUN_ERROR":
+//
+//	        raise RuntimeError(f"Execution error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+//
+//	    elif event["type"] == "RUN_FINISHED":
+//
+//	        # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+//
+//	        break
+//
+// ```
+//
+// @param request - CreateAttachmentsUploadTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAttachmentsUploadTaskResponse
+func (client *Client) CreateAttachmentsUploadTaskWithOptions(sessionId *string, request *CreateAttachmentsUploadTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateAttachmentsUploadTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.FileExtension) {
+		body["fileExtension"] = request.FileExtension
+	}
+
+	if !dara.IsNil(request.SourceName) {
+		body["sourceName"] = request.SourceName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAttachmentsUploadTask"),
+		Version:     dara.String("2026-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(sessionId)) + "/attachments/upload-tasks"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAttachmentsUploadTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a session attachment upload task.
+//
+// Description:
+//
+// Creates an upload task for a single attachment in a specified session and returns the Object Storage Service (OSS) form-based direct upload URL and signature parameters. To send a file to a session, you must sequentially perform OSS form-based direct upload, call FinishAttachmentsUploadTask, and then call SendMessage.
+//
+// ### Attachment upload limits
+//
+// The default configurations for session attachment upload limits are as follows. The actual limits are subject to the server-side configuration.
+//
+// - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
+//
+// - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
+//
+//   - Text documents (this topic): `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
+//
+//   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
+//
+//   - Demo presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
+//
+//   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
+//
+// - **Maximum size of a single file**: `100 MB` (`104,857,600` bytes).
+//
+// - **Maximum number of attachments per session message**: A single message can contain up to **5 images*	- and **3 documents or compressed archive files**.
+//
+// ### Orchestration process for session file upload and sending
+//
+// To send a local file to a session and trigger processing, follow these four steps in order. Perform Steps 1 to 3 for each file to be sent. If you want to send multiple files in a single message, you can include all of them in the attachments array in Step 4 after all files are confirmed.
+//
+// 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API directly returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
+//
+// 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. You must submit all signature key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the file size exceeds the limit, OSS returns HTTP 400.
+//
+// 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the sourceName, fileExtension, and workspacePath that are consistent with Step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before this step is completed.
+//
+// 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+//
+// ```python
+//
+// from pathlib import Path
+//
+// import requests
+//
+// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
+//
+//	path = Path(local_file_path)
+//
+//	source_name = path.name                        # For example, "report.md"
+//
+//	file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+//
+//	# 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
+//
+//	create_resp = openapi_client.create_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	    },
+//
+//	)
+//
+//	upload_task = create_resp["data"]
+//
+//	file_id = upload_task["fileId"]
+//
+//	workspace_path = upload_task["workspacePath"]
+//
+//	# 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
+//
+//	# Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests meets this requirement)
+//
+//	with path.open("rb") as file_obj:
+//
+//	    oss_resp = requests.post(
+//
+//	        upload_task["uploadUrl"],
+//
+//	        data=upload_task["formFields"],
+//
+//	        files={"file": (source_name, file_obj, "application/octet-stream")},
+//
+//	        timeout=60,
+//
+//	    )
+//
+//	if oss_resp.status_code not in (200, 204):
+//
+//	    raise RuntimeError(f"OSS form upload failed: HTTP {oss_resp.status_code}, {oss_resp.text}")
+//
+//	# 3. Confirm attachment upload completion and write to the session workspace (PUT /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks/{fileId}/finish)
+//
+//	openapi_client.finish_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    file_id=file_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	        "workspacePath": workspace_path,
+//
+//	    },
+//
+//	)
+//
+//	# 4. Send a message with attachments and consume the SSE event stream (POST /openapi/v1/agent/sessions/{sessionId}/messages)
+//
+//	sse_events = openapi_client.send_message(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "type": "MESSAGE",
+//
+//	        "content": prompt,
+//
+//	        "attachments": [
+//
+//	            {
+//
+//	                "fileId": file_id,
+//
+//	                "sourceName": source_name,
+//
+//	                "fileExtension": file_ext,
+//
+//	                "workspacePath": workspace_path,
+//
+//	            }
+//
+//	        ],
+//
+//	    },
+//
+//	)
+//
+//	for event in sse_events:
+//
+//	    if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
+//
+//	        print(event.get("delta", ""), end="", flush=True)
+//
+//	    elif event["type"] == "RUN_ERROR":
+//
+//	        raise RuntimeError(f"Execution error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+//
+//	    elif event["type"] == "RUN_FINISHED":
+//
+//	        # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+//
+//	        break
+//
+// ```
+//
+// @param request - CreateAttachmentsUploadTaskRequest
+//
+// @return CreateAttachmentsUploadTaskResponse
+func (client *Client) CreateAttachmentsUploadTask(sessionId *string, request *CreateAttachmentsUploadTaskRequest) (_result *CreateAttachmentsUploadTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateAttachmentsUploadTaskResponse{}
+	_body, _err := client.CreateAttachmentsUploadTaskWithOptions(sessionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a session.
 //
 // Description:
 //
-// Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
+// Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
 //
 // @param request - CreateSessionRequest
 //
@@ -213,7 +611,7 @@ func (client *Client) CreateSessionWithOptions(request *CreateSessionRequest, he
 //
 // Description:
 //
-// Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.
+// Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.
 //
 // @param request - CreateSessionRequest
 //
@@ -236,7 +634,7 @@ func (client *Client) CreateSession(request *CreateSessionRequest) (_result *Cre
 //
 // Description:
 //
-// Deletes a specified session. Returns 404 Session.NotFound if the session does not exist or has been deleted.
+// Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.
 //
 // @param request - DeleteSessionRequest
 //
@@ -290,7 +688,7 @@ func (client *Client) DeleteSessionWithOptions(sessionId *string, request *Delet
 //
 // Description:
 //
-// Deletes a specified session. Returns 404 Session.NotFound if the session does not exist or has been deleted.
+// Deletes a specified session. Returns a 404 Session.NotFound error if the session does not exist or has already been deleted.
 //
 // @param request - DeleteSessionRequest
 //
@@ -300,6 +698,408 @@ func (client *Client) DeleteSession(sessionId *string, request *DeleteSessionReq
 	headers := &DeleteSessionHeaders{}
 	_result = &DeleteSessionResponse{}
 	_body, _err := client.DeleteSessionWithOptions(sessionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Completes the upload task for a session attachment.
+//
+// Description:
+//
+// Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.
+//
+// ### Attachment upload limits
+//
+// The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):
+//
+// - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
+//
+// - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
+//
+//   - Text documents: `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
+//
+//   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
+//
+//   - Presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
+//
+//   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
+//
+// - **Maximum size of a single file**: 100 MB (104,857,600 bytes).
+//
+// - **Maximum number of attachments per session message**: A single message can contain up to **5 images*	- and **3 documents or compressed archive files**.
+//
+// ### Orchestration flow for session file upload and sending
+//
+// To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.
+//
+// 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
+//
+// 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.
+//
+// 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
+//
+// 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+//
+// ```python
+//
+// from pathlib import Path
+//
+// import requests
+//
+// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
+//
+//	path = Path(local_file_path)
+//
+//	source_name = path.name                        # For example, "report.md"
+//
+//	file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+//
+//	# 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
+//
+//	create_resp = openapi_client.create_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	    },
+//
+//	)
+//
+//	upload_task = create_resp["data"]
+//
+//	file_id = upload_task["fileId"]
+//
+//	workspace_path = upload_task["workspacePath"]
+//
+//	# 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
+//
+//	# Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+//
+//	with path.open("rb") as file_obj:
+//
+//	    oss_resp = requests.post(
+//
+//	        upload_task["uploadUrl"],
+//
+//	        data=upload_task["formFields"],
+//
+//	        files={"file": (source_name, file_obj, "application/octet-stream")},
+//
+//	        timeout=60,
+//
+//	    )
+//
+//	if oss_resp.status_code not in (200, 204):
+//
+//	    raise RuntimeError(f"OSS form upload failed: HTTP {oss_resp.status_code}, {oss_resp.text}")
+//
+//	# 3. Confirm that the attachment upload is complete and written to the session workspace (PUT /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks/{fileId}/finish)
+//
+//	openapi_client.finish_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    file_id=file_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	        "workspacePath": workspace_path,
+//
+//	    },
+//
+//	)
+//
+//	# 4. Send a message with attachments and consume the SSE event stream (POST /openapi/v1/agent/sessions/{sessionId}/messages)
+//
+//	sse_events = openapi_client.send_message(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "type": "MESSAGE",
+//
+//	        "content": prompt,
+//
+//	        "attachments": [
+//
+//	            {
+//
+//	                "fileId": file_id,
+//
+//	                "sourceName": source_name,
+//
+//	                "fileExtension": file_ext,
+//
+//	                "workspacePath": workspace_path,
+//
+//	            }
+//
+//	        ],
+//
+//	    },
+//
+//	)
+//
+//	for event in sse_events:
+//
+//	    if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
+//
+//	        print(event.get("delta", ""), end="", flush=True)
+//
+//	    elif event["type"] == "RUN_ERROR":
+//
+//	        raise RuntimeError(f"Run error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+//
+//	    elif event["type"] == "RUN_FINISHED":
+//
+//	        # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+//
+//	        break
+//
+// ```
+//
+// @param request - FinishAttachmentsUploadTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return FinishAttachmentsUploadTaskResponse
+func (client *Client) FinishAttachmentsUploadTaskWithOptions(sessionId *string, fileId *string, request *FinishAttachmentsUploadTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *FinishAttachmentsUploadTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.FileExtension) {
+		body["fileExtension"] = request.FileExtension
+	}
+
+	if !dara.IsNil(request.SourceName) {
+		body["sourceName"] = request.SourceName
+	}
+
+	if !dara.IsNil(request.WorkspacePath) {
+		body["workspacePath"] = request.WorkspacePath
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("FinishAttachmentsUploadTask"),
+		Version:     dara.String("2026-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(sessionId)) + "/attachments/upload-tasks/" + dara.PercentEncode(dara.StringValue(fileId)) + "/finish"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &FinishAttachmentsUploadTaskResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Completes the upload task for a session attachment.
+//
+// Description:
+//
+// Confirms that a single attachment for a specified session has been uploaded to Object Storage Service (OSS) and written to the session workspace. To send a file to a session, sequentially call CreateAttachmentsUploadTask, perform a direct form upload to OSS, and call SendMessage.
+//
+// ### Attachment upload limits
+//
+// The default configurations and limits for session attachment uploads are as follows (actual limits are subject to the effective server-side configuration):
+//
+// - **Supported image formats (lowercase extensions without a leading dot)**: `jpg`, `jpeg`, `png`, `bmp`, and `webp`.
+//
+// - **Supported document and compressed archive formats (lowercase extensions without a leading dot)**:
+//
+//   - Text documents: `md`, `markdown`, `pdf`, `doc`, `docx`, `dot`, `dotx`, `docm`, `dotm`, `rtf`, and `odt`.
+//
+//   - Spreadsheet data: `xls`, `xlsx`, `xlsm`, `csv`, and `tsv`.
+//
+//   - Presentations: `ppt`, `pptx`, `potx`, `pptm`, `potm`, and `ppsm`.
+//
+//   - Compressed archives: `zip`, `tar`, `gz`, `tgz`, `bz2`, and `xz`.
+//
+// - **Maximum size of a single file**: 100 MB (104,857,600 bytes).
+//
+// - **Maximum number of attachments per session message**: A single message can contain up to **5 images*	- and **3 documents or compressed archive files**.
+//
+// ### Orchestration flow for session file upload and sending
+//
+// To send a local file to a session and trigger processing, follow these four steps in strict order. Execute steps 1 to 3 for each file to be sent. To send multiple files in a single message, include them all in the attachments array in step 4 after all confirmations are complete.
+//
+// 1. **Create an upload task (CreateAttachmentsUploadTask)**: Pass the sessionId, the original file name sourceName, and the lowercase file extension without a leading dot fileExtension to obtain the fileId, workspacePath, uploadUrl, formFields, and expiresAt. If the file extension is not allowed, the API returns HTTP 400 (InvalidParameter.FileExtensionNotAllowed).
+//
+// 2. **Upload the file directly to OSS (HTTP POST uploadUrl)**: Before expiresAt expires, send a multipart/form-data form upload request to uploadUrl. Submit all signed key-value pairs in formFields as form fields exactly as they are, and place them before the binary file field file. This request is sent directly to OSS and does not carry Alibaba Cloud OpenAPI signature headers. A successful upload returns HTTP 200 or 204. If the single file size limit is exceeded, OSS returns HTTP 400.
+//
+// 3. **Confirm upload completion (FinishAttachmentsUploadTask)**: Pass the sessionId, fileId, and the same sourceName, fileExtension, and workspacePath as in step 1 to confirm that the file has been written to the session workspace. You cannot reference the attachment in a message before completing this step.
+//
+// 4. **Send a message with attachments (SendMessage)**: Pass the fileId, sourceName, fileExtension, workspacePath, and message text content in the attachments list, and consume the execution progress and results through the Server-Sent Events (SSE) event stream. If the number of attachments in a single message exceeds the limit, HTTP 429 QuotaExceeded.AttachmentCount is returned.
+//
+// ```python
+//
+// from pathlib import Path
+//
+// import requests
+//
+// def send_file_to_session(openapi_client, session_id: str, local_file_path: str, prompt: str) -> None:
+//
+//	path = Path(local_file_path)
+//
+//	source_name = path.name                        # For example, "report.md"
+//
+//	file_ext = path.suffix.lstrip(".").lower()     # For example, "md" (lowercase, without a leading dot)
+//
+//	# 1. Create a session attachment upload task (POST /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks)
+//
+//	create_resp = openapi_client.create_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	    },
+//
+//	)
+//
+//	upload_task = create_resp["data"]
+//
+//	file_id = upload_task["fileId"]
+//
+//	workspace_path = upload_task["workspacePath"]
+//
+//	# 2. Upload the file directly to OSS via multipart/form-data before expiresAt (no OpenAPI signature headers required)
+//
+//	# Note: All fields in formFields must be submitted exactly as they are and placed before the file field (the default data + files order in requests satisfies this)
+//
+//	with path.open("rb") as file_obj:
+//
+//	    oss_resp = requests.post(
+//
+//	        upload_task["uploadUrl"],
+//
+//	        data=upload_task["formFields"],
+//
+//	        files={"file": (source_name, file_obj, "application/octet-stream")},
+//
+//	        timeout=60,
+//
+//	    )
+//
+//	if oss_resp.status_code not in (200, 204):
+//
+//	    raise RuntimeError(f"OSS form upload failed: HTTP {oss_resp.status_code}, {oss_resp.text}")
+//
+//	# 3. Confirm that the attachment upload is complete and written to the session workspace (PUT /openapi/v1/agent/sessions/{sessionId}/attachments/upload-tasks/{fileId}/finish)
+//
+//	openapi_client.finish_attachments_upload_task(
+//
+//	    session_id=session_id,
+//
+//	    file_id=file_id,
+//
+//	    body={
+//
+//	        "sourceName": source_name,
+//
+//	        "fileExtension": file_ext,
+//
+//	        "workspacePath": workspace_path,
+//
+//	    },
+//
+//	)
+//
+//	# 4. Send a message with attachments and consume the SSE event stream (POST /openapi/v1/agent/sessions/{sessionId}/messages)
+//
+//	sse_events = openapi_client.send_message(
+//
+//	    session_id=session_id,
+//
+//	    body={
+//
+//	        "type": "MESSAGE",
+//
+//	        "content": prompt,
+//
+//	        "attachments": [
+//
+//	            {
+//
+//	                "fileId": file_id,
+//
+//	                "sourceName": source_name,
+//
+//	                "fileExtension": file_ext,
+//
+//	                "workspacePath": workspace_path,
+//
+//	            }
+//
+//	        ],
+//
+//	    },
+//
+//	)
+//
+//	for event in sse_events:
+//
+//	    if event["type"] in ("TEXT_MESSAGE_CONTENT", "TEXT_MESSAGE_CHUNK"):
+//
+//	        print(event.get("delta", ""), end="", flush=True)
+//
+//	    elif event["type"] == "RUN_ERROR":
+//
+//	        raise RuntimeError(f"Run error: {event.get(\\"code\\")} - {event.get(\\"message\\")}")
+//
+//	    elif event["type"] == "RUN_FINISHED":
+//
+//	        # If outcome.type is "success", it indicates completion. If it is "interrupt", continue replying according to the interrupt protocol.
+//
+//	        break
+//
+// ```
+//
+// @param request - FinishAttachmentsUploadTaskRequest
+//
+// @return FinishAttachmentsUploadTaskResponse
+func (client *Client) FinishAttachmentsUploadTask(sessionId *string, fileId *string, request *FinishAttachmentsUploadTaskRequest) (_result *FinishAttachmentsUploadTaskResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &FinishAttachmentsUploadTaskResponse{}
+	_body, _err := client.FinishAttachmentsUploadTaskWithOptions(sessionId, fileId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -449,7 +1249,7 @@ func (client *Client) GetRun(sessionId *string, runId *string, request *GetRunRe
 //
 // Description:
 //
-// Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
+// Queries the title, status, pinning information, and the ID and status of the most recent run of a specified session.
 //
 // @param request - GetSessionRequest
 //
@@ -494,7 +1294,7 @@ func (client *Client) GetSessionWithOptions(sessionId *string, request *GetSessi
 //
 // Description:
 //
-// Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.
+// Queries the title, status, pinning information, and the ID and status of the most recent run of a specified session.
 //
 // @param request - GetSessionRequest
 //
@@ -504,6 +1304,330 @@ func (client *Client) GetSession(sessionId *string, request *GetSessionRequest) 
 	headers := make(map[string]*string)
 	_result = &GetSessionResponse{}
 	_body, _err := client.GetSessionWithOptions(sessionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the download link for a file in a session workspace.
+//
+// Description:
+//
+// Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.
+//
+// @param request - GetWorkspaceFileUrlRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetWorkspaceFileUrlResponse
+func (client *Client) GetWorkspaceFileUrlWithOptions(sessionId *string, request *GetWorkspaceFileUrlRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetWorkspaceFileUrlResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Path) {
+		query["path"] = request.Path
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetWorkspaceFileUrl"),
+		Version:     dara.String("2026-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(sessionId)) + "/workspace/files/download-url"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetWorkspaceFileUrlResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the download link for a file in a session workspace.
+//
+// Description:
+//
+// Retrieves a temporary HTTPS download link for a specified file in a session workspace. The path is obtained from the file paths returned by ListWorkspaceFiles, and the link is valid until the time specified by expiresAt.
+//
+// @param request - GetWorkspaceFileUrlRequest
+//
+// @return GetWorkspaceFileUrlResponse
+func (client *Client) GetWorkspaceFileUrl(sessionId *string, request *GetWorkspaceFileUrlRequest) (_result *GetWorkspaceFileUrlResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetWorkspaceFileUrlResponse{}
+	_body, _err := client.GetWorkspaceFileUrlWithOptions(sessionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists session artifacts.
+//
+// Description:
+//
+// Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+//
+// @param request - ListArtifactsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListArtifactsResponse
+func (client *Client) ListArtifactsWithOptions(request *ListArtifactsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListArtifactsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileTypes) {
+		query["fileTypes"] = request.FileTypes
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListArtifacts"),
+		Version:     dara.String("2026-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/v1/artifacts"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListArtifactsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists session artifacts.
+//
+// Description:
+//
+// Performs a paging query for the list of artifact files generated in regular sessions associated with the current identity. Supports filtering by file type and file name substring. Results are sorted in descending order by file modification time. After obtaining the sessionId and path of the returned entries, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+//
+// @param request - ListArtifactsRequest
+//
+// @return ListArtifactsResponse
+func (client *Client) ListArtifacts(request *ListArtifactsRequest) (_result *ListArtifactsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListArtifactsResponse{}
+	_body, _err := client.ListArtifactsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the scheduled tasks for which you have permissions to view artifacts.
+//
+// Description:
+//
+// Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.
+//
+// @param request - ListAuthorizedJobSchedulesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAuthorizedJobSchedulesResponse
+func (client *Client) ListAuthorizedJobSchedulesWithOptions(request *ListAuthorizedJobSchedulesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAuthorizedJobSchedulesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAuthorizedJobSchedules"),
+		Version:     dara.String("2026-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/v1/authorized-job-schedules"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAuthorizedJobSchedulesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the scheduled tasks for which you have permissions to view artifacts.
+//
+// Description:
+//
+// Performs a paging query for the list of scheduled tasks for which the current identity has artifact viewing permissions (openagent:ListJobScheduleArtifacts) and that have at least one valid artifact record. The list includes both enabled and disabled tasks. After obtaining the jobScheduleId, you can call ListJobScheduleArtifacts to query the list of artifact files under the scheduled task.
+//
+// @param request - ListAuthorizedJobSchedulesRequest
+//
+// @return ListAuthorizedJobSchedulesResponse
+func (client *Client) ListAuthorizedJobSchedules(request *ListAuthorizedJobSchedulesRequest) (_result *ListAuthorizedJobSchedulesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListAuthorizedJobSchedulesResponse{}
+	_body, _err := client.ListAuthorizedJobSchedulesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the artifacts of a scheduled task.
+//
+// Description:
+//
+// Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.
+//
+// @param request - ListJobScheduleArtifactsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListJobScheduleArtifactsResponse
+func (client *Client) ListJobScheduleArtifactsWithOptions(jobScheduleId *string, request *ListJobScheduleArtifactsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListJobScheduleArtifactsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileTypes) {
+		query["fileTypes"] = request.FileTypes
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListJobScheduleArtifacts"),
+		Version:     dara.String("2026-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/v1/job-schedules/" + dara.PercentEncode(dara.StringValue(jobScheduleId)) + "/artifacts"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListJobScheduleArtifactsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the artifacts of a scheduled task.
+//
+// Description:
+//
+// Performs a paged query to retrieve the paging list of artifact files generated across all executes of a specified scheduled node. You can filter the results by file type and file name substring. The results are sorted in descending order by file modification time. You can first invoke ListAuthorizedJobSchedules to obtain a jobScheduleId for which you have artifact viewing permissions, and then pass the ID to this operation to query the artifact details of the node.
+//
+// @param request - ListJobScheduleArtifactsRequest
+//
+// @return ListJobScheduleArtifactsResponse
+func (client *Client) ListJobScheduleArtifacts(jobScheduleId *string, request *ListJobScheduleArtifactsRequest) (_result *ListJobScheduleArtifactsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListJobScheduleArtifactsResponse{}
+	_body, _err := client.ListJobScheduleArtifactsWithOptions(jobScheduleId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -664,6 +1788,92 @@ func (client *Client) ListSessions(request *ListSessionsRequest) (_result *ListS
 	headers := make(map[string]*string)
 	_result = &ListSessionsResponse{}
 	_body, _err := client.ListSessionsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the files in a session workspace.
+//
+// Description:
+//
+// Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+//
+// @param request - ListWorkspaceFilesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListWorkspaceFilesResponse
+func (client *Client) ListWorkspaceFilesWithOptions(sessionId *string, request *ListWorkspaceFilesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListWorkspaceFilesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Prefix) {
+		query["prefix"] = request.Prefix
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListWorkspaceFiles"),
+		Version:     dara.String("2026-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(sessionId)) + "/workspace/files"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListWorkspaceFilesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the files in a session workspace.
+//
+// Description:
+//
+// Performs a paging query to retrieve the list of files in a specified session workspace. You can filter files by path prefix or file type. After you obtain the file path, you can call GetWorkspaceFileUrl to obtain a temporary download URL.
+//
+// @param request - ListWorkspaceFilesRequest
+//
+// @return ListWorkspaceFilesResponse
+func (client *Client) ListWorkspaceFiles(sessionId *string, request *ListWorkspaceFilesRequest) (_result *ListWorkspaceFilesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListWorkspaceFilesResponse{}
+	_body, _err := client.ListWorkspaceFilesWithOptions(sessionId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

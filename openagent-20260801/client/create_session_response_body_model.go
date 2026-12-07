@@ -79,7 +79,7 @@ func (s *CreateSessionResponseBody) Validate() error {
 }
 
 type CreateSessionResponseBodyData struct {
-	// The time when the session was created, in ISO 8601 format.
+	// The session creation time in ISO 8601 format.
 	//
 	// example:
 	//
