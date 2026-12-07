@@ -9,6 +9,8 @@ type iUpdateExperimentPlanRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetConfig(v map[string]interface{}) *UpdateExperimentPlanRequest
+	GetConfig() map[string]interface{}
 	SetDatasetId(v string) *UpdateExperimentPlanRequest
 	GetDatasetId() *string
 	SetDatasetProject(v string) *UpdateExperimentPlanRequest
@@ -34,6 +36,12 @@ type iUpdateExperimentPlanRequest interface {
 }
 
 type UpdateExperimentPlanRequest struct {
+	// The experiment-level common configuration. evaluation.scoringCount specifies the number of evaluations per data entry. Valid values: 1, 3, and 5. Default value: 1. If config is omitted during an update, the original value is retained. If an empty object is passed, the default settings are restored.
+	//
+	// example:
+	//
+	// {"evaluation":{"scoringCount":3}}
+	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
 	// The ID of the associated dataset.
 	//
 	// example:
@@ -64,7 +72,7 @@ type UpdateExperimentPlanRequest struct {
 	//
 	// OFFLINE
 	ExperimentType *string `json:"experimentType,omitempty" xml:"experimentType,omitempty"`
-	// The list of experiment configurations. When passed, the entire list is replaced. The number of items must be between 1 and 5.
+	// The list of experiment configurations. When passed, the entire list is replaced. The number of items must be 1 to 5.
 	//
 	// example:
 	//
@@ -74,9 +82,9 @@ type UpdateExperimentPlanRequest struct {
 	//
 	// example:
 	//
-	// {"question": "How do I request a refund?"}
+	// {"question": "How do I get a refund?"}
 	Input map[string]interface{} `json:"input,omitempty" xml:"input,omitempty"`
-	// The name of the associated data processing pipeline. This parameter is optional. If this parameter is not specified, the pipeline is not updated. If an empty character string is specified, the association is dissociated. After the association, when an experiment under this plan executes and completes writing experiment results to the Logstore, the system filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline.
+	// The name of the associated data processing pipeline. This parameter is optional. If it is not passed, the pipeline is not updated. If an empty character string is passed, the pipeline is dissociated. After association, when an experiment under this plan executes and completes writing experiment results to the Logstore, it filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline together.
 	//
 	// example:
 	//
@@ -108,6 +116,10 @@ func (s UpdateExperimentPlanRequest) String() string {
 
 func (s UpdateExperimentPlanRequest) GoString() string {
 	return s.String()
+}
+
+func (s *UpdateExperimentPlanRequest) GetConfig() map[string]interface{} {
+	return s.Config
 }
 
 func (s *UpdateExperimentPlanRequest) GetDatasetId() *string {
@@ -152,6 +164,11 @@ func (s *UpdateExperimentPlanRequest) GetQuerySql() *string {
 
 func (s *UpdateExperimentPlanRequest) GetSelectedItemIds() []*string {
 	return s.SelectedItemIds
+}
+
+func (s *UpdateExperimentPlanRequest) SetConfig(v map[string]interface{}) *UpdateExperimentPlanRequest {
+	s.Config = v
+	return s
 }
 
 func (s *UpdateExperimentPlanRequest) SetDatasetId(v string) *UpdateExperimentPlanRequest {

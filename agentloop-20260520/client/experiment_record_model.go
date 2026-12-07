@@ -13,6 +13,8 @@ type iExperimentRecord interface {
   GetCompletedAt() *int64 
   SetCompletedTasks(v int32) *ExperimentRecord
   GetCompletedTasks() *int32 
+  SetConfig(v map[string]interface{}) *ExperimentRecord
+  GetConfig() map[string]interface{} 
   SetDataSourceType(v string) *ExperimentRecord
   GetDataSourceType() *string 
   SetDatasetId(v string) *ExperimentRecord
@@ -56,7 +58,7 @@ type iExperimentRecord interface {
 }
 
 type ExperimentRecord struct {
-  // The completion timestamp in milliseconds.
+  // The completion time in milliseconds.
   // 
   // example:
   // 
@@ -68,6 +70,12 @@ type ExperimentRecord struct {
   // 
   // 5
   CompletedTasks *int32 `json:"completedTasks,omitempty" xml:"completedTasks,omitempty"`
+  // The experiment-level general configuration. The experiment record returns the configuration snapshot at the time of execution creation.
+  // 
+  // example:
+  // 
+  // {"evaluation":{"scoringCount":3}}
+  Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
   // The data source type. Valid values: simple, dataset-full, and dataset-partial.
   // 
   // example:
@@ -104,7 +112,7 @@ type ExperimentRecord struct {
   // 
   // [{"name":"Builtin.agent_correctness"}]
   Evaluators []*Evaluator `json:"evaluators,omitempty" xml:"evaluators,omitempty" type:"Repeated"`
-  // The execution timestamp in milliseconds.
+  // The execution time in milliseconds.
   // 
   // example:
   // 
@@ -206,6 +214,10 @@ func (s *ExperimentRecord) GetCompletedTasks() *int32  {
   return s.CompletedTasks
 }
 
+func (s *ExperimentRecord) GetConfig() map[string]interface{}  {
+  return s.Config
+}
+
 func (s *ExperimentRecord) GetDataSourceType() *string  {
   return s.DataSourceType
 }
@@ -293,6 +305,11 @@ func (s *ExperimentRecord) SetCompletedAt(v int64) *ExperimentRecord {
 
 func (s *ExperimentRecord) SetCompletedTasks(v int32) *ExperimentRecord {
   s.CompletedTasks = &v
+  return s
+}
+
+func (s *ExperimentRecord) SetConfig(v map[string]interface{}) *ExperimentRecord {
+  s.Config = v
   return s
 }
 

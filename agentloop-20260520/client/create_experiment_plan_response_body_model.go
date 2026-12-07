@@ -20,7 +20,7 @@ type iCreateExperimentPlanResponseBody interface {
 }
 
 type CreateExperimentPlanResponseBody struct {
-	// The message.
+	// The prompt message.
 	//
 	// example:
 	//

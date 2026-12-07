@@ -9,6 +9,8 @@ type iCreateExperimentPlanRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetConfig(v map[string]interface{}) *CreateExperimentPlanRequest
+	GetConfig() map[string]interface{}
 	SetDatasetId(v string) *CreateExperimentPlanRequest
 	GetDatasetId() *string
 	SetDescription(v string) *CreateExperimentPlanRequest
@@ -32,6 +34,12 @@ type iCreateExperimentPlanRequest interface {
 }
 
 type CreateExperimentPlanRequest struct {
+	// The experiment-level general configuration. The evaluation.scoringCount parameter specifies the number of evaluation times for each data entry. Valid values: 1, 3, and 5. Default value: 1. When you update the configuration, omit the config parameter to retain the original value, or pass an empty object to reset to the default settings.
+	//
+	// example:
+	//
+	// {"evaluation":{"scoringCount":3}}
+	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
 	// The ID of the associated dataset. If this parameter is not specified, the execution phase is processed in simple mode.
 	//
 	// example:
@@ -44,13 +52,13 @@ type CreateExperimentPlanRequest struct {
 	//
 	// rca_benchmark_eval_experiment offline experiment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The list of evaluators. After configuration, evaluation can be automatically triggered when the experiment is completed.
+	// The list of evaluators. After configuration, evaluation is automatically triggered when the experiment is completed.
 	//
 	// example:
 	//
 	// [{"evaluatorRef": "Builtin.agent_correctness", "name": "Builtin.agent_correctness", "type": "AGENT", "resultName": "Builtin.agent_correctness", "resultType": "score", "variableMapping": {"input": "experiment_input", "output": "experiment_output", "expected_output": "dataset.ground_truth_json"}, "filters": {"query": "", "sample": "100"}, "config": {"variables": [], "prompt": ""}}, {"evaluatorRef": "rca-toxicity-safety-accuracy", "name": "rca-toxicity-safety-accuracy", "type": "AGENT", "resultName": "rca-toxicity-safety-accuracy", "resultType": "score", "variableMapping": {"input": "experiment_input", "output": "experiment_output", "question": "dataset.question", "expected_output": "dataset.ground_truth_json", "payload_json": "dataset.payload_json"}, "filters": {"query": "", "sample": "100"}, "config": {"variables": [], "prompt": ""}}]
 	Evaluators []*Evaluator `json:"evaluators,omitempty" xml:"evaluators,omitempty" type:"Repeated"`
-	// The type of the experiment. Valid values: `OFFLINE` and `ONLINE`.
+	// The type of the experiment. Set the value to `OFFLINE` or `ONLINE`.
 	//
 	// This parameter is required.
 	//
@@ -58,13 +66,13 @@ type CreateExperimentPlanRequest struct {
 	//
 	// OFFLINE
 	ExperimentType *string `json:"experimentType,omitempty" xml:"experimentType,omitempty"`
-	// The list of experiment configurations. A maximum of five configurations can be specified. This parameter is optional or can be an empty array for offline experiments. For online experiments, at least one configuration must be specified.
+	// The list of experiment configurations. You can specify up to 5 configurations. For offline experiments, this parameter is optional or can be an empty array. For online experiments, at least one configuration must be specified.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [{"label": "A", "name": "experimentA", "modelName": "qwen3.7-plus", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot."}, {"role": "user", "content": "{{input}}"}]}, {"label": "B", "name": "experimentB", "modelName": "qwen3.7-max", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot."}, {"role": "user", "content": "{{input}}"}]}]
+	// [{"label": "A", "name": "experimentA", "modelName": "qwen3.7-plus", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot"}, {"role": "user", "content": "{{input}}"}]}, {"label": "B", "name": "experimentB", "modelName": "qwen3.7-max", "modelProvider": "dashscope", "modelParameters": {"temperature": 0.7, "topP": 0.8, "presencePenalty": 0.0, "frequencyPenalty": 0.0}, "promptTemplate": [{"role": "system", "content": "You are the Alibaba Cloud ARMS product Q&A bot"}, {"role": "user", "content": "{{input}}"}]}]
 	Experiments []*ExperimentConfig `json:"experiments,omitempty" xml:"experiments,omitempty" type:"Repeated"`
 	// Optional.
 	//
@@ -72,7 +80,7 @@ type CreateExperimentPlanRequest struct {
 	//
 	// {"question": "How do I request a refund?"}
 	Input map[string]interface{} `json:"input,omitempty" xml:"input,omitempty"`
-	// The name of the associated data processing pipeline. This parameter is optional. After association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
+	// The name of the associated data processing pipeline. This parameter is optional. After the association, when the experiment execution under this plan is completed and the experiment results are written to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline together.
 	//
 	// example:
 	//
@@ -106,6 +114,10 @@ func (s CreateExperimentPlanRequest) String() string {
 
 func (s CreateExperimentPlanRequest) GoString() string {
 	return s.String()
+}
+
+func (s *CreateExperimentPlanRequest) GetConfig() map[string]interface{} {
+	return s.Config
 }
 
 func (s *CreateExperimentPlanRequest) GetDatasetId() *string {
@@ -146,6 +158,11 @@ func (s *CreateExperimentPlanRequest) GetQuerySql() *string {
 
 func (s *CreateExperimentPlanRequest) GetSelectedItemIds() []*string {
 	return s.SelectedItemIds
+}
+
+func (s *CreateExperimentPlanRequest) SetConfig(v map[string]interface{}) *CreateExperimentPlanRequest {
+	s.Config = v
+	return s
 }
 
 func (s *CreateExperimentPlanRequest) SetDatasetId(v string) *CreateExperimentPlanRequest {

@@ -9,6 +9,8 @@ type iExperimentPlanData interface {
   dara.Model
   String() string
   GoString() string
+  SetConfig(v map[string]interface{}) *ExperimentPlanData
+  GetConfig() map[string]interface{} 
   SetCreatedAt(v int64) *ExperimentPlanData
   GetCreatedAt() *int64 
   SetDatasetId(v string) *ExperimentPlanData
@@ -34,7 +36,13 @@ type iExperimentPlanData interface {
 }
 
 type ExperimentPlanData struct {
-  // The creation time, in milliseconds.
+  // The experiment-level common configuration. The experiment record returns the configuration snapshot captured when the execution was created.
+  // 
+  // example:
+  // 
+  // {"evaluation":{"scoringCount":3}}
+  Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
+  // The creation time. The value is a millisecond timestamp.
   // 
   // example:
   // 
@@ -52,31 +60,31 @@ type ExperimentPlanData struct {
   // 
   // Customer service Q&A offline evaluation plan
   Description *string `json:"description,omitempty" xml:"description,omitempty"`
-  // The number of experiment executions under this plan.
+  // The number of experiment executions under the plan.
   // 
   // example:
   // 
   // 3
   ExperimentCount *int32 `json:"experimentCount,omitempty" xml:"experimentCount,omitempty"`
-  // The experiment type: offline (offline experiment) or online (online experiment).
+  // The experiment type. Valid values: offline (offline experiment) and online (online experiment).
   // 
   // example:
   // 
   // offline
   ExperimentType *string `json:"experimentType,omitempty" xml:"experimentType,omitempty"`
-  // The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the results processed by the pipeline.
+  // The name of the associated data processing pipeline. This field is empty if no pipeline is associated. After a pipeline is associated, when an experiment execution under this plan completes and writes experiment results to the Logstore, the system filters by the traceId of the current experiment trace and calls PreviewPipeline to write the pipeline-processed trace results together.
   // 
   // example:
   // 
   // trace-process-pipeline
   PipelineName *string `json:"pipelineName,omitempty" xml:"pipelineName,omitempty"`
-  // The experiment plan ID.
+  // The ID of the experiment plan.
   // 
   // example:
   // 
   // exp-plan-e95bff54685a4ae29ff3a834c1008a71
   PlanId *string `json:"planId,omitempty" xml:"planId,omitempty"`
-  // The experiment plan name.
+  // The name of the experiment plan.
   // 
   // example:
   // 
@@ -88,13 +96,13 @@ type ExperimentPlanData struct {
   // 
   // level > 2
   QuerySql *string `json:"querySql,omitempty" xml:"querySql,omitempty"`
-  // The status: pending, running, or stopped.
+  // The status. Valid values: pending, running, and stopped.
   // 
   // example:
   // 
   // pending
   Status *string `json:"status,omitempty" xml:"status,omitempty"`
-  // The update time, in milliseconds.
+  // The update time. The value is a millisecond timestamp.
   // 
   // example:
   // 
@@ -108,6 +116,10 @@ func (s ExperimentPlanData) String() string {
 
 func (s ExperimentPlanData) GoString() string {
   return s.String()
+}
+
+func (s *ExperimentPlanData) GetConfig() map[string]interface{}  {
+  return s.Config
 }
 
 func (s *ExperimentPlanData) GetCreatedAt() *int64  {
@@ -152,6 +164,11 @@ func (s *ExperimentPlanData) GetStatus() *string  {
 
 func (s *ExperimentPlanData) GetUpdatedAt() *int64  {
   return s.UpdatedAt
+}
+
+func (s *ExperimentPlanData) SetConfig(v map[string]interface{}) *ExperimentPlanData {
+  s.Config = v
+  return s
 }
 
 func (s *ExperimentPlanData) SetCreatedAt(v int64) *ExperimentPlanData {

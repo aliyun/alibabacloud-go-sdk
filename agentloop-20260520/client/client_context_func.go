@@ -765,6 +765,10 @@ func (client *Client) CreateExperimentPlanWithContext(ctx context.Context, agent
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
 	if !dara.IsNil(request.DatasetId) {
 		body["datasetId"] = request.DatasetId
 	}
@@ -1119,15 +1123,15 @@ func (client *Client) CreateOptimizeTaskWithContext(ctx context.Context, agentSp
 //
 // ## OSS import
 //
-// - When `source.type` is `oss`, `format`, `region`, `roleArn`, and `uri` in `source.oss` are required. You can omit `formatOptions` or pass an empty object `{}`. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit `source.inputFields`. When LeRobot has no processing nodes, you can pass `pipeline.nodes: []`. For MCAP, you must pass an empty array.
+// - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
 //
-// - `sink.type` must be `dataset`, and `sink.dataset` must point to an existing dataset.
+// - sink.type must be dataset, and sink.dataset must point to an existing dataset.
 //
-// - `executePolicy.mode` must be `RunOnce`. You can omit `runOnce`. OSS ignores the time window. If a time field is passed, the value must be an integer.
+// - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
 //
-// - A successful creation indicates that the submission is accepted. Call `ListPipelineRuns` with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+// - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
 //
-// ### OSS creation request example
+// ### Sample OSS creation request
 //
 // ```json
 //
@@ -2362,7 +2366,7 @@ func (client *Client) GetEvaluatorSkillWithContext(ctx context.Context, name *st
 //
 // Description:
 //
-// Calls GetExperimentPlan to query the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+// Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
 //
 // @param request - GetExperimentPlanRequest
 //
@@ -2407,7 +2411,7 @@ func (client *Client) GetExperimentPlanWithContext(ctx context.Context, agentSpa
 //
 // Description:
 //
-// Calls the GetExperimentRun operation to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
+// Calls GetExperimentRun to query the details of an experiment run, including the status, progress, configuration snapshot, and associated evaluation task ID.
 //
 // @param request - GetExperimentRunRequest
 //
@@ -3317,7 +3321,7 @@ func (client *Client) ListExperimentPlansWithContext(ctx context.Context, agentS
 //
 // Description:
 //
-// Calls the ListExperimentRuns operation to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and paginate results by using page and pageSize.
+// Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
 //
 // @param request - ListExperimentRunsRequest
 //
@@ -3589,7 +3593,7 @@ func (client *Client) ListPipelineRunsWithContext(ctx context.Context, agentSpac
 //
 // Description:
 //
-// Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.
+// Calls ListPipelines to query a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.
 //
 // @param request - ListPipelinesRequest
 //
@@ -4804,7 +4808,7 @@ func (client *Client) UpdateEvaluatorVersionStatusWithContext(ctx context.Contex
 //
 // Description:
 //
-// Updates a specified experiment plan. Unspecified fields remain unchanged. Only plans created by the current account can be updated.
+// Updates a specified experiment plan by calling UpdateExperimentPlan. Unpassed fields remain unchanged. Only plans created by the current account can be updated.
 //
 // @param request - UpdateExperimentPlanRequest
 //
@@ -4821,6 +4825,10 @@ func (client *Client) UpdateExperimentPlanWithContext(ctx context.Context, agent
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
 	if !dara.IsNil(request.DatasetId) {
 		body["datasetId"] = request.DatasetId
 	}

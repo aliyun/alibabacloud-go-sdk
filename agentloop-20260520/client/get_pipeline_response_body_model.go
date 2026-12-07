@@ -70,7 +70,7 @@ type GetPipelineResponseBody struct {
 	//
 	// My pipeline
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The scheduling policy.
+	// The execution policy.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type GetPipelineResponseBody struct {
 	//
 	// Running
 	LastRunStatus *string `json:"lastRunStatus,omitempty" xml:"lastRunStatus,omitempty"`
-	// The next scheduling trigger time. The value is a UNIX timestamp in seconds.
+	// The next schedule trigger time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1735661100
 	NextTriggerTime *int64 `json:"nextTriggerTime,omitempty" xml:"nextTriggerTime,omitempty"`
-	// The pipeline configuration, which defines the node orchestration.
+	// The pipeline configuration, including node orchestration.
 	//
 	// example:
 	//
@@ -124,13 +124,13 @@ type GetPipelineResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The scheduling status. Valid values: None (no scheduling), Active (active), Paused (paused), and Terminated (terminated).
+	// The schedule status. Valid values: None, Active, Paused, and Terminated.
 	//
 	// example:
 	//
 	// Active
 	ScheduleStatus *string `json:"scheduleStatus,omitempty" xml:"scheduleStatus,omitempty"`
-	// The schedule type. Valid values: RunOnce (single execution), Scheduled (periodic scheduling), and Continuous (continuous execution, driven by trace source signals).
+	// The schedule type. Valid values: RunOnce, Scheduled, and Continuous. Continuous indicates continuous execution driven by trace source signals.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type GetPipelineResponseBody struct {
 	//
 	// 2026-01-02T00:00:00Z
 	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The version number of the pipeline configuration.
+	// The version of the pipeline configuration.
 	//
 	// example:
 	//
@@ -370,19 +370,19 @@ func (s *GetPipelineResponseBody) Validate() error {
 }
 
 type GetPipelineResponseBodyExecutePolicy struct {
-	// The continuous execution configuration. This parameter is used when type is set to trace. The processing frequency is a fixed value managed by the server.
+	// The configuration for continuous execution. This configuration is used when the type is trace. The processing frequency is a fixed value managed by the server.
 	//
 	// example:
 	//
 	// {"fromTime":1735660800}
 	Continuous *GetPipelineResponseBodyExecutePolicyContinuous `json:"continuous,omitempty" xml:"continuous,omitempty" type:"Struct"`
-	// The scheduling mode. Valid values: RunOnce, Scheduled, and Continuous. Continuous is supported only for trace data sources. The processing frequency is a fixed value managed by the server, and traces are automatically processed at minute-level intervals after completion.
+	// The execution mode, such as Scheduled or RunOnce.
 	//
 	// example:
 	//
 	// Scheduled
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The run-once configuration. This parameter is required only when mode is set to RunOnce.
+	// The configuration for running the task only once.
 	//
 	// example:
 	//
@@ -460,7 +460,7 @@ func (s *GetPipelineResponseBodyExecutePolicy) Validate() error {
 }
 
 type GetPipelineResponseBodyExecutePolicyContinuous struct {
-	// The bootstrap history start time. The value is a UNIX timestamp in seconds and shares the same precision as runOnce/scheduled.fromTime. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time aligned to the grid and catches up window by window. After catching up, it switches to minute-level intervals. By default, it starts from the current time and processes only incremental data.
+	// The bootstrap history start time. The value is a UNIX timestamp in seconds and shares the same precision as the start time in run-once or scheduled modes. Millisecond values greater than or equal to 1e12 are automatically converted. The cursor starts from this time, aligns with the grid, and catches up window by window. After catching up, it switches to minute intervals. By default, it starts from the current time and processes only incremental data.
 	//
 	// example:
 	//
@@ -490,13 +490,13 @@ func (s *GetPipelineResponseBodyExecutePolicyContinuous) Validate() error {
 }
 
 type GetPipelineResponseBodyExecutePolicyRunOnce struct {
-	// The start time of data processing. The value is a UNIX timestamp in milliseconds.
+	// The start time for data processing. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1735660800000
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
-	// The end time of data processing. The value is a UNIX timestamp in milliseconds.
+	// The end time for data processing. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -535,13 +535,19 @@ func (s *GetPipelineResponseBodyExecutePolicyRunOnce) Validate() error {
 }
 
 type GetPipelineResponseBodyExecutePolicyScheduled struct {
+	// The data timestamp range for each execute. The format is [start,end), which includes the start time but excludes the end time. The calculation is based on the scheduled execute time from left to right. ±integer s/m/h/d indicates an offset, @s/m/h/d indicates rounding down, and 0s indicates the base time. The time is calculated in the UTC+8 time zone. For example, [-1d@d+12h,-1d@d+18h) indicates 12:00 to 18:00 on the previous day. This parameter applies only to epoch nodes that query Logstore data by data timestamp. It cannot be enabled together with border extension, and the end time cannot be later than the execute time.
+	//
+	// example:
+	//
+	// [-1d@d+12h,-1d@d+18h)
+	DataWindow *string `json:"dataWindow,omitempty" xml:"dataWindow,omitempty"`
 	// The scheduling start time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1735660800000
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
-	// The scheduling interval. Valid values: 1h, 6h, 12h, and 1d.
+	// The scheduling interval, such as 1h.
 	//
 	// example:
 	//
@@ -557,12 +563,21 @@ func (s GetPipelineResponseBodyExecutePolicyScheduled) GoString() string {
 	return s.String()
 }
 
+func (s *GetPipelineResponseBodyExecutePolicyScheduled) GetDataWindow() *string {
+	return s.DataWindow
+}
+
 func (s *GetPipelineResponseBodyExecutePolicyScheduled) GetFromTime() *int64 {
 	return s.FromTime
 }
 
 func (s *GetPipelineResponseBodyExecutePolicyScheduled) GetInterval() *string {
 	return s.Interval
+}
+
+func (s *GetPipelineResponseBodyExecutePolicyScheduled) SetDataWindow(v string) *GetPipelineResponseBodyExecutePolicyScheduled {
+	s.DataWindow = &v
+	return s
 }
 
 func (s *GetPipelineResponseBodyExecutePolicyScheduled) SetFromTime(v int64) *GetPipelineResponseBodyExecutePolicyScheduled {
@@ -625,7 +640,7 @@ type GetPipelineResponseBodyPipelineNodes struct {
 	//
 	// node-1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The parameters of the node. The parameters use a key-value structure and vary based on the node type.
+	// The parameters of the node. It uses a key-value structure and varies based on the node type.
 	Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
 	// The type of the node.
 	//
@@ -675,7 +690,7 @@ func (s *GetPipelineResponseBodyPipelineNodes) Validate() error {
 }
 
 type GetPipelineResponseBodySink struct {
-	// The conditional routing configuration. This parameter is used only when sink.type is set to condition.
+	// The condition-based routing configuration. It is used only when sink.type is set to condition.
 	Condition *GetPipelineResponseBodySinkCondition `json:"condition,omitempty" xml:"condition,omitempty" type:"Struct"`
 	// The destination dataset configuration.
 	Dataset *GetPipelineResponseBodySinkDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
@@ -737,7 +752,7 @@ func (s *GetPipelineResponseBodySink) Validate() error {
 }
 
 type GetPipelineResponseBodySinkCondition struct {
-	// The default write destination used when no conditional route is matched.
+	// The default write destination used when no condition route is matched.
 	DefaultSink *GetPipelineResponseBodySinkConditionDefaultSink `json:"defaultSink,omitempty" xml:"defaultSink,omitempty" type:"Struct"`
 	// The route matching mode. Currently, only all is supported.
 	//
@@ -745,7 +760,7 @@ type GetPipelineResponseBodySinkCondition struct {
 	//
 	// all
 	MatchMode *string `json:"matchMode,omitempty" xml:"matchMode,omitempty"`
-	// The list of conditional routes.
+	// The list of condition routes.
 	Routes []*GetPipelineResponseBodySinkConditionRoutes `json:"routes,omitempty" xml:"routes,omitempty" type:"Repeated"`
 }
 
@@ -906,7 +921,7 @@ type GetPipelineResponseBodySinkConditionRoutes struct {
 	//
 	// refund
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The write destination of the route.
+	// The write destination for the route.
 	Sink *GetPipelineResponseBodySinkConditionRoutesSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
 }
 
@@ -955,7 +970,7 @@ func (s *GetPipelineResponseBodySinkConditionRoutes) Validate() error {
 }
 
 type GetPipelineResponseBodySinkConditionRoutesSink struct {
-	// The destination dataset of the route.
+	// The destination dataset for the route.
 	Dataset *GetPipelineResponseBodySinkConditionRoutesSinkDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
 	// The route destination type. Currently, only dataset is supported.
 	//
@@ -1097,31 +1112,31 @@ type GetPipelineResponseBodySource struct {
 	//
 	// {"dataset":"my-dataset","filter":"status = \"pending\""}
 	Dataset *GetPipelineResponseBodySourceDataset `json:"dataset,omitempty" xml:"dataset,omitempty" type:"Struct"`
-	// The input fields and their types. For OSS sources, the fields are inferred based on the file structure.
+	// The input fields and their data types. For OSS sources, the fields are inferred based on the file structure.
 	//
 	// example:
 	//
 	// [{"name":"question","type":"text"}]
 	InputFields []*GetPipelineResponseBodySourceInputFields `json:"inputFields,omitempty" xml:"inputFields,omitempty" type:"Repeated"`
-	// The SLS Logstore datasource config.
+	// The Simple Log Service (SLS) Logstore datasource config.
 	//
 	// example:
 	//
 	// {"project":"my-sls-project","logstore":"agent-logs"}
 	Logstore *GetPipelineResponseBodySourceLogstore `json:"logstore,omitempty" xml:"logstore,omitempty" type:"Struct"`
-	// The OSS data source configuration. This parameter is returned when source.type is set to oss. The source.oss object echoes format, region, roleArn, and uri. The initial version does not support formatOptions configuration keys, and empty configurations are not included in the response.
+	// When source.type is set to oss, source.oss returns format, region, roleArn, and uri. In the initial version, no formatOptions configuration keys are available, and empty configurations are not included in the response.
 	//
 	// example:
 	//
 	// {"format":"lerobot","region":"cn-beijing","roleArn":"acs:ram::1234567890123456:role/oss-reader","uri":"oss://example-bucket/robot-datasets/example/"}
 	Oss *PipelineOssSource `json:"oss,omitempty" xml:"oss,omitempty"`
-	// The trajectory data configuration. This parameter is optional and takes effect when the type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
+	// The trajectory data configuration. This parameter is optional and takes effect only when the type is set to trace. It obtains ATIF standard trajectory data from the trajectory cleaning service and extends it based on features.
 	//
 	// example:
 	//
 	// {"enrich":{"enabled":true,"columns":["input","output"]}}
 	Trajectory *GetPipelineResponseBodySourceTrajectory `json:"trajectory,omitempty" xml:"trajectory,omitempty" type:"Struct"`
-	// The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The server validates the enum values.
+	// The data source type. Valid values: logstore, dataset, trace, and oss. The trace value indicates the trace signal-driven processing mode. The validity of the enumerated values is verified by the server.
 	//
 	// example:
 	//
@@ -1285,7 +1300,7 @@ func (s *GetPipelineResponseBodySourceDataset) Validate() error {
 }
 
 type GetPipelineResponseBodySourceInputFields struct {
-	// The name of the field.
+	// The field name.
 	//
 	// example:
 	//
@@ -1390,7 +1405,7 @@ func (s *GetPipelineResponseBodySourceLogstore) Validate() error {
 }
 
 type GetPipelineResponseBodySourceTrajectory struct {
-	// The trajectory enrichment configuration. It mounts trajectory data into the cleaning results based on trace_id. When writing to a dataset, the data is stored in the fixed column agent_trajectory, where the column value is the trajectory JSON content.
+	// The trajectory enrichment configuration. It mounts trajectory data into the cleaning result based on the trace_id. When writing to a dataset, the data is stored in the fixed agent_trajectory column, and the column value is the trajectory JSON content.
 	//
 	// example:
 	//
@@ -1425,7 +1440,7 @@ func (s *GetPipelineResponseBodySourceTrajectory) Validate() error {
 }
 
 type GetPipelineResponseBodySourceTrajectoryEnrich struct {
-	// The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed column agent_trajectory, and this parameter no longer affects the output.
+	// The list of enrichment columns. This parameter is retained for compatibility. The current implementation outputs a single fixed agent_trajectory column, and this parameter no longer affects the output.
 	//
 	// example:
 	//

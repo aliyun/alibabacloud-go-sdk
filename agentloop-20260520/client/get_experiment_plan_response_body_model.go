@@ -9,6 +9,8 @@ type iGetExperimentPlanResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetConfig(v map[string]interface{}) *GetExperimentPlanResponseBody
+	GetConfig() map[string]interface{}
 	SetCreatedAt(v int64) *GetExperimentPlanResponseBody
 	GetCreatedAt() *int64
 	SetDatasetId(v string) *GetExperimentPlanResponseBody
@@ -42,6 +44,12 @@ type iGetExperimentPlanResponseBody interface {
 }
 
 type GetExperimentPlanResponseBody struct {
+	// The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+	//
+	// example:
+	//
+	// {"evaluation":{"scoringCount":3}}
+	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
 	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
@@ -58,7 +66,7 @@ type GetExperimentPlanResponseBody struct {
 	//
 	// example:
 	//
-	// Compare the checkout agent baseline with the optimized version
+	// Compare the checkout Agent baseline with the optimized version
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The list of evaluators.
 	//
@@ -142,6 +150,10 @@ func (s GetExperimentPlanResponseBody) GoString() string {
 	return s.String()
 }
 
+func (s *GetExperimentPlanResponseBody) GetConfig() map[string]interface{} {
+	return s.Config
+}
+
 func (s *GetExperimentPlanResponseBody) GetCreatedAt() *int64 {
 	return s.CreatedAt
 }
@@ -200,6 +212,11 @@ func (s *GetExperimentPlanResponseBody) GetStatus() *string {
 
 func (s *GetExperimentPlanResponseBody) GetUpdatedAt() *int64 {
 	return s.UpdatedAt
+}
+
+func (s *GetExperimentPlanResponseBody) SetConfig(v map[string]interface{}) *GetExperimentPlanResponseBody {
+	s.Config = v
+	return s
 }
 
 func (s *GetExperimentPlanResponseBody) SetCreatedAt(v int64) *GetExperimentPlanResponseBody {
