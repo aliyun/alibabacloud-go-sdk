@@ -60,7 +60,7 @@ type iCreateWorkflowInstanceResponseBody interface {
 }
 
 type CreateWorkflowInstanceResponseBody struct {
-	// The unique external requirement ID within the workspace.
+	// The unique external requirement ID in the workspace.
 	//
 	// example:
 	//
@@ -150,13 +150,13 @@ type CreateWorkflowInstanceResponseBody struct {
 	//
 	// run_20261016_abc123
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The raw runtime status. Valid values: BUILDING, RUNNING, SUCCEEDED, FAILED, and CANCELLED.
+	// The raw runtime status, such as BUILDING, RUNNING, SUCCEEDED, FAILED, or CANCELLED.
 	//
 	// example:
 	//
 	// RUNNING
 	RuntimeStatus *string `json:"runtimeStatus,omitempty" xml:"runtimeStatus,omitempty"`
-	// The time when the current plan node was first started. This value is null if the node has not been executed.
+	// The time when the current plan node started for the first time. This value is null if the node has not been executed.
 	//
 	// example:
 	//
@@ -448,7 +448,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNode struct {
 	//
 	// Zhang San
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The identifier of the handler or digital employee.
+	// The identifier of the handler or digital worker.
 	//
 	// example:
 	//
@@ -466,7 +466,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNode struct {
 	//
 	// Requirement confirmation
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
-	// The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
+	// The actual node type, such as AGENT, HUMAN, or CONDITION.
 	//
 	// example:
 	//
@@ -553,7 +553,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNodes struct {
 	//
 	// Zhang San
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
-	// The identifier of the handler or digital employee.
+	// The identifier of the handler or digital worker.
 	//
 	// example:
 	//
@@ -571,7 +571,7 @@ type CreateWorkflowInstanceResponseBodyCurrentNodes struct {
 	//
 	// Requirement confirmation
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
-	// The actual node type. Valid values: AGENT, HUMAN, and CONDITION.
+	// The actual node type, such as AGENT, HUMAN, or CONDITION.
 	//
 	// example:
 	//
@@ -658,7 +658,7 @@ type CreateWorkflowInstanceResponseBodyProgress struct {
 	//
 	// 3
 	CompletedCount *int64 `json:"completedCount,omitempty" xml:"completedCount,omitempty"`
-	// The total number of visible nodes in the current graph. This value is not fixed to six nodes.
+	// The total number of visible nodes in the current graph, which is not fixed to six.
 	//
 	// example:
 	//

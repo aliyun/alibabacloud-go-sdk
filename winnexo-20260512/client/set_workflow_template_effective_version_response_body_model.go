@@ -70,7 +70,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBody struct {
 	//
 	// []
 	Edges []map[string]interface{} `json:"edges,omitempty" xml:"edges,omitempty" type:"Repeated"`
-	// The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
+	// The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBody struct {
 	//
 	// 2026-11-05T08:00:00Z
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The optional canvas layout, indexed by step ID. This field only affects the display and does not determine dependencies.
+	// The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The step name. This field can be empty for drafts but is required upon submission.
+	// The step name. This can be empty for drafts but is required upon submission.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBody struct {
 	//
 	// tpl_9401
 	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
-	// The version number to which the returned content belongs.
+	// The version number of the requested content.
 	//
 	// example:
 	//
@@ -331,19 +331,19 @@ type SetWorkflowTemplateEffectiveVersionResponseBodySteps struct {
 	//
 	// standard
 	ModelMode *string `json:"modelMode,omitempty" xml:"modelMode,omitempty"`
-	// The step name. This field can be empty for drafts but is required upon submission.
+	// The step name. This can be empty for drafts but is required upon submission.
 	//
 	// example:
 	//
 	// Collect customer information
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the agent owner.
+	// The name of the AI agent owner.
 	//
 	// example:
 	//
 	// example
 	OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-	// The owner type. Valid values: MEMBER (human) and AGENT (agent).
+	// The owner type. Valid values: MEMBER (human) and AGENT (AI agent).
 	//
 	// example:
 	//
@@ -355,7 +355,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBodySteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital employees, and review tasks are automatically sent to the owner.
+	// Specifies whether to manually review deliverables. Default value: false. This can only be enabled for digital workers. Review tasks are automatically sent to the owner.
 	//
 	// example:
 	//
@@ -379,7 +379,7 @@ type SetWorkflowTemplateEffectiveVersionResponseBodySteps struct {
 	//
 	// Collect customer information and submit it to the owner for review
 	Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-	// The array of ordered segments. Supported types include text, mention, skill, app, files, and web_search. The referenced identities and order are preserved.
+	// The array of ordered segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
 	//
 	// example:
 	//

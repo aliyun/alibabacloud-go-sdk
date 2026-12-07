@@ -30,23 +30,23 @@ type ReplaceObjectBindingsRequest struct {
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The new list of object bindings for full replacement. Passing an empty list clears all bindings.
+	// The new list of object bindings for full replacement. Pass an empty list to clear all bindings.
 	//
 	// This parameter is required.
 	ObjectBindings []*ReplaceObjectBindingsRequestObjectBindings `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The ID of the personal FILE data source to be replaced, which is unique within the tenant.
+	// The ID of the personal FILE data source whose object bindings are to be replaced. The ID is unique within the tenant.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type ReplaceObjectBindingsRequest struct {
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The tenant ID. This is a common parameter and is explicitly passed by winnexo-cli through the --tenant-id option.
+	// The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ func (s *ReplaceObjectBindingsRequest) Validate() error {
 }
 
 type ReplaceObjectBindingsRequestObjectBindings struct {
-	// The name of the semantic graph to which the bound object belongs. The object_id must be unique within this graph. This parameter is required.
+	// The name of the semantic graph to which the bound object belongs. The object_id is unique within this graph. This parameter is required.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ReplaceObjectBindingsRequestObjectBindings struct {
 	//
 	// exampleObjectId
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// The object type to attach, such as customer or project.
+	// The object type of the attached object, such as customer or project.
 	//
 	// example:
 	//

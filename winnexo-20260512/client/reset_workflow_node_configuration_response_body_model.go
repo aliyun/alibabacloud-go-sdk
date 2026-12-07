@@ -46,7 +46,7 @@ type iResetWorkflowNodeConfigurationResponseBody interface {
 }
 
 type ResetWorkflowNodeConfigurationResponseBody struct {
-	// Specifies whether the current user can edit this node.
+	// Indicates whether the current user can edit this node.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ResetWorkflowNodeConfigurationResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The configuration version. This value is used as the expectedVersion parameter when you update or restore the configuration.
+	// The configuration version. This value is used as the expectedVersion when you update or restore the configuration.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type ResetWorkflowNodeConfigurationResponseBody struct {
 	//
 	// [10001]
 	EffectiveResponsibleUserIds []*string `json:"effectiveResponsibleUserIds,omitempty" xml:"effectiveResponsibleUserIds,omitempty" type:"Repeated"`
-	// The ID of the current physical plan.
+	// The current physical plan ID.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type ResetWorkflowNodeConfigurationResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The key of the business node.
+	// The business node key.
 	//
 	// example:
 	//
 	// node_7f3a2c
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The override values for the instance. If a field is null, the default value from the template is used.
+	// The instance override values. If a field is null, the default value from the template is used.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ type ResetWorkflowNodeConfigurationResponseBody struct {
 	//
 	// 8
 	StateVersion *int64 `json:"stateVersion,omitempty" xml:"stateVersion,omitempty"`
-	// The time when the configuration was last updated, in ISO 8601 format. This value is empty if the configuration has never been updated.
+	// The time when the configuration was last updated, in ISO 8601 format. This field is empty if the configuration has never been updated.
 	//
 	// example:
 	//
 	// 2026-11-05T08:00:00Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The platform user ID of the user who last updated the configuration. This value is empty if the configuration has never been updated.
+	// The platform user ID of the user who last updated the configuration. This field is empty if the configuration has never been updated.
 	//
 	// example:
 	//
@@ -331,13 +331,13 @@ func (s *ResetWorkflowNodeConfigurationResponseBody) Validate() error {
 }
 
 type ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor struct {
-	// The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+	// The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
 	//
 	// example:
 	//
 	// agent_1001
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+	// The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
 	//
 	// example:
 	//
@@ -376,13 +376,13 @@ func (s *ResetWorkflowNodeConfigurationResponseBodyDefaultExecutor) Validate() e
 }
 
 type ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor struct {
-	// The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+	// The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
 	//
 	// example:
 	//
 	// agent_1001
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+	// The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
 	//
 	// example:
 	//
@@ -421,19 +421,19 @@ func (s *ResetWorkflowNodeConfigurationResponseBodyEffectiveExecutor) Validate()
 }
 
 type ResetWorkflowNodeConfigurationResponseBodyOverrides struct {
-	// The overridden executor. A null value indicates that the default value is used.
+	// The overridden executor. A null value indicates that the default is used.
 	//
 	// example:
 	//
 	// {"type":"AGENT","id":"agent_1001"}
 	Executor *ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor `json:"executor,omitempty" xml:"executor,omitempty" type:"Struct"`
-	// The overridden model runtime profile. A null value indicates that the default value is used.
+	// The overridden model runtime profile. A null value indicates that the default is used.
 	//
 	// example:
 	//
 	// qwen-max
 	Model *string `json:"model,omitempty" xml:"model,omitempty"`
-	// The list of overridden responsible user IDs. A null value indicates that the default value is used.
+	// The list of overridden responsible user IDs. A null value indicates that the default is used.
 	//
 	// example:
 	//
@@ -486,13 +486,13 @@ func (s *ResetWorkflowNodeConfigurationResponseBodyOverrides) Validate() error {
 }
 
 type ResetWorkflowNodeConfigurationResponseBodyOverridesExecutor struct {
-	// The ID of the executor. If the type is USER, the value is a positive integer string representing the platform user ID. If the type is AGENT, the value is the technical name of the digital worker in the workspace.
+	// The ID of the executor. For USER, this is a string representing a positive integer platform user ID. For AGENT, this is the technical name of the digital worker in the workspace.
 	//
 	// example:
 	//
 	// agent_1001
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The type of the executor. Valid values: USER (human user), AGENT (digital worker), and SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
+	// The type of the executor. Valid values: USER (human user), AGENT (digital worker), or SYSTEM (legacy system executor). The SYSTEM value is used only in responses.
 	//
 	// example:
 	//

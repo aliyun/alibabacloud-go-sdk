@@ -24,7 +24,7 @@ type iRenameSourceRequest interface {
 }
 
 type RenameSourceRequest struct {
-	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If provided, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -36,25 +36,25 @@ type RenameSourceRequest struct {
 	//
 	// string_value
 	NewName *string `json:"newName,omitempty" xml:"newName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The data source ID, which is unique within the tenant.
+	// The ID of the data source. The ID is unique within the tenant.
 	//
 	// example:
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.
+	// The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using --tenant-id.
 	//
 	// example:
 	//

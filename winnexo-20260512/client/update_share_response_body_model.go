@@ -46,7 +46,7 @@ type UpdateShareResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The message.
+	// The response message.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type UpdateShareResponseBody struct {
 	//
 	// exampleSessionId
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The current sharing scope. Valid values: PUBLIC and SPECIFIED.
+	// The current sharing scope: PUBLIC or SPECIFIED.
 	//
 	// example:
 	//
 	// SPECIFIED
 	ShareAccessType *string `json:"shareAccessType,omitempty" xml:"shareAccessType,omitempty"`
-	// Specifies whether sharing is enabled.
+	// Specifies whether to enable sharing.
 	//
 	// example:
 	//
@@ -88,31 +88,31 @@ type UpdateShareResponseBody struct {
 	//
 	// 2026-11-16T13:00:00+00:00
 	ShareEnabledAt *string `json:"shareEnabledAt,omitempty" xml:"shareEnabledAt,omitempty"`
-	// The relative path for in-site sharing. This parameter is empty when sharing is disabled.
+	// The relative path for internal sharing. This parameter is empty when sharing is disabled.
 	//
 	// example:
 	//
 	// /10001/share/output/token
 	SharePath *string `json:"sharePath,omitempty" xml:"sharePath,omitempty"`
-	// The sharing token. This token is returned when sharing is enabled and can be used to access the public sharing preview API operation.
+	// The sharing token. This parameter is returned when sharing is enabled. You can use this token to access the public sharing preview API operation.
 	//
 	// example:
 	//
 	// exampleShareToken
 	ShareToken *string `json:"shareToken,omitempty" xml:"shareToken,omitempty"`
-	// The current absolute sharing URL. This parameter is empty when sharing is disabled.
+	// The absolute URL of the current share. This parameter is empty when sharing is disabled.
 	//
 	// example:
 	//
 	// https://example.com/10001/share/output/token
 	ShareUrl *string `json:"shareUrl,omitempty" xml:"shareUrl,omitempty"`
-	// The current list of specified user group IDs.
+	// The list of currently specified user group IDs.
 	//
 	// example:
 	//
 	// []
 	ShareUserGroupIds []*string `json:"shareUserGroupIds,omitempty" xml:"shareUserGroupIds,omitempty" type:"Repeated"`
-	// The current list of specified user IDs.
+	// The list of currently specified user IDs.
 	//
 	// example:
 	//
@@ -120,11 +120,11 @@ type UpdateShareResponseBody struct {
 	ShareUserIds []*int64 `json:"shareUserIds,omitempty" xml:"shareUserIds,omitempty" type:"Repeated"`
 	// The type of the current permission. Valid values:
 	//
-	// - period: period type
+	// - period: Period type.
 	//
-	// - objective: objective type
+	// - objective: Objective type.
 	//
-	// - kr: key result type
+	// - kr: Key result type.
 	//
 	// example:
 	//

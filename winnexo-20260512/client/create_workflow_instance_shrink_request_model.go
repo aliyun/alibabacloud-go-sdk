@@ -44,13 +44,13 @@ type CreateWorkflowInstanceShrinkRequest struct {
 	//
 	// Complete all approval nodes and generate the report
 	AcceptanceCriteria *string `json:"acceptanceCriteria,omitempty" xml:"acceptanceCriteria,omitempty"`
-	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The unique requirement ID within the workspace. Repeated requests are idempotent.
+	// The unique requirement ID in the workspace. Repeated requests are idempotent.
 	//
 	// This parameter is required.
 	//
@@ -72,13 +72,13 @@ type CreateWorkflowInstanceShrinkRequest struct {
 	//
 	// External initiator Zhang San
 	Initiator *string `json:"initiator,omitempty" xml:"initiator,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or a user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type CreateWorkflowInstanceShrinkRequest struct {
 	//
 	// example:
 	//
-	// tags=quarterly report
+	// {"tags":["Quarterly report"]}
 	VariablesShrink *string `json:"variables,omitempty" xml:"variables,omitempty"`
 }
 

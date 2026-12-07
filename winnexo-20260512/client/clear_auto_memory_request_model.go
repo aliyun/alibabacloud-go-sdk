@@ -32,25 +32,25 @@ type ClearAutoMemoryRequest struct {
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The ID of the collaboration workspace. This parameter is required when ownerType is set to group.
+	// The collaboration workspace ID. This parameter is required when ownerType is set to group.
 	//
 	// example:
 	//
 	// cg_12345
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The owner type. Set the value to user for the personal memory of the authenticated user, or group for the memory of a specified collaboration workspace.
+	// The owner type. A value of user indicates the personal memory of the authenticated user. A value of group indicates the memory of a specified collaboration workspace.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ClearAutoMemoryRequest struct {
 	//
 	// 10001
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The type of memory to clear. Valid values: user, feedback, reference, project, and all. If you set this parameter to all, manual memory is not cleared.
+	// The type of memory to clear. Valid values: user, feedback, reference, project, and all. A value of all does not clear manual memory.
 	//
 	// This parameter is required.
 	//

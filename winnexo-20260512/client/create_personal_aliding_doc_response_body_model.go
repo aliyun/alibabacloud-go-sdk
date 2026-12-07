@@ -44,7 +44,7 @@ type CreatePersonalAlidingDocResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The publicly accessible URL of the AliDing online document.
+	// The publicly accessible URL of the DingTalk online document.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type CreatePersonalAlidingDocResponseBody struct {
 	//
 	// - **PENDING**: Waiting for receipt.
 	//
-	// - **SUCCESS**: Successful.
+	// - **SUCCESS**: Succeeded.
 	//
 	// - **FAILED**: Failed.
 	//

@@ -74,7 +74,7 @@ type ConvertDirectConversationToWorkResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether retries are supported.
+	// Specifies whether retries are supported.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type ConvertDirectConversationToWorkResponseBody struct {
 	//
 	// exampleTargetSessionId
 	TargetSessionId *string `json:"targetSessionId,omitempty" xml:"targetSessionId,omitempty"`
-	// The message sequence number up to which the conversion is performed.
+	// The sequence number of the last converted message.
 	//
 	// example:
 	//

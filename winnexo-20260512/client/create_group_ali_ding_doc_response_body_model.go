@@ -86,7 +86,7 @@ type CreateGroupAliDingDocResponseBody struct {
 	//
 	// src_feishu_doc_1
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The running status of the task.
+	// The task execution status.
 	//
 	// example:
 	//

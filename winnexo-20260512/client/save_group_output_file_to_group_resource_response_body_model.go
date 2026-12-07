@@ -118,7 +118,7 @@ type SaveGroupOutputFileToGroupResourceResponseBodyResults struct {
 	//
 	// item-1
 	ItemId *string `json:"itemId,omitempty" xml:"itemId,omitempty"`
-	// The source ID of the newly created resource, returned when the operation is successful.
+	// The sourceId of the newly created resource, returned when the operation is successful.
 	//
 	// example:
 	//

@@ -120,7 +120,7 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// 1
 	AppliedStatusVersion *int64 `json:"appliedStatusVersion,omitempty" xml:"appliedStatusVersion,omitempty"`
-	// The list of attachments.
+	// The list of input attachments.
 	//
 	// example:
 	//
@@ -132,25 +132,25 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// PROCESSING
 	BusinessStatus *string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty"`
-	// Specifies whether the caller can delete the work item.
+	// Indicates whether the caller can delete the work item.
 	//
 	// example:
 	//
 	// false
 	CanDelete *bool `json:"canDelete,omitempty" xml:"canDelete,omitempty"`
-	// Specifies whether the caller can manage the work item.
+	// Indicates whether the caller can manage the work item.
 	//
 	// example:
 	//
 	// false
 	CanManage *bool `json:"canManage,omitempty" xml:"canManage,omitempty"`
-	// Specifies whether the visibility scope can be adjusted independently.
+	// Indicates whether the visibility scope can be adjusted independently.
 	//
 	// example:
 	//
 	// false
 	CanManageVisibility *bool `json:"canManageVisibility,omitempty" xml:"canManageVisibility,omitempty"`
-	// Specifies whether the caller can rename the work item.
+	// Indicates whether the caller can rename the work item.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The collaboration workspace ID.
+	// The ID of the collaboration space.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// [10001]
 	CollaboratorUserIds []*int64 `json:"collaboratorUserIds,omitempty" xml:"collaboratorUserIds,omitempty" type:"Repeated"`
-	// The associated conversation ID.
+	// The ID of the associated conversation.
 	//
 	// example:
 	//
@@ -192,13 +192,13 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The creation source. Valid values: DEFAULT and TASK.
+	// The creation source. Valid values: DEFAULT, TASK.
 	//
 	// example:
 	//
 	// DEFAULT
 	CreationType *string `json:"creationType,omitempty" xml:"creationType,omitempty"`
-	// The current physical plan ID.
+	// The ID of the current physical plan.
 	//
 	// example:
 	//
@@ -210,19 +210,19 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// 1
 	CurrentRevision *int64 `json:"currentRevision,omitempty" xml:"currentRevision,omitempty"`
-	// The current run ID.
+	// The ID of the current run.
 	//
 	// example:
 	//
 	// example
 	CurrentRunId *string `json:"currentRunId,omitempty" xml:"currentRunId,omitempty"`
-	// The current run sequence number.
+	// The sequence number of the current run.
 	//
 	// example:
 	//
 	// 1
 	CurrentRunSeq *int64 `json:"currentRunSeq,omitempty" xml:"currentRunSeq,omitempty"`
-	// The current step name.
+	// The name of the current step.
 	//
 	// example:
 	//
@@ -240,7 +240,7 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// 1
 	InputVersion *int64 `json:"inputVersion,omitempty" xml:"inputVersion,omitempty"`
-	// The work item type.
+	// The type of the work item.
 	//
 	// example:
 	//
@@ -252,19 +252,19 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// example
 	LastProcessingAt *string `json:"lastProcessingAt,omitempty" xml:"lastProcessingAt,omitempty"`
-	// Specifies whether the topic is a free exploration topic during the compatibility period.
+	// Indicates whether the topic is a free exploration topic during the compatibility period.
 	//
 	// example:
 	//
 	// false
 	LegacyTopic *bool `json:"legacyTopic,omitempty" xml:"legacyTopic,omitempty"`
-	// The list of user IDs of visible members.
+	// The list of user IDs of the visible members.
 	//
 	// example:
 	//
 	// [10001]
 	MemberUserIds []*int64 `json:"memberUserIds,omitempty" xml:"memberUserIds,omitempty" type:"Repeated"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
@@ -372,13 +372,13 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// example
 	Visibility *string `json:"visibility,omitempty" xml:"visibility,omitempty"`
-	// The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+	// The source of the visibility scope. Valid values: SELF, TASK, TEMPLATE.
 	//
 	// example:
 	//
 	// SELF
 	VisibilitySource *string `json:"visibilitySource,omitempty" xml:"visibilitySource,omitempty"`
-	// The work item ID.
+	// The ID of the work item.
 	//
 	// example:
 	//
@@ -390,7 +390,7 @@ type ResumeWorkItemResponseBody struct {
 	//
 	// example
 	WorkflowStatus *string `json:"workflowStatus,omitempty" xml:"workflowStatus,omitempty"`
-	// The list of bound workflow template IDs.
+	// The list of IDs of the bound workflow templates.
 	//
 	// example:
 	//
@@ -852,7 +852,7 @@ func (s *ResumeWorkItemResponseBody) Validate() error {
 }
 
 type ResumeWorkItemResponseBodyAttachments struct {
-	// The attachment ID.
+	// The ID of the attachment.
 	//
 	// example:
 	//
@@ -864,7 +864,7 @@ type ResumeWorkItemResponseBodyAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access URL of the attachment, which uses an OpenAPI 302 redirect.
+	// The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
 	//
 	// example:
 	//

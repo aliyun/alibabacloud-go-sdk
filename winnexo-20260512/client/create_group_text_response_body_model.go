@@ -62,7 +62,7 @@ type CreateGroupTextResponseBody struct {
 	//
 	// The current zone list is illegal.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The mirror name.
+	// The image name.
 	//
 	// example:
 	//

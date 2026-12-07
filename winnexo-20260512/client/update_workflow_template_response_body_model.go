@@ -112,7 +112,7 @@ type UpdateWorkflowTemplateResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The schema version of the template. The current value is 2, which is independent of the business version vN.
+	// The template structure version. The current value is 2, which is independent of the business version vN.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type UpdateWorkflowTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// [{"stepId":"collect","sortOrder":1,"name":"Collect Customer Information"}]
+	// [{"stepId":"collect","sortOrder":1,"name":"收集客户信息"}]
 	Steps []*UpdateWorkflowTemplateResponseBodySteps `json:"steps,omitempty" xml:"steps,omitempty" type:"Repeated"`
 	// The template ID.
 	//
@@ -140,9 +140,13 @@ type UpdateWorkflowTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// Added review step
+	// Added a review step
 	VersionDescription *string `json:"versionDescription,omitempty" xml:"versionDescription,omitempty"`
-	// The version status. Valid values: DRAFT and SUBMITTED.
+	// The version status. Valid values:
+	//
+	// - DRAFT: Draft.
+	//
+	// - SUBMITTED: Submitted.
 	//
 	// example:
 	//
@@ -343,7 +347,11 @@ type UpdateWorkflowTemplateResponseBodySteps struct {
 	//
 	// example
 	OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-	// The owner type. Valid values: MEMBER (human) and AGENT (agent).
+	// The owner type. Valid values:
+	//
+	// - MEMBER: Human.
+	//
+	// - AGENT: Agent.
 	//
 	// example:
 	//
@@ -355,7 +363,7 @@ type UpdateWorkflowTemplateResponseBodySteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether to manually review the deliverables. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.
+	// Specifies whether to manually review the output. Default value: false. This feature can only be enabled for digital workers. Review tasks are automatically sent to the owner.
 	//
 	// example:
 	//
@@ -379,11 +387,11 @@ type UpdateWorkflowTemplateResponseBodySteps struct {
 	//
 	// Collect customer information and submit it to the person in charge for review
 	Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-	// The ordered array of segments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
+	// The ordered array of fragments. Supports text, mention, skill, app, files, and web_search. Preserves reference identities and order.
 	//
 	// example:
 	//
-	// [{"type":"text","content":"Collect Customer Information"}]
+	// [{"type":"text","content":"Collect customer information"}]
 	SpecificationJson []map[string]interface{} `json:"specificationJson,omitempty" xml:"specificationJson,omitempty" type:"Repeated"`
 	// The step ID.
 	//

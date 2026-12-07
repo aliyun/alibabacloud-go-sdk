@@ -32,7 +32,7 @@ type iCreatePersonalAlidingDocRequest interface {
 }
 
 type CreatePersonalAlidingDocRequest struct {
-	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreatePersonalAlidingDocRequest struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The publicly accessible URL of the AliDing online document.
+	// The publicly accessible URL of the DingTalk online document.
 	//
 	// This parameter is required.
 	//
@@ -66,25 +66,25 @@ type CreatePersonalAlidingDocRequest struct {
 	//
 	// issue_research
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
+	// The name of the digital employee. This is the name of the operating object and is optional.
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The list of resource tags in JSON string format.
+	// The list of resource tag JSON strings.
 	//
 	// example:
 	//

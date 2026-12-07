@@ -34,7 +34,7 @@ type CountTodosResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The number of pending items with the PENDING primary status.
+	// The number of pending items with the primary status of PENDING.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CountTodosResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of unread items where the readAt field of the handler is empty.
+	// The number of unread items where the readAt field of the assignee is empty.
 	//
 	// example:
 	//

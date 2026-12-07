@@ -121,7 +121,7 @@ func (s *ListWorkItemArtifactsResponseBody) Validate() error {
 }
 
 type ListWorkItemArtifactsResponseBodyItems struct {
-	// The ID of the artifact.
+	// The artifact ID.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	ArtifactKey *string `json:"artifactKey,omitempty" xml:"artifactKey,omitempty"`
-	// The attempt sequence number of the node.
+	// The node attempt sequence number.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	NodeKey *string `json:"nodeKey,omitempty" xml:"nodeKey,omitempty"`
-	// The ID of the plan.
+	// The plan ID.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// {"id":"example","kind":"WORK_ITEM_ARTIFACT","url":"example"}
 	Ref *ListWorkItemArtifactsResponseBodyItemsRef `json:"ref,omitempty" xml:"ref,omitempty" type:"Struct"`
-	// The ID of the run.
+	// The run ID.
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	Sha256 *string `json:"sha256,omitempty" xml:"sha256,omitempty"`
-	// The size of the artifact in bytes.
+	// The artifact size in bytes.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The turn sequence number of the session.
+	// The conversation turn sequence number.
 	//
 	// example:
 	//
@@ -211,7 +211,7 @@ type ListWorkItemArtifactsResponseBodyItems struct {
 	//
 	// example
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The ID of the work item.
+	// The work item ID.
 	//
 	// example:
 	//
@@ -381,7 +381,7 @@ func (s *ListWorkItemArtifactsResponseBodyItems) Validate() error {
 }
 
 type ListWorkItemArtifactsResponseBodyItemsRef struct {
-	// The ID of the artifact.
+	// The artifact ID.
 	//
 	// example:
 	//
@@ -393,7 +393,7 @@ type ListWorkItemArtifactsResponseBodyItemsRef struct {
 	//
 	// WORK_ITEM_ARTIFACT
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The OpenAPI access URL for the artifact.
+	// The OpenAPI artifact access URL.
 	//
 	// example:
 	//

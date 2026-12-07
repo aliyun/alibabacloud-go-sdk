@@ -44,13 +44,13 @@ type UpdateShareRequest struct {
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type UpdateShareRequest struct {
 	//
 	// example:
 	//
-	// Quarterly_Review.pptx
+	// Quarterly Review.pptx
 	OutputItemName *string `json:"outputItemName,omitempty" xml:"outputItemName,omitempty"`
 	// Specifies whether to refresh the sharing link. This is supported only for output items that have sharing enabled or are being enabled in the current request.
 	//
@@ -82,15 +82,15 @@ type UpdateShareRequest struct {
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
 	// The sharing scope. Valid values:
 	//
-	// - PUBLIC: accessible to all users
+	// - PUBLIC: Accessible to all.
 	//
-	// - SPECIFIED: accessible to specified users or user groups
+	// - SPECIFIED: Accessible to specified users or user groups.
 	//
 	// example:
 	//
 	// SPECIFIED
 	ShareAccessType *string `json:"shareAccessType,omitempty" xml:"shareAccessType,omitempty"`
-	// Specifies whether sharing is enabled.
+	// Specifies whether to enable sharing.
 	//
 	// example:
 	//
@@ -110,11 +110,11 @@ type UpdateShareRequest struct {
 	ShareUserIds []*int64 `json:"shareUserIds,omitempty" xml:"shareUserIds,omitempty" type:"Repeated"`
 	// The type of the current permission. Valid values:
 	//
-	// - period: period type
+	// - period: Period type.
 	//
-	// - objective: objective type
+	// - objective: Objective type.
 	//
-	// - kr: key result type
+	// - kr: Key result type.
 	//
 	// This parameter is required.
 	//

@@ -50,19 +50,19 @@ type CheckAppResourcePermissionResponseBody struct {
 	//
 	// APP/VIEW
 	Permission *string `json:"permission,omitempty" xml:"permission,omitempty"`
-	// The request tracking ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The dot-separated resource key, where the first segment is the APP application key.
+	// The dot-separated resource key starting with the APP application key.
 	//
 	// example:
 	//
 	// app.demo.resource_1
 	ResourceKey *string `json:"resourceKey,omitempty" xml:"resourceKey,omitempty"`
-	// The resource type. Set this parameter to APP_RESOURCE.
+	// The resource type. Set the value to APP_RESOURCE.
 	//
 	// example:
 	//

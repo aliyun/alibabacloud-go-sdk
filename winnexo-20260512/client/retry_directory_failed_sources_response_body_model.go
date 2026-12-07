@@ -36,7 +36,7 @@ type RetryDirectoryFailedSourcesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The enterprise knowledge base directory ID, which recursively includes failed resources in subdirectories.
+	// The enterprise knowledge base directory ID. Failed resources in subdirectories are recursively included.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type RetryDirectoryFailedSourcesResponseBody struct {
 	FailedCount *int64 `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
 	// The list of failed data sources.
 	FailedSources []*RetryDirectoryFailedSourcesResponseBodyFailedSources `json:"failedSources,omitempty" xml:"failedSources,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
