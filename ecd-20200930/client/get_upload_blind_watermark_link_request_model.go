@@ -16,7 +16,7 @@ type iGetUploadBlindWatermarkLinkRequest interface {
 }
 
 type GetUploadBlindWatermarkLinkRequest struct {
-	// The name of the blind watermark file to upload.
+	// The name of the blind watermark file to be uploaded.
 	//
 	// This parameter is required.
 	//

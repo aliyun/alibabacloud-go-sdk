@@ -18,7 +18,7 @@ type iDescribeOfficeSiteIpv6InfoResponseBody interface {
 type DescribeOfficeSiteIpv6InfoResponseBody struct {
 	// The IPv6 gateway and Internet bandwidth configurations of the office network.
 	Ipv6Info *DescribeOfficeSiteIpv6InfoResponseBodyIpv6Info `json:"Ipv6Info,omitempty" xml:"Ipv6Info,omitempty" type:"Struct"`
-	// The unique identifier of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

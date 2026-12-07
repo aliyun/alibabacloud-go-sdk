@@ -20,7 +20,7 @@ type iDescribeInvocationsResponseBody interface {
 type DescribeInvocationsResponseBody struct {
 	// The array of script execution records.
 	Invocations []*DescribeInvocationsResponseBodyInvocations `json:"Invocations,omitempty" xml:"Invocations,omitempty" type:"Repeated"`
-	// The pagination token returned in this call.
+	// The pagination token returned by the current call.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *DescribeInvocationsResponseBody) Validate() error {
 }
 
 type DescribeInvocationsResponseBodyInvocations struct {
-	// The script content, transmitted in Base64 encoding.
+	// The script content, which is encoded in Base64 before transmission.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type DescribeInvocationsResponseBodyInvocations struct {
 	//
 	// RunPowerShellScript
 	CommandType *string `json:"CommandType,omitempty" xml:"CommandType,omitempty"`
-	// The time when the task was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+	// The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -103,61 +103,61 @@ type DescribeInvocationsResponseBodyInvocations struct {
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	// The cloud desktop scenario. Valid values:
 	//
-	// - Classic: Classic cloud desktop scenario.
+	// - Classic: The classic cloud desktop scenario.
 	//
-	// - JvsClaw: JVS Claw cloud desktop scenario.
+	// - JvsClaw: The JVS Claw cloud desktop scenario.
 	//
 	// example:
 	//
 	// Classic
 	DesktopScenario *string `json:"DesktopScenario,omitempty" xml:"DesktopScenario,omitempty"`
-	// The end user ID.
+	// The ID of the end user.
 	//
 	// example:
 	//
 	// User1
 	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
-	// The overall execution status of the script. The overall execution status is determined by the combined execution status of all cloud desktops in this invocation. Valid values:
+	// The overall execution status of the script. The overall execution status depends on the combined execution status of all cloud desktops in the current invocation. Valid values:
 	//
-	// - Pending: The system is validating or sending the command. The overall execution status is Pending if at least one cloud desktop has a script execution status of Pending.
+	// - Pending: The system is verifying or sending the command. If the script execution status of at least one cloud desktop is Pending, the overall execution status is Pending.
 	//
-	// - Running: The command is running on the cloud desktop. The overall execution status is Running if at least one cloud desktop has a script execution status of Running.
+	// - Running: The command is running on the cloud desktops. If the script execution status of at least one cloud desktop is Running, the overall execution status is Running.
 	//
-	// - Success: The overall execution status is Success if the script execution status on each cloud desktop is Stopped or Success, and at least one cloud desktop has a script execution status of Success.
+	// - Success: The script execution status on all cloud desktops is Stopped or Success, and the script execution status on at least one cloud desktop is Success. In this case, the overall execution status is Success.
 	//
-	// - Failed: The overall execution status is Failed if the script execution status on each cloud desktop is Stopped or Failed. The return value is Failed if one or more of the following statuses occur on a cloud desktop:
+	// - Failed: The script execution status on all cloud desktops is Stopped or Failed. In this case, the overall execution status is Failed. If the script execution status on a cloud desktop is one of the following, the returned value is Failed:
 	//
-	//     - Command validation failed (Invalid).
+	//     - Invalid: Command verification failed.
 	//
-	//     - Command delivery failed (Aborted).
+	//     - Aborted: Command sending failed.
 	//
-	//     - Command execution completed but the exit code is non-zero (Failed).
+	//     - Failed: Command execution completed but the exit code is not 0.
 	//
-	//     - Command execution timed out (Timeout).
+	//     - Timeout: Command execution timed out.
 	//
-	//     - Command execution encountered an exception (Error).
+	//     - Error: An exception occurred during command execution.
 	//
-	// - Stopping: The task is being stopped. The overall execution status is Stopping if at least one instance has a script execution status of Stopping.
+	// - Stopping: The task is being stopped. If the script execution status of at least one instance is Stopping, the overall execution status is Stopping.
 	//
-	// - Stopped: The task is stopped. The overall execution status is Stopped if the script execution status on all instances is Stopped. The return value is Stopped if the script execution status on an instance is one of the following:
+	// - Stopped: The task is stopped. If the script execution status of all instances is Stopped, the overall execution status is Stopped. If the script execution status on an instance is one of the following, the returned value is Stopped:
 	//
-	//     - Task cancelled (Cancelled).
+	//     - Cancelled: The task is canceled.
 	//
-	//     - Task terminated (Terminated).
+	//     - Terminated: The task is terminated.
 	//
-	// - PartialFailed: The overall execution status is PartialFailed if some instances succeeded and some instances failed. The script execution status on each instance is Success, Failed, or Stopped.
+	// - PartialFailed: The execution succeeded on some instances and failed on others. If the script execution status of all instances is Success, Failed, or Stopped, the overall execution status is PartialFailed.
 	//
 	// example:
 	//
 	// Pending
 	InvocationStatus *string `json:"InvocationStatus,omitempty" xml:"InvocationStatus,omitempty"`
-	// The total number of cloud desktops on which the script was executed.
+	// The total number of cloud desktops on which the script is executed.
 	//
 	// example:
 	//
 	// 1
 	InvokeDesktopCount *int32 `json:"InvokeDesktopCount,omitempty" xml:"InvokeDesktopCount,omitempty"`
-	// The total number of cloud desktops on which the script was executed successfully.
+	// The total number of cloud desktops on which the script is successfully executed.
 	//
 	// example:
 	//
@@ -171,6 +171,14 @@ type DescribeInvocationsResponseBodyInvocations struct {
 	//
 	// t-hz0jdfwd9f****
 	InvokeId *string `json:"InvokeId,omitempty" xml:"InvokeId,omitempty"`
+	// The ID of the command task, which starts with ct-.
+	//
+	// The ID of the first task in the invocation record.
+	//
+	// example:
+	//
+	// ct-0bf5d87fmqqmgxxxx
+	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 }
 
 func (s DescribeInvocationsResponseBodyInvocations) String() string {
@@ -219,6 +227,10 @@ func (s *DescribeInvocationsResponseBodyInvocations) GetInvokeDesktops() []*Desc
 
 func (s *DescribeInvocationsResponseBodyInvocations) GetInvokeId() *string {
 	return s.InvokeId
+}
+
+func (s *DescribeInvocationsResponseBodyInvocations) GetJobId() *string {
+	return s.JobId
 }
 
 func (s *DescribeInvocationsResponseBodyInvocations) SetCommandContent(v string) *DescribeInvocationsResponseBodyInvocations {
@@ -271,6 +283,11 @@ func (s *DescribeInvocationsResponseBodyInvocations) SetInvokeId(v string) *Desc
 	return s
 }
 
+func (s *DescribeInvocationsResponseBodyInvocations) SetJobId(v string) *DescribeInvocationsResponseBodyInvocations {
+	s.JobId = &v
+	return s
+}
+
 func (s *DescribeInvocationsResponseBodyInvocations) Validate() error {
 	if s.InvokeDesktops != nil {
 		for _, item := range s.InvokeDesktops {
@@ -285,37 +302,37 @@ func (s *DescribeInvocationsResponseBodyInvocations) Validate() error {
 }
 
 type DescribeInvocationsResponseBodyInvocationsInvokeDesktops struct {
-	// The time when the script process was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+	// The time when the script process was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2020-12-20T06:15:54Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The cloud desktop ID.
+	// The ID of the cloud desktop.
 	//
 	// example:
 	//
 	// ecd-7w78ozhjcwa3u****
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The cloud desktop name.
+	// The name of the cloud desktop.
 	//
 	// example:
 	//
 	// demo1234
 	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
-	// The length of the truncated and discarded text after the text length in the Output field exceeds 24 KB.
+	// The length of the truncated and discarded text when the text length in the Output field exceeds 24 KB.
 	//
 	// example:
 	//
 	// 0
 	Dropped *int32 `json:"Dropped,omitempty" xml:"Dropped,omitempty"`
-	// The error code that indicates the reason for a command delivery failure or execution failure. Valid values:
+	// The error code for the failure to deliver or execute the command. Valid values:
 	//
-	// - Empty: The command ran normally.
+	// - Empty: The command runs normally.
 	//
 	// - InstanceNotExists: The specified cloud desktop does not exist or has been released.
 	//
-	// - InstanceReleased: The cloud desktop was released during task execution.
+	// - InstanceReleased: The cloud desktop was released during the task execution.
 	//
 	// - InstanceNotRunning: The cloud desktop was not running when the task was created.
 	//
@@ -329,27 +346,27 @@ type DescribeInvocationsResponseBodyInvocationsInvokeDesktops struct {
 	//
 	// - ClientNeedUpgrade: The Cloud Assistant client needs to be upgraded.
 	//
-	// - DeliveryTimeout: Command delivery timed out.
+	// - DeliveryTimeout: The command delivery timed out.
 	//
-	// - ExecutionTimeout: Command execution timed out.
+	// - ExecutionTimeout: The command execution timed out.
 	//
 	// - ExecutionException: An exception occurred during command execution.
 	//
-	// - ExecutionInterrupted: Command execution was interrupted.
+	// - ExecutionInterrupted: The command execution task was interrupted.
 	//
-	// - ExitCodeNonzero: Command execution completed with a non-zero exit code.
+	// - ExitCodeNonzero: The command execution completed, but the exit code is not 0.
 	//
 	// example:
 	//
 	// InstanceNotExists
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The detailed information about the reason for a command delivery failure or execution failure. Valid values:
+	// The details about the failure to deliver or execute the command. Valid values:
 	//
-	// - Empty: The command ran normally.
+	// - Empty: The command runs normally.
 	//
 	// - the specified instance does not exists: The specified cloud desktop does not exist or has been released.
 	//
-	// - the instance has released when create task: The cloud desktop was released during task execution.
+	// - the instance has released when create task: The cloud desktop was released during the task execution.
 	//
 	// - the instance is not running when create task: The cloud desktop was not running when the task was created.
 	//
@@ -363,15 +380,15 @@ type DescribeInvocationsResponseBodyInvocationsInvokeDesktops struct {
 	//
 	// - the aliyun service in the instance need upgrade: The Cloud Assistant client needs to be upgraded.
 	//
-	// - the command delivery has been timeout: Command delivery timed out.
+	// - the command delivery has been timeout: The command delivery timed out.
 	//
-	// - the command execution has been timeout: Command execution timed out.
+	// - the command execution has been timeout: The command execution timed out.
 	//
 	// - the command execution got an exception: An exception occurred during command execution.
 	//
-	// - the command execution has been interrupted: Command execution was interrupted.
+	// - the command execution has been interrupted: The command execution task was interrupted.
 	//
-	// - the command execution exit code is not zero: Command execution completed with a non-zero exit code.
+	// - the command execution exit code is not zero: The command execution completed, but the exit code is not 0.
 	//
 	// example:
 	//
@@ -383,29 +400,29 @@ type DescribeInvocationsResponseBodyInvocationsInvokeDesktops struct {
 	//
 	// 0
 	ExitCode *int64 `json:"ExitCode,omitempty" xml:"ExitCode,omitempty"`
-	// The time when the script process ended. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+	// The end time of the script process. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2020-12-20T06:15:56Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The script execution status on a single cloud desktop.
+	// The script execution status of a single cloud desktop.
 	//
 	// example:
 	//
 	// Success
 	InvocationStatus *string `json:"InvocationStatus,omitempty" xml:"InvocationStatus,omitempty"`
-	// jvs agent id。
+	// The JVS agent ID.
 	//
 	// example:
 	//
 	// jvs-7xjos2l****
 	JvsAgentId *string `json:"JvsAgentId,omitempty" xml:"JvsAgentId,omitempty"`
-	// The output of the script process.
+	// The output information of the script process.
 	//
-	// - If the request parameter IncludeOutput is set to false, Output is not returned.
+	// - If the `IncludeOutput` request parameter is set to false, Output is not returned.
 	//
-	// - If the request parameter ContentEncoding is set to Base64, Output is the Base64-encoded output.
+	// - If the `ContentEncoding` request parameter is set to Base64, Output is the output information encoded in Base64.
 	//
 	// example:
 	//
@@ -417,19 +434,19 @@ type DescribeInvocationsResponseBodyInvocationsInvokeDesktops struct {
 	//
 	// 0
 	Repeats *int32 `json:"Repeats,omitempty" xml:"Repeats,omitempty"`
-	// The time when the script process started running on the cloud desktop. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+	// The time when the script process started to execute on the cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2020-12-20T06:15:55Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time when the execution was stopped, if StopInvocation was called. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+	// The time when the execution was stopped if the StopInvocation operation was called. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2020-12-25T09:15:47Z
 	StopTime *string `json:"StopTime,omitempty" xml:"StopTime,omitempty"`
-	// The time when the task status was last updated. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.
+	// The time when the task status was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iGetPeripheralDriverSwitchStatusRequest interface {
 }
 
 type GetPeripheralDriverSwitchStatusRequest struct {
-	// The owner type of the peripheral driver to query.
+	// The ownership type of the peripheral driver to query.
 	//
 	// This parameter is required.
 	//

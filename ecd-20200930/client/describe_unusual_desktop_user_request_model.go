@@ -20,7 +20,7 @@ type iDescribeUnusualDesktopUserRequest interface {
 }
 
 type DescribeUnusualDesktopUserRequest struct {
-	// The number of entries to return per page for paging in a paged query.
+	// The number of entries to return per page during paging in a paged query.
 	//
 	// - Maximum value: 10.
 	//
@@ -30,7 +30,7 @@ type DescribeUnusualDesktopUserRequest struct {
 	//
 	// 5
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token used to start the next query. If NextToken is empty, no more results are available.
+	// The token used to start the next query. If this parameter is empty, no more results are available.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type DescribeUnusualDesktopUserRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - desktop: Cloud Desktop.
+	// - desktop: cloud desktop.
 	//
-	// - desktopGroup: Cloud Desktop pool.
+	// - desktopGroup: cloud desktop pool.
 	//
 	// Default value: empty. If this parameter is left empty, only the total number of all resources is returned.
 	//

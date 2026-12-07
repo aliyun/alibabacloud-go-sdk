@@ -16,13 +16,13 @@ type iRemoveDesktopGroupConfigRequest interface {
 }
 
 type RemoveDesktopGroupConfigRequest struct {
-	// The name of the desktop pool configuration to be removed.
+	// The name of the cloud desktop group configuration to remove.
 	//
 	// example:
 	//
 	// demo-config
 	ConfigName *string `json:"ConfigName,omitempty" xml:"ConfigName,omitempty"`
-	// The ID of the desktop pool.
+	// The ID of the cloud desktop group.
 	//
 	// example:
 	//

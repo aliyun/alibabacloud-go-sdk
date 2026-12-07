@@ -14,7 +14,7 @@ type iRemoveDesktopGroupConfigResponseBody interface {
 }
 
 type RemoveDesktopGroupConfigResponseBody struct {
-	// The unique identifier of the API request.
+	// The ID of the request.
 	//
 	// example:
 	//

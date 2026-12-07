@@ -24,13 +24,13 @@ type DescribeResourcePackageQuotaResponseBody struct {
 	//
 	// A87DBB05-653A-5E4B-B72B-5F4A1E07****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total resource plan quota.
+	// The total quota of resource plans.
 	//
 	// example:
 	//
 	// 10
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The used resource plan quota.
+	// The used quota of resource plans.
 	//
 	// example:
 	//

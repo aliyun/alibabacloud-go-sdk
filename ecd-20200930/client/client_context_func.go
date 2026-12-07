@@ -1461,7 +1461,7 @@ func (client *Client) CancelCreateImageWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Checks whether Wuying Workspace in a specified region supports component disks.
+// Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.
 //
 // @param request - CheckDcdSupportRequest
 //
@@ -6210,6 +6210,50 @@ func (client *Client) CreateTemplateWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
+// Creates an Object Storage Service (OSS) path for a user and returns the path.
+//
+// @param request - CreateUserOssPathRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateUserOssPathResponse
+func (client *Client) CreateUserOssPathWithContext(ctx context.Context, request *CreateUserOssPathRequest, runtime *dara.RuntimeOptions) (_result *CreateUserOssPathResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateUserOssPath"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateUserOssPathResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates user tags based on the region ID and a list of tags.
 //
 // @param request - CreateUserTagsRequest
@@ -7028,6 +7072,10 @@ func (client *Client) DeleteDriveWithContext(ctx context.Context, request *Delet
 	return _result, _err
 }
 
+// Summary:
+//
+// Deletes a specified Wuying Cloud Computer classroom.
+//
 // @param request - DeleteEduRoomRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -11476,9 +11524,9 @@ func (client *Client) DescribeImagesWithContext(ctx context.Context, request *De
 //
 // Description:
 //
-// - After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.
+// - After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.
 //
-// - You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.
+// - You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.
 //
 // @param request - DescribeInvocationsRequest
 //
@@ -11527,6 +11575,10 @@ func (client *Client) DescribeInvocationsWithContext(ctx context.Context, reques
 
 	if !dara.IsNil(request.InvokeStatus) {
 		query["InvokeStatus"] = request.InvokeStatus
+	}
+
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
 	}
 
 	if !dara.IsNil(request.MaxResults) {
@@ -12012,7 +12064,7 @@ func (client *Client) DescribeOfficeSiteBridgeInfoWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the IPv6 information of a specified office network based on the region ID and office network ID.
+// Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.
 //
 // @param request - DescribeOfficeSiteIpv6InfoRequest
 //
@@ -14024,7 +14076,7 @@ func (client *Client) DescribeTimerGroupWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the information about Cloud Desktops or Cloud Desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
+// Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.
 //
 // @param request - DescribeUnusualDesktopUserRequest
 //
@@ -14234,6 +14286,50 @@ func (client *Client) DescribeUserConnectionRecordsWithContext(ctx context.Conte
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeUserConnectionRecordsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the Object Storage Service (OSS) paths associated with a specified user.
+//
+// @param request - DescribeUserOssPathRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeUserOssPathResponse
+func (client *Client) DescribeUserOssPathWithContext(ctx context.Context, request *DescribeUserOssPathRequest, runtime *dara.RuntimeOptions) (_result *DescribeUserOssPathResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeUserOssPath"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeUserOssPathResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -15920,6 +16016,50 @@ func (client *Client) GetDesktopGroupDetailWithContext(ctx context.Context, requ
 
 // Summary:
 //
+// Queries the export status and result URL of file transfer records based on the export task ID.
+//
+// @param request - GetExportTransferFileRecordsResultRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetExportTransferFileRecordsResultResponse
+func (client *Client) GetExportTransferFileRecordsResultWithContext(ctx context.Context, request *GetExportTransferFileRecordsResultRequest, runtime *dara.RuntimeOptions) (_result *GetExportTransferFileRecordsResultResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetExportTransferFileRecordsResult"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetExportTransferFileRecordsResultResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries whether single sign-on (SSO) is enabled for an office network.
 //
 // @param request - GetOfficeSiteSsoStatusRequest
@@ -15968,7 +16108,7 @@ func (client *Client) GetOfficeSiteSsoStatusWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the peripheral driver switch status based on the driver owner type.
+// Queries the enabling status of peripheral drivers based on the driver ownership type.
 //
 // @param request - GetPeripheralDriverSwitchStatusRequest
 //
@@ -16002,6 +16142,54 @@ func (client *Client) GetPeripheralDriverSwitchStatusWithContext(ctx context.Con
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetPeripheralDriverSwitchStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the SAML IdP metadata in the configuration.
+//
+// @param request - GetSamlIdpMetadataRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSamlIdpMetadataResponse
+func (client *Client) GetSamlIdpMetadataWithContext(ctx context.Context, request *GetSamlIdpMetadataRequest, runtime *dara.RuntimeOptions) (_result *GetSamlIdpMetadataResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DirectoryId) {
+		query["DirectoryId"] = request.DirectoryId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSamlIdpMetadata"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSamlIdpMetadataResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -22309,7 +22497,7 @@ func (client *Client) ReleaseIpAddressWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Removes the specified configuration from a desktop pool based on the desktop pool ID and configuration name.
+// Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.
 //
 // @param request - RemoveDesktopGroupConfigRequest
 //
@@ -24065,7 +24253,7 @@ func (client *Client) StopInvocationWithContext(ctx context.Context, request *St
 
 // Summary:
 //
-// Stops log delivery of file transfer logs from Elastic Desktop Service to Simple Log Service (SLS).
+// Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).
 //
 // @param request - StopPostTransferLogToSlsRequest
 //

@@ -20,7 +20,7 @@ type iDescribeUnusualDesktopUserResponseBody interface {
 }
 
 type DescribeUnusualDesktopUserResponseBody struct {
-	// The token used to start the next query. If NextToken is empty, no more results are available.
+	// The token used to start the next query. If this parameter is empty, no more results are available.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DescribeUnusualDesktopUserResponseBody struct {
 	//
 	// 1
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and unavailable AD domain account name.
+	// The list of resources associated with unavailable AD domain accounts, including the resource ID, name, workspace information, and the names of the unavailable AD domain accounts.
 	UnusualDesktopUsers []*DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers `json:"UnusualDesktopUsers,omitempty" xml:"UnusualDesktopUsers,omitempty" type:"Repeated"`
 }
 
@@ -112,19 +112,19 @@ type DescribeUnusualDesktopUserResponseBodyUnusualDesktopUsers struct {
 	//
 	// WUYING Workspace 01
 	OfficeSiteName *string `json:"OfficeSiteName,omitempty" xml:"OfficeSiteName,omitempty"`
-	// The resource ID, which is the Cloud Desktop ID or Cloud Desktop pool ID.
+	// The resource ID, which is the cloud desktop ID or cloud desktop pool ID.
 	//
 	// example:
 	//
 	// ecd-65zx70kkumz38p3v*
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource name, which is the Cloud Desktop name or Cloud Desktop pool name.
+	// The resource name, which is the cloud desktop name or cloud desktop pool name.
 	//
 	// example:
 	//
 	// user01\"s desktop
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
-	// The resource type. A value of desktop indicates a Cloud Desktop, and a value of desktopGroup indicates a Cloud Desktop pool.
+	// The resource type. A value of desktop indicates a cloud desktop, and a value of desktopGroup indicates a cloud desktop pool.
 	//
 	// example:
 	//

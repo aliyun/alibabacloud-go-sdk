@@ -27,6 +27,8 @@ type iDescribeInvocationsRequest interface {
 	GetInvokeId() *string
 	SetInvokeStatus(v string) *DescribeInvocationsRequest
 	GetInvokeStatus() *string
+	SetJobId(v string) *DescribeInvocationsRequest
+	GetJobId() *string
 	SetMaxResults(v int32) *DescribeInvocationsRequest
 	GetMaxResults() *int32
 	SetNextToken(v string) *DescribeInvocationsRequest
@@ -42,13 +44,13 @@ type DescribeInvocationsRequest struct {
 	//
 	// RunPowerShellScript
 	CommandType *string `json:"CommandType,omitempty" xml:"CommandType,omitempty"`
-	// The encoding method of the returned data.
+	// The encoding format of the returned data.
 	//
 	// example:
 	//
 	// PlainText
 	ContentEncoding *string `json:"ContentEncoding,omitempty" xml:"ContentEncoding,omitempty"`
-	// The cloud desktop ID. If you specify a cloud desktop, all script execution records for that cloud desktop are queried.
+	// The ID of the cloud desktop. If a cloud desktop is specified, all script execution records of the cloud desktop are queried.
 	//
 	// example:
 	//
@@ -56,7 +58,7 @@ type DescribeInvocationsRequest struct {
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
 	// The list of cloud desktop IDs.
 	//
-	// > The DesktopId parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.
+	// > The `DesktopId` parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.
 	DesktopIds []*string `json:"DesktopIds,omitempty" xml:"DesktopIds,omitempty" type:"Repeated"`
 	// The user ID.
 	//
@@ -66,25 +68,31 @@ type DescribeInvocationsRequest struct {
 	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
 	// Specifies whether to return the execution results of all cloud desktops when a remote command is executed on multiple cloud desktops.
 	IncludeInvokeDesktops *bool `json:"IncludeInvokeDesktops,omitempty" xml:"IncludeInvokeDesktops,omitempty"`
-	// Specifies whether to return the output of the script execution in the results.
+	// Specifies whether to return the output information of the script execution in the result.
 	//
 	// example:
 	//
 	// false
 	IncludeOutput *bool `json:"IncludeOutput,omitempty" xml:"IncludeOutput,omitempty"`
-	// The execution ID of the script process. Obtained from the response of [RunCommand](~~RunCommand~~).
+	// The execution ID of the script process. This value is obtained from the response parameter of the [RunCommand](~~RunCommand~~) operation.
 	//
 	// example:
 	//
 	// t-hz0jdfwd9f****
 	InvokeId *string `json:"InvokeId,omitempty" xml:"InvokeId,omitempty"`
-	// The overall execution status of the script. The overall execution status is determined by the combined execution status of one or more cloud desktops in the invocation.
+	// The overall execution status of the script. The overall execution status depends on the combined execution status of one or more cloud desktops in the execution task.
 	//
 	// example:
 	//
 	// Finished
 	InvokeStatus *string `json:"InvokeStatus,omitempty" xml:"InvokeStatus,omitempty"`
-	// The number of entries per page for a paged query.
+	// The ID of the command task, which starts with ct-.
+	//
+	// example:
+	//
+	// ct-0bf5d87fmqqmgxxxx
+	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The number of entries per page for a paging query.
 	//
 	// - Maximum value: 50.
 	//
@@ -94,13 +102,13 @@ type DescribeInvocationsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+	// The pagination token. The value is the NextToken parameter value returned by the previous API call.
 	//
 	// example:
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID. Call [DescribeRegions](~~DescribeRegions~~) to query the regions supported by Elastic Desktop Service.
+	// The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by cloud desktops.
 	//
 	// This parameter is required.
 	//
@@ -152,6 +160,10 @@ func (s *DescribeInvocationsRequest) GetInvokeId() *string {
 
 func (s *DescribeInvocationsRequest) GetInvokeStatus() *string {
 	return s.InvokeStatus
+}
+
+func (s *DescribeInvocationsRequest) GetJobId() *string {
+	return s.JobId
 }
 
 func (s *DescribeInvocationsRequest) GetMaxResults() *int32 {
@@ -208,6 +220,11 @@ func (s *DescribeInvocationsRequest) SetInvokeId(v string) *DescribeInvocationsR
 
 func (s *DescribeInvocationsRequest) SetInvokeStatus(v string) *DescribeInvocationsRequest {
 	s.InvokeStatus = &v
+	return s
+}
+
+func (s *DescribeInvocationsRequest) SetJobId(v string) *DescribeInvocationsRequest {
+	s.JobId = &v
 	return s
 }
 
